@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.17 · Draft · December 2026
+> v0.19 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -877,6 +877,11 @@ numbers. See also: Great Oxidation Event, stromatolite.
 ---
 
 ### D
+
+**Data product**
+One question about the sea that Bathys answers in one place: worked out by one daily job under
+a versioned method, checked before it is published, with a page and a history of its own
+(RFC-023, proposed). Surfaces show it and work nothing out.
 
 **Data story**
 A story form where the data is the plot. Written by a person,
@@ -2536,6 +2541,7 @@ coral uses, and they give many corals their colour.
 
 ## Changelog
 
+- v0.19 · 2026-12-30 · Glossary: added Data product.
 - v0.18 · 2026-12-29 · Glossary: added Biodiversity, Sea ice, Sponge, Submarine canyon, Caldera,
   Black coral, Coralligenous, Brine pool, Coelacanth, Volcano and Seafloor, as
   `content/glossary.json`; Volcano and Seafloor await independent review.

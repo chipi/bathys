@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.82 · 2026-12-30  
+> **Status** · v0.83 · 2026-12-30  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -2069,7 +2069,7 @@ used.
 
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
-| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.14 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
+| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.15 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.10 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.6 | ADR (pending) | Part 2, the data side | OQ-40 |
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.13 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
@@ -2090,6 +2090,7 @@ used.
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
 | RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.8 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 | RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.3 | ADR (pending) | The time map's gate | none |
+| RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.1 | ADR (pending) | The first chain on a running worker | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -2155,6 +2156,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.83 · 2026-12-30 · `map`: RFC-023, data products; RFC-001 v0.15.
 - v0.82 · 2026-12-30 · §contracts/curated-files: a scene may carry its own stops.
 - v0.81 · 2026-12-29 · §contracts/curated-files: the `map` figure.
 - v0.80 · 2026-12-29 · §components/craft-model and §contracts/curated-files: a model's `scene` and its dive. `map`:

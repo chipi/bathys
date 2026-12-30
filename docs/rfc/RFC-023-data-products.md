@@ -1,0 +1,265 @@
+# RFC-023 — Data products
+
+> **Status** · Draft v0.1  
+> **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/route-table ·
+> TA §constraints/every-number-has-evidence · TA §constraints/idempotent-jobs · TA §constraints/rights-never-inferred  
+> **Related** · PRD-009, PRD-002, PRD-007, RFC-001, RFC-002, RFC-014, RFC-022, ADR-014  
+> **Closes into** · ADR (pending)  
+> **Closing slice** · The first chain on a running worker (step 12 below)  
+> **Why this is an RFC** · One quantity is worked out in several places, and where it is worked out once, how that is
+> scheduled and how a page learns that it is out of date each have more than one honest answer.
+
+## The question
+
+The pages work out numbers in several places. On the files held, for 25 December 2026, the sea off Peru stands 5.4 °C
+above usual on the map played week by week and 5.7 °C above usual in "See it now" of a science article. Both are
+right: the first is a box from 5° S to 15° S and 82° W to 76° W, the second the water within 200 km of the coast from
+10° S to 15° S. A reader sees one place and two answers. The Pulse page, redrawn on a branch that is not yet in
+`main`, works the first box out again in its own builder, and the share of the ocean in a marine heatwave with it,
+beside the detection that publishes that share.
+
+A **data product** answers one question, once. It has one daily job, a versioned method, checks before publishing, an
+address of its own and a history. A page shows a product's numbers and works none of them out. Surfaces, Pulse first,
+are views of products.
+
+## Use cases
+
+- A reader meets the same number on Pulse, in a science article and on a figure.
+- A reader asks how a number is made, how old it is and how to cite it (PRD-009).
+- The provider replaces a preliminary day. Every number made from it follows.
+- A job fails at night. Yesterday's numbers stay, marked late, and nothing half made replaces them.
+
+## Goals
+
+1. One place works out each quantity.
+2. A published result names the revision of every input it was built from.
+3. A failed or skipped run never publishes, and the next good run repairs.
+4. The look of Pulse does not change; only the source of its numbers does.
+5. Most of the work lands without waiting for the platform.
+
+## Constraints
+
+No number without evidence; idempotent jobs; raw files immutable; a build that fetches nothing; no provider data in
+the repository; a dataset shown only where its terms are read; no downloads, no public data API and no dataset
+releases (TA §constraints/rights-never-inferred). One platform worker for each schedule and database (RFC-001).
+
+## Proposed approach
+
+### The catalogue
+
+All jobs, method versions of new products and checks in this table are proposed unless the last column of the second
+table says they exist.
+
+| Product | Question | Inputs | Job (chain) | Method version | Freshness | Page |
+|---|---|---|---|---|---|---|
+| Ocean temperature | How warm is the sea today, and since when has it been so? | OISST daily files | `ocean-temperature`, head | `region-mean-v1` | daily | `/data/products/ocean-temperature` |
+| Marine heatwaves | Where is the sea in a heatwave, and how much of it? | OISST, thresholds of two baselines, places | `marine-heatwaves`, after temperature | `hobday2016-v1-draft` | daily; the share a week behind | `/data/products/marine-heatwaves` |
+| El Niño watch | How warm is the sea off Peru and along the Equator, and how does it stand beside 1997? | OISST since 1982, one set of thresholds | `el-nino`, after temperature | `interactive-v3`, until it has its own | daily | `/data/products/el-nino` |
+| The seas | How warm is each named sea beside its usual? | OISST | `seas`, after temperature | new | daily | `/data/products/seas` |
+| Places today | What is the sea doing at our places? | OISST, heatwave state, curated places | `places-today`, after heatwaves | new | daily | `/data/products/places` |
+| Reef heat | How long have our reefs been too warm? | Open (below) | `reef-heat`, a head of its own | open | daily | `/data/products/reef-heat` |
+| Ocean floats | Where are the floats that reported lately? | Argo profile index | `argo.index`, a head of its own | new | daily | `/data/products/ocean-floats` |
+
+| Product | Surfaces | State today | Missing |
+|---|---|---|---|
+| Ocean temperature | Home, Pulse, science "See it now", the Globe's daily layers, the year chart | Built: day files, the global band by day and month (routes 1, 2, 25 to 27). Database rows from 2020; the figures read raw files from 1982 | One home for the daily global mean, worked out three times over; a published revision; checks; a page |
+| Marine heatwaves | Pulse, event pages, Home, science "See it now" | Built: detection for both baselines, strong areas, the share, place states. The map of the day's categories and the shares since 1982 exist only in the Pulse builder | Map and long share moved into the product; page |
+| El Niño watch | Pulse, the map played week by week | Built twice: the figure's bundle and the Pulse builder. A third box in "See it now" | One product; the choice of box; page |
+| The seas | Pulse, the year chart | Begun: daily anomaly of five areas in the Pulse builder, temperature of two seas and the band in the year chart. No range of usual is worked out | A definition of each sea and of its usual range; page |
+| Places today | A place's panel and its timeline (routes 7 and 8) | Built, worked out when asked from the newest day file and the stored heatwave state | A published revision that names its inputs; page |
+| Reef heat | None | Not built. `crw.daily` is named in RFC-014 and not written | The method; reef areas; page |
+| Ocean floats | The count in "See it now" (route 1); route 10 serves positions | Built as a data job: latest positions, the whole index each time | History of the count; a page that draws the positions; page |
+
+### The contract every product keeps
+
+1. **One home.** One module works the quantity out. Routes, figures and pages read the result.
+2. **Named areas.** Each box or coast strip has one definition, with one name, in one file.
+3. **Input revisions.** A published result lists, for every input, the revision it was built from: the SHA-256 of
+   each raw file, the revision of each day file, the revision of an upstream product, the threshold set, the places
+   and the method version.
+4. **The job decides by inputs, not by the slot.** A run compares the recorded revisions with the current ones. Where
+   none differs it publishes nothing and succeeds. Where one differs it rebuilds. A correction that arrives after a
+   slot, or a run by hand of an upstream job, is picked up by the next daily run.
+5. **Checks, then publish.** The inputs are complete to the day claimed, the sea cells counted are the expected ones,
+   values lie in a plausible range, the newest day does not go backwards, and every claim the words make holds
+   (RFC-022). A failed check fails the run.
+6. **The pointer moves last.** A revision is written whole, its evidence recorded, and only then named as current.
+   Until then the one before it stands.
+7. **State.** Each result carries its "as of" day and reads current, late or unavailable (D35; RFC-001 §6). A run
+   that finds nothing new counts as a success for this.
+8. **History.** The values by day from the product's first day, all made by one method version. A change of method
+   rebuilds the history and says so on the page. Kept revisions of the published bundle are not the history.
+9. **Rights.** A product whose dataset is not cleared is absent (D19).
+
+The routes stay the site's own, limited ones (D13). The bundle and the two routes of RFC-022 carry a product as they
+carry a figure; nothing new is offered to others.
+
+### Whether the revisions in the code are enough
+
+Partly. Read in this repository and on the Pulse branch:
+
+| Holds | Where |
+|---|---|
+| A day file's revision is the hash of its bytes, and `current.json` names it with its evidence | `dayfile.py`, `days.py` |
+| `series-build` redoes a day whose rows name other evidence than the day file's pointer, and a month whose input digest differs | `series.py` |
+| `heatwave-detect` records each input's SHA-256, compares them on the next run and computes in full when one behind its stored state changed, or the thresholds, places, parameters or code | `detect.py`, `resume.py` |
+| A figure's revision is the digest of a manifest of every input's SHA-256 and the method version | `interactive_build.py` |
+
+| Does not hold | Consequence |
+|---|---|
+| The Pulse builder keeps yearly shares and yearly temperatures in caches keyed by method and, for the shares, threshold set, not by input file. A year more than 400 days old is not worked out again | A changed file of an older year never reaches those series |
+| The Pulse bundle's revision covers the raw files, the method and the listed events, not the detection run or the caches it read | A bundle cannot say which detection it shows |
+| A figure's or the Pulse bundle's code can change without a change of `METHOD_VERSION`, and the revision stays | The same revision can name other bytes |
+| `days-load` asks again only for days that are missing, unfinished or preliminary | A provider's change to a final file is not seen at all. Finding it needs a separate check, which is open |
+
+The first steps below close the first three.
+
+### The job chain
+
+Each product is one data job of the platform's, one entry in the deployment's schedule file. `ocean-temperature` has
+the cron and `catch_up`; the rest name one upstream with `after`, so the chain is a tree: heatwaves, El Niño and the
+seas follow temperature, places follow heatwaves. Reef heat and floats have crons of their own. An entry has one
+upstream, so no job waits for two, and Pulse needs no job: the page reads each product it shows.
+
+Read at commit `a42ab06b4` of the platform's public repository, not at the commit Bathys is pinned to, and not run by
+Bathys: `catch_up` runs an entry's newest missed slots at the worker's start (`jobs_worker.py:295-320`); `after` runs
+a dependent once its upstream has succeeded **or been skipped**, and records it `skipped` when the upstream failed or
+went stale (`jobs_worker.py:491-503`); a job records outcomes per unit and ends skipped by raising `JobSkipped`
+(`extensions.py:76-116`).
+
+Because a skipped upstream still starts its dependents, each job checks its own inputs. A job raises `JobSkipped`
+only for an unmet precondition; "nothing new" succeeds. A failed upstream stops its dependents for the slot, and
+every product keeps its last published revision, which reads late once its limit passes.
+
+Stated by the platform on 30 December 2026, not tested by Bathys:
+
+- Today a dependent runs once for each slot. When the head is run again or caught up, a dependent that already has a
+  row for that slot does not run again, and one that succeeded stays as it is.
+- Its next release (its batch 5): at the worker's start the latest interrupted slot of an entry runs again as its
+  next attempt; when a run again or caught up upstream succeeds, each dependent that was skipped because of it runs
+  as its next attempt; a dependent that had succeeded is left alone.
+
+A dependent that succeeded on a day since corrected is therefore never re-run for that slot, by either behaviour.
+Rule 4 covers it: the next day's run sees other input revisions and rebuilds. Until then the product shows the value
+its recorded inputs give.
+
+Redaction of a failed job's error text (platform issue 2842), opening an extension's database engine at start (2845)
+and log options (2846) are expected with the same release and are not verified. A second worker (2843) is later;
+until then there is exactly one.
+
+### What the pages do
+
+A page asks each product for its current revision and shows that product's own "as of" day. Pulse keeps its drawing
+and its words; its builder's sums move into the products, and the `pulse` bundle goes when the last of them has. The
+guard that keeps the map and the share on one day becomes one product, marine heatwaves, holding both.
+
+Each product has a page at `/data/products/{id}` (PRD-009). The prerendered page holds no provider value: the value
+and the small picture are asked in the browser, as Pulse asks, and without an answer the page stands with its words.
+
+### The steps
+
+Each lands alone. Steps 1 to 9 need nothing from the platform and run by hand, as `make refresh` does today.
+
+| Step | What lands |
+|---|---|
+| 1 | One file of named areas, read by every builder; no number changes |
+| 2 | Input revisions: the Pulse builder's caches keyed by input files, the manifest naming everything read, code changes guarded by the method version |
+| 3 | Ocean temperature: one daily global mean and area means, with checks; route 1, the year chart and Pulse read it |
+| 4 | Marine heatwaves: the day's category map and the shares since 1982 move from the Pulse builder into the product |
+| 5 | El Niño watch: one product, read by Pulse and the map played week by week; the box of open question 2 |
+| 6 | The seas: the definitions, the range of usual, the product |
+| 7 | Places today and ocean floats: published revisions that name their inputs |
+| 8 | Pulse reads only products; the `pulse` bundle is removed; a test that no page or builder outside a product works a number out |
+| 9 | The pages under `/data/products`, after their UXS and its prototype |
+
+Reef heat joins when its method is settled; its own steps need no platform release either.
+
+These need the platform's next release. It has no date; the platform names its tag.
+
+| Step | What lands |
+|---|---|
+| 10 | The pin moves to the release tag; one data job per product, each recording outcomes per day; `JobSkipped` for unmet preconditions |
+| 11 | A schedule file in the deployment, outside this repository: cron and `catch_up` on the heads, `after` on the rest, one worker |
+| 12 | Observed on that worker: a killed run, a missed day, a failed head and its repair. Then `oisst.daily` as a job kind and `worker.py` are deleted |
+
+## Alternatives considered
+
+- **Leave each surface to work out its own numbers, and compare them in a test.** No new shape. Set aside: a test
+  finds a difference after it is written; it does not say which number is right.
+- **One daily job that builds every product.** One schedule entry, and everything from one day. Set aside: one failure
+  stops all, one retry repeats all, and `after` now gives the order that was the reason to keep the chain in one job.
+- **Separate jobs on staggered crons.** No need for `after`. Set aside: a late upstream lets the next run on the day
+  before (RFC-001).
+- **Work each number out when a route is asked.** Nothing to publish and always consistent with the files. Set aside:
+  the long shares take about half an hour the first time, and a published revision is what can be checked and cited.
+- **Keep Pulse's one bundle, assembled by a last job from the products.** The page changes least. Set aside: an entry
+  has one upstream, so no job can wait for all of them, and it is a second copy of every number.
+- **Trust the slot.** A job that succeeded for a day never looks again. Set aside: a slot says when a run was due,
+  not what it read.
+- **A platform content type for each product.** Set aside for now: the types are not built at the pinned commit
+  (ADR-014).
+
+## Trade-offs
+
+- Seven jobs and seven published bundles to watch instead of one command.
+- A page that reads several products can show two "as of" days side by side.
+- A correction reaches a dependent up to a day late.
+- Comparing input revisions reads each manifest on every run, and a full history of raw files must stay on the server
+  (RFC-022).
+- One method version per history means a change of method rebuilds years of values.
+
+## Open questions
+
+1. **Reef heat.** Coral Reef Watch publishes degree heating weeks and alert levels, its terms are read (BA-03 §1.11),
+   and its baseline differs from the OISST anomaly's, so the two never share a scale. Recommended: show its values
+   for our reefs, not a measure of Bathys's own. Either way the method and the choice of reef pixels are checked
+   against the literature before anything is built, and neither is checked here.
+2. **Which box is "the sea off Peru".** Recommended: 5° S to 15° S, as Pulse and the map use, so Pulse does not
+   change; the coast strip of "See it now" stays only as a second, named measure of the same product.
+3. **How far back each history reaches.** V1 shows from 2020 (D93); the figures and the redrawn Pulse draw from 1982.
+4. **Who finds a provider's change to a final file**, and how often.
+5. **Downloads, or an address for others.** For the owner; nothing above depends on it.
+
+### Downloads or a public address: what the question holds
+
+The decision stands: no downloads, no public data API, no dataset releases. This section proposes no change.
+
+It would give a researcher the exact numbers behind a chart, a teacher a file for a class, and an answer to the
+sharpest threat of PRD-007, that a reader cannot get from the provider's page to the number shown. It would cost a new
+ADR superseding part of the present decision; addresses and formats that stay stable for as long as they are cited;
+corrections that reach copies already taken; traffic and limits to run; and a terms check for every dataset behind
+every product.
+
+| Behind a product | What the terms say | Status |
+|---|---|---|
+| NOAA OISST v2.1 | "no restrictions are placed upon their use"; shown with NCEI's citation, commercial use too (BA-03 §1.3; rights check of 23 December 2026) | Read. No named licence on the dataset record, and NOAA's general disclaimer page was not read ([terms note](../research/2026-12-26-argo-and-oisst-terms.md)) |
+| Argo profile index | Freely available, acknowledgement requested; commercial use not addressed (BA-03 §1.5; rights check: ambiguous) | Redistribution not addressed explicitly. A later reading found CC BY 4.0 on the DOI record ([terms note](../research/2026-12-26-argo-and-oisst-terms.md)) |
+| Coral Reef Watch | "public domain and may be distributed freely", with credit (BA-03 §1.11) | Read on 22 December 2026; not part of the rights check of 23 December |
+| GEBCO, under Pulse's map picture | Public domain, with citation and the notice that it is not for navigation (BA-03 §1.1) | Read |
+| Curated places | Bathys's own content; the content licence names texts, stories and drawings | To verify for the records themselves |
+
+Derived values are Bathys's own work on these inputs. What licence they would carry is not decided.
+
+## Closing evidence
+
+At the closing slice, on a running worker: the chain fires from one cron and each entry leaves its row; a head made to
+fail leaves every dependent `skipped` and every page on its last revision; a missed day and a killed run are caught up
+as stated above, or the statement is corrected here; a day file corrected by hand is picked up by the next run in
+every product built from it; and Pulse, drawn from products, matches Pulse drawn from the `pulse` bundle for the same
+files.
+
+## How this closes
+
+One ADR: what a data product is, its contract, and how the products are chained and published. TA
+§components/ocean-extension, §contracts/scheduled-jobs and §map change in the same commit.
+
+## Links
+
+[PRD-009](../prd/PRD-009-data-products.md), [PRD-002](../prd/PRD-002-pulse.md),
+[RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-014](RFC-014-sources.md),
+[RFC-022](RFC-022-data-for-interactive-figures.md),
+[ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md), [TA](../adr/BA_TA.md).
+
+## Changelog
+
+- v0.1 · 2026-12-30 · First draft.

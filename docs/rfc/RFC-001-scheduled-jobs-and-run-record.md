@@ -1,6 +1,6 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.14  
+> **Status** · Draft v0.15  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-014  
 > **Closes into** · ADR (pending)  
@@ -144,6 +144,10 @@ The proposed shape is two data jobs:
 |---|---|---|
 | The OISST chain | The days, then the series, then the heatwave detection of each baseline, as one ordered chain in one job | Proposed; `oisst.daily` stays in `job_kinds` until it is built |
 | `argo.index` | What the command `argo-index` does | Built: 2 attempts, 600 s apart |
+
+[RFC-023](RFC-023-data-products.md) proposes another cut: one job for each data product, chained with the
+platform's `after`, which is not in the pinned commit. That gives the order that the alternative of separate jobs,
+below, lacks. Until the pin moves to a release that has it, the two jobs above are what this RFC proposes.
 
 `argo.index` runs the code path of its command, so its run events, its lock and
 its `ocean_run` row are the command's. It refuses to run when `OCEAN_DATA_DIR`
@@ -453,6 +457,7 @@ the same commit.
 
 ## Changelog
 
+- v0.15 · 2026-12-30 · §1 names RFC-023's proposal of one job for each data product, chained with `after`.
 - v0.14 · 2026-12-28 · The platform's data jobs are present at the pinned commit. Proposed: one chained OISST job and a
   separate Argo job; `ocean_run` and the advisory lock are kept. Built: `argo.index` as a data job. Records what the
   platform's maintainers confirmed. The open questions on the platform's record, on runs by hand and on the chain are
