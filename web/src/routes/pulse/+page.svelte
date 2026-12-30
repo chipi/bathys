@@ -342,6 +342,18 @@
 		}
 	}
 	@media (max-width: 599px) {
+		/* The year's three views stay on one row; where the text is large, the row scrolls. */
+		main.pf :global(.pf-nino .pf-tabs) {
+			flex-wrap: nowrap;
+			gap: 0 16px;
+			overflow-x: auto;
+		}
+		main.pf :global(.pf-nino .pf-tabs button) {
+			flex: none;
+			font-size: 0.88rem;
+			white-space: nowrap;
+			outline-offset: -2px;
+		}
 		.pf-three {
 			grid-template-columns: minmax(0, 1fr);
 		}

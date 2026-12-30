@@ -1,6 +1,6 @@
 # PRD-002 — Pulse
 
-> **Status** · Draft v0.7 · 2026-12-30  
+> **Status** · Draft v0.8 · 2026-12-30  
 > **Sources** · BA-02 §4, ADR-011, the owner's decisions D5, D6, D9, D19, D33 to D37, D93, D94, the mock-up
 > (`web/mockup/pulse.html`, `event.html`), the [heatwave baseline research](../research/2026-12-25-heatwave-baselines.md)  
 > **Audiences** · curious-non-specialist, diver, student-researcher, developer-data-user (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher, PA §audiences/developer-data-user)  
@@ -28,7 +28,7 @@ Pulse is one calm page. It shows the ocean now, set beside every year since 1982
 At the top is a map of the day's marine heatwaves over the sea floor, each in its own shape and strength, under a
 headline made from the day's numbers. A display beside it answers one question at a time: how strong, in which season,
 at which latitude, in which ocean, and how El Niño stands. Below, every year since 1982 is a line of its own with this
-year's marked, and then come El Niño's year sea by sea, the day's strong heatwaves as they grew, where they are, and
+year's marked, and then come El Niño's year sea by sea and under the surface, the day's strong heatwaves as they grew, where they are, and
 one chart to look closer with. The two figures at the heart of the page are the global mean anomaly and the share of
 the ocean in a marine heatwave. A figure stands only when its source is real and its terms are read; until then it is
 absent, with no empty box and no sample number. Each carries its own "as of" date, so a figure that is a day older
@@ -73,6 +73,28 @@ From here he goes to the Sargasso Sea, back to all open events, or to the event 
 On a phone, Pulse is the second button of the bottom bar. With the Science Lens on, words such as heatwave or anomaly
 are marked, and a note says what each means and leads to the science article that explains it.
 
+Heat is one thing the sea tells by the day, and ice is another. A switch at the top of the page turns Pulse to the
+sea ice of the Arctic and of Antarctica: the ice of the newest day in white over the sea floor, and in soft violet the
+water where there is usually ice on that date and now there is none. Under it stand the day's extent against its
+usual, every year since 1979 as a line, the smallest ice of each summer, and six seas through the year. The page says
+"less than on any 29 December on record" on the days when that is so, and something else on the others. Antarctica's
+ice held or grew for decades before it fell, so the page never tells its story decade by decade. The view has its own
+address, so a class can be sent straight to it.
+
+A third view is the reefs. A diver who has swum over one of them asks how it is, and the page answers with the one
+thing a satellite can say: how long the water there has stayed too warm. A map of the day's heat with our reefs on
+it, a sea anemone with a tentacle for each, and a thread for each reef since 1986 that swells in the bad years. It is
+heat and not bleaching, and the page says so; what the corals did is seen under water. Each reef's line leads to its
+page.
+
+Some changes are too slow for a day or a year to show. A fourth view cuts the sea open, from the surface to the floor,
+first around the world along the way of the deep water, then through each ocean, along the Equator, or along any line
+a reader draws. The colour is oxygen, temperature, salt, the change since the 1950s, or the newest month against its
+usual. Under it stand the heat in the sea, its level, its acidity and its oxygen over the years, and the map of where
+there is too little to breathe. Every cut has an address. The four records can be explored: a finger reads one moment
+in all of them, the years shown can be narrowed, and each opens to its finest measurements with a few figures and
+what lies behind them.
+
 ## Why now
 
 The promise that the ocean is alive on this site is kept or broken here. A catalogue and a globe are as true next
@@ -113,6 +135,11 @@ the threat that matters most.
   [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md)); none of it is built.
 - The reading of the terms for the bleaching, storm and sea ice sources; RFC-014 records where each stands.
 - The page with two figures is drawn; with three it is not.
+- UXS-018 is the visual contract of the sea ice view. Its source is shown with the citation the
+  provider asks (RFC-014).
+- UXS-019 is the visual contract of the reefs view.
+- UXS-020 is the visual contract of the view of slow changes. Three of its records name no licence, so each is shown
+  only once its terms are accepted (RFC-014).
 - UXS-005 is the visual contract of Pulse and the event page; RFC-001 covers the daily jobs and RFC-014 the sources.
 
 ## Links
@@ -123,6 +150,8 @@ the threat that matters most.
 
 ## Changelog
 
+- v0.8 · 2026-12-30 · Three views beside the heat, sea ice, reefs and slow changes, with a switch and an address for
+  each. El Niño's year also shows what is under the surface along the Equator.
 - v0.7 · 2026-12-30 · Pulse as redrawn: the map of the day's heatwaves, the display, every year since 1982. Events
   still start in 2020.
 - v0.6 · 2026-12-25 · Pulse looks back to 2020 (D93); heatwaves stay, detected from 2020 against the two baselines, and
