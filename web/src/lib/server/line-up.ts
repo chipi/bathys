@@ -39,8 +39,20 @@ export function boxOf(path: string) {
 	return { left, top, width: right - left, height: bottom - top };
 }
 
+// Tracing an outline builds every part of a model: it is done once for each model read.
+const outlines = new WeakMap<ModelFile, string>();
+
+function outlineOf(model: ModelFile) {
+	let found = outlines.get(model);
+	if (found === undefined) {
+		found = silhouette(model.parts, model.size?.leave_out ?? [], model.size?.turn ?? 0);
+		outlines.set(model, found);
+	}
+	return found;
+}
+
 function craft(model: ModelFile): LineCraft[] {
-	const outline = silhouette(model.parts, model.size?.leave_out ?? [], model.size?.turn ?? 0);
+	const outline = outlineOf(model);
 	if (!outline) return [];
 	const { left, top, width, height } = boxOf(outline);
 	const asset = content().kinds.get('asset')?.get(model.id) as Asset | undefined;
