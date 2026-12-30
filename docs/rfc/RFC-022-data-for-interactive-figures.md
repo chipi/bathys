@@ -1,6 +1,6 @@
 # RFC-022 — Data for interactive figures
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §contracts/route-table · TA §constraints/every-number-has-evidence ·
 > TA §constraints/no-provider-data-in-repo · TA §constraints/hermetic-build  
 > **Related** · PRD-008, ADR-027, RFC-002, RFC-014  
@@ -51,9 +51,12 @@ The `ocean` extension builds a bundle per figure, as it builds day files.
 The command `interactive-build` and routes 28 and 29 (TA §contracts/route-table), with `interactive_build.py` as the one
 home of the areas, the classes of a frame and the claims a figure may make.
 
-- The year chart takes every day held; the time map one day in seven, as its prototype does.
+- The year chart takes every day held, from 2020 as the product `ocean-temperature` holds it
+  ([RFC-023](RFC-023-data-products.md)); the time map one day in seven, as its prototype does.
 - A bundle's evidence is its manifest, every input file with its SHA-256, recorded as a monthly region value's is.
-- The revision is the manifest's digest.
+- The revision is the manifest's digest. The manifest names every input file, the areas and the method version, and
+  a test holds the bytes of a made-up record's bundles to that version
+  ([RFC-023](RFC-023-data-products.md)).
 - `make refresh` runs the builder after the days are loaded, with the claims of each figure's content file.
 - A claim of a figure's words is named to the command with `--claims`, recomputed, and a claim that does not hold stops
   the build.
@@ -86,8 +89,9 @@ down to its heatwaves' drawings, and the day's categories as one grid of the cel
 Heatwaves are found by the site's own method against 1982 to 2011 and the listed areas are read from the database;
 "warmer than usual" is the daily files' anomaly against 1971 to 2000, and the Equator across the Pacific is against
 1982 to 2011. The daily share of each year since 1982 and the ocean's daily temperature take about half an hour to find
-the first time and are then kept in the data directory; a later run finds again only the years that can still change,
-and takes under a minute. On the files held to 25 December 2026 the bundle is 142 KB of numbers before compression and
+the first time and are then kept in the data directory, each year beside a digest of the files it was found from; a
+later run finds again only the years that can still change or whose files have changed, and takes under a minute. The
+Pulse manifest also names the threshold set, the kept years, the evidence of the detection it shows and the events. On the files held to 25 December 2026 the bundle is 142 KB of numbers before compression and
 a 36 KB grid.
 
 In the Pulse bundle no series is cut at the calendar year of the newest day:
@@ -139,5 +143,7 @@ One ADR: how figure data is built, stored, served and refreshed.
 
 ## Changelog
 
+- v0.6 · 2026-12-30 · The manifests name everything read; the kept years are keyed by their files; the year chart
+  and Pulse take the days from 2020 from `ocean-temperature`.
 - v0.5 · 2026-12-30 · The Pulse bundle across a new year; the sentences of the sea year by year name
   whole years; a figure that is not built no longer stops the refresh.

@@ -89,6 +89,8 @@ mode_of() {
     days-load) echo "from stored state: only the days missing or not yet final are fetched" ;;
     series-build) echo "from stored state: only the days whose day file changed, and their months" ;;
     interactive-build) echo "built again from the day files; the Pulse bundle keeps its settled years" ;;
+    marine-heatwaves) echo "from stored state: the shares of a year whose files changed, and the shown day" ;;
+    ocean-temperature) echo "from stored state: only the days whose daily file changed are read" ;;
     argo-index) echo "full: the whole index is downloaded and replaces the floats held" ;;
     sea-ice) echo "the tables and two maps fetched; a day's usual counted once and kept" ;;
     reef-heat) echo "only the days, months and years not yet read at our reefs are fetched" ;;
@@ -264,6 +266,9 @@ print("{key} {value} {unit} on {as_of}, state {state}".format(**f))
     # The bundles of the figures, with what each figure's words claim proved against them.
     content=$(python3 scripts/roots.py content)
     rm -f "$work/figures-refused"
+    # The products the figures and the Pulse page read. One that is not built leaves its readers'
+    # last bundles standing.
+    (job ocean-temperature) || echo ocean-temperature >>"$work/figures-refused"
     for id in el-nino-peru sea-surface-years; do
       claims="$content/interactive/$id.json"
       with=()
@@ -285,6 +290,8 @@ print("{key} {value} {unit} on {as_of}, state {state}".format(**f))
 print("heatwave-detect" in EXTENSION.cli_commands)') || fail "the extension cannot be imported"
     if [ "$has" = True ]; then
       for baseline in 1982-2011 1991-2020; do job heatwave-detect --baseline "$baseline"; done
+      # The product of the detected day, which the Pulse page reads.
+      job marine-heatwaves
     else
       say "heatwave-detect SKIPPED: not a command of this checkout; heatwave events are not updated"
     fi

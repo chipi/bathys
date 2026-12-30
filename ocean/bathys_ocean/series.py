@@ -36,12 +36,12 @@ import numpy as np
 from sqlalchemy import func, select
 from sqlalchemy.engine import Connection
 
-from . import dayfile, oisst, runs
+from . import dayfile, named_areas, oisst, runs
 from .tables import ocean_evidence, ocean_region_value
 
 JOB = "oisst.aggregate"
 REGION = "global-60"
-SOUTH, NORTH = -60.0, 60.0
+SOUTH, NORTH = float(named_areas.BAND.south), float(named_areas.BAND.north)
 # The source's sea mask does not change from day to day, and a day file cannot tell a sea cell
 # with no value from land, so coverage needs the count from outside the file.
 SEA_CELLS = 508_178

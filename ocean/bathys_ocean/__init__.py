@@ -41,6 +41,7 @@ def _cli() -> dict:
     from . import (
         argo,
         climatology,
+        comparison,
         curated,
         datasets,
         dayfile,
@@ -48,11 +49,13 @@ def _cli() -> dict:
         interactive_build,
         jobs,
         load,
+        marine_heatwaves,
         measure,
         obs,
         reef_heat,
         sea_ice,
         series,
+        temperature,
         worker,
     )
 
@@ -63,6 +66,7 @@ def _cli() -> dict:
         "oisst-fetch": CliCommand(parse=jobs.parse, run=jobs.run_cli),
         "jobs-run": CliCommand(parse=worker.parse, run=worker.run_cli),
         "curated-import": CliCommand(parse=curated.parse, run=curated.run_cli),
+        "comparison-record": CliCommand(parse=comparison.parse, run=comparison.run_cli),
         "days-load": CliCommand(parse=load.parse, run=load.run_cli),
         "heatwave-climatology": CliCommand(parse=climatology.parse, run=climatology.run_cli),
         "series-build": CliCommand(parse=series.parse, run=series.run_cli),
@@ -73,6 +77,8 @@ def _cli() -> dict:
         ),
         "sea-ice": CliCommand(parse=sea_ice.parse, run=sea_ice.run_cli),
         "reef-heat": CliCommand(parse=reef_heat.parse, run=reef_heat.run_cli),
+        "ocean-temperature": CliCommand(parse=temperature.parse, run=temperature.run_cli),
+        "marine-heatwaves": CliCommand(parse=marine_heatwaves.parse, run=marine_heatwaves.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
     return obs.observed(commands)
