@@ -148,8 +148,7 @@ export const model = {
 		buildings: {
 			title: 'The buildings',
 			line: 'The houses of the undersea village of 1963, at the same scale as the craft, seen from the sea.',
-			list: 'The buildings, largest first',
-			outline: (name: string) => `Outline of ${name}, seen from the sea`
+			list: 'The buildings, largest first'
 		},
 		ships: {
 			title: 'The ships',
@@ -158,10 +157,17 @@ export const model = {
 		},
 		diver: 'A diver with fins',
 		diverNote: 'For scale: a drawing, taken as 1.8\u00a0m\u00a0(5.9\u00a0ft) tall.',
-		outline: (name: string) => `Outline of ${name}, seen from its right`,
+		outline: (name: string) => `Outline of ${name}, seen from one side`,
 		// A figure and its unit are one word to the eye: no line breaks inside them.
 		metres: (m: number) =>
 			`${m.toLocaleString('en-GB', { maximumFractionDigits: m < 5 ? 2 : m < 100 ? 1 : 0 })}\u00a0m\u00a0(${(m * 3.28084).toLocaleString('en-GB', { maximumFractionDigits: m < 30 ? 1 : 0 })}\u00a0ft)`,
+		// The figure that stands beside the ships, and the book it is drawn after.
+		silver: 'Long John Silver',
+		silverNote:
+			'For scale: a drawing, taken as 1.8\u00a0m\u00a0(5.9\u00a0ft) tall. The parrot is Captain Flint.',
+		silverSource: 'Long John Silver is drawn after Robert Louis Stevenson, Treasure Island, 1883.',
+		// A scale bar is a round length, its feet rounded.
+		bar: (m: number) => `${m}\u00a0m\u00a0(${Math.round(m * 3.28084)}\u00a0ft)`,
 		year: 'Year',
 		reached: 'Reached'
 	},

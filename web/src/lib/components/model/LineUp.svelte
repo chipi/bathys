@@ -11,12 +11,13 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 		label?: string;
 		// A row that must stand at the same scale as this one.
 		beside?: LineCraft[];
-		// How an outline of this row is named.
-		outline?: (name: string) => string;
+		// Who stands beside the row for scale.
+		figure?: { drawing: typeof DIVER; name: string; note: string; alt: string };
 	}
 
-	let { craft, label, beside, outline }: Props = $props();
 	const text = words.lineUp;
+	const diver = { drawing: DIVER, name: text.diver, note: text.diverNote, alt: text.diver };
+	let { craft, label, beside, figure = diver }: Props = $props();
 
 	// The bar is a round length near a quarter of the longest craft.
 	// The room a row asks for: those drawn wider than a column share it; each of the rest, the diver
@@ -35,7 +36,8 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 	const own = $derived(room(craft));
 	const other = $derived(beside?.length ? room(beside) : own);
 	const widest = $derived(Math.max(own.widest, other.widest));
-	const bar = $derived(Math.max(1, Math.round(widest / 4)));
+	// The longest round length within a quarter of the widest drawing.
+	const bar = $derived([1, 2, 5, 10, 20, 50, 100].findLast((m) => m <= widest / 4) ?? 1);
 
 	// Once a picture has arrived, the outline under it is put away: without script the picture
 	// covers it.
@@ -53,10 +55,13 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 >
 	<ul role="list" aria-label={label ?? text.list}>
 		{#each craft as one (one.id)}
-			<li class={[one.width < own.widest / 4 && 'lu-narrow']} style="--w:{one.width}; --h:{one.height}">
+			<li
+				class={[one.width < own.widest / 4 && 'lu-narrow']}
+				style="--w:{one.width}; --h:{one.height}"
+			>
 				<a class="lu-craft" href={one.href} aria-label="{text.model}: {one.name}">
 					<span class="lu-shape">
-						<svg viewBox={one.viewBox} role="img" aria-label={(outline ?? text.outline)(one.name)}>
+						<svg viewBox={one.viewBox} role="img" aria-label={text.outline(one.name)}>
 							<path d={one.outline} fill-rule="evenodd" />
 						</svg>
 						{#if one.picture}
@@ -102,23 +107,23 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 				</div>
 			</li>
 		{/each}
-		<li class="lu-narrow" style="--w:{DIVER.width}; --h:{DIVER.height}">
+		<li class="lu-narrow" style="--w:{figure.drawing.width}; --h:{figure.drawing.height}">
 			<div class="lu-craft">
 				<span class="lu-shape">
-					<svg viewBox={DIVER.viewBox} role="img" aria-label={text.diver}>
-						<path d={DIVER.path} />
+					<svg viewBox={figure.drawing.viewBox} role="img" aria-label={figure.alt}>
+						<path d={figure.drawing.path} />
 					</svg>
 				</span>
 			</div>
 			<div class="lu-words">
-				<h2>{text.diver}</h2>
-				<p>{text.diverNote}</p>
+				<h2>{figure.name}</h2>
+				<p>{figure.note}</p>
 			</div>
 		</li>
 	</ul>
 	<p class="lu-scale" style="--bar:{bar}">
 		<span class="lu-bar" aria-hidden="true"></span>
-		<span>{text.scale}: {text.metres(bar)}</span>
+		<span>{text.scale}: {text.bar(bar)}</span>
 	</p>
 </div>
 
