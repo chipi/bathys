@@ -22,6 +22,7 @@ whoever holds it draws the same upright line through every chart of the same yea
 		stroke = colour,
 		more = [],
 		band = null,
+		inset = 0,
 		onread
 	}: {
 		points: Point[];
@@ -50,6 +51,8 @@ whoever holds it draws the same upright line through every chart of the same yea
 		more?: { points: Point[]; colour: string; width?: number; dash?: string }[];
 		// A filled room between two lines, as an error estimate is.
 		band?: { top: Point[]; foot: Point[]; colour: string } | null;
+		// Room at the start for the numbers of the ticks, which otherwise stand on the line.
+		inset?: number;
 		onread: (t: number | null) => void;
 	} = $props();
 
@@ -57,7 +60,7 @@ whoever holds it draws the same upright line through every chart of the same yea
 	let width = $state(1160);
 	const PAD = 6;
 	const x = $derived(
-		(t: number) => PAD + ((t - span[0]) / (span[1] - span[0])) * (width - 2 * PAD)
+		(t: number) => inset + PAD + ((t - span[0]) / (span[1] - span[0])) * (width - 2 * PAD - inset)
 	);
 	const y = $derived(
 		(v: number) => 8 + ((domain[1] - v) / (domain[1] - domain[0] || 1)) * (height - 16)
@@ -77,7 +80,7 @@ whoever holds it draws the same upright line through every chart of the same yea
 
 	function point(event: PointerEvent) {
 		const box = (event.currentTarget as Element).getBoundingClientRect();
-		const q = (event.clientX - box.left - PAD) / (box.width - 2 * PAD);
+		const q = (event.clientX - box.left - PAD - inset) / (box.width - 2 * PAD - inset);
 		onread(span[0] + Math.max(0, Math.min(1, q)) * (span[1] - span[0]));
 	}
 	// A finger that is lifted gives the newest values back; a mouse does when it leaves.
