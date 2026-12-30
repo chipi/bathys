@@ -1162,6 +1162,9 @@
                 "text": {
                   "$ref": "bathys:common#/$defs/text"
                 },
+                "otherwise": {
+                  "$ref": "bathys:common#/$defs/text"
+                },
                 "claim": {
                   "$ref": "bathys:interactive#/$defs/claim"
                 }
@@ -1364,7 +1367,7 @@
       "properties": {
         "kind": {
           "enum": [
-            "warmest-years-are-last",
+            "warmest-years",
             "warmest-two-level",
             "latest-mostly-above",
             "highest-to-date"
@@ -1388,7 +1391,10 @@
           "items": {
             "type": "integer"
           },
-          "minItems": 2
+          "minItems": 1
+        },
+        "year": {
+          "type": "integer"
         },
         "base": {
           "type": "array",

@@ -1227,9 +1227,12 @@ does (ADR-018). Nor does a rule read whether the quoted words support the senten
 
 **The sea year by year** (`years`) lists its `seas`, each with its axis and its `says`: every sentence with the
 `claim` that `interactive-build` proves from the series. The content check holds that a claim is of its own sea and
-that a sentence says no figure but a year or a date. A sentence writes `{to}` where it runs to the last day held,
-which the page fills from the values, and from the file's `to`, the day of the still, without them. The values come from route 28 when the page is open; the page
-without them shows the still and the sentences. The web build's data limit does not count them.
+that a sentence says no figure but a year or a date. A sentence writes `{years}` or `{year}` where it names years,
+which the bundle holds under `named`; its claim states what stands there on the file's `to`, the day of the still,
+for a page without the values, and the build holds that to the series too. `otherwise` is the sentence for one year
+that stands alone. The content check holds that each naming sentence leaves its place and states its years. A
+sentence writes `{to}` where it runs to the last day held. The values come from route 28 when the page is open; the
+page without them shows the still and the sentences. The web build's data limit does not count them.
 
 **A map played week by week** (`map`) names its `under` and `over` pictures, its `place-names`, the `boxed` stretch
 of coast and its `editions`, each a run of years with its `tab`, `heading` and `says`. A sentence may carry a `claim`
@@ -2158,7 +2161,7 @@ RFC row here.
 
 ## Changelog
 
-- v0.89 · 2026-12-30 · `map`: RFC-022 v0.5.
+- v0.89 · 2026-12-30 · The sea year by year: its sentences name whole years from the bundle. `map`: RFC-022 v0.5.
 - v0.88 · 2026-12-30 · ADR-029: V1 holds four craft models, Alvin the fourth; `map` ADR-029.
 - v0.87 · 2026-12-30 · §contracts/open-points: V1 detects heatwaves from 2016 and shows them from 2020. `map`:
   RFC-014 v0.18 and RFC-016 v0.14.

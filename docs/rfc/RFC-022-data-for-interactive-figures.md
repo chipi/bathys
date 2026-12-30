@@ -71,6 +71,13 @@ The Pulse bundle is written only where it agrees with what the site publishes: i
 heatwaves and of the published share, and its share is that share. Where detection has not run, or has failed, since
 the newest days were loaded, the run fails with a line that says so and the bundle before it stands.
 
+**The sentences of the sea year by year** speak of whole years, a year being whole when every day of it is held, 31
+December included. The warmest years and the years level at the head are ranked among whole years alone. A sentence
+about one year takes the running one once it holds 30 days, and the newest whole one before. The build names these
+years in the bundle and the page writes them into the sentence; the check works them out again from the series,
+apart from the code that names them, and refuses a difference. So a year joins the warmest, or changes what is level,
+with the day of its 31 December, and no sentence compares a part year with whole ones.
+
 A figure that is not built, a refused claim among the reasons, keeps its last bundle. `make refresh` goes on through
 the heatwaves and the Pulse bundle and fails at its end, naming the figure.
 
@@ -132,4 +139,5 @@ One ADR: how figure data is built, stored, served and refreshed.
 
 ## Changelog
 
-- v0.5 · 2026-12-30 · The Pulse bundle across a new year; a figure that is not built no longer stops the refresh.
+- v0.5 · 2026-12-30 · The Pulse bundle across a new year; the sentences of the sea year by year name
+  whole years; a figure that is not built no longer stops the refresh.

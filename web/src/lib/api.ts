@@ -522,6 +522,8 @@ export interface FigureSeries {
 		dates: string[];
 		series: Record<string, (number | null)[]>;
 		preliminary: string[];
+		// What the sentences of a chart of the years name, worked out by the bundle's build.
+		named?: { series: string; kind: string; years?: number[]; year?: number }[];
 		// A figure with a map: its box, its grid and each year's frames by their days.
 		map?: {
 			west: number;
