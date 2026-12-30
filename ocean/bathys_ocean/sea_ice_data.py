@@ -150,6 +150,12 @@ def map_fields(today: np.ndarray, share: np.ndarray, shelves: bool) -> list[np.n
     ]
 
 
+def beyond_usual(share: np.ndarray, today: np.ndarray, areas: np.ndarray) -> float:
+    """The area of today's ice where there is usually none, which the page's orange does not
+    take from what is missing."""
+    return float(areas[icy(today) & ~(share >= 0.5)].sum())
+
+
 def read_daily(text: str) -> dict[date, float]:
     """The provider's daily extent table, millions of km2."""
     out = {}
@@ -258,11 +264,11 @@ def leap_doy(day: date) -> int:
 
 def same_day(daily: dict[date, float], year: int, month: int, day: int) -> float | None:
     """A year's value on a calendar day; before mid 1987, when the satellite gave one day in two,
-    the mean of the days on each side."""
+    the mean of the days on each side. A year without a 29 February gives its 28th."""
     try:
         at = date(year, month, day)
     except ValueError:
-        return None
+        at = date(year, month, day - 1)
     if at in daily:
         return daily[at]
     sides = [daily.get(at - timedelta(days=1)), daily.get(at + timedelta(days=1))]
@@ -274,10 +280,7 @@ def usual_values(daily: dict[date, float], month: int, day: int) -> list[float]:
     provider fills it. By the date and not by the day's number in its year, which the provider's
     own climatology file counts: that is a day behind in leap years, and the rank, the map and
     the seas all go by the date."""
-    dates = [(2, 28), (3, 1)] if (month, day) == (2, 29) else [(month, day)]
-    held = [
-        same_day(daily, year, m, d) for year in range(BASE_FIRST, BASE_LAST + 1) for m, d in dates
-    ]
+    held = [same_day(daily, year, month, day) for year in range(BASE_FIRST, BASE_LAST + 1)]
     return [value for value in held if value is not None]
 
 
@@ -385,24 +388,31 @@ def usual_line(daily: dict[date, float], step: int = 3) -> list[list]:
 
 
 def sea_year(table: dict[int, list], last: date) -> dict:
-    """One sea through the newest year beside its usual, every second day and the last. The
-    workbook's rows are the calendar days of a leap year, its values 5-day trailing means."""
-    year = last.year
-    end = leap_doy(last) - 1
+    """One sea over the twelve months to ``last`` beside its usual, every second day and the
+    last, each counted from the first. The workbook's rows are the calendar days of a leap year,
+    its values 5-day trailing means."""
     base = [y for y in table if BASE_FIRST <= y <= BASE_LAST]
     usual = []
-    for row in range(len(table[year])):
+    for row in range(len(table[last.year])):
         held = [table[y][row] for y in base if table[y][row] is not None]
         usual.append(float(np.mean(held)) if held else None)
-    now = table[year]
-    if end >= len(now) or now[end] is None or usual[end] is None:
+    first = last - timedelta(days=364)
+
+    def held_on(offset: int) -> tuple[float | None, float | None]:
+        day = first + timedelta(days=offset)
+        row = leap_doy(day) - 1
+        values = table.get(day.year, [])
+        return (values[row] if row < len(values) else None), usual[row]
+
+    if None in held_on(364):
         raise ValueError(f"a sea holds no value for {last}")
-    rows = sorted(set(range(0, end + 1, 2)) | {end})
-    rows = [r for r in rows if now[r] is not None and usual[r] is not None]
+    drawn = [(offset, *held_on(offset)) for offset in sorted(set(range(0, 365, 2)) | {364})]
+    drawn = [row for row in drawn if None not in row]
     return {
-        "days": [r + 1 for r in rows],
-        "now": [round(now[r], 3) for r in rows],
-        "usual": [round(usual[r], 3) for r in rows],
+        "first": first.isoformat(),
+        "days": [offset for offset, _, _ in drawn],
+        "now": [round(now, 3) for _, now, _ in drawn],
+        "usual": [round(of_day, 3) for _, _, of_day in drawn],
         "largest-usual": round(max(v for v in usual if v is not None), 3),
     }
 

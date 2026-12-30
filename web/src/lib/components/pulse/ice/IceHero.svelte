@@ -6,7 +6,16 @@ furthest from their usual named where they are, and the display. -->
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
 	import { longDay, shortDay } from '../front/front.ts';
 	import IceDisplay from './IceDisplay.svelte';
-	import { calledOut, headline, POLES, seaWords, type IceData, type Pole } from './ice.ts';
+	import {
+		calledOut,
+		headline,
+		POLES,
+		seaWords,
+		shareOfUsual,
+		type IceData,
+		type Pole
+	} from './ice.ts';
+	import { labelWidth, placeLabels, type Box } from './labels.ts';
 	import { FRAME, paintIce, place } from './paint.ts';
 
 	let {
@@ -40,68 +49,105 @@ furthest from their usual named where they are, and the display. -->
 		barents: { at: [1255, -205], label: [745, 420] },
 		kara: { at: [1486, 693], label: [745, 200] },
 		hudson: { at: [-2288, -2747], label: [60, 588] },
-		baffin: { at: [-677, -2075], label: [760, 610] },
+		baffin: { at: [-677, -2075], label: [745, 525] },
 		bellingshausen: { at: [-2117, -914], label: [60, 400] },
 		weddell: { at: [-1148, 2316], label: [740, 52] }
 	};
-	const callouts = $derived(
-		data
-			? calledOut(data.poles[pole]).map(({ key, share }) => {
-					const { at, label } = ANCHORS[key];
-					const [x, y] = place(pole, ...at);
-					const [tx, ty] = label;
-					return { key, share, x, y, tx, ty };
-				})
-			: []
-	);
+	// The map's own width, and what lies over it, which the names keep clear of.
+	let width = $state(0);
+	let say = $state<HTMLElement>();
+	let frame = $state<HTMLElement>();
+	let key = $state<HTMLElement>();
+	let hud = $state<HTMLElement>();
+	let sizes = $state({ say: 0, key: 0, hud: 0 });
+	let taken = $state.raw<Box[]>([]);
+	$effect(() => {
+		// Read again when any of them, or the map, changes size.
+		if (!width || !frame || !(sizes.say + sizes.key + sizes.hud)) return;
+		const top = frame.offsetTop;
+		taken = [say, key, hud].flatMap((one) =>
+			one
+				? [
+						{
+							x: one.offsetLeft,
+							y: one.offsetTop - top,
+							r: one.offsetLeft + one.offsetWidth,
+							b: one.offsetTop - top + one.offsetHeight
+						}
+					]
+				: []
+		);
+	});
+
+	// The layers keep the frame's shape: wider than 1440 they grow, narrower they shift.
+	const callouts = $derived.by(() => {
+		if (!data || !width) return [];
+		const scale = Math.max(width, FRAME.width) / FRAME.width;
+		const shift = Math.min(0, (width - FRAME.width) * 0.4);
+		const seen = ([x, y]: [number, number]): [number, number] => [x * scale + shift, y * scale];
+		return placeLabels(
+			{ width, height: FRAME.height },
+			taken,
+			calledOut(data.poles[pole]).map(({ key, share }) => ({
+				key,
+				at: seen(place(pole, ...ANCHORS[key].at)),
+				label: seen(ANCHORS[key].label),
+				width: labelWidth(words.seas[key].name, seaWords(key, share))
+			}))
+		).map((one) => ({ ...one, share: shareOfUsual(data.poles[pole].seas[one.key])! }));
+	});
 	const mask = $derived(pictures[pole].sea ? `url("${encodeURI(pictures[pole].sea)}")` : null);
 	const chosen = (p: Pole) => (p === 'N' ? '/pulse/ice' : '/pulse/ice?pole=antarctic');
 </script>
 
 <section class="pi-hero" aria-labelledby="pi-head">
-	<div class="say">
+	<div class="say" bind:this={say} bind:offsetHeight={sizes.say}>
 		<ViewSwitch current="ice" />
-		<h1 id="pi-head">{said}</h1>
+		<h1 id="pi-head" aria-live="polite">{said}</h1>
 	</div>
-	<div class="frame">
+	<div class="frame" bind:this={frame} bind:clientWidth={width}>
 		<div class={['layers', pole]}>
+			<!-- The relief's address is the page's own, so it stands before the day's data come. -->
+			{#if pictures[pole].relief}
+				{#key pole}<img
+						{...imageAttrs(pictures[pole].relief, '(max-width: 899px) 240vw, 100vw', true)}
+						src={pictures[pole].relief}
+						alt=""
+					/>{/key}
+			{/if}
 			{#if data && grid}
-				{#if pictures[pole].relief}
-					{#key pole}<img
-							{...imageAttrs(pictures[pole].relief, '(max-width: 899px) 240vw, 100vw', true)}
-							src={pictures[pole].relief}
-							alt=""
-						/>{/key}
-				{/if}
 				<canvas bind:this={canvas} width={FRAME.width} height={FRAME.height} style:mask-image={mask}
 				></canvas>
-				<svg
-					viewBox="0 0 {FRAME.width} {FRAME.height}"
-					role="img"
-					aria-label={words.map.alt(
-						words.poles[pole],
-						longDay(data.shown),
-						data.poles[pole].extent.toFixed(2)
-					)}
-				>
-					{#each callouts as { key, share, x, y, tx, ty } (key)}
-						<g class="callout">
-							<path d="M{x} {y}L{tx > x ? tx - 10 : tx + 178} {ty - 5}H{tx > x ? tx + 168 : tx}" />
-							<circle cx={x} cy={y} r="3.4" />
-							<text class="ca" x={tx} y={ty - 13}>{words.seas[key].name}</text>
-							<text class="cb" x={tx} y={ty + 13}>{seaWords(key, share)}</text>
-						</g>
-					{/each}
-				</svg>
 			{/if}
 		</div>
+		{#if data && grid}
+			<svg
+				class="names"
+				role="img"
+				aria-label={words.map.alt(
+					words.poles[pole],
+					longDay(data.shown),
+					data.poles[pole].extent.toFixed(2),
+					data.poles[pole].usual.toFixed(2)
+				)}
+			>
+				{#each callouts as { key, share, at: [x, y], label: [tx, ty], width: w } (key)}
+					<g class="callout">
+						<path d="M{x} {y}L{tx > x ? tx - 10 : tx + w} {ty - 5}H{tx > x ? tx + w - 10 : tx}" />
+						<circle cx={x} cy={y} r="3.4" />
+						<text class="ca" x={tx} y={ty - 13}>{words.seas[key].name}</text>
+						<text class="cb" x={tx} y={ty + 13}>{seaWords(key, share)}</text>
+					</g>
+				{/each}
+			</svg>
+		{/if}
 	</div>
-	<div class="foot">
+	<div class="foot" bind:this={key} bind:offsetHeight={sizes.key}>
 		<nav aria-label={words.map.names}>
 			{#each POLES as one (one)}
 				<a
 					href={chosen(one)}
-					data-sveltekit-noscroll
+					data-sveltekit-reset="false"
 					data-sveltekit-replacestate
 					aria-current={one === pole ? 'true' : undefined}>{words.poles[one]}</a
 				>
@@ -111,7 +157,7 @@ furthest from their usual named where they are, and the display. -->
 		<span><i class="orange"></i>{words.map.missing}</span>
 	</div>
 	<p class="state" role="status">{failed ? words.failed : ''}</p>
-	<div class={['hud', { waiting: !data && !failed }]}>
+	<div class={['hud', { waiting: !data && !failed }]} bind:this={hud} bind:offsetHeight={sizes.hud}>
 		{#if data}<IceDisplay {data} {pole} />{/if}
 	</div>
 </section>
@@ -171,8 +217,12 @@ furthest from their usual named where they are, and the display. -->
 			0 0 22px #06131f,
 			0 0 6px #06131f;
 	}
-	svg {
+	.names {
+		position: absolute;
 		z-index: 1;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
 	}
 	.hud {
 		position: absolute;
@@ -204,6 +254,8 @@ furthest from their usual named where they are, and the display. -->
 		display: flex;
 		align-items: center;
 		min-block-size: 44px;
+		justify-content: center;
+		min-inline-size: 44px;
 		border-block-end: 2px solid transparent;
 		color: #c4d5dc;
 		font-size: 1rem;
@@ -212,6 +264,9 @@ furthest from their usual named where they are, and the display. -->
 	.foot a[aria-current] {
 		color: #fff;
 		border-block-end-color: var(--accent);
+	}
+	.foot a:hover {
+		color: var(--accent);
 	}
 	.foot a:focus-visible {
 		outline: 2px solid var(--accent);
@@ -255,13 +310,32 @@ furthest from their usual named where they are, and the display. -->
 	.callout circle {
 		fill: #fff;
 	}
-	@media (max-width: 899px) {
-		.say {
+	/* In rem, so that large text on a wide screen flows as a narrow page does. */
+	@container pi (max-width: 56.24rem) {
+		.say,
+		.foot,
+		.hud {
 			position: static;
+			inline-size: auto;
+		}
+		.say {
 			padding-inline: var(--pf-edge);
 		}
 		h1 {
 			margin-block: 8px 12px;
+		}
+		.frame::before {
+			display: none;
+		}
+		.foot {
+			margin: 8px var(--pf-edge) 0;
+		}
+		.hud {
+			margin: 12px var(--pf-edge) 0;
+		}
+	}
+	@media (max-width: 899px) {
+		h1 {
 			font-size: 2rem;
 			max-inline-size: 16ch;
 		}
@@ -274,20 +348,8 @@ furthest from their usual named where they are, and the display. -->
 			inline-size: 240%;
 			margin-inline-start: -46%;
 		}
-		.frame::before,
 		.callout {
 			display: none;
-		}
-		.foot,
-		.hud {
-			position: static;
-			inline-size: auto;
-		}
-		.foot {
-			margin: 8px var(--pf-edge) 0;
-		}
-		.hud {
-			margin: 12px var(--pf-edge) 0;
 		}
 		@media (scripting: enabled) {
 			.hud.waiting {

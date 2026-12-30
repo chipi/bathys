@@ -7,14 +7,32 @@ for that day. -->
 	import { linePath } from './draw.ts';
 	import { anyMissing, POLES, shareOfUsual, type IceData, type SeaYear } from './ice.ts';
 
-	let { data, evidence, now }: { data: IceData; evidence: EvidenceRecord | null; now: number } =
-		$props();
+	let {
+		data,
+		evidence,
+		now,
+		onward = []
+	}: {
+		data: IceData;
+		evidence: EvidenceRecord | null;
+		now: number;
+		onward?: { kind: 'article' | 'story'; href: string; title: string }[];
+	} = $props();
 
 	let width = $state(1160);
-	const RH = 104;
-	const year = $derived(Number(data.shown.slice(0, 4)));
+	const narrow = $derived(width <= 600);
+	const RH = $derived(narrow ? 120 : 104);
 	const seas = $derived(POLES.flatMap((pole) => Object.entries(data.poles[pole].seas)));
-	const x = $derived((day: number) => ((day - 1) / 365) * width);
+	const x = $derived((day: number) => (day / 364) * width);
+	// The months that begin within the twelve drawn, each at its place.
+	const months = $derived.by(() => {
+		const first = Date.parse(seas[0][1].first);
+		const at = new Date(first);
+		return Array.from({ length: 12 }, (_, i) => {
+			const begins = Date.UTC(at.getUTCFullYear(), at.getUTCMonth() + i + 1, 1);
+			return { of: new Date(begins).getUTCMonth(), day: (begins - first) / 86_400_000 };
+		}).filter((one) => one.day <= 364);
+	});
 
 	const areas = $derived((sea: SeaYear, k: number) => {
 		const floor = (k + 1) * RH;
@@ -27,7 +45,7 @@ for that day. -->
 			y(Math.max(sea.now[i], sea.usual[i]))
 		]);
 		const close = (points: [number, number][]) =>
-			`M${x(1)} ${floor}L${linePath(points).slice(1)}L${points.at(-1)![0]} ${floor}Z`;
+			`M${x(sea.days[0])} ${floor}L${linePath(points).slice(1)}L${points.at(-1)![0]} ${floor}Z`;
 		return { floor, either: close(either), held: close(held), usual: linePath(usual) };
 	});
 	const rows = $derived(seas.map(([key, sea], k) => ({ key, sea, drawn: areas(sea, k) })));
@@ -40,7 +58,7 @@ for that day. -->
 
 <section class="pi-wrap" aria-labelledby="pi-where-h">
 	<h2 id="pi-where-h">{anyMissing(data) ? words.where.title : words.where.titlePlain}</h2>
-	<p class="lead">{words.where.lead(year, shortDay(data.shown))}</p>
+	<p class="lead">{words.where.lead(longDay(data.shown), shortDay(data.shown))}</p>
 	<div bind:clientWidth={width}>
 		<svg {width} {height} aria-hidden="true">
 			<defs>
@@ -49,10 +67,11 @@ for that day. -->
 					<stop offset="1" stop-color="#a9c9d9" />
 				</linearGradient>
 			</defs>
-			{#each Array.from({ length: 12 }, (_, i) => i) as i (i)}
-				<path class="month" d="M{(i * 30.5 * width) / 365} 0V{height - 24}" />
-				{#if width > 600 || i % 3 === 0}
-					<text class="tk" x={(i * 30.5 * width) / 365 + 2} y={height - 4}>{month(i)}</text>
+			{#each months as one, i (one.of)}
+				<path class="month" d="M{x(one.day)} 0V{height - 24}" />
+				<!-- A name with no room before the edge is left out. -->
+				{#if (width > 600 || i % 3 === 0) && x(one.day) < width - 28}
+					<text class="tk" x={x(one.day) + 2} y={height - 4}>{month(one.of)}</text>
 				{/if}
 			{/each}
 			{#each rows as { key, sea, drawn } (key)}
@@ -60,18 +79,21 @@ for that day. -->
 				<path d={drawn.held} fill="url(#pi-ice)" />
 				<path class="usual" d={drawn.usual} />
 				<path class="floor" d="M0 {drawn.floor}H{width}" />
-				<text class="name" x="0" y={drawn.floor - 76}>
-					{words.seas[key].name}{#if width > 600}<tspan class="tk" dx="10"
+				<text class="name" x="0" y={drawn.floor - (narrow ? 92 : 76)}>
+					{words.seas[key].name}{#if !narrow}<tspan class="tk" dx="10"
 							>{words.seas[key].where}</tspan
 						>{/if}
 				</text>
-				<text class="share" x={width} y={drawn.floor - 76}>{percent(sea)}</text>
+				{#if narrow && words.seas[key].where}
+					<text class="tk" x="0" y={drawn.floor - 76}>{words.seas[key].where}</text>
+				{/if}
+				<text class="share" x={width} y={drawn.floor - (narrow ? 92 : 76)}>{percent(sea)}</text>
 			{/each}
 		</svg>
 	</div>
 	<div class="vh">
 		<table>
-			<caption>{words.where.lead(year, shortDay(data.shown))}</caption>
+			<caption>{words.where.lead(longDay(data.shown), shortDay(data.shown))}</caption>
 			<thead>
 				<tr><th></th><th>{words.where.now}</th><th>{words.where.usual}</th></tr>
 			</thead>
@@ -86,6 +108,13 @@ for that day. -->
 			</tbody>
 		</table>
 	</div>
+	{#if onward.length}
+		<p class="onward">
+			{#each onward as link (link.href)}
+				<a href={link.href}>{words.onward[link.kind]}: {link.title} →</a>
+			{/each}
+		</p>
+	{/if}
 	<p class="source">
 		{words.where.foot(...data.baseline)}
 		{#if now > 0 && late(data.shown, now)}{words.where.late(longDay(data.shown))}{/if}
@@ -156,7 +185,25 @@ for that day. -->
 	.source + .source {
 		margin-block-start: 6px;
 	}
+	/* 44px to press, the line standing where it did. */
 	.source a {
+		display: inline-block;
+		margin-block: -13px;
+		padding-block: 13px;
 		color: inherit;
+	}
+	.source a:hover {
+		color: var(--accent);
+	}
+	.onward {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 28px;
+		margin: 14px 0 0;
+	}
+	.onward a {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
 	}
 </style>

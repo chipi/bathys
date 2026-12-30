@@ -24,6 +24,7 @@ const rank = (least: number, most: number, tied = false): Rank => ({
 const pole = (share: number, held = rank(10, 38), history = {}): PoleData => ({
 	extent: 10 * share,
 	usual: 10,
+	beyond: 0,
 	rank: held,
 	history: { falling: false, 'under-since': null, 'under-years': 0, ...history },
 	minima: [],
@@ -129,6 +130,7 @@ describe('the heading over the years', () => {
 });
 
 const sea = (now: number, usual: number): SeaYear => ({
+	first: '2026-01-01',
 	days: [1],
 	now: [now],
 	usual: [usual],

@@ -4,7 +4,7 @@ least ice on this day. -->
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
 	import { longDay, month } from '../front/front.ts';
 	import { linePath } from './draw.ts';
-	import { yearsTitle, type IceData, type Pole } from './ice.ts';
+	import { keepsYearBefore, yearsTitle, type IceData, type Pole } from './ice.ts';
 
 	let { data, pole }: { data: IceData; pole: Pole } = $props();
 
@@ -13,6 +13,8 @@ least ice on this day. -->
 	const shown = $derived(data.poles[pole]);
 	const newest = $derived(data.shown.slice(0, 4));
 	const years = $derived(Object.keys(shown.years.lines).sort());
+	const early = $derived(keepsYearBefore(data.shown));
+	const before = $derived(early ? String(Number(newest) - 1) : null);
 	const span = $derived.by(() => {
 		const all = Object.values(shown.years.lines)
 			.flat()
@@ -37,10 +39,10 @@ least ice on this day. -->
 		const k = (Number(year) - first) / Math.max(1, Number(newest) - 1 - first);
 		return `hsl(${200 + k * 8} ${28 + k * 44}% ${86 - k * 46}%)`;
 	});
-	// The newest year's name under its line, well into what is drawn of it.
-	const named = $derived.by(() => {
-		const i = Math.floor((shown.years.lines[newest].length - 1) * 0.72);
-		const v = shown.years.lines[newest][i] ?? end[1];
+	// A year's name under its line, well into what is drawn of it.
+	const under = $derived((year: string) => {
+		const i = Math.floor((shown.years.lines[year].length - 1) * 0.72);
+		const v = shown.years.lines[year][i] ?? end[1];
 		return { x: x(shown.years.days[i] ?? end[0]), y: y(v) + 30 };
 	});
 </script>
@@ -51,18 +53,31 @@ least ice on this day. -->
 			{width}
 			height={H}
 			role="img"
-			aria-label={words.years.alt(words.poles[pole], years[0], newest)}
+			aria-label="{words.years.alt(words.poles[pole], years[0], newest)} {words.shows(
+				words.poles[pole],
+				longDay(data.shown),
+				shown.extent.toFixed(2),
+				shown.usual.toFixed(2)
+			)}"
 		>
-			{#each years.filter((year) => year !== newest) as year (year)}
+			{#each years.filter((year) => year !== newest && year !== before) as year (year)}
 				<path class="year" d={linePath(points(year))} style:stroke={shade(year)} />
 			{/each}
 			{#each [5, 10, 15].filter((v) => v > span[0] && v < span[1]) as v (v)}
 				<path class="level" d="M{width - 62} {y(v)}H{width}" />
-				<text class="tk end" x={width - 8} y={y(v) - 6}>{words.years.extent(String(v))}</text>
+				<text class="tk end halo" x={width - 8} y={y(v) - 6}>{words.years.extent(String(v))}</text>
 			{/each}
+			{#if before}
+				<path class="before" d={linePath(points(before))} />
+				<text class="name was" x={under(before).x} y={under(before).y}>{before}</text>
+			{/if}
 			<path class="now" d={linePath(points(newest))} />
-			<circle cx={x(end[0]) - 4} cy={y(end[1])} r="6" />
-			<text class="name" x={named.x} y={named.y}>{newest}</text>
+			<circle cx={x(end[0]) - (early ? 0 : 4)} cy={y(end[1])} r="6" />
+			{#if early}
+				<text class="name new" x={x(end[0]) + 10} y={y(end[1]) - 10}>{newest}</text>
+			{:else}
+				<text class="name" x={under(newest).x} y={under(newest).y}>{newest}</text>
+			{/if}
 			{#each [0, 2, 4, 6, 8, 10] as m (m)}
 				<text class="tk" x={x(m * 30.5 + 2) + 10} y={H - 12}>{month(m)}</text>
 			{/each}
@@ -113,6 +128,15 @@ least ice on this day. -->
 		stroke: #f2b84b;
 		stroke-width: 3.4;
 	}
+	.before {
+		fill: none;
+		stroke: #f2b84b;
+		stroke-width: 2.2;
+		opacity: 0.6;
+	}
+	.was {
+		opacity: 0.75;
+	}
 	circle,
 	.name {
 		fill: #f2b84b;
@@ -121,9 +145,17 @@ least ice on this day. -->
 		font-size: 18px;
 		text-anchor: middle;
 	}
+	.new {
+		text-anchor: start;
+	}
 	.tk {
 		fill: #b9ced8;
 		font-size: 11.5px;
+	}
+	.halo {
+		paint-order: stroke;
+		stroke: #06111c;
+		stroke-width: 3.5px;
 	}
 	.end {
 		text-anchor: end;
@@ -208,7 +240,7 @@ least ice on this day. -->
 	.am {
 		color: #f2b84b;
 	}
-	@media (max-width: 899px) {
+	@container pi (max-width: 56.24rem) {
 		aside {
 			position: static;
 			inline-size: auto;

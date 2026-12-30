@@ -157,7 +157,6 @@ def test_a_day_before_the_satellite_went_daily_is_the_mean_of_its_neighbours():
     assert data.same_day(held, 1980, 3, 10) == 2.0
     assert data.same_day(held, 1981, 3, 10) == 5.0
     assert data.same_day(held, 1981, 3, 12) is None
-    assert data.same_day(held, 1981, 2, 29) is None
 
 
 def test_the_rank_says_where_the_day_stands_and_whether_it_is_tied():
@@ -262,7 +261,8 @@ def test_the_first_day_of_a_year_is_a_year_of_one_day(tmp_path):
     bundle, _ = sea_ice.build(tmp_path, built.bundles_dir(tmp_path), Provider(last=first))
     north = json.loads((bundle.folder / "data.json").read_bytes())["poles"]["N"]
     assert north["years"]["end"][0] == 1
-    assert north["seas"]["barents"]["days"] == [1]
+    # The seas run over the twelve months to the day, not over a year of one day.
+    assert north["seas"]["barents"]["first"] == "2025-01-02"
     assert [year for year, _ in north["minima"]][-1] == 2025
 
 
@@ -317,3 +317,36 @@ def test_a_date_whose_maps_cannot_be_fetched_leaves_the_day_before_standing(tmp_
     with pytest.raises(sea_ice.CheckFailed, match="only 0 maps of 0311"):
         sea_ice.build(tmp_path, out, NoBaseline(last=DAY + timedelta(days=1)))
     assert sea_ice.published_day(out) == DAY
+
+
+@pytest.mark.parametrize(
+    "day", [date(2026, 1, 1), date(2026, 1, 2), date(2026, 1, 31), date(2026, 3, 1)]
+)
+def test_a_sea_is_drawn_over_the_twelve_months_to_the_day(day):
+    table = {
+        year: [float(year - 1978)] * 366 if year < 2026 else [None] * 366
+        for year in range(1979, 2027)
+    }
+    for row in range(data.leap_doy(day)):
+        table[2026][row] = 9.0
+    sea = data.sea_year(table, day)
+    assert date.fromisoformat(sea["first"]) == day - timedelta(days=364)
+    assert sea["days"][0] == 0 and sea["days"][-1] == 364
+    assert len(sea["days"]) > 180
+    # The newest year's values stand at the end, those of the year before ahead of them.
+    assert sea["now"][-1] == 9.0 and sea["now"][0] == 47.0
+
+
+def test_a_29_february_is_ranked_with_28_february_of_the_years_without_one():
+    held = {date(2027, 2, 28): 1.0, date(2028, 2, 29): 2.0}
+    assert data.rank_of(held, date(2028, 2, 29))["from-least"] == 2
+    assert data.same_day(held, 2027, 2, 29) == 1.0
+
+
+def test_ice_where_there_is_usually_none_is_counted_apart():
+    grid = data.GRIDS["N"]
+    areas = data.cell_areas(grid)
+    today, usual = disc("N", 1500), disc("N", 1400) / 1000
+    beyond = data.beyond_usual(usual, today, areas)
+    assert beyond == pytest.approx(extent("N", 1500) - extent("N", 1400))
+    assert data.beyond_usual(disc("N", 1600) / 1000, today, areas) == 0

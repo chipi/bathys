@@ -65,15 +65,20 @@ Pulse, sea ice, 900px and up
 | Region | Rule |
 |---|---|
 | Switch | The built views of Pulse as words with an amber rule under the chosen one, above the headline, on the content edge. A view that is not built is not named. Heat carries the same switch. |
-| Map | 680px high, the sea floor and land seen from above the pole, fading away from it. The sea's two largest departures from usual, by area, are named where they are. |
+| Map | 680px high, the sea floor and land seen from above the pole, fading away from it. Of the six seas, the two furthest from their usual, by area, are named where they are; a name keeps inside the frame and clear of the headline, the display and the key, and is left out where there is no such room. |
 | Headline | Worked out (below), over a soft dark ground at the upper left. |
-| Display | A plate at the right of the map with the picker Season, Both poles, over the smallest ice of each summer. Below 900px it stands under the map. |
-| Three figures | The Arctic's extent with its day; the Arctic against its usual; the Antarctic against its usual. |
+| Display | A plate on the map with the picker Season, Both poles (a ring, of shape only), over the smallest single day of each summer, its filled area standing on zero. Below 900px it stands under the map. |
+| Three figures | The Arctic's extent with its day; the Arctic against its usual; the Antarctic against its usual, each usual given. Under them what is beside what: single days, the seas' five-day averages, preliminary newest days, on record since 1979, ice from 15%, and the ice where there usually is none, which the orange does not take from what is missing. |
 | Years | A line a year since 1979 across the full width, the newest amber; a panel with the heading, the day's extent and the four years with the least ice on this day. |
-| Stripes | One stripe for each summer that is over, its colour the smallest extent. |
-| Six seas | Barents, Kara, Hudson Bay, Baffin Bay and Labrador, Bellingshausen and Amundsen, Weddell: each through the year on its own scale, white what was there and orange what was missing, the day's share of the usual at the right. |
+| Stripes | One stripe for each summer that is over, its colour the smallest single day. |
+| Six seas | Barents, Kara, Hudson Bay, Baffin Bay and Labrador, Bellingshausen and Amundsen, Weddell, six of the provider's regions and said to be: each over the twelve months to the shown day on its own scale, white what was there and orange what was missing, the day's share of the usual at the right. |
 | Sources | Under the seas: what the lines are, that the newest days are preliminary, the years of the usual, and the provider's citation linked to its DOI. |
+| Onward | Above the sources, a line to the science article on sea ice and to the story of the southern ice. |
+| Large text | Where the words no longer fit over the map (under 56.25rem of width) they flow in the page. |
 | Phone | The map keeps the pole in the middle without names on it; the figures stack; no horizontal scroll at 390px. |
+
+In January, until the new year has thirty days, the year before stays drawn and named in the years, the season and
+the ring, with the new one marked beside it.
 
 ## Component states
 
@@ -84,9 +89,9 @@ Pulse, sea ice, 900px and up
 | Active | The chosen word is light with an amber rule under it. |
 | Focus | A 2px outline in `--accent` on links and pickers. |
 | Disabled | No control is drawn disabled. |
-| Loading | The switch and the headline "The sea ice today" on the empty ground, the room below held. |
+| Loading | The switch and the headline "The sea ice today" over the relief, the room below held. Without scripts the same. |
 | Empty | A sea with hardly any usual ice on the day says "none usual" in place of a share, and is not named on the map. |
-| Error | "The day's data could not be loaded." under the map. |
+| Error | The relief, and "The day's data could not be loaded." under it. |
 | Late | The last published day under its own date, with "The data is late" once it is more than three days old. |
 
 ## Accessibility
@@ -140,6 +145,9 @@ the one below.
 | ": an area larger than Peru" | The Arctic's difference exceeds that country's land area, the largest such of a short list; nothing under 0.357 million km² |
 | "Where the ice is missing" | Some sea was at least 0.02 million km² under its usual on a day of the year; else "Six seas through the year" |
 | "The data is late" | More than three days have passed since the bundle's day |
+| "The thin blue line is 2012, the year with the smallest summer ice." | Under the season: the year drawn has the smallest summer of all; where the newest year's summer is over and smaller, it ends "before 2027" |
+| "The orange counts only what is missing: ... also has 0.74 million km² of ice where there usually is none." | Under the figures, for the pole shown, from 0.005 million km² |
+| "lines: 2026, and 2027 so far" | Under the ring, in January until the new year has thirty days; else the one year |
 
 A sea is named on the map only where its usual on the day is at least 0.15 million km². Its values are the provider's,
 each the mean of the five days to its day.

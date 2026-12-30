@@ -12,9 +12,10 @@
 	import { shell } from '#lib/strings/index.ts';
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
 
+	type Onward = { kind: 'article' | 'story'; href: string; title: string };
 	type Pictures = Record<Pole, { relief: string | null; sea: string | null }>;
 	const NONE = { relief: null, sea: null };
-	let { data }: { data?: { pictures: Pictures } } = $props();
+	let { data }: { data?: { pictures: Pictures; onward?: Onward[] } } = $props();
 
 	let bundle = $state.raw<IceData | null>(null);
 	let grid = $state.raw<Uint8Array | null>(null);
@@ -51,9 +52,9 @@
 			{ value: N.extent.toFixed(2), label: words.strip.arctic(shortDay(bundle.shown)) },
 			{
 				value: signed(there),
-				label: words.strip.there + (there < 0 || there > 0 ? largerThan(Math.abs(there)) : '')
+				label: words.strip.there(N.usual.toFixed(2)) + largerThan(Math.abs(there))
 			},
-			{ value: signed(S.extent - S.usual), label: words.strip.around }
+			{ value: signed(S.extent - S.usual), label: words.strip.around(S.usual.toFixed(2)) }
 		];
 	});
 </script>
@@ -72,11 +73,15 @@
 			</ul>
 			<p class="pi-basis">
 				{words.strip.basis(longDay(bundle.shown), shortDay(bundle.shown), ...bundle.baseline)}
+				{words.strip.record}
+				{#if bundle.poles[pole].beyond >= 0.005}
+					{words.strip.beyond(words.poles[pole], bundle.poles[pole].beyond.toFixed(2))}
+				{/if}
 				{#if now > 0 && late(bundle.shown, now)}{words.where.late(longDay(bundle.shown))}{/if}
 			</p>
 			<IceYears data={bundle} {pole} />
 			<IceStripes data={bundle} {pole} />
-			<IceSeas data={bundle} {evidence} {now} />
+			<IceSeas data={bundle} {evidence} {now} onward={data?.onward ?? []} />
 		{/if}
 	</div>
 </main>
@@ -85,6 +90,7 @@
 	main.pi {
 		--pf-edge: max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter)));
 		max-width: none;
+		container: pi / inline-size;
 		padding: 0 0 60px;
 	}
 	.pi-three {

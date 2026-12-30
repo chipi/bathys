@@ -2,6 +2,9 @@
 export const ice = {
 	switcher: { name: 'What Pulse shows', heat: 'Heat', ice: 'Ice' },
 	title: 'Sea ice',
+	shows: (pole: string, day: string, extent: string, usual: string) =>
+		`${pole}, ${day}: ${extent} million km², against a usual of ${usual}.`,
+	onward: { article: 'Science', story: 'Story' },
 	line: 'Sea ice in the Arctic and around Antarctica, day by day, beside what was usual.',
 	without: 'The sea ice today',
 	poles: { N: 'Arctic', S: 'Antarctic' },
@@ -61,7 +64,7 @@ export const ice = {
 		},
 		weddell: { name: 'Weddell Sea', where: 'Antarctica', whose: 'its' }
 	} as Record<string, { name: string; where: string; whose: string }>,
-	// Countries by land area in millions of km², the largest last, to say how large an area is.
+	// Countries by total area in millions of km², the largest last, to say how large an area is.
 	countries: [
 		[0.357, 'Germany'],
 		[0.506, 'Spain'],
@@ -78,28 +81,36 @@ export const ice = {
 		names: 'Which pole the map shows',
 		ice: 'sea ice',
 		missing: 'usually ice on this day, now open water',
-		alt: (pole: string, day: string, extent: string) =>
-			`A map of the ${pole} seen from above the pole: the sea ice of ${day}, ${extent} million km², and in orange where there is usually ice on this day and now open water.`
+		alt: (pole: string, day: string, extent: string, usual: string) =>
+			`A map of the ${pole} seen from above the pole: the sea ice of ${day}, ${extent} million km² against a usual of ${usual}, and in orange where there is usually ice on this day and now open water.`
 	},
 	views: { name: 'What the display shows', season: 'Season', ring: 'Both poles' },
 	season: {
 		usual: (first: number, last: number) => `usual, ${first} to ${last}`,
-		caption: (pole: string) =>
-			`${pole} sea ice through the year, million km². The band holds eight of ten usual years`
+		caption: (pole: string, first: number, last: number) =>
+			`${pole} sea ice through the year, million km². The band holds eight of every ten years from ${first} to ${last}.`,
+		low: (year: number) => `The thin blue line is ${year}, the year with the smallest summer ice.`,
+		lowBefore: (year: number, newest: number) =>
+			`The thin blue line is ${year}, the year with the smallest summer ice before ${newest}.`
 	},
-	ring: (year: number) => `The year as a ring. Pale areas: the usual ice; lines: ${year}`,
+	ring: (year: number, before: boolean) =>
+		`The year as a ring. Pale areas: the usual ice; lines: ${before ? `${year - 1}, and ${year} so far` : year}. Shape only, not to scale.`,
 	summer: {
-		title: (pole: string) => `The smallest ice of each summer, ${pole}`,
+		title: (pole: string) => `The smallest single day of each summer, ${pole}`,
 		alt: (pole: string, first: number, from: string, last: number, to: string) =>
-			`The smallest ${pole} ice of each summer, from ${from} million km² in ${first} to ${to} million km² in ${last}.`
+			`The smallest single day of ${pole} ice each summer, from ${from} million km² in ${first} to ${to} million km² in ${last}.`
 	},
 	strip: {
 		arctic: (day: string) => `million km² of ice in the Arctic, ${day}`,
-		there: 'million km² against the usual there',
-		around: 'million km² against the usual around Antarctica',
+		there: (usual: string) => `million km² against the usual of ${usual} there`,
+		around: (usual: string) => `million km² against the usual of ${usual} around Antarctica`,
 		larger: (country: string) => `: an area larger than ${country}`,
 		basis: (day: string, date: string, first: number, last: number) =>
-			`The ice of ${day} alone, beside the average of ${date} alone in ${first} to ${last}. The seas, on the map and below, are five-day averages. The newest days are preliminary.`
+			`The ice of ${day} alone, beside the average of ${date} alone in ${first} to ${last}. The seas, on the map and below, are five-day averages. The newest days are preliminary.`,
+		record:
+			'On record means since 1979. Ice is counted where at least 15% of a 25 km square is frozen.',
+		beyond: (pole: string, value: string) =>
+			`The orange counts only what is missing: the ${pole} also has ${value} million km² of ice where there usually is none.`
 	},
 	years: {
 		falling: 'Less ice, decade by decade',
@@ -114,21 +125,21 @@ export const ice = {
 			`${pole} sea ice through the year, million km², one line for each year from ${first} to ${last}.`
 	},
 	stripes: {
-		line: (whose: string) => `${whose} smallest ice, summer by summer: the darker, the less`,
+		line: (whose: string) => `${whose} smallest day of ice, summer by summer: the darker, the less`,
 		year: 'Year',
-		value: 'Smallest ice, million km²'
+		value: 'Smallest day, million km²'
 	},
 	where: {
 		title: 'Where the ice is missing',
 		titlePlain: 'Six seas through the year',
-		lead: (year: number, day: string) =>
-			`Six seas through ${year}. White is the ice that was there, orange what was missing to the usual for that day. At the right, the ice of ${day} as a share of its usual.`,
+		lead: (to: string, day: string) =>
+			`Six seas over the twelve months to ${to}. White is the ice that was there, orange what was missing to the usual for that day. At the right, the ice of ${day} as a share of its usual.`,
 		noUsual: 'none usual',
 		day: 'Day',
 		now: 'Ice, million km²',
 		usual: 'Usual, million km²',
 		foot: (first: number, last: number) =>
-			`Each sea is drawn to its own largest usual ice, each day the average of the five days to it. NSIDC Sea Ice Index, version 4; the newest days are preliminary. Usual: the average of ${first} to ${last}.`,
+			`Each sea is drawn to its own largest usual ice, each day the average of the five days to it. NSIDC Sea Ice Index, version 4; the newest days are preliminary. Usual: the average of ${first} to ${last}. Six of the regions NSIDC reports; the Indian Ocean sector of Antarctica is among those not drawn.`,
 		late: (day: string) => `The data is late: it ends on ${day}.`
 	},
 	failed: 'The day’s data could not be loaded.'

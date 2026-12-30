@@ -2,9 +2,9 @@
 the smallest ice of each summer. -->
 <script lang="ts">
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
-	import { month } from '../front/front.ts';
+	import { longDay, month } from '../front/front.ts';
 	import { curve, linePath } from './draw.ts';
-	import { POLES, type IceData, type Pole } from './ice.ts';
+	import { keepsYearBefore, lowestIsOfAll, POLES, type IceData, type Pole } from './ice.ts';
 
 	let { data, pole }: { data: IceData; pole: Pole } = $props();
 
@@ -23,8 +23,26 @@ the smallest ice of each summer. -->
 	}
 
 	const shown = $derived(data.poles[pole]);
+	// What a drawing shows, for who cannot see it.
+	const shows = $derived((p: Pole) =>
+		words.shows(
+			words.poles[p],
+			longDay(data.shown),
+			data.poles[p].extent.toFixed(2),
+			data.poles[p].usual.toFixed(2)
+		)
+	);
 	const year = $derived(Number(data.shown.slice(0, 4)));
-	const caption = $derived(words.season.caption(words.poles[pole]));
+	const early = $derived(keepsYearBefore(data.shown));
+	const caption = $derived.by(() => {
+		const low = data.poles[pole]['lowest-summer'];
+		const said = words.season.caption(words.poles[pole], ...data.baseline);
+		if (low === null) return said;
+		const named = lowestIsOfAll(data.poles[pole], year)
+			? words.season.low(low)
+			: words.season.lowBefore(low, year);
+		return `${said} ${named}`;
+	});
 	const lineOf = (p: Pole, y: number): [number, number | null][] => {
 		const { days, lines, end } = data.poles[p].years;
 		const held: [number, number | null][] = (lines[y] ?? []).map((v, i) => [days[i], v]);
@@ -34,14 +52,11 @@ the smallest ice of each summer. -->
 	// Through the year.
 	const usual = $derived(shown['usual-line']);
 	const now = $derived(lineOf(pole, year));
+	const before = $derived(early ? lineOf(pole, year - 1) : []);
 	const low = $derived(shown['lowest-summer'] === null ? [] : lineOf(pole, shown['lowest-summer']));
 	const top = $derived(
 		Math.ceil(
-			Math.max(
-				...usual.map((u) => u[3]),
-				...now.map((p) => p[1] ?? 0),
-				...low.map((p) => p[1] ?? 0)
-			)
+			Math.max(...usual.map((u) => u[3]), ...[...now, ...before, ...low].map((p) => p[1] ?? 0))
 		) + 1
 	);
 	const x = (day: number) => 24 + (day / 366) * 298;
@@ -80,6 +95,10 @@ the smallest ice of each summer. -->
 		POLES.map((p) => ({
 			p,
 			usual: `${linePath(data.poles[p]['usual-line'].map((u) => round(u[0], u[1])))}Z`,
+			before: early
+				? linePath(lineOf(p, year - 1).map(([d, v]) => (v === null ? null : round(d, v))))
+				: '',
+			end: round(...data.poles[p].years.end),
 			now: linePath(lineOf(p, year).map(([d, v]) => (v === null ? null : round(d, v))))
 		}))
 	);
@@ -91,15 +110,15 @@ the smallest ice of each summer. -->
 
 	// The smallest ice of each summer.
 	const lows = $derived(shown.minima);
-	const lowRange = $derived.by(() => {
-		const all = lows.map((m) => m[1]);
-		const [a, b] = [Math.min(...all), Math.max(...all)];
-		return [a - (b - a) * 0.2, b + (b - a) * 0.05];
-	});
+	const highest = $derived(Math.max(...lows.map((m) => m[1])) * 1.05);
 	const lx = $derived((i: number) => 2 + (i / Math.max(1, lows.length - 1)) * 316);
-	const ly = $derived((v: number) => 84 - ((v - lowRange[0]) / (lowRange[1] - lowRange[0])) * 60);
+	const ly = $derived((v: number) => 90 - (v / highest) * 66);
 	const smallest = $derived(curve(lows.map(([, v], i): [number, number] => [lx(i), ly(v)])));
 </script>
+
+{#snippet yearName(name: number, x: number, y: number, look: string)}
+	<text class={look} {x} {y}>{name}</text>
+{/snippet}
 
 <div class="pf-display">
 	<div class="tabs" role="tablist" aria-label={words.views.name}>
@@ -118,7 +137,7 @@ the smallest ice of each summer. -->
 	</div>
 	<div id="pi-panel" role="tabpanel" aria-labelledby="pi-view-{view}">
 		{#if view === 'season'}
-			<svg viewBox="0 0 326 226" role="img" aria-label={caption}>
+			<svg viewBox="0 0 326 226" role="img" aria-label="{caption} {shows(pole)}">
 				{#each [5, 10, 15, 20].filter((v) => v < top) as v (v)}
 					<path class="grid" d="M24 {y(v)}H322" />
 					<text class="tk" x="0" y={y(v) + 4}>{v}</text>
@@ -126,13 +145,14 @@ the smallest ice of each summer. -->
 				<path class="band" d={band} />
 				<path class="usual" d={linePath(usual.map((u) => [x(u[0]), y(u[1])]))} />
 				<path class="low" d={linePath(low.map(at))} />
+				{#if early}<path class="before" d={linePath(before.map(at))} />{/if}
 				<path class="now" d={linePath(now.map(at))} />
 				<circle class="dot" cx={x(end[0])} cy={y(end[1])} r="4" />
 				{#each [0, 3, 6, 9] as m (m)}
 					<text class="tk" x={x(m * 30.5)} y="220">{month(m)}</text>
 				{/each}
 				<text
-					class="tk mid"
+					class="tk mid halo"
 					x={x(pole === 'N' ? 190 : 100)}
 					y={Math.max(12, y(usualAt[3]) - (pole === 'N' ? 22 : 14))}
 					>{words.season.usual(...data.baseline)}</text
@@ -142,15 +162,25 @@ the smallest ice of each summer. -->
 						>{shown['lowest-summer']}</text
 					>
 				{/if}
-				<text
-					class="ca am mid"
-					x={x(Math.min(end[0], 335))}
-					y={Math.min(198, y(pointNear(now, end[0] - 60)[1]) + 16)}>{year}</text
-				>
+				{#if early}
+					{@render yearName(year - 1, x(300), y(pointNear(before, 300)[1]) + 16, 'ca was mid')}
+					{@render yearName(year, x(end[0]) + 6, y(end[1]) - 6, 'ca am')}
+				{:else}
+					{@render yearName(
+						year,
+						x(Math.min(end[0], 335)),
+						Math.min(198, y(pointNear(now, end[0] - 60)[1]) + 16),
+						'ca am mid'
+					)}
+				{/if}
 			</svg>
 			<p class="cap">{caption}</p>
 		{:else}
-			<svg viewBox="-163 -128 326 258" role="img" aria-label={words.ring(year)}>
+			<svg
+				viewBox="-163 -128 326 258"
+				role="img"
+				aria-label="{words.ring(year, early)} {shows('N')} {shows('S')}"
+			>
 				{#each [5, 10, 15] as v (v)}
 					<circle class="guide" r={radius(v)} />
 				{/each}
@@ -158,7 +188,9 @@ the smallest ice of each summer. -->
 					<path class={['area', ring.p]} d={ring.usual} />
 				{/each}
 				{#each rings as ring (ring.p)}
+					{#if early}<path class={['turn', 'was', ring.p]} d={ring.before} />{/if}
 					<path class={['turn', ring.p]} d={ring.now} />
+					{#if early}<circle class="dot" cx={ring.end[0]} cy={ring.end[1]} r="3.5" />{/if}
 				{/each}
 				{#each labels as one (one.name)}
 					<text class="tk mid" x={one.x} y={one.y}>{one.name}</text>
@@ -166,7 +198,7 @@ the smallest ice of each summer. -->
 				<text class="ca" x="92" y="-74">{words.poles.N}</text>
 				<text class="ca south" x="-160" y="92">{words.poles.S}</text>
 			</svg>
-			<p class="cap">{words.ring(year)}</p>
+			<p class="cap">{words.ring(year, early)}</p>
 		{/if}
 	</div>
 	{#if lows.length > 1}
@@ -228,6 +260,9 @@ the smallest ice of each summer. -->
 	button[aria-selected='true'] {
 		color: #fff;
 		border-block-end-color: var(--accent);
+	}
+	button:hover {
+		color: var(--accent);
 	}
 	button:focus-visible {
 		outline: 2px solid var(--accent);
@@ -296,6 +331,18 @@ the smallest ice of each summer. -->
 	.now {
 		stroke: #f2b84b;
 		stroke-width: 2.6;
+	}
+	.before {
+		fill: none;
+		stroke: #f2b84b;
+		stroke-width: 1.6;
+		opacity: 0.6;
+	}
+	.was {
+		opacity: 0.6;
+	}
+	.was:is(text) {
+		fill: #f2b84b;
 	}
 	.low-name,
 	.south {

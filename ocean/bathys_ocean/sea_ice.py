@@ -271,6 +271,7 @@ def build(root: Path, out: Path, fetch: Fetch) -> tuple[built.Bundle, list[Held]
             )
         poles[h] = data.pole(h, daily[h], regions[h], day)
         poles[h]["usual-from-maps"] = round(usual, 3)
+        poles[h]["beyond"] = round(data.beyond_usual(shares[h], cells, areas), 3)
         fields += data.map_fields(cells, shares[h], shelves=h == "S")
         grids[h] = {
             "columns": grid.columns,

@@ -14,6 +14,8 @@ export interface Rank {
 }
 
 export interface SeaYear {
+	// The first day drawn; `days` counts from it.
+	first: string;
 	days: number[];
 	now: number[];
 	usual: number[];
@@ -23,6 +25,8 @@ export interface SeaYear {
 export interface PoleData {
 	extent: number;
 	usual: number;
+	// Ice where there is usually none.
+	beyond: number;
 	rank: Rank;
 	history: { falling: boolean; 'under-since': number | null; 'under-years': number };
 	minima: [number, number][];
@@ -46,6 +50,18 @@ export interface IceData {
 	baseline: [number, number];
 	poles: Record<Pole, PoleData>;
 	map: Record<Pole, GridData>;
+}
+
+// Until the new year has thirty days, the year before is drawn and named beside it.
+export const keepsYearBefore = (shown: string): boolean =>
+	shown.slice(5, 7) === '01' && Number(shown.slice(8)) < 30;
+
+// Whether the year whose summer is drawn as the smallest is so of every year drawn, or only of
+// those before the newest.
+export function lowestIsOfAll(data: PoleData, newest: number): boolean {
+	const of = (year: number | null) => data.minima.find(([y]) => y === year)?.[1];
+	const now = of(newest);
+	return now === undefined || now >= of(data['lowest-summer'])!;
 }
 
 export const signed = (value: number, places = 2) =>
