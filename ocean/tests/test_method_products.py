@@ -64,6 +64,12 @@ def slices(folder: Path) -> str:
     height = np.full((540, 1080), -4000, "f4")
     atlas = test_sea_slices.atlas()
     bundle = sea_slices.build(folder, folder, atlas, floor, height, [{"file": "a"}])
+    for path in sorted(bundle.folder.iterdir()):
+        if path.name == "manifest.json":
+            continue
+        body = path.read_bytes()
+        body = gzip.decompress(body) if path.name.endswith(".gz") else body
+        print("sea-slices file", path.name, hashlib.sha256(body).hexdigest()[:12])
     return digest(bundle.folder)
 
 
