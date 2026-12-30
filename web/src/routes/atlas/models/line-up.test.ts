@@ -18,8 +18,10 @@ describe('the craft side by side', () => {
 	it('holds every published model once, the largest first', () => {
 		const { craft } = data();
 
+		// A building of a site has a model and is no craft.
 		expect(craft.map((one) => one.id).sort()).toEqual(
 			publishedModels()
+				.filter((one) => one.of !== 'building')
 				.map((one) => one.id)
 				.sort()
 		);
