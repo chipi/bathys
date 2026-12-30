@@ -903,8 +903,11 @@ class Check:
             if document["reviewed"] and not model["reviewed"]:
                 message = f"a reviewed site draws '{building['model']}', which is not reviewed"
                 self.fault(where, message, "relation")
-        known("a thing's stop", [t["stop"] for t in document["things"] if "stop" in t],
-              {stop["id"] for stop in stops})
+        known(
+            "a thing's stop",
+            [t["stop"] for t in document["things"] if "stop" in t],
+            {stop["id"] for stop in stops},
+        )
         for stop in stops:
             cited(f"stop '{stop['id']}'", stop["citations"])
             known(f"stop '{stop['id']}'", stop.get("hide", []), layers)
