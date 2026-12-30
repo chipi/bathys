@@ -13,9 +13,12 @@ export const PRODUCT_IDS = [
 ] as const;
 export type ProductId = (typeof PRODUCT_IDS)[number];
 
-// The products a page can show today. One without an answer is neither listed nor linked.
-export const WATCH_IDS = ['ocean-temperature', 'marine-heatwaves', 'reef-heat'] as const;
-export type WatchId = (typeof WATCH_IDS)[number];
+// The questions the pages can draw.
+export type WatchId = 'ocean-temperature' | 'marine-heatwaves' | 'reef-heat';
+
+// Those whose product answers. Only these are built, listed and linked: reef heat joins when its
+// routes are served.
+export const WATCH_IDS: readonly WatchId[] = ['ocean-temperature', 'marine-heatwaves'];
 
 export interface Fact {
 	key: string;

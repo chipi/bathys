@@ -97,6 +97,9 @@ few figures said of the history. -->
 		color: var(--muted);
 		font-size: 0.86rem;
 	}
+	.chart {
+		margin-block-start: 8px;
+	}
 	.chart :global(text) {
 		fill: var(--muted);
 		stroke: #030913;

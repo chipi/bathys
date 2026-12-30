@@ -8,16 +8,16 @@
 		values
 			.map((v, i) => {
 				const x = (i / Math.max(1, values.length - 1)) * 296;
-				return `${i ? 'L' : 'M'}${x.toFixed(1)} ${(92 - ((v - low) / room) * 82).toFixed(1)}`;
+				return `${i ? 'L' : 'M'}${x.toFixed(1)} ${(108 - ((v - low) / room) * 104).toFixed(1)}`;
 			})
 			.join('')
 	);
 </script>
 
-<svg viewBox="0 0 300 112" aria-hidden="true">
+<svg viewBox="0 0 300 130" aria-hidden="true">
 	<path d={path} />
-	<text x="0" y="110">{first}</text>
-	<text x="296" y="110" text-anchor="end">{last}</text>
+	<text x="0" y="127">{first}</text>
+	<text x="296" y="127" text-anchor="end">{last}</text>
 </svg>
 
 <style>

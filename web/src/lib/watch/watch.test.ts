@@ -15,7 +15,8 @@ import {
 import { wrap } from './save.ts';
 import type { History, Today } from './types.ts';
 import { headline, reefName, sentences, stateSaid } from './sentences.ts';
-import { notHeld, reefGrid, reefHistory, reefMapInfo, reefToday, answerOf } from './stand-in.ts';
+import { notHeld } from './ask.ts';
+import { reefGrid, reefHistory, reefMapInfo, reefToday, answerOf } from './stand-in.ts';
 import { heatwaveView, reefView, scale, temperatureView, yearsView } from './views.ts';
 
 // Every value here is made up.

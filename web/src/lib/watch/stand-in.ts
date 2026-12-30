@@ -1,28 +1,13 @@
-// Reef heat has no routes of a product yet (RFC-023): until it has, its answer is put together
-// here, in the form the others serve, from its bundle. This file goes when its routes come.
-import {
-	figureFrames,
-	oceanSeries,
-	pulseBundle,
-	reefBundle,
-	type EvidenceRecord
-} from '#lib/api.ts';
+// Reef heat has no routes of a product yet (RFC-023). This puts its answer together from its bundle,
+// in the form the others serve, so that the page's drawing of it is held by tests. Nothing that is
+// built imports this file: reef heat is not listed until its product answers (shipped.test.ts).
+import type { EvidenceRecord } from '#lib/api.ts';
 import { byHeat, BLEACHING, DYING, type ReefData } from '#lib/components/pulse/reefs/reefs.ts';
 import { watched } from '#lib/strings/watch.ts';
-import type { Answer, Drawing, Fact, History, MapInfo, Series, Today } from './types.ts';
+import type { Answer, Fact, History, MapInfo, Series, Today } from './types.ts';
 
-export const HISTORY_FROM = 2020;
+const HISTORY_FROM = 2020;
 const DAY = 86_400_000;
-
-// The platform holds no value to show; a page words that apart from a failed request.
-export class NotHeld extends Error {
-	constructor(what: string) {
-		super(`not held: ${what}`);
-		this.name = 'NotHeld';
-	}
-}
-export const notHeld = (error: unknown): boolean =>
-	error instanceof NotHeld || (error instanceof Error && /: 404$/.test(error.message));
 
 const fetched = (records: EvidenceRecord[]): string | null =>
 	records
@@ -153,48 +138,5 @@ export function reefMapInfo(data: ReefData, words: string[], sentence: string): 
 			name: reef.short,
 			code: classOf(reef.now)
 		}))
-	};
-}
-
-export interface MapWords {
-	classes: string[];
-	sentence: string;
-}
-
-export async function standMap(
-	words: MapWords,
-	leave: AbortSignal
-): Promise<{ info: MapInfo; grid: Uint8Array }> {
-	const [pulse, bundle] = await Promise.all([pulseBundle(leave), reefBundle(leave)]);
-	const [land, weeks] = await Promise.all([
-		figureFrames('pulse', pulse.data.shown.slice(0, 4), pulse.rev, leave),
-		figureFrames('reef-heat', bundle.data.shown.slice(0, 4), bundle.rev, leave)
-	]);
-	return {
-		info: reefMapInfo(bundle.data, words.classes, words.sentence),
-		grid: reefGrid(weeks, bundle.data, { grid: land, ...pulse.data.map })
-	};
-}
-
-export async function standToday(leave: AbortSignal): Promise<Today> {
-	const bundle = await reefBundle(leave);
-	return reefToday(bundle.data, bundle.evidence[0], Date.now());
-}
-
-export const standHistory = async (leave: AbortSignal): Promise<History> =>
-	reefHistory((await reefBundle(leave)).data);
-
-// The monthly means since 2020, for the small drawing of the list: one request.
-export async function temperatureLine(newest: string, leave: AbortSignal): Promise<Drawing> {
-	const series = await oceanSeries(
-		'sst_global',
-		{ from: `${HISTORY_FROM}-01-01`, to: newest },
-		leave
-	);
-	return {
-		kind: 'line',
-		values: series.points.map((p) => p.value),
-		first: String(HISTORY_FROM),
-		last: newest.slice(0, 4)
 	};
 }

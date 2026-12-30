@@ -184,8 +184,10 @@
 	.said p:first-child {
 		margin-block: 4px;
 	}
+	/* Every drawing is as high as the others and starts where the number's figures do. */
 	.drawing {
 		grid-area: drawing;
+		margin-block-start: 6px;
 	}
 	.ground {
 		block-size: 130px;

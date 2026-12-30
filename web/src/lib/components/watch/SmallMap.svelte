@@ -90,7 +90,7 @@
 	.key {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 14px;
+		gap: 0 12px;
 		margin: 6px 0 0;
 		padding: 0;
 		list-style: none;

@@ -52,6 +52,12 @@ export interface View {
 	saved: { title: string; line: string; file: string };
 }
 
+// Room over the highest step, so that its number stands clear of what is written above the chart.
+export const roomAbove = ([low, high]: [number, number]): [number, number] => [
+	low,
+	+(high + (high - low) * 0.1).toFixed(6)
+];
+
 // Round steps that hold every value, with a little room.
 export function scale(values: number[], step: number, floor?: number): [number, number] {
 	const low = floor ?? Math.floor(Math.min(...values) / step) * step;
@@ -128,7 +134,7 @@ export function temperatureView(all: History, range: Range, measure: Measure): V
 	return {
 		points: points(held.days, shown),
 		span: [timeOf(held.days[0]), timeOf(day)],
-		domain,
+		domain: roomAbove(domain),
 		ticks:
 			measure === 'value'
 				? stepsOf(domain, 0.5, (v) => v.toFixed(1))
@@ -216,7 +222,7 @@ export function yearsView(all_: History, measure: Measure): View {
 	return {
 		points: line(newest),
 		span: [0, calendarOf('2024-12-31')],
-		domain,
+		domain: roomAbove(domain),
 		ticks: stepsOf(domain, step, (v) => (measure === 'value' ? v.toFixed(1) : `+${v.toFixed(2)}`)),
 		zero: null,
 		colour: ACCENT,
@@ -280,7 +286,7 @@ export function heatwaveView(all: History, range: Range, baseline: Baseline, tod
 	return {
 		points: points(held.days, held.values),
 		span: [timeOf(held.days[0]), timeOf(day)],
-		domain,
+		domain: roomAbove(domain),
 		ticks: stepsOf(domain, 20, (v) => `${v}%`),
 		zero: 0,
 		colour: ACCENT,
@@ -366,7 +372,7 @@ export function reefView(history: History, today: Today, from: ReefFrom, reefId:
 	return {
 		points: line(values),
 		span: [first + 0.5, last + 0.5],
-		domain,
+		domain: roomAbove(domain),
 		ticks: stepsOf(domain, reef ? 4 : 8, String),
 		zero: reef ? null : 0,
 		colour: ACCENT,

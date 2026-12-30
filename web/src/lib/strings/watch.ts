@@ -125,8 +125,8 @@ export const watch = {
 		large: (where: string) => `See it large in ${where}`,
 		pulse: 'Pulse',
 		strengths: ['moderate', 'strong', 'severe', 'extreme'],
-		under: 'reef under 4',
-		reefs: ['under', '4', '8', '12 heat weeks or more']
+		under: 'under 4',
+		reefs: ['4', '8', '12 heat weeks']
 	},
 	use: {
 		cite: 'Cite it',

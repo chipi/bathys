@@ -57,11 +57,7 @@ describe('the list of what we watch', () => {
 		const body = render(WatchList).body;
 		vi.unstubAllGlobals();
 
-		expect(hrefs(body)).toEqual([
-			'/data/watch/ocean-temperature',
-			'/data/watch/marine-heatwaves',
-			'/data/watch/reef-heat'
-		]);
+		expect(hrefs(body)).toEqual(['/data/watch/ocean-temperature', '/data/watch/marine-heatwaves']);
 		expect(text(body)).not.toMatch(/\d/);
 		expect(fetch).not.toHaveBeenCalled();
 	});
@@ -71,15 +67,17 @@ describe('the list of what we watch', () => {
 			props: {
 				initial: {
 					'ocean-temperature': { phase: 'asking' },
-					'marine-heatwaves': { phase: 'empty' },
-					'reef-heat': { phase: 'failed' }
+					'marine-heatwaves': { phase: 'empty' }
 				}
 			}
 		}).body;
 
 		expect(text(body)).toContain('Loading the newest day.');
 		expect(text(body)).toContain('No day is held yet.');
-		expect(text(body)).toContain('The day’s data could not be loaded. Try again');
+		const failed = render(WatchList, {
+			props: { initial: { 'ocean-temperature': { phase: 'failed' } } }
+		}).body;
+		expect(text(failed)).toContain('The day’s data could not be loaded. Try again');
 	});
 
 	it('gives an answer with its day, and says late once, over the list', () => {
@@ -138,7 +136,8 @@ describe('the ways in from Sources and credits', () => {
 		const body = render(WatchBlock).body;
 
 		expect(hrefs(body)).toContain('/data/watch');
-		expect(hrefs(body)).toContain('/data/watch/reef-heat');
+		expect(hrefs(body)).toContain('/data/watch/marine-heatwaves');
+		expect(hrefs(body)).not.toContain('/data/watch/reef-heat');
 	});
 
 	it('marks the tab of the page it stands on', () => {
