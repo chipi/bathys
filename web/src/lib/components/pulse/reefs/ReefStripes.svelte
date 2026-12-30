@@ -20,6 +20,7 @@
 	place={(i) => ({ x: (i + 0.5) / means.length })}
 	find={(f) => Math.min(means.length - 1, Math.floor(f * means.length))}
 	say={(i) => [words.read.mean(yearSaid(data, i), means[i].toFixed(1))]}
+	rows={1}
 >
 	<div class="stripes" aria-hidden="true">
 		{#each means as mean, i (i)}<i style:background={colour(mean * 1.55)}></i>{/each}

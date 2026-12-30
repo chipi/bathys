@@ -247,7 +247,6 @@
 					count={365}
 					page={30}
 					dot
-					follow
 					place={seasonPlace}
 					find={seasonFind}
 					say={seasonSaid}
@@ -372,6 +371,7 @@
 		find={(f) =>
 			Math.round(Math.min(1, Math.max(0, (f * 326 - 2) / 316)) * (data.yearly.length - 1))}
 		say={(i) => [words.read.share(data.yearly[i][0], data.yearly[i][1].toFixed(1))]}
+		rows={1}
 	>
 		<svg
 			viewBox="0 0 326 108"

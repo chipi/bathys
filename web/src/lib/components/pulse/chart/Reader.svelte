@@ -1,8 +1,11 @@
 <!-- A drawing read place by place: it lays an upright line, or a dot, over the drawing it holds,
-says what stands there, and speaks it. The drawing itself is left as it is. -->
+says what stands there, and speaks it. What is read never covers words: a small drawing has a line
+of its own above it; on a large one it stands where there are none. The upright line breaks off
+where it would cross a word. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { keyStep, reading } from './read.ts';
+	import { meets, parts, spot, words } from './spot.ts';
 
 	let {
 		label,
@@ -12,7 +15,10 @@ says what stands there, and speaks it. The drawing itself is left as it is. -->
 		say,
 		page = 10,
 		dot = false,
-		follow = false,
+		stand = 'line',
+		rows = 2,
+		shown = say,
+		at = $bindable(null),
 		children
 	}: {
 		label: string;
@@ -27,76 +33,129 @@ says what stands there, and speaks it. The drawing itself is left as it is. -->
 		page?: number;
 		// A dot at the place where an upright line would say nothing.
 		dot?: boolean;
-		// For a tall drawing: what is read stands beside the finger, not at the top.
-		follow?: boolean;
+		// Where what is read stands: a line above the drawing, or a free place on it.
+		stand?: 'line' | 'free';
+		// How many lines of text the line above the drawing holds.
+		rows?: number;
+		// What that line shows, where the drawing itself shows the rest.
+		shown?: (i: number) => string[];
+		// The place read, for a drawing that shows it in its own words.
+		at?: number | null;
 		children: Snippet;
 	} = $props();
 
-	let at = $state<number | null>(null);
 	// Where the finger is, down the drawing.
 	let down = $state(0);
-	// A drawing near the top of the window has no room above it: what is read stands below.
-	let root = $state<HTMLDivElement>();
-	let below = $state(false);
-	const settle = () => (below = !follow && root!.getBoundingClientRect().top < 190);
+	let drawing = $state<HTMLDivElement>();
+	let box = $state<HTMLParagraphElement>();
+	let where = $state<{ left: number; top: number } | null>(null);
+	let segments = $state<[number, number][]>([]);
 	const read = $derived(at === null || at >= count ? null : { ...place(at), lines: say(at) });
 	const last = $derived(count ? say(count - 1).join('. ') : '');
 
 	const behaviour = reading({
 		at: (x, y) => {
-			settle();
 			down = y;
 			at = find(x, y);
 		},
 		key: (key) => {
 			const to = keyStep(at, count, key, page);
-			if (to !== null) {
-				settle();
-				at = to;
-			}
+			if (to !== null) at = to;
 			return to !== null;
 		},
 		away: () => (at = null),
 		held: () => at !== null
 	});
+
+	// A label under the dot steps back while the dot stands on it.
+	let stepped: (HTMLElement | SVGElement)[] = [];
+	function back() {
+		for (const node of stepped) node.style.visibility = '';
+		stepped = [];
+	}
+
+	$effect(() => {
+		const now = read;
+		back();
+		if (!now || !drawing) return;
+		const frame = drawing.getBoundingClientRect();
+		const line = now.x * frame.width;
+		const around = drawing.closest('section') ?? drawing.parentElement!.parentElement!;
+		const found = words(around, frame);
+		const boxes = found.map((w) => w.box);
+		if (dot) {
+			const at = { left: line - 7, top: (now.y ?? 0) * frame.height - 7, width: 14, height: 14 };
+			for (const { node, box: w } of found) {
+				if (!meets(at, w)) continue;
+				(node as HTMLElement).style.visibility = 'hidden';
+				stepped.push(node as HTMLElement);
+			}
+		} else {
+			segments = parts(line, frame.height, boxes);
+		}
+		if (stand !== 'free' || !box) return;
+		const size = { width: box.offsetWidth, height: box.offsetHeight };
+		// Within the part of the drawing the window shows, under the page's bar.
+		const room = {
+			width: frame.width,
+			height: frame.height,
+			from: 64 - frame.top,
+			to: window.innerHeight - frame.top
+		};
+		where = spot(room, size, line, down * frame.height, boxes);
+	});
 </script>
 
-<div class="reader" bind:this={root}>
-	{@render children()}
-	<div
-		class="over"
-		role="slider"
-		tabindex="0"
-		aria-label={label}
-		aria-valuemin="0"
-		aria-valuemax={Math.max(0, count - 1)}
-		aria-valuenow={at ?? Math.max(0, count - 1)}
-		aria-valuetext={read ? read.lines.join('. ') : last}
-		{@attach behaviour}
-	></div>
-	{#if read}
-		{#if dot}
-			<i class="dot" style:left="{read.x * 100}%" style:top="{(read.y ?? 0) * 100}%"></i>
-		{:else}
-			<i class="line" style:left="{read.x * 100}%"></i>
-		{/if}
-		<!-- Above the drawing, or above the finger on a tall one; it shifts by its own width as it
-		     goes, so that it never leaves the drawing's sides. -->
-		<p
-			class="said"
-			style:left="{read.x * 100}%"
-			style:top="{below ? 100 : follow ? down * 100 : 0}%"
-			style:translate="{-read.x * 100}% {below ? '12px' : 'calc(-100% - 12px)'}"
-			aria-hidden="true"
-		>
-			{#each read.lines as line, i (i)}<span>{line}</span>{/each}
+<div class="reader">
+	{#if stand === 'line'}
+		<p class="said fixed" style:min-block-size="{rows * 1.4}em" aria-hidden="true">
+			{at !== null && read ? shown(at).join(' · ') : ''}
 		</p>
 	{/if}
+	<div class="drawing" bind:this={drawing}>
+		{@render children()}
+		<div
+			class="over"
+			role="slider"
+			tabindex="0"
+			aria-label={label}
+			aria-valuemin="0"
+			aria-valuemax={Math.max(0, count - 1)}
+			aria-valuenow={at ?? Math.max(0, count - 1)}
+			aria-valuetext={read ? read.lines.join('. ') : last}
+			{@attach behaviour}
+		></div>
+		{#if read}
+			{#if dot}
+				<i class="dot" style:left="{read.x * 100}%" style:top="{(read.y ?? 0) * 100}%"></i>
+			{:else}
+				{#each segments as [top, bottom] (top)}
+					<i
+						class="line"
+						style:left="{read.x * 100}%"
+						style:top="{top}px"
+						style:height="{bottom - top}px"
+					></i>
+				{/each}
+			{/if}
+			{#if stand !== 'line'}
+				<p
+					bind:this={box}
+					class="said"
+					style:left="{where?.left ?? 0}px"
+					style:top="{where?.top ?? 0}px"
+					aria-hidden="true"
+				>
+					{#each read.lines as line, i (i)}<span>{line}</span>{/each}
+				</p>
+			{/if}
+		{/if}
+	</div>
 	<p class="vh" aria-live="polite">{read ? read.lines.join('. ') : ''}</p>
 </div>
 
 <style>
-	.reader {
+	.drawing {
 		position: relative;
 	}
 	.over {
@@ -114,13 +173,12 @@ says what stands there, and speaks it. The drawing itself is left as it is. -->
 	}
 	.line,
 	.dot,
-	.said {
+	.drawing .said {
 		position: absolute;
 		z-index: 2;
 		pointer-events: none;
 	}
 	.line {
-		inset-block: 0;
 		border-inline-start: 1px solid #fff;
 	}
 	.dot {
@@ -132,19 +190,25 @@ says what stands there, and speaks it. The drawing itself is left as it is. -->
 		background: var(--accent);
 	}
 	.said {
+		margin: 0;
+		color: #fff;
+		font-size: 0.78rem;
+		font-style: normal;
+		line-height: 1.4;
+		text-align: start;
+	}
+	.fixed {
+		padding-inline: var(--read-edge, 0);
+		font-variant-numeric: tabular-nums;
+	}
+	.drawing .said {
 		display: grid;
 		inline-size: max-content;
-		max-inline-size: min(100%, 34ch);
-		margin: 0;
+		max-inline-size: min(100%, 30ch);
 		padding: 6px 10px;
 		border: 1px solid rgb(200 235 250 / 0.4);
 		border-radius: 10px;
 		background: rgb(6 38 70 / 0.94);
-		color: #fff;
-		font-size: 0.82rem;
-		font-style: normal;
-		line-height: 1.4;
-		text-align: start;
 	}
 	.said span:first-child {
 		font-weight: 500;

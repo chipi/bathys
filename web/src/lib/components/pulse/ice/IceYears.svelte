@@ -84,6 +84,7 @@ least ice on this day. -->
 		place={(i) => ({ x: shown.years.days[i] / 366 })}
 		find={(f) => nearestIndex(shown.years.days, f * 366)}
 		say={said}
+		stand="free"
 	>
 		<div class="chart" bind:clientWidth={width}>
 			<svg

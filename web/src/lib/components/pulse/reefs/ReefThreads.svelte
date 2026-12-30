@@ -114,7 +114,7 @@ bands are the global bleaching events; under it the counts by decade. -->
 		<Reader
 			label={words.read.threads}
 			count={years}
-			follow
+			stand="free"
 			place={(i) => ({ x: X(i) / width })}
 			find={(f) =>
 				Math.min(years - 1, Math.max(0, Math.floor(((f * width - x0) / (x1 - x0)) * years)))}

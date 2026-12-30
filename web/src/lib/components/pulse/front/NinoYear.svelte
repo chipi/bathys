@@ -66,6 +66,9 @@
 		...rows.map((row) => words.read.degrees(row.name, signed(row.values[k])))
 	];
 
+	// The day a finger reads: each sea's figure says that day's value.
+	let held = $state<number | null>(null);
+
 	let canvas = $state<HTMLCanvasElement>();
 	// Twice the size it is shown at on a wide screen.
 	const W = 2320;
@@ -135,13 +138,17 @@
 				place={(i) => ({ x: across5[i] })}
 				find={(f) => nearestIndex(across5, f)}
 				say={said}
-				follow
+				shown={(k) => [dated(days[k])]}
+				rows={1}
+				bind:at={held}
 			>
 				<div class="rows">
 					{#each rows as row (row.sea)}
 						<div class="row">
 							<p>
-								<span>{row.name}</span><small>{row.note}</small><b>{signed(row.last)} °C</b>
+								<span>{row.name}</span><small>{row.note}</small><b
+									>{signed(held === null ? row.last : (row.values[held] ?? row.last))} °C</b
+								>
 							</p>
 							<svg viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
 								<defs>

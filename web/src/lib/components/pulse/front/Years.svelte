@@ -84,6 +84,7 @@ day of the year. While the newest holds few days, the year before stays in amber
 		find={(f) =>
 			Math.round(Math.min(366, Math.max(1, ((f * width - 12) / (width - 24)) * 365 + 1))) - 1}
 		say={said}
+		stand="free"
 	>
 		<div class="chart" bind:clientWidth={width}>
 			<svg {width} height={H} role="img" aria-label={words.years.alt(years[0][0], newest[0])}>

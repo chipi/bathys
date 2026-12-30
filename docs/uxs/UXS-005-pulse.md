@@ -146,6 +146,10 @@ every year (with a year of the reader's choosing set against them), the five sea
 Under the figures one line says how far the data reaches, that the newest values are preliminary, what usual means and
 whether the data is late. The last row leads to a science article and a story.
 
+What is read never covers words. A small drawing keeps a line of its own above it; on a large one the box stands
+beside the upright line where there are no words. The upright line breaks off where it would cross one. On
+the five seas each sea's own figure shows the day that is read.
+
 ## Accessibility
 
 - `--ink`, `--muted` and the label text are above 6:1 on the page ground.

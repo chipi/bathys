@@ -86,6 +86,7 @@ for that day. -->
 		place={(i) => ({ x: seas[0][1].days[i] / 364 })}
 		find={(f) => nearestIndex(seas[0][1].days, f * 364)}
 		say={said}
+		stand="free"
 	>
 		<div bind:clientWidth={width}>
 			<svg {width} {height} aria-hidden="true">

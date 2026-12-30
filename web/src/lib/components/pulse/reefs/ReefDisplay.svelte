@@ -163,6 +163,7 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 			place={(i) => ({ x: points[i][0] / 326 })}
 			find={(f) => Math.round(Math.min(1, Math.max(0, (f * 326 - 2) / 316)) * (counts.length - 1))}
 			say={(i) => [words.read.count(String(data.first + i), counts[i])]}
+			rows={1}
 		>
 			<svg
 				viewBox="0 0 326 108"

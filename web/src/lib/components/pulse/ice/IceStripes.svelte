@@ -20,6 +20,7 @@
 	place={(i) => ({ x: (i + 0.5) / lows.length })}
 	find={(f) => Math.min(lows.length - 1, Math.floor(f * lows.length))}
 	say={(i) => [words.read.year(lows[i][0], lows[i][1].toFixed(2))]}
+	rows={1}
 >
 	<div class="stripes" aria-hidden="true">
 		{#each lows as [year, value] (year)}<i style:background={colour(value)}></i>{/each}

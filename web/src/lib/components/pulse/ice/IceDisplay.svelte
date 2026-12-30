@@ -183,6 +183,7 @@ the smallest ice of each summer. -->
 				place={(i) => ({ x: x(i + 1) / 326 })}
 				find={(f) => Math.round(Math.min(366, Math.max(1, ((f * 326 - 24) / 298) * 366))) - 1}
 				say={seasonSaid}
+				rows={3}
 			>
 				<svg viewBox="0 0 326 226" role="img" aria-label="{caption} {shows(pole)}">
 					{#each [5, 10, 15, 20].filter((v) => v < top) as v (v)}
@@ -273,6 +274,7 @@ the smallest ice of each summer. -->
 			place={(i) => ({ x: lx(i) / 326 })}
 			find={(f) => Math.round(Math.min(1, Math.max(0, (f * 326 - 2) / 316)) * (lows.length - 1))}
 			say={summerSaid}
+			rows={1}
 		>
 			<svg
 				viewBox="0 0 326 108"

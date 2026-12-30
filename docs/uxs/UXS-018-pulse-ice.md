@@ -107,6 +107,9 @@ rest nothing is added. A finger moving up or down scrolls the page, and lifting 
 the same. Read so: the season at a day, the smallest day of each summer, every year at a day, and the six seas
 together at one day.
 
+What is read never covers words. A small drawing keeps a line of its own above it; on a large one the box stands
+beside the upright line where there are no words. The upright line breaks off where it would cross one.
+
 ## Accessibility
 
 - The map and each drawing have a text alternative; the stripes and the seas have tables for a screen reader.
