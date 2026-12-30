@@ -13,6 +13,8 @@
 	let { modelId, part, onclose }: Props = $props();
 
 	const card = words.card;
+	// Only a part judged from photographs is our reading of photographs.
+	const seen = $derived(part.confidence === 'seen');
 	const rows = $derived(
 		[
 			[card.size, part.size],
@@ -41,13 +43,13 @@
 	<button type="button" class="mv-close" aria-label={card.close} onclick={onclose}>×</button>
 	<h2>{part.name}</h2>
 	<p>{part.does}</p>
-	{#if part.reading}<p class="mv-basis">{card.reading}</p>{/if}
+	{#if part.reading}<p class="mv-basis">{seen ? card.reading : card.readingSources}</p>{/if}
 	{#if part.mount}<p class="mv-basis">{card.mount}</p>{/if}
 	<dl>
 		<dt>{card.confidence}</dt>
 		<dd>
 			<span class="mv-dot" style:background={CONFIDENCE_COLOURS[part.confidence]}></span>
-			{words.confidence[part.confidence]}
+			{part.how ?? words.confidence[part.confidence]}
 		</dd>
 		{#each rows as [label, value] (label)}
 			<dt>{label}</dt>
@@ -59,7 +61,7 @@
 		{#if part.doesSources}
 			<p>{card.does} {@render cited(part.doesSources)}</p>
 		{:else}
-			<p>{card.doesReading}</p>
+			<p>{seen ? card.doesReading : card.doesReadingSources}</p>
 		{/if}
 		{#if part.sizeSources}
 			<p>{card.sizeAndPlace} {@render cited(part.sizeSources)}</p>

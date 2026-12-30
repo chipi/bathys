@@ -55,10 +55,12 @@ export const model = {
 		partOf: 'Part of',
 		notDrawn: 'Not drawn',
 		reading: 'Our reading of the photographs.',
+		readingSources: 'Our reading of the sources.',
 		mount: 'Placed; mount not documented.',
 		accuracyHeading: 'Sources and accuracy',
 		does: 'What it does:',
 		doesReading: 'What it does: our reading of the photographs.',
+		doesReadingSources: 'What it does: our reading of the sources.',
 		sizeAndPlace: 'Size and place:',
 		materialFrom: 'Material:',
 		sourceLink: (cited: string) => `${cited}, in the sources, opens in a new tab`,
@@ -140,6 +142,11 @@ export const model = {
 		list: 'The craft, largest first',
 		model: 'See the model',
 		scale: 'Scale',
+		ships: {
+			title: 'The ships',
+			line: 'The craft go down from ships. These stand at a scale of their own.',
+			list: 'The ships, largest first'
+		},
 		diver: 'A diver with fins',
 		diverNote: 'For scale: a drawing, taken as 1.8\u00a0m\u00a0(5.9\u00a0ft) tall.',
 		outline: (name: string) => `Outline of ${name}, seen from its right`,
@@ -164,6 +171,7 @@ export const model = {
 	views: {
 		label: 'Views of the model',
 		craft: 'The craft',
+		ship: 'The ship',
 		apart: 'Take it apart',
 		blueprint: 'Blueprint',
 		how: 'How it works',

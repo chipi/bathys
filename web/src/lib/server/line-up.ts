@@ -17,6 +17,7 @@ export interface LineCraft {
 	height: number;
 	// The side view, cut to the outline; without one the outline stands.
 	picture?: { src: string; alt: string; credit: string };
+	ship: boolean;
 	length?: { metres: number; measure: string };
 	year?: string;
 	depth?: { metres: number; note: string };
@@ -58,14 +59,16 @@ function craft(model: ModelFile): LineCraft[] {
 	const asset = content().kinds.get('asset')?.get(model.id) as Asset | undefined;
 	const said = model.lineup;
 	const picture = model.side ? stillOf(model, model.side) : undefined;
-	const depth = said
-		? { metres: said.depth_m, note: said.depth_note }
-		: asset?.depth
+	const ship = said?.kind === 'ship';
+	const depth = said?.depth_m
+		? { metres: said.depth_m, note: said.depth_note ?? '' }
+		: asset?.depth && !ship
 			? { metres: asset.depth, note: asset.depthNote ?? '' }
 			: undefined;
 	return [
 		{
 			id: model.id,
+			ship,
 			name: model.name,
 			href: modelAddress(model.id),
 			outline,
