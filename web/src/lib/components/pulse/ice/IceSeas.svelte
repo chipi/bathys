@@ -1,4 +1,4 @@
-<!-- Six seas through the year: white the ice that was there, orange what was missing to the usual
+<!-- Six seas through the year: white the ice that was there, violet what was missing to the usual
 for that day. -->
 <script lang="ts">
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
@@ -57,7 +57,12 @@ for that day. -->
 	const height = $derived(seas.length * RH + 28);
 </script>
 
-<section class="pi-wrap" aria-labelledby="pi-where-h">
+<section
+	class="pi-wrap"
+	aria-labelledby="pi-where-h"
+	style:--ice-missing={MISSING.hex}
+	style:--ice-edge={EDGE}
+>
 	<h2 id="pi-where-h">{anyMissing(data) ? words.where.title : words.where.titlePlain}</h2>
 	<p class="lead">{words.where.lead(longDay(data.shown), shortDay(data.shown))}</p>
 	<div bind:clientWidth={width}>
@@ -76,9 +81,9 @@ for that day. -->
 				{/if}
 			{/each}
 			{#each rows as { key, sea, drawn } (key)}
-				<path class="missing" d={drawn.either} style:fill={MISSING.hex} />
+				<path class="missing" d={drawn.either} />
 				<path d={drawn.held} fill="url(#pi-ice)" />
-				<path class="usual" d={drawn.usual} style:stroke={EDGE} />
+				<path class="usual" d={drawn.usual} />
 				<path class="floor" d="M0 {drawn.floor}H{width}" />
 				<text class="name" x="0" y={drawn.floor - (narrow ? 92 : 76)}>
 					{words.seas[key].name}{#if !narrow}<tspan class="tk" dx="10"
@@ -153,10 +158,12 @@ for that day. -->
 		stroke: rgb(207 230 239 / 0.08);
 	}
 	.missing {
+		fill: var(--ice-missing);
 		fill-opacity: 0.82;
 	}
 	.usual {
 		fill: none;
+		stroke: var(--ice-edge);
 		stroke-width: 1.1;
 	}
 	.floor {
