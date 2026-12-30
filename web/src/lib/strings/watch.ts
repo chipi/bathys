@@ -176,8 +176,6 @@ export const watch = {
 			'Bathys gives out no files and has no address for programs. The people who made the measurements do.',
 		waiting: 'The citation names the day of the value and stands once a day is loaded.'
 	},
-	citation: (name: string, method: string, day: string, address: string, credit: string) =>
-		`Bathys. ${name}, method ${method}: value for ${day}. ${address}. ${credit}`,
 	onward: {
 		list: 'How these numbers are made and how far to trust them: What we watch',
 		one: (name: string) => `How this is made and how far to trust it: ${name}, under What we watch`

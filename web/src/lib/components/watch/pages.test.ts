@@ -38,7 +38,7 @@ const answer: Answer = {
 	history: { series: [], preliminary: [], marks: [] },
 	map: null,
 	citation: {
-		text: 'Bathys. Made up. {address}.',
+		text: 'Bathys. Made up; read {read}. {address}.',
 		credit_line: 'c',
 		provider_url: 'u',
 		licence: 'l',
@@ -164,6 +164,7 @@ describe('the page of one question', () => {
 		expect(body).toContain('0.50 °C (0.9 °F) warmer than usual for 2 March, by 1971 to 2000.');
 		expect(body).toContain('/data/watch/x.');
 		expect(body).not.toContain('{address}');
+		expect(body).not.toContain('{read}');
 	});
 });
 

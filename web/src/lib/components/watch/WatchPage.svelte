@@ -156,8 +156,9 @@ asked in the browser. -->
 	);
 
 	const citation = $derived(
-		answer?.citation.text.replace('{address}', `${SITE || page.url.origin}${page.url.pathname}`) ??
-			''
+		answer?.citation.text
+			.replace('{address}', `${SITE || page.url.origin}${page.url.pathname}`)
+			.replace('{read}', longDay(new Date().toISOString().slice(0, 10))) ?? ''
 	);
 	let copied = $state(false);
 	async function copy() {
