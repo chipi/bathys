@@ -111,7 +111,7 @@ export function createSound(
 	return {
 		set(on: Sound[], t: number, air: number, playing: boolean) {
 			const has = (name: Sound) => playing && on.includes(name);
-			ease(master.gain, playing ? 0.3 : 0);
+			ease(master.gain, playing ? 0.9 : 0);
 			ease(muffle.frequency, air ? 6000 : 950);
 			// The sea itself, swelling slowly.
 			ease(beds.sea.gain.gain, has('water') && !air ? 0.16 + 0.05 * Math.sin(t * 0.7) : 0);

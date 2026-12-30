@@ -1,6 +1,6 @@
 # RFC-024 — A site is visited: its shape, loading and views
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §components/craft-model · TA §contracts/curated-files · TA §constraints/performance-gate ·
 > TA §constraints/webgl2-with-fallback  
 > **Related** · [RFC-021](RFC-021-craft-models-data-loading-and-views.md),
@@ -55,6 +55,35 @@ the same at every visit. Each coral and rock is set on a triangle of the surface
 
 **States.** As RFC-021: `still`, `loading`, `ready`, `failed`. With reduced motion the still stands until the reader
 opens the scene, and then nothing moves by itself. The water can be held still at any time.
+
+## Films
+
+A visit holds films: short runs inside the same scene that a reader takes hold of at any moment. A film starts with
+a press, never by itself.
+
+**One clock.** A film is shots in a row, each with its seconds, the way the eye goes and what it looks at, a second
+framing for a picture held upright, what is taken off, the nearest stop, its sounds, one sentence with its sources
+and whether it is told, likely or ours. Beside the shots stand things with a path, a pose over time and moving parts
+of their own, and lights and growths that appear for some seconds. Everything on the screen is a function of the
+film's second, so that pausing, seeking and going on are exact.
+
+**Taking hold.** A drag, a pinch or an arrow key stops the clock and gives the reader the view from where the eye
+is; "Go on" flies back in two seconds. A bar holds one tick for each shot. The line that says whose the film is
+stays on the screen all through. Off screen or in a hidden tab it stands still, and at its end it rests.
+
+**Where it is kept.** `films` in the site's file, checked by the site's schema and the content check. The page is
+prerendered with every film's sentences, sources and one still picture for each shot: that is what a reader has
+with reduced motion or without WebGL 2, where no film is offered.
+
+**Loading.** A film's run is a second data file, `/site/{site}/{film}.json`, and its code a chunk of its own that
+takes the drawing library from the viewer. Both are fetched when the film is started.
+
+**Sound.** Off until a button is pressed. Every sound is synthesised in the browser from noise and plain tones
+(Web Audio): no file, no recording and no one else's rights. The screen says that we made them.
+
+**Set aside:** a rendered video (it cannot be taken hold of, weighs tens of megabytes and cannot be translated);
+an animation format inside a model file (it carries no sources); recorded or licensed sounds (rights to check,
+and none from the village exists for us to use).
 
 ## Alternatives considered
 

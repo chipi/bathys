@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.88 · 2026-12-30  
+> **Status** · v0.91 · 2026-12-30  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -257,7 +257,8 @@ figure it names, or its own, and is stepped through or played on the shared play
 
 A site is a place that is walked round: several buildings, the reef about them and what lives there, at
 `/atlas/mission/{id}/visit`, with its geometry in `/site/{id}.json` (RFC-024, draft). Conshelf Two is the first. It is
-one more stage of the same viewer, and draws a craft that stands in it from that craft's own model.
+one more stage of the same viewer, and draws a craft that stands in it from that craft's own model. It holds films:
+shots on one clock that a reader takes hold of, fetched with their code when started (RFC-024 §Films).
 
 ### science-lens
 
@@ -2097,7 +2098,7 @@ used.
 | RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.9 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 | RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.4 | ADR (pending) | The time map's gate | none |
 | RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.4 | ADR (pending) | The first chain on a running worker | none |
-| RFC-024 | A site is visited: its shape, loading and views | Draft v0.1 | ADR (pending) | The review and publication of the first site | none |
+| RFC-024 | A site is visited: its shape, loading and views | Draft v0.2 | ADR (pending) | The review and publication of the first site | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -2164,6 +2165,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.91 · 2026-12-30 · §components/craft-model: a site's films; `map`: RFC-024 v0.2.
 - v0.90 · 2026-12-30 · §components/craft-model: a site that is visited; `map`: RFC-024 v0.1.
 - v0.89 · 2026-12-30 · The command `sea-ice`, the page `/pulse/ice` and route 28 for `sea-ice`; `map`: RFC-014 v0.19 and
   RFC-023 v0.4.
