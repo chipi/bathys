@@ -12,6 +12,9 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 	// The bar is a round length near a quarter of the longest craft.
 	const bar = $derived(Math.max(1, Math.round(Math.max(...craft.map((c) => c.width)) / 4)));
 	const widest = $derived(Math.max(...craft.map((c) => c.width)));
+	// Those drawn wider than a column share the room; each of the rest, the diver too, takes a column.
+	const wide = $derived(craft.filter((c) => c.width >= widest / 4));
+	const share = $derived(wide.reduce((sum, c) => sum + c.width, 0));
 
 	// Once a picture has arrived, the outline under it is put away: without script the picture
 	// covers it.
@@ -23,7 +26,10 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 	}
 </script>
 
-<div class="lu" style="--widest:{widest}; --others:{craft.length}">
+<div
+	class="lu"
+	style="--widest:{widest}; --share:{share}; --others:{craft.length + 1 - wide.length}"
+>
 	<ul role="list" aria-label={text.list}>
 		{#each craft as one (one.id)}
 			<li class={[one.width < widest / 4 && 'lu-narrow']} style="--w:{one.width}; --h:{one.height}">
@@ -102,8 +108,8 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 		--column: 10rem;
 	}
 	ul {
-		/* The metre as drawn: the widest craft takes what the narrow columns leave. */
-		--metre: min(calc((100cqw - var(--others) * var(--column)) / var(--widest)), 56px);
+		/* The metre as drawn: the wide craft take what the narrow columns leave. */
+		--metre: min(calc((100cqw - var(--others) * var(--column)) / var(--share)), 56px);
 		display: grid;
 		grid-auto-flow: column;
 		grid-template-rows: auto auto;
@@ -230,7 +236,7 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 		font-size: 0.75rem;
 		color: var(--muted);
 		/* The same metre as the craft above. */
-		--metre: min(calc((100cqw - var(--others) * var(--column)) / var(--widest)), 56px);
+		--metre: min(calc((100cqw - var(--others) * var(--column)) / var(--share)), 56px);
 	}
 	.lu-bar {
 		inline-size: calc(var(--bar) * var(--metre));
