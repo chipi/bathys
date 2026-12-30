@@ -1,6 +1,6 @@
 # UXS-010 — Home and the Atlas index
 
-> **Status** · Draft v0.17 · 2026-12-29  
+> **Status** · Draft v0.18 · 2026-12-30  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/index.html`, `atlas.html`, `mockup.js`,
 > `base.css`, `flavors.css`; `/atlas/articles` is not in it and is drafted from textual descriptions)  
 > **IA anchor** · IA §surfaces/home · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -87,14 +87,15 @@ Home, 960px and up
 Home, 640px and below          Atlas index
 ┌──────────────────────┐       ┌──────────────────────────────┐
 │ one line on Bathys   │       │ Atlas + one line             │
-│ The ocean today      │       │ (kind)(kind)(kind)(kind) …   │
-│ fig   fig   fig      │       │ Journeys  [▣][▣][▣][▣][▣] …  │
-│ chart                │       │ (All oceans …) (Any depth …) │
-│ headline, search     │       │ (By depth)(Table)            │
-│ (globe, 260px)       │       │ ┌ bands with places ───────┐ │
-│ Go down …            │       │ └──────────────────────────┘ │
-└──────────────────────┘       │ Expeditions over time ─chart─│
-                               └──────────────────────────────┘
+│ The ocean today      │       │ one long read, large         │
+│ fig   fig   fig      │       │ index of six                 │
+│ chart                │       │ Follow an animal  [▣][▣]     │
+│ headline, search     │       │ Dives and wrecks  [▣][▣]     │
+│ (globe, 260px)       │       │ (All oceans …) (Any depth …) │
+│ Go down …            │       │ (By depth)(Table)            │
+└──────────────────────┘       │ ┌ bands with places ───────┐ │
+                               │ └──────────────────────────┘ │
+                               │ Expeditions over time ─chart─│
 ```
 
 ### Home
@@ -120,9 +121,10 @@ Home, 640px and below          Atlas index
 | Region | Rule |
 |---|---|
 | Page | Up to 1240px, padding by `--gutter`, 72px below. |
-| Head | "Atlas" in the display family, `clamp(2.3rem, 5vw, 3.6rem)`; one line in `--muted`, at most 60 characters wide, naming what the Atlas holds. |
-| Kind row | Pills at least 44px high, padding 10px 16px, 8px apart, wrapping: a kind's name with its dot, and its count in `--muted` mono 0.85rem. Places, Species, Research assets, Missions, Organizations, then Migrations, which leads down the page to the journeys. These are pills, not the picture tiles of a catalogue (UXS-002). |
-| Journeys | Heading 1.6rem. Cards at least 170px wide filling the row, 14px apart: a photograph at 4:3, radius 8px; the region in mono capitals 0.66rem `--muted`; the title in the name family, weight 500, 1.15rem. |
+| Head | "Atlas" in the display family, `clamp(2.3rem, 5vw, 3.6rem)`; one line in `--muted`, at most 60 characters wide, naming what the Atlas holds; 16px under it the opening. |
+| Opening | From 701px two columns, 1.35 to 1, 14px apart: one long read large (at least 470px high, radius 16px, the article's opening picture under a dark foot; over it "Long read · animal · where" 0.86rem, the title in the display family 2.3rem at weight 300, one line), and beside it the index of six; one column below. |
+| Index of six | Places, Species, Ships and machines, Expeditions, Organizations, Long reads: rows of equal height over hairlines, each a link with a picture 92 by 58px (radius 8px), the plain name 1.2rem, one line 0.86rem and the count in tabular figures at the right. No pills. |
+| Rows of long reads | "Follow an animal": heading 1.9rem at weight 300 with a line under it and "All ten" at the right in `--link`; four cards, each the article's opening picture at 3:2 with radius 12px, "animal · where" 0.86rem and the title 1.14rem; a drawing of ours says so under it. "Dives and wrecks": the same with three cards, the article's kicker above each title, and "All long reads". 52px above each row and above the view switch. Two cards to a row at 700px and below, the links under their headings. |
 | Filters | Two groups of small pills, 36px high, 0.8rem, hairline border, `--muted`: All oceans, Atlantic, Pacific, Indian, Southern, Arctic; and Any depth, Sunlit, Twilight, Midnight, Abyss. |
 | View switch | "By depth" and "Table", the same pills, 44px high below 960px. |
 | By depth | A block with 18px corners holding the places in order of depth, not to scale. Each of the bands Sunlit, Twilight, Midnight, Abyss and Trenches is a section on its own ground, its name and range in mono 12px at the left (200px; 84px at 640px and below) and a 1px amber line beside its places. A place stands in the band of the first depth its entry gives: a chip with its one dot, the linked name, the depth in `--muted` mono. Within a section the places run down columns of at least 380px, two where the width holds them. One stamp says that the spacing is not to scale. |
@@ -138,7 +140,7 @@ and links of the pages around it and adds no token.
 | Page | Rule |
 |---|---|
 | `/atlas/articles` | Under the Atlas index's ground: a breadcrumb to the Atlas, the head with one line, a row of jump links to the parts, then one part per kind of place, in the order of the kind tiles. Each part is a grid of the feature tiles of UXS-006: picture and credit, kicker, title as a link, one line, reading time and, after "About", the subject as a link to the place's entry. One column below 640px, two from 640px, three from 960px. |
-| The link to it | On the Atlas index under the journeys, at least 44px high; at the foot of every feature article, under "Cite this page". |
+| The link to it | On the Atlas index "All long reads" and the index row "Long reads"; "All ten" leads to its first part, "Follow an animal", which holds the articles about one animal; at the foot of every feature article, under "Cite this page". |
 
 ## Component states
 
@@ -151,7 +153,7 @@ Static appearance per state. No timing and no transitions.
 | Active | A chosen pill has `--ink` text and border. The current kind has the pill current wash. |
 | Focus | A 2px `--accent` outline, offset 3px, on pins, links, pills and cards. The Home field shows focus by an `--accent` border on its pill. |
 | Disabled | No control is drawn disabled. |
-| Loading | A journey's photograph holds its 4:3 place in the row until it arrives. Nothing else is drawn. |
+| Loading | A card's picture holds its 3:2 place in the row until it arrives. Nothing else is drawn. |
 | Empty | Not drawn. |
 | Error | Not drawn. |
 
@@ -162,7 +164,7 @@ Static appearance per state. No timing and no transitions.
 - Home has one first-level heading, and at every width the reading order is the order on screen.
 - Each pin is a link whose name says what it is; the globe and the chart have a text alternative. The globe's
   says what is seen and that it opens the Globe.
-- The journey photographs are decoration beside their titles.
+- The pictures of the opening and the rows are decoration beside their titles.
 - The filters and the view switch are groups with a pressed state.
 - Pins, pills, the evidence marker and every row are at least 44px to touch on a phone, though the mock-up draws the
   filter pills at 36px and the marker at 24px.
@@ -181,7 +183,7 @@ Static appearance per state. No timing and no transitions.
 - [ ] The Atlas index offers no catalogue of people or of events.
 - [ ] Every feature article is on `/atlas/articles`, one click from the Atlas index.
 - [ ] Every piece with a page is on the list of its section.
-- [ ] Every kind's pill leads to that kind, and its count is the number of entries behind it.
+- [ ] Every row of the index leads to its kind, and its count is the number of entries behind it.
 - [ ] The stamp under the view by depth is visible.
 - [ ] Each place in the view by depth has one dot.
 - [ ] The zones on Home and on Science carry the same names and depths.
@@ -209,6 +211,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.18 · 2026-12-30 · The Atlas index opens with one long read beside an index of six, then two rows of long reads
+  (owner), where v0.17 had a row of pills and a row of journeys.
 - v0.17 · 2026-12-29 · The view by depth is one section for each band at every width, where v0.16 kept a scale on a
   wide screen on which crowded places stood in the wrong band.
 - v0.16 · 2026-12-29 · On a phone the view by depth is a column in order of depth, not a scale, where v0.15 had a

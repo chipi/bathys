@@ -1005,6 +1005,9 @@ Certain whales and dolphins use it to work out what is in the water around them,
 A current of water that goes round in a circle. In the sea,
 eddies can bring nutrients up from colder, deeper water.
 
+**Long read**
+The visible name of a feature article on the Atlas.
+
 **eDNA (Environmental DNA)**
 Genetic material that living things leave behind, collected from
 water, sediment, soil or air. It can show many species that are
@@ -2543,7 +2546,7 @@ coral uses, and they give many corals their colour.
 ## Changelog
 
 - v0.19 · 2026-12-30 · Glossary: added Expeditions and Ships and machines, the names a reader sees for missions and
-  research assets.
+  research assets, and Long read.
 - v0.18 · 2026-12-29 · Glossary: added Biodiversity, Sea ice, Sponge, Submarine canyon, Caldera,
   Black coral, Coralligenous, Brine pool, Coelacanth, Volcano and Seafloor, as
   `content/glossary.json`; Volcano and Seafloor await independent review.
