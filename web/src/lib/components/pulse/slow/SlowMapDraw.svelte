@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { slow as words } from '#lib/strings/pulse-slow.ts';
 	import { MAP, paintMap } from './paint.ts';
-	import { bound, walk, type Point } from './slow.ts';
+	import { bound, movedBy, walk, type Cut, type Point } from './slow.ts';
 
 	let {
 		relief,
@@ -16,7 +16,7 @@
 		line: Point[];
 		probe: Point | null;
 		// `done` is false while the pointer is down.
-		ondraw: (line: Point[], done: boolean) => void;
+		ondraw: (line: Point[], done: boolean, moved?: Cut['moved']) => void;
 	} = $props();
 
 	const W = 880;
@@ -97,8 +97,9 @@
 		if (!by) return;
 		event.preventDefault();
 		const next: Point[] = [ends[0], ends[1]];
-		next[end] = bound([next[end][0] + by[0], next[end][1] + by[1]]);
-		ondraw(next, true);
+		const asked: Point = [next[end][0] + by[0], next[end][1] + by[1]];
+		next[end] = bound(asked);
+		ondraw(next, true, movedBy([asked]));
 	}
 </script>
 

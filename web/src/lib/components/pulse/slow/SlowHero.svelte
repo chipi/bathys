@@ -27,6 +27,7 @@ colour and the depth. -->
 		section,
 		walk,
 		type Arrays,
+		type Cut,
 		type CutName,
 		type EquatorPoint,
 		type LayerName,
@@ -260,7 +261,7 @@ colour and the depth. -->
 			],
 			atlantic: [
 				[0.067, 1250, 0.122, 620, c.sinksShort],
-				[0.389, 500, 0.486, 1500, c.breathes]
+				[0.389, 3000, 0.486, 1500, c.breathes]
 			],
 			pacific: [
 				[0.208, 820, 0.229, 2350, c.little],
@@ -268,7 +269,7 @@ colour and the depth. -->
 			],
 			indian: [
 				[0.104, 500, 0.229, 2300, c.arabian],
-				[0.694, 300, 0.569, 1700, c.fromSouth]
+				[0.694, 3000, 0.569, 1700, c.fromSouth]
 			]
 		};
 		return (all[view.cut.name] ?? []).map(([x, depth, tx, down, [title, sub]]) => ({
@@ -290,11 +291,26 @@ colour and the depth. -->
 			label
 		});
 		const l = words.legend;
+		// The atlas holds nothing below its deepest level: the key says so where the cut goes deeper.
+		const floorOfAtlas = data?.levels.at(-1) ?? Infinity;
+		const below =
+			bottom > floorOfAtlas && deepest > floorOfAtlas
+				? [
+						{
+							colour: `rgb(${UNMEASURED.join(' ')})`,
+							label: l.below(floorOfAtlas.toLocaleString('en-US'))
+						}
+					]
+				: [];
 		if (view.layer === 'oxygen') {
-			return [chip(340, l.oxygen[0]), chip(100, l.oxygen[1]), chip(10, l.oxygen[2])];
+			return [chip(340, l.oxygen[0]), chip(100, l.oxygen[1]), chip(10, l.oxygen[2]), ...below];
 		}
-		if (view.layer === 'temperature') return [0, 10, 20, 30].map((v) => chip(v, l.degrees(v)));
-		if (view.layer === 'salt') return [33.5, 35, 36.4, 39].map((v) => chip(v, l.salt(v)));
+		if (view.layer === 'temperature') {
+			return [...[0, 10, 20, 30].map((v) => chip(v, l.degrees(v))), ...below];
+		}
+		if (view.layer === 'salt') {
+			return [...[33.5, 35, 36.4, 39].map((v) => chip(v, l.salt(v))), ...below];
+		}
 		const [cold, warm, more] = view.layer === 'change' ? [1, 1, 2.2] : [4, 4, 8];
 		const unmeasured = { colour: `rgb(${UNMEASURED.join(' ')})`, label: l.unmeasured };
 		return [
@@ -350,15 +366,17 @@ colour and the depth. -->
 			return (month ? p.was : p.after)(found.temperature!.toFixed(1), said(Math.abs(v).toFixed(1)));
 		};
 		const word =
-			found.shown < 0.5
-				? p.none
-				: sea.layer === 'oxygen'
-					? oxygenWord(v)
-					: sea.layer === 'temperature'
-						? p.degrees(v.toFixed(1))
-						: sea.layer === 'salt'
-							? p.salt(v.toFixed(1))
-							: difference();
+			depth > sea.levels.at(-1)!
+				? p.below
+				: found.shown < 0.5
+					? p.none
+					: sea.layer === 'oxygen'
+						? oxygenWord(v)
+						: sea.layer === 'temperature'
+							? p.degrees(v.toFixed(1))
+							: sea.layer === 'salt'
+								? p.salt(v.toFixed(1))
+								: difference();
 		const value =
 			sea.layer === 'oxygen' && found.shown >= 0.5 ? `${p.oxygen(v.toFixed(0))} · ` : '';
 		return { point, title: p.at(depthSaid(depth), word), detail: value + whereSaid(point) };
@@ -425,7 +443,7 @@ colour and the depth. -->
 		const line = name === 'own' ? [view.cut.line[0], view.cut.line.at(-1)!] : data.lines[name];
 		onview({ ...view, cut: { name, line } });
 	}
-	function drawn(next: Point[], done: boolean) {
+	function drawn(next: Point[], done: boolean, moved?: Cut['moved']) {
 		at = null;
 		if (!done) {
 			draft = next;
@@ -433,7 +451,7 @@ colour and the depth. -->
 			return;
 		}
 		draft = null;
-		onview({ ...view, cut: { name: 'own', line: next } });
+		onview({ ...view, cut: { name: 'own', line: next, moved } });
 	}
 	const ends = $derived(
 		view.cut.name === 'own'
@@ -604,7 +622,10 @@ colour and the depth. -->
 		</nav>
 	</div>
 	<div class="bar third">
-		<p class="sentence" id="ps-about" aria-live="polite">{sentence}</p>
+		<p class="sentence" id="ps-about" aria-live="polite">
+			{sentence}
+			{view.cut.moved ? words.about.moved[view.cut.moved] : ''}
+		</p>
 		<ul class="key">
 			{#each legend as item (item.label)}
 				<li><i style:background={item.colour}></i>{item.label}</li>

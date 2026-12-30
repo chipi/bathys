@@ -1,4 +1,4 @@
-<!-- Four slow currents on one axis of years, read together at one moment, over the stretch a
+<!-- Four slow changes on one axis of years, read together at one moment, over the stretch a
 reader chooses, each openable to its finest data; then the heat of each year as a stripe. A filled
 area stands on zero: the first year's heat, and the first year's level. -->
 <script lang="ts">
@@ -13,6 +13,7 @@ area stands on zero: the first year's heat, and the first year's level. -->
 		ticks,
 		windowOf,
 		within,
+		yearMeans,
 		type Point,
 		type RangeName
 	} from '../chart/series.ts';
@@ -211,11 +212,17 @@ area stands on zero: the first year's heat, and the first year's level. -->
 		}
 		if (sea) {
 			const r = riseOf(sea);
-			out.sea = [c.rise(signed(r.cm, 1)), c.span(r.first, r.last)];
+			const day = new Date(`${sea.to}T00:00:00Z`);
+			// The newest year may not be over: how far it reaches is said.
+			const reaches =
+				day.getUTCFullYear() === r.last
+					? `; ${c.reaches(r.last, dateSaid(r.last + (day.getTime() - Date.UTC(r.last, 0, 1)) / 31_557_600_000, 'day').replace(` ${r.last}`, ''))}`
+					: '';
+			out.sea = [c.rise(signed(r.cm, 1)), c.span(r.first, r.last) + reaches];
 		}
 		if (acid) {
 			const a = acidOf(acid);
-			out.acid = [c.ph(a.first, a.last), c.voyages(a.voyages)];
+			out.acid = [c.ph(a.first, a.last), `${c.voyages(a.voyages)}, ${a.since} to ${a.until}`];
 		}
 		return out;
 	});
@@ -225,7 +232,7 @@ area stands on zero: the first year's heat, and the first year's level. -->
 			: key === 'sea'
 				? c.seaSince(sea!.years[0][0])
 				: key === 'acid'
-					? c.acidSince(Math.floor(acid!.voyages[0][0]))
+					? c.acidSince(acidOf(acid!).since, acidOf(acid!).until)
 					: c.oxygenSince;
 
 	const guideOf = (shown: Point[]): [Point, Point] | null => {
@@ -240,7 +247,9 @@ area stands on zero: the first year's heat, and the first year's level. -->
 
 	// The few figures of an opened chart, for the years chosen.
 	function figures(row: (typeof rows)[number]): [string, string][] {
-		const found = figuresOf(row.shown);
+		// The fastest ten years are chosen among whole years' averages.
+		const annual = row.key === 'acid' ? yearMeans(row.shown) : within(row.points, span);
+		const found = figuresOf(row.shown, annual);
 		if (!found || row.key === 'oxygen') return [];
 		const { key, kind } = row;
 		const f = c.figures;
@@ -261,9 +270,12 @@ area stands on zero: the first year's heat, and the first year's level. -->
 			[f.change, more(total)],
 			[f.pace, key === 'acid' ? `pH ${signed(found.decade, 3)}` : unit(key, found.decade)]
 		];
-		if (found.fastest && key !== 'acid') {
+		if (found.fastest) {
 			const t = found.fastest;
-			out.push([f.fastest, f.span(dateSaid(t.from, kind), dateSaid(t.to, kind), more(t.change))]);
+			out.push([
+				f.fastest,
+				f.span(dateSaid(t.from, 'year'), dateSaid(t.to, 'year'), more(t.change))
+			]);
 		}
 		out.push([f.high, dated(found.high)], [f.low, dated(found.low)]);
 		return out;

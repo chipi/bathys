@@ -53,6 +53,10 @@
 	let inset = $state.raw<Arrays | null>(null);
 	let relief = $state.raw<Arrays | null>(null);
 	let failed = $state(false);
+	// Each record's citation, as its evidence gives it.
+	let cited = $state.raw<Record<string, string>>({});
+	const cite = (answer: { data: { id: string }; evidence: { credit_text: string }[] }) =>
+		(cited = { ...cited, [answer.data.id]: answer.evidence[0].credit_text });
 	let details = $state.raw<{ heat?: HeatDetail | false; sea?: SeaDetail | false }>({});
 	const revisions: Record<string, string> = {};
 	let asked = 0;
@@ -112,6 +116,8 @@
 				productBundle<MonthData>('sea-this-month', signal).catch(() => null)
 			]);
 			slices = cut;
+			cite(cut);
+			if (newest) cite(newest);
 			month = newest;
 			view = viewOf(location.search, cut.data.lines);
 			if (view.layer === 'month' && !newest) view = { ...view, layer: 'oxygen' };
@@ -126,6 +132,7 @@
 		productBundle<HeatData>('sea-heat', signal).then(
 			(a) => {
 				revisions['sea-heat'] = a.rev;
+				cite(a);
 				heat = a.data;
 			},
 			() => {}
@@ -133,12 +140,16 @@
 		productBundle<SeaData>('sea-level', signal).then(
 			(a) => {
 				revisions['sea-level'] = a.rev;
+				cite(a);
 				level = a.data;
 			},
 			() => {}
 		);
 		productBundle<AcidData>('sea-acidity', signal).then(
-			(a) => (acid = a.data),
+			(a) => {
+				cite(a);
+				acid = a.data;
+			},
 			() => {}
 		);
 		return () => leave!.abort();
@@ -172,7 +183,7 @@
 		}
 		if (acid) {
 			const a = acidOf(acid);
-			out.push({ value: a.fall, label: words.strip.acid(a.since, a.first, a.last) });
+			out.push({ value: a.fall, label: words.strip.acid(a.since, a.until, a.first, a.last) });
 		}
 		out.push({ value: words.strip.oxygenValue, label: words.strip.oxygen });
 		return out;
@@ -196,6 +207,7 @@
 			const m = Math.min(11, Math.floor((last % 1) * 12));
 			out.push(s.acid(`${monthName(m, 'long')} ${Math.floor(last)}`));
 		}
+		if (heat) out.push(s.energy);
 		out.push(s.loss, s.pace);
 		return out;
 	});
@@ -241,6 +253,14 @@
 			/>
 		{/if}
 		<p class="ps-sources">{sources.join(' ')}</p>
+		{#if Object.keys(cited).length}
+			<div class="ps-sources">
+				<p>{words.sources.cited}</p>
+				<ul>
+					{#each Object.entries(cited) as [id, text] (id)}<li>{text}</li>{/each}
+				</ul>
+			</div>
+		{/if}
 	</div>
 </main>
 
@@ -290,6 +310,14 @@
 		color: #a9c4d4;
 		font-size: 0.84rem;
 		line-height: 1.5;
+	}
+	.ps-sources p,
+	.ps-sources ul {
+		margin: 0;
+	}
+	.ps-sources ul {
+		padding-inline-start: 1.2em;
+		overflow-wrap: anywhere;
 	}
 	@media (scripting: enabled) {
 		.ps-wait {

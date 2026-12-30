@@ -186,6 +186,14 @@ export function floorAlong(
 export interface Cut {
 	name: CutName | 'own';
 	line: Point[];
+	/** Set where the line asked for reached too far and was brought back. */
+	moved?: 'south' | 'north';
+}
+
+/** Which way a line was brought back to lie within the latitudes the view draws. */
+export function movedBy(line: Point[]): Cut['moved'] {
+	if (line.some(([lat]) => lat > 78)) return 'south';
+	return line.some(([lat]) => lat < -77) ? 'north' : undefined;
 }
 
 export interface View {
@@ -221,7 +229,11 @@ export function viewOf(search: string, lines: Record<CutName, Point[]>): View {
 	const name = CUTS.find((c) => c === named);
 	return {
 		cut: drawn
-			? { name: 'own', line: own.map((p) => bound(p as Point)) }
+			? {
+					name: 'own',
+					line: own.map((p) => bound(p as Point)),
+					moved: movedBy(own as Point[])
+				}
 			: { name: name ?? 'world', line: lines[name ?? 'world'] },
 		layer: LAYERS.includes(layer) ? layer : 'oxygen',
 		upper: query.get('depth') === 'upper'

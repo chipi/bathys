@@ -40,19 +40,22 @@ export interface Figures {
 	decade: number;
 	high: Point;
 	low: Point;
-	/** The ten years with the greatest rise, where the stretch is long enough to choose among. */
+	/** The ten years of the greatest change the way the whole goes, from year averages, where
+	 * the stretch is long enough to choose among. */
 	fastest: { from: number; to: number; change: number } | null;
 }
 
-export function figuresOf(points: Point[]): Figures | null {
+export function figuresOf(points: Point[], years = yearMeans(points)): Figures | null {
 	if (points.length < 2) return null;
 	const first = points[0];
 	const last = points.at(-1)!;
+	const slope = fit(points).slope;
+	const way = slope < 0 ? -1 : 1;
 	let fastest: Figures['fastest'] = null;
-	if (last[0] - first[0] >= 15) {
-		for (const [t, v] of points) {
-			const later = nearest(points, t + 10, 0.2);
-			if (later && (!fastest || later[1] - v > fastest.change)) {
+	if (years.length && years.at(-1)![0] - years[0][0] >= 15) {
+		for (const [t, v] of years) {
+			const later = nearest(years, t + 10, 0.2);
+			if (later && (!fastest || way * (later[1] - v) > way * fastest.change)) {
 				fastest = { from: t, to: later[0], change: later[1] - v };
 			}
 		}
@@ -60,11 +63,21 @@ export function figuresOf(points: Point[]): Figures | null {
 	return {
 		first,
 		last,
-		decade: fit(points).slope * 10,
+		decade: slope * 10,
 		high: points.reduce((a, p) => (p[1] > a[1] ? p : a)),
 		low: points.reduce((a, p) => (p[1] < a[1] ? p : a)),
 		fastest
 	};
+}
+
+/** The average of each year's points, at the middle of the year. */
+export function yearMeans(points: Point[]): Point[] {
+	const by = new Map<number, number[]>();
+	for (const [t, v] of points) {
+		const year = Math.floor(t + 1e-6);
+		by.set(year, [...(by.get(year) ?? []), v]);
+	}
+	return [...by].map(([year, list]) => [year + 0.5, list.reduce((a, b) => a + b, 0) / list.length]);
 }
 
 /** About `count` round values between the two, with the decimals they need. */

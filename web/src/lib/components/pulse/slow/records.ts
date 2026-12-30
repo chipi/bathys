@@ -46,6 +46,7 @@ export function riseOf({ years }: SeaData) {
 export function acidOf({ line, voyages }: AcidData) {
 	return {
 		since: Math.floor(line[0][0]),
+		until: Math.floor(line[1][0]),
 		first: line[0][1].toFixed(2),
 		last: line[1][1].toFixed(2),
 		fall: (line[1][1] - line[0][1]).toFixed(2).replace('-', '−'),

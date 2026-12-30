@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { acidOf, energyYears, heatOf, riseOf } from './records.ts';
-import { extremes, paintCut, shown, type Sea } from './paint.ts';
+import { extremes, paintCut, reading, shown, type Sea } from './paint.ts';
 import {
 	acrossEquator,
 	addressOf,
@@ -258,7 +258,7 @@ describe('the sentence about the cut', () => {
 
 	it('names a part of a whole', () => {
 		expect(nearest(0.165, words.shares)).toBe('a sixth');
-		expect(nearest(0.31, words.fractions)).toBe('A third');
+		expect(nearest(0.31, words.fractions)).toBe('a third');
 	});
 });
 
@@ -337,5 +337,27 @@ describe('the heat said so that it can be grasped', () => {
 		expect(energyYears(-75)).toBe(100);
 		expect(energyYears(0.3)).toBe(0);
 		expect(words.currents.energy(0, true)).toContain('under a year');
+	});
+});
+
+describe('what the view does not hold', () => {
+	it('is not read below the atlas’s deepest level', () => {
+		const deep = sea({ floor: new Float32Array([9000, 9000]) });
+
+		expect(reading(deep, 0, 200).shown).toBe(1);
+		expect(reading(deep, 0, 201).shown).toBe(0);
+	});
+
+	it('says that a line was brought back within the latitudes drawn', () => {
+		expect(viewOf('?cut=85,10_40,10', LINES).cut).toMatchObject({ moved: 'south' });
+		expect(viewOf('?cut=-85,10_40,10', LINES).cut.moved).toBe('north');
+		expect(viewOf('?cut=60,10_40,10', LINES).cut.moved).toBeUndefined();
+	});
+
+	it('says a very short cut as under 10 km', () => {
+		const said = cutSentence('salt', found({ km: 3 }), false, { name: '', long: '' });
+
+		expect(said).toContain('Under 10 km through the sea');
+		expect(said).not.toContain('0 miles');
 	});
 });

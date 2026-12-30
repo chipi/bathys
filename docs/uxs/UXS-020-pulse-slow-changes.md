@@ -63,7 +63,7 @@ Dark only, on a blue ground that pales towards the sea's surface.
 │ colours of the cut                      floor · upper 500  │
 │ the sentence about this cut                         legend │
 │ three figures                                              │
-│ Four slow currents, then one stripe a year                 │
+│ Four slow changes, then one stripe a year                 │
 │ Where the sea can hardly breathe: a map at 400 m           │
 └────────────────────────────────────────────────────────────┘
 ```
@@ -76,7 +76,7 @@ Dark only, on a blue ground that pales towards the sea's surface.
 | Choices | Words with an amber rule under the chosen one: the cuts, the colours, the depth. |
 | Headline | "The sea is changing too slowly to see." over the four lasting colours. Over the newest month, its own: far warmer or far cooler than usual below the surface where the cut holds 3 °C or more either way at 50 m or deeper, otherwise the month's name. The opening sentence under the picture follows the depth chosen. |
 | Sentence | What this cut holds, worked out from it, with the value where a difference is said. |
-| Four currents | One axis of years: heat and sea level filled from the level of their first year, acidity as each voyage with the line through them, oxygen as two ends with dots between, no fill and nothing read between them. |
+| Four changes | One axis of years: heat and sea level filled from the level of their first year, acidity as each voyage with the line through them, oxygen as two ends with dots between, no fill and nothing read between them. |
 | Map at 400 m | Full width, with its key. |
 | Sources | At the foot: each source, what its numbers are and how far they reach. |
 
@@ -88,6 +88,7 @@ Dark only, on a blue ground that pales towards the sea's surface.
 | Years | All, Since 1993, 20 years, 10 years, as words with an amber rule. The scale follows, with round numbers; a filled area keeps its zero. |
 | Look closer | One chart opens in place to 320px and the others fold to their headings. It draws the finest record its source gives: heat by quarter, sea level about every ten days, each voyage. |
 | Under it | At the start, at the end, change, pace over ten years, the fastest ten years where the stretch is long enough, highest and lowest, all of the years shown; for oxygen the margin of the study and why no year is drawn. Two or three sentences, the science article where there is one, and for the sea level two numbered marks, each with its source. |
+| Depth | The atlas holds nothing below 5,500 m: water deeper is grey, the key says so, and no figure is read from there. |
 | Heat | Said first as years of the world's energy use, to one figure; the joules second. |
 
 The chart that is read (`LineChart`) and the sums of a series (`series.ts`) are shared, for other charts of Pulse.

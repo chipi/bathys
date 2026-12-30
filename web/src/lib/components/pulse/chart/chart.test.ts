@@ -94,3 +94,24 @@ describe('the chart', () => {
 		expect(html).toContain('class="zero');
 	});
 });
+
+describe('the fastest ten years', () => {
+	// Twelve points a year, so that a single one swings far from its year.
+	const monthly: Point[] = Array.from({ length: 360 }, (_, i) => [
+		1995 + i / 12,
+		(i < 240 ? i / 120 : 2 + (i - 240) / 40) + (i % 12 === 0 ? 5 : 0)
+	]);
+
+	it('are chosen from year averages, not from single points', () => {
+		const { fastest } = figuresOf(monthly)!;
+
+		expect(fastest).toMatchObject({ from: 2014.5, to: 2024.5 });
+		expect(fastest!.change).toBeLessThan(5);
+	});
+
+	it('are of the greatest fall where the whole falls', () => {
+		const falling: Point[] = monthly.map(([t, v]) => [t, -v]);
+
+		expect(figuresOf(falling)!.fastest!.change).toBeLessThan(0);
+	});
+});

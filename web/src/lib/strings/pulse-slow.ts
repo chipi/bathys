@@ -20,7 +20,7 @@ export const slow = {
 		atlantic: ['Greenland', 'Antarctica'],
 		pacific: ['Alaska', 'Antarctica'],
 		indian: ['Pakistan', 'Antarctica'],
-		equator: ['New Guinea', 'Ecuador']
+		equator: ['Indonesia', 'Ecuador']
 	},
 	marks: {
 		equator: 'Equator',
@@ -40,7 +40,7 @@ export const slow = {
 	depths: { name: 'How deep the cut is drawn', floor: 'To the sea floor', upper: 'Upper 500 m' },
 	// The colour in words, under the picture.
 	says: {
-		oxygen: 'The colour is measured oxygen: pale is rich, dark is almost none.',
+		oxygen: 'The colour is oxygen: pale is rich, dark is almost none.',
 		temperature: 'The colour is temperature: blue is cold, red is warm.',
 		salt: 'The colour is salt: pale is fresher, pink is saltier.',
 		change:
@@ -61,7 +61,7 @@ export const slow = {
 	},
 	path: 'The dotted path is simplified.',
 	averages: (first: number, last: number) =>
-		`An average of many years, ${first} to ${last}, not the state of today.`,
+		`A mapped average of measurements from ${first} to ${last}, with the gaps filled, not the state of today.`,
 	placesShown: (shown: number, near: number) =>
 		`The picture names ${shown} of the ${near} places near this line that Bathys tells of.`,
 	legend: {
@@ -72,33 +72,34 @@ export const slow = {
 		usual: 'as usual',
 		unchanged: 'no change',
 		warmer: (value: number) => `warmer by ${value} °C`,
-		unmeasured: 'hardly measured'
+		unmeasured: 'hardly measured',
+		below: (depth: string) => `not measured below ${depth} m`
 	},
 	captions: {
 		sinks: ['Cold water sinks', 'full of oxygen, near Greenland'],
 		sinksShort: ['Cold water sinks', 'near Greenland, full of oxygen'],
 		flows: [
 			'It flows south, then east round Antarctica',
-			'and gives off oxygen to everything that lives in it'
+			'and what lives in it uses up its oxygen on the way'
 		],
 		left: (fraction: string): [string, string] => [
-			`${fraction} of the oxygen is left`,
-			'when the deep water reaches Alaska'
+			'Deep water off Alaska',
+			`holds ${fraction} as much oxygen as off Greenland`
 		],
 		breathes: ['The Atlantic breathes', 'even its deep water is rich in oxygen'],
 		little: ['Little oxygen', 'this dark water has almost none'],
-		south: ['Fresh water from the south', 'the North Pacific gets it last'],
+		south: ['Oxygen-rich water from the south', 'the North Pacific gets it last'],
 		arabian: ['The Arabian Sea', 'one of the largest waters with almost no oxygen'],
 		fromSouth: ['Oxygen comes from the south', 'with the deep water from around Antarctica']
 	},
 	fractions: [
-		[0.2, 'A fifth'],
-		[0.25, 'A quarter'],
-		[1 / 3, 'A third'],
-		[0.4, 'Two fifths'],
-		[0.5, 'Half'],
-		[0.6, 'Three fifths'],
-		[2 / 3, 'Two thirds']
+		[0.2, 'a fifth'],
+		[0.25, 'a quarter'],
+		[1 / 3, 'a third'],
+		[0.4, 'two fifths'],
+		[0.5, 'half'],
+		[0.6, 'three fifths'],
+		[2 / 3, 'two thirds']
 	] as [number, string][],
 	shares: [
 		[0.05, 'a twentieth'],
@@ -118,6 +119,12 @@ export const slow = {
 	},
 	// The sentence about the cut that is drawn.
 	about: {
+		short: (deep: string) => `Under 10 km through the sea, down to about ${deep} m.`,
+		shortTop: 'Under 10 km through the sea, the upper 500 m.',
+		moved: {
+			south: 'This line reached beyond 78° N and was moved south.',
+			north: 'This line reached beyond 77° S and was moved north.'
+		},
 		long: (km: string, miles: string, deep: string) =>
 			`${km} km (${miles} miles) through the sea, down to about ${deep} m.`,
 		top: (km: string, miles: string) =>
@@ -131,11 +138,11 @@ export const slow = {
 		salt: (low: string, high: string) =>
 			`The salt goes from ${low} to ${high} on the practical salinity scale.`,
 		warmed: (value: string, depth: string, where: string) =>
-			`Since the 1950s the water has warmed by up to ${value} °C, at about ${depth} m near ${where}`,
+			`Since the 1950s the water has warmed by up to ${value} °C in places, at about ${depth} m near ${where}`,
 		cooled: (value: string, depth: string, where: string) =>
 			`cooled by up to ${value} °C at about ${depth} m near ${where}`,
 		onlyCooled: (value: string, depth: string, where: string) =>
-			`Since the 1950s the water has cooled by up to ${value} °C, at about ${depth} m near ${where}`,
+			`Since the 1950s the water has cooled by up to ${value} °C in places, at about ${depth} m near ${where}`,
 		steady: 'Since the 1950s no part of this cut has changed by half a degree.',
 		warmer: (month: string, value: string, name: string, depth: string, where: string) =>
 			`In ${month} the water was up to ${value} °C warmer than usual in ${name}, at about ${depth} m near ${where}`,
@@ -177,20 +184,21 @@ export const slow = {
 		warmerUsual: (value: string) => `${value} °C warmer than usual`,
 		cooler: (value: string) => `${value} °C cooler than before`,
 		coolerUsual: (value: string) => `${value} °C cooler than usual`,
-		none: 'hardly measured'
+		none: 'hardly measured',
+		below: 'not measured this deep'
 	},
 	position: (lat: number, lon: number) =>
 		`${Math.abs(lat).toFixed(0)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(0)}° ${lon >= 0 ? 'E' : 'W'}`,
 	strip: {
-		sea: (year: number) => `the sea surface since ${year}`,
-		acid: (year: number, first: string, last: string) =>
-			`pH off Hawaii since ${year}, from ${first} to ${last}: the water grows more acid`,
+		sea: (year: number) => `higher than in ${year}, on average over the ocean`,
+		acid: (from: number, to: number, first: string, last: string) =>
+			`pH off Hawaii, ${from} to ${to}, from ${first} to ${last}: the water grows more acid`,
 		oxygenValue: 'about 2%',
-		oxygen: 'of the ocean’s oxygen lost since the 1950s'
+		oxygen: 'of the ocean’s oxygen lost since 1960'
 	},
 	currents: {
-		title: 'Four slow currents',
-		lead: 'None of them can be felt on a day at the sea. Over a lifetime they change where animals can live, how high a storm reaches, and whether a shell can grow.',
+		title: 'Four slow changes',
+		lead: 'None of them can be felt on a day at the sea. Over a lifetime they change where animals can live, how high a storm reaches, and how hard it is to build a shell.',
 		hint: 'Touch or point at a chart to read a moment in all four; the arrow keys do the same.',
 		times: 'Which years the charts show',
 		ranges: { all: 'All', '1993': 'Since 1993', '20': '20 years', '10': '10 years' },
@@ -207,22 +215,23 @@ export const slow = {
 		heatIn: (year: number) => `in the upper 700 m, above where it stood in ${year}`,
 		most: (year: number) => `the most in ${year}`,
 		ofAll: (n: number, years: number, first: number, joules: string) =>
-			`of all ${n} years. The sea has taken up about ${years} years of the world’s energy use since ${first} (${joules} thousand billion billion joules)`,
+			`of all ${n} years. The top 700 m has taken up as much energy as people would use in about ${years} years at today’s rate (${joules} thousand billion billion joules since ${first}).`,
 		mostWas: (year: number) => `the most was in ${year}`,
 		energy: (years: number, more: boolean) =>
-			`${more ? 'as much as' : 'less by'} ${years ? `about ${years} years` : 'under a year'} of the world’s energy use`,
+			`${more ? 'as much as' : 'less by as much as'} people would use in ${years ? `about ${years} years` : 'under a year'} at today’s rate`,
 		joules: (value: string) => `${value} thousand billion billion joules`,
 		sea: 'Sea level',
-		seaSince: (year: number) => `measured from space, above where it stood in ${year}`,
+		seaSince: (year: number) => `higher than in ${year}, on average over the ocean`,
 		rise: (cm: string) => `${cm} cm`,
 		span: (first: number, last: number) => `${first} to ${last}, a year’s average each`,
+		reaches: (year: number, day: string) => `${year} to ${day}`,
 		acid: 'Acidity',
-		acidSince: (year: number) =>
-			`pH of the surface water off Hawaii, since ${year}; lower is more acid`,
+		acidSince: (from: number, to: number) =>
+			`pH of the surface water off Hawaii, ${from} to ${to}; lower is more acid`,
 		ph: (first: string, last: string) => `${first} to ${last}`,
 		voyages: (n: number) => `the line through ${n} voyages`,
 		oxygen: 'Oxygen',
-		oxygenSince: 'in the whole ocean, since the 1950s',
+		oxygenSince: 'in the whole ocean, since 1960',
 		oxygenLess: 'about 2% less',
 		noLine: 'there is no honest line year by year',
 		ends: 'only the start and the end are known well enough; the way between is not drawn to scale',
@@ -240,7 +249,7 @@ export const slow = {
 			now: 'At the end',
 			change: 'Change',
 			pace: 'Pace over ten years',
-			fastest: 'Fastest ten years',
+			fastest: 'Fastest ten years, from year averages',
 			high: 'Highest',
 			low: 'Lowest',
 			span: (from: string, to: string, change: string) => `${from} to ${to}: ${change}`,
@@ -282,7 +291,7 @@ export const slow = {
 	breathe: {
 		title: 'Where the sea can hardly breathe',
 		text: (share: string) =>
-			`Oxygen at 400 m (1,300 ft). In the dark water, ${share} of the sea at this depth, there is too little for most fish: under 60 micromoles of oxygen a kilogram. Tuna and sharks stay above it; some squid can live in it. As the sea warms, it takes up less oxygen and stirs less down.`,
+			`Oxygen at 400 m (1,300 ft). In the dark water, ${share} of the sea at this depth, there is too little for most fish: under 60 micromoles of oxygen a kilogram. Tuna and many sharks are kept above it; some squid can live in it. As the sea warms, it takes up less oxygen and stirs less down.`,
 		alt: 'A world map of the oxygen at 400 m: little in the eastern tropical Pacific, the north Pacific and the north of the Indian Ocean.'
 	},
 	sources: {
@@ -295,7 +304,10 @@ export const slow = {
 		heat: (year: number) => `Heat: NOAA NCEI, to ${year}.`,
 		sea: (month: string) => `Sea level: University of Colorado, to ${month}.`,
 		acid: (month: string) => `Acidity: Hawaii Ocean Time-series, station ALOHA, to ${month}.`,
-		loss: 'Oxygen loss: IUCN, 2019.',
+		loss: 'Oxygen loss: Schmidtko and others, 2017, and IUCN, 2019.',
+		energy:
+			'World energy use: Energy Institute, Statistical Review of World Energy 2026, about 0.6 × 10²¹ joules in 2025.',
+		cited: 'Citations',
 		pace: 'Most of this changes a few times a year, not every day.'
 	}
 } as const;

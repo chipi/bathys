@@ -151,9 +151,11 @@ export function reading(
 	const share = sea.measured
 		? (sea.measured[at] * (1 - t) + sea.measured[at + sea.width] * t) / 255
 		: 1;
+	// Below the deepest level held there is nothing: no value is carried down.
+	const below = depth > sea.levels.at(-1)!;
 	return {
 		value: sea.scale.off + byte * sea.scale.step,
-		shown: sea.measured ? shown(share, sea.measuredFrom) : 1,
+		shown: below ? 0 : sea.measured ? shown(share, sea.measuredFrom) : 1,
 		...(sea.water && {
 			temperature:
 				sea.water.scale.off +

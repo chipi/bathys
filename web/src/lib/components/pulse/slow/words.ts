@@ -53,9 +53,15 @@ export function cutSentence(
 	const a = words.about;
 	const km = Math.round(found.km / 10) * 10;
 	const miles = Math.round((found.km * 0.621371) / 10) * 10;
+	const deep = depthSaid(found.deepest);
+	const short = found.km < 10;
 	const long = upper
-		? a.top(whole(km), whole(miles))
-		: a.long(whole(km), whole(miles), depthSaid(found.deepest));
+		? short
+			? a.shortTop
+			: a.top(whole(km), whole(miles))
+		: short
+			? a.short(deep)
+			: a.long(whole(km), whole(miles), deep);
 	if (found.land > 0.97) return a.allLand;
 	const said = [long];
 	const at = (e: Extreme, digits = 1) =>

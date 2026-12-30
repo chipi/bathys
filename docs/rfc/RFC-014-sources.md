@@ -147,7 +147,8 @@ Read on 30 December 2026.
 | University of Colorado sea level | [The home page](https://sealevel.colorado.edu/) | No licence or terms found; "© Regents of the University of Colorado" |
 | Hawaii Ocean Time-series | [The product's readme](https://hahana.soest.hawaii.edu/hot/hotco2/HOT_surface_CO2_readme.pdf) | "please cite as adapted from" Dore and others (2009); no licence named |
 
-The datasets of NCEI ocean heat, of the Colorado sea level and of station ALOHA start as `to_verify`, as every
+The operator accepted on 30 December 2026 that the four records without a named licence, NCEI ocean heat, the
+Colorado sea level, station ALOHA and the mapped Argo floats, are shown with their citations on the page. The datasets of NCEI ocean heat, of the Colorado sea level and of station ALOHA start as `to_verify`, as every
 dataset does, and their rows and figures are absent until `dataset-show` says yes. The NOAA altimetry laboratory's
 series has clear terms but ends in February 2025, so the Colorado series, which reaches December 2026, is read.
 
