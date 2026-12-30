@@ -135,8 +135,8 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 .venv/bin/python -m podcast_scraper.cli datasets-export --out datasets.json            # before a site build
 ```
 
-The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `heatwave-detect` for both baselines
-and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once.
+The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `interactive-build` for each figure,
+`heatwave-detect` for both baselines, `interactive-build --id pulse` and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once.
 
 | Command | Does |
 |---|---|
