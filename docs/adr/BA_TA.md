@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.82 · 2026-12-30  
+> **Status** · v0.85 · 2026-12-30  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -907,7 +907,7 @@ one Bathys deployment nothing.
 | `ocean_region_value` | Daily and monthly values per region | `oisst.aggregate` (`series-build`); proposed also `heatwave.detect`, `crw.daily`, `seaice.daily` | 1, 2 | Built |
 | `ocean_event` | Heatwaves, under each baseline; bleaching alerts, storms | `heatwave.detect`, `crw.daily`, `ibtracs.update`; today only test data | 1, 4, 5, 7, 8, 23, 24 | Built |
 | `ocean_event_day` | An event day by day, with its lead-in | `heatwave.detect` | 4, 5 | Built |
-| `ocean_climatology` | The mean and threshold grids of each baseline, one row per day of year (RFC-014), computed from the baseline years read once (D94; RFC-003 §4; O104) | `heatwave.climatology` (`heatwave-climatology`) | 5 | Built |
+| `ocean_climatology` | The mean and threshold grids of each baseline, one row per day of year (RFC-014), computed from the baseline years, fetched once (D94; what of them is kept: RFC-003 §4; O104) | `heatwave.climatology` (`heatwave-climatology`) | 5 | Built |
 | `ocean_detection_day` | One detected day under one baseline: the share of the ocean in a heatwave, its area and the count of strong areas alive; the state and label grids are files (RFC-014) | `heatwave.detect` | 1, 2, 4, 5, 7, 8, and the next day's detection | Built |
 | `ocean_event_place` | The places a detected heatwave was found at | `heatwave.detect` | 4, 5, 8 | Built |
 | `ocean_place_heatwave` | Each place's own cell on the newest detected day, under each baseline | `heatwave.detect` | 7 | Built |
@@ -1651,8 +1651,9 @@ hand with the one-shot commands when needed (`curated-import`, `days-load`,
 `oisst-fetch --date`, `day-file --day`, `series-build`, `heatwave-climatology`,
 `dataset-show`) (D80). The same holds for the release: no timer or scheduler
 of Bathys's own is written; a value reads `late` when a run is missed, which is
-accepted (D92). V1 loads the days from 2020 (D93) and reads the heatwave
-baseline years once (D94; RFC-014).
+accepted (D92). V1 loads the days from 2020 (D93). The heatwave
+baseline years are fetched once (D94; RFC-014), and the server keeps the raw
+daily files from 1 January 2016 (RFC-003 §4).
 
 The platform provides (its RFC-141 §7 phase 1a): the seam
 `Extension.data_jobs`; a `jobs` command with no port, a heartbeat and a clean
@@ -1791,7 +1792,7 @@ of the owner's decisions; the others are not in that register.
 | Where it is recorded that a dataset's values may be passed on, beside `show` (D95) | not listed |
 | Three vent positions come from a source whose licence, CC BY-NC-SA 4.0, bars commercial use | not listed |
 | How Pulse's globe picture is made when the job draws nothing (D95; §components/rendered-assets) | O108 |
-| What becomes of the baseline years' raw files against §constraints/raw-files-immutable, and what a threshold's evidence names (D94) | O104 |
+| What becomes of the raw files of 1982 to 2015 against §constraints/raw-files-immutable, and what a threshold's evidence names (D94) | O104 |
 | Whether floats, sightings and record counts also start at 2020 (D93) | O109 |
 | What the range controls and their labels offer on a record from 2020 (D93) | O110 |
 | A read-only tile directory has not been shown (step 9) | not listed |
@@ -2069,9 +2070,9 @@ used.
 
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
-| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.14 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
+| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.16 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.10 | ADR (pending) | Part 2, the data side | OQ-39 |
-| RFC-003 | Observation uncertainty: stored and shown | Draft v0.6 | ADR (pending) | Part 2, the data side | OQ-40 |
+| RFC-003 | Observation uncertainty: stored and shown | Draft v0.8 | ADR (pending) | Part 2, the data side | OQ-40 |
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.13 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
 | RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.13 | ADRs (pending) | Part 1, the static site | none |
@@ -2081,7 +2082,7 @@ used.
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.10 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.11 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
-| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.16 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
+| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.17 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-016 | Development and operations | Draft v0.13 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
@@ -2090,6 +2091,7 @@ used.
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
 | RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.8 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 | RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.3 | ADR (pending) | The time map's gate | none |
+| RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.3 | ADR (pending) | The first chain on a running worker | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -2155,6 +2157,10 @@ RFC row here.
 
 ## Changelog
 
+- v0.85 · 2026-12-30 · The server keeps the raw files from 2016: §contracts/data-dictionary, §contracts/scheduled-jobs,
+  §contracts/open-points. `map`: RFC-001, RFC-003, RFC-014 and RFC-023 versions.
+- v0.84 · 2026-12-30 · `map`: RFC-023 v0.2.
+- v0.83 · 2026-12-30 · `map`: RFC-023, data products; RFC-001 v0.15.
 - v0.82 · 2026-12-30 · §contracts/curated-files: a scene may carry its own stops.
 - v0.81 · 2026-12-29 · §contracts/curated-files: the `map` figure.
 - v0.80 · 2026-12-29 · §components/craft-model and §contracts/curated-files: a model's `scene` and its dive. `map`:

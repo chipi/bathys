@@ -1,6 +1,6 @@
 # PRD-007 — Sources and credits
 
-> **Status** · Draft v0.7 · 2026-12-26  
+> **Status** · Draft v0.8 · 2026-12-30  
 > **Sources** · BA-02 §2, §9; BA-06; the mock-up (`web/mockup/sources.html`, `credits.html`, `colophon.html`,
 > `library.html`); the owner's decisions D9, D11, D12, D13, D16, D19, D42, D47 to D51, D202; RFC-007; ADR-002, ADR-008  
 > **Audiences** · developer-data-user, student-researcher, curious-non-specialist, diver (PA §audiences)  
@@ -126,9 +126,11 @@ so.
   [ADR-011](../adr/ADR-011-v1-scope.md)
 - [RFC-007](../rfc/RFC-007-provenance-manifests-and-credits.md)
 - [PRD-005](PRD-005-science.md), [PRD-006](PRD-006-lab.md)
+- [PRD-009](PRD-009-data-products.md), what Bathys works out from these datasets, under the same surface
 
 ## Changelog
 
+- v0.8 · 2026-12-30 · Links PRD-009, the data products under the same surface.
 - v0.7 · 2026-12-26 · The photographer's own photographs are all rights reserved, shown with the photographer's
   permission (D202).
 - v0.6 · 2026-12-26 · About this project and Privacy stand in the footer; what the site measures about visitors is

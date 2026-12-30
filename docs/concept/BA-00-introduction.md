@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.17 · Draft · December 2026
+> v0.20 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -143,11 +143,11 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 
 | Document | Version | Status |
 |----------|---------|--------|
-| BA-00 Introduction | v0.15 | Glossary: opening picture, a photograph or a drawing (D200) |
+| BA-00 Introduction | v0.20 | Glossary: Data product; Expeditions, Ships and machines, Long read |
 | BA-01 Vision | v0.6 | News, incidents and corpus removed; MCP deferred |
 | BA-02 Project Concept | v0.13 | Science holds eleven sections, the coral reef section among them |
 | BA-03 Data Catalog | v0.10 | The Natural Earth coastline of the maps drawn by code |
-| BA-04 Technical Architecture | v0.14 | Routes for the Globe's layers, static search, no error report, the parts of the build |
+| BA-04 Technical Architecture | v0.15 | The raw files the server keeps, and the comparison record |
 | BA-05 Design System | v0.5 | Machine-generated label and news items removed; evidence drawer limited to data and curated evidence |
 | BA-06 Provenance & Content Pipeline | v0.5 | Provenance for data, curated content and stories; no extracted claims |
 
@@ -877,6 +877,11 @@ numbers. See also: Great Oxidation Event, stromatolite.
 ---
 
 ### D
+
+**Data product**
+One question about the sea that Bathys answers in one place: worked out by one daily job under
+a versioned method, checked before it is published, with a page and a history of its own
+(RFC-023, proposed). Surfaces show it and work nothing out.
 
 **Data story**
 A story form where the data is the plot. Written by a person,
@@ -2547,6 +2552,7 @@ coral uses, and they give many corals their colour.
 
 ## Changelog
 
+- v0.20 · 2026-12-30 · Glossary: added Data product.
 - v0.19 · 2026-12-30 · Glossary: added Expeditions and Ships and machines, the names a reader sees for missions and
   research assets, and Long read.
 - v0.18 · 2026-12-29 · Glossary: added Biodiversity, Sea ice, Sponge, Submarine canyon, Caldera,
@@ -2641,5 +2647,5 @@ coral uses, and they give many corals their colour.
 
 ---
 
-*Bathys — BA-00 Introduction · v0.15 · December 2026*
+*Bathys — BA-00 Introduction · v0.20 · December 2026*
 *Concept Package · Seven documents · December 2026*
