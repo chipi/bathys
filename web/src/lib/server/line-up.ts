@@ -1,10 +1,10 @@
 // The craft that have a model, each as an outline to one scale, for the page that stands them side
 // by side. A craft appears when its model file exists.
 import { modelAddress } from '#lib/address.ts';
-import { silhouette } from '#lib/model/silhouette.ts';
 import type { ModelFile } from '#lib/model/types.ts';
 import { content } from './content';
 import { publishedModels, stillOf } from './models';
+import { modelOutline } from './outlines';
 
 export interface LineCraft {
 	id: string;
@@ -39,13 +39,13 @@ export function boxOf(path: string) {
 	return { left, top, width: right - left, height: bottom - top };
 }
 
-// Tracing an outline builds every part of a model: it is done once for each model read.
+// An outline is asked for by the hash of its whole model: that is done once for each model read.
 const outlines = new WeakMap<ModelFile, string>();
 
 function outlineOf(model: ModelFile) {
 	let found = outlines.get(model);
 	if (found === undefined) {
-		found = silhouette(model.parts, model.size?.leave_out ?? [], model.size?.turn ?? 0);
+		found = modelOutline(model);
 		outlines.set(model, found);
 	}
 	return found;

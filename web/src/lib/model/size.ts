@@ -1,5 +1,4 @@
 // The Size view's drawing, made ready for the page: every shape a path or a circle with y downward.
-import { silhouette } from './silhouette.ts';
 import type { ModelFile, SizeShape } from './types.ts';
 
 export type Drawn =
@@ -25,7 +24,7 @@ function drawn({ path, circle, ink }: SizeShape): Drawn {
 	return { ink, path: `${d}Z` };
 }
 
-export function chart(model: ModelFile): Chart {
+export function chart(model: ModelFile, outline: (model: ModelFile) => string): Chart {
 	const size = model.size!;
 	const { x, y } = size.frame;
 	const width = x[1] - x[0];
@@ -38,7 +37,7 @@ export function chart(model: ModelFile): Chart {
 		viewBox: `${x[0]} ${-y[1]} ${width} ${height}`,
 		width,
 		height,
-		craft: silhouette(model.parts, size.leave_out, size.turn),
+		craft: outline(model),
 		shapes: [...size.shapes].sort((a, b) => a.z - b.z).map(drawn),
 		ground: size.ground.map((line) => ({ y: -line.y, from: line.x[0], to: line.x[1] })),
 		labels: [
