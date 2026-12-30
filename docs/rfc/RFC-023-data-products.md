@@ -59,7 +59,7 @@ table says they exist.
 | Places today | What is the sea doing at our places? | OISST, heatwave state, curated places | `places-today`, after heatwaves | new | daily | `/data/watch/places` |
 | Reef heat | How long have our reefs been too warm? | Coral Reef Watch's daily files, our reef places | `reef-heat`, a head of its own | Coral Reef Watch's measure | daily | `/data/watch/reef-heat` |
 | Sea ice | How much sea ice is there, and where is less than usual? | NSIDC Sea Ice Index: daily and regional extent, daily concentration maps | `sea-ice`, a head of its own | `sea-ice-v1` | daily | on Pulse |
-| Sea slices | What is the sea like from the surface to the floor along any line? | World Ocean Atlas 2023; ETOPO1 sea floor | `sea-slices`, a head of its own | `sea-slices-v1` | with a new edition | on Pulse |
+| Sea slices | What is the sea like from the surface to the floor along any line? | World Ocean Atlas 2023; ETOPO1 sea floor | `sea-slices`, a head of its own | `sea-slices-v2` | with a new edition | on Pulse |
 | Sea this month | How does the sea below the surface differ from usual? | Argo floats mapped by Roemmich and Gilson | `sea-this-month`, a head of its own | `sea-month-v1` | monthly | on Pulse |
 | Slow records | How have the heat, level and acidity of the sea changed? | NOAA NCEI, University of Colorado, Hawaii Ocean Time-series | `slow-records`, a head of its own | `slow-records-v1` | as each provider adds | on Pulse |
 | The cut along the Equator | How much warmer or cooler than usual is the water under the Equator? | Argo floats mapped by Roemmich and Gilson | `sea-under`, on `sea_month`'s reading | `sea-under-v2` | monthly | on Pulse |

@@ -164,3 +164,10 @@ def test_the_digest_names_the_inputs_and_the_method():
 
     assert one == products.manifest_of("p", "v1", [{"file": "a", "sha256": "1"}])[1]
     assert one != products.manifest_of("p", "v2", [{"file": "a", "sha256": "1"}])[1]
+
+
+def test_a_walked_point_on_a_cells_edge_is_on_it_on_every_machine() -> None:
+    walked = sea_slices.walk([[-60.0, 150.0], [-60.0, -140.0]], 4.0)
+
+    assert walked[0].tolist() == [-60.0, 150.0]
+    assert walked[-1].tolist() == [-60.0, -140.0]

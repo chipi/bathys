@@ -33,7 +33,7 @@ from bathys_ocean import (
 RECORDED = {
     "reef-heat-v1": "8b0abc78648d175d8e6d2deff486a06d7bc52c5bf9ce0d906a0782d3af828109",
     "sea-ice-v1": "ef8ce4a0b76dc577da7eec01e71132555959490be67ddf4df05617051f4e1992",
-    "sea-slices-v1": "0ba1da23e1b4aa4d97634a082c13cf9323ad921aa745102a15f528425fc7747c",
+    "sea-slices-v2": "fa64ff2b78e1d2e48a3ae7a0b9975c406cb153b0086af22a069113ccab00dee1",
     "sea-month-v1": "96962c0ea9222c392d91e32283ffd75f6cf605ceaa481429e071ece6a4672eee",
     "sea-under-v2": "2ba06a37a232a486b40a73cc5014cd5c250ad6462517f4439b936e40273426a7",
     "slow-records-v2": "cc1180c8d8f1184fcb3efaf87c91223a845a655aec9399f267b0b39a5e8db380",
@@ -64,12 +64,6 @@ def slices(folder: Path) -> str:
     height = np.full((540, 1080), -4000, "f4")
     atlas = test_sea_slices.atlas()
     bundle = sea_slices.build(folder, folder, atlas, floor, height, [{"file": "a"}])
-    for path in sorted(bundle.folder.iterdir()):
-        if path.name == "manifest.json":
-            continue
-        body = path.read_bytes()
-        body = gzip.decompress(body) if path.name.endswith(".gz") else body
-        print("sea-slices file", path.name, hashlib.sha256(body).hexdigest()[:12])
     return digest(bundle.folder)
 
 

@@ -23,7 +23,7 @@ from scipy import ndimage
 from . import dayfile, interactive_build as built, products
 
 ID = "sea-slices"
-METHOD_VERSION = "sea-slices-v1"
+METHOD_VERSION = "sea-slices-v2"
 WOA = "https://www.ncei.noaa.gov/thredds-ocean/dodsC/woa23/DATA"
 ETOPO = "https://cwcgom.aoml.noaa.gov/erddap/griddap/etopo180.nc"
 DOI = "10.25923/a78k-gq49"
@@ -117,7 +117,9 @@ def walk(points: list[list[float]], step_km: float) -> np.ndarray:
         out.append(
             np.degrees(np.c_[np.arcsin(np.clip(q[:, 2], -1, 1)), np.arctan2(q[:, 1], q[:, 0])])
         )
-    return np.concatenate(out)
+    # The last bit of an arc sine differs between machines, and a point on a cell's edge would
+    # fall on either side.
+    return np.round(np.concatenate(out), 9)
 
 
 def near(points: np.ndarray, rows: int, cols: int, reach: int) -> np.ndarray:
