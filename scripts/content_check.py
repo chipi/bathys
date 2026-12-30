@@ -27,6 +27,7 @@ SINGLE_FILES = (
     "lists",
 )
 RESERVED = "all-rights-reserved"
+IDENTIFICATION = "identification-thumbnail"
 INLINE_LINK = re.compile(r"\[[^\]]+\]\(([^)]*)\)")
 MARKER = re.compile(r"\{ev:([^}]*)\}")
 # The counts a craft model's disclosure may ask the build to fill in.
@@ -1248,10 +1249,21 @@ class Check:
                     self.picture(where, section["figure"]["picture"], drawings=True)
             for entry in entries:
                 self.repeated(where, "source id", [s["id"] for s in entry["sources"]])
+                if "cover" in entry:
+                    self.cover(where, entry["cover"])
                 for ref in entry.get("goes", []):
                     self.ref(where, ref)
         self.reviewed_file(where, document)
         self.release(where, review_faults(document))
+
+    def cover(self, where, ident):
+        self.picture(where, ident, drawings=False)
+        record = (self.singles.get("pictures") or {}).get(ident)
+        if record is None:
+            return
+        if record["licence_id"] != IDENTIFICATION or "taken" not in record:
+            message = f"cover '{ident}' is recorded as {IDENTIFICATION}, with the day it was taken"
+            self.fault(where, message, "licence")
 
     def pictures(self, where, document):
         for ident, record in document.items():

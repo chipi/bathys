@@ -26,6 +26,7 @@ with a drawing of ours before some of them. -->
 			{words.and} <a href="/library">{words.library}</a>
 			{words.librarySources}
 		</p>
+		<p class="ours">{words.covers} <a href="/credits#covers">{words.rights}</a></p>
 	</header>
 
 	{#if data.sections.length}
@@ -64,18 +65,36 @@ with a drawing of ours before some of them. -->
 				<ul role="list">
 					{#each section.entries as entry (entry.id)}
 						<li id={entry.id}>
-							<h3><a href={entry.url} rel="external noopener">{entry.title}</a></h3>
-							<p class="by">{entry.by}</p>
-							<p class="about">{entry.about}</p>
-							<p class="facts mono">{entry.facts.join(' · ')} · {entry.link}</p>
-							{#if entry.goes.length}
-								<p class="goes">
-									{words.goes}
-									{#each entry.goes as link, k (link.href)}
-										<a href={link.href}>{link.label}</a>{k < entry.goes.length - 1 ? ', ' : ''}
-									{/each}
+							<div class="cover">
+								{#if entry.cover}
+									<img src={entry.cover} alt="" {...imageAttrs(entry.cover, '96px')} />
+								{:else}
+									<svg viewBox="0 0 72 96" aria-hidden="true" data-cover="none">
+										<rect x="0.5" y="0.5" width="71" height="95" />
+										<path d="M14 52q5.5-5 11 0t11 0t11 0t11 0" />
+									</svg>
+								{/if}
+							</div>
+							<div>
+								<h3>{entry.title}</h3>
+								<p class="by">{entry.by}</p>
+								<p class="about">{entry.about}</p>
+								<p class="facts mono">{entry.facts.join(' · ')}</p>
+								<p class="open">
+									<a href={entry.url} rel="external noopener">
+										{entry.link}<span class="vh">: {entry.title}</span> ↗
+									</a>
+									{#if entry.access}<span class="access">{entry.access}</span>{/if}
 								</p>
-							{/if}
+								{#if entry.goes.length}
+									<p class="goes">
+										{words.goes}
+										{#each entry.goes as link, k (link.href)}
+											<a href={link.href}>{link.label}</a>{k < entry.goes.length - 1 ? ', ' : ''}
+										{/each}
+									</p>
+								{/if}
+							</div>
 						</li>
 					{/each}
 				</ul>
@@ -145,9 +164,42 @@ with a drawing of ours before some of them. -->
 		padding: 0;
 	}
 	li {
+		display: grid;
+		grid-template-columns: 72px minmax(0, 1fr);
+		gap: 16px;
+		align-items: start;
 		margin-bottom: 40px;
-		max-width: 68ch;
+		max-width: calc(68ch + 112px);
 		scroll-margin-top: 16px;
+	}
+	.cover img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 2px;
+	}
+	.cover svg {
+		display: block;
+		width: 100%;
+		fill: none;
+		stroke: var(--rule);
+	}
+	.cover path {
+		stroke: var(--muted);
+		opacity: 0.6;
+	}
+	li .open {
+		margin-top: 4px;
+		font-size: 0.95rem;
+	}
+	.open a {
+		display: inline-block;
+		min-height: 28px;
+		margin-right: 12px;
+	}
+	.access {
+		color: var(--muted);
+		font-size: 0.85rem;
 	}
 	li p {
 		margin: 0;
@@ -156,14 +208,6 @@ with a drawing of ours before some of them. -->
 		margin: 0;
 		font-size: 1.55rem;
 		line-height: 1.2;
-	}
-	h3 a {
-		display: inline-block;
-		min-height: 28px;
-		color: var(--ink);
-		text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
-		text-underline-offset: 5px;
-		text-decoration-thickness: 1px;
 	}
 	.by {
 		color: #cfe3ea;
@@ -198,6 +242,11 @@ with a drawing of ours before some of them. -->
 		outline: 2px solid var(--accent);
 		outline-offset: 3px;
 	}
+	@media (min-width: 600px) {
+		li {
+			grid-template-columns: 96px minmax(0, 1fr);
+		}
+	}
 	@media (min-width: 960px) {
 		.shelf {
 			grid-template-columns: 280px minmax(0, 1fr);
@@ -212,12 +261,10 @@ with a drawing of ours before some of them. -->
 	@media (max-width: 959px) {
 		.ours a,
 		.proof a,
-		.goes a {
+		.goes a,
+		.open a {
 			padding-block: 12px;
 			display: inline-block;
-		}
-		h3 a {
-			padding-block: 6px;
 		}
 	}
 	@media print {

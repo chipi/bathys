@@ -70,7 +70,9 @@
         },
         "about": { "$ref": "bathys:common#/$defs/text" },
         "url": { "type": "string", "pattern": "^https://" },
-        "link": { "description": "Whose page the url is.", "$ref": "bathys:common#/$defs/text" },
+        "link": { "description": "What the url offers, in words: read, watch, listen or about.", "$ref": "bathys:common#/$defs/text" },
+        "access": { "description": "What a visitor needs, where the page says so.", "$ref": "bathys:common#/$defs/text" },
+        "cover": { "description": "A record of pictures.json, shown small to identify the work.", "$ref": "bathys:common#/$defs/slug" },
         "goes": { "description": "Our own pages that go with it.", "$ref": "bathys:common#/$defs/refs" },
         "sources": { "$ref": "bathys:common#/$defs/sources", "minItems": 1 }
       }

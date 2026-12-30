@@ -2,7 +2,7 @@
 // the same rule.
 import { data as words } from '#lib/strings/data.ts';
 import type { Shown } from './manifests';
-import { PROVIDERS_TERMS, type Graphic, type Picture } from './media';
+import { IDENTIFICATION, PROVIDERS_TERMS, type Graphic, type Picture } from './media';
 
 export const ILLUSTRATIONS = 'bathys-illustrations';
 
@@ -11,6 +11,10 @@ const text = words.credits;
 // Reused material by where it came from; what is Bathys's own stands apart, last.
 export function sourceOf(shown: Shown): { id: string; name: string; rank: number; host?: string } {
 	const url = shown.from === 'pictures' ? (shown.record as Picture).source_page_url : '';
+	// Covers and posters stand apart from what is reused under a licence.
+	if ((shown.record as Partial<Picture>).licence_id === IDENTIFICATION) {
+		return { id: 'covers', name: text.covers, rank: 3 };
+	}
 	if ((shown.record as Partial<Picture>).licence_id === PROVIDERS_TERMS) {
 		return { id: 'bathys-renders', name: text.renders, rank: 2 };
 	}

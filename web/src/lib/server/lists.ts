@@ -3,7 +3,7 @@
 import { lists as words } from '#lib/strings/lists.ts';
 import type { Source } from './content';
 import { single } from './files';
-import { shotOf } from './media';
+import { picture, shotOf } from './media';
 import { resolveRef, type Ref } from './refs';
 
 export const LIST_IDS = ['reading', 'watching'] as const;
@@ -22,6 +22,8 @@ export interface ListEntry {
 	about: string;
 	url: string;
 	link: string;
+	access?: string;
+	cover?: string;
 	goes?: Ref[];
 	sources: Source[];
 }
@@ -69,6 +71,8 @@ export function listView(id: ListId) {
 				about: entry.about,
 				url: entry.url,
 				link: entry.link,
+				access: entry.access,
+				cover: (entry.cover && picture(entry.cover)?.src) || null,
 				facts: facts(entry),
 				goes: (entry.goes ?? []).map((ref) => resolveRef(ref))
 			}))

@@ -28,6 +28,8 @@ export interface Picture {
 // others' data is held.
 export const STILL = 'globe-still';
 export const PROVIDERS_TERMS = 'providers-terms';
+// A cover or poster of others, shown small beside a line about the work: not ours and not free.
+export const IDENTIFICATION = 'identification-thumbnail';
 
 export interface Graphic {
 	file: string;

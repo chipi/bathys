@@ -6,13 +6,14 @@ import { listAddress } from '#lib/address.ts';
 import { manifests } from '#lib/server/manifests.ts';
 import { searchIndex } from '#lib/server/search-index.ts';
 import type { Lists } from '#lib/server/lists.ts';
-import { lists as words, science } from '#lib/strings/index.ts';
+import { data as site, lists as words, science } from '#lib/strings/index.ts';
 import { read } from '../../../tests/body';
 import Landing from '#lib/components/science/Landing.svelte';
 import Reading from './reading-list/+page.svelte';
 import * as readingRoute from './reading-list/+page.server';
 import Watching from './watch-list/+page.svelte';
 import * as watchingRoute from './watch-list/+page.server';
+import * as creditsRoute from '../credits/+page.server';
 
 vi.mock('$app/env', () => ({ building: true }));
 vi.mock('$app/state', () => ({
@@ -43,6 +44,14 @@ describe.each(PAGES)('the %s list', (name, other, page, load) => {
 
 	it('leads to the other list and to the Library', () => {
 		expect(hrefs(html)).toEqual(expect.arrayContaining([listAddress(other), '/library']));
+	});
+
+	it('gives every entry a small cover or the calm placeholder', () => {
+		const list = html.slice(html.indexOf('<ul'));
+		const covers = list.match(/<img[^>]*alt=""|data-cover="none"/g) ?? [];
+
+		expect(covers).toHaveLength(entries.length);
+		expect(list).not.toMatch(/<img[^>]*src="https?:/);
 	});
 
 	it('says of every entry who it is for', () => {
@@ -76,4 +85,23 @@ it('has a way in from the first page of Science', () => {
 		expect.arrayContaining([listAddress('reading'), listAddress('watching')])
 	);
 	expect(html).toContain(words.reading.name);
+});
+
+it('sets the covers apart on Credits, under no free licence', () => {
+	const { sections } = (creditsRoute.load as () => unknown)() as {
+		sections: {
+			id: string;
+			note?: string;
+			items: { licence: string; usedOn: { href: string }[] }[];
+		}[];
+	};
+	const covers = sections.find((section) => section.id === 'covers')!;
+
+	expect(covers.note).toBe(site.credits.coversNote);
+	for (const { licence, usedOn } of covers.items) {
+		expect(licence).not.toMatch(/CC|public domain/i);
+		expect(usedOn.map((on) => on.href)).toEqual(
+			expect.arrayContaining([expect.stringMatching(/^\/science\/(reading|watch)-list$/)])
+		);
+	}
 });

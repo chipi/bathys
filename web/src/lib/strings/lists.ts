@@ -14,6 +14,8 @@ export const lists = {
 	and: 'and the',
 	library: 'Library',
 	librarySources: 'of the sources our pages cite.',
+	covers: 'The small covers only identify each work; all rights in them stay with their holders.',
+	rights: 'Rights holders',
 	proof: 'The sources of the facts on this page are in the Library.',
 	goes: 'Goes with',
 	contents: 'On this page',

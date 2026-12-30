@@ -50,3 +50,10 @@ def test_a_release_wants_the_review():
 
     assert faults(change) == []
     assert any("no review" in fault for fault in faults(change, strict=True))
+
+
+def test_a_cover_is_recorded_as_shown_to_identify_the_work():
+    def change(document):
+        first(document)["cover"] = "reef-photo"
+
+    assert any("identification-thumbnail" in fault for fault in faults(change))
