@@ -1,0 +1,463 @@
+"""The data of the Pulse page (RFC-022): one bundle a day beside the figures' own, served by their
+routes.
+
+``data.json`` holds every number the page says; the frames file of the shown day's year holds the
+day's heatwave categories as one grid, a byte a cell, which the page paints over a relief picture.
+The heatwaves are found by the site's own method against 1982 to 2011 (``cells``); how much warmer
+than usual is the daily files' own ``anom``, against 1971 to 2000.
+
+The yearly and daily shares since 1982 take minutes to find, so they are kept in ``shares.json`` and
+only the years that can still change are found again.
+"""
+
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+from datetime import date, timedelta
+from pathlib import Path
+from typing import Callable, Sequence
+
+import numpy as np
+from scipy import ndimage
+
+from . import cells, climatology, dayfile, interactive_build as built
+from .basins import region_name
+
+ID = "pulse"
+BASELINE = "1982-2011"
+#: A heatwave is shown a week after its day, as the share's figure is (TA, route 1).
+SHOWN_BACK = 7
+#: The days before the shown one that are read, so that a spell's true start is held.
+SPELL_BACK = 60
+#: NOAA's threshold of an El Niño, asked of the mean of the last thirteen weeks in its own box.
+NINO_FROM = 0.5
+NINO_DAYS = 91
+#: The map's box, from this longitude round the globe.
+MAP_WEST, MAP_NORTH, MAP_SOUTH = 75.0, 60.0, -60.0
+#: The smoothing of a class's share, in cells, so that a shape's edge runs true.
+MAP_SMOOTHING = 0.85
+SEAS = ("peru", "nino34", "carib", "med", "ocean")
+OCEANS = ("pacific", "atlantic", "indian", "mediterranean", "caribbean")
+
+LAT, LON = built.LAT, built.LON
+WEIGHT = np.cos(np.radians(LAT))[:, None]
+BAND = np.abs(LAT)[:, None] < 60
+
+Read = Callable[[built.Input, str], np.ndarray]
+
+
+def read_day(item: built.Input, variable: str) -> np.ndarray:
+    return built.read_field(item.path, variable)
+
+
+def areas(sea: np.ndarray) -> dict[str, np.ndarray]:
+    out = built.areas(sea, ("peru", "med", "ocean"))
+    lat, lon = LAT[:, None], LON[None, :]
+    out["nino34"] = (lat > -5) & (lat < 5) & (lon > 190) & (lon < 240)
+    out["carib"] = (lat > 9) & (lat < 22) & (lon > 272) & (lon < 300)
+    return out
+
+
+def ocean_of(sea: np.ndarray) -> np.ndarray:
+    """Each cell's ocean as an index of ``OCEANS``, -1 for none, by blocks of one degree."""
+    parts = (
+        ("Mediterranean", 3),
+        ("Caribbean", 4),
+        ("Pacific", 0),
+        ("Atlantic", 1),
+        ("Indian", 2),
+        ("Arabian", 2),
+        ("Bay of Bengal", 2),
+        ("Red Sea", 2),
+        ("Persian", 2),
+        ("Japan", 0),
+        ("Okhotsk", 0),
+        ("China", 0),
+        ("North Sea", 1),
+        ("Gulf of Mexico", 1),
+    )
+    out = np.full(sea.shape, -1, np.int8)
+    signed = (LON + 180) % 360 - 180
+    for r in range(0, len(LAT), 4):
+        for c in range(0, len(LON), 4):
+            name = region_name(float(signed[c + 1]), float(LAT[r + 1])) or ""
+            out[r : r + 4, c : c + 4] = next((k for part, k in parts if part in name), -1)
+    return out
+
+
+def share_of(flagged: np.ndarray, sea: np.ndarray, within: np.ndarray) -> float:
+    """The area of ``flagged`` cells in per cent of the sea of ``within``."""
+    weight = np.broadcast_to(WEIGHT, sea.shape)
+    whole = weight[sea & within].sum()
+    return float(weight[flagged & sea & within].sum() / whole * 100) if whole else 0.0
+
+
+def year_shares(
+    root: Path, held: dict[date, built.Input], year: int, thr: cells.Thresholds
+) -> dict[str, float]:
+    """The share of each held day of a year, from the days of the year and of a margin each side."""
+    first = max(date(year, 1, 1) - timedelta(days=SPELL_BACK), min(held))
+    last = min(date(year + 1, 1, 30), max(held))
+    days = cells.day_list(first, last)
+    lines = {
+        day: {"file": held[day].path.name, "sha256": held[day].sha256, "state": held[day].state}
+        for day in days
+    }
+    packed = climatology.read_sst(held[days[0]].path, days[0])
+    inp = cells.Inputs(root=root, days=days, sea=packed != -999, lines=lines)
+    flags = cells.flags(inp, thr)
+    weight = np.broadcast_to(WEIGHT, inp.sea.shape)[inp.sea]
+    within = np.broadcast_to(BAND, inp.sea.shape)[inp.sea]
+    weight = np.where(within, weight, 0)
+    values = flags @ weight / weight.sum() * 100
+    return {d.isoformat(): round(float(v), 4) for d, v in zip(days, values) if d.year == year}
+
+
+def shares(
+    held: dict[date, built.Input],
+    cache: Path,
+    stamp: str,
+    of_year: Callable[[int], dict[str, float]],
+) -> dict[str, float]:
+    """The share of every held day, the earlier years from ``cache``: a year is found again while
+    a day of it is missing there or is within a year and more of the newest one."""
+    try:
+        kept = json.loads(cache.read_bytes())
+    except (OSError, ValueError):
+        kept = {}
+    have = kept.get("days", {}) if kept.get("stamp") == stamp else {}
+    newest = max(held)
+    for year in range(min(held).year, newest.year + 1):
+        days = [d for d in held if d.year == year]
+        settled = (newest - max(days)).days > 400
+        if settled and all(d.isoformat() in have for d in days):
+            continue
+        have.update(of_year(year))
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        dayfile._publish(
+            cache.parent, cache.name, json.dumps({"stamp": stamp, "days": have}).encode("utf-8")
+        )
+    return have
+
+
+def year_sst(held: dict[date, built.Input], year: int, read: Read = read_day) -> dict[str, float]:
+    """The ocean's mean temperature, 60 N to 60 S, on each held day of a year."""
+    days = sorted(d for d in held if d.year == year)
+    first = read(held[days[0]], "sst")
+    area = built.areas(np.isfinite(first), ("ocean",))["ocean"]
+    return {d.isoformat(): round(_mean(read(held[d], "sst"), area), 4) for d in days}
+
+
+def pacific(
+    by_day: dict[date, built.Input], days: Sequence[date], thr: cells.Thresholds, read: Read
+) -> dict:
+    """The Equator, 2 S to 2 N, from 120 E to the American coast, a column a degree and a row for
+    each of ``days``: tenths of a degree from the 1982 to 2011 mean of the day, lightly smoothed,
+    null over land."""
+    rows = np.abs(LAT) < 2
+    cols = (LON > 120) & (LON < 282)
+    taken = []
+    for day in days:
+        part = (read(by_day[day], "sst") - thr.day(day)[0])[np.ix_(rows, cols)]
+        held = np.isfinite(part)
+        count = held.sum(axis=0)
+        total = np.where(held, part, 0).sum(axis=0)
+        taken.append(np.where(count > 0, total / np.maximum(count, 1), np.nan))
+    field = np.array(taken)
+    sea = np.isfinite(field)
+
+    def smoothed(a: np.ndarray) -> np.ndarray:
+        return ndimage.gaussian_filter(a.astype("f4"), (1.1, 5))
+
+    wet = smoothed(sea)
+    even = smoothed(np.where(sea, field, 0)) / np.maximum(wet, 0.05)
+    # Four cells of a quarter degree to a column.
+    wide = field.shape[1] // 4
+    values = []
+    for row, land in zip(even, ~sea):
+        for c in range(wide):
+            cut = slice(c * 4, c * 4 + 4)
+            values.append(None if land[cut].sum() > 2 else int(round(float(row[cut].mean()) * 10)))
+    return {
+        "west": 120,
+        "east": 282,
+        "columns": wide,
+        "days": [d.isoformat() for d in days],
+        "values": values,
+    }
+
+
+def map_grid(state: np.ndarray, sea: np.ndarray) -> np.ndarray:
+    """The day's categories 0 to 4 in the map's box, rows from the north: each class's share of the
+    sea is smoothed and drawn where it passes a half."""
+    rows = (LAT > MAP_SOUTH) & (LAT < MAP_NORTH)
+    roll = -int(MAP_WEST * 4)
+
+    def smoothed(field: np.ndarray) -> np.ndarray:
+        return ndimage.gaussian_filter(field.astype("f4"), MAP_SMOOTHING, mode=("nearest", "wrap"))
+
+    wet = smoothed(sea)
+    out = np.zeros(sea.shape, np.uint8)
+    for k in (1, 2, 3, 4):
+        # Every flagged cell is a heatwave; one with no category of its own counts as the first.
+        held = (state > 0) if k == 1 else (state >= k) & (state <= 4)
+        part = np.where(wet > 0.02, smoothed(held & sea) / np.maximum(wet, 0.02), 0)
+        out[(part >= 0.5) & sea] = k
+    return np.roll(out[rows][::-1], roll, axis=1)
+
+
+def _mean(field: np.ndarray, area: np.ndarray) -> float:
+    value = built.mean_over(field, area)
+    if value is None:
+        raise ValueError("an area of the page holds no value")
+    return value
+
+
+def _thinned(days: Sequence[date], step: int) -> list[date]:
+    """Every ``step``-th day from the first, and the last."""
+    return sorted(set(days[::step]) | {days[-1]}) if days else []
+
+
+def _event(event: dict, year: int) -> dict:
+    series = [
+        (d["day"], round(d["area_km2"]))
+        for d in event["days"]
+        if d["day"][:4] == str(year) and d["area_km2"]
+    ]
+    return {
+        "id": event["id"],
+        "name": event["region_name"],
+        "lon": event["lon"],
+        "lat": event["lat"],
+        "severity": event["severity_level"],
+        "days": event["day_count"],
+        "since": event["since"],
+        "area": event["area_km2"],
+        "series": _thinned(series, 3),
+    }
+
+
+def open_events(conn) -> list[dict]:
+    """The strong heatwave areas that are open, each with the size of its area day by day: the
+    list the pages' own route gives."""
+    from sqlalchemy import select
+
+    from .event_list import _list
+    from .tables import ocean_event_day as of_day
+
+    listed = _list(conn, BASELINE, "open", None, None).model_dump(mode="json")["events"]
+    days: dict[str, list] = {}
+    rows = conn.execute(
+        select(of_day.c.event_id, of_day.c.day, of_day.c.area_km2)
+        .where(of_day.c.event_id.in_([e["id"] for e in listed]))
+        .order_by(of_day.c.day)
+    )
+    for event_id, day, area in rows:
+        days.setdefault(event_id, []).append({"day": day.isoformat(), "area_km2": area})
+    return [{**e, "days": days.get(e["id"], [])} for e in listed]
+
+
+def facts(
+    held: list[built.Input],
+    events: Sequence[dict],
+    daily_share: dict[str, float],
+    daily_sst: dict[str, float],
+    thr: cells.Thresholds,
+    root: Path,
+    read: Read = read_day,
+) -> tuple[dict, np.ndarray]:
+    """``(data, map)``: what the page says and the grid it paints."""
+    by_day = {item.day: item for item in held}
+    last = max(by_day)
+    shown = last - timedelta(days=SHOWN_BACK)
+    year = last.year
+
+    newest = by_day[last]
+    anom = read(newest, "anom")
+    # The mask of the temperature, which the thresholds share; the anomaly's differs under ice.
+    sea = np.isfinite(read(newest, "sst"))
+    taken = areas(sea)
+
+    # The heatwaves of the shown day.
+    days = cells.day_list(shown - timedelta(days=SPELL_BACK), last)
+    lines = {d: {"file": by_day[d].path.name, "sha256": by_day[d].sha256} for d in days}
+    inp = cells.Inputs(root=root, days=days, sea=sea, lines=lines)
+    flags = cells.flags(inp, thr)
+    mean, p90 = thr.day(shown)
+    at = days.index(shown)
+    state = cells.state_grid(flags[at], read(by_day[shown], "sst"), mean, p90, sea, 0.1)
+    total = share_of(state > 0, sea, BAND)
+    cats = {
+        "1": share_of((state == 1) | (state > 4), sea, BAND),
+        "2": share_of(state == 2, sea, BAND),
+        "3": share_of(state == 3, sea, BAND),
+        "4": share_of(state == 4, sea, BAND),
+    }
+    oceans = []
+    which = ocean_of(sea)
+    for k, key in enumerate(OCEANS):
+        within = BAND & (which == k)
+        oceans.append(
+            {
+                "key": key,
+                "all": round(share_of(state > 0, sea, within), 2),
+                "strong": round(share_of((state >= 2) & (state <= 4), sea, within), 2),
+            }
+        )
+
+    # Two degrees of latitude to a point, from the south.
+    zonal = []
+    for r in range(120, 600, 8):
+        band = np.zeros(sea.shape, bool)
+        band[r : r + 8] = True
+        zonal.append([float(LAT[r] + 0.875), _mean(anom, band)])
+
+    # The five seas through the year, one day in four and the last.
+    this_year = [d for d in sorted(by_day) if d.year == year]
+    sea_days = _thinned(this_year, 4)
+    seas: dict[str, list[float]] = {name: [] for name in SEAS}
+    for day in sea_days:
+        field = read(by_day[day], "anom")
+        for name in SEAS:
+            seas[name].append(_mean(field, taken[name]))
+
+    # The first day of the year each of two seas passed two degrees above usual, of every day.
+    first_warm: dict[str, str | None] = {"peru": None, "nino34": None}
+    for day in this_year:
+        if all(first_warm.values()):
+            break
+        field = read(by_day[day], "anom")
+        for name, found in first_warm.items():
+            if found is None and _mean(field, taken[name]) >= 2:
+                first_warm[name] = day.isoformat()
+
+    # Whether an El Niño is under way, in its own box.
+    recent = [by_day[d] for d in sorted(by_day) if (last - d).days < NINO_DAYS][::4]
+    nino_mean = float(np.mean([_mean(read(i, "anom"), taken["nino34"]) for i in recent]))
+
+    # Off Peru, week by week: the El Niño of 1997 beside this one.
+    pairs = []
+    for first in (1997, year):
+        chosen = [d for d in sorted(by_day) if first <= d.year <= first + 1]
+        if not chosen:
+            continue
+        pairs.append(
+            {
+                "first": first,
+                "points": [
+                    [d.isoformat(), _mean(read(by_day[d], "anom"), taken["peru"])]
+                    for d in _thinned(chosen, 7)
+                ],
+            }
+        )
+
+    # Every year's temperature, one day in four; the newest day of the year in each; and each
+    # year's mean of the days up to it.
+    lines_of_years: dict[str, list] = {}
+    on_day: list[list] = []
+    stripes: list[list] = []
+    upto = last.timetuple().tm_yday
+    for y in range(min(by_day).year, year + 1):
+        of_year = [d for d in sorted(by_day) if d.year == y]
+        lines_of_years[str(y)] = [
+            [d.timetuple().tm_yday, round(daily_sst[d.isoformat()], 3)]
+            for d in _thinned(of_year, 4)
+        ]
+        early = [daily_sst[d.isoformat()] for d in of_year if d.timetuple().tm_yday <= upto]
+        stripes.append([y, round(float(np.mean(early)), 3)])
+        same = date(y, last.month, min(last.day, 28) if last.month == 2 else last.day)
+        if same in by_day:
+            on_day.append([y, round(daily_sst[same.isoformat()], 3)])
+
+    per_year: dict[int, list[float]] = {}
+    for day, value in daily_share.items():
+        if day <= shown.isoformat():
+            per_year.setdefault(int(day[:4]), []).append(value)
+    seasons = {}
+    for y in range(max(2020, min(per_year, default=2020)), year + 1):
+        of_year = sorted(d for d in daily_share if d[:4] == str(y) and d <= shown.isoformat())
+        if of_year:
+            seasons[str(y)] = [
+                [date.fromisoformat(d).timetuple().tm_yday, round(daily_share[d], 2)]
+                for d in sorted(set(of_year[::5]) | {of_year[-1]})
+            ]
+
+    data = {
+        "id": ID,
+        "last": last.isoformat(),
+        "shown": shown.isoformat(),
+        "preliminary": [i.day.isoformat() for i in held if i.state != "final" and i.day.year == year],
+        "el-nino": {"under-way": nino_mean >= NINO_FROM, "mean": round(nino_mean, 2)},
+        "first-warm": first_warm,
+        "share": {"all": round(total, 4), **{k: round(v, 2) for k, v in cats.items()}},
+        "yearly": [[y, round(float(np.mean(v)), 2), len(v)] for y, v in sorted(per_year.items())],
+        "seasons": seasons,
+        "zonal": [[lat, value] for lat, value in zonal],
+        "oceans": oceans,
+        "seas": {"days": [d.isoformat() for d in sea_days], **seas},
+        "peru": pairs,
+        "years": lines_of_years,
+        "stripes": stripes,
+        "pacific": pacific(by_day, sea_days, thr, read),
+        "today": {
+            "sst": round(daily_sst[last.isoformat()], 3),
+            "anom": _mean(anom, taken["ocean"]),
+            "same-day": sorted(on_day, key=lambda p: -p[1])[:4],
+        },
+        "events": [_event(e, year) for e in events],
+    }
+    grid = map_grid(state, sea)
+    data["map"] = {
+        "west": MAP_WEST,
+        "north": MAP_NORTH,
+        "south": MAP_SOUTH,
+        "columns": grid.shape[1],
+        "rows": grid.shape[0],
+    }
+    return data, grid
+
+
+def build(
+    held: list[built.Input],
+    out: Path,
+    root: Path,
+    events: Sequence[dict],
+    read: Read = read_day,
+) -> built.Bundle:
+    """The bundle, written under its revision."""
+    if not held:
+        raise LookupError("no day file is held")
+    thr = cells.thresholds(root, BASELINE)
+    by_day = {item.day: item for item in held}
+    daily = shares(
+        by_day,
+        out / ID / "shares.json",
+        f"{built.METHOD_VERSION} {thr.evidence_name}",
+        lambda year: year_shares(root, by_day, year, thr),
+    )
+    sst = shares(by_day, out / ID / "sst.json", built.METHOD_VERSION, lambda y: year_sst(by_day, y, read))
+    data, grid = facts(held, events, daily, sst, thr, root, read)
+    record_of = {
+        "figure": ID,
+        "method": {
+            "version": built.METHOD_VERSION,
+            "thresholds": thr.evidence_name,
+            "map-smoothing-cells": MAP_SMOOTHING,
+        },
+        "inputs": [
+            {"day": i.day.isoformat(), "file": i.path.name, "sha256": i.sha256, "state": i.state}
+            for i in held
+        ],
+    }
+    manifest = (json.dumps(record_of, indent=1) + "\n").encode("utf-8")
+    events_digest = json.dumps(data["events"], sort_keys=True).encode("utf-8")
+    rev = hashlib.sha256(manifest + events_digest).hexdigest()[:16]
+    folder = out / ID / rev
+    folder.mkdir(parents=True, exist_ok=True)
+    body = gzip.compress(grid.tobytes(), compresslevel=9, mtime=0)
+    dayfile._publish(folder, f"frames-{data['shown'][:4]}.bin.gz", body)
+    dayfile._publish(folder, "data.json", json.dumps(data, separators=(",", ":")).encode("utf-8"))
+    dayfile._publish(folder, "manifest.json", manifest)
+    return built.Bundle(ID, rev, folder, manifest, held)

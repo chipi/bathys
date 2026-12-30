@@ -82,6 +82,8 @@ FIGURES = {
         step=7,
         map=Map(west=-140, south=-22, east=-68, north=12, editions=((1997, 1998), (2023, 2026))),
     ),
+    # The Pulse page's numbers and its map, which ``pulse_build`` makes.
+    "pulse": Figure(series=(), variable="anom", step=1),
 }
 
 
@@ -401,7 +403,14 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
 
     def work(day: date) -> int:
         held = inputs(root, day, FIGURES[args.id].step)
-        bundle = build(args.id, held, bundles_dir(root), claims)
+        if args.id == "pulse":
+            from . import pulse_build
+
+            with rw_engine().connect() as conn:
+                events = pulse_build.open_events(conn)
+            bundle = pulse_build.build(held, bundles_dir(root), root, events)
+        else:
+            bundle = build(args.id, held, bundles_dir(root), claims)
         with rw_engine().begin() as conn:
             evidence_id = record(conn, bundle)
         point(bundles_dir(root), bundle, evidence_id)

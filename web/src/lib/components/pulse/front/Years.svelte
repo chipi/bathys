@@ -1,0 +1,167 @@
+<!-- Every year's temperature through the year, the newest in amber, with the four warmest on this
+day of the year. -->
+<script lang="ts">
+	import { front as words } from '#lib/strings/pulse-front.ts';
+	import { longDay, month, type PulseData } from './front.ts';
+
+	let { data }: { data: PulseData } = $props();
+
+	let width = $state(1440);
+	const H = $derived(width < 700 ? 340 : 640);
+
+	const years = $derived(Object.entries(data.years));
+	const newest = $derived(years.at(-1)!);
+	const span = $derived.by(() => {
+		const all = years.flatMap(([, points]) => points.map(([, v]) => v));
+		return [Math.min(...all) - 0.05, Math.max(...all) + 0.12];
+	});
+	const x = $derived((day: number) => ((day - 1) / 365) * (width - 24) + 12);
+	const y = $derived((v: number) => 40 + ((span[1] - v) / (span[1] - span[0])) * (H - 80));
+	const path = $derived((points: [number, number][]) =>
+		points.map(([d, v], k) => `${k ? 'L' : 'M'}${x(d).toFixed(1)} ${y(v).toFixed(1)}`).join('')
+	);
+	const end = $derived(newest[1].at(-1)!);
+	const middle = $derived(newest[1][Math.floor(newest[1].length * 0.47)]);
+</script>
+
+<section class="pf-years" aria-labelledby="pf-years-h">
+	<div class="chart" bind:clientWidth={width}>
+		<svg {width} height={H} role="img" aria-label={words.years.alt(years[0][0], newest[0])}>
+			{#each years.slice(0, -1) as [year, points], k (year)}
+				<path
+					d={path(points)}
+					style:stroke="hsl({205 - k * 0.5} 60% {24 + k * 0.72}%)"
+					class="year"
+				/>
+			{/each}
+			<path class="now" d={path(newest[1])} />
+			<circle cx={x(end[0])} cy={y(end[1])} r="6" />
+			<text class="name" x={x(middle[0])} y={y(middle[1]) - 16}>{newest[0]}</text>
+			{#each [0, 2, 4, 6, 8, 10] as m (m)}
+				<text class="tk" x={x(m * 30.5 + 1)} y={H - 10}>{month(m)}</text>
+			{/each}
+		</svg>
+	</div>
+	<aside>
+		<h2 id="pf-years-h">{words.years.title}</h2>
+		<p class="sub">{words.years.line(years[0][0])}</p>
+		<p class="today">
+			<b>{data.today.sst.toFixed(2)} °C</b><span>{words.years.on(longDay(data.last))}</span>
+		</p>
+		<ol>
+			{#each data.today['same-day'] as [year, value], k (year)}
+				<li>
+					<span>{k + 1}</span>
+					<b class={{ am: String(year) === newest[0] }}>{year}</b>
+					<small>{value.toFixed(2)} °C</small>
+				</li>
+			{/each}
+		</ol>
+		<p class="sub">{words.years.four}</p>
+	</aside>
+</section>
+
+<style>
+	.pf-years {
+		position: relative;
+		background: linear-gradient(#050b14, #071827 30%, #050b14);
+	}
+	.chart {
+		min-inline-size: 0;
+	}
+	svg {
+		display: block;
+	}
+	.year {
+		fill: none;
+		stroke-width: 1.3;
+		opacity: 0.8;
+	}
+	.now {
+		fill: none;
+		stroke: #f2b84b;
+		stroke-width: 3.4;
+	}
+	circle,
+	.name {
+		fill: #f2b84b;
+	}
+	.name {
+		font-size: 18px;
+	}
+	.tk {
+		fill: #b9ced8;
+		font-size: 11.5px;
+	}
+	aside {
+		position: absolute;
+		inset-block-end: 48px;
+		inset-inline-start: var(--pf-edge);
+		inline-size: 330px;
+		padding: 18px 22px 12px;
+		border: 1px solid rgb(170 215 235 / 0.22);
+		border-radius: 14px;
+		background: rgb(5 15 25 / 0.82);
+		backdrop-filter: blur(16px) saturate(0.7);
+	}
+	h2 {
+		margin: 0;
+		font-size: 1.5rem;
+		font-weight: 300;
+	}
+	p {
+		margin: 4px 0;
+	}
+	.sub {
+		color: var(--muted);
+		font-size: 0.86rem;
+	}
+	.today {
+		display: grid;
+		margin-block-start: 10px;
+		padding-block: 10px;
+		border-block-start: 1px solid rgb(150 210 235 / 0.14);
+		color: var(--muted);
+		font-size: 0.86rem;
+	}
+	.today b {
+		color: var(--ink);
+		font-size: 1.85rem;
+		font-weight: 300;
+	}
+	ol {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	li {
+		display: flex;
+		align-items: baseline;
+		gap: 12px;
+		padding-block: 6px;
+		border-block-start: 1px solid rgb(150 210 235 / 0.14);
+	}
+	li span {
+		inline-size: 14px;
+		color: var(--muted);
+		font-size: 0.84rem;
+	}
+	li b {
+		font-size: 1.1rem;
+		font-weight: 400;
+	}
+	li small {
+		margin-inline-start: auto;
+		color: var(--muted);
+	}
+	.am {
+		color: #f2b84b;
+	}
+	@media (max-width: 899px) {
+		aside {
+			position: static;
+			inline-size: auto;
+			margin: 0 var(--pf-edge);
+		}
+	}
+</style>
