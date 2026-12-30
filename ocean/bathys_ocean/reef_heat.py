@@ -26,10 +26,14 @@ from pathlib import Path
 from typing import Callable, Sequence
 
 import httpx
-from sqlalchemy import select
 
-from . import dayfile, interactive_build as built, oisst, reef_heat_data as data, roots, runs
-from .tables import ocean_dataset, ocean_evidence
+from . import (
+    dayfile,
+    interactive_build as built,
+    products,
+    reef_heat_data as data,
+    roots,
+)
 
 ID = "reef-heat"
 JOB = "reef-heat"
@@ -55,12 +59,25 @@ CREDIT = (
     f"NOAA Coral Reef Watch. {LANDING_URL}"
 )
 
+DATASET = products.Dataset(
+    provider=PROVIDER,
+    dataset_id=DATASET_ID,
+    version=VERSION,
+    title=TITLE,
+    short_name=SHORT_NAME,
+    landing_url=LANDING_URL,
+    licence=LICENCE,
+    licence_url=LICENCE_URL,
+    credit_text=CREDIT,
+    cadence="daily",
+    doi=None,
+)
+
 #: ``url`` written to ``path``; False where the provider has no such file.
 Fetch = Callable[[str, Path], bool]
 
 
-class CheckFailed(ValueError):
-    """An input or a result that must not be published."""
+CheckFailed = products.CheckFailed
 
 
 def daily_url(kind: str, day: date) -> str:
@@ -296,8 +313,7 @@ def build(
     listed = [f.input() for f in held] + day_inputs
     listed.append({"file": "places", "sha256": hashlib.sha256(places).hexdigest()})
     record_of = {"product": ID, "method": {"version": METHOD_VERSION}, "inputs": listed}
-    manifest = (json.dumps(record_of, indent=1) + "\n").encode("utf-8")
-    rev = hashlib.sha256(manifest).hexdigest()[:16]
+    manifest, _ = products.manifest_bytes(record_of)
     said = {
         "id": ID,
         "shown": day.isoformat(),
@@ -307,82 +323,27 @@ def build(
         "map": described,
         "reefs": said_reefs,
     }
-    folder = out / ID / rev
-    folder.mkdir(parents=True, exist_ok=True)
     body = gzip.compress(grid.tobytes(), compresslevel=9, mtime=0)
-    dayfile._publish(folder, f"frames-{day.year}.bin.gz", body)
     text = json.dumps(said, separators=(",", ":"), ensure_ascii=False)
-    dayfile._publish(folder, "data.json", text.encode("utf-8"))
-    dayfile._publish(folder, "manifest.json", manifest)
+    made = products.publish_files(
+        out, ID, manifest, text.encode("utf-8"), {f"frames-{day.year}.bin.gz": body}
+    )
     # Older days' files are not needed again: their digests stand in the manifests.
     for old in (root / "raw" / "crw").iterdir():
         if old not in newest.values():
             old.unlink()
     retrieved = max([f.retrieved_at for f in held])
-    return built.Bundle(ID, rev, folder, manifest, []), retrieved
-
-
-def record(conn, bundle: built.Bundle, retrieved_at: str) -> int:
-    """The dataset's row and the bundle's evidence record, its manifest. What the row says of
-    showing is changed only by ``dataset-show``."""
-    from sqlalchemy.dialects.postgresql import insert
-
-    described = {
-        "title": TITLE,
-        "short_name": SHORT_NAME,
-        "doi": None,
-        "landing_url": LANDING_URL,
-        "licence": LICENCE,
-        "licence_url": LICENCE_URL,
-        "credit_text": CREDIT,
-        "cadence": "daily",
-    }
-    conn.execute(
-        insert(ocean_dataset)
-        .values(provider=PROVIDER, dataset_id=DATASET_ID, **described)
-        .on_conflict_do_update(index_elements=["provider", "dataset_id"], set_=described)
-    )
-    shown = date.fromisoformat(json.loads((bundle.folder / "data.json").read_bytes())["shown"])
-    digest = hashlib.sha256(bundle.manifest).hexdigest()
-    name = f"{bundle.id}.{bundle.rev[:12]}.json"
-    conn.execute(
-        insert(ocean_evidence)
-        .values(
-            kind="observation",
-            dataset_id=DATASET_ID,
-            dataset_version=VERSION,
-            variables="degree_heating_week,bleaching_alert_area",
-            file_name=name,
-            source_url=BASE,
-            product_state="preliminary",
-            retrieved_at=datetime.fromisoformat(retrieved_at),
-            size_bytes=len(bundle.manifest),
-            sha256=digest,
-            period_start=date(data.FIRST_YEAR, 1, 1),
-            period_end=shown,
-            method_version=METHOD_VERSION,
-        )
-        .on_conflict_do_nothing(constraint="ocean_evidence_file_sha")
-    )
-    return conn.execute(
-        select(ocean_evidence.c.id).where(
-            ocean_evidence.c.file_name == name, ocean_evidence.c.sha256 == digest
-        )
-    ).scalar_one()
+    return made, retrieved
 
 
 def publish(
     root: Path, fetch: Fetch, reefs: Sequence[data.Reef] | None = None, today: date | None = None
 ) -> int:
     """One run: builds, records and names the revision, the pointer last. Returns 1 when a new
-    revision stands and 0 when the inputs are those of the one that does."""
-    from podcast_scraper.db.engines import rw_engine
-
+    revision stands and 0 when the inputs are those of the one that does, which is named again: a
+    database made anew holds other ids than the pointer."""
     out = built.bundles_dir(root)
-    try:
-        current = json.loads((out / ID / "current.json").read_bytes())["rev"]
-    except FileNotFoundError:
-        current = None
+    before = products.current_rev(out, ID)
     bundle, retrieved = build(
         root,
         out,
@@ -390,37 +351,23 @@ def publish(
         data.reefs_of(roots.content_dir()) if reefs is None else reefs,
         today or datetime.now(timezone.utc).date(),
     )
-    with rw_engine().begin() as conn:
-        evidence_id = record(conn, bundle, retrieved)
-    # Named again where nothing is new: a database made anew holds other ids than the pointer.
-    built.point(out, bundle, evidence_id)
-    built.prune(out / ID, bundle.rev)
-    return int(bundle.rev != current)
+    shown = date.fromisoformat(json.loads((bundle.folder / "data.json").read_bytes())["shown"])
+    products.stand(
+        out,
+        bundle,
+        DATASET,
+        date(data.FIRST_YEAR, 1, 1),
+        shown,
+        product_state="preliminary",
+        retrieved_at=datetime.fromisoformat(retrieved),
+        variables="degree_heating_week,bleaching_alert_area",
+        source_url=BASE,
+    )
+    return int(bundle.rev != before)
 
 
-def parse(argv) -> argparse.Namespace:
-    ns = argparse.ArgumentParser(prog="podcast_scraper reef-heat").parse_args(list(argv))
-    ns.command = "reef-heat"
-    return ns
+parse = products.parser(ID)
 
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
-    root = oisst.data_dir()
-    changed: list[int] = []
-
-    def work(_: date) -> int:
-        with httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=240) as http:
-            changed.append(publish(root, web_fetch(http)))
-        return changed[-1]
-
-    job = runs.Job(name=JOB, dataset_id=DATASET_ID, work=work, max_attempts=2)
-    try:
-        ran = runs.run(job, [datetime.now(timezone.utc).date()])
-    except (LookupError, ValueError, OSError, httpx.HTTPError) as exc:
-        log.error("reef-heat: %s", exc)
-        return 1
-    if ran is None:
-        log.info("reef-heat: another process is running it")
-    else:
-        log.info("reef-heat: %s", "published" if changed[-1] else "nothing new")
-    return 0
+    return products.run(ID, DATASET_ID, log, lambda root, http: publish(root, web_fetch(http)))

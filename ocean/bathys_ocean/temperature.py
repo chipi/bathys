@@ -18,8 +18,8 @@ from typing import Callable, Sequence
 
 import numpy as np
 
-from . import bundles, cells, comparison, interactive_build as built, named_areas, series, watch
-from .bundles import CheckFailed
+from . import cells, comparison, interactive_build as built, named_areas, products, series, watch
+from .products import CheckFailed
 
 ID = "ocean-temperature"
 #: The first day of the product's history.
@@ -99,7 +99,7 @@ def method() -> dict:
     }
 
 
-def _held_values(found: bundles.Published) -> dict[str, dict[date, float]]:
+def _held_values(found: products.Published) -> dict[str, dict[date, float]]:
     days = [date.fromisoformat(d) for d in found.data["dates"]]
     return {name: dict(zip(days, values)) for name, values in found.data["series"].items()}
 
@@ -127,13 +127,13 @@ def build(
     span = [i for i in held if i.day >= FIRST]
     if not span or [i.day for i in span] != cells.day_list(FIRST, span[-1].day):
         raise CheckFailed(f"the days are not all held from {FIRST}")
-    before = bundles.current(out, ID)
+    before = products.current(out, ID)
     known: dict[str, dict[date, float]] = {}
     of: dict[str, str] = {}
     if before:
         if before.data["last"] > span[-1].day.isoformat():
             raise CheckFailed(f"the newest day would go back from {before.data['last']}")
-        if before.said()["method"] == bundles.method_of(method()):
+        if before.said()["method"] == products.method_of(method()):
             known = _held_values(before)
             of = {line["day"]: line["sha256"] for line in before.said()["inputs"]}
     changed = [i for i in span if of.get(i.day.isoformat()) != i.sha256]
@@ -167,7 +167,7 @@ def build(
     }
     by_name = {name: dict(zip(days, values[name])) for name in RANGES}
     data["watch"] = watch.stored(_page(span, by_name, record))
-    return bundles.write(out, ID, method(), span, data, extra=extra)
+    return products.write_days(out, ID, method(), span, data, extra=extra)
 
 
 def _page(
@@ -270,11 +270,11 @@ def _page(
 
 def values(out: Path, held: list[built.Input]) -> Known:
     """The product's values for a reader of ``held``."""
-    found = bundles.of_files(out, ID, method(), held)
+    found = products.of_files(out, ID, method(), held)
     return Known(found.rev, _held_values(found))
 
 
-parse = bundles.parser(ID)
+parse = products.parser(ID)
 
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
@@ -282,4 +282,4 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
         held = built.inputs(root, day, 1)
         return build(held, built.bundles_dir(root), record=comparison.reading(root))
 
-    return bundles.run(ID, log, made)
+    return products.run_held(ID, log, made)

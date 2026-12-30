@@ -528,6 +528,16 @@ few floats more.
 On the files held: 48 of 94 places in a heatwave on 25 December 2026, and 4,410 floats to 27 December, 4,390 of them
 with a position.
 
+#### One module for the products
+
+Every product is written, recorded, named as current, run and read through `products.py`; none keeps a copy of those
+steps. Every product and the comparison record is in the method guard (`test_method_version.py`,
+`test_method_watch.py`, `test_method_products.py`): built from made-up grids or a made-up provider, its bytes are held
+to what was recorded for its method version. The move changed no number: the bytes recorded from the code before it
+hold after it, and on the files held each of the seven products of "What we watch" that is built and the comparison
+record come out as before. Those that fetch from a provider were compared on made-up inputs, reef heat on its held
+files as well.
+
 These need the platform's next release. It has no date; the platform names its tag.
 
 | Step | What lands |
@@ -617,6 +627,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.5 · 2026-12-30 · One module for every product, all of them in the method guard.
 - v0.5 · 2026-12-30 · Step 7 built: our places today and ocean floats.
 - v0.5 · 2026-12-30 · Steps 5 and 6 built: El Niño watch and the seas; two facts read from the comparison record.
 - v0.5 · 2026-12-30 · The answer's form, changed once for the pages: `drawing`, `provider`, points on a map, the line of 1997, reef

@@ -13,8 +13,8 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from . import bundles, interactive_build as built, named_areas, temperature, watch
-from .bundles import CheckFailed
+from . import interactive_build as built, named_areas, products, temperature, watch
+from .products import CheckFailed
 
 ID = "seas"
 METHOD_VERSION = "seas-v1"
@@ -58,13 +58,13 @@ def build(held: list[built.Input], out: Path, temperatures: temperature.Known) -
     if not days or any(d not in of for of in series.values() for d in days):
         raise CheckFailed(f"{temperatures.product} does not hold every day")
     extra = {"products": {temperatures.product: temperatures.rev}}
-    before = bundles.current(out, ID)
+    before = products.current(out, ID)
     if before:
         if before.data["last"] > days[-1].isoformat():
             raise CheckFailed(f"the newest day would go back from {before.data['last']}")
         said = before.said()
         same = (
-            said["method"] == bundles.method_of(method()) and said["products"] == extra["products"]
+            said["method"] == products.method_of(method()) and said["products"] == extra["products"]
         )
         if same and [i["sha256"] for i in said["inputs"]] == [i.sha256 for i in span]:
             return built.Bundle(ID, before.rev, before.folder, before.manifest, span)
@@ -76,7 +76,7 @@ def build(held: list[built.Input], out: Path, temperatures: temperature.Known) -
         "preliminary": [i.day.isoformat() for i in span if i.state != "final"],
     }
     data["watch"] = watch.stored(_page(span, series))
-    return bundles.write(out, ID, method(), span, data, None, extra)
+    return products.write_days(out, ID, method(), span, data, None, extra)
 
 
 def _page(span: list[built.Input], series: dict[str, dict[date, float]]) -> watch.Stored:
@@ -135,7 +135,7 @@ def _page(span: list[built.Input], series: dict[str, dict[date, float]]) -> watc
 
 def values(out: Path, held: list[built.Input]) -> Known:
     """The product's values for a reader of ``held``, which ends where the product does."""
-    found = bundles.of_files(out, ID, method(), held)
+    found = products.of_files(out, ID, method(), held)
     if found.data["last"] != max(i.day for i in held).isoformat():
         raise LookupError(f"the {ID} bundle ends on {found.data['last']}; run {ID}")
     days = [date.fromisoformat(d) for d in found.data["dates"]]
@@ -144,7 +144,7 @@ def values(out: Path, held: list[built.Input]) -> Known:
     )
 
 
-parse = bundles.parser(ID)
+parse = products.parser(ID)
 
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
@@ -153,4 +153,4 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
         held = built.inputs(root, day, 1)
         return build(held, out, temperature.values(out, held))
 
-    return bundles.run(ID, log, made)
+    return products.run_held(ID, log, made)

@@ -20,8 +20,8 @@ from typing import Callable
 
 import numpy as np
 
-from . import bundles, cells, climatology, interactive_build as built, watch
-from .bundles import CheckFailed
+from . import cells, climatology, interactive_build as built, products, watch
+from .products import CheckFailed
 
 ID = "places-today"
 METHOD_VERSION = "places-today-v1"
@@ -94,13 +94,13 @@ def build(
     listed = [[p.id, p.name, p.lon, p.lat, p.cell] for p in places]
     of_places = hashlib.sha256(json.dumps(listed).encode("utf-8")).hexdigest()
     extra = {"detection": detected.run, "places": of_places}
-    before = bundles.current(out, ID)
+    before = products.current(out, ID)
     kept: dict[date, tuple[str, int]] = {}
     if before:
         if before.data["last"] > last.isoformat():
             raise CheckFailed(f"the newest day would go back from {before.data['last']}")
         said = before.said()
-        if said["method"] == bundles.method_of(method()) and said["places"] == of_places:
+        if said["method"] == products.method_of(method()) and said["places"] == of_places:
             if said["detection"] == detected.run:
                 return built.Bundle(ID, before.rev, before.folder, before.manifest, span)
             kept = {
@@ -134,7 +134,7 @@ def build(
     grid = watch.small_grid(np.zeros(sea.shape, np.uint8), sea)
     data["watch"] = watch.stored(_page(span, dict(zip(days, counts)), places, now, grid))
     files = {watch.MAP_FILE: gzip.compress(grid.tobytes(), compresslevel=9, mtime=0)}
-    return bundles.write(out, ID, method(), span, data, files, extra)
+    return products.write_days(out, ID, method(), span, data, files, extra)
 
 
 def _page(
@@ -228,7 +228,7 @@ def _names(content: Path) -> dict[str, str]:
     return found
 
 
-parse = bundles.parser(ID)
+parse = products.parser(ID)
 
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
@@ -259,4 +259,4 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
             written = {row.place_id: row.started_on is not None for row in conn.execute(stmt)}
         return build(held, built.bundles_dir(root), places, detected, sea, written=written)
 
-    return bundles.run(ID, log, made, baseline=BASELINE)
+    return products.run_held(ID, log, made, baseline=BASELINE)

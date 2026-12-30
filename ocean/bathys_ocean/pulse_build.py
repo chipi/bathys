@@ -27,7 +27,7 @@ from typing import Callable, Sequence
 
 import numpy as np
 
-from . import bundles, cells, dayfile, interactive_build as built, named_areas
+from . import cells, dayfile, interactive_build as built, named_areas, products
 from .el_nino import BESIDE, pacific, peru_points, state, thinned as _thinned
 from .marine_heatwaves import (  # noqa: F401 - the page's grid and box are read from here too
     BAND,
@@ -118,7 +118,7 @@ def shares(
     newest = max(held)
     for year in range(min(held).year, newest.year + 1):
         days = sorted(d for d in held if d.year == year)
-        key = bundles.files_key(held, reads(year) if reads else days)
+        key = products.files_key(held, reads(year) if reads else days)
         settled = (newest - max(days)).days > 400
         unchanged = found_from.get(str(year)) == key
         if settled and unchanged and all(d.isoformat() in have for d in days):

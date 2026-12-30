@@ -21,15 +21,15 @@ import numpy as np
 from scipy import ndimage
 
 from . import (
-    bundles,
     cells,
     comparison,
     interactive_build as built,
     named_areas,
+    products,
     temperature,
     watch,
 )
-from .bundles import CheckFailed
+from .products import CheckFailed
 
 ID = "el-nino"
 BASELINE = "1982-2011"
@@ -201,7 +201,7 @@ def method(thr: cells.Thresholds) -> dict:
     }
 
 
-def _held_frames(found: bundles.Published) -> dict[date, np.ndarray]:
+def _held_frames(found: products.Published) -> dict[date, np.ndarray]:
     out: dict[date, np.ndarray] = {}
     rows, cols = found.data["map"]["rows"], found.data["map"]["columns"]
     for year, days in found.data["map"]["frames"].items():
@@ -232,13 +232,13 @@ def build(
     extra: dict = {"products": {temperatures.product: temperatures.rev}}
     if record is not None:
         extra["comparison"] = record.rev
-    before = bundles.current(out, ID)
+    before = products.current(out, ID)
     frames: dict[date, np.ndarray] = {}
     if before:
         if before.data["last"] > last.isoformat():
             raise CheckFailed(f"the newest day would go back from {before.data['last']}")
         said = before.said()
-        if said["method"] == bundles.method_of(method(thr)):
+        if said["method"] == products.method_of(method(thr)):
             of = {line["day"]: line["sha256"] for line in said["inputs"]}
             now = {i.day.isoformat(): i.sha256 for i in span}
             if of == now and all(said.get(k) == extra.get(k) for k in ("products", "comparison")):
@@ -284,7 +284,7 @@ def build(
         f"frames-{year}.bin.gz": gzip.compress(np.stack(stack).tobytes(), compresslevel=9, mtime=0)
         for year, stack in by_year.items()
     }
-    return bundles.write(out, ID, method(thr), span, data, files, extra)
+    return products.write_days(out, ID, method(thr), span, data, files, extra)
 
 
 def _page(
@@ -396,7 +396,7 @@ def _page(
 
 def values(out: Path, root: Path, held: list[built.Input]) -> Known:
     """The product's values for a reader of ``held``, which ends no later than the product."""
-    found = bundles.of_files(out, ID, method(cells.thresholds(root, BASELINE)), held)
+    found = products.of_files(out, ID, method(cells.thresholds(root, BASELINE)), held)
     data = found.data
     if data["last"] < max(i.day for i in held).isoformat():
         raise LookupError(f"the {ID} bundle ends on {data['last']}; run {ID}")
@@ -405,7 +405,7 @@ def values(out: Path, root: Path, held: list[built.Input]) -> Known:
     return Known(found.rev, series, _held_frames(found), data)
 
 
-parse = bundles.parser(ID)
+parse = products.parser(ID)
 
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
@@ -420,4 +420,4 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
             record=comparison.reading(root),
         )
 
-    return bundles.run(ID, log, made)
+    return products.run_held(ID, log, made)

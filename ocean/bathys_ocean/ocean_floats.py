@@ -19,8 +19,8 @@ from pathlib import Path
 
 import numpy as np
 
-from . import argo, bundles, interactive_build as built, watch
-from .bundles import CheckFailed
+from . import argo, interactive_build as built, products, watch
+from .products import CheckFailed
 
 ID = "ocean-floats"
 METHOD_VERSION = "ocean-floats-v1"
@@ -64,8 +64,8 @@ def build(
     file, under the small map's dots."""
     with index_file.open("rb") as content:
         sha = hashlib.file_digest(content, "sha256").hexdigest()
-    before = bundles.current(out, ID)
-    if before and before.said()["method"] == bundles.method_of(method()):
+    before = products.current(out, ID)
+    if before and before.said()["method"] == products.method_of(method()):
         if before.said()["index"]["sha256"] == sha:
             return built.Bundle(ID, before.rev, before.folder, before.manifest, [])
     index = argo.read_index(index_file, history=True)
@@ -98,7 +98,7 @@ def build(
     data["watch"] = watch.stored(page)
     files = {watch.MAP_FILE: gzip.compress(grid.tobytes(), compresslevel=9, mtime=0)}
     extra = {"index": {"file": index_file.name, "sha256": sha}}
-    return bundles.write(out, ID, method(), [], data, files, extra)
+    return products.write_days(out, ID, method(), [], data, files, extra)
 
 
 def _page(
@@ -233,7 +233,7 @@ def record(conn, bundle: built.Bundle) -> int:
     ).scalar_one()
 
 
-parse = bundles.parser(ID)
+parse = products.parser(ID)
 
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
@@ -241,4 +241,4 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
         index_file, retrieved_at = newest_index(root)
         return build(built.bundles_dir(root), index_file, retrieved_at, _sea(root, day))
 
-    return bundles.run(ID, log, made, record=record, dataset_id=argo.DATASET_ID)
+    return products.run_held(ID, log, made, record_of=record, dataset_id=argo.DATASET_ID)
