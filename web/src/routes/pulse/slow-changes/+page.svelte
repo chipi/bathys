@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Onward from '#lib/components/pulse/Onward.svelte';
+	import FromPulse from '#lib/components/watch/FromPulse.svelte';
 	import type { Onward as Link } from '#lib/server/onward.ts';
 	import { onMount } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
@@ -317,6 +318,7 @@
 				</ul>
 			</div>
 		{/if}
+		<FromPulse ids={['ocean-floats']} />
 		<Onward links={data?.onward ?? []} />
 	</div>
 </main>
