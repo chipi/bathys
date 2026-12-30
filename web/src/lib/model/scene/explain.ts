@@ -52,7 +52,10 @@ export function createExplain(container: HTMLElement, data: SceneData, options: 
 	function go(step: number) {
 		index = THREE.MathUtils.clamp(step, 0, steps.length - 1);
 		const { highlight, ghost, show, hide, shift } = steps[index];
-		if (water) water.mesh.visible = !!steps[index].water;
+		if (water) {
+			water.mesh.visible = !!steps[index].water;
+			water.ring(steps[index].ring);
+		}
 		stage.floor.visible = !steps[index].water;
 		craft.shift(shift);
 		craft.take([], hide);

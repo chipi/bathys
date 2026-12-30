@@ -1,7 +1,13 @@
-// The sea round a ship: one calm surface at her waterline, seen through from above and below, fading
-// towards a horizon, with a pale wet edge where the hull meets it. It casts no shade and takes none.
+// The sea round a ship: one calm surface at her waterline, fading towards a horizon, with a pale wet
+// edge where the hull meets it. From above it lets the hull show when looked down into and gives back
+// the sky when looked along. From below the sky is seen only inside a round window overhead; outside
+// it the surface is a mirror of the water (total internal reflection). It casts no shade.
 import * as THREE from 'three';
 import type { SceneData, Water } from '../types.ts';
+
+// The half angle of the window overhead, from the upright: light coming into water of refractive
+// index 1.34 runs no flatter than this.
+export const WINDOW_HALF_ANGLE = Math.asin(1 / 1.34);
 
 const VERTEX =
 	'varying vec3 vAt; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vAt = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }';
@@ -9,7 +15,7 @@ const VERTEX =
 // Slow swell from smoothed noise, which makes no rings and no lattice; where its grain would be finer
 // than the picture's, it is left flat.
 const SEA = /* glsl */ `
-	uniform vec3 colour; uniform float radius; uniform vec2 middle; varying vec3 vAt;
+	uniform vec3 colour, sky, ring; uniform float radius, level, rim; uniform vec2 middle; varying vec3 vAt;
 	float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 	float noise(vec2 p) {
 		vec2 i = floor(p), f = fract(p);
@@ -22,10 +28,21 @@ const SEA = /* glsl */ `
 		float fine = 1.0 - smoothstep(0.25, 0.9, fwidth(p.x * 2.3) + fwidth(p.y * 2.3));
 		float swell = (noise(p * 0.45) - 0.5) + (noise(p * 2.3 + 7.0) - 0.5) * 0.55 * fine;
 		vec3 view = normalize(cameraPosition - vAt);
-		float glance = pow(1.0 - abs(view.y), 3.0);
-		vec3 sea = mix(colour, colour * 1.9 + 0.05, glance) * (1.0 + 0.34 * swell);
 		float fade = 1.0 - smoothstep(0.3, 1.0, far);
-		gl_FragColor = vec4(sea, mix(0.55, 0.9, glance) * fade);
+		// A broken circle of pale water round a thing afloat.
+		float off = ring.z > 0.0 ? abs(length(vAt.xz - ring.xy) - ring.z - swell * 0.25) : 9.0;
+		float foam = 1.0 - smoothstep(0.05, 0.32, off);
+		if (cameraPosition.y < level) {
+			// The edge of the window, trembling with the swell.
+			float win = smoothstep(rim - 0.04, rim + 0.04, abs(view.y) + swell * 0.08);
+			vec3 mirror = colour * 0.55 * (1.0 + 0.3 * swell);
+			vec3 under = mix(mirror, sky * vec3(0.85, 1.06, 1.2) * (1.0 + 0.12 * swell), win);
+			gl_FragColor = vec4(mix(under, vec3(0.8), foam * 0.6), mix(1.0, 0.55, win) * fade);
+		} else {
+			float glance = pow(1.0 - clamp(abs(view.y) + swell * 0.12, 0.0, 1.0), 3.0);
+			vec3 sea = mix(colour * (1.0 + 0.34 * swell), sky, glance);
+			gl_FragColor = vec4(mix(sea, vec3(0.85), foam * 0.7), max(mix(0.55, 0.95, glance), foam * 0.8) * fade);
+		}
 		#include <colorspace_fragment>
 	}`;
 
@@ -76,6 +93,10 @@ export function createSurface({ level, colour, line }: Water, box: SceneData['ov
 		...shared,
 		uniforms: {
 			colour: { value: new THREE.Color(colour) },
+			sky: { value: new THREE.Color('#a9c4d8') },
+			level: { value: level },
+			rim: { value: Math.cos(WINDOW_HALF_ANGLE) },
+			ring: { value: new THREE.Vector3() },
 			radius: { value: radius },
 			middle: { value: new THREE.Vector2(cx, 0) }
 		},
@@ -96,5 +117,12 @@ export function createSurface({ level, colour, line }: Water, box: SceneData['ov
 		mesh.add(ribbon);
 		parts.push(wet, foam);
 	}
-	return { mesh, dispose: () => parts.forEach((part) => part.dispose()) };
+	return {
+		mesh,
+		/** Sets the ring round a thing afloat, [x, z, radius], or takes it away. */
+		ring(at?: [number, number, number]) {
+			material.uniforms.ring.value.set(...(at ?? [0, 0, 0]));
+		},
+		dispose: () => parts.forEach((part) => part.dispose())
+	};
 }

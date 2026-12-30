@@ -373,6 +373,7 @@ export interface HowStep {
 	hide?: string[];
 	shift?: Shift;
 	water?: boolean;
+	ring?: Point;
 	view: { dir: Point; only?: string[]; expand?: number };
 	show: string[];
 	depth_ft?: number;
@@ -480,6 +481,8 @@ export interface ExplainPlan {
 		hide?: string[];
 		shift?: Shift;
 		water?: boolean;
+		// Disturbed water round a thing afloat: [x, z, radius].
+		ring?: Point;
 		highlight?: string;
 		figure?: { view_box: string; svg: string; aria: string; caption: string };
 		note?: string;

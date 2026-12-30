@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Params, Shape } from '../types.ts';
 import { buildCopies, type ShapedPart } from './geometry.ts';
-import { createSurface } from './surface.ts';
+import { createSurface, WINDOW_HALF_ANGLE } from './surface.ts';
 
 const part = (shape: Shape, params: Params, more: Partial<ShapedPart> = {}): ShapedPart => ({
 	id: 'made-up',
@@ -122,5 +122,31 @@ describe('the sea', () => {
 		expect(edged.mesh.children).toHaveLength(1);
 		plain.dispose();
 		edged.dispose();
+	});
+
+	const sea = () => createSurface(water, { x: [...box.x], y: [...box.y], z: [...box.z] });
+
+	it('seen from below, is a mirror outside a window of about 97 degrees overhead', () => {
+		const made = sea();
+		const { uniforms, fragmentShader } = made.mesh.material;
+
+		expect((2 * WINDOW_HALF_ANGLE * 180) / Math.PI).toBeCloseTo(96.5, 0);
+		expect(uniforms.rim.value).toBeCloseTo(Math.cos(WINDOW_HALF_ANGLE));
+		// The side the reader is on is told by the camera's height against the water's.
+		expect(uniforms.level.value).toBe(water.level);
+		expect(fragmentShader).toContain('cameraPosition.y < level');
+		made.dispose();
+	});
+
+	it('draws a ring round a thing afloat only while one is set', () => {
+		const made = sea();
+		const at = () => made.mesh.material.uniforms.ring.value.toArray();
+
+		expect(at()).toEqual([0, 0, 0]);
+		made.ring([3, -5, 1.5]);
+		expect(at()).toEqual([3, -5, 1.5]);
+		made.ring(undefined);
+		expect(at()).toEqual([0, 0, 0]);
+		made.dispose();
 	});
 });

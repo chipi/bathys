@@ -434,7 +434,12 @@
           ]
         },
         "ghost": [],
-        "water": true
+        "water": true,
+        "ring": [
+          0,
+          1.5,
+          0.6
+        ]
       },
       {
         "title": "Boat away",
