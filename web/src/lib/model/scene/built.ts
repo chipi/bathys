@@ -119,7 +119,7 @@ interface Gores {
 
 export function gores({ profile, count, bulge, open }: Gores, at: V) {
 	const [from, to] = open ?? [0, 360];
-	const around = Math.max(12, Math.round(((to - from) / 360) * Math.max(96, count * 10)));
+	const around = Math.max(12, Math.round(((to - from) / 360) * Math.max(72, count * 6)));
 	const points: V[] = [];
 	const index: number[][] = [];
 	const n = profile.length;

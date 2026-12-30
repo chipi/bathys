@@ -197,7 +197,8 @@ const roundedBox = ([x, y, z]: Point) =>
 	new RoundedBoxGeometry(x, y, z, 2, Math.min(0.012, Math.min(x, y, z) * 0.3));
 
 function torus(p: Params) {
-	return new THREE.TorusGeometry(p.diameter! / 2, p.tube! / 2, 14, 72);
+	// `sides` and `samples` draw a small ring coarsely, where the eye cannot tell.
+	return new THREE.TorusGeometry(p.diameter! / 2, p.tube! / 2, p.sides ?? 14, p.samples ?? 72);
 }
 
 function tubePaths(p: Params): Point[][] {
