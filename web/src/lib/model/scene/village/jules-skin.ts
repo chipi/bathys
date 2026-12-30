@@ -252,7 +252,7 @@ export function finColour(fin: Fin): (u: number, v: number) => Paint {
 			cover = 0.62 + ray * 0.33;
 		} else {
 			colour = mix(rgb('#7f969e'), rgb('#c6d4d6'), v);
-			cover = 0.52 + ray * 0.34;
+			cover = 0.4 + ray * 0.34;
 		}
 		colour = colour.map((c) => c * (1 + mottle * 0.18 - ray * 0.12)) as Rgb;
 		return [...colour, cover * there];

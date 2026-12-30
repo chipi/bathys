@@ -286,6 +286,9 @@ const flat = (colour: string, amount = 0) => {
 	return paintTexture(2, 2, () => [c.r, c.g, c.b, amount]);
 };
 
+// How much of the skylight his colours give back.
+const TONE: [number, number, number] = [0.42, 0.48, 0.55];
+
 // Metres from the eye past which the far model is drawn.
 export const SWAP = 14;
 
@@ -316,6 +319,8 @@ export function jules(
 		by = moves
 	) => {
 		const made = hide({ map: clay ?? map, swim: by, ...options, ...(grey ? { see: false } : {}) });
+		// The scene's skylight is strong; a silver skin takes its brightness from what it mirrors.
+		if (!grey) made.color.setRGB(...TONE);
 		wetten(made);
 		return made;
 	};
