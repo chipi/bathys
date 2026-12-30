@@ -287,7 +287,7 @@ const flat = (colour: string, amount = 0) => {
 };
 
 // How much of the skylight his colours give back.
-const TONE: [number, number, number] = [0.42, 0.48, 0.55];
+const TONE: [number, number, number] = [0.45, 0.49, 0.52];
 
 // Metres from the eye past which the far model is drawn.
 export const SWAP = 14;
@@ -330,7 +330,7 @@ export function jules(
 	const look = {
 		body: material(paint?.body ?? none, {
 			mirror: 0.8,
-			glint: 1.3,
+			glint: 1,
 			scales: [230, 62],
 			rough: 0.28,
 			metal: 0.28
@@ -363,6 +363,7 @@ export function jules(
 		};
 	}
 	let last = 0;
+	let turned = 0;
 	const local = new THREE.Vector3();
 	function move(clock: number) {
 		const dt = THREE.MathUtils.clamp(clock - last, 0, 0.1);
@@ -377,20 +378,23 @@ export function jules(
 		// He breathes: the mouth never quite shuts.
 		moves.uGape.value = 0.018 + (clock === 0 ? 0 : 0.036 * Math.sin(clock * 1.9) ** 4);
 		let turn = 0;
+		let round = 0;
 		if (watched && clock > 0) {
 			group.updateMatrixWorld();
 			local.copy(eye);
 			group.worldToLocal(local);
 			// Whoever is within a few metres and not behind him, he turns his head a little towards.
 			if (local.length() * kind.size < 9 && local.x > -0.6) {
-				turn = THREE.MathUtils.clamp(
-					Math.atan2(local.z, Math.max(0.2, local.x - 0.17)) * 0.3,
-					-0.24,
-					0.24
-				);
+				const bearing = Math.atan2(local.z, Math.max(0.2, local.x - 0.17));
+				turn = THREE.MathUtils.clamp(bearing * 0.14, -0.1, 0.1);
+				// The body follows, about the other way round from x to z.
+				round = THREE.MathUtils.clamp(bearing * 0.2, -0.2, 0.2);
 			}
 		}
 		moves.uTurn.value += (turn - moves.uTurn.value) * Math.min(1, dt * 0.7);
+		// `bearing` is measured from where he is now heading, so the body closes on it slowly.
+		turned += (round - turned * 0.5) * Math.min(1, dt * 0.35);
+		group.rotation.y = heading - turned;
 		for (const level of [near, far]) {
 			for (const flap of level.pectorals) {
 				const beat = clock === 0 ? 0 : Math.sin(clock * 3.1 + flap.userData.side) * 0.22;

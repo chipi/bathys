@@ -37,8 +37,9 @@ describe('the measures', () => {
 			for (let x = -0.02; x < 0.08; x += 0.002) low = Math.min(low, at(x, y)[1]);
 			return low;
 		};
-		expect(lightness(lineAt(0.03) + 0.02)).toBeLessThan(0.36);
-		expect(lightness(lineAt(0.03) - 0.02)).toBeGreaterThan(0.45);
+		const [above, below] = [lightness(lineAt(0.03) + 0.02), lightness(lineAt(0.03) - 0.02)];
+		expect(below).toBeGreaterThan(0.45);
+		expect(below - above).toBeGreaterThan(0.15);
 	});
 
 	it('gives the tail pale tips and dark lobes', () => {

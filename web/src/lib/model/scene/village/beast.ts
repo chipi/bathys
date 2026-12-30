@@ -240,7 +240,7 @@ totalEmissiveRadiance = diffuseColor.rgb * uGlow;
   totalEmissiveRadiance += silver * sea * mix(diffuseColor.rgb * 2.1, vec3(1.0), rim);
   // A mirror has little colour of its own, and what it has is the water's.
   vec3 hue = fogColor / max(max(fogColor.r, fogColor.g), max(fogColor.b, 0.001));
-  diffuseColor.rgb *= (1.0 - 0.45 * silver) * mix(vec3(1.0), sqrt(hue), min(silver * 1.2, 1.0));
+  diffuseColor.rgb *= (1.0 - 0.45 * silver) * mix(vec3(1.0), sqrt(hue), min(silver, 0.6));
   if (uGlint > 0.0) {
     // A lattice aslant over the skin, each cell with its own tilt.
     vec2 at = vMapUv * uScales;

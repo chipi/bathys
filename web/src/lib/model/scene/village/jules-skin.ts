@@ -94,13 +94,14 @@ export function bodyColour(u: number, v: number, side = 0): Paint {
 		const slid = x + (y - line) * BARS.lean + (speck(x * 260, y * 260) - 0.5) * 0.007;
 		const k = Math.round((BARS.from - slid) / gap);
 		if (k >= 0 && k < BARS.count && y > line) {
-			const mid = BARS.from - k * gap + (noise(k * 3.7, 0.4, 0.9) - 0.5) * 0.008;
+			const mid = BARS.from - k * gap + (noise(k * 3.7, 0.4, 0.9) - 0.5) * 0.017;
 			const high = clamp((y - line) / Math.max(0.01, top - line), 0, 1);
-			const wide = 0.0042 + high * 0.0045 + (noise(k * 1.9, 2.2, 0.2) - 0.5) * 0.0025;
+			const wide = 0.0042 + high * 0.0045 + (noise(k * 1.9, 2.2, 0.2) - 0.5) * 0.0055;
 			const dark =
 				soft(Math.abs(slid - mid) - wide, 0.0046) *
 				smoothstep(y - line, 0.001, 0.008) *
-				(0.46 + noise(k * 5.1, 1.1, 2.3) * 0.3);
+				(0.3 + noise(k * 5.1, 1.1, 2.3) * 0.62) *
+				(0.55 + 0.45 * high);
 			colour = mix(colour, rgb('#13272f'), dark);
 			mirror *= 1 - dark * 0.75;
 		}
@@ -112,19 +113,26 @@ export function bodyColour(u: number, v: number, side = 0): Paint {
 			const d = Math.hypot((px - bx) / rx, (py - by) / ry);
 			if (d > 2) continue;
 			const ragged = d + (noise(x * 300, y * 300, bx * 31) - 0.5) * 0.75;
-			const ink = soft(ragged - 1, 0.3);
-			colour = mix(colour, rgb('#090e11'), ink * 0.94);
+			const ink = soft(ragged - 1, 0.55);
+			colour = mix(colour, rgb('#1d2a31'), ink * 0.86);
 			mirror *= 1 - ink * 0.95;
 		}
 
-		const stern = smoothstep(-x, 0.365, 0.415) * (0.55 + noise(x * 120, y * 120, 6.1) * 0.45);
-		colour = mix(colour, rgb('#1a282e'), stern);
-		mirror *= 1 - stern;
+		const smudge =
+			smoothstep(noise(x * 75, y * 90, side * 5 + 2.7), 0.68, 0.84) *
+			smoothstep(line - y, 0.004, 0.012) *
+			smoothstep(-x, 0.03, 0.14) *
+			smoothstep(y - bottom, 0.012, 0.03);
+		colour = mix(colour, rgb('#3c5059'), smudge * 0.5);
+
+		const stern = smoothstep(-x + (noise(x * 120, y * 120, 6.1) - 0.5) * 0.02, 0.37, 0.41);
+		colour = mix(colour, rgb('#4f646d'), stern * 0.85);
+		mirror *= 1 - stern * 0.75;
 
 		// The lateral line: a pale thread with a dot on each of its scales.
 		if (Math.abs(y - line) < 0.0017) {
 			const dot = (x / 0.0062) % 1;
-			colour = mix(colour, rgb(Math.abs(dot) < 0.45 ? '#47656e' : '#b9c9cc'), 0.3);
+			colour = mix(colour, rgb(Math.abs(dot) < 0.45 ? '#5a767e' : '#a9bbbf'), 0.18);
 		}
 	} else {
 		// The head is smooth plate, with small scales on the cheek only.
@@ -140,7 +148,7 @@ export function bodyColour(u: number, v: number, side = 0): Paint {
 		// The skull's flat top stays dark down to the eye.
 		colour = mix(colour, rgb('#1d3a43'), smoothstep(y, top - 0.02, top - 0.004) * 0.8);
 		const fold = soft(toLine(x, y, PREGILL) - 0.0009, 0.0009);
-		colour = mix(colour, rgb('#3d5660'), fold * 0.65);
+		colour = mix(colour, rgb('#5c7680'), fold * 0.4 * smoothstep(y, -0.04, 0.0));
 		// The bone over the mouth: a lighter blade with a dark upper seam.
 		const blade = soft(toLine(x, y, MAXILLA) - 0.0055, 0.0015);
 		colour = mix(colour, rgb('#cbd8da'), blade * 0.75);
@@ -182,7 +190,9 @@ export function bodyColour(u: number, v: number, side = 0): Paint {
 	// The dark slit behind the gill cover, and the light edge of the cover before it.
 	const from = x - gill;
 	const slit = soft(Math.abs(from + 0.0025) - 0.0022, 0.0015) * smoothstep(top - y, 0.004, 0.016);
-	colour = mix(colour, rgb('#0d171b'), slit * 0.9);
+	// The gill's line is dark high up and only a fold under the throat.
+	const deep = 0.3 + 0.6 * smoothstep(y, -0.045, -0.005);
+	colour = mix(colour, rgb('#0d171b'), slit * deep);
 	const rim = soft(Math.abs(from - 0.0026) - 0.0018, 0.0012) * smoothstep(top - y, 0.01, 0.025);
 	colour = mix(colour, rgb('#cdd9da'), rim * 0.5);
 	return [...colour, clamp(mirror * (1 - slit), 0, 1)];
@@ -195,8 +205,13 @@ export function jawColour(u: number, v: number): Paint {
 	let [colour, mirror] = shade(0.34 - smoothstep(v, 0.45, 0.9) * 0.32);
 	const grain = noise(x * 420, v * 60, 7.7) - 0.5;
 	colour = colour.map((c) => c * (1 + grain * 0.08)) as Rgb;
-	const floor = 1 - smoothstep(v, 0.13, 0.19);
-	const lip = 1 - smoothstep(v, 0.25, 0.31);
+	// Its hind end takes the head's own colour there, so that no edge shows.
+	const rear = 1 - smoothstep(x, 0.33, 0.39);
+	const [r, g, b, m] = bodyColour(u, 0.8);
+	colour = mix(colour, [r, g, b], rear);
+	mirror += (m - mirror) * rear;
+	const floor = (1 - smoothstep(v, 0.13, 0.19)) * (1 - rear);
+	const lip = (1 - smoothstep(v, 0.25, 0.31)) * (1 - rear);
 	colour = mix(mix(colour, rgb('#33474f'), lip), rgb('#553036'), floor);
 	mirror *= 1 - lip;
 	for (const [sx, at, size] of [
@@ -231,9 +246,9 @@ export function finColour(fin: Fin): (u: number, v: number) => Paint {
 			// Two dark lobes, pale at their tips, and a clearer middle.
 			const lobe = Math.abs(u - 0.5) * 2;
 			const dark =
-				smoothstep(v + mottle * 0.3, 0.02, 0.22) *
-				(0.55 + 0.45 * smoothstep(lobe + mottle * 0.25, 0.1, 0.45));
-			colour = mix(rgb('#8fa6ac'), rgb('#10171b'), dark);
+				smoothstep(v + mottle * 0.3, 0.04, 0.34) *
+				(0.4 + 0.6 * smoothstep(lobe + mottle * 0.25, 0.08, 0.45));
+			colour = mix(rgb('#566c75'), rgb('#10171b'), dark);
 			const tip = smoothstep(lobe, 0.7, 0.92) * smoothstep(v, 0.68, 0.86);
 			const rim = smoothstep(v, 0.9, 0.97) * 0.7;
 			colour = mix(colour, rgb('#e8eeee'), Math.max(tip, rim * (1 - lobe * 0.3)));
