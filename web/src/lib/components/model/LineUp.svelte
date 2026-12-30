@@ -12,12 +12,14 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 		// A row that must stand at the same scale as this one.
 		beside?: LineCraft[];
 		// Who stands beside the row for scale.
-		figure?: { drawing: typeof DIVER; name: string; note: string; alt: string };
+		figure?: { drawing: typeof DIVER; name: string; note: string; alt: string; larger?: string };
+		// A short row stands together at the left, not spread across the page.
+		close?: boolean;
 	}
 
 	const text = words.lineUp;
 	const diver = { drawing: DIVER, name: text.diver, note: text.diverNote, alt: text.diver };
-	let { craft, label, beside, figure = diver }: Props = $props();
+	let { craft, label, beside, figure = diver as NonNullable<Props['figure']>, close }: Props = $props();
 
 	// The bar is a round length near a quarter of the longest craft.
 	// The room a row asks for: those drawn wider than a column share it; each of the rest, the diver
@@ -53,7 +55,7 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 	class="lu"
 	style="--widest:{widest}; --share:{own.share}; --others:{own.others}; --share2:{other.share}; --others2:{other.others}"
 >
-	<ul role="list" aria-label={label ?? text.list}>
+	<ul role="list" aria-label={label ?? text.list} class={[close && 'lu-close']}>
 		{#each craft as one (one.id)}
 			<li
 				class={[one.width < own.widest / 4 && 'lu-narrow']}
@@ -92,7 +94,7 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 						{/if}
 						{#if one.depth}
 							<div>
-								<dt>{text.reached}</dt>
+								<dt>{one.building ? text.stood : text.reached}</dt>
 								<dd>
 									{text.metres(one.depth.metres)}{#if one.depth.note}<span class="lu-note"
 											>{one.depth.note}</span
@@ -119,6 +121,14 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 				<h2>{figure.name}</h2>
 				<p>{figure.note}</p>
 			</div>
+			{#if figure.larger}
+				<div class="lu-large">
+					<svg viewBox={figure.drawing.viewBox} aria-hidden="true">
+						<path d={figure.drawing.path} />
+					</svg>
+					<p>{figure.larger}</p>
+				</div>
+			{/if}
 		</li>
 	</ul>
 	<p class="lu-scale" style="--bar:{bar}">
@@ -278,6 +288,15 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 		border: 1px solid currentcolor;
 		border-block-start: 0;
 	}
+	.lu-large {
+		display: none;
+	}
+	@container (min-width: 1181px) {
+		ul.lu-close {
+			justify-content: start;
+			column-gap: 56px;
+		}
+	}
 	/* Narrow: one under another at one scale. A slim craft has its words beside it. The measure is the
 	row's own room: with many craft the columns do not fit long before the window is small. */
 	@container (max-width: 1180px) {
@@ -320,6 +339,22 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 		}
 		.lu-narrow .lu-words {
 			padding-block: 0 4px;
+		}
+		.lu-large {
+			display: block;
+			margin-inline-start: auto;
+			padding-block-end: 4px;
+			text-align: center;
+		}
+		.lu-large svg {
+			inline-size: auto;
+			block-size: 9rem;
+		}
+		.lu-large p {
+			margin: 0;
+			max-inline-size: 7rem;
+			font-size: 0.72rem;
+			color: var(--muted);
 		}
 	}
 </style>

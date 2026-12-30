@@ -15,6 +15,7 @@
 		drawing: SILVER,
 		name: words.lineUp.silver,
 		note: words.lineUp.silverNote,
+		larger: words.lineUp.silverLarger,
 		alt: `${words.lineUp.silver}. ${words.lineUp.silverNote}`
 	};
 </script>
@@ -34,7 +35,7 @@
 	{#if buildings.length}
 		<h2>{words.lineUp.buildings.title}</h2>
 		<p>{words.lineUp.buildings.line}</p>
-		<LineUp craft={buildings} beside={craft} label={words.lineUp.buildings.list} />
+		<LineUp craft={buildings} beside={craft} label={words.lineUp.buildings.list} close />
 	{/if}
 	{#if ships.length}
 		<h2>{words.lineUp.ships.title}</h2>

@@ -147,7 +147,7 @@ export const model = {
 		scale: 'Scale',
 		buildings: {
 			title: 'The buildings',
-			line: 'The houses of the undersea village of 1963, at the same scale as the craft, seen from the sea.',
+			line: 'The houses of the undersea village of 1963, at the same scale as the craft, seen from the front.',
 			list: 'The buildings, largest first'
 		},
 		ships: {
@@ -169,7 +169,9 @@ export const model = {
 		// A scale bar is a round length, its feet rounded.
 		bar: (m: number) => `${m}\u00a0m\u00a0(${Math.round(m * 3.28084)}\u00a0ft)`,
 		year: 'Year',
-		reached: 'Reached'
+		reached: 'Reached',
+		stood: 'Stood at',
+		silverLarger: 'Here he is again, drawn larger.'
 	},
 	blueprintView: {
 		pageTitle: (name: string) => `${name}, the drawing · Bathys`,
