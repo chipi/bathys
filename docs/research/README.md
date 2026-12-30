@@ -28,7 +28,6 @@ content pieces are kept with the content, which is not in this repository.
 | [2026-12-24-3d-models-of-places.md](2026-12-24-3d-models-of-places.md) | Survey-based 3D models of wrecks, reefs and vents that exist, with licence, format and position for each, and a shortlist of ten | RFC-010 model tier |
 | [2026-12-24-advisor-review-definition-set.md](2026-12-24-advisor-review-definition-set.md) | The independent review of the whole definition set: twelve serious findings, six platform claims checked against code, an order of repair | The revision of the definition set |
 | [2026-12-25-heatwave-baselines.md](2026-12-25-heatwave-baselines.md) | What the marine heatwave definition and ten services use as their baseline, and what the temperature record can support; options, no recommendation | The owner's D37; RFC-014 |
-| [2026-12-31-reading-and-watch-lists-review.md](2026-12-31-reading-and-watch-lists-review.md) | The review of the reading list and the watch list of Science, the one check after it, and what stays open | PRD-005, UXS-007 |
 | [findings/day-file.md](findings/day-file.md) | One file of values a day, coloured in the browser: format, exit test and timings | ADR-016, RFC-002, RFC-011 |
 | [findings/2026-12-26-real-load.md](findings/2026-12-26-real-load.md) | The data side run end to end on real data: time and size of each step | RFC-001, RFC-011, RFC-014 |
 | [findings/2026-12-26-web-performance.md](findings/2026-12-26-web-performance.md) | Weight and speed of the built pages and the server, with budgets | Visual contracts, RFC-015 |
