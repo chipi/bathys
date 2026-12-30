@@ -495,7 +495,14 @@ export interface ShippedScene {
 	snow: Point;
 	view: { dir: Point; include: Point };
 	// What a stop shows that its words in the figure do not carry, by the stop's id.
-	moments?: Record<string, { particles?: Particles; glimmer?: boolean; view?: 'hatch' }>;
+	moments?: Record<
+		string,
+		{ particles?: Particles; glimmer?: boolean; rings?: boolean; view?: 'hatch' }
+	>;
+	// Light that is not the craft's own, as of a submarine standing by.
+	lamps?: { position: Point; direction: Point; intensity?: number }[];
+	// Bamboo coral on the floor, `at` [x, z]: rings of light run up it where a stop says so.
+	coral?: { height: number; at: [number, number][] };
 	// The views from inside: through a window, round the cabin, and a drawing through the hatch.
 	window?: { part: string; half_angle: number; look: number; note: string };
 	cabin?: {

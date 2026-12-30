@@ -214,7 +214,8 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			silt: stop.signs.includes('silt'),
 			full,
 			particles: moment?.particles ?? 'none',
-			glimmer: moment?.glimmer ?? false
+			glimmer: moment?.glimmer ?? false,
+			rings: moment?.rings ?? false
 		});
 	});
 	$effect(() => {

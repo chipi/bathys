@@ -17,6 +17,8 @@ export interface Moment {
 	full: number;
 	particles: Particles;
 	glimmer: boolean;
+	// Rings of light run along the coral.
+	rings: boolean;
 }
 
 export type View = 'out' | 'window' | 'cabin';
@@ -83,7 +85,8 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		silt: false,
 		full: 1,
 		particles: 'none',
-		glimmer: false
+		glimmer: false,
+		rings: false
 	};
 	let view: View = 'out';
 	const gaze = { yaw: 0, pitch: 0 };
@@ -108,6 +111,8 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	let playing = false;
 	let grown = 0;
 	let clock = 0;
+	// The coral's rings run on for a while after a stop is reached, then rest where they are.
+	let running = 0;
 	let frame = 0;
 	let previous = 0;
 	let frames = 0;
@@ -135,6 +140,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 			grown,
 			particles: moment.particles,
 			glimmer: moment.glimmer,
+			rings: moment.rings,
 			near: view === 'window',
 			clock
 		});
@@ -253,17 +259,17 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
 		previous = now;
 		if (sync() && (!moved || view !== 'out')) place();
-		if (playing && !options.reducedMotion) {
-			clock += dt;
-			sea.drift(dt * 0.35 * sinking);
-		}
+		const rings = moment.rings && running > 0 && !options.reducedMotion;
+		if (rings) running -= dt || 1 / 60;
+		if ((playing || rings) && !options.reducedMotion) clock += dt;
+		if (playing && !options.reducedMotion) sea.drift(dt * 0.35 * sinking);
 		const moving = view === 'out' && stage.step(dt || 1 / 60);
 		apply(dt);
 		renderer.render(scene, camera);
 		container.dataset.frames = String(++frames);
 		labels();
 		if (frames === 1) options.onReady();
-		if (playing || moving) return invalidate();
+		if (playing || moving || (rings && running > 0)) return invalidate();
 		previous = 0;
 		container.dataset.rest = String(!frame);
 	}
@@ -307,6 +313,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		},
 		show(next) {
 			if (next.feet !== moment.feet) sinking = next.feet > moment.feet ? 1 : -1;
+			if (next.rings) running = 8;
 			moment = next;
 			invalidate();
 		},
