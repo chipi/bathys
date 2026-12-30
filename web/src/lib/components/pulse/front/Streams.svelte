@@ -1,6 +1,7 @@
 <!-- Today's strong heatwaves: how each grew through the year, or all of them by how long they have
 lasted and how large they were. -->
 <script lang="ts">
+	import { eventAddress } from '#lib/address.ts';
 	import { front as words } from '#lib/strings/pulse-front.ts';
 	import {
 		capital,
@@ -209,7 +210,8 @@ lasted and how large they were. -->
 				{/each}
 				{#each river as one (one.event.id)}
 					<a
-						href="/pulse/events/{one.event.id}"
+						href={eventAddress(one.event.id)}
+						data-sveltekit-reload
 						aria-label={words.strong.one(
 							capital(one.event.name ?? ''),
 							one.event.days,
@@ -244,7 +246,8 @@ lasted and how large they were. -->
 				{/each}
 				{#each circles.made as one (one.event.id)}
 					<a
-						href="/pulse/events/{one.event.id}"
+						href={eventAddress(one.event.id)}
+						data-sveltekit-reload
 						aria-label={words.strong.one(
 							capital(one.event.name ?? ''),
 							one.event.days,

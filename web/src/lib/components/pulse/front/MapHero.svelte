@@ -4,6 +4,7 @@ headline, the largest two named where they are, and the display. -->
 	import { imageAttrs } from '#lib/pictures.ts';
 	import { front as words } from '#lib/strings/pulse-front.ts';
 	import Display from './Display.svelte';
+	import { heat } from './paint.ts';
 	import { capital, longDay, million, shareWords, type PulseData } from './front.ts';
 
 	let {
@@ -37,50 +38,12 @@ headline, the largest two named where they are, and the display. -->
 
 	let canvas = $state<HTMLCanvasElement>();
 
-	const RGBA = [
-		[222, 170, 88, 145],
-		[231, 112, 52, 205],
-		[205, 48, 52, 230],
-		[142, 22, 74, 242]
-	];
-
-	// Drawn at twice the grid: each class's share between the four cells about a point, kept where
-	// it passes a half, so that the shapes' edges run smooth and stay sharp.
+	// Drawn at twice the grid, so that a dense screen shows no steps.
 	$effect(() => {
 		if (!canvas || !data || !grid) return;
 		const { columns, rows } = data.map;
 		const paint = canvas.getContext('2d')!;
-		const image = paint.createImageData(columns * 2, rows * 2);
-		for (let py = 0; py < rows * 2; py++) {
-			const gy = Math.max(0, Math.min(rows - 1.001, (py + 0.5) / 2 - 0.5));
-			const r = Math.floor(gy);
-			const fy = gy - r;
-			for (let px = 0; px < columns * 2; px++) {
-				const gx = ((px + 0.5) / 2 - 0.5 + columns) % columns;
-				const c = Math.floor(gx);
-				const fx = gx - c;
-				const next = (c + 1) % columns;
-				const a = grid[r * columns + c];
-				const b = grid[r * columns + next];
-				const d = grid[(r + 1) * columns + c];
-				const e = grid[(r + 1) * columns + next];
-				if (!(a | b | d | e)) continue;
-				for (let k = 4; k >= 1; k--) {
-					const share =
-						(a >= k ? (1 - fx) * (1 - fy) : 0) +
-						(b >= k ? fx * (1 - fy) : 0) +
-						(d >= k ? (1 - fx) * fy : 0) +
-						(e >= k ? fx * fy : 0);
-					if (share >= 0.5) {
-						const at = (py * columns * 2 + px) * 4;
-						const edge = k > 1 && share < 0.62;
-						image.data.set(edge ? [255, 226, 180, 190] : RGBA[k - 1], at);
-						break;
-					}
-				}
-			}
-		}
-		paint.putImageData(image, 0, 0);
+		paint.putImageData(new ImageData(heat(grid, columns, rows, 2), columns * 2, rows * 2), 0, 0);
 	});
 
 	// The two to name: the largest, and the largest whose centre stands well away from it.
@@ -164,7 +127,7 @@ headline, the largest two named where they are, and the display. -->
 		</div>
 	</div>
 	<p class="state" role="status">{failed ? words.failed : ''}</p>
-	<div class="hud">
+	<div class={['hud', { waiting: !data && !failed }]}>
 		{#if data}<Display {data} />{/if}
 	</div>
 </section>
@@ -290,6 +253,14 @@ headline, the largest two named where they are, and the display. -->
 			position: static;
 			inline-size: auto;
 			margin: 12px var(--pf-edge) 0;
+		}
+		@media (scripting: enabled) {
+			.hud.waiting {
+				min-block-size: 520px;
+			}
+			h1 {
+				min-block-size: 3.2em;
+			}
 		}
 	}
 </style>

@@ -122,6 +122,41 @@ export const front = {
 		one: (name: string, days: number, area: string) => `${name}: ${days} days, ${area} at its peak`,
 		point: 'Point at or tap one to read its name.'
 	},
-	figures: 'The figures',
+	look: {
+		title: 'Look closer',
+		what: 'What the chart shows',
+		kinds: { anomaly: 'Above average', sst: 'Temperature', share: 'Share in a heatwave' },
+		move: 'Move along the line to read any day.',
+		judged: 'Heatwaves are judged against',
+		other: '; against the warmer years',
+		less: ', less of the ocean counts.',
+		anomaly: 'Against the 1971 to 2000 average, 60°S to 60°N.',
+		sst: 'The mean of the ocean from 60°S to 60°N.',
+		highest: (value: string, day: string) => `highest: ${value}, ${day}`,
+		preliminary: 'preliminary',
+		slider: 'Day read from the chart',
+		to: (day: string) => `To ${day}.`,
+		table: 'First, last, lowest and highest day'
+	},
+	where: {
+		title: 'Where they are',
+		line: 'Each with the sea it covered at its peak; each opens its own page.',
+		other: (n: string) => `Show the other ${n}`,
+		days: (n: number) => (n === 1 ? 'day' : 'days'),
+		million: 'million km²',
+		since: (date: string) => `since ${date}`,
+		centre: (where: string) => `centred ${where}`
+	},
+	foot: {
+		data: 'The data',
+		dataLine: (first: string) => `NOAA OISST v2.1, daily sea surface temperature since ${first}.`,
+		fresh: (day: string, late: boolean) =>
+			`To ${day}${late ? ', late' : ''}; the newest weeks are preliminary.`,
+		method: 'The method',
+		methodLine:
+			'A heatwave is at least five days in a row above the 90th percentile of the sea’s temperature for that place and date, after Hobday and others, 2016. Our version of the method is still marked a draft.',
+		take: 'To take along',
+		tables: 'Every figure as a table, with its source and citation'
+	},
 	failed: 'The day’s data could not be loaded.'
 } as const;

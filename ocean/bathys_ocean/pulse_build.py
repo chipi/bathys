@@ -36,8 +36,8 @@ NINO_FROM = 0.5
 NINO_DAYS = 91
 #: The map's box, from this longitude round the globe.
 MAP_WEST, MAP_NORTH, MAP_SOUTH = 75.0, 60.0, -60.0
-#: The smoothing of a class's share, in cells, so that a shape's edge runs true.
-MAP_SMOOTHING = 0.85
+#: The byte of a land cell in the map's grid.
+LAND = 255
 SEAS = ("peru", "nino34", "carib", "med", "ocean")
 OCEANS = ("pacific", "atlantic", "indian", "mediterranean", "caribbean")
 
@@ -190,22 +190,12 @@ def pacific(
 
 
 def map_grid(state: np.ndarray, sea: np.ndarray) -> np.ndarray:
-    """The day's categories 0 to 4 in the map's box, rows from the north: each class's share of the
-    sea is smoothed and drawn where it passes a half."""
+    """The day's categories in the map's box, rows from the north: 0 no heatwave, 1 to 4, and
+    ``LAND``. The page smooths each class's share and cuts it at a half, so the cells stay true."""
+    out = np.where((state >= 1) & (state <= 4), state, np.where(state > 0, 1, 0)).astype(np.uint8)
+    out[~sea] = LAND
     rows = (LAT > MAP_SOUTH) & (LAT < MAP_NORTH)
-    roll = -int(MAP_WEST * 4)
-
-    def smoothed(field: np.ndarray) -> np.ndarray:
-        return ndimage.gaussian_filter(field.astype("f4"), MAP_SMOOTHING, mode=("nearest", "wrap"))
-
-    wet = smoothed(sea)
-    out = np.zeros(sea.shape, np.uint8)
-    for k in (1, 2, 3, 4):
-        # Every flagged cell is a heatwave; one with no category of its own counts as the first.
-        held = (state > 0) if k == 1 else (state >= k) & (state <= 4)
-        part = np.where(wet > 0.02, smoothed(held & sea) / np.maximum(wet, 0.02), 0)
-        out[(part >= 0.5) & sea] = k
-    return np.roll(out[rows][::-1], roll, axis=1)
+    return np.roll(out[rows][::-1], -int(MAP_WEST * 4), axis=1)
 
 
 def _mean(field: np.ndarray, area: np.ndarray) -> float:
@@ -359,7 +349,7 @@ def facts(
     on_day: list[list] = []
     stripes: list[list] = []
     upto = last.timetuple().tm_yday
-    for y in range(min(by_day).year, year + 1):
+    for y in sorted({d.year for d in by_day}):
         of_year = [d for d in sorted(by_day) if d.year == y]
         lines_of_years[str(y)] = [
             [d.timetuple().tm_yday, round(daily_sst[d.isoformat()], 3)]
@@ -388,7 +378,9 @@ def facts(
         "id": ID,
         "last": last.isoformat(),
         "shown": shown.isoformat(),
-        "preliminary": [i.day.isoformat() for i in held if i.state != "final" and i.day.year == year],
+        "preliminary": [
+            i.day.isoformat() for i in held if i.state != "final" and i.day.year == year
+        ],
         "el-nino": {"under-way": nino_mean >= NINO_FROM, "mean": round(nino_mean, 2)},
         "first-warm": first_warm,
         "share": {"all": round(total, 4), **{k: round(v, 2) for k, v in cats.items()}},
@@ -437,14 +429,16 @@ def build(
         f"{built.METHOD_VERSION} {thr.evidence_name}",
         lambda year: year_shares(root, by_day, year, thr),
     )
-    sst = shares(by_day, out / ID / "sst.json", built.METHOD_VERSION, lambda y: year_sst(by_day, y, read))
+    sst = shares(
+        by_day, out / ID / "sst.json", built.METHOD_VERSION, lambda y: year_sst(by_day, y, read)
+    )
     data, grid = facts(held, events, daily, sst, thr, root, read)
     record_of = {
         "figure": ID,
         "method": {
             "version": built.METHOD_VERSION,
             "thresholds": thr.evidence_name,
-            "map-smoothing-cells": MAP_SMOOTHING,
+            "map": "categories of the cells",
         },
         "inputs": [
             {"day": i.day.isoformat(), "file": i.path.name, "sha256": i.sha256, "state": i.state}

@@ -8,13 +8,15 @@
 		type OceanEvents
 	} from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
-	import { position, shortDay, squareKm, years } from '#lib/components/ui/format.ts';
+	import { position, shortDay, years } from '#lib/components/ui/format.ts';
+	import { countWords } from './front/front.ts';
 	import Citation from '#lib/components/ui/Citation.svelte';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { heatwave as words, live, pulse } from '#lib/strings/index.ts';
+	import { front } from '#lib/strings/pulse-front.ts';
 
 	// The rows shown before the rest is asked for.
-	const FIRST = 10;
+	const FIRST = 12;
 
 	let {
 		id,
@@ -72,17 +74,11 @@
 			? event.region_name[0].toUpperCase() + event.region_name.slice(1)
 			: (centre(event) ?? event.id);
 
-	function facts(event: ListedEvent): string {
-		return [
-			event.region_name ? centre(event) : null,
-			words.since(shortDay(event.since)),
-			event.day_count === null ? null : words.days(event.day_count),
-			event.area_km2 === null ? null : words.peakArea(squareKm(event.area_km2)),
-			words.categories[(event.severity_level ?? 0) - 1]
-		]
-			.filter(Boolean)
-			.join(' · ');
-	}
+	const COLOURS = ['#deaa58', '#df8a4a', '#c9413f', '#8e2458'];
+	// The circle's area is the sea's.
+	const radius = (km2: number | null) => Math.max(3, Math.sqrt((km2 ?? 0) / 1e6) * 4.1);
+	// "8 May": the year is the list's own day's.
+	const dayMonth = (day: string) => shortDay(day).replace(/ \d{4}$/, '');
 </script>
 
 {#snippet rows(events: ListedEvent[])}
@@ -91,8 +87,36 @@
 			<li>
 				<!-- An event's page is one shell the web server answers, so the browser loads it. -->
 				<a href={eventAddress(event.id, shown?.baseline)} data-sveltekit-reload>
-					<span class="where">{named(event)}</span>
-					<span class="stamp">{facts(event)}</span>
+					<svg viewBox="0 0 52 52" aria-hidden="true">
+						<circle
+							cx="26"
+							cy="26"
+							r={Math.min(25, radius(event.area_km2))}
+							fill={COLOURS[(event.severity_level ?? 2) - 1]}
+						/>
+					</svg>
+					<span class="name">
+						<span class="where">{named(event)}</span>
+						<small>
+							{words.categories[(event.severity_level ?? 0) - 1]} ·
+							{front.where.since(dayMonth(event.since))}
+						</small>
+						{#if event.region_name && centre(event)}
+							<span class="vh">{front.where.centre(centre(event)!)}</span>
+						{/if}
+					</span>
+					<span class="number">
+						{#if event.day_count !== null}
+							{event.day_count}
+							<small>{front.where.days(event.day_count)}</small>
+						{/if}
+					</span>
+					<span class="number">
+						{#if event.area_km2 !== null}
+							{(event.area_km2 / 1e6).toFixed(1)}
+							<small>{front.where.million}</small>
+						{/if}
+					</span>
 				</a>
 			</li>
 		{/each}
@@ -100,8 +124,7 @@
 {/snippet}
 
 <div class="areas-block">
-	<div class="sec-head"><h2 {id}>{words.areas}</h2></div>
-	<p class="stamp">{words.unlisted}</p>
+	<h2 {id}>{front.where.title}</h2>
 
 	{#if asked.phase === 'before'}
 		<p class="stamp"><StateMark state="unavailable" /> {pulse.source}</p>
@@ -124,53 +147,98 @@
 		{#if !shown.events.length}
 			<p>{words.none(shown.day)}</p>
 		{:else}
-			<p>{words.areasLine(shown.count, shown.day)}</p>
+			<p class="lead">{words.areasLine(shown.count, shown.day)} {front.where.line}</p>
 			{@render rows(shown.events.slice(0, FIRST))}
 			{#if shown.events.length > FIRST}
 				<details>
-					<summary>{words.rest(shown.events.length - FIRST)}</summary>
+					<summary>{front.where.other(countWords(shown.events.length - FIRST))}</summary>
 					{@render rows(shown.events.slice(FIRST))}
 				</details>
 			{/if}
 			<p class="stamp">{words.counting}</p>
+			<p class="stamp">{words.unlisted}</p>
 		{/if}
 	{/if}
+	{#if asked.phase !== 'answered'}<p class="stamp">{words.unlisted}</p>{/if}
 </div>
 
 <style>
 	/* The room of the list's first rows, held while it is asked, so that the page does not move. */
 	@media (scripting: enabled) {
 		.areas-block {
-			min-block-size: 1310px;
+			min-block-size: 1180px;
 		}
-		@media (min-width: 600px) {
+		@media (min-width: 900px) {
 			.areas-block {
-				min-block-size: 940px;
+				min-block-size: 720px;
 			}
 		}
 	}
+	h2 {
+		margin: 0 0 8px;
+		font-size: 2rem;
+		font-weight: 300;
+	}
+	.lead {
+		color: var(--muted);
+	}
 	.areas {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: 56px;
 		list-style: none;
 		margin: 0;
 		padding: 0;
+	}
+	@media (min-width: 900px) {
+		.areas {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 	li {
 		border-top: 1px solid var(--rule);
 	}
 	li a {
 		display: grid;
-		gap: 2px;
+		grid-template-columns: 52px minmax(0, 1fr) 4ch 6.5em;
+		align-items: center;
+		gap: 12px;
 		min-block-size: 44px;
-		padding-block: 10px;
+		padding-block: 9px;
+		color: var(--ink);
+		text-decoration: none;
 		overflow-wrap: anywhere;
 	}
+	li a:hover .where {
+		text-decoration: underline;
+	}
+	svg {
+		inline-size: 52px;
+		block-size: 52px;
+	}
+	.name,
+	.number {
+		display: grid;
+		gap: 2px;
+	}
 	.where {
-		font: 0.95rem var(--text-font);
+		font: 1.05rem var(--text-font);
+	}
+	small {
+		color: var(--muted);
+		font-size: 0.8rem;
+	}
+	.number {
+		text-align: right;
+		font-size: 1.2rem;
+		font-weight: 300;
+		line-height: 1.15;
 	}
 	summary {
 		display: flex;
 		align-items: center;
 		min-block-size: 44px;
+		color: var(--link);
 		cursor: pointer;
 	}
 	.retry {

@@ -218,9 +218,15 @@
 						<path class={v ? 'grid' : 'zero'} d="M30 {ny(v)}H322" />
 						<text class="tk" x="0" y={ny(v) + 4}>{v ? `+${v}°` : words.usual}</text>
 					{/each}
+					<defs>
+						<linearGradient id="pf-nino-area" x2="0" y2="1">
+							<stop stop-color="#f2b84b" stop-opacity=".45" />
+							<stop offset="1" stop-color="#f2b84b" stop-opacity="0" />
+						</linearGradient>
+					</defs>
 					<path class="before" d={path(before.points)} />
 					<path
-						class="area amber"
+						fill="url(#pf-nino-area)"
 						d="{path(current.points)}L{current.points.at(-1)![0]} {ny(0)}L30 {ny(0)}Z"
 					/>
 					<path class="now" d={path(current.points)} />
@@ -241,8 +247,19 @@
 		role="img"
 		aria-label={words.yearly(percent(firstYear[1]), percent(most))}
 	>
-		<path class="area amber" d="{path(yearly)}L318 88H2Z" />
-		<path class="edge" d={path(yearly)} />
+		<defs>
+			<linearGradient id="pf-yearly-area" x2="1">
+				<stop stop-color="#5f8ea3" stop-opacity=".25" />
+				<stop offset="1" stop-color="#f2b84b" stop-opacity=".55" />
+			</linearGradient>
+			<linearGradient id="pf-yearly-line" gradientUnits="userSpaceOnUse" x1="2" x2="318">
+				<stop stop-color="#7fb0c6" />
+				<stop offset=".7" stop-color="#a9c0b0" />
+				<stop offset="1" stop-color="#f2b84b" />
+			</linearGradient>
+		</defs>
+		<path fill="url(#pf-yearly-area)" d="{path(yearly)}L318 88H2Z" />
+		<path fill="none" stroke="url(#pf-yearly-line)" stroke-width="2.2" d={path(yearly)} />
 		<circle class="dot" cx="318" cy={yy(lastYear[1])} r="4" />
 		<text class="ca end" x="306" y={yy(lastYear[1]) + 3}>{percent(lastYear[1])}</text>
 		<text class="ca" x="2" y={yy(firstYear[1]) - 12}>{percent(firstYear[1])}</text>
@@ -407,9 +424,6 @@
 	}
 	.area {
 		fill: rgb(217 56 60 / 0.4);
-	}
-	.area.amber {
-		fill: rgb(242 184 75 / 0.25);
 	}
 	.dot {
 		fill: #f2b84b;

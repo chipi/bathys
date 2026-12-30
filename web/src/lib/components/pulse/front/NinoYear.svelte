@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { front as words } from '#lib/strings/pulse-front.ts';
 	import { dayOfYear, month, peruFirst, shortDay, signed, type PulseData } from './front.ts';
+	import { across } from './paint.ts';
 
 	let { data }: { data: PulseData } = $props();
 
@@ -42,73 +43,17 @@
 		}).filter((one) => one.at <= 1000)
 	);
 
-	// Across the Pacific: the coarse grid coloured here, with a fine line at each degree.
-	const SCALE: [number, number[]][] = [
-		[-3, [38, 92, 150]],
-		[-1.5, [30, 74, 112]],
-		[-0.4, [18, 42, 62]],
-		[0.4, [24, 34, 44]],
-		[1.2, [120, 88, 56]],
-		[2, [206, 146, 78]],
-		[3, [221, 104, 60]],
-		[4, [198, 58, 62]],
-		[5.5, [140, 30, 74]]
-	];
-	function colour(v: number): number[] {
-		let i = 1;
-		while (i < SCALE.length - 1 && SCALE[i][0] < v) i++;
-		const [a, A] = SCALE[i - 1];
-		const [b, B] = SCALE[i];
-		const f = Math.max(0, Math.min(1, (v - a) / (b - a)));
-		return A.map((c, n) => c + (B[n] - c) * f);
-	}
-
 	let canvas = $state<HTMLCanvasElement>();
-	const W = 1160;
-	const HIGH = 410;
+	// Twice the size it is shown at on a wide screen.
+	const W = 2320;
+	const HIGH = 820;
 
 	$effect(() => {
 		if (!canvas) return;
-		const { columns, values, days } = data.pacific;
-		const rows = days.length;
-		const paint = canvas.getContext('2d')!;
-		const image = paint.createImageData(W, HIGH);
-		const level = new Int8Array(W * HIGH);
-		for (let py = 0; py < HIGH; py++) {
-			const gy = (py / (HIGH - 1)) * (rows - 1);
-			const r = Math.min(rows - 2, Math.floor(gy));
-			const fy = gy - r;
-			for (let px = 0; px < W; px++) {
-				const gx = (px / (W - 1)) * (columns - 1);
-				const c = Math.min(columns - 2, Math.floor(gx));
-				const fx = gx - c;
-				const four = [
-					[values[r * columns + c], (1 - fx) * (1 - fy)],
-					[values[r * columns + c + 1], fx * (1 - fy)],
-					[values[(r + 1) * columns + c], (1 - fx) * fy],
-					[values[(r + 1) * columns + c + 1], fx * fy]
-				] as [number | null, number][];
-				let total = 0;
-				let weight = 0;
-				for (const [v, w] of four) {
-					if (v !== null) {
-						total += (v / 10) * w;
-						weight += w;
-					}
-				}
-				const at = (py * W + px) * 4;
-				const v = weight > 0.5 ? total / weight : null;
-				level[py * W + px] = v === null ? 0 : Math.max(0, Math.min(5, Math.floor(v)));
-				const rgb = v === null ? [9, 18, 28] : colour(v);
-				image.data.set([rgb[0], rgb[1], rgb[2], 255], at);
-				const edge =
-					v !== null &&
-					((px && level[py * W + px - 1] !== level[py * W + px]) ||
-						(py && level[(py - 1) * W + px] !== level[py * W + px]));
-				if (edge) image.data.set([rgb[0] + 55, rgb[1] + 50, rgb[2] + 40, 255], at);
-			}
-		}
-		paint.putImageData(image, 0, 0);
+		const { columns, values } = data.pacific;
+		canvas
+			.getContext('2d')!
+			.putImageData(new ImageData(across(values, columns, W, HIGH), W, HIGH), 0, 0);
 	});
 
 	const place = (lon: number) =>

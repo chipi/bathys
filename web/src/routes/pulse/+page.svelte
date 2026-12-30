@@ -7,6 +7,8 @@
 	import SeriesChart from '#lib/components/pulse/SeriesChart.svelte';
 	import ShareNow from '#lib/components/pulse/ShareNow.svelte';
 	import StrongAreas from '#lib/components/pulse/StrongAreas.svelte';
+	import Foot from '#lib/components/pulse/front/Foot.svelte';
+	import LookCloser from '#lib/components/pulse/front/LookCloser.svelte';
 	import MapHero from '#lib/components/pulse/front/MapHero.svelte';
 	import NinoYear from '#lib/components/pulse/front/NinoYear.svelte';
 	import Streams from '#lib/components/pulse/front/Streams.svelte';
@@ -26,6 +28,7 @@
 		BASELINES,
 		RANGES,
 		readAddress,
+		type Charted,
 		type Kind,
 		type Range
 	} from '#lib/components/pulse/view.ts';
@@ -69,8 +72,19 @@
 		return () => leave.abort();
 	});
 
-	// Read in the browser only: a prerendered page has no query.
-	afterNavigate(() => ({ range, kind, baseline } = readAddress(location.search)));
+	let look = $state<Charted>('anomaly');
+	let lookRange = $state<Range>('1y');
+	let open = $state(false);
+
+	// Read in the browser only: a prerendered page has no query. An address that chooses a range or a
+	// baseline sets the chart, and opens the tables it also speaks of.
+	afterNavigate(() => {
+		({ range, kind, baseline } = readAddress(location.search));
+		const asked = new URLSearchParams(location.search);
+		look = asked.has('baseline') ? 'share' : kind;
+		lookRange = range;
+		if (['range', 'series', 'baseline'].some((key) => asked.has(key))) open = true;
+	});
 
 	const ranges = $derived(
 		RANGES.map((other) => ({
@@ -101,76 +115,98 @@
 		{failed}
 	/>
 
-	{#if bundle}
-		<ul class="pf-three">
-			<li>
-				<b>{bundle.today.sst.toFixed(1)} °C</b><span>{front.strip.sst(shortDay(bundle.last))}</span>
-			</li>
-			<li><b>{signed(bundle.today.anom, 2)} °C</b><span>{front.strip.anom}</span></li>
-			<li>
-				<b>{signed(peru)} °C</b><span
-					>{bundle['el-nino']['under-way'] ? front.strip.peru : front.strip.peruNot}</span
-				>
-			</li>
-		</ul>
-		<p class="pf-state stamp">
-			{front.stateLine(longDay(bundle.last), now > 0 && late(bundle.last, now))}
-			{#if evidence}
-				{evidence.credit_text}
-				{evidence.licence}
-				<a href={evidence.source_url} target="_blank" rel="noopener">{words.source}</a>
-			{/if}
-		</p>
-
-		<Years data={bundle} />
-		<Stripes data={bundle} />
-		<div class="pf-wrap">
-			<NinoYear data={bundle} />
-			<Streams data={bundle} />
-		</div>
-	{/if}
-
-	<section class="pf-wrap pf-figures" aria-labelledby="pf-figures-h">
-		<h2 id="pf-figures-h">{front.figures}</h2>
-		<p class="pl-sub">{words.line}</p>
-
-		<section class="pl-orbit" aria-labelledby="map-h">
-			<div class="sec-head">
-				<h2 id="map-h">{kind === 'sst' ? words.orbitSst : words.orbit}</h2>
-				<Choices name={words.rangeName} choices={ranges} />
-			</div>
-			<div class="stage">
-				<div class="chart">
-					<SeriesChart {range} {kind} baseline={baseline ?? undefined} />
-				</div>
-				<Figures />
-			</div>
-		</section>
-
-		<section class="pl-share" aria-labelledby="hw-h">
-			<div class="sec-head">
-				<h2 id="hw-h">{words.heatwaves}</h2>
-				<div class="against">
-					<span class="label" aria-hidden="true">{words.baselineName}</span>
-					<Choices name={words.baselineName} choices={baselines} />
-				</div>
-			</div>
-			<p class="stamp what">
-				{words.baselineWhat}
-				{#if data?.baselines}<a href={data.baselines}>{words.baselineArticle}</a>{/if}
+	<!-- The room of the day is held while it is asked, so that what stands below does not jump. -->
+	<div class={{ 'pf-day': !bundle && !failed }}>
+		{#if bundle}
+			<ul class="pf-three">
+				<li>
+					<b>{bundle.today.sst.toFixed(1)} °C</b><span
+						>{front.strip.sst(shortDay(bundle.last))}</span
+					>
+				</li>
+				<li><b>{signed(bundle.today.anom, 2)} °C</b><span>{front.strip.anom}</span></li>
+				<li>
+					<b>{signed(peru)} °C</b><span
+						>{bundle['el-nino']['under-way'] ? front.strip.peru : front.strip.peruNot}</span
+					>
+				</li>
+			</ul>
+			<p class="pf-state">
+				{front.stateLine(longDay(bundle.last), now > 0 && late(bundle.last, now))}
+				{#if evidence}
+					{evidence.credit_text}
+					{evidence.licence}
+					<a href={evidence.source_url} target="_blank" rel="noopener">{words.source}</a>
+				{/if}
 			</p>
-			<div class="stage">
-				<div class="chart">
-					<SeriesChart {range} kind="share" baseline={baseline ?? undefined} />
-				</div>
-				<ShareNow {baseline} />
-			</div>
-		</section>
 
+			<Years data={bundle} />
+			<Stripes data={bundle} />
+			<div class="pf-wrap">
+				<NinoYear data={bundle} />
+				<Streams data={bundle} />
+			</div>
+		{/if}
+	</div>
+
+	<div class="pf-wrap pf-below">
+		<LookCloser
+			bind:kind={look}
+			bind:range={lookRange}
+			bind:baseline={() => baseline ?? BASELINES[0], (chosen) => (baseline = chosen)}
+			ready={range !== null}
+		/>
 		<section class="pl-events" aria-labelledby="ev-h">
 			<StrongAreas id="ev-h" {baseline} />
 		</section>
-	</section>
+		<Foot
+			last={bundle?.last ?? null}
+			{now}
+			{evidence}
+			baselines={data?.baselines ?? null}
+			article={words.baselineArticle}
+			bind:open
+		>
+			<p class="pl-sub">{words.line}</p>
+
+			<section class="pl-orbit" aria-labelledby="map-h">
+				<div class="sec-head">
+					<h2 id="map-h">{kind === 'sst' ? words.orbitSst : words.orbit}</h2>
+					<Choices name={words.rangeName} choices={ranges} />
+				</div>
+				<div class="stage">
+					<div class="chart">
+						<SeriesChart range={open ? range : null} {kind} baseline={baseline ?? undefined} />
+					</div>
+					<Figures />
+				</div>
+			</section>
+
+			<section class="pl-share" aria-labelledby="hw-h">
+				<div class="sec-head">
+					<h2 id="hw-h">{words.heatwaves}</h2>
+					<div class="against">
+						<span class="label" aria-hidden="true">{words.baselineName}</span>
+						<Choices name={words.baselineName} choices={baselines} />
+					</div>
+				</div>
+				<p class="stamp what">
+					{words.baselineWhat}
+					{#if data?.baselines}<a href={data.baselines}>{words.baselineArticle}</a>{/if}
+				</p>
+				<div class="stage">
+					<div class="chart">
+						<SeriesChart
+							range={open ? range : null}
+							kind="share"
+							baseline={baseline ?? undefined}
+						/>
+					</div>
+					<ShareNow {baseline} />
+				</div>
+			</section>
+		</Foot>
+	</div>
 </main>
 
 <style>
@@ -214,14 +250,37 @@
 		color: var(--muted);
 		font-size: 0.86rem;
 	}
-	.pf-state {
-		margin: 8px 0;
-		padding-inline: var(--pf-edge);
+	@media (scripting: enabled) {
+		.pf-day {
+			min-block-size: 100vh;
+		}
 	}
-	.pf-figures {
+	.pf-state {
+		margin: 10px 0;
+		padding-inline: var(--pf-edge);
+		color: var(--muted);
+		font-family: var(--text-font);
+		font-size: 0.8rem;
+	}
+	.pf-below {
 		margin-block-start: 56px;
-		padding-block-start: 24px;
-		border-block-start: 1px solid rgb(170 215 235 / 0.16);
+	}
+	/* A chart is drawn above: here each figure stands as its number, its table and its source. */
+	.pf-below :global(details .plot),
+	.pf-below :global(details .hold) {
+		display: none;
+	}
+	.pf-below :global(details .series .vh) {
+		position: static;
+		inline-size: auto;
+		block-size: auto;
+		overflow: auto;
+		clip: auto;
+		clip-path: none;
+		white-space: normal;
+	}
+	.pf-below :global(details .series) {
+		min-block-size: 0;
 	}
 	main.pf :global(.pf-tabs) {
 		display: flex;

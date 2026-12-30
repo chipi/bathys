@@ -252,7 +252,7 @@ describe('the prerendered page', () => {
 	it('says what is not listed, with no count and no area until asked', () => {
 		const body = render(Page).body;
 
-		expect(text(body)).toContain('Strong heatwave areas');
+		expect(text(body)).toContain('Where they are');
 		expect(text(body)).toContain('Moderate heatwaves are not listed');
 		expect(body).not.toContain('/atlas/event');
 	});
@@ -295,7 +295,7 @@ describe('the list of strong heatwave areas', () => {
 
 		expect(shown).toContain('2 areas on 3 Mar 1999');
 		expect(shown).toContain('11.6° S, 106.9° W');
-		expect(shown).toContain('Since 1 Jan 1999 · 69 days · peak 1,235,000 km² · severe');
+		expect(shown).toContain('severe · since 1 Jan 69 days 1.2 million km²');
 		expect(shown).toContain('current as of 3 Mar 1999 · against 1982–2011');
 		expect(body).toContain('href="/atlas/event/mhw-1982-19990101-01"');
 		expect(body).toContain('data-sveltekit-reload');
@@ -463,6 +463,8 @@ describe('the name of a strong area', () => {
 			render(StrongAreas, { props: { initial: answered({ ...strongAreas, events }) } }).body
 		);
 
-		expect(shown).toContain('Tropical Pacific Ocean, east 11.6° S, 106.9° W · Since 1 Jan 1999');
+		expect(shown).toContain(
+			'Tropical Pacific Ocean, east severe · since 1 Jan centred 11.6° S, 106.9° W'
+		);
 	});
 });
