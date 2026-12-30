@@ -221,11 +221,12 @@ To withdraw:
 `sea-ice` fetches the NSIDC Sea Ice Index's tables and the two maps of its newest day into
 `$OCEAN_DATA_DIR/raw/nsidc/`, and publishes the bundle of `/pulse/ice`. The first run for a day of the year also
 fetches the 60 maps of that day in 1981 to 2010, about 38 MB, and keeps what it counts from them in
-`$OCEAN_DATA_DIR/nsidc/usual/`. Nothing is served until the dataset is cleared (RFC-014, "The sea ice terms").
+`$OCEAN_DATA_DIR/nsidc/usual/`. Nothing is served until `dataset-show` says the dataset may be (RFC-014, "The sea
+ice terms").
 
 ```bash
 .venv/bin/python -m podcast_scraper.cli sea-ice
-.venv/bin/python -m podcast_scraper.cli dataset-show --dataset nsidc-g02135-v4 --show yes --basis "why"
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset nsidc-g02135-v4 --show yes --basis "BA-03 §1.9"
 ```
 
 The two relief pictures under its map are drawn once from NOAA ETOPO1 by `scripts/paint_polar_relief.py` and kept

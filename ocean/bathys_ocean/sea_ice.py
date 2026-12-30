@@ -269,7 +269,7 @@ def build(root: Path, out: Path, fetch: Fetch) -> tuple[built.Bundle, list[Held]
             raise CheckFailed(
                 f"{h}: {usual:.2f} million km2 usually ice by the maps, {median:.2f} by the table"
             )
-        poles[h] = data.pole(h, daily[h], climatology[h], regions[h], day)
+        poles[h] = data.pole(h, daily[h], regions[h], day)
         poles[h]["usual-from-maps"] = round(usual, 3)
         fields += data.map_fields(cells, shares[h], shelves=h == "S")
         grids[h] = {

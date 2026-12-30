@@ -80,11 +80,17 @@ platform's schedule.
 - One run fetches the provider's six tables and the two maps of the newest day that every table reaches, keeps each
   file unchanged with its digest, and publishes one bundle, served by routes 28 and 29 under `sea-ice`.
 - The usual ice of a day of the year is counted from the maps of that day in 1981 to 2010, 30 for each pole, fetched
-  once and kept with their digests. The provider's median lines have gaps at the coast, so they are not used.
-- The usual figure of a day is the mean of that calendar day in the provider's daily table, a gap filled from the days
-  on each side as the provider fills it. The provider's daily climatology file counts days of the year, a day behind
-  in leap years (0.06 million km² around Antarctica on 29 December), so only the band of the season's chart and the
-  map's check read it.
+  once, when the date is first shown, and kept with their digests. The provider's median lines have gaps at the coast,
+  so they are not used.
+- The dates fill as they come: a run a day fills the year in a year, about a minute and 38 MB for each new date, and
+  29 February waits for a leap year. A date no run fell on is counted when it next comes round.
+- Where a date's maps cannot be fetched, or fewer than 25 of its 30 are held, the run fails and publishes nothing:
+  the page keeps the last published day under its own date, and says the data is late once that is more than three
+  days old. The next run takes up the maps already fetched.
+- The usual, the figure and the band of the season's chart alike, is taken from the provider's daily table by
+  calendar date, a gap filled from the days on each side as the provider fills it. The provider's daily climatology
+  file counts days of the year, a day behind in leap years (0.06 million km² around Antarctica on 29 December), so
+  only the check of the maps reads it.
 - Its revision is the digest of every input's SHA-256, so a run that finds nothing new publishes nothing.
 - It publishes only where each map's extent equals the table's published value to 0.005 million km², the area usually
   ice by the maps is within 0.3 million km² of the table's median, and the newest day does not go backwards.
@@ -308,6 +314,7 @@ These need the platform's next release. It has no date; the platform names its t
 | Argo profile index | Freely available, acknowledgement requested; commercial use not addressed (BA-03 §1.5; rights check: ambiguous) | Redistribution not addressed explicitly. A later reading found CC BY 4.0 on the DOI record ([terms note](../research/2026-12-26-argo-and-oisst-terms.md)) |
 | Coral Reef Watch | "public domain and may be distributed freely", with credit (BA-03 §1.11) | Read on 22 December 2026; not part of the rights check of 23 December |
 | GEBCO, under Pulse's map picture | Public domain, with citation and the notice that it is not for navigation (BA-03 §1.1) | Read |
+| NSIDC Sea Ice Index, version 4 | Citation required, no licence named; cleared to show with the citation (RFC-014, "The sea ice terms") | Read 30 December 2026 |
 | Curated places | Bathys's own content; the content licence names texts, stories and drawings | To verify for the records themselves |
 
 Derived values are Bathys's own work on these inputs. What licence they would carry is not decided.

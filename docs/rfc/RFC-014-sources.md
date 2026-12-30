@@ -85,7 +85,7 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 | Marine heatwaves, derived from OISST | Nothing fetched | Daily | `heatwave.climatology` once, then `heatwave.detect` | `ocean_climatology`, `ocean_detection_day`, `ocean_event`, `ocean_event_day`, `ocean_event_status`, `ocean_region_value` | 1, 4, 5, 6, 7, 8 | "Follows the inputs: to verify" (§4.3); the one input is read and showable | Yes, from 2020 (D93, D94), under both baselines (D37), once the method's open numbers are settled |
 | Bleaching heat stress, NOAA Coral Reef Watch 5 km v3.1 | NOAA STAR NetCDF files | Daily | `crw.daily` | `ocean_region_value`, `ocean_event` | 1, 4, 5, 6 | Show: yes, "NOAA Coral Reef Watch" | Yes, once reef regions are chosen |
 | Tropical cyclones, NOAA IBTrACS | NCEI files; access to verify | To verify; the mock-up says weekly | `ibtracs.update` | `ocean_event` | 4, 5 | To verify (terms unclear) | Absent until the terms are read (D19) |
-| Sea ice of both poles, NSIDC Sea Ice Index version 4 (G02135) | The provider's HTTPS tree of daily tables, regional tables and daily GeoTIFF maps | Daily | `sea-ice` | Files and a published bundle | 28, 29 | Terms read 30 December 2026: citation required, no licence named (below). To verify | Built; shown only where `dataset-show` says yes |
+| Sea ice of both poles, NSIDC Sea Ice Index version 4 (G02135) | The provider's HTTPS tree of daily tables, regional tables and daily GeoTIFF maps | Daily | `sea-ice` | Files and a published bundle | 28, 29 | Show: yes, with the citation the provider asks (read and decided 30 December 2026, below) | Yes |
 | Named seas, Marine Regions IHO sea areas | One load of the provider's file | Rarely | `regions.load` | `ocean_region` | 4, 5, 6 (names) | Derived values with credit; the shapes are not offered | Yes |
 | Argo float positions | Global profile index, Ifremer GDAC | Daily | `argo.index` | `ocean_float` | 10 | Show: yes, CC BY 4.0, with the programme's sentence and the DOI (below) | Yes; on the Globe a layer off by default (D105) |
 | Species occurrences, OBIS | OBIS API v3 | Weekly in the mock-up; "on demand" in BA-03 | `obis.occurrences` | `ocean_sighting`, `ocean_place_record` | 9, 11 | Conditional, per dataset. Non-commercial records are shown with the licence named (D16; BA-04 OQ-47) | Yes, licence stored per dataset |
@@ -117,9 +117,10 @@ Read on 30 December 2026.
 | [Data policies](https://nsidc.org/data/data-policies) | "Most of the data held by NSIDC are government-funded and in the public domain"; where data carry restrictions, the data set's documentation states them |
 | [User guide](https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf) | No restriction found in its text |
 
-No page read names a licence, and none speaks of showing maps and figures worked out from the data. That is a
-reading to accept or not, so the dataset's row starts as `to_verify` and the page shows nothing until
-`dataset-show --dataset nsidc-g02135-v4 --show yes` says otherwise. The credit is the citation the data set's page
+No page read names a licence, and none speaks of showing maps and figures worked out from the data. Decided on 30
+December 2026: they are shown, with the citation the provider asks. The dataset's row starts as `to_verify` like
+every other, and `dataset-show --dataset nsidc-g02135-v4 --show yes` is run at the release. The credit is the
+citation the data set's page
 asks: Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & Stafford, T. (2025). Sea Ice Index.
 (G02135, Version 4). [Data Set]. Boulder, Colorado USA. National Snow and Ice Data Center.
 <https://doi.org/10.7265/a98x-0f50>.

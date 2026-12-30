@@ -121,8 +121,8 @@ the threat that matters most.
   [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md)); none of it is built.
 - The reading of the terms for the bleaching, storm and sea ice sources; RFC-014 records where each stands.
 - The page with two figures is drawn; with three it is not.
-- UXS-018 is the visual contract of the sea ice view. The provider names no licence on its pages, so its figures are
-  not published until its terms are accepted (RFC-014).
+- UXS-018 is the visual contract of the sea ice view. Its source is shown with the citation the
+  provider asks (RFC-014).
 - UXS-005 is the visual contract of Pulse and the event page; RFC-001 covers the daily jobs and RFC-014 the sources.
 
 ## Links

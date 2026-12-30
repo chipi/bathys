@@ -294,3 +294,26 @@ def test_a_new_database_is_given_the_evidence_of_the_bundle_that_stands(
             .values(show="yes")
         )
     assert http.get("/api/app/ocean/interactive/sea-ice").status_code == 200
+
+
+def test_the_season_band_is_of_the_same_dates_as_the_figure():
+    daily = {date(y, 12, 29): 7.0 for y in range(1981, 2011)}
+    daily |= {date(y, 12, 28): 9.0 for y in range(1981, 2011)}
+    line = data.usual_line({**{date(y, 1, 1): 1.0 for y in range(1981, 2011)}, **daily})
+    at = {row[0]: row[1:] for row in line}
+    assert at[data.leap_doy(date(2026, 12, 29))] == [7.0, 7.0, 7.0]
+
+
+def test_a_date_whose_maps_cannot_be_fetched_leaves_the_day_before_standing(tmp_path):
+    class NoBaseline(Provider):
+        def __call__(self, url):
+            if url.endswith(".tif") and any(f"_{year}" in url for year in range(1981, 2011)):
+                return None
+            return super().__call__(url)
+
+    out = built.bundles_dir(tmp_path)
+    before, _ = sea_ice.build(tmp_path, out, Provider())
+    built.point(out, before, 1)
+    with pytest.raises(sea_ice.CheckFailed, match="only 0 maps of 0311"):
+        sea_ice.build(tmp_path, out, NoBaseline(last=DAY + timedelta(days=1)))
+    assert sea_ice.published_day(out) == DAY

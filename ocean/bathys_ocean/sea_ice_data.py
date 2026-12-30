@@ -269,20 +269,20 @@ def same_day(daily: dict[date, float], year: int, month: int, day: int) -> float
     return None if None in sides else (sides[0] + sides[1]) / 2
 
 
-def usual_on(daily: dict[date, float], day: date) -> float:
-    """The average of a calendar day in 1981 to 2010, single days, a gap filled as the provider
-    fills it. By the date and not by the day's number in its year, which the provider's own
-    climatology file counts: that is a day behind in leap years, and the rank, the map and the
-    seas all go by the date."""
-    dates = [(day.month, day.day)]
-    if dates == [(2, 29)]:
-        dates = [(2, 28), (3, 1)]
+def usual_values(daily: dict[date, float], month: int, day: int) -> list[float]:
+    """A calendar day's value in each year of 1981 to 2010, single days, a gap filled as the
+    provider fills it. By the date and not by the day's number in its year, which the provider's
+    own climatology file counts: that is a day behind in leap years, and the rank, the map and
+    the seas all go by the date."""
+    dates = [(2, 28), (3, 1)] if (month, day) == (2, 29) else [(month, day)]
     held = [
-        same_day(daily, year, month, of_month)
-        for year in range(BASE_FIRST, BASE_LAST + 1)
-        for month, of_month in dates
+        same_day(daily, year, m, d) for year in range(BASE_FIRST, BASE_LAST + 1) for m, d in dates
     ]
-    return float(np.mean([value for value in held if value is not None]))
+    return [value for value in held if value is not None]
+
+
+def usual_on(daily: dict[date, float], day: date) -> float:
+    return float(np.mean(usual_values(daily, day.month, day.day)))
 
 
 def rank_of(daily: dict[date, float], day: date) -> dict:
@@ -372,14 +372,16 @@ def year_lines(daily: dict[date, float], last: date, step: int = 4) -> dict[str,
     return {"days": at, "lines": lines, "end": [leap_doy(last), round(daily[last], 2)]}
 
 
-def usual_line(climatology: dict[int, dict], step: int = 3) -> list[list]:
-    """``[day, mean, 10th, 90th]`` through the year."""
-    days = sorted(set(range(1, 366, step)) | {max(climatology)})
-    return [
-        [d, *(round(climatology[d][k], 2) for k in ("mean", "p10", "p90"))]
-        for d in days
-        if d in climatology
-    ]
+def usual_line(daily: dict[date, float], step: int = 3) -> list[list]:
+    """``[day, mean, 10th, 90th]`` through a leap year's days, each of its calendar date."""
+    out = []
+    for doy in sorted(set(range(1, 367, step)) | {366}):
+        at = date(2024, 1, 1) + timedelta(days=doy - 1)
+        values = usual_values(daily, at.month, at.day)
+        if values:
+            low, high = np.percentile(values, (10, 90))
+            out.append([doy, *(round(float(v), 2) for v in (np.mean(values), low, high))])
+    return out
 
 
 def sea_year(table: dict[int, list], last: date) -> dict:
@@ -418,7 +420,6 @@ def newest_in(table: dict[int, list]) -> date:
 def pole(
     hemisphere: str,
     daily: dict[date, float],
-    climatology: dict[int, dict],
     regions: dict[str, dict[int, list]],
     day: date,
 ) -> dict:
@@ -437,7 +438,7 @@ def pole(
         "minima": lows,
         "lowest-summer": least,
         "years": lines,
-        "usual-line": usual_line(climatology),
+        "usual-line": usual_line(held),
         "seas": {
             key: sea_year(regions[sheet], day)
             for key, (side, sheet) in SEAS.items()

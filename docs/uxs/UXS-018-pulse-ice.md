@@ -87,6 +87,7 @@ Pulse, sea ice, 900px and up
 | Loading | The switch and the headline "The sea ice today" on the empty ground, the room below held. |
 | Empty | A sea with hardly any usual ice on the day says "none usual" in place of a share, and is not named on the map. |
 | Error | "The day's data could not be loaded." under the map. |
+| Late | The last published day under its own date, with "The data is late" once it is more than three days old. |
 
 ## Accessibility
 
