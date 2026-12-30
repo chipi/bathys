@@ -34,7 +34,7 @@ from scipy import ndimage
 from sqlalchemy import select
 from sqlalchemy.engine import Connection
 
-from . import climatology, dayfile, oisst, runs
+from . import climatology, dayfile, named_areas, oisst, runs
 from .tables import ocean_evidence
 
 JOB = "oisst.interactive"
@@ -99,28 +99,19 @@ class ClaimFailed(ValueError):
 def areas(sea: np.ndarray, names: Sequence[str]) -> dict[str, np.ndarray]:
     """The cells of each named area on the grid of the files; ``sea`` is true where a day file
     holds a value."""
-    lat = LAT[:, None]
-    lon = LON[None, :]
-    signed = (lon + 180) % 360 - 180
     out = {}
     for name in names:
-        if name == "ocean":
-            out[name] = np.broadcast_to(np.abs(lat) <= 60, sea.shape)
-        elif name == "coral":
-            out[name] = (lat >= -24) & (lat <= -10) & (lon >= 142) & (lon <= 154)
-        elif name == "peru":
-            out[name] = (lat >= -15) & (lat <= -5) & (lon >= 278) & (lon <= 284)
-        elif name == "med":
-            keep = sea & (lat > 30) & (lat < 46) & (signed > -5.6) & (signed < 37)
-            # The Bay of Biscay, then the Sea of Marmara and the Black Sea, are no part of it.
-            keep &= ~((signed < 0) & (lat > 40))
-            keep &= ~((signed > 26.7) & (lat > 40))
+        area = named_areas.area(name)
+        if isinstance(area, named_areas.Basin):
+            keep = sea & area.bounds.cells(LAT, LON)
+            for box in area.without:
+                keep &= ~box.cells(LAT, LON)
             # The files begin at Greenwich, which the sea crosses: turned half round to be joined.
             labels, found = ndimage.label(np.roll(keep, 720, axis=1), structure=np.ones((3, 3)))
             largest = np.bincount(labels.ravel())[1:].argmax() + 1 if found else -1
             out[name] = np.roll(labels == largest, -720, axis=1)
         else:
-            raise ValueError(f"no area {name}")
+            out[name] = np.broadcast_to(area.cells(LAT, LON), sea.shape)
     return out
 
 
@@ -316,6 +307,65 @@ class Bundle:
     held: list[Input]
 
 
+def series_of(
+    held: list[Input],
+    variable: str,
+    names: Sequence[str],
+    read: Callable[[Path, str], np.ndarray],
+    box: Map | None = None,
+    known: dict[str, dict[date, float]] | None = None,
+    known_frames: dict[date, np.ndarray] | None = None,
+) -> tuple[dict[str, list], dict[int, list[np.ndarray]], dict[int, list[str]]]:
+    """``(series, frames, drawn)``: each named area's mean of ``variable`` on each day of ``held``
+    and, with a ``box``, the frames of the days of its editions by year, with those days. A day
+    whose every value ``known`` holds, and whose frame if it has one ``known_frames`` holds, is not
+    read."""
+    # The sea's mask is the same on every day; the newest gives it.
+    sea = np.isfinite(read(held[-1].path, variable))
+    taken = areas(sea, names)
+    series: dict[str, list] = {name: [] for name in names}
+    frames: dict[int, list[np.ndarray]] = {}
+    drawn: dict[int, list[str]] = {}
+    for item in held:
+        year = item.day.year
+        framed = bool(box) and any(a <= year <= b for a, b in box.editions)
+        frame = (known_frames or {}).get(item.day) if framed else None
+        if known and all(item.day in known.get(name, ()) for name in names):
+            for name in names:
+                series[name].append(known[name][item.day])
+            field = None if not framed or frame is not None else read(item.path, variable)
+        else:
+            field = read(item.path, variable)
+            for name, area in taken.items():
+                series[name].append(mean_over(field, area))
+        if framed:
+            frames.setdefault(year, []).append(classes(field, box) if frame is None else frame)
+            drawn.setdefault(year, []).append(item.day.isoformat())
+    return series, frames, drawn
+
+
+def map_of(box: Map, frames: dict[int, list[np.ndarray]], drawn: dict[int, list[str]]) -> dict:
+    """What a bundle's ``data.json`` says of its frames."""
+    rows, cols = next(iter(frames.values()))[0].shape if frames else (0, 0)
+    return {
+        "west": box.west,
+        "south": box.south,
+        "east": box.east,
+        "north": box.north,
+        "columns": cols,
+        "rows": rows,
+        "cool-edges": list(COOL_EDGES),
+        "warm-edges": list(WARM_EDGES),
+        "frames": {str(year): days for year, days in drawn.items()},
+    }
+
+
+def write_frames(folder: Path, frames: dict[int, list[np.ndarray]]) -> None:
+    for year, stack in frames.items():
+        body = gzip.compress(np.stack(stack).tobytes(), compresslevel=9, mtime=0)
+        dayfile._publish(folder, f"frames-{year}.bin.gz", body)
+
+
 def build(
     figure_id: str,
     held: list[Input],
@@ -323,26 +373,23 @@ def build(
     claims: Sequence[dict] = (),
     read: Callable[[Path, str], np.ndarray] = read_field,
     stated_to: str | None = None,
+    known=None,
 ) -> Bundle:
     """The bundle of one figure from ``held``, written under its revision. ``stated_to`` is the day
-    of which the content states what its sentences name."""
+    of which the content states what its sentences name. ``known`` is the values a product holds
+    (``temperature.Known``), taken in place of the files of its days."""
     figure = FIGURES[figure_id]
     if not held:
         raise LookupError("no day file is held")
-    # The sea's mask is the same on every day; the newest gives it.
-    sea = np.isfinite(read(held[-1].path, figure.variable))
-    taken = areas(sea, figure.series)
-    series: dict[str, list] = {name: [] for name in figure.series}
-    frames: dict[int, list[np.ndarray]] = {}
-    drawn: dict[int, list[str]] = {}
-    for item in held:
-        field = read(item.path, figure.variable)
-        for name, area in taken.items():
-            series[name].append(mean_over(field, area))
-        year = item.day.year
-        if figure.map and any(a <= year <= b for a, b in figure.map.editions):
-            frames.setdefault(year, []).append(classes(field, figure.map))
-            drawn.setdefault(year, []).append(item.day.isoformat())
+    series, frames, drawn = series_of(
+        held,
+        figure.variable,
+        figure.series,
+        read,
+        figure.map,
+        known and known.series,
+        getattr(known, "frames", None),
+    )
     dates = [item.day for item in held]
     named = name_claims(claims, dates, series)
     check_claims(claims, dates, series, named)
@@ -358,6 +405,7 @@ def build(
         "series": list(figure.series),
         "variable": figure.variable,
         "one-day-in": figure.step,
+        "areas": named_areas.definitions(figure.series),
     }
     if named:
         method["claims"] = "whole years"
@@ -376,6 +424,10 @@ def build(
         for item in held
     ]
     record_of = {"figure": figure_id, "method": method, "inputs": listed}
+    if known:
+        record_of["products"] = {known.product: known.rev}
+        if getattr(known, "comparison", None):
+            record_of["comparison"] = known.comparison
     manifest = (json.dumps(record_of, indent=1) + "\n").encode("utf-8")
     rev = hashlib.sha256(manifest).hexdigest()[:16]
     data = {
@@ -392,27 +444,14 @@ def build(
     folder = out / figure_id / rev
     folder.mkdir(parents=True, exist_ok=True)
     if figure.map:
-        rows, cols = next(iter(frames.values()))[0].shape if frames else (0, 0)
-        data["map"] = {
-            "west": figure.map.west,
-            "south": figure.map.south,
-            "east": figure.map.east,
-            "north": figure.map.north,
-            "columns": cols,
-            "rows": rows,
-            "cool-edges": list(COOL_EDGES),
-            "warm-edges": list(WARM_EDGES),
-            "frames": {str(year): days for year, days in drawn.items()},
-        }
-    for year, stack in frames.items():
-        body = gzip.compress(np.stack(stack).tobytes(), compresslevel=9, mtime=0)
-        dayfile._publish(folder, f"frames-{year}.bin.gz", body)
+        data["map"] = map_of(figure.map, frames, drawn)
+    write_frames(folder, frames)
     dayfile._publish(folder, "data.json", json.dumps(data, separators=(",", ":")).encode("utf-8"))
     dayfile._publish(folder, "manifest.json", manifest)
     return Bundle(figure_id, rev, folder, manifest, held)
 
 
-def record(conn: Connection, bundle: Bundle) -> int:
+def record(conn: Connection, bundle: Bundle, baseline: str | None = None) -> int:
     """The bundle's evidence record: its manifest, as a month's value has one (``series.py``)."""
     from sqlalchemy.dialects.postgresql import insert
 
@@ -438,7 +477,13 @@ def record(conn: Connection, bundle: Bundle) -> int:
             period_end=bundle.held[-1].day,
             bbox="-180,-90,180,90",
             method_version=METHOD_VERSION,
-            climatology="1971-2000" if FIGURES[bundle.id].variable == "anom" else None,
+            # The comparison record holds the anomaly off Peru among its values.
+            climatology=baseline
+            or (
+                None
+                if bundle.id in FIGURES and FIGURES[bundle.id].variable != "anom"
+                else "1971-2000"
+            ),
         )
         .on_conflict_do_nothing(constraint="ocean_evidence_file_sha")
     )
@@ -507,15 +552,41 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     today = datetime.now(timezone.utc).date()
 
     def work(day: date) -> int:
+        from . import comparison, el_nino, marine_heatwaves, seas, temperature
+
         held = inputs(root, day, FIGURES[args.id].step)
+        out = bundles_dir(root)
+        # What is before the products' histories is read from the record, never from its files.
+        record_of_years = comparison.load(root)
         if args.id == "pulse":
             from . import pulse_build
 
+            known = temperature.values(out, held)
+            heat = marine_heatwaves.values(out, root, held)
+            nino = el_nino.values(out, root, held)
+            sea = seas.values(out, held)
             with rw_engine().connect() as conn:
                 events, published = pulse_build.open_events(conn)
-            bundle = pulse_build.build(held, bundles_dir(root), root, events, published)
+            bundle = pulse_build.build(
+                held,
+                out,
+                root,
+                events,
+                published,
+                temperature=known,
+                heatwaves=heat,
+                el_nino=nino,
+                seas=sea,
+                record=record_of_years,
+            )
         else:
-            bundle = build(args.id, held, bundles_dir(root), claims, stated_to=stated_to)
+            if args.id == "sea-surface-years":
+                of = temperature.values(out, held)
+                known = comparison.beside(record_of_years, of, FIGURES[args.id].series)
+            else:
+                of = el_nino.values(out, root, held)
+                known = comparison.beside(record_of_years, of, FIGURES[args.id].series, True)
+            bundle = build(args.id, held, out, claims, stated_to=stated_to, known=known)
         with rw_engine().begin() as conn:
             evidence_id = record(conn, bundle)
         point(bundles_dir(root), bundle, evidence_id)
@@ -527,7 +598,7 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     job = runs.Job(name=JOB, dataset_id=oisst.DATASET_ID, work=work, max_attempts=1)
     try:
         ran = runs.run(job, [today])
-    except (LookupError, ClaimFailed, OSError) as exc:
+    except (LookupError, ValueError, OSError) as exc:
         log.error("interactive-build: %s", exc)
         return 1
     if ran is None:

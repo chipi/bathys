@@ -28,6 +28,8 @@ MAP_SCALE = 10
 TROPICS = 30.0
 #: From this many degree heating weeks the share of the tropical sea is counted.
 SHARE_FROM = 4.0
+#: The provider's marks in heat weeks: coral bleaching, sensitive corals dying, and the next.
+BLEACHING, DYING, WORSE = 4.0, 8.0, 12.0
 
 #: The global bleaching events, first and last year, as the provider's page lists them (read
 #: 30 December 2026). A new event is added here with its source; nothing works one out.
@@ -200,6 +202,41 @@ def map_of(field: np.ndarray, ok: np.ndarray, lats: np.ndarray, lons: np.ndarray
         "cell": round(cell, 4),
         "scale": MAP_SCALE,
     }
+
+
+def class_of(weeks: float) -> int:
+    """0 under 4 heat weeks, then 1 from 4, 2 from 8 and 3 from 12."""
+    return sum(weeks >= mark for mark in (BLEACHING, DYING, WORSE))
+
+
+def classes_of(path: Path) -> np.ndarray:
+    """The day's heat for the small map of "What we watch": a class a cell of a quarter degree,
+    rows from the north, columns from 20 E, 78 N to 78 S, 255 where the file holds no sea."""
+    field, ok, lats, lons = _sea_field(path)
+    cell = abs(float(lats[0] - lats[1]))
+    step = max(1, round(MAP_CELL / cell))
+    north = float(lats[0]) + cell / 2
+    west = float(lons.min()) - cell / 2
+    out = np.full((round(2 * 78 / MAP_CELL), round(360 / MAP_CELL)), LAND, np.uint8)
+    order = np.argsort(lons)
+    rows, columns = field.shape[0] // step, field.shape[1] // step
+
+    def blocks(a: np.ndarray) -> np.ndarray:
+        return a[: rows * step, : columns * step].reshape(rows, step, columns, step).sum((1, 3))
+
+    count = blocks(ok[:, order].astype("f8"))
+    mean = blocks(np.where(ok, field, 0)[:, order].astype("f8")) / np.maximum(count, 1)
+    size = cell * step
+    # Each cell of the small map takes the block its centre lies in.
+    lat = 78 - (np.arange(out.shape[0]) + 0.5) * MAP_CELL
+    lon = (20 + (np.arange(out.shape[1]) + 0.5) * MAP_CELL - west) % 360
+    at_row = np.floor((north - lat) / size).astype(int)
+    at_column = np.floor(lon / size).astype(int)
+    held = (at_row >= 0) & (at_row < rows)
+    wanted = np.ix_(at_row[held], np.minimum(at_column, columns - 1))
+    classes = sum((mean >= mark).astype(np.uint8) for mark in (BLEACHING, DYING, WORSE))
+    out[held] = np.where(count[wanted] > 0, classes[wanted], LAND)
+    return out
 
 
 def field_of(path: Path) -> tuple[float, np.ndarray, dict]:

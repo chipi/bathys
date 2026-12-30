@@ -28,4 +28,4 @@ follows the surfaces, not a build order.
 | [PRD-006](PRD-006-lab.md) | Lab | Draft v0.3 |
 | [PRD-007](PRD-007-sources-and-credits.md) | Sources and credits | Draft v0.9 |
 | [PRD-008](PRD-008-figures-a-reader-can-move.md) | Science: figures a reader can move | Draft v0.1 |
-| [PRD-009](PRD-009-data-products.md) | Data: data products | Draft v0.2 |
+| [PRD-009](PRD-009-data-products.md) | Data: data products | Draft v0.3 |

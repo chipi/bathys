@@ -1,6 +1,6 @@
 # UXS-005 — Pulse and an event's page
 
-> **Status** · Draft v0.10 · 2026-12-30  
+> **Status** · Draft v0.11 · 2026-12-30  
 > **Visual fidelity** · Verified against prototype (Pulse: the owner's drawings of the whole page, compared with the
 > built page at 1440 and 390 px; an event's page: the mock-up's `event.html`, `mockup.js`, `base.css`, `flavors.css`,
 > read as code)  
@@ -144,7 +144,8 @@ the same. Read so: off Peru, the ring of the seasons (by the angle, with a dot),
 every year (with a year of the reader's choosing set against them), the five seas at one day, and Look closer.
 
 Under the figures one line says how far the data reaches, that the newest values are preliminary, what usual means and
-whether the data is late. The last row leads to a science article and a story.
+whether the data is late. Above the last row one quiet line leads to the pages of these numbers under What we watch (UXS-022): ocean
+temperature, marine heatwaves, El Niño watch and the seas. The last row leads to a science article and a story.
 
 What is read never covers words. A small drawing keeps a line of its own above it; on a large one the box stands
 beside the upright line where there are no words. The upright line breaks off where it would cross one. On
@@ -223,6 +224,7 @@ Pulse reads one bundle a day (RFC-022) for everything down to the river and circ
 
 ## Changelog
 
+- v0.11 · 2026-12-30 · One quiet line to the pages of What we watch.
 - v0.10 · 2026-12-30 · Across a new year: twelve months to the newest day in El Niño's year and the river, the El Niño's
   year of beginning, the year before beside a new one with few days, stripes and shares from 30 days. From 900px to
   1,439px the map is cut at the sides and no longer widens the page. The still never stands under the words of

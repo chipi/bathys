@@ -58,6 +58,8 @@ nav:
       - "UXS-018 Pulse, sea ice": uxs/UXS-018-pulse-ice.md
       - "UXS-019 Pulse, reefs": uxs/UXS-019-pulse-reefs.md
       - "UXS-020 Pulse, slow changes": uxs/UXS-020-pulse-slow-changes.md
+      - "UXS-021 What we watch": uxs/UXS-021-what-we-watch.md
+      - "UXS-022 A watch page": uxs/UXS-022-a-watch-page.md
   - Open questions (RFCs):
       - rfc/index.md
       - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md
@@ -136,6 +138,7 @@ nav:
   - Prototypes: prototypes.md
   - Research:
       - research/README.md
+      - "What we watch: an independent review": research/2026-12-30-what-we-watch-review.md
       - "Atlas catalogue registries": research/2026-12-24-atlas-catalogue-registries.md
       - "NOAA Ocean Exploration": research/2026-12-24-noaa-ocean-exploration.md
       - "3D models of places": research/2026-12-24-3d-models-of-places.md

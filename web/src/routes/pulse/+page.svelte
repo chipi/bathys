@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Onward from '#lib/components/pulse/Onward.svelte';
+	import FromPulse from '#lib/components/watch/FromPulse.svelte';
 	import type { Onward as Link } from '#lib/server/onward.ts';
 	import { onMount } from 'svelte';
 	import type { Snapshot } from './$types';
@@ -222,6 +223,7 @@
 			</section>
 		</Foot>
 	</div>
+	<FromPulse ids={['ocean-temperature', 'marine-heatwaves', 'el-nino', 'seas']} />
 	<Onward links={data?.onward ?? []} />
 </main>
 

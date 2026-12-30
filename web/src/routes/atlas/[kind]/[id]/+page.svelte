@@ -5,6 +5,7 @@
 	import HereToday from '#lib/components/atlas/HereToday.svelte';
 	import { catalogueAddress } from '#lib/components/atlas/kinds.ts';
 	import { reefs as reefWords } from '#lib/strings/pulse-reefs.ts';
+	import { watch as watchWords, watched } from '#lib/strings/watch.ts';
 	import Timeline from '#lib/Timeline.svelte';
 	import type { PageData } from './$types';
 
@@ -38,7 +39,12 @@
 {/snippet}
 
 {#snippet here()}
-	{#if data.placeId}<HereToday placeId={data.placeId} level={2} />{/if}
+	{#if data.placeId}
+		<HereToday placeId={data.placeId} level={2} />
+		<p class="stamp cp-ref">
+			<a href="/data/watch/places-today">{watchWords.onward.one(watched['places-today'].name)}</a>
+		</p>
+	{/if}
 	{#if data.reefHeat}<p class="stamp cp-ref"><a href="/pulse/reefs">{reefWords.onward}</a></p>{/if}
 {/snippet}
 

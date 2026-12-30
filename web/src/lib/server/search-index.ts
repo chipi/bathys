@@ -36,6 +36,8 @@ import { pulse } from '#lib/strings/pulse.ts';
 import { ice as iceWords } from '#lib/strings/pulse-ice.ts';
 import { reefs as reefWords } from '#lib/strings/pulse-reefs.ts';
 import { slow as slowWords } from '#lib/strings/pulse-slow.ts';
+import { watch as watchWords, watched } from '#lib/strings/watch.ts';
+import { WATCH_IDS } from '#lib/watch/types.ts';
 import { science } from '#lib/strings/science.ts';
 import { shell } from '#lib/strings/shell.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
@@ -444,6 +446,12 @@ function pageDocuments(): Document[] {
 		['/science/glossary', science.glossary, [science.glossaryLine]],
 		['/science/articles', science.index.title, [science.index.line]],
 		['/data', data.pages.sources, [sourcesLine(sources().snapshot)]],
+		['/data/watch', watchWords.name, [watchWords.line]],
+		...WATCH_IDS.map((id): [string, string, string[]] => [
+			`/data/watch/${id}`,
+			watched[id].name,
+			[watched[id].question, watched[id].line]
+		]),
 		['/credits', data.pages.credits, [data.credits.line, data.credits.endorsement]],
 		['/colophon', data.pages.colophon, [colophon.line, colophon.summary, ...made]],
 		['/library', data.pages.library, [data.library.line, data.library.original]],

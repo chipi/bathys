@@ -98,6 +98,8 @@ class Index:
     #: Each float's newest dated profile, placed or not.
     latest: dict[str, datetime] = field(default_factory=dict)
     count: Count | None = None
+    #: Each float's days with a dated profile, placed or not; kept only where asked for.
+    days: dict[str, set[date]] | None = None
 
     @property
     def newest(self) -> datetime:
@@ -147,6 +149,8 @@ def _header(lines: Iterator[str]) -> datetime:
 
 def _dated(index: Index, platform: str, when: datetime) -> None:
     held = index.latest.get(platform)
+    if index.days is not None:
+        index.days.setdefault(platform, set()).add(when.date())
     if held is None or when > held:
         index.latest[platform] = when
 
@@ -196,11 +200,11 @@ def _count(index: Index) -> Count:
     return Count(first, last, len(seen), len(seen - placed))
 
 
-def read_index(path: Path) -> Index:
+def read_index(path: Path, *, history: bool = False) -> Index:
     """The newest placed profile of each float within the window, read line by line."""
     try:
         lines = _lines(path)
-        index = Index(updated=_header(lines), floats={})
+        index = Index(updated=_header(lines), floats={}, days={} if history else None)
         for text in lines:
             # A download cut short would otherwise drop the floats after the cut.
             if not text.endswith("\n"):
