@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.86 · 2026-12-30  
+> **Status** · v0.88 · 2026-12-30  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -244,8 +244,8 @@ RFC-008).
 The Model view of a research asset (ADR-024): a craft reconstructed from its sources, at
 `/atlas/asset/{id}/model`. The page is prerendered with a still and the account of the model; its sources are a prerendered page of their own,
 `/atlas/asset/{id}/model/sources`; its
-geometry data is a second prerendered file, `/model/{id}.json`. V1 holds three craft models, the Trieste, the JIM
-suit and DEEPSEA CHALLENGER, each with all six views; others come after V1. The viewer, `web/src/lib/model/scene/`, draws it
+geometry data is a second prerendered file, `/model/{id}.json`. V1 holds four craft models, the Trieste, the JIM
+suit, DEEPSEA CHALLENGER and Alvin, each with all six views; others come after V1. The viewer, `web/src/lib/model/scene/`, draws it
 with Three.js, is reached by a dynamic import from the stage alone and reads data only: no craft's name or part is
 in the code. A part is met by choosing it on the craft, by pointer or by the arrow keys on the stage, and its card
 says what it is. Without WebGL 2 or with scripts off the still and the text stand. A list of every part and
@@ -1799,7 +1799,7 @@ of the owner's decisions; the others are not in that register.
 | A platform change that lets an extension's routes pass the files guard, or the setting for good (§contracts/public-posture) | not listed |
 | The Python code has no type check; format and lint are in place (D88; RFC-016) | not listed |
 | The heatwave method's remaining numbers, its category scale and its region set (RFC-014) | not listed |
-| For V2: whether heatwaves are detected back to 1982. V1 detects from 2020 (D93; RFC-014) | O97 |
+| For V2: whether heatwaves are detected back to 1982. V1 detects from 2016 and shows from 2020 (RFC-014) | O97 |
 | For V2: how far back currents, chlorophyll and the other layers are loaded. V1 loads from 2020 (D93; RFC-014) | O96 |
 | A mission's places: relation `visited` (RFC-004) or a `places[]` field (findings on RFC-002 and RFC-017) | not listed |
 | Whether counts of Bathys's own runs and events need evidence (`events_open`, `changes[].count`) | not listed |
@@ -2082,14 +2082,14 @@ used.
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.10 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.11 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
-| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.17 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
+| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.18 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-016 | Development and operations | Draft v0.13 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-016 | Development and operations | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
-| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.8 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
+| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.9 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 | RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.4 | ADR (pending) | The time map's gate | none |
 | RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.3 | ADR (pending) | The first chain on a running worker | none |
 
@@ -2135,10 +2135,11 @@ those that wait on the platform. An ADR then records the result.
 | ADR-020 | The public repository holds code; content, pictures and masters live in private repositories | Accepted |
 | ADR-021 | Fault reports and visit counts go through the own address; the opt-out flag is the one storage exception | Superseded by ADR-023 |
 | ADR-023 | Fault reports and visit counts go through the own address, and one choice stops both | Accepted |
-| ADR-024 | Craft models are a view on the Atlas asset, drawn with Three.js, and are part of V1 | Accepted |
+| ADR-024 | Craft models are a view on the Atlas asset, drawn with Three.js, and are part of V1 | Accepted; the number of craft models changed by ADR-029 |
 | ADR-026 | A map is its own field of an entry and is shown whole | Accepted |
-| ADR-027 | V1 holds the map plates, four interactive figures and three craft models | Accepted |
+| ADR-027 | V1 holds the map plates, four interactive figures and three craft models | Accepted; the number of craft models changed by ADR-029 |
 | ADR-028 | A map may hold a narrow file for phones | Accepted |
+| ADR-029 | Alvin is the fourth craft model of V1 | Accepted |
 
 ### External dependencies
 
@@ -2157,6 +2158,9 @@ RFC row here.
 
 ## Changelog
 
+- v0.88 · 2026-12-30 · ADR-029: V1 holds four craft models, Alvin the fourth; `map` ADR-029.
+- v0.87 · 2026-12-30 · §contracts/open-points: V1 detects heatwaves from 2016 and shows them from 2020. `map`:
+  RFC-014 v0.18 and RFC-016 v0.14.
 - v0.86 · 2026-12-30 · The Pulse bundle: §components commands and route 28; old revisions of a bundle are removed
   (RFC-022).
 - v0.85 · 2026-12-30 · The server keeps the raw files from 2016: §contracts/data-dictionary, §contracts/scheduled-jobs,

@@ -201,6 +201,7 @@ release-guard: body
 	@node web/scripts/release-guard.mjs
 
 release-build: release-guard release-check $(WEB_DEPS)
+	env -u NODE_OPTIONS node web/scripts/pictures.mjs
 	cd web && env -u NODE_OPTIONS BATHYS_RELEASE=1 npm run build
 
 ocean-venv:

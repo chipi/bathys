@@ -38,6 +38,7 @@
   ],
   "required": ["type", "status", "years", "depth"],
   "properties": {
+    "pic": { "$ref": "bathys:common#/$defs/slug" },
     "type": { "$ref": "bathys:common#/$defs/text" },
     "years": { "type": "string" },
     "kind": { "enum": ["ship", "hov", "rov", "auv", "habitat", "tow"] },
