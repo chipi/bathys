@@ -911,8 +911,11 @@ class Check:
             known("a later part's finish", {p["finish"] for p in later["parts"]}, finishes)
             for stop in later["stops"]:
                 cited(f"the later stop '{stop['id']}'", stop["citations"])
-        known("a thing's stop", [t["stop"] for t in document["things"] if "stop" in t],
-              {stop["id"] for stop in stops})
+        known(
+            "a thing's stop",
+            [t["stop"] for t in document["things"] if "stop" in t],
+            {stop["id"] for stop in stops},
+        )
         for stop in stops:
             cited(f"stop '{stop['id']}'", stop["citations"])
             known(f"stop '{stop['id']}'", stop.get("hide", []), layers)
