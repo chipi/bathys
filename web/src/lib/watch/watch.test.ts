@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { PulseData } from '#lib/components/pulse/front/front.ts';
 import type { ReefData } from '#lib/components/pulse/reefs/reefs.ts';
-import type { EvidenceRecord, Series, Today as ServedToday } from '#lib/api.ts';
+import type { EvidenceRecord } from '#lib/api.ts';
 import {
 	axis,
 	calendarOf,
@@ -14,20 +13,9 @@ import {
 	yearBefore
 } from './chart.ts';
 import { wrap } from './save.ts';
-import { factOf, headline, reefName, sentences, stateSaid } from './sentences.ts';
-import {
-	answerOf,
-	heatwaveHistory,
-	heatwaveToday,
-	notHeld,
-	NotHeld,
-	reefGrid,
-	reefHistory,
-	reefMapInfo,
-	reefToday,
-	temperatureHistory,
-	temperatureToday
-} from './stand-in.ts';
+import type { History, Today } from './types.ts';
+import { headline, reefName, sentences, stateSaid } from './sentences.ts';
+import { notHeld, reefGrid, reefHistory, reefMapInfo, reefToday, answerOf } from './stand-in.ts';
 import { heatwaveView, reefView, scale, temperatureView, yearsView } from './views.ts';
 
 // Every value here is made up.
@@ -52,191 +40,165 @@ const record = (id: number, product_state = 'final'): EvidenceRecord => ({
 	sha256: ''
 });
 
-const figure = (key: string, value: number, as_of: string, state = 'current') => ({
-	key: key as ServedToday['figures'][number]['key'],
+const fact = (key: string, value: number) => ({
+	key,
 	value,
+	unit: null,
+	day: '2031-03-02',
+	subject: null
+});
+
+const temperature = (
+	facts: Record<string, number>,
+	state: 'current' | 'late' = 'current'
+): Today => ({
+	id: 'ocean-temperature',
+	question: 'How warm is the sea today?',
+	value: 20,
 	unit: 'degC',
-	baseline: null,
-	delta: 0.2,
-	delta_basis: 'week' as const,
-	err: 0.1,
-	as_of,
-	state: state as 'current',
-	dataset_id: 'made-up',
-	evidence_id: [1]
+	of: null,
+	subject: 'the ocean',
+	day: '2031-03-02',
+	newest_input_day: '2031-03-02',
+	last_loaded: '2031-03-04',
+	lag_days: 0,
+	state,
+	preliminary: true,
+	facts: Object.entries(facts).map(([key, value]) => fact(key, value)),
+	revision: 'r',
+	method_version: 'made-up-v1',
+	published_at: '2031-03-04T10:00:00Z',
+	evidence: [record(1)]
 });
 
-const served = (state = 'current'): ServedToday => ({
-	baseline: '1982-2011',
-	figures: [
-		figure('sst', 20, '2031-03-02', state),
-		figure('sst_anomaly', -0.5, '2031-03-02', state),
-		figure('heatwave_area_share', 12, '2031-02-23', state)
-	],
-	evidence: [record(1, 'preliminary')]
+const series = (key: string, choice: string, values: (number | null)[]) => ({
+	key,
+	name: key,
+	choice,
+	unit: 'degC',
+	step: 'day' as const,
+	first: '2030-03-02',
+	values,
+	usual: null,
+	error: null
 });
 
-const pulse = (year: number) =>
-	({
-		last: '2031-03-02',
-		shown: '2031-02-23',
-		share: { all: 12, '1': 6, '2': 3, '3': 2, '4': 1 },
-		today: { sst: 20, anom: -0.5, 'same-day': [[year, 20]] }
-	}) as unknown as PulseData;
-
-const series = (values: [string, number][], state = 'final'): Series[] => [
-	{
-		series_id: 'made-up',
-		variable: 'sst',
-		unit: 'degC',
-		climatology: null,
-		step: 'day',
-		state: 'current',
-		points: values.map(([day, value]) => ({
-			day,
-			value,
-			err: 0.1,
-			product_state: day === '2031-03-02' ? 'preliminary' : state,
-			evidence_id: 1
-		})),
-		evidence: []
-	}
+// A year and a day of made-up days, nothing held between the first three and the last.
+const gap = (first: number, third: number, last: number) => [
+	first,
+	null,
+	third,
+	...Array<null>(362).fill(null),
+	last
 ];
+const temperatures = (): History => ({
+	series: [
+		{
+			...series('sst', 'temperature', gap(19, 19.4, 20)),
+			usual: gap(20, 20.2, 20.5),
+			error: gap(0.1, 0.1, 0.1)
+		},
+		series('anomaly', 'anomaly', gap(-1, -0.8, -0.5))
+	],
+	preliminary: ['2031-03-02'],
+	marks: [{ key: 'year-before', series: 'sst', value: 19, day: '2030-03-02' }]
+});
 
-const temperatures = () =>
-	temperatureHistory(
-		series([
-			['2030-03-02', 19],
-			['2030-03-04', 19.4],
-			['2031-03-02', 20]
-		]),
-		series([
-			['2030-03-02', -1],
-			['2030-03-04', -0.8],
-			['2031-03-02', -0.5]
-		])
-	);
-
-describe('the answer of ocean temperature, in the form of a product', () => {
-	it('states its facts and leaves out the rank where the day is not first of the record', () => {
-		const first = temperatureToday(served(), pulse(2031));
-		const not = temperatureToday(served(), pulse(2016));
-
-		expect(factOf(first, 'rank-since-1982')).toBe(1);
-		expect(factOf(not, 'rank-since-1982')).toBeNull();
-		expect(factOf(first, 'usual')).toBe(20.5);
-		expect([first.last_loaded, first.preliminary, first.lag_days]).toEqual(['2031-03-04', true, 0]);
-	});
-
-	it('says colder, the record and the week only as far as the facts hold', () => {
-		const said = sentences(temperatureToday(served(), pulse(2031))).join(' ');
+describe('the sentences of ocean temperature', () => {
+	it('say colder, the record and the week only as far as the facts hold', () => {
+		const facts = { anomaly: -0.5, 'rank-since-2020': 1, 'rank-of': 7, 'change-week': 0.2 };
+		const said = sentences(temperature(facts)).join(' ');
 
 		expect(said).toContain('0.50 °C (0.9 °F) colder than usual for 2 March.');
-		expect(said).toContain('since 1982, in the comparison record, was warmer.');
+		expect(said).toContain('No 2 March since 2020 was warmer.');
 		expect(said).toContain('It is 0.20 °C up on a week before.');
-		expect(sentences(temperatureToday(served(), null)).join(' ')).not.toContain('1982');
+		expect(said).not.toContain('1982');
+		expect(sentences(temperature({ ...facts, 'rank-since-1982': 1 })).join(' ')).toContain(
+			'since 1982, in the comparison record, was warmer.'
+		);
+		expect(sentences(temperature({ 'rank-since-2020': 1, 'rank-of': 1 }))).toEqual([]);
 	});
 
-	it('says once that it is late, and what that means', () => {
-		expect(stateSaid(temperatureToday(served('late'), null))).toBe(
+	it('say once that the value is late, and what that means', () => {
+		expect(stateSaid(temperature({}, 'late'))).toBe(
 			'Late: the newest day is 2 March. NOAA’s files come about two days after their day; the newest one here was fetched on 4 March. The newest days are preliminary.'
 		);
-		expect(stateSaid(temperatureToday(served(), null))).not.toContain('Late');
+		expect(stateSaid(temperature({}))).not.toContain('Late');
 	});
 
-	it('holds no value where the platform holds none', () => {
-		expect(() => temperatureToday({ ...served(), figures: [] }, null)).toThrow(NotHeld);
-		expect(notHeld(new Error('/today: 404'))).toBe(true);
-		expect(notHeld(new Error('/today: 500'))).toBe(false);
+	it('take a missing route as a value not held', () => {
+		expect(notHeld(new Error('/watch/x: 404'))).toBe(true);
+		expect(notHeld(new Error('/watch/x: 500'))).toBe(false);
 	});
+});
 
-	it('holds a series a day with nothing where a day is missing, and its marks', () => {
+describe('the charts of ocean temperature', () => {
+	it('hold only the days a series holds, and show the marks the product states', () => {
 		const history = temperatures();
-		const [sst] = history.series;
 
-		expect([sst.first, sst.values[1]]).toEqual(['2030-03-02', null]);
-		expect(history.preliminary).toEqual(['2031-03-02']);
-		expect(history.marks.find((m) => m.key === 'year-before')).toMatchObject({ value: 19 });
-		expect(dailyOf(sst, history.preliminary).days).toEqual([
+		expect(dailyOf(history.series[0], history.preliminary).days).toEqual([
 			'2030-03-02',
 			'2030-03-04',
 			'2031-03-02'
 		]);
+		expect(temperatureView(history, 'all', 'value').marks).toEqual([
+			{ label: 'A year before', value: '19.00 °C', note: '2 March 2030' }
+		]);
 	});
 
-	it('draws the usual, the error and the preliminary days dotted', () => {
+	it('draw the usual, the error and the preliminary days dotted', () => {
 		const view = temperatureView(temperatures(), 'all', 'value');
 
 		expect(view.stroke).toBe('none');
 		expect(view.more.map((line) => line.dash)).toEqual(['4 4', undefined, '1 3']);
 		expect(view.band!.top).toHaveLength(3);
 		expect(view.read(view.newest).small).toContain('preliminary');
-		expect(view.marks.map((m) => m.label)).toContain('A year before');
 	});
 
-	it('stands the warmth above usual on zero', () => {
+	it('stand the warmth above usual on zero', () => {
 		const view = temperatureView(temperatures(), 'all', 'above');
 
 		expect([view.zero, view.domain[0]]).toEqual([0, 0]);
 		expect(view.band).toBeNull();
 	});
 
-	it('lays every year over one calendar, the newest as its own line', () => {
+	it('lay every year over one calendar, the newest as its own line', () => {
 		const view = yearsView(temperatures(), 'value');
 
 		expect(view.points).toHaveLength(1);
 		expect(view.more).toHaveLength(1);
 		expect(view.read(calendarOf('2031-03-02')).small).toContain('2030 19.00 °C');
 	});
-
-	it('makes a citation that leaves the address to the page', () => {
-		const today = temperatureToday(served(), null);
-		const answer = answerOf(today, temperatures(), null, '2 March 2031');
-
-		expect(answer.citation.text).toContain('value for 2 March 2031. {address}. Made-up credit.');
-		expect(answer.method.history_from).toBe('2020-01-01');
-	});
 });
 
-describe('the answer of marine heatwaves', () => {
-	const today = () => heatwaveToday(served(), pulse(2031), { open: '2031-02-23', count: 4 });
+describe('marine heatwaves', () => {
+	const today: Today = {
+		...temperature({ moderate: 6, strong: 3, severe: 2, extreme: 1, 'strong-areas': 4 }),
+		id: 'marine-heatwaves',
+		value: 12,
+		day: '2031-02-23',
+		lag_days: 7
+	};
 
-	it('is a week behind, and takes the strengths only of its own day', () => {
-		expect(today().lag_days).toBe(7);
-		expect(factOf(today(), 'moderate')).toBe(6);
-		expect(factOf(today(), 'strong-areas')).toBe(4);
-		const other = heatwaveToday(served(), null, { open: '2031-01-01', count: 4 });
-		expect([factOf(other, 'moderate'), factOf(other, 'strong-areas')]).toEqual([null, null]);
+	it('speak of their own day and say how far behind it is', () => {
+		expect(sentences(today)[0]).toContain('the ocean was in a marine heatwave on 23 February');
+		expect(headline(today)).toEqual({ value: '12.0%', unit: 'of the ocean' });
+		expect(stateSaid(today)).toBe('Shown to 23 February, a week behind the newest day, 2 March.');
 	});
 
-	it('speaks of its own day and says how far behind it is', () => {
-		expect(sentences(today())[0]).toContain('the ocean was in a marine heatwave on 23 February');
-		expect(headline(today())).toEqual({ value: '12.0%', unit: 'of the ocean' });
-		expect(stateSaid(today())).toBe('Shown to 23 February, a week behind the newest day, 2 March.');
-	});
-
-	it('holds a series for each baseline and marks each', () => {
-		const history = heatwaveHistory([
-			[
-				'1982-2011',
-				series([
-					['2031-02-22', 10],
-					['2031-02-23', 12]
-				])
+	it('draw the baseline chosen, and name the strong areas only for the headline’s', () => {
+		const history: History = {
+			series: [
+				series('share-1982-2011', '1982-2011', [10, 12]),
+				series('share-1991-2020', '1991-2020', [8, 9])
 			],
-			[
-				'1991-2020',
-				series([
-					['2031-02-22', 8],
-					['2031-02-23', 9]
-				])
-			]
-		]);
-		const view = heatwaveView(history, 'all', '1991-2020', today());
+			preliminary: [],
+			marks: []
+		};
 
-		expect(history.marks.filter((m) => m.key === 'highest').map((m) => m.value)).toEqual([12, 9]);
-		expect(view.read(view.newest).big).toBe('9.0%');
-		expect(view.marks.map((m) => m.label)).not.toContain('Strong heatwaves now');
+		expect(heatwaveView(history, 'all', '1991-2020', today).read(2031).big).toBe('9.0%');
+		expect(heatwaveView(history, 'all', '1991-2020', today).marks).toEqual([]);
+		expect(heatwaveView(history, 'all', '1982-2011', today).marks[0].value).toBe('4');
 	});
 });
 
@@ -304,6 +266,12 @@ describe('the answer of reef heat', () => {
 		expect(view.points.map((p) => p[1])).toEqual([5, 1, 1]);
 		expect(view.more.map((line) => line.points[0][1])).toEqual([4, 8]);
 		expect(view.zero).toBeNull();
+	});
+
+	it('leaves the address of its citation to the page', () => {
+		const answer = answerOf(today(), reefHistory(reefs), null, '5 January 2031');
+
+		expect(answer.citation.text).toContain('value for 5 January 2031. {address}. Made-up credit.');
 	});
 
 	it('gives the map the classes of heat, over the land of another grid', () => {

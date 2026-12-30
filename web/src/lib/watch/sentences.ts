@@ -70,7 +70,7 @@ export function reefSentences(a: Today): string[] {
 	const [first, second] = a.facts
 		.filter((one) => one.key === 'reef-at-eight')
 		.map((one) => ({
-			name: reefWords.named[one.subject] ?? reefName(one.subject),
+			name: reefWords.named[one.subject!] ?? reefName(one.subject!),
 			weeks: Number(one.value).toFixed(1)
 		}));
 	if (!first) return [`None of our ${a.of} reefs is at eight heat weeks or more.`];

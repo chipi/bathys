@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'svelte';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import type { Answer, Today } from '#lib/watch/types.ts';
@@ -25,7 +26,7 @@ const today: Today = {
 	facts: [{ key: 'anomaly', value: 0.5, unit: 'degC', day: '2031-03-02', subject: '' }],
 	revision: '',
 	method_version: 'made-up-v1',
-	published_at: null,
+	published_at: '2031-03-04T10:00:00Z',
 	evidence: []
 };
 const answer: Answer = {
@@ -37,7 +38,7 @@ const answer: Answer = {
 		credit_line: 'c',
 		provider_url: 'u',
 		licence: 'l',
-		retrieved_at: null
+		retrieved_at: '2031-03-04T10:00:00Z'
 	},
 	method: { version: 'made-up-v1', history_from: '2020-01-01', sources: [], changes: [] }
 };
@@ -94,7 +95,7 @@ describe('the list of what we watch', () => {
 });
 
 describe('the page of one question', () => {
-	const page = (initial?: object) =>
+	const page = (initial?: ComponentProps<typeof WatchPage>['initial']) =>
 		render(WatchPage, { props: { id: 'ocean-temperature', ...(initial ? { initial } : {}) } }).body;
 
 	it('stands with its words and no value before anything is asked', () => {
@@ -114,7 +115,7 @@ describe('the page of one question', () => {
 	});
 
 	it('shows no number while loading, empty or failed, and offers nothing to copy or save', () => {
-		for (const phase of ['asking', 'empty', 'failed']) {
+		for (const phase of ['asking', 'empty', 'failed'] as const) {
 			const body = page({ phase });
 
 			expect(text(body)).not.toContain('20.00');

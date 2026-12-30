@@ -409,7 +409,7 @@ export function reefView(history: History, today: Today, from: ReefFrom, reefId:
 						{
 							label: words.marks.highestNow,
 							value: Number(hottest.value).toFixed(1),
-							note: words.marks.at(named(hottest.subject), shown)
+							note: words.marks.at(named(hottest.subject!), shown)
 						}
 					]
 				: []),

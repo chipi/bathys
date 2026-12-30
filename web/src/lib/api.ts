@@ -635,7 +635,8 @@ const watchTodayShape = shape({
 	newest_input_day: day,
 	lag_days: number,
 	state: oneOf('current', 'late'),
-	facts: listOf(shape({ key: text, unit: text, day, subject: text })),
+	last_loaded: day,
+	facts: listOf(shape({ key: text, unit: orNull(text), day: orNull(day), subject: orNull(text) })),
 	revision: text,
 	method_version: text,
 	evidence: listOf(record)
@@ -648,6 +649,17 @@ const watchAnswerShape = shape({
 		preliminary: listOf(day),
 		marks: listOf(shape({ key: text, series: text, value: number, day }))
 	}),
+	map: orNull(
+		shape({
+			columns: number,
+			rows: number,
+			west: number,
+			north: number,
+			day,
+			sentence: text,
+			classes: listOf(shape({ code: number, word: text }))
+		})
+	),
 	citation: shape({ text, credit_line: text, provider_url: text }),
 	method: shape({ version: text, history_from: day })
 });

@@ -20,9 +20,9 @@ export type WatchId = (typeof WATCH_IDS)[number];
 export interface Fact {
 	key: string;
 	value: number | string | null;
-	unit: string;
-	day: string;
-	subject: string;
+	unit: string | null;
+	day: string | null;
+	subject: string | null;
 }
 
 export interface Today {
@@ -34,14 +34,14 @@ export interface Today {
 	subject: string;
 	day: string;
 	newest_input_day: string;
-	last_loaded: string | null;
+	last_loaded: string;
 	lag_days: number;
 	state: 'current' | 'late';
 	preliminary: boolean;
 	facts: Fact[];
 	revision: string;
 	method_version: string;
-	published_at: string | null;
+	published_at: string;
 	evidence: EvidenceRecord[];
 }
 
@@ -88,7 +88,7 @@ export interface Citation {
 	credit_line: string;
 	provider_url: string;
 	licence: string;
-	retrieved_at: string | null;
+	retrieved_at: string;
 }
 
 export interface Method {
