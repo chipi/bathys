@@ -1,0 +1,377 @@
+// The words of What we watch (PRD-009, UXS-021, UXS-022). Every number in them comes from a
+// product's answer; watch/sentences.ts holds the conditions under which each is said.
+import type { WatchId } from '#lib/watch/types.ts';
+
+interface Words {
+	name: string;
+	question: string;
+	// Under the value on the list, and beside it on the page.
+	unit: string;
+	// What a search result and the head of the page say: no number.
+	line: string;
+	where: { href: string; label: string; line: string }[];
+	steps: { head: string; line: string }[];
+	limits: { head: string; line: string; href?: string; linked?: string }[];
+	method: { version: string; line: string; history: string };
+	sources: { text: string; href: string }[];
+	provider: { href: string; label: string };
+	// What the citation and a saved picture name.
+	cited: string;
+	credited: string;
+}
+
+const NCEI = 'https://www.ncei.noaa.gov/products/optimum-interpolation-sst';
+const ATBD =
+	'https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Sea_Surface_Temperature_Optimum_Interpolation/AlgorithmDescription_01B-09.pdf';
+const CRW = 'https://coralreefwatch.noaa.gov/product/5km/index.php';
+const OISST_CREDIT =
+	'NOAA OISST v2.1, a NOAA Climate Data Record (Huang and others 2020, doi:10.25921/RE9P-PT57).';
+
+export const watch = {
+	name: 'What we watch',
+	line: 'Questions about the sea, each with today’s answer and a page that says how it is made and how far to trust it.',
+	sources: 'Sources and credits',
+	tabs: 'Data',
+	lede: 'Each question has today’s answer, and a page that says how it is made and how far to trust it.',
+	block: 'What Bathys makes of these sources.',
+	blockAll: 'All of them, with their drawings',
+	states: {
+		loading: 'Loading the newest day.',
+		empty: 'No day is held yet.',
+		failed: 'The day’s data could not be loaded.',
+		retry: 'Try again'
+	},
+	upTo: (day: string) => `To ${day}`,
+	preliminary: 'preliminary',
+	behind: 'a week behind the newest day',
+	late: (day: string) => `Late: the newest day is ${day}.`,
+	newest: (day: string) => `Newest day ${day}.`,
+	shownBehind: (day: string, newest: string) =>
+		`Shown to ${day}, a week behind the newest day, ${newest}.`,
+	arrives: (provider: string, day: string | null) =>
+		`${provider}’s files come about two days after their day` +
+		(day ? `; the newest one here was fetched on ${day}.` : '.'),
+	notBleaching: 'This is heat, not observed bleaching.',
+	sections: {
+		time: 'Through time',
+		where: 'Where it appears on Bathys',
+		made: 'How it is made',
+		limits: 'What it cannot tell you',
+		use: 'Quote it, keep it',
+		history: 'Method and history'
+	},
+	read: 'Touch or point at the chart to read it; the arrow keys do the same.',
+	ranges: {
+		name: 'Range',
+		all: 'Since 2020',
+		'365': '1 year',
+		'90': '90 days',
+		years: 'Year over year',
+		from1986: 'Since 1986'
+	},
+	measures: { name: 'Measure', value: 'Temperature', above: 'Above usual' },
+	baselines: {
+		name: 'Measured against',
+		'1982-2011': 'Against 1982–2011',
+		'1991-2020': 'Against 1991–2020'
+	},
+	which: 'Show',
+	allReefs: (n: number) => `all ${n} reefs`,
+	key: {
+		day: 'each day',
+		above: 'above usual, each day',
+		usual: 'usual for the day, 1971 to 2000 (dashed)',
+		error: 'NOAA’s error estimate',
+		dotted: 'dotted: preliminary days',
+		share: 'share of the ocean in a heatwave, each day',
+		thisYear: (year: string) => year,
+		older: (first: number, last: number) => `${first} to ${last}, older darker`,
+		four: 'reefs at 4 heat weeks or more',
+		eight: 'reefs at 8 or more',
+		oneReef: (name: string) => `${name}, each year’s most`,
+		usualAt: 'usual'
+	},
+	reading: {
+		fromUsual: (above: string, usual: string) => `${above} from usual · usual ${usual}`,
+		error: (e: string) => `error estimate ±${e}`,
+		temperature: (v: string) => `temperature ${v}`,
+		against: (years: string) => `against ${years}`,
+		ofAll: (n: number, of: number) => `${n} of ${of}`,
+		reefsAt8: (when: string) => `reefs at 8 heat weeks or more at some time in ${when}`,
+		at4: (n: number) => `${n} at 4 or more`,
+		weeks: (when: string) => `heat weeks, the most in ${when}`,
+		soFar: (year: number, day: string) => `${year}, to ${day}`,
+		thresholds: ['4: risk of bleaching', '8: sensitive corals likely to die']
+	},
+	marks: {
+		highest: 'Highest day since 2020',
+		lowest: 'Lowest day since 2020',
+		furthest: 'Furthest above usual',
+		before: 'A year before',
+		sameDay: (day: string) => `Warmest ${day} before this`,
+		strong: 'Strong heatwaves now',
+		areas: (day: string) => `areas on ${day}`,
+		mostReefs: 'Most reefs at 8 or more',
+		inYear: (year: number) => `in ${year}, the most of any year since 1986`,
+		highestNow: 'Highest at one reef today',
+		highestYear: (year: number) => `Highest at one reef in ${year}`,
+		tropics: 'All the tropical sea',
+		tropicsSaid: 'between 30° north and south has 4 heat weeks or more',
+		at: (name: string, day: string) => `${name}, ${day}`
+	},
+	map: {
+		heat: 'Map of the marine heatwaves of the day by their strength',
+		reef: 'Map of the heat of the day in the tropics, with our reefs',
+		large: (where: string) => `See it large in ${where}`,
+		pulse: 'Pulse',
+		strengths: ['moderate', 'strong', 'severe', 'extreme'],
+		under: 'reef under 4',
+		reefs: ['under', '4', '8', '12 heat weeks or more']
+	},
+	use: {
+		cite: 'Cite it',
+		copy: 'Copy the citation',
+		copied: 'Copied',
+		save: 'Save the chart',
+		saveLine: 'The chart as it stands above, as a picture with its title and credit line.',
+		savePicture: 'Save as picture',
+		link: 'Link to it',
+		linkLine: 'This page keeps its address.',
+		numbers: 'Want the numbers?',
+		numbersLine:
+			'Bathys gives out no files and has no address for programs. The people who made the measurements do.',
+		waiting: 'The citation names the day of the value and stands once a day is loaded.'
+	},
+	citation: (name: string, method: string, day: string, address: string, credit: string) =>
+		`Bathys. ${name}, method ${method}: value for ${day}. ${address}. ${credit}`,
+	onward: {
+		list: 'How these numbers are made and how far to trust them: What we watch',
+		one: (name: string) => `How this is made and how far to trust it: ${name}, under What we watch`
+	}
+};
+
+export const watched: Record<WatchId, Words> = {
+	'ocean-temperature': {
+		name: 'Ocean temperature',
+		question: 'How warm is the sea today?',
+		unit: '',
+		line: 'The temperature of the sea’s surface today, how it is made from satellites, ships, buoys and floats, and what it cannot tell you.',
+		where: [
+			{
+				href: '/pulse',
+				label: 'Pulse, Heat',
+				line: 'The years since 1982 and the warmth above usual.'
+			},
+			{ href: '/globe', label: 'Globe', line: 'The day’s temperature as a map, large.' },
+			{ href: '/', label: 'Home, the ocean today', line: 'The day’s global temperature.' },
+			{
+				href: '/science',
+				label: 'Science, “See it now”',
+				line: 'Today’s values beside an article.'
+			}
+		],
+		steps: [
+			{
+				head: 'Satellites, ships, buoys, floats',
+				line: 'Infrared instruments on satellites sense the sea’s surface. Ships, buoys and Argo floats measure in the water, and the satellite readings are corrected to agree with them.'
+			},
+			{
+				head: 'NOAA makes one map a day',
+				line: 'OISST v2.1 puts them on a grid of quarter degrees, about 25 km (16 miles) at the Equator, fills the gaps and estimates its own error. Near sea ice it estimates the temperature from the ice cover.'
+			},
+			{
+				head: 'We average 60° north to 60° south',
+				line: 'Every sea square between, each counted by its true size: squares shrink toward the poles.'
+			},
+			{
+				head: 'One number a day',
+				line: '“Usual” is the average for that day of the year in 1971 to 2000, as NOAA gives it.'
+			}
+		],
+		limits: [
+			{
+				head: 'Nothing below the surface',
+				line: 'It is the temperature at the top of the sea. Warm water there can lie on cold water.'
+			},
+			{
+				head: 'Nothing about your beach',
+				line: 'One number for most of the ocean. A coast, a bay or a reef can be far from it.'
+			},
+			{
+				head: 'The polar seas are not counted',
+				line: 'Our band ends at 60° north and south. NOAA notes that its correction is not very reliable where there are no measurements in the water, especially near the poles.',
+				href: ATBD,
+				linked: 'NOAA’s algorithm description, of version 2'
+			},
+			{
+				head: 'The newest days can change',
+				line: 'NOAA first gives a preliminary file and replaces it about two and a half weeks later. The chart draws those days dotted.'
+			},
+			{
+				head: '“Usual” is an older sea',
+				line: 'The years 1971 to 2000 were cooler than today, so much of what reads as above usual is the long warming.'
+			},
+			{
+				head: 'An error estimate, not a promise',
+				line: 'The band is the average over the squares of NOAA’s estimate, not the error of the global average.'
+			}
+		],
+		method: {
+			version: 'region-mean-v1',
+			line: 'The mean from 60° south to 60° north, each square weighted by its area. No change of method is recorded.',
+			history:
+				'From 1 January 2020, all by this one method. Earlier years that are named are a comparison record and not this history.'
+		},
+		sources: [
+			{
+				text: 'NOAA National Centers for Environmental Information, Optimum Interpolation SST',
+				href: NCEI
+			},
+			{ text: 'NOAA’s algorithm description, of version 2 (2013)', href: ATBD }
+		],
+		provider: { href: NCEI, label: 'Daily sea surface temperature at NOAA' },
+		cited: 'Ocean temperature, sea surface 60° S to 60° N',
+		credited: OISST_CREDIT
+	},
+	'marine-heatwaves': {
+		name: 'Marine heatwaves',
+		question: 'Where is the sea unusually hot?',
+		unit: 'of the ocean',
+		line: 'How much of the ocean is in a marine heatwave today, what counts as one, and what the number cannot tell you.',
+		where: [
+			{
+				href: '/pulse',
+				label: 'Pulse, Heat',
+				line: 'The map of the day, large, and the strong heatwaves.'
+			},
+			{ href: '/science', label: 'Science, “See it now”', line: 'The share beside an article.' },
+			{ href: '/', label: 'Home, the ocean today', line: 'The share of the day.' },
+			{
+				href: '/atlas/place',
+				label: 'Atlas, each place',
+				line: 'Whether the sea there is in a heatwave.'
+			}
+		],
+		steps: [
+			{
+				head: 'NOAA’s map of the day',
+				line: 'The same daily temperature map as ocean temperature, OISST v2.1.'
+			},
+			{
+				head: 'A line for each square',
+				line: 'For each day of the year, the temperature that only one day in ten went above in the years measured against.'
+			},
+			{
+				head: 'Five days make a heatwave',
+				line: 'A square is in one when it is above its line five days or more; a break of one or two days does not end it.'
+			},
+			{
+				head: 'The share of the sea',
+				line: 'The area of all squares in a heatwave, of all the sea from 60° north to 60° south.'
+			}
+		],
+		limits: [
+			{
+				head: 'Nothing about what it did to life',
+				line: 'It says where the water was unusually warm, not what died or moved.'
+			},
+			{ head: 'Nothing below the surface', line: 'Only the top of the sea is read.' },
+			{
+				head: 'A week behind, and it can change once',
+				line: 'Whether a day belongs to a heatwave depends on the days after it.'
+			},
+			{
+				head: '“Unusual” depends on the years chosen',
+				line: 'Against 1991 to 2020 the share is lower than against 1982 to 2011. Much of either is the long warming.'
+			},
+			{
+				head: 'Small and mild ones are counted, not listed',
+				line: 'The share holds every square in a heatwave. The areas listed in Pulse are strong ones only, of 100,000 km² (39,000 square miles) or more.'
+			},
+			{ head: 'The polar seas are not counted', line: 'Our band ends at 60° north and south.' },
+			{ head: 'A draft method', line: 'Its version is named a draft.' }
+		],
+		method: {
+			version: 'hobday2016-v1-draft',
+			line: 'After Hobday and others, 2016 for the definition and 2018 for the four strengths. No change of method is recorded.',
+			history: 'From 1 January 2020, all by this one method, against either set of years.'
+		},
+		sources: [
+			{
+				text: 'Hobday and others (2016), the definition',
+				href: 'https://doi.org/10.1016/j.pocean.2015.12.014'
+			},
+			{
+				text: 'Hobday and others (2018), the four strengths',
+				href: 'https://doi.org/10.5670/oceanog.2018.205'
+			},
+			{
+				text: 'NOAA National Centers for Environmental Information, Optimum Interpolation SST',
+				href: NCEI
+			}
+		],
+		provider: { href: NCEI, label: 'Daily sea surface temperature at NOAA' },
+		cited: 'Marine heatwaves, share of the ocean 60° S to 60° N against 1982 to 2011',
+		credited: OISST_CREDIT
+	},
+	'reef-heat': {
+		name: 'Reef heat',
+		question: 'How long have our reefs been too warm?',
+		unit: 'reefs',
+		line: 'How long the water at our coral reefs has been too warm, in Coral Reef Watch’s heat weeks, and what that does not say.',
+		where: [
+			{
+				href: '/pulse/reefs',
+				label: 'Pulse, Reefs',
+				line: 'The map, large, and each reef through the years.'
+			},
+			{ href: '/atlas/place', label: 'Atlas, each reef', line: 'The reef itself.' }
+		],
+		steps: [
+			{
+				head: 'Satellites see the surface',
+				line: 'NOAA Coral Reef Watch maps the sea’s temperature every day on squares of 5 km (3 miles).'
+			},
+			{
+				head: 'Heat is added up',
+				line: 'A heat week is one week at 1 °C (1.8 °F) above the warmest usual month, added over twelve weeks. Cooler days count for nothing.'
+			},
+			{
+				head: 'We read it at each reef',
+				line: 'Within about 25 km (15 miles) of the reef’s point, we take the value that nine tenths of the water is at or below.'
+			},
+			{
+				head: 'We count the reefs',
+				line: 'At eight heat weeks Coral Reef Watch says sensitive corals are likely to die.'
+			}
+		],
+		limits: [
+			{
+				head: 'This is heat, not bleaching',
+				line: 'What the corals did can only be seen under water.'
+			},
+			{
+				head: 'Not Coral Reef Watch’s station values',
+				line: 'The measure is theirs; the choice of water at each reef is ours. Their stations use reef waters only and a whole region, and half of our 25 km can be well below the value shown.'
+			},
+			{
+				head: 'Only our reefs',
+				line: 'Warm-water reefs Bathys writes about that have a published position. They are not a sample of the world’s reefs.'
+			},
+			{ head: 'The newest days are preliminary', line: 'They can change.' },
+			{
+				head: 'Never beside the temperature scale',
+				line: 'Heat weeks measure against a different usual from the one of ocean temperature.'
+			}
+		],
+		method: {
+			version: 'reef-heat-v1',
+			line: 'Coral Reef Watch degree heating weeks, version 3.1, at the 90th percentile of the water around each reef. No change of method is recorded.',
+			history: 'The page opens at 2020. “Since 1986” is the provider’s own record.'
+		},
+		sources: [{ text: 'NOAA Coral Reef Watch, daily global 5 km, version 3.1', href: CRW }],
+		provider: { href: CRW, label: 'Daily 5 km products at Coral Reef Watch' },
+		cited: 'Reef heat at our reefs',
+		credited: 'NOAA Coral Reef Watch, daily global 5 km, version 3.1.'
+	}
+};

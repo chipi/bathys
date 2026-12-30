@@ -1,0 +1,124 @@
+// Each sentence and the condition under which it is said. A sentence whose facts are missing is left
+// out; none is filled with a guess.
+import { shareWords, shortDay } from '#lib/components/pulse/front/front.ts';
+import { degrees, percent } from '#lib/components/ui/format.ts';
+import { reefs as reefWords } from '#lib/strings/pulse-reefs.ts';
+import { watch as words } from '#lib/strings/watch.ts';
+import type { Today } from './types.ts';
+
+const fahrenheit = (celsius: number) => (celsius * 1.8).toFixed(1);
+// Under this, a difference is none that two decimals would not overstate.
+const NONE = 0.05;
+
+export const factOf = (a: Today, key: string): number | null => {
+	const value = a.facts.find((one) => one.key === key)?.value;
+	return typeof value === 'number' ? value : null;
+};
+
+export function temperatureSentences(a: Today): string[] {
+	const day = shortDay(a.day);
+	const out: string[] = [];
+	const anomaly = factOf(a, 'anomaly');
+	if (anomaly !== null) {
+		const size = Math.abs(anomaly);
+		out.push(
+			size < NONE
+				? `The sea’s surface is about as warm as usual for ${day}.`
+				: `The sea’s surface is ${degrees(size, 2, false)} (${fahrenheit(size)} °F) ${anomaly > 0 ? 'warmer' : 'colder'} than usual for ${day}.`
+		);
+	}
+	// The longer record is said where the product holds it, and then only that.
+	if (factOf(a, 'rank-since-1982') === 1) {
+		out.push(`No ${day} since 1982, in the comparison record, was warmer.`);
+	} else if (factOf(a, 'rank-since-2020') === 1 && (factOf(a, 'rank-of') ?? 0) > 1) {
+		out.push(`No ${day} since 2020 was warmer.`);
+	}
+	const change = factOf(a, 'change-week');
+	if (change !== null) {
+		out.push(
+			Math.abs(change) < NONE
+				? 'It has hardly changed in a week.'
+				: `It is ${degrees(Math.abs(change), 2, false)} ${change > 0 ? 'up' : 'down'} on a week before.`
+		);
+	}
+	return out;
+}
+
+export function heatwaveSentences(a: Today): string[] {
+	const out = [
+		`${shareWords(a.value)} the ocean was in a marine heatwave on ${shortDay(a.day)}: days on end far warmer than usual for the season.`
+	];
+	const strengths = ['moderate', 'strong', 'severe', 'extreme'].map((key) => factOf(a, key));
+	if (strengths.every((one) => one !== null)) {
+		const [moderate, strong, severe, extreme] = strengths.map((one) => percent(one!));
+		out.push(
+			`${moderate} was in a moderate one, ${strong} strong, ${severe} severe and ${extreme} extreme.`
+		);
+	}
+	return out;
+}
+
+// A reef's name from its id, where the list of those that take "the" holds none.
+export const reefName = (id: string) =>
+	id
+		.split('-')
+		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+		.join(' ');
+
+export function reefSentences(a: Today): string[] {
+	const level = 'the level where sensitive corals are likely to die';
+	const [first, second] = a.facts
+		.filter((one) => one.key === 'reef-at-eight')
+		.map((one) => ({
+			name: reefWords.named[one.subject] ?? reefName(one.subject),
+			weeks: Number(one.value).toFixed(1)
+		}));
+	if (!first) return [`None of our ${a.of} reefs is at eight heat weeks or more.`];
+	if (a.value === 1) {
+		return [`At ${first.name} (${first.weeks} heat weeks) the heat stands at ${level}.`];
+	}
+	if (a.value === 2) {
+		return [
+			`At ${first.name} (${first.weeks} heat weeks) and ${second.name} (${second.weeks}) the heat stands at ${level}.`
+		];
+	}
+	return [
+		`At ${a.value} of our ${a.of} reefs the heat stands at ${level}; the most is at ${first.name}, ${first.weeks} heat weeks.`
+	];
+}
+
+export const sentences = (a: Today): string[] =>
+	a.id === 'ocean-temperature'
+		? temperatureSentences(a)
+		: a.id === 'marine-heatwaves'
+			? heatwaveSentences(a)
+			: reefSentences(a);
+
+export function headline(a: Today): { value: string; unit: string } {
+	if (a.id === 'ocean-temperature') {
+		return { value: degrees(a.value, 2, false), unit: `(${(a.value * 1.8 + 32).toFixed(1)} °F)` };
+	}
+	if (a.id === 'marine-heatwaves') return { value: percent(a.value), unit: 'of the ocean' };
+	return { value: `${a.value} of ${a.of}`, unit: 'reefs' };
+}
+
+// Said once on a page: how far the value reaches, whether it is late, and what late means.
+export function stateSaid(a: Today): string {
+	const day = shortDay(a.day);
+	const newest = shortDay(a.newest_input_day);
+	const late = a.state === 'late';
+	const parts: string[] = [];
+	if (a.lag_days > 0) {
+		parts.push(words.shownBehind(day, newest));
+		if (late) parts.push(words.late(newest));
+	} else {
+		parts.push(late ? words.late(day) : words.newest(day));
+	}
+	// How soon a file comes is known of NOAA's temperature files, not of the reef heat ones.
+	if (late && a.id !== 'reef-heat') {
+		parts.push(words.arrives('NOAA', a.last_loaded && shortDay(a.last_loaded)));
+	}
+	if (a.preliminary && a.lag_days === 0) parts.push(`The newest days are ${words.preliminary}.`);
+	if (a.id === 'reef-heat') parts.push(words.notBleaching);
+	return parts.join(' ');
+}

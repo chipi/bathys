@@ -12,6 +12,7 @@
 	import { figureFrames, reefBundle, type EvidenceRecord } from '#lib/api.ts';
 	import { shell } from '#lib/strings/index.ts';
 	import { reefs as words } from '#lib/strings/pulse-reefs.ts';
+	import { watch as watchWords, watched } from '#lib/strings/watch.ts';
 
 	type Pictures = { relief: string | null; sea: string | null };
 	let { data }: { data?: { pictures: Pictures; pages: string[] } } = $props();
@@ -76,6 +77,9 @@
 			<ReefThreads data={bundle} />
 			<ReefStripes data={bundle} />
 			<ReefList data={bundle} {evidence} pages={data?.pages ?? []} bind:all />
+			<p class="pr-watch">
+				<a href="/data/watch/reef-heat">{watchWords.onward.one(watched['reef-heat'].name)}</a>
+			</p>
 		{/if}
 	</div>
 </main>
@@ -126,6 +130,16 @@
 	.pr-three span {
 		color: var(--muted);
 		font-size: 0.86rem;
+	}
+	.pr-watch {
+		margin: 0;
+		padding: 0 var(--pf-edge);
+		font-size: 0.86rem;
+	}
+	.pr-watch a {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
 	}
 	.pr-observed {
 		margin: 0;
