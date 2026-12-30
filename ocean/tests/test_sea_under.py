@@ -131,3 +131,25 @@ def test_the_routes_serve_it_only_once_its_terms_are_cleared(http, tmp_path, mon
     grid = answer["data"]["grid"]
     assert frames.status_code == 200
     assert len(frames.content) == 12 * len(grid["depth"]) * len(grid["lon"])
+
+
+def test_a_new_database_is_given_the_evidence_of_the_bundle_that_stands(
+    http, tmp_path, monkeypatch, maps
+):
+    from podcast_scraper.db.engines import rw_engine
+
+    from bathys_ocean.tables import ocean_dataset, ocean_evidence
+
+    monkeypatch.setenv("OCEAN_DATA_DIR", str(tmp_path))
+    sea_under.publish(tmp_path, date(2026, 12, 30), None)
+    with rw_engine().begin() as conn:
+        conn.execute(ocean_evidence.delete())
+        conn.execute(ocean_dataset.delete())
+    assert sea_under.publish(tmp_path, date(2026, 12, 30), None) == 0
+    with rw_engine().begin() as conn:
+        conn.execute(
+            ocean_dataset.update()
+            .where(ocean_dataset.c.dataset_id == sea_under.DATASET_ID)
+            .values(show="yes")
+        )
+    assert http.get("/api/app/ocean/interactive/sea-under").status_code == 200
