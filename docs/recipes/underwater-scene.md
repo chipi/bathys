@@ -28,14 +28,16 @@ fact: the review goes back to the sources.
    and its own review is closed or named as open.
 2. **Fix the moment.** Place, date, hour, sea state, who was there and what happened. One moment, from a source. If
    the source gives no hour, choose one and say so.
-3. **The two briefs**, at the same time, one to two pages each. The builder asks what is unclear before building.
+3. **The two briefs**, at the same time, one to two pages each, the accounts of those who were there first. The builder
+   asks what is unclear before building. A scene that was built without them gets them before its review.
 4. **Grey scene.** Ground, buildings, craft, people for scale, camera stops. Overlaid on plans and photographs where
    there are any. A table says what is measured, derived, judged by eye or arranged by us.
 5. **Water first, then life.** Light, haze and surface by the water brief; then the ground's growth; then what swims.
    Life judged under wrong light is judged twice.
 6. **The first frame.** One picture that makes a reader stop, on a desktop and on a phone.
-7. **The two reviews**, side by side, on the running scene and not on pictures only. One round of changes, then each
-   reviewer looks at its own points once more.
+7. **The two reviews**, side by side, on the running scene and not on pictures only. Where a finding on life hangs on the
+   light (what stands dark against the blue, what colour is left), the water reviewer decides. One round of changes,
+   then each reviewer looks at its own points once more.
 8. **Words.** Each stop says what happened there, with its source. The page says which parts are our arrangement and
    which liberties the picture takes: brighter, clearer, more animals in one frame than at one time.
 9. **The record**: both reviews and what was changed, beside the review of facts.
@@ -59,7 +61,9 @@ full text tell the same story.
 
 - [ ] Moment, place, depths and hour have sources, or are said to be chosen
 - [ ] Both briefs exist, and what the scene does otherwise is explained
-- [ ] Nothing hangs free: every coral, rock, foot and rope touches what holds it
+- [ ] Nothing hangs free: every coral, rock, foot and rope touches what holds it, and no animal is inside rock or floor
+- [ ] Every animal and thing the words name can be seen from the stop that names it
+- [ ] Dragging and zooming never end under the ground, inside a wall or in the dark
 - [ ] Red, green and blue fade each at their own rate, along the whole path of the light
 - [ ] Light on the sand, shafts and shadows fit hour and depth
 - [ ] Every living thing has a name, two sources for place and depth, a size and a reason to be there
