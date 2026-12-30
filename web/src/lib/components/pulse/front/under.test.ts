@@ -234,7 +234,7 @@ describe('the tab and its page', () => {
 	it('has its words for a reader who does not see the drawing, and its source', () => {
 		expect(body).toContain('furthest from its usual in each month');
 		expect(body).toContain('Depths are hugely exaggerated');
-		expect(body).toContain('New Guinea');
+		expect(body).toContain('Indonesia');
 		expect(body).toContain('1971 to 1980');
 		expect(body).toContain('https://www.pmel.noaa.gov/elnino/what-is-el-nino');
 	});
