@@ -6,6 +6,11 @@ export const slow = {
 	line: 'The sea cut open from the surface to the floor, and four changes too slow to see in a day.',
 	failed: 'The data could not be loaded.',
 	loading: 'Loading.',
+	retry: 'Try again',
+	rows: { cut: 'Cut', colour: 'Colour', depth: 'Depth' },
+	against: (month: string) => `${month} against usual`,
+	touch: 'Touch or point at the picture to read the water at a place.',
+	late: (month: string) => `The newest month is late: it ends with ${month}.`,
 	cuts: {
 		name: 'Where the sea is cut',
 		world: 'Around the world',
@@ -190,16 +195,17 @@ export const slow = {
 	position: (lat: number, lon: number) =>
 		`${Math.abs(lat).toFixed(0)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(0)}° ${lon >= 0 ? 'E' : 'W'}`,
 	strip: {
-		sea: (year: number) => `higher than in ${year}, on average over the ocean`,
+		sea: (year: number, to: string) =>
+			`higher than in ${year}, on average over the ocean, to ${to}`,
 		acid: (from: number, to: number, first: string, last: string) =>
 			`pH off Hawaii, ${from} to ${to}, from ${first} to ${last}: the water grows more acid`,
 		oxygenValue: 'about 2%',
-		oxygen: 'of the ocean’s oxygen lost since 1960'
+		oxygen: 'of the ocean’s oxygen lost since 1960, counted to 2010'
 	},
 	currents: {
 		title: 'Four slow changes',
 		lead: 'None of them can be felt on a day at the sea. Over a lifetime they change where animals can live, how high a storm reaches, and how hard it is to build a shell.',
-		hint: 'Touch or point at a chart to read a moment in all four; the arrow keys do the same.',
+		hint: 'Hold and slide on a chart to read a moment in all four; the arrow keys do the same.',
 		times: 'Which years the charts show',
 		ranges: { all: 'All', '1993': 'Since 1993', '20': '20 years', '10': '10 years' },
 		open: 'Look closer',
@@ -210,6 +216,7 @@ export const slow = {
 		later: 'no value yet',
 		between: 'no values between the two ends',
 		noneHere: 'no value in these years',
+		window: (from: number, to: number) => `${from} to ${to}`,
 		since: (change: string, when: string) => `${change} since ${when}`,
 		heat: 'Heat',
 		heatIn: (year: number) => `in the upper 700 m, above where it stood in ${year}`,
@@ -244,7 +251,7 @@ export const slow = {
 		acidValue: 'pH, the average of the year’s voyages',
 		label: (name: string) => `${name}: arrow keys read one moment after another`,
 		figures: {
-			title: (name: string) => `${name} in these years`,
+			title: (name: string, from: number, to: number) => `${name}, ${from} to ${to}`,
 			start: 'At the start',
 			now: 'At the end',
 			change: 'Change',

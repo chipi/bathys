@@ -40,8 +40,12 @@ area stands on zero: the first year's heat, and the first year's level. -->
 		acid,
 		articles = {},
 		details = {},
-		onopen = () => {}
+		onopen = () => {},
+		range = $bindable('all'),
+		open = $bindable(null)
 	}: {
+		range?: RangeName;
+		open?: 'heat' | 'sea' | 'acid' | 'oxygen' | null;
 		heat: HeatData | null;
 		sea: SeaData | null;
 		acid: AcidData | null;
@@ -53,8 +57,6 @@ area stands on zero: the first year's heat, and the first year's level. -->
 	} = $props();
 
 	const c = words.currents;
-	let range = $state<RangeName>('all');
-	let open = $state<Key | null>(null);
 	// The moment being read in all four, or null for the newest values.
 	let at = $state<number | null>(null);
 
@@ -226,6 +228,21 @@ area stands on zero: the first year's heat, and the first year's level. -->
 		}
 		return out;
 	});
+	// With fewer years chosen, each says what changed in them, and which they are.
+	function rest(row: (typeof rows)[number]): [string, string] {
+		const { key } = row;
+		if (range === 'all' || key === 'oxygen' || row.shown.length < 2) return resting[key];
+		const points = key === 'acid' ? row.shown : within(row.points, span);
+		if (points.length < 2) return resting[key];
+		const [from, to] = [points[0], points.at(-1)!];
+		const years = c.window(Math.floor(from[0]), Math.floor(to[0]));
+		if (key === 'acid') {
+			const line = fit(points);
+			return [c.ph(line.at(from[0]).toFixed(2), line.at(to[0]).toFixed(2)), years];
+		}
+		return [change(key, to[1] - from[1]), years];
+	}
+
 	const about = (key: Key): string =>
 		key === 'heat'
 			? c.heatIn(heat!['upper-700'][0][0])
@@ -281,10 +298,22 @@ area stands on zero: the first year's heat, and the first year's level. -->
 		return out;
 	}
 
+	// A chart that is already open when the page comes back asks for its finer record too.
+	$effect(() => {
+		if ((open === 'heat' || open === 'sea') && !details[open]) onopen(open);
+	});
+
+	function escape(event: KeyboardEvent, key: Key) {
+		if (event.key !== 'Escape' || open !== key) return;
+		const row = event.currentTarget as HTMLElement;
+		open = null;
+		at = null;
+		row.querySelector<HTMLButtonElement>('.open')?.focus();
+	}
+
 	function toggle(key: Key) {
 		open = open === key ? null : key;
 		at = null;
-		if (open === 'heat' || open === 'sea') onopen(open);
 	}
 	function choose(name: RangeName) {
 		range = name;
@@ -362,15 +391,17 @@ area stands on zero: the first year's heat, and the first year's level. -->
 	</div>
 
 	{#each rows as row (row.key)}
-		<article class={['row', { folded: open && !row.big }]}>
+		<!-- Escape closes what is open here. -->
+		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+		<article class={['row', { folded: open && !row.big }]} onkeydown={(e) => escape(e, row.key)}>
 			<header>
 				<div>
 					<h3>{c[row.key]}</h3>
 					<p>{about(row.key)}</p>
 				</div>
 				<div class="value">
-					<p class="big">{at === null ? resting[row.key][0] : row.value}</p>
-					<p>{at === null ? resting[row.key][1] : row.under}</p>
+					<p class="big">{at === null ? rest(row)[0] : row.value}</p>
+					<p>{at === null ? rest(row)[1] : row.under}</p>
 				</div>
 				<button
 					type="button"
@@ -390,7 +421,7 @@ area stands on zero: the first year's heat, and the first year's level. -->
 						domain={row.domain}
 						height={row.big ? 320 : 104}
 						label={c.label(c[row.key])}
-						valuetext={at === null ? resting[row.key].join('. ') : `${row.value}. ${row.under}`}
+						valuetext={at === null ? rest(row).join('. ') : `${row.value}. ${row.under}`}
 						{at}
 						read={row.read}
 						zero={row.zero}
@@ -420,7 +451,13 @@ area stands on zero: the first year's heat, and the first year's level. -->
 						<p>{c.detail[row.key]}</p>
 					{/if}
 					{#if figures(row).length}
-						<h4>{c.figures.title(c[row.key])}</h4>
+						<h4>
+							{c.figures.title(
+								c[row.key],
+								Math.floor(row.shown[0][0]),
+								Math.floor(row.shown.at(-1)![0])
+							)}
+						</h4>
 						<dl>
 							{#each figures(row) as [name, value] (name)}
 								<div>

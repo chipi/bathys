@@ -9,7 +9,8 @@
 		colour,
 		line,
 		probe,
-		ondraw
+		ondraw,
+		oncancel
 	}: {
 		relief: { height: Uint8Array; rows: number; cols: number } | null;
 		colour: ((lat: number, lon: number) => [number, number, number] | null) | null;
@@ -17,6 +18,7 @@
 		probe: Point | null;
 		// `done` is false while the pointer is down.
 		ondraw: (line: Point[], done: boolean, moved?: Cut['moved']) => void;
+		oncancel: () => void;
 	} = $props();
 
 	const W = 880;
@@ -56,36 +58,57 @@
 
 	let drag: number | null = null;
 	let drawn: Point[] = [];
-	let start = { x: 0, y: 0 };
+	// A press that is not yet a line: a tap draws nothing, and a finger moving up or down scrolls
+	// the page.
+	let pressed: { x: number; y: number; at: Point; touch: boolean } | null = null;
+	function begin(event: PointerEvent, end: number, line: Point[]) {
+		drag = end;
+		drawn = line;
+		frame!.setPointerCapture(event.pointerId);
+	}
 	function down(event: PointerEvent) {
 		const handle = (event.target as Element).closest<SVGGElement>('[data-end]');
-		event.preventDefault();
-		frame!.setPointerCapture(event.pointerId);
-		const at = geo(event);
-		start = { x: event.clientX, y: event.clientY };
 		if (handle) {
-			drag = Number(handle.dataset.end);
-			drawn = [ends[0], ends[1]];
+			event.preventDefault();
+			begin(event, Number(handle.dataset.end), [ends[0], ends[1]]);
 		} else {
-			drag = 1;
-			drawn = [at, at];
+			const touch = event.pointerType === 'touch';
+			pressed = { x: event.clientX, y: event.clientY, at: geo(event), touch };
 		}
 	}
 	function move(event: PointerEvent) {
+		if (pressed) {
+			const dx = Math.abs(event.clientX - pressed.x);
+			const dy = Math.abs(event.clientY - pressed.y);
+			if (Math.hypot(dx, dy) < 8) return;
+			if (!pressed.touch || dx > dy) begin(event, 1, [pressed.at, pressed.at]);
+			pressed = null;
+		}
 		if (drag === null) return;
 		drawn[drag] = geo(event);
 		if (walk(drawn, 2).km > 100) ondraw([drawn[0], drawn[1]], false);
 	}
-	function up(event: PointerEvent) {
+	function up() {
+		pressed = null;
 		if (drag === null) return;
 		drag = null;
-		// A tap, not a line: a cut from north to south through the place.
-		if (Math.hypot(event.clientX - start.x, event.clientY - start.y) < 6) {
-			const [lat, lon] = geo(event);
-			drawn = [bound([lat + 25, lon]), bound([lat - 25, lon])];
-		}
-		ondraw([drawn[0], drawn[1]], true);
+		if (walk(drawn, 2).km > 100) ondraw([drawn[0], drawn[1]], true);
+		else oncancel();
 	}
+	function cancel() {
+		pressed = null;
+		drag = null;
+		oncancel();
+	}
+	// A finger on an end moves that end and not the page: this has to be said before the browser
+	// starts to scroll.
+	const held = (node: HTMLElement) => {
+		const stop = (event: TouchEvent) => {
+			if ((event.target as Element).closest('[data-end]')) event.preventDefault();
+		};
+		node.addEventListener('touchstart', stop, { passive: false });
+		return () => node.removeEventListener('touchstart', stop);
+	};
 	function key(event: KeyboardEvent, end: number) {
 		const step = event.shiftKey ? 10 : 2;
 		const by = {
@@ -111,7 +134,8 @@
 	onpointerdown={down}
 	onpointermove={move}
 	onpointerup={up}
-	onpointercancel={up}
+	onpointercancel={cancel}
+	{@attach held}
 >
 	<canvas bind:this={canvas} width="440" height="178" aria-hidden="true"></canvas>
 	<svg viewBox="0 0 {W} {H}">
@@ -146,7 +170,7 @@
 		aspect-ratio: 360 / 146;
 		background: #0b2a44;
 		cursor: crosshair;
-		touch-action: none;
+		touch-action: pan-y;
 		user-select: none;
 	}
 	canvas,

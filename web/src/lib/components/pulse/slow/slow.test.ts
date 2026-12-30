@@ -11,7 +11,7 @@ import {
 	walk,
 	type Point
 } from './slow.ts';
-import { cutSentence, monthHeadline, nearest, type Found } from './words.ts';
+import { cutSentence, isLate, monthHeadline, nearest, type Found } from './words.ts';
 import { slow as words } from '#lib/strings/pulse-slow.ts';
 
 const LINES = {
@@ -359,5 +359,15 @@ describe('what the view does not hold', () => {
 
 		expect(said).toContain('Under 10 km through the sea');
 		expect(said).not.toContain('0 miles');
+	});
+});
+
+describe('a newest month that is late', () => {
+	it('is not, around the turn of the year, while the next is not due', () => {
+		for (const day of [1, 2, 31]) {
+			expect(isLate(2026, 11, Date.UTC(2027, 0, day))).toBe(day > 26);
+		}
+		expect(isLate(2026, 11, Date.UTC(2026, 11, 30))).toBe(false);
+		expect(isLate(2026, 12, Date.UTC(2027, 0, 31))).toBe(false);
 	});
 });

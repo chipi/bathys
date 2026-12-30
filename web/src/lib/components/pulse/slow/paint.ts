@@ -131,6 +131,7 @@ export interface Sea {
 	water: { values: Float32Array; scale: Scale } | null;
 	measuredFrom: number;
 	points: Point[];
+	layer?: LayerName;
 }
 
 function levelsAt(levels: number[], depth: number): [number, number] {
@@ -138,6 +139,15 @@ function levelsAt(levels: number[], depth: number): [number, number] {
 	while (k < levels.length - 2 && depth > levels[k + 1]) k++;
 	return [k, Math.min(1, Math.max(0, (depth - levels[k]) / (levels[k + 1] - levels[k])))];
 }
+
+/** What a sea can hold: a value outside it is a fault and is never said. */
+export const POSSIBLE: Record<LayerName, [number, number]> = {
+	oxygen: [0, 600],
+	temperature: [-3, 40],
+	salt: [0, 45],
+	change: [-10, 10],
+	month: [-20, 20]
+};
 
 /** The value at a column and a depth, and how much of it is to be believed. */
 export function reading(
@@ -153,9 +163,16 @@ export function reading(
 		: 1;
 	// Below the deepest level held there is nothing: no value is carried down.
 	const below = depth > sea.levels.at(-1)!;
+	const value = sea.scale.off + byte * sea.scale.step;
+	const [least, most] = sea.layer ? POSSIBLE[sea.layer] : [-Infinity, Infinity];
 	return {
-		value: sea.scale.off + byte * sea.scale.step,
-		shown: below ? 0 : sea.measured ? shown(share, sea.measuredFrom) : 1,
+		value,
+		shown:
+			below || value < least || value > most
+				? 0
+				: sea.measured
+					? shown(share, sea.measuredFrom)
+					: 1,
 		...(sea.water && {
 			temperature:
 				sea.water.scale.off +

@@ -108,6 +108,7 @@
 		font-size: 0.84rem;
 	}
 	i {
+		border: 1px solid rgb(255 255 255 / 0.55);
 		display: inline-block;
 		inline-size: 11px;
 		block-size: 11px;

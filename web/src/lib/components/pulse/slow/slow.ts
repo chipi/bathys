@@ -10,13 +10,19 @@ export const CUTS: CutName[] = ['world', 'atlantic', 'pacific', 'indian', 'equat
 /** Latitude and longitude. */
 export type Point = [number, number];
 
-/** What is drawn from: a colour's layer, the sea floor, and the line they were fetched for.
+/** The line a reader's own cut starts from: across open sea, from off Japan to off California. */
+export const OPEN_SEA: Point[] = [
+	[35, 145],
+	[35, -130]
+];
+
+/** What is drawn from: a colour's layer, the sea floor, and the cut they were fetched for.
  * `full` says that both hold the whole globe, so that any other line may be read from them. */
 export interface Loaded {
 	layer: LayerName;
 	arrays: Arrays;
 	floor: Uint8Array;
-	line: Point[];
+	cut: Cut;
 	full: boolean;
 }
 

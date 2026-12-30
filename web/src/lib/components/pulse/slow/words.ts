@@ -111,3 +111,10 @@ export function monthHeadline(found: Found | null, month: string): string {
 	if (below(found?.low) && found!.low!.value <= -3) return h.cooler(month);
 	return h.plain(month);
 }
+
+/** Whether a newer month should be out: one appears about ten days after its end, and a fortnight
+ * and more past that it is late. */
+export function isLate(year: number, month: number, now: number): boolean {
+	// The month after the newest one held ends with the first day of the one after it.
+	return now > Date.UTC(year, month + 1, 26);
+}

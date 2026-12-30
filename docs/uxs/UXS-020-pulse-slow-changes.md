@@ -102,9 +102,19 @@ The chart that is read (`LineChart`) and the sums of a series (`series.ts`) are 
 | Active | A line being drawn follows the pointer, the cut painted at half its fineness |
 | Focus | An amber outline on words and on the cut; an amber ring on an end of the line |
 | Disabled | None: a colour with no data is not named |
-| Loading | "Loading." in the empty cut |
+| Loading | "Loading." on the picture until what is drawn is what was chosen; every word, key and mark speaks of what is drawn |
 | Empty | A record that is not shown leaves no row and no figure |
-| Error | "The data could not be loaded." in the cut |
+| Error | "The data could not be loaded." with "Try again"; what was drawn stands, with its own words |
+
+## Touch and return
+
+- A finger moving up or down over the map scrolls the page; a line is drawn by a sideways movement or by an end. A
+  tap draws nothing.
+- The last line a reader drew is what "Your own cut" brings back; before one it crosses the open North Pacific.
+- The rows of choices are named Cut, Colour and Depth. Below 900px they stand directly under a lower picture.
+- The open chart, the years chosen and the reader's line are there again on the way back from another page.
+- Escape puts a reading away, and a second closes the opened chart.
+- A newest month that is past its time says so.
 
 ## Accessibility
 

@@ -71,7 +71,11 @@ whoever holds it draws the same upright line through every chart of the same yea
 	const lift = (event: PointerEvent) => event.pointerType !== 'mouse' && onread(null);
 
 	function key(event: KeyboardEvent) {
-		if (event.key === 'Escape') return onread(null);
+		if (event.key === 'Escape') {
+			// The first press puts the reading away; only the next one is anyone else's.
+			if (at !== null) event.stopPropagation();
+			return onread(null);
+		}
 		const to = keyTime(points, at ?? points.at(-1)?.[0] ?? span[1], event.key);
 		if (to === null) return;
 		event.preventDefault();
@@ -134,8 +138,9 @@ whoever holds it draws the same upright line through every chart of the same yea
 		{/if}
 		{#each marks as mark, i (mark.name)}
 			{#if mark.t >= span[0] && mark.t <= span[1]}
-				<path class="mark" d="M{x(mark.t)} 18V{height}" />
-				<text class="number" x={x(mark.t)} y="13" text-anchor="middle">{i + 1}</text>
+				<!-- Every other number stands a line lower, so that two close ones never meet. -->
+				<path class="mark" d="M{x(mark.t)} {18 + (i % 2) * 15}V{height}" />
+				<text class="number" x={x(mark.t)} y={13 + (i % 2) * 15} text-anchor="middle">{i + 1}</text>
 			{/if}
 		{/each}
 		{#each ticks as tick (tick.value)}

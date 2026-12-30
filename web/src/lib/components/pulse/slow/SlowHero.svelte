@@ -2,6 +2,7 @@
 the picture with the deep water's way, its captions and our places, and what chooses the cut, the
 colour and the depth. -->
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import ViewSwitch from '../ViewSwitch.svelte';
 	import { slow as words } from '#lib/strings/pulse-slow.ts';
 	import { month as monthName } from '../front/front.ts';
@@ -20,6 +21,7 @@ colour and the depth. -->
 	import {
 		acrossEquator,
 		between,
+		OPEN_SEA,
 		CUTS,
 		floorAlong,
 		LAYERS,
@@ -40,6 +42,7 @@ colour and the depth. -->
 	} from './slow.ts';
 	import {
 		cutSentence,
+		isLate,
 		depthSaid,
 		monthHeadline,
 		nearest,
@@ -57,7 +60,9 @@ colour and the depth. -->
 		inset,
 		places,
 		failed,
-		onview
+		onview,
+		onretry,
+		own = null
 	}: {
 		data: SlicesData | null;
 		month: MonthData | null;
@@ -67,6 +72,9 @@ colour and the depth. -->
 		places: Placed[];
 		failed: boolean;
 		onview: (view: View, keep?: boolean) => void;
+		onretry: () => void;
+		// The line a reader drew last.
+		own?: Point[] | null;
 	} = $props();
 
 	let wide = $state(0);
@@ -76,7 +84,24 @@ colour and the depth. -->
 	let at = $state<{ x: number; y: number } | null>(null);
 
 	// A line under the pointer is drawn only once the whole globe is here to read it from.
-	const line = $derived((loaded?.full ? draft : null) ?? loaded?.line ?? view.cut.line);
+	// What is drawn: the cut and colour that are here, never what was only pressed. A line under the
+	// pointer is drawn once the whole globe is here to read it from.
+	const shown = $derived.by((): View => {
+		if (!loaded) return view;
+		const cut = draft && loaded.full ? { name: 'own' as const, line: draft } : loaded.cut;
+		return { cut, layer: loaded.layer, upper: view.upper };
+	});
+	const line = $derived(shown.cut.line);
+	const pending = $derived(
+		!loaded ||
+			(!draft &&
+				(loaded.layer !== view.layer ||
+					JSON.stringify(loaded.cut.line) !== JSON.stringify(view.cut.line)))
+	);
+	let now = $state(0);
+	onMount(() => {
+		now = Date.now();
+	});
 	const width = $derived(Math.round(Math.min(1440, wide || 1440) * (draft ? 0.5 : 1)));
 	const height = $derived(Math.round((tall || 550) * (draft ? 0.5 : 1)));
 	// The newest month is always named with its year: in January it is the year before's.
@@ -93,7 +118,7 @@ colour and the depth. -->
 		const measured = grid.arrays.measured;
 		// The newest month along the Equator is the mean across it.
 		const read =
-			layer === 'month' && view.cut.name === 'equator'
+			layer === 'month' && shown.cut.name === 'equator'
 				? (bytes: Uint8Array) =>
 						acrossEquator(bytes, levels.length, walked.points, month!.equator['half-width'])
 				: (bytes: Uint8Array) => section(bytes, levels.length, walked.points);
@@ -125,7 +150,7 @@ colour and the depth. -->
 	});
 
 	const deepest = $derived(sea ? sea.floor.reduce((a, b) => Math.max(a, b), 0) : 0);
-	const bottom = $derived(view.upper ? 500 : Math.max(6000, deepest * 1.05));
+	const bottom = $derived(shown.upper ? 500 : Math.max(6000, deepest * 1.05));
 	// The fixed cut along the Equator says what "Under the surface" says of the same month.
 	const fixed = (sea: Sea): [Extreme & { x: number }, Extreme & { x: number }] => {
 		const point = ({ lon, depth, value, temperature }: EquatorPoint) => {
@@ -140,7 +165,7 @@ colour and the depth. -->
 	const found = $derived.by((): (Found & { lowX: number; highX: number }) | null => {
 		if (!sea || draft) return null;
 		const [low, high] =
-			sea.layer === 'month' && view.cut.name === 'equator' ? fixed(sea) : extremes(sea, bottom);
+			sea.layer === 'month' && shown.cut.name === 'equator' ? fixed(sea) : extremes(sea, bottom);
 		return {
 			km: sea.km,
 			deepest,
@@ -166,7 +191,7 @@ colour and the depth. -->
 	const H = $derived(tall || 550);
 	const y = (depth: number) => yOf(depth, bottom, H);
 	const depths = $derived(
-		view.upper
+		shown.upper
 			? [50, 100, 200, 300, 400]
 			: bottom > 7000
 				? [1000, 2000, 4000, 6000, 8000, 10000]
@@ -188,9 +213,9 @@ colour and the depth. -->
 		const names: { x: number; name: string }[] = [];
 		const first = crossing(1, (p) => p[0]);
 		// A line along the Equator crosses it nowhere in particular.
-		if (first > 0 && view.cut.name !== 'equator')
+		if (first > 0 && shown.cut.name !== 'equator')
 			out.push({ x: atShare(first), name: words.marks.equator });
-		if (view.cut.name === 'world') {
+		if (shown.cut.name === 'world') {
 			const africa = crossing(1, (p) => p[1] - 20);
 			const australia = crossing(africa + 1, (p) => p[1] - 135);
 			const turn = crossing(australia + 1, (p) => p[1] + 140);
@@ -224,7 +249,7 @@ colour and the depth. -->
 		[0.953, 2050]
 	];
 	const way = $derived(
-		view.cut.name === 'world' && !view.upper && sea?.layer === 'oxygen'
+		shown.cut.name === 'world' && !shown.upper && sea?.layer === 'oxygen'
 			? WAY.map(([x, d]) => [x * W, y(d)])
 			: []
 	);
@@ -248,7 +273,7 @@ colour and the depth. -->
 
 	// Each caption: its dot (share of the width, depth) and where its words stand.
 	const captions = $derived.by(() => {
-		if (!data || view.upper || view.layer !== 'oxygen') return [];
+		if (!data || shown.upper || shown.layer !== 'oxygen') return [];
 		const c = words.captions;
 		const left = nearest(data.deep.alaska / data.deep.greenland, words.fractions);
 		const all: Partial<
@@ -272,7 +297,7 @@ colour and the depth. -->
 				[0.694, 3000, 0.569, 1700, c.fromSouth]
 			]
 		};
-		return (all[view.cut.name] ?? []).map(([x, depth, tx, down, [title, sub]]) => ({
+		return (all[shown.cut.name] ?? []).map(([x, depth, tx, down, [title, sub]]) => ({
 			x: x * W,
 			y: y(depth),
 			tx: Math.min(tx * W, W - 300),
@@ -284,7 +309,7 @@ colour and the depth. -->
 
 	const along = $derived(draft ? { put: [], near: 0 } : placesAlong(places, points, W));
 
-	const palette = $derived(PALETTES[view.layer]);
+	const palette = $derived(PALETTES[shown.layer]);
 	const legend = $derived.by(() => {
 		const chip = (value: number, label: string) => ({
 			colour: `rgb(${colourOf(palette, value).map(Math.round).join(' ')})`,
@@ -302,36 +327,37 @@ colour and the depth. -->
 						}
 					]
 				: [];
-		if (view.layer === 'oxygen') {
+		if (shown.layer === 'oxygen') {
 			return [chip(340, l.oxygen[0]), chip(100, l.oxygen[1]), chip(10, l.oxygen[2]), ...below];
 		}
-		if (view.layer === 'temperature') {
+		if (shown.layer === 'temperature') {
 			return [...[0, 10, 20, 30].map((v) => chip(v, l.degrees(v))), ...below];
 		}
-		if (view.layer === 'salt') {
+		if (shown.layer === 'salt') {
 			return [...[33.5, 35, 36.4, 39].map((v) => chip(v, l.salt(v))), ...below];
 		}
-		const [cold, warm, more] = view.layer === 'change' ? [1, 1, 2.2] : [4, 4, 8];
+		const [cold, warm, more] = shown.layer === 'change' ? [1, 1, 2.2] : [4, 4, 8];
 		const unmeasured = { colour: `rgb(${UNMEASURED.join(' ')})`, label: l.unmeasured };
 		return [
 			chip(-cold, l.cooler(cold)),
-			chip(0, view.layer === 'change' ? l.unchanged : l.usual),
+			chip(0, shown.layer === 'change' ? l.unchanged : l.usual),
 			chip(warm, l.warmer(warm)),
 			chip(more, l.warmer(more)),
 			unmeasured
 		];
 	});
 
-	const layerName = (layer: LayerName) => (layer === 'month' ? monthLong : words.layers[layer]);
+	const layerName = (layer: LayerName) =>
+		layer === 'month' ? words.against(monthLong) : words.layers[layer];
 	const colourSaid = $derived(
-		view.layer === 'month'
+		shown.layer === 'month'
 			? month
 				? words.says.month(monthLong, monthSaid, ...month.usual)
 				: ''
-			: words.says[view.layer]
+			: words.says[shown.layer]
 	);
 	const sentence = $derived(
-		found ? cutSentence(view.layer, found, view.upper, { name: monthSaid, long: monthLong }) : ''
+		found ? cutSentence(shown.layer, found, shown.upper, { name: monthSaid, long: monthLong }) : ''
 	);
 
 	// The mark at the cut's extreme: the least oxygen, or the warmest against what it is set by.
@@ -440,7 +466,7 @@ colour and the depth. -->
 
 	function choose(name: CutName | 'own') {
 		if (!data) return;
-		const line = name === 'own' ? [view.cut.line[0], view.cut.line.at(-1)!] : data.lines[name];
+		const line = name === 'own' ? (own ?? OPEN_SEA) : data.lines[name];
 		onview({ ...view, cut: { name, line } });
 	}
 	function drawn(next: Point[], done: boolean, moved?: Cut['moved']) {
@@ -454,9 +480,9 @@ colour and the depth. -->
 		onview({ ...view, cut: { name: 'own', line: next, moved } });
 	}
 	const ends = $derived(
-		view.cut.name === 'own'
+		shown.cut.name === 'own'
 			? [whereSaid(line[0]), whereSaid(line.at(-1)!)]
-			: words.ends[view.cut.name]
+			: words.ends[shown.cut.name]
 	);
 </script>
 
@@ -465,11 +491,18 @@ colour and the depth. -->
 		<div class="say">
 			<ViewSwitch current="slow" />
 			<h1 id="ps-head">
-				{view.layer === 'month' && month ? monthHeadline(found, monthLong) : words.headline}
+				{shown.layer === 'month' && month ? monthHeadline(found, monthLong) : words.headline}
 			</h1>
 		</div>
 		<div class="inset">
-			<SlowMapDraw {relief} colour={mapColour} {line} probe={probe?.point ?? null} ondraw={drawn} />
+			<SlowMapDraw
+				{relief}
+				colour={mapColour}
+				line={draft ?? view.cut.line}
+				probe={probe?.point ?? null}
+				ondraw={drawn}
+				oncancel={() => (draft = null)}
+			/>
 			<p class="how">{words.map.how}</p>
 		</div>
 	</div>
@@ -483,7 +516,7 @@ colour and the depth. -->
 			role="application"
 			aria-describedby="ps-about"
 			tabindex="0"
-			aria-label={words.picture.alt(words.cuts[view.cut.name], layerName(view.layer))}
+			aria-label={words.picture.alt(words.cuts[shown.cut.name], layerName(shown.layer))}
 			onpointermove={point}
 			onpointerdown={point}
 			onpointerleave={() => (at = null)}
@@ -558,9 +591,78 @@ colour and the depth. -->
 			</div>
 		{/if}
 		<p class="vh" aria-live="polite">{at && probe ? `${probe.title}. ${probe.detail}` : ''}</p>
-		{#if !sea}<p class="wait" role="status">{failed ? words.failed : words.loading}</p>{/if}
+		<div class="wait" role="status">
+			{#if failed}
+				<p>{words.failed}</p>
+				<button type="button" onclick={onretry}>{words.retry}</button>
+			{:else if pending}
+				<p>{words.loading}</p>
+			{/if}
+		</div>
 	</div>
 
+	<div class="choices">
+		<div class="bar">
+			<span class="row-name" aria-hidden="true">{words.rows.cut}</span>
+			<nav aria-label={words.cuts.name}>
+				{#each [...CUTS, 'own'] as const as name (name)}
+					<button type="button" aria-pressed={view.cut.name === name} onclick={() => choose(name)}
+						>{words.cuts[name]}</button
+					>
+				{/each}
+			</nav>
+			<p>
+				{shown.upper ? words.openingUpper : words.opening}
+				{shown.layer === 'month' && shown.cut.name === 'equator' ? words.equatorMean : ''}
+				{colourSaid}
+				{way.length ? words.path : ''}
+				{words.touch}
+				{shown.layer === 'change' || shown.layer === 'month' || !data
+					? ''
+					: words.averages(...data.years[shown.layer])}
+				{along.near > along.put.length ? words.placesShown(along.put.length, along.near) : ''}
+			</p>
+		</div>
+		<div class="bar second">
+			<span class="row-name" aria-hidden="true">{words.rows.colour}</span>
+			<nav aria-label={words.layers.name}>
+				{#each LAYERS as layer (layer)}
+					{#if layer !== 'month' || month}
+						<button
+							type="button"
+							aria-pressed={view.layer === layer}
+							onclick={() => onview({ ...view, layer })}>{layerName(layer)}</button
+						>
+					{/if}
+				{/each}
+			</nav>
+			<span class="row-name depth" aria-hidden="true">{words.rows.depth}</span>
+			<nav aria-label={words.depths.name}>
+				<button
+					type="button"
+					aria-pressed={!view.upper}
+					onclick={() => onview({ ...view, upper: false })}>{words.depths.floor}</button
+				>
+				<button
+					type="button"
+					aria-pressed={view.upper}
+					onclick={() => onview({ ...view, upper: true })}>{words.depths.upper}</button
+				>
+			</nav>
+		</div>
+		<div class="bar third">
+			<p class="sentence" id="ps-about" aria-live="polite">
+				{sentence}
+				{shown.cut.moved ? words.about.moved[shown.cut.moved] : ''}
+				{month && now && isLate(month.year, month.month, now) ? words.late(monthLong) : ''}
+			</p>
+			<ul class="key">
+				{#each legend as item (item.label)}
+					<li><i style:background={item.colour}></i>{item.label}</li>
+				{/each}
+			</ul>
+		</div>
+	</div>
 	{#if captions.length || marks.ticks.length}
 		<ul class="told">
 			{#if marks.ticks.length}
@@ -576,62 +678,6 @@ colour and the depth. -->
 			{#each captions as c (c.title)}<li><b>{c.title}</b> {c.sub}</li>{/each}
 		</ul>
 	{/if}
-
-	<div class="bar">
-		<nav aria-label={words.cuts.name}>
-			{#each [...CUTS, 'own'] as const as name (name)}
-				<button type="button" aria-pressed={view.cut.name === name} onclick={() => choose(name)}
-					>{words.cuts[name]}</button
-				>
-			{/each}
-		</nav>
-		<p>
-			{view.upper ? words.openingUpper : words.opening}
-			{view.layer === 'month' && view.cut.name === 'equator' ? words.equatorMean : ''}
-			{colourSaid}
-			{way.length ? words.path : ''}
-			{view.layer === 'change' || view.layer === 'month' || !data
-				? ''
-				: words.averages(...data.years[view.layer])}
-			{along.near > along.put.length ? words.placesShown(along.put.length, along.near) : ''}
-		</p>
-	</div>
-	<div class="bar second">
-		<nav aria-label={words.layers.name}>
-			{#each LAYERS as layer (layer)}
-				{#if layer !== 'month' || month}
-					<button
-						type="button"
-						aria-pressed={view.layer === layer}
-						onclick={() => onview({ ...view, layer })}>{layerName(layer)}</button
-					>
-				{/if}
-			{/each}
-		</nav>
-		<nav aria-label={words.depths.name}>
-			<button
-				type="button"
-				aria-pressed={!view.upper}
-				onclick={() => onview({ ...view, upper: false })}>{words.depths.floor}</button
-			>
-			<button
-				type="button"
-				aria-pressed={view.upper}
-				onclick={() => onview({ ...view, upper: true })}>{words.depths.upper}</button
-			>
-		</nav>
-	</div>
-	<div class="bar third">
-		<p class="sentence" id="ps-about" aria-live="polite">
-			{sentence}
-			{view.cut.moved ? words.about.moved[view.cut.moved] : ''}
-		</p>
-		<ul class="key">
-			{#each legend as item (item.label)}
-				<li><i style:background={item.colour}></i>{item.label}</li>
-			{/each}
-		</ul>
-	</div>
 </section>
 
 <style>
@@ -662,7 +708,7 @@ colour and the depth. -->
 		padding-block-start: 22px;
 	}
 	.how {
-		margin: 6px 0 12px;
+		margin: 6px 0 2rem;
 		padding: 5px 9px;
 		border-radius: 6px;
 		background: rgb(6 38 70 / 0.86);
@@ -762,6 +808,13 @@ colour and the depth. -->
 	.place:focus-visible text {
 		text-decoration: underline;
 	}
+	/* The reading's marks take no click from a place's name under them. */
+	.cross,
+	.dot,
+	.ring,
+	.mark {
+		pointer-events: none;
+	}
 	.cross {
 		stroke: rgb(255 255 255 / 0.5);
 	}
@@ -803,10 +856,30 @@ colour and the depth. -->
 	}
 	.wait {
 		position: absolute;
-		inset-block-start: 45%;
+		inset-block-start: 40%;
 		inset-inline: 0;
-		margin: 0;
+		display: grid;
+		justify-items: center;
 		text-align: center;
+		pointer-events: none;
+	}
+	.wait p,
+	.wait button {
+		margin: 0;
+		padding: 4px 14px;
+		background: rgb(6 38 70 / 0.86);
+		color: #fff;
+		pointer-events: auto;
+	}
+	.choices {
+		display: flex;
+		flex-direction: column;
+		background: #071d35;
+	}
+	.row-name {
+		min-inline-size: 4.5em;
+		color: #8fb0c6;
+		font-size: 0.8rem;
 	}
 	.told {
 		display: none;
@@ -815,7 +888,7 @@ colour and the depth. -->
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: flex-start;
 		gap: 8px 40px;
 		padding: 10px var(--pf-edge);
 		background: #071d35;
@@ -874,6 +947,7 @@ colour and the depth. -->
 		font-size: 0.85rem;
 	}
 	.key i {
+		border: 1px solid rgb(255 255 255 / 0.55);
 		display: inline-block;
 		inline-size: 11px;
 		block-size: 11px;
@@ -897,7 +971,44 @@ colour and the depth. -->
 			margin-block-end: 24px;
 		}
 		.cut {
-			block-size: 420px;
+			block-size: 340px;
+		}
+		/* The three rows of choices stand together under the picture, so that it stays in view while
+		   a reader chooses; what is said of it follows. */
+		.bar {
+			display: contents;
+		}
+		.row-name,
+		.choices nav,
+		.choices p,
+		.key {
+			margin-inline: var(--pf-edge);
+		}
+		.row-name {
+			order: 1;
+			margin-block-start: 4px;
+		}
+		.bar:first-child .row-name,
+		.bar:first-child nav {
+			order: 1;
+		}
+		.second .row-name,
+		.second nav {
+			order: 2;
+		}
+		.second .depth,
+		.second nav:last-of-type {
+			order: 3;
+		}
+		.sentence {
+			order: 4;
+		}
+		.key {
+			order: 5;
+		}
+		.bar:first-child p {
+			order: 6;
+			padding-block: 8px 12px;
 		}
 		/* The picture is too narrow for captions on it: they are told under it. */
 		.captions,

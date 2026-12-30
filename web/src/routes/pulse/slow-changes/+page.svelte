@@ -2,6 +2,10 @@
 	import { onMount } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
 	import { afterNavigate, goto } from '$app/navigation';
+	import type { Snapshot } from './$types';
+	import { keptPlace } from '#lib/components/pulse/keep.svelte.ts';
+	import { newest } from '#lib/components/pulse/slow/loader.ts';
+	import type { RangeName } from '#lib/components/pulse/chart/series.ts';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import SlowBreathe from '#lib/components/pulse/slow/SlowBreathe.svelte';
 	import SlowCurrents from '#lib/components/pulse/slow/SlowCurrents.svelte';
@@ -28,7 +32,7 @@
 		type View
 	} from '#lib/components/pulse/slow/slow.ts';
 	import { month as monthName } from '#lib/components/pulse/front/front.ts';
-	import { productBundle, productLayer } from '#lib/api.ts';
+	import { productBundle, productLayer, type EvidenceRecord } from '#lib/api.ts';
 	import { shell } from '#lib/strings/index.ts';
 	import { slow as words } from '#lib/strings/pulse-slow.ts';
 
@@ -54,12 +58,25 @@
 	let relief = $state.raw<Arrays | null>(null);
 	let failed = $state(false);
 	// Each record's citation, as its evidence gives it.
-	let cited = $state.raw<Record<string, string>>({});
-	const cite = (answer: { data: { id: string }; evidence: { credit_text: string }[] }) =>
-		(cited = { ...cited, [answer.data.id]: answer.evidence[0].credit_text });
+	let cited = $state.raw<Record<string, { text: string; href: string }>>({});
+	const cite = (answer: { data: { id: string }; evidence: EvidenceRecord[] }) => {
+		const { credit_text: text, dataset_doi: doi, source_url } = answer.evidence[0];
+		const href = doi ? `https://doi.org/${doi}` : source_url;
+		cited = { ...cited, [answer.data.id]: { text, href } };
+	};
 	let details = $state.raw<{ heat?: HeatDetail | false; sea?: SeaDetail | false }>({});
 	const revisions: Record<string, string> = {};
-	let asked = 0;
+	const run = newest();
+	let range = $state<RangeName>('all');
+	let open = $state<'heat' | 'sea' | 'acid' | 'oxygen' | null>(null);
+	let own = $state.raw<Point[] | null>(null);
+	// Back from an article: the chart that was open, the years, and the reader's own line.
+	const kept = keptPlace(
+		() => ({ range, open, own }),
+		(was) => ({ range, open, own } = was)
+	);
+	export const snapshot: Snapshot = kept.snapshot;
+	$effect(() => void kept.arrive(!!slices));
 	let ready = false;
 
 	const leave = typeof AbortController === 'undefined' ? null : new AbortController();
@@ -78,39 +95,49 @@
 		return got;
 	}
 
-	async function show(next: View) {
-		if (!slices || (next.layer === 'month' && !month)) return;
+	function show(next: View) {
+		if (!slices || (next.layer === 'month' && !month)) return Promise.resolve();
 		// The view the page opens with is read from the cells near its line alone.
 		const opening = next.cut.name === 'world' && next.layer === 'oxygen';
 		const colour = opening ? 'o2-world' : next.layer;
 		const under = next.cut.name === 'own' ? 'floor' : 'floor-lines';
-		const mine = ++asked;
-		const [arrays, floors] = await Promise.all([layer(colour), layer(under)]);
-		// A reader may have chosen again while this was on its way.
-		if (mine !== asked) return;
-		loaded = {
-			layer: next.layer,
-			arrays,
-			floor: floors.floor,
-			line: next.cut.line,
-			full: under === 'floor' && !opening
-		};
 		failed = false;
+		return run(
+			Promise.all([layer(colour), layer(under)]),
+			([arrays, floors]) => {
+				loaded = {
+					layer: next.layer,
+					arrays,
+					floor: floors.floor,
+					cut: next.cut,
+					full: under === 'floor' && !opening
+				};
+			},
+			() => (failed = true)
+		);
 	}
 
 	// `keep` is false while a line is still being drawn: its address is not written yet.
 	function choose(next: View, keep = true) {
 		view = next;
-		show(next).catch(() => (failed = true));
+		if (keep && next.cut.name === 'own') own = next.cut.line;
+		show(next);
 		if (ready && keep) {
 			// The address alone: the page stays, and shows what it already holds.
 			goto(`${location.pathname}${addressOf(next)}`, { shallow: true, replace: true });
 		}
 	}
 
+	let load = async () => {};
+	function retry() {
+		failed = false;
+		if (slices) show(view);
+		else load().catch(() => (failed = true));
+	}
+
 	onMount(() => {
 		const signal = leave!.signal;
-		const load = async () => {
+		load = async () => {
 			const [cut, newest] = await Promise.all([
 				productBundle<SlicesData>('sea-slices', signal),
 				productBundle<MonthData>('sea-this-month', signal).catch(() => null)
@@ -171,7 +198,7 @@
 	afterNavigate(({ type }) => {
 		if (type !== 'enter' && slices) {
 			view = viewOf(location.search, slices.data.lines);
-			show(view).catch(() => (failed = true));
+			show(view);
 		}
 	});
 
@@ -179,7 +206,10 @@
 		const out: { value: string; label: string }[] = [];
 		if (level) {
 			const rise = riseOf(level);
-			out.push({ value: `+${rise.cm.toFixed(1)} cm`, label: words.strip.sea(rise.first) });
+			out.push({
+				value: `+${rise.cm.toFixed(1)} cm`,
+				label: words.strip.sea(rise.first, said(level.to))
+			});
 		}
 		if (acid) {
 			const a = acidOf(acid);
@@ -224,7 +254,9 @@
 		{inset}
 		places={data?.places ?? []}
 		{failed}
+		{own}
 		onview={choose}
+		onretry={retry}
 	/>
 
 	<div class={{ 'ps-wait': !slices && !failed }}>
@@ -238,6 +270,8 @@
 			sea={level}
 			{acid}
 			{details}
+			bind:range
+			bind:open
 			articles={data?.articles ?? {}}
 			onopen={detail}
 		/>
@@ -257,7 +291,9 @@
 			<div class="ps-sources">
 				<p>{words.sources.cited}</p>
 				<ul>
-					{#each Object.entries(cited) as [id, text] (id)}<li>{text}</li>{/each}
+					{#each Object.entries(cited) as [id, { text, href }] (id)}
+						<li>{text} <a {href} rel="external">{href}</a></li>
+					{/each}
 				</ul>
 			</div>
 		{/if}
@@ -266,6 +302,8 @@
 
 <style>
 	main.ps {
+		/* Nothing may scroll the page sideways by a pixel. */
+		overflow-x: clip;
 		--pf-edge: max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter)));
 		max-width: none;
 		padding: 0 0 60px;
@@ -314,6 +352,9 @@
 	.ps-sources p,
 	.ps-sources ul {
 		margin: 0;
+	}
+	.ps-sources a {
+		color: inherit;
 	}
 	.ps-sources ul {
 		padding-inline-start: 1.2em;
