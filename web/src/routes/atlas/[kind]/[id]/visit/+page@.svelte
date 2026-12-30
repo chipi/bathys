@@ -37,7 +37,7 @@
 		<h2 id="stops-heading">{words.stops}</h2>
 		<ol>
 			{#each data.stops as stop (stop.id)}
-				<li>
+				<li id={stop.id}>
 					<h3>{stop.title}</h3>
 					<p>{stop.text}</p>
 					<p class="stamp">

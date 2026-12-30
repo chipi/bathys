@@ -91,6 +91,17 @@ export interface Params {
 	groups?: Element[][];
 	overall?: number[];
 	flat?: { at: Point; normal: Point };
+	// skin
+	rows?: Point[][];
+	ribbons?: number;
+	crease?: number;
+	// The height a sheet's outer side looks away from, for its ribbons.
+	centre?: number;
+	// compound
+	move?: Point;
+	// rail
+	every?: number;
+	bars?: number;
 }
 
 export interface Station {
@@ -145,6 +156,8 @@ export type Shape =
 	| 'limb'
 	| 'compound'
 	| 'loft'
+	| 'skin'
+	| 'rail'
 	| 'plan_loft'
 	| 'plate'
 	| 'tower'

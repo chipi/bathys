@@ -7,8 +7,10 @@ import type { SiteData, SitePart, SiteStop } from '#lib/site/types.ts';
 import type { SceneData, ScenePart } from '../../types.ts';
 import { heldCraft } from '../held.ts';
 import { createMaterials } from '../materials.ts';
-import { animals, bubbles, figures } from './life.ts';
-import { corals, ground as groundOf, reefMesh } from './reef.ts';
+import { finishesOf, piecesOf } from './built-from.ts';
+import { animals } from './fauna.ts';
+import { bubbles, figures } from './life.ts';
+import { corals, ground as groundOf, reefMesh, underwater } from './reef.ts';
 import { shapesOf } from './shapes.ts';
 import { createWater } from './water.ts';
 
@@ -49,14 +51,59 @@ function glowTexture() {
 	return new THREE.CanvasTexture(canvas);
 }
 
+// The open water standing in a hatch or a hangar's floor moves a little.
+function ripple(material: THREE.MeshStandardMaterial, time: { value: number }) {
+	material.customProgramCacheKey = () => 'ripple';
+	material.onBeforeCompile = (shader) => {
+		shader.uniforms.uTime = time;
+		shader.vertexShader = shader.vertexShader
+			.replace('#include <common>', '#include <common>\nvarying vec3 vSkin;')
+			.replace('#include <begin_vertex>', '#include <begin_vertex>\nvSkin = position;');
+		shader.fragmentShader = shader.fragmentShader
+			.replace('#include <common>', '#include <common>\nuniform float uTime;\nvarying vec3 vSkin;')
+			.replace(
+				'#include <normal_fragment_maps>',
+				`#include <normal_fragment_maps>
+        normal = normalize(normal + 0.12 * vec3(sin(vSkin.x * 9.0 + uTime * 1.7), sin(vSkin.z * 11.0 - uTime * 1.3), 0.0));`
+			);
+	};
+}
+
+// Rooms held dry by air: they keep their colours, and their lamps make them warm.
+const DRY = ['house-inside', 'cabin-inside'];
+
+/** A piece of a building as it goes into the scene: its shapes where they stand, and what it goes with. */
+export interface Placed {
+	group: string;
+	layer?: string;
+	finish: string;
+	// The building it is a small fitting of, drawn only from close by.
+	fine?: string;
+	shapes: () => THREE.BufferGeometry[];
+}
+
+const sitePieces = (parts: SitePart[]): Placed[] =>
+	parts.map((part) => ({
+		group: part.group,
+		layer: part.layer,
+		finish: part.finish,
+		shapes: () => shapesOf(part)
+	}));
+
 // Parts gathered into one mesh for each group, lid and finish: few draw calls for a thousand pieces.
-function buildings(data: SiteData, materials: ReturnType<typeof createMaterials>) {
-	const found = new Map<string, { part: SitePart; geometries: THREE.BufferGeometry[] }>();
-	for (const part of data.parts) {
-		const key = `${part.group}|${part.layer ?? ''}|${part.finish}`;
+function buildings(
+	parts: Placed[],
+	glows: Record<string, number>,
+	materials: ReturnType<typeof createMaterials>,
+	wetten: (material: THREE.MeshStandardMaterial) => void,
+	time: { value: number }
+) {
+	const found = new Map<string, { part: Placed; geometries: THREE.BufferGeometry[] }>();
+	for (const part of parts) {
+		const key = `${part.group}|${part.layer ?? ''}|${part.finish}|${part.fine ?? ''}`;
 		const held = found.get(key) ?? { part, geometries: [] };
 		found.set(key, held);
-		for (const source of shapesOf(part)) {
+		for (const source of part.shapes()) {
 			const geometry = source.index ? source.toNonIndexed() : source;
 			for (const name of Object.keys(geometry.attributes)) {
 				if (name !== 'position' && name !== 'normal') geometry.deleteAttribute(name);
@@ -66,17 +113,35 @@ function buildings(data: SiteData, materials: ReturnType<typeof createMaterials>
 			held.geometries.push(geometry);
 		}
 	}
+	// One material for each finish wet, and one for it dry.
+	const made = new Map<string, THREE.MeshStandardMaterial>();
 	return [...found.values()].map(({ part, geometries }) => {
 		const geometry = mergeGeometries(geometries);
 		for (const one of geometries) one.dispose();
-		const material = materials.get(part as unknown as ScenePart);
-		const glow = data.glow[part.finish];
-		if (glow)
-			Object.assign(material, { emissive: material.color.clone(), emissiveIntensity: glow });
-		// Paint in shadow takes the dusk's blue, and does not turn a flat green.
-		else material.emissive.set('#07173e');
+		const dry = DRY.includes(part.group) || part.finish.startsWith('lining');
+		const shared = materials.get(part as unknown as ScenePart);
+		const key = `${shared.uuid}|${dry}`;
+		let material = made.get(key);
+		if (!material) {
+			material = shared.clone();
+			material.onBeforeCompile = shared.onBeforeCompile;
+			if (Object.hasOwn(shared, 'customProgramCacheKey')) {
+				material.customProgramCacheKey = shared.customProgramCacheKey;
+			}
+			const glow = glows[part.finish];
+			if (glow || dry) {
+				material.emissive.copy(material.color);
+				material.emissiveIntensity = glow ?? 0.2;
+			}
+			// Paint in shadow takes the dusk's blue, and does not turn a flat green.
+			else material.emissive.set('#07173e');
+			if (part.finish === 'water') ripple(material, time);
+			// What shines keeps its own colour: only the haze takes from it.
+			if (!dry && !(glow && part.finish !== 'lining')) wetten(material);
+			made.set(key, material);
+		}
 		const mesh = new THREE.Mesh(geometry, material);
-		mesh.userData = { group: part.group, layer: part.layer };
+		mesh.userData = { group: part.group, layer: part.layer, fine: part.fine };
 		if (material.transparent) mesh.renderOrder = 3;
 		return mesh;
 	});
@@ -116,12 +181,12 @@ export function createVisit(
 	const water = createWater(data.water, small);
 	scene.fog = water.fog;
 	scene.add(water.group);
-	// Evening: a low sun from the sea side, the water's own light, and the lamps of the village.
-	const above = new THREE.HemisphereLight('#8aa6ee', '#141a3c', 1);
-	// The last of the day, from high over the open sea to the west.
-	const sun = new THREE.DirectionalLight('#a9c4f2', 1);
-	sun.position.set(-18, 30, 8);
-	scene.add(above, sun);
+	// Dusk on 6 July 1963: soft light from above, the sun already under the sea's edge, and a faint moon
+	// just risen over the reef. It does not change as the eye moves.
+	const above = new THREE.HemisphereLight('#9ab2f0', '#232b52', 2.9);
+	const moon = new THREE.DirectionalLight('#b8c8e8', 0.12);
+	moon.position.set(19.8, 20.1, 10.2);
+	scene.add(above, moon);
 	for (const { at, colour, intensity, reach } of data.lights) {
 		const light = new THREE.PointLight(colour, intensity, reach, 1.6);
 		light.position.set(...at);
@@ -130,36 +195,65 @@ export function createVisit(
 
 	// A soft glow where a lamp or a lit window shows through the water.
 	const halo = glowTexture();
-	for (const { at, colour, reach } of data.lights) {
+	for (const { at, colour, reach, halo: wide } of data.lights) {
 		const glow = new THREE.Sprite(
 			new THREE.SpriteMaterial({
 				map: halo,
 				color: colour,
-				opacity: 0.26,
+				opacity: 0.18,
 				blending: THREE.AdditiveBlending,
 				depthWrite: false,
 				transparent: true
 			})
 		);
 		glow.position.set(...at);
-		glow.scale.setScalar(Math.min(6, reach * 0.42));
+		// A lamp's glass glows small; the lamps that mark the house, the hangar and the cabin glow wider,
+		// so that they carry over the distance.
+		glow.scale.setScalar(wide ?? Math.min(1.2, reach * 0.12));
+		glow.material.opacity = wide ? 0.75 : 0.18;
+		// The wide glow is what the eye has of a lit place far off: the haze does not take it.
+		glow.material.fog = !wide;
+		if (wide) glow.material.color.set('#ff9d3f');
 		glow.renderOrder = 4;
 		scene.add(glow);
 	}
 
 	const materials = createMaterials({
-		finishes: data.finishes,
+		finishes: finishesOf(data.buildings, data.finishes),
 		colours: {},
 		parts: []
 	} as unknown as SceneData);
-	const built = buildings(data, materials);
+	const wetten = (material: THREE.MeshStandardMaterial) => underwater(material, data.lights);
+	const built = buildings(
+		[...sitePieces(data.parts), ...data.buildings.flatMap(piecesOf)],
+		data.glow,
+		materials,
+		wetten,
+		water.time
+	);
 	scene.add(...built);
+	// The ships overhead, each from its own parts, set at her waterline.
+	const fleet = data.ships.map((ship) => {
+		const own = createMaterials(ship as unknown as SceneData);
+		const hull = new THREE.Group();
+		hull.add(...buildings(sitePieces(ship.parts), {}, own, wetten, water.time));
+		hull.position.set(ship.position[0], -ship.level, ship.position[2]);
+		hull.rotation.y = ship.turn;
+		scene.add(hull);
+		return own;
+	});
 	const surface = groundOf(data.reef, small);
 	const bed = reefMesh(data.reef, data.lights, surface);
 	scene.add(bed);
-	const people = figures(data.figures);
+	const people = figures(data.figures, wetten);
 	for (const group of people.values()) scene.add(group);
-	const craftMade = craft && heldCraft(craft, data.saucer.leave ?? [], renderer, small);
+	// The saucer stands in the hangar's air; seen from the water, the water takes from it too.
+	const saucerWet = { value: 1 };
+	const craftMade =
+		craft &&
+		heldCraft(craft, data.saucer.leave ?? [], renderer, small, (material) =>
+			underwater(material, data.lights, 0, saucerWet)
+		);
 	if (craftMade) {
 		craftMade.group.position.set(...data.saucer.position);
 		craftMade.group.rotation.y = data.saucer.turn;
@@ -187,8 +281,36 @@ export function createVisit(
 		at: THREE.Vector3;
 	} | null = null;
 
+	let hidden: string[] = [];
+	// The buildings whose small fittings are drawn: the ones the eye stands in or close before.
+	const close = new Set<string>();
+	// Within the closed dome of the hangar, what stands round it cannot be seen, and is not drawn.
+	let within = false;
+	const ROUND = /^(house|cabin|shed|pens|cages)/;
+
+	function show() {
+		for (const mesh of built) {
+			const { group, layer, fine } = mesh.userData;
+			mesh.visible =
+				!hidden.includes(layer) && (!fine || close.has(fine)) && !(within && ROUND.test(group));
+		}
+	}
+
+	function approach() {
+		let changed = false;
+		for (const { group, position, near } of data.buildings) {
+			const within = camera.position.distanceTo(new THREE.Vector3(...position)) < near;
+			if (within === close.has(group)) continue;
+			changed = true;
+			if (within) close.add(group);
+			else close.delete(group);
+		}
+		if (changed) show();
+	}
+
 	function hide(layers: string[] = []) {
-		for (const mesh of built) mesh.visible = !layers.includes(mesh.userData.layer);
+		hidden = layers;
+		show();
 		// Figures stay, whatever is taken off round them.
 	}
 
@@ -224,6 +346,17 @@ export function createVisit(
 		invalidate();
 	}
 
+	// The ground's height in the cut through the reef.
+	function floorAt(x: number) {
+		const p = data.reef.profile;
+		for (let i = 1; i < p.length; i++) {
+			const [ax, ay] = p[i - 1];
+			const [bx, by] = p[i];
+			if (x <= ax && x >= bx) return by + ((ay - by) * (x - bx)) / (ax - bx || 1);
+		}
+		return -12;
+	}
+
 	// The eye stays in the water, and near the village.
 	function hold() {
 		const t = controls.target;
@@ -234,7 +367,10 @@ export function createVisit(
 			THREE.MathUtils.clamp(t.z, -30, 30)
 		);
 		camera.position.add(t.clone().sub(before));
-		camera.position.y = Math.min(camera.position.y, -0.5);
+		const c = camera.position;
+		c.y = Math.min(c.y, -0.5);
+		if (c.x >= -10) c.y = Math.max(c.y, floorAt(c.x) + 0.6);
+		else if (c.y < -12.4) c.x = Math.min(c.x, -15);
 	}
 
 	function sync() {
@@ -284,9 +420,25 @@ export function createVisit(
 		water.time.value = clock;
 		if (air) air.time.value = clock;
 		if (moving) alive?.move(clock);
-		const day = water.from(camera.position);
-		above.intensity = 0.65 + 3.2 * day;
-		sun.intensity = 0.25 + 2.8 * day;
+		if (craftMade) {
+			// It stands inside the hangar: from far off none of it is seen.
+			const away = camera.position.distanceTo(craftMade.group.position);
+			// Nor from outside and above it, where the dome is in the way, unless the dome is taken off.
+			const from = camera.position.clone().sub(craftMade.group.position);
+			const inside = (from.x ** 2 + from.z ** 2) / 9 + Math.max(0, from.y) ** 2 / 14 < 1;
+			const open = hidden.includes('hangar-lid');
+			const seen = from.y < -0.3 || inside || open;
+			const enclosed = inside && from.y > -0.3 && !open;
+			if (enclosed !== within) {
+				within = enclosed;
+				show();
+			}
+			craftMade.group.visible = seen && away < 13;
+			craftMade.fine.visible = away < 4.5;
+			saucerWet.value = away < 3.4 ? 0 : 1;
+		}
+		approach();
+		water.from(camera.position);
 		const points = renderer.domElement.height * 0.9;
 		water.scale.value = points;
 		if (air) air.scale.value = points;
@@ -317,10 +469,20 @@ export function createVisit(
 	function populate() {
 		if (dead) return;
 		scene.add(corals(data.reef, data.lights, surface, small, bed.geometry));
-		alive = animals(data.life, small);
+		alive = animals(data.life, small, surface, wetten);
 		scene.add(alive.group);
 		air = bubbles(data.bubbles);
 		scene.add(air.points);
+		// Every triangle of the scene, so that no view a reader turns to can pass the limit.
+		let total = 0;
+		scene.traverse((o) => {
+			const drawn = o as THREE.InstancedMesh;
+			const shape = drawn.isMesh ? drawn.geometry : null;
+			if (!shape) return;
+			const count = shape.index ? shape.index.count : shape.attributes.position.count;
+			total += (count / 3) * (drawn.isInstancedMesh ? drawn.count : 1);
+		});
+		container.dataset.total = String(Math.round(total));
 		container.dataset.full = 'true';
 		invalidate();
 	}
@@ -379,6 +541,7 @@ export function createVisit(
 			controls.dispose();
 			craftMade?.dispose();
 			halo.dispose();
+			fleet.forEach((one) => one.dispose());
 			materials.dispose();
 			scene.traverse((o) => {
 				const drawn = o as THREE.Mesh;

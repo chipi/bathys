@@ -889,6 +889,22 @@ class Check:
         known("a part's finish", {part["finish"] for part in parts}, finishes)
         known("glow", document["glow"], finishes)
         layers = {part["layer"] for part in parts if "layer" in part}
+        # A building drawn from its model has the lid its model names.
+        for building in document["buildings"]:
+            self.links += 1
+            self.need(where, "asset", building["model"])
+            model = self.entries.get(("model", building["model"]))
+            if model is None:
+                message = f"the building '{building['model']}' has no model"
+                self.fault(where, message, "relation")
+                continue
+            if "lid" in model.get("shells", {}):
+                layers.add(f"{building['group']}-lid")
+            if document["reviewed"] and not model["reviewed"]:
+                message = f"a reviewed site draws '{building['model']}', which is not reviewed"
+                self.fault(where, message, "relation")
+        known("a thing's stop", [t["stop"] for t in document["things"] if "stop" in t],
+              {stop["id"] for stop in stops})
         for stop in stops:
             cited(f"stop '{stop['id']}'", stop["citations"])
             known(f"stop '{stop['id']}'", stop.get("hide", []), layers)

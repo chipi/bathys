@@ -24,7 +24,9 @@ export function visitOf(kind: string, id: string): string | undefined {
 			(kind === 'asset' && site.assets.includes(id)) ||
 			(kind === 'place' && site.place === id)
 	);
-	return found && visitAddress(found.mission);
+	if (!found) return undefined;
+	const stop = kind === 'asset' ? found.things.find((one) => one.asset === id)?.stop : undefined;
+	return stop ? `${visitAddress(found.mission)}#${stop}` : visitAddress(found.mission);
 }
 
 /** A picture of a site's page, where its file is there. */
@@ -41,8 +43,21 @@ export function siteStill(id: string) {
 
 // What the scene draws; the words stay on the page.
 export function siteData(site: SiteFile): SiteData {
-	const { finishes, glow, parts, figures, reef, life, bubbles, lights, water, saucer, places } =
-		site;
+	const {
+		finishes,
+		glow,
+		parts,
+		figures,
+		reef,
+		life,
+		bubbles,
+		lights,
+		water,
+		ships,
+		saucer,
+		places,
+		buildings
+	} = site;
 	const stops = site.stops.map(({ id, eye, look, eye_narrow, look_narrow, hide, wide }) => ({
 		id,
 		eye,
@@ -62,6 +77,8 @@ export function siteData(site: SiteFile): SiteData {
 		bubbles,
 		lights,
 		water,
+		ships,
+		buildings,
 		saucer,
 		places,
 		stops
@@ -86,6 +103,7 @@ export function siteView(site: SiteFile) {
 			id: stop.id,
 			title: stop.title,
 			text: stop.text,
+			ours: stop.ours,
 			sources: cite.grouped(stop.citations)
 		})),
 		things: site.things.map((thing) => ({

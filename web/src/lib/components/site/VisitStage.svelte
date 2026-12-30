@@ -1,6 +1,7 @@
 <!-- The stage of a visit: the village fills it, one caption and the way from stop to stop lie over its
 foot. Until it runs, and where it cannot, the still stands there and the page's words tell the visit. -->
 <script lang="ts">
+	import { modelDataAddress } from '#lib/address.ts';
 	import { onMount } from 'svelte';
 	import type { Label, Visit } from '#lib/model/scene/village/visit.ts';
 	import { firstSentence } from '#lib/model/sentence.ts';
@@ -13,7 +14,7 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 		dataHref: string;
 		craftHref: string | null;
 		still?: { src: string; alt: string };
-		stops: { id: string; title: string; text: string }[];
+		stops: { id: string; title: string; text: string; ours?: string }[];
 	}
 
 	let { name, dataHref, craftHref, still, stops }: Props = $props();
@@ -55,6 +56,12 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 				import('#lib/model/scene/index.ts')
 			]);
 			await new Promise(requestAnimationFrame);
+			// Each building is drawn from its own model, the same as on its page.
+			await Promise.all(
+				data.buildings.map(async (one) => {
+					one.data = await read<SceneData>(modelDataAddress(one.model));
+				})
+			);
 			if (gone) return;
 			visit = scene.createVisit(host!, data, craft, {
 				reducedMotion: less,
@@ -71,6 +78,9 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 	}
 
 	onMount(() => {
+		// A building's page leads to the stop it is seen from.
+		const wanted = stops.findIndex((one) => `#${one.id}` === location.hash);
+		if (wanted > 0) at = wanted;
 		less = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		moving = !less;
 		const probe = document.createElement('canvas').getContext('webgl2');
@@ -147,6 +157,12 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 			<button type="button" aria-label={words.further} onclick={() => visit?.nudge(0, 0, 1.33)}>
 				−
 			</button>
+			<button type="button" aria-label={words.up} onclick={() => visit?.nudge(0, -0.18, 1)}>
+				⤒
+			</button>
+			<button type="button" aria-label={words.down} onclick={() => visit?.nudge(0, 0.18, 1)}>
+				⤓
+			</button>
 			{#if !less}
 				<button
 					type="button"
@@ -159,11 +175,13 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 		</div>
 		<div class="mv-foot">
 			<div class="mv-caption" aria-live="polite">
+				<p class="mv-note">{words.ours}</p>
 				<h2>{stop.title}</h2>
 				<p>{more ? stop.text : line}</p>
+				{#if !more && stop.ours && !line.includes(stop.ours)}<p class="mv-ours">{stop.ours}</p>{/if}
 				{#if line !== stop.text}
 					<button type="button" aria-expanded={more} onclick={() => (more = !more)}>
-						{more ? 'Less' : 'More'}
+						{more ? words.less : words.more}
 					</button>
 				{/if}
 			</div>
@@ -228,6 +246,9 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 		position: absolute;
 		inset-block-start: 12px;
 		inset-inline-end: 12px;
+		inset-inline-start: 12px;
+		justify-content: flex-end;
+		flex-wrap: wrap;
 		display: flex;
 		gap: 6px;
 	}
@@ -258,6 +279,18 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 		pointer-events: none;
 	}
 	.mv-caption,
+	.mv-caption p.mv-note {
+		display: block;
+		margin-block-end: 4px;
+		font: 0.72rem var(--text-font);
+		color: var(--muted);
+	}
+	.mv-caption p.mv-ours {
+		display: block;
+		margin-block-start: 4px;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
 	.mv-way {
 		pointer-events: auto;
 		text-shadow: 0 1px 8px #000;

@@ -31,7 +31,9 @@
     "water",
     "saucer",
     "places",
-    "species"
+    "species",
+    "ships",
+    "buildings"
   ],
   "additionalProperties": false,
   "properties": {
@@ -95,6 +97,7 @@
           "name": {
             "$ref": "bathys:common#/$defs/text"
           },
+          "stop": { "$ref": "bathys:common#/$defs/slug" },
           "asset": {
             "$ref": "bathys:common#/$defs/slug"
           },
@@ -154,6 +157,9 @@
           },
           "look_narrow": {
             "$ref": "bathys:model#/$defs/point"
+          },
+          "ours": {
+            "$ref": "bathys:common#/$defs/text"
           }
         }
       },
@@ -244,7 +250,11 @@
               "sweep",
               "prism",
               "gores",
-              "faces"
+              "faces",
+              "skin",
+              "plate",
+              "propeller",
+              "compound"
             ]
           },
           "params": {
@@ -264,6 +274,9 @@
                 "type": "number"
               }
             }
+          },
+          "mirror": {
+            "type": "boolean"
           }
         }
       },
@@ -318,7 +331,8 @@
         "corals",
         "grottoes",
         "trigger",
-        "close"
+        "close",
+        "placed"
       ],
       "additionalProperties": false,
       "properties": {
@@ -418,6 +432,41 @@
           "items": {
             "$ref": "bathys:model#/$defs/point"
           }
+        },
+        "placed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "at",
+              "size"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "table",
+                  "branching",
+                  "soft",
+                  "brain",
+                  "fan",
+                  "fire",
+                  "black",
+                  "crust",
+                  "sponge",
+                  "whip"
+                ]
+              },
+              "at": {
+                "$ref": "bathys:model#/$defs/point"
+              },
+              "size": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
         }
       }
     },
@@ -430,19 +479,27 @@
           "at",
           "spread",
           "count",
-          "size",
-          "colour"
+          "size"
         ],
         "additionalProperties": false,
         "properties": {
           "kind": {
             "enum": [
-              "school",
+              "fusilier",
+              "goldie",
+              "butterflyfish",
+              "soldierfish",
+              "sardine",
               "sleeper",
               "trigger",
               "barracuda",
               "grouper",
-              "basketstar"
+              "lionfish",
+              "shark",
+              "moray",
+              "basketstar",
+              "parrot",
+              "eggs"
             ]
           },
           "at": {
@@ -459,8 +516,15 @@
             "type": "number",
             "exclusiveMinimum": 0
           },
-          "colour": {
-            "$ref": "bathys:model#/$defs/colour"
+          "size_to": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "heading": {
+            "type": "number"
+          },
+          "tilt": {
+            "type": "number"
           }
         }
       }
@@ -512,16 +576,21 @@
           },
           "reach": {
             "type": "number"
+          },
+          "halo": {
+            "type": "number",
+            "exclusiveMinimum": 0
           }
         }
       },
-      "maxItems": 10
+      "maxItems": 12
     },
     "water": {
       "type": "object",
       "required": [
         "colours",
-        "fog"
+        "fog",
+        "air"
       ],
       "additionalProperties": false,
       "properties": {
@@ -551,6 +620,33 @@
         "fog": {
           "type": "number",
           "minimum": 0
+        },
+        "air": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 5
+          }
+        }
+      }
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["model", "group", "position", "turn", "near"],
+        "additionalProperties": false,
+        "properties": {
+          "model": { "$ref": "bathys:common#/$defs/slug" },
+          "group": { "$ref": "bathys:common#/$defs/slug" },
+          "position": { "$ref": "bathys:model#/$defs/point" },
+          "turn": { "type": "number" },
+          "dry": { "type": "boolean" },
+          "near": { "type": "number", "exclusiveMinimum": 0 }
         }
       }
     },
@@ -592,6 +688,42 @@
           },
           "at": {
             "$ref": "bathys:model#/$defs/point"
+          }
+        }
+      }
+    },
+    "ships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "finishes",
+          "parts",
+          "level",
+          "position",
+          "turn"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "finishes": {
+            "$ref": "bathys:model#/properties/finishes"
+          },
+          "level": {
+            "type": "number",
+            "minimum": 0
+          },
+          "position": {
+            "$ref": "bathys:model#/$defs/point"
+          },
+          "turn": {
+            "type": "number"
+          },
+          "parts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/properties/parts/items"
+            }
           }
         }
       }
