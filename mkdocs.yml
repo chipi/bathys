@@ -130,6 +130,7 @@ nav:
       - "Picking pictures": recipes/picking-pictures.md
       - "Glossary term": recipes/glossary-term.md
       - "Connecting content": recipes/connecting-content.md
+      - "Underwater scene": recipes/underwater-scene.md
   - Prototypes: prototypes.md
   - Research:
       - research/README.md
