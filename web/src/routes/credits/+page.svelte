@@ -102,6 +102,9 @@
 										· {text.changed(item.modifications)}
 									{/if}
 								</span>
+								{#if item.acknowledgement}
+									<span class="stamp">{item.acknowledgement}</span>
+								{/if}
 								<span class="pv-used">{text.usedOn} <Pages pages={item.usedOn} /></span>
 							</div>
 						</li>

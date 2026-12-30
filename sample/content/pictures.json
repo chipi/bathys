@@ -215,6 +215,7 @@
 		"source_page_url": "",
 		"licence_url": "https://example.org/licence",
 		"own": true,
+		"acknowledgement": "A made-up acknowledgement of made-up data.",
 		"chart": true,
 		"caption": "A made-up measure over made-up years. Chart by Bathys. Data: made up for the sample.",
 		"alt": "Line chart of a made-up measure rising over five years."

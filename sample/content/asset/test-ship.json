@@ -1,5 +1,6 @@
 {
 	"id": "test-ship",
+	"pic": "test-ship",
 	"name": "RV Test Petrel",
 	"kind": "ship",
 	"curio": "A made-up curiosity about RV Test Petrel.",

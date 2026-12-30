@@ -1,13 +1,15 @@
 import { catalogueAddress } from '#lib/components/atlas/kinds.ts';
 import { isDrawn } from '#lib/components/science/types.ts';
 import { served } from '#lib/components/atlas/routes.ts';
-import { articleAddress, storyAddress } from '#lib/address.ts';
+import { articleAddress, figureAddress, modelAddress, storyAddress } from '#lib/address.ts';
 import { contactOf, type Contact } from '#lib/contact.ts';
 import { content } from '#lib/server/content.ts';
 import { ILLUSTRATIONS, sourceOf } from '#lib/server/credit-groups.ts';
 import { inOneRead, single } from '#lib/server/files.ts';
 import { PROVIDERS_TERMS } from '#lib/server/media.ts';
 import { stories } from '#lib/server/editorial.ts';
+import { publishedFigures } from '#lib/server/interactive.ts';
+import { publishedModels } from '#lib/server/models.ts';
 import { manifests, publishedArticles, type Page } from '#lib/server/manifests.ts';
 import { atlas, data as words } from '#lib/strings/index.ts';
 import { readFileSync } from 'node:fs';
@@ -83,6 +85,24 @@ function dataCharts(): Item[] {
 	return [item(text.dataCharts, [...on.values()])];
 }
 
+// The craft that have a model, on their model pages.
+function models(): Item[] {
+	const on = publishedModels().map((model) => ({
+		title: model.full_name,
+		href: served(modelAddress(model.id))
+	}));
+	return on.length ? [item(text.models, on)] : [];
+}
+
+// The figures a reader moves through, each on its own page.
+function figures(): Item[] {
+	const on = publishedFigures().map((figure) => ({
+		title: figure.title,
+		href: served(figureAddress(figure.id))
+	}));
+	return on.length ? [item(text.figures, on)] : [];
+}
+
 // The stills of the craft models, on the pages that show them.
 function modelRenders(): Item[] {
 	const shown = manifests().shown.filter((one) => one.still);
@@ -125,6 +145,7 @@ const page = () => {
 			name: text.sections.diagrams,
 			items: [
 				...(diagrams.length ? [item(text.diagrams, diagrams)] : []),
+				...figures(),
 				...(assets
 					? [
 							item(text.depth, [
@@ -143,7 +164,7 @@ const page = () => {
 		{
 			id: 'renders',
 			name: text.sections.renders,
-			items: [...under(PROVIDERS_TERMS, text.renders), ...modelRenders()]
+			items: [...under(PROVIDERS_TERMS, text.renders), ...models(), ...modelRenders()]
 		},
 		{
 			id: 'photographs',
