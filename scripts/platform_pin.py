@@ -1,6 +1,6 @@
 """The platform `ocean/.venv` runs and the database it migrated both match `PLATFORM_REF`.
 
-python scripts/platform_pin.py venv       the installed platform is the commit in PLATFORM_REF
+python scripts/platform_pin.py venv       the installed platform is PLATFORM_REF, file by file
 python scripts/platform_pin.py database   no history on the plane is ahead of that code
 
 Run with `ocean/.venv/bin/python`. A database migrated by a newer platform still serves, with a
@@ -11,6 +11,7 @@ that before anything is built from it.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -48,6 +49,41 @@ def installed_commit(direct_url: dict | None) -> tuple[str | None, str]:
     return None, f"installed from {url or '?'}, with no commit recorded"
 
 
+def _git_blob(path: Path) -> str:
+    data = path.read_bytes()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def strays(installed, checkout: Path, commit: str) -> list[str]:
+    """Installed files of the platform's packages that the commit does not hold as they are.
+
+    A checkout at the right commit can still install other files: setuptools packs a stale
+    build/ folder in (v1.0.0, 2026-12-30: 0004_plans.py from an unreleased branch).
+    """
+    listing = subprocess.run(
+        ["git", "-C", str(checkout), "ls-tree", "-r", commit, "--", "src/"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    tree = {}
+    for line in listing.splitlines():
+        meta, path = line.split("\t", 1)
+        tree[path.removeprefix("src/")] = meta.split()[2]
+    packages = {path.split("/")[0] for path in tree}
+    found = []
+    for rel, path in installed:
+        parts = rel.split("/")
+        if parts[0] not in packages or "__pycache__" in parts or rel.endswith(".pyc"):
+            continue
+        blob = tree.get(rel)
+        if blob is None:
+            found.append(f"{rel} is not in the pinned commit")
+        elif _git_blob(Path(path)) != blob:
+            found.append(f"{rel} differs from the pinned commit")
+    return found
+
+
 def check_venv() -> int:
     try:
         dist = metadata.distribution(DIST)
@@ -64,6 +100,18 @@ def check_venv() -> int:
             file=sys.stderr,
         )
         return 1
+    url = (json.loads(raw).get("url") or "") if raw else ""
+    if url.startswith("file://"):
+        installed = [(str(f), dist.locate_file(f)) for f in dist.files or []]
+        found = strays(installed, Path(url[len("file://") :]), want)
+        if found:
+            print(
+                "platform-pin: ocean/.venv holds platform files the pinned commit does not:\n  "
+                + "\n  ".join(found)
+                + "\nRemove build/ from the checkout and reinstall, as ocean/README.md says",
+                file=sys.stderr,
+            )
+            return 1
     print(f"platform-pin: ocean/.venv runs the platform at {want[:12]}")
     return 0
 

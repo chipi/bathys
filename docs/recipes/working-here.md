@@ -110,18 +110,21 @@ share cards and needs Pillow, in `ocean/.venv` or the system's Python.
 
 `PLATFORM_REF` names the one platform commit that the release's API image is built from. A database that a newer
 platform migrated still serves under the pinned code, with a warning, but a dump of it carries a revision the
-image does not know, and `db upgrade` on the stage fails (v1.0.0: `0004_plans`, from an unreleased platform
-branch). Two checks refuse that before anything is built from such a database:
+image does not know, and `db upgrade` on the stage fails (v1.0.0: `0004_plans`, installed from a stale `build/`
+folder of a checkout that was at the pinned commit). Two checks refuse that before anything is built from such a
+database:
 
 - `make serve`, `make refresh` and every target that needs `ocean/.venv` run `scripts/platform_pin.py venv`. It
-  refuses a venv whose platform was installed from another commit, or from a checkout whose `HEAD` has moved.
+  refuses a venv whose platform was installed from another commit, or from a checkout whose `HEAD` has moved. For
+  an install from a checkout it also compares every installed file of the platform's packages with the pinned
+  commit, so a file that a stale `build/` folder packed in is refused too.
 - The database step of `make serve` and `make refresh` runs `scripts/platform_pin.py database`. It refuses a
   database with any history ahead of the pinned code.
 
-To recover, reinstall `ocean/.venv` from a checkout at the pinned commit (`ocean/README.md`). Then bring the
-database back to that code's head: restore a dump taken before the newer platform migrated it, or undo the extra
-revisions with the platform that applied them (each migration has a `downgrade`). Take the release's dump only
-after both checks pass.
+To recover, remove `build/` from the platform checkout and reinstall `ocean/.venv` from it at the pinned commit
+(`ocean/README.md`). Then bring the database back to that code's head: restore a dump taken before the extra
+revisions were applied, or undo them with the code that applied them (each migration has a `downgrade`). Take the
+release's dump only after both checks pass.
 
 ## Verification
 

@@ -37,3 +37,46 @@ def test_a_checkout_names_its_head(tmp_path):
     subprocess.run([*git, "commit", "-q", "--allow-empty", "-m", "x"], check=True)
     head = subprocess.run([*git, "rev-parse", "HEAD"], capture_output=True, text=True).stdout
     assert pin.installed_commit({"url": f"file://{tmp_path}", "dir_info": {}})[0] == head.strip()
+
+
+def _checkout(tmp_path):
+    repo = tmp_path / "platform"
+    (repo / "src" / "pkg").mkdir(parents=True)
+    (repo / "src" / "pkg" / "a.py").write_text("A = 1\n")
+    git = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    subprocess.run([*git, "add", "."], check=True)
+    subprocess.run([*git, "commit", "-q", "-m", "x"], check=True)
+    head = subprocess.run([*git, "rev-parse", "HEAD"], capture_output=True, text=True).stdout
+    site = tmp_path / "site" / "pkg"
+    site.mkdir(parents=True)
+    (site / "a.py").write_text("A = 1\n")
+    return repo, head.strip(), site
+
+
+def test_files_installed_as_committed_pass(tmp_path):
+    repo, head, site = _checkout(tmp_path)
+    (site / "__pycache__").mkdir()
+    (site / "__pycache__" / "a.cpython-312.pyc").write_bytes(b"\0")
+    installed = [
+        ("pkg/a.py", site / "a.py"),
+        ("pkg/__pycache__/a.cpython-312.pyc", site / "__pycache__" / "a.cpython-312.pyc"),
+        ("pkg-1.0.dist-info/RECORD", tmp_path / "RECORD"),
+    ]
+    assert pin.strays(installed, repo, head) == []
+
+
+def test_a_file_the_commit_lacks_is_a_stray(tmp_path):
+    # v1.0.0: 0004_plans.py came from a stale build/ folder of a checkout whose HEAD was the pin.
+    repo, head, site = _checkout(tmp_path)
+    (site / "b.py").write_text("B = 2\n")
+    installed = [("pkg/a.py", site / "a.py"), ("pkg/b.py", site / "b.py")]
+    assert pin.strays(installed, repo, head) == ["pkg/b.py is not in the pinned commit"]
+
+
+def test_a_changed_file_is_a_stray(tmp_path):
+    repo, head, site = _checkout(tmp_path)
+    (site / "a.py").write_text("A = 2\n")
+    assert pin.strays([("pkg/a.py", site / "a.py")], repo, head) == [
+        "pkg/a.py differs from the pinned commit"
+    ]
