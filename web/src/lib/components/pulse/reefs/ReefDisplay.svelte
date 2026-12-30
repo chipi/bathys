@@ -1,0 +1,234 @@
+<!-- The display on the map: a sea anemone with a tentacle for each reef, round the oceans from west
+to east, over the count of reefs at eight heat weeks or more in each year. -->
+<script lang="ts">
+	import { reefs as words } from '#lib/strings/pulse-reefs.ts';
+	import { shortDay } from '../front/front.ts';
+	import { curve } from '../ice/draw.ts';
+	import { colour } from './paint.ts';
+	import {
+		atLeast,
+		BLEACHING,
+		DYING,
+		lately,
+		mostYear,
+		perYear,
+		worstYear,
+		yearOf,
+		type ReefData
+	} from './reefs.ts';
+
+	let { data }: { data: ReefData } = $props();
+
+	const VIEWS = ['all', 'pacific', 'indian', 'atlantic'] as const;
+	let view = $state<(typeof VIEWS)[number]>('all');
+
+	function key(event: KeyboardEvent, k: number) {
+		const n = VIEWS.length;
+		const to = { ArrowRight: (k + 1) % n, ArrowLeft: (k + n - 1) % n, Home: 0, End: n - 1 }[
+			event.key
+		];
+		if (to === undefined) return;
+		event.preventDefault();
+		view = VIEWS[to];
+		(event.currentTarget as HTMLElement).parentElement!.querySelectorAll('button')[to].focus();
+	}
+
+	const year = $derived(yearOf(data));
+	const chosen = $derived(data.reefs.filter((r) => view === 'all' || r.ocean === view));
+	const day = $derived(shortDay(data.shown));
+
+	// A tentacle's length grows with the root of the weeks, so that the low values show.
+	const reach = (weeks: number) => 32 + Math.sqrt(Math.min(weeks, 26)) * 17.4;
+	function tentacle(angle: number, length: number, wide: number): string {
+		const [c, s] = [Math.cos(angle), Math.sin(angle)];
+		const at = (r: number, o: number) =>
+			`${(r * s + o * c).toFixed(1)} ${(-r * c + o * s).toFixed(1)}`;
+		const mid = 28 + (length - 28) * 0.5;
+		return `M${at(28, -wide)}C${at(mid, -wide * 0.95)} ${at(length - 3, -wide * 0.9)} ${at(length, 0)}C${at(length - 3, wide * 0.9)} ${at(mid, wide * 0.95)} ${at(28, wide)}Z`;
+	}
+	const ring = $derived(
+		[...chosen]
+			.sort((a, b) => ((a.lon + 330) % 360) - ((b.lon + 330) % 360))
+			.map((reef, i, all) => {
+				const angle = ((i + 0.5) / all.length) * 2 * Math.PI;
+				const most = lately(data, reef);
+				return {
+					id: reef.id,
+					most: tentacle(angle, reach(most) + 1, 4.6),
+					now: tentacle(angle, reach(reef.now) + 1, 4.6),
+					pale: colour(most),
+					full: reef.now >= BLEACHING ? colour(reef.now + 3) : '#a5f1ea'
+				};
+			})
+	);
+
+	// The count of each whole year.
+	const counts = $derived(perYear(chosen).slice(0, -1));
+	const worst = $derived(
+		worstYear({ ...data, reefs: chosen.map((r) => ({ ...r, years: r.years.slice(0, -1) })) })
+	);
+	const points = $derived(
+		counts.map((count, i): [number, number] => [
+			2 + (i / Math.max(1, counts.length - 1)) * 316,
+			90 - (count / Math.max(1, worst.count)) * 70
+		])
+	);
+	const line = $derived(curve(points));
+	const peak = $derived(points[worst.year - data.first]);
+</script>
+
+<div class="pf-display">
+	<div class="tabs" role="tablist" aria-label={words.views.name}>
+		{#each VIEWS as one, k (one)}
+			<button
+				type="button"
+				role="tab"
+				id="pr-view-{one}"
+				aria-selected={view === one}
+				aria-controls="pr-panel"
+				tabindex={view === one ? 0 : -1}
+				onclick={() => (view = one)}
+				onkeydown={(event) => key(event, k)}>{words.views[one]}</button
+			>
+		{/each}
+	</div>
+	<div id="pr-panel" role="tabpanel" aria-labelledby="pr-view-{view}">
+		<svg
+			viewBox="-163 -128 326 252"
+			role="img"
+			aria-label={words.anemone.alt(
+				chosen.length,
+				atLeast(chosen, DYING).length,
+				day,
+				mostYear(data)
+			)}
+		>
+			{#each [4, 8, 16] as weeks (weeks)}
+				<circle class="guide" r={reach(weeks)} />
+				<text class="tk mid" x="0" y={-reach(weeks) - 3}>{weeks}</text>
+			{/each}
+			{#each ring as one (one.id)}
+				<path d={one.most} fill={one.pale} fill-opacity="0.42" />
+				<path d={one.now} fill={one.full} />
+			{/each}
+			<circle class="heart" r="25" />
+			<text class="count mid" y="1">{chosen.length}</text>
+			<text class="tk mid" y="14">{words.anemone.reefs}</text>
+		</svg>
+		<p class="cap">{words.anemone.caption(day, mostYear(data))}</p>
+		<h2>{words.curve.title}</h2>
+		<svg
+			viewBox="0 0 326 108"
+			role="img"
+			aria-label={words.curve.alt(data.first, year - 1, worst.count, worst.year)}
+		>
+			<defs>
+				<linearGradient id="pr-curve" x2="1">
+					<stop stop-color="#f09878" stop-opacity="0.25" />
+					<stop offset="1" stop-color="#ce3072" stop-opacity="0.75" />
+				</linearGradient>
+			</defs>
+			<path d="{line}L318 90H2Z" fill="url(#pr-curve)" />
+			<path class="edge" d={line} />
+			{#if worst.count && peak}
+				<circle class="dot" cx={peak[0]} cy={peak[1]} r="4" />
+				<text
+					class={['ca', { end: peak[0] > 110 }]}
+					x={peak[0] > 110 ? peak[0] - 9 : peak[0] + 9}
+					y={peak[1] + 4}>{words.curve.most(worst.count, worst.year)}</text
+				>
+			{/if}
+			<text class="tk" x="2" y="105">{data.first}</text>
+			<text class="tk end" x="318" y="105">{year - 1}</text>
+		</svg>
+	</div>
+</div>
+
+<style>
+	.pf-display {
+		padding: 8px 22px 12px;
+		border: 1px solid rgb(200 245 250 / 0.34);
+		border-radius: 14px;
+		background: rgb(6 52 86 / 0.74);
+		backdrop-filter: blur(18px) saturate(1.1);
+	}
+	.tabs {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		margin-block-end: 6px;
+	}
+	button {
+		min-block-size: 44px;
+		padding: 4px 0;
+		border: 0;
+		border-block-end: 2px solid transparent;
+		background: none;
+		color: #c4d5dc;
+		font: inherit;
+		font-size: 0.9rem;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+	button[aria-selected='true'] {
+		color: #fff;
+		border-block-end-color: var(--accent);
+	}
+	button:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	svg {
+		display: block;
+		inline-size: 100%;
+	}
+	.cap {
+		margin: 4px 0 8px;
+		color: #d3e8f1;
+		font-size: 0.84rem;
+		line-height: 1.4;
+	}
+	h2 {
+		margin: 6px 0 4px;
+		padding-block-start: 11px;
+		border-block-start: 1px solid rgb(170 215 235 / 0.16);
+		color: #dbe8ee;
+		font-size: 0.86rem;
+		font-weight: 500;
+	}
+	.tk {
+		fill: #d9eef6;
+		font-size: 11.5px;
+	}
+	.ca {
+		fill: #fff;
+		font-size: 14px;
+	}
+	.count {
+		fill: #fff;
+		font-size: 21px;
+		font-weight: 300;
+	}
+	.mid {
+		text-anchor: middle;
+	}
+	.end {
+		text-anchor: end;
+	}
+	.guide {
+		fill: none;
+		stroke: rgb(207 230 239 / 0.16);
+		stroke-dasharray: 2 4;
+	}
+	.heart {
+		fill: #0d5f8a;
+	}
+	.edge {
+		fill: none;
+		stroke: #ffc9b4;
+		stroke-width: 1.8;
+	}
+	.dot {
+		fill: #fff;
+	}
+</style>

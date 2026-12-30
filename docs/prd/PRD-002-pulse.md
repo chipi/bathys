@@ -1,6 +1,6 @@
 # PRD-002 — Pulse
 
-> **Status** · Draft v0.8 · 2026-12-30  
+> **Status** · Draft v0.9 · 2026-12-30  
 > **Sources** · BA-02 §4, ADR-011, the owner's decisions D5, D6, D9, D19, D33 to D37, D93, D94, the mock-up
 > (`web/mockup/pulse.html`, `event.html`), the [heatwave baseline research](../research/2026-12-25-heatwave-baselines.md)  
 > **Audiences** · curious-non-specialist, diver, student-researcher, developer-data-user (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher, PA §audiences/developer-data-user)  
@@ -81,6 +81,12 @@ usual, every year since 1979 as a line, the smallest ice of each summer, and six
 ice held or grew for decades before it fell, so the page never tells its story decade by decade. The view has its own
 address, so a class can be sent straight to it.
 
+A third view is the reefs. A diver who has swum over one of them asks how it is, and the page answers with the one
+thing a satellite can say: how long the water there has stayed too warm. A map of the day's heat with our reefs on
+it, a sea anemone with a tentacle for each, and a thread for each reef since 1986 that swells in the bad years. It is
+heat and not bleaching, and the page says so; what the corals did is seen under water. Each reef's line leads to its
+page.
+
 ## Why now
 
 The promise that the ocean is alive on this site is kept or broken here. A catalogue and a globe are as true next
@@ -123,6 +129,7 @@ the threat that matters most.
 - The page with two figures is drawn; with three it is not.
 - UXS-018 is the visual contract of the sea ice view. The provider names no licence on its pages, so its figures are
   not published until its terms are accepted (RFC-014).
+- UXS-019 is the visual contract of the reefs view.
 - UXS-005 is the visual contract of Pulse and the event page; RFC-001 covers the daily jobs and RFC-014 the sources.
 
 ## Links
@@ -133,6 +140,7 @@ the threat that matters most.
 
 ## Changelog
 
+- v0.9 · 2026-12-30 · A third view, reefs.
 - v0.8 · 2026-12-30 · A second view, sea ice, with a switch and an address of its own.
 - v0.7 · 2026-12-30 · Pulse as redrawn: the map of the day's heatwaves, the display, every year since 1982. Events
   still start in 2020.

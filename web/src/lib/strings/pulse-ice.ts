@@ -1,6 +1,6 @@
 // The words of the Ice view of Pulse. Every number, day and year in them comes from the data.
 export const ice = {
-	switcher: { name: 'What Pulse shows', heat: 'Heat', ice: 'Ice' },
+	switcher: { name: 'What Pulse shows', heat: 'Heat', ice: 'Ice', reefs: 'Reefs' },
 	title: 'Sea ice',
 	line: 'Sea ice in the Arctic and around Antarctica, day by day, beside what was usual.',
 	without: 'The sea ice today',

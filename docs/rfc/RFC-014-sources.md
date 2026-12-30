@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.19  
+> **Status** · Draft v0.20  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -83,7 +83,7 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 |---|---|---|---|---|---|---|---|
 | Sea surface temperature, NOAA OISST v2.1 | NCEI daily NetCDF files | Daily; preliminary after about 2 days, final after about 2.5 weeks | `oisst.daily`, then `oisst.aggregate` | `ocean_observation`, `ocean_region_value`; the day files | 1, 2, 7, 22, 25 | Show: yes, with the NOAA CDR credit | Yes, from 2020 (D93); the baseline years read once (D94) |
 | Marine heatwaves, derived from OISST | Nothing fetched | Daily | `heatwave.climatology` once, then `heatwave.detect` | `ocean_climatology`, `ocean_detection_day`, `ocean_event`, `ocean_event_day`, `ocean_event_status`, `ocean_region_value` | 1, 4, 5, 6, 7, 8 | "Follows the inputs: to verify" (§4.3); the one input is read and showable | Yes, from 2020 (D93, D94), under both baselines (D37), once the method's open numbers are settled |
-| Bleaching heat stress, NOAA Coral Reef Watch 5 km v3.1 | NOAA STAR NetCDF files | Daily | `crw.daily` | `ocean_region_value`, `ocean_event` | 1, 4, 5, 6 | Show: yes, "NOAA Coral Reef Watch" | Yes, once reef regions are chosen |
+| Bleaching heat stress, NOAA Coral Reef Watch 5 km v3.1 | NOAA STAR NetCDF files: daily, monthly and annual | Daily | `reef-heat` | Files and a published bundle | 28, 29 | Show: yes, "NOAA Coral Reef Watch" (read again 30 December 2026, below) | Built for our reefs; alerts by region are not |
 | Tropical cyclones, NOAA IBTrACS | NCEI files; access to verify | To verify; the mock-up says weekly | `ibtracs.update` | `ocean_event` | 4, 5 | To verify (terms unclear) | Absent until the terms are read (D19) |
 | Sea ice of both poles, NSIDC Sea Ice Index version 4 (G02135) | The provider's HTTPS tree of daily tables, regional tables and daily GeoTIFF maps | Daily | `sea-ice` | Files and a published bundle | 28, 29 | Terms read 30 December 2026: citation required, no licence named (below). To verify | Built; shown only where `dataset-show` says yes |
 | Named seas, Marine Regions IHO sea areas | One load of the provider's file | Rarely | `regions.load` | `ocean_region` | 4, 5, 6 (names) | Derived values with credit; the shapes are not offered | Yes |
@@ -127,6 +127,20 @@ asks: Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & St
 The provider's help page shows scripted download with `wget` and tells it to set `robots=off`, while the file server's
 `robots.txt` disallows all crawling. The job is no crawler: it asks by name for eight files a day, and once for each
 day's maps of the baseline, with a pause between requests.
+
+### The reef heat terms
+
+Read on 30 December 2026.
+
+| Page | What it says |
+|---|---|
+| [How to cite](https://coralreefwatch.noaa.gov/satellite/docs/recommendations_crw_citation.php) | "All content on this website is considered to be in the public domain and may be distributed freely"; "Credit and courtesy should be given to \"NOAA Coral Reef Watch\"" |
+| The files' own `license` attribute | Available for use without restriction, relying on the ethics of the user to cite |
+
+The credit is the provider's recommended form for the product: NOAA Coral Reef Watch. 2018, updated daily. NOAA Coral
+Reef Watch Version 3.1 Daily Global 5km Satellite Coral Bleaching Degree Heating Week Product. College Park, Maryland,
+USA: NOAA Coral Reef Watch. <https://coralreefwatch.noaa.gov/product/5km/index.php>. The dataset's row
+(`noaa-crw-5km-v3.1`) starts as `to_verify` like every other, and `dataset-show` is run at the release.
 
 ### The Argo credit
 
@@ -592,6 +606,7 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.20 · 2026-12-30 · Reef heat: the files read, the job `reef-heat` in place of `crw.daily` for our reefs, the terms read.
 - v0.19 · 2026-12-30 · Sea ice: the source, its terms as read, and the job `sea-ice`.
 - v0.18 · 2026-12-30 · §2 and the open questions: heatwaves are detected from 2016 and shown from 2020, as the
   code does.
