@@ -341,6 +341,64 @@ export function anomalyView(
 	};
 }
 
+// A count day by day, standing on zero.
+export function countView(
+	all: History,
+	key: 'in-heatwave' | 'floats',
+	range: Range,
+	title: string,
+	file: string
+): View {
+	const history = dailyIn(all, key);
+	const held = cut(history, range);
+	const day = history.days.at(-1)!;
+	const top = Math.max(...held.values);
+	const step =
+		10 ** Math.max(0, Math.floor(Math.log10(top || 1))) *
+		(top / 10 ** Math.floor(Math.log10(top || 1)) > 4 ? 2 : 1);
+	const domain = scale(held.values, step, 0);
+	const count = (v: number) => v.toLocaleString('en-GB');
+	const said = key === 'floats' ? words.key.floats : words.key.places;
+	return {
+		points: points(held.days, held.values),
+		span: [timeOf(held.days[0]), timeOf(day)],
+		domain: roomAbove(domain),
+		ticks: stepsOf(domain, step, count),
+		zero: 0,
+		colour: ACCENT,
+		stroke: 'none',
+		more: runs(held.days, held.values, held.preliminary).map((run) => ({
+			points: run.points,
+			colour: ACCENT,
+			width: 1.6,
+			dash: run.preliminary ? DOTTED : undefined
+		})),
+		band: null,
+		axis: labels(held.days, range),
+		newest: timeOf(day),
+		read: (t) => {
+			const i = nearestDay(held.days, t);
+			return {
+				big: count(held.values[i]),
+				when: longDay(held.days[i]),
+				small: held.preliminary[i] ? words.preliminary : '',
+				point: [timeOf(held.days[i]), held.values[i]]
+			};
+		},
+		key: [
+			{ colour: ACCENT, text: said, kind: 'line' },
+			...(held.preliminary.some(Boolean)
+				? [{ colour: '', text: words.key.dotted, kind: 'note' as const }]
+				: [])
+		],
+		marks: [
+			...mark(all, 'highest', key, () => words.marks.highest, count),
+			...mark(all, 'year-before', key, () => words.marks.before, count)
+		],
+		saved: { title, line: `${longDay(held.days[0])} to ${longDay(day)}`, file }
+	};
+}
+
 // This year off Peru over one calendar with 1997, where the product holds that line.
 export function besideView(all: History): View | null {
 	const then = all.series.find((one) => one.choice === 'compare');

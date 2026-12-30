@@ -17,6 +17,7 @@ import { notHeld } from './ask.ts';
 import {
 	anomalyView,
 	besideView,
+	countView,
 	heatwaveView,
 	reefView,
 	scale,
@@ -278,6 +279,58 @@ describe('the seas', () => {
 		expect(view.domain[0]).toBeLessThan(0);
 		expect(view.saved.title).toBe('The seas: Mediterranean');
 		expect(view.read(calendarOf('2031-03-02')).small).toContain('2030 −1.00 °C');
+	});
+});
+
+describe('our places and the floats', () => {
+	const count = (key: string, values: number[]) => ({
+		...series(key, 'count', values),
+		unit: 'count'
+	});
+
+	it('count the places where it can be told, and say at how many it cannot', () => {
+		const today = said({ id: 'places-today', value: 3, of: 7 }, [factSaid('not-worked-out', 2)]);
+
+		expect(sentences(today)).toEqual([
+			'3 of our 7 places where it can be told were in a marine heatwave on 2 March.',
+			'At 2 more it is not worked out.'
+		]);
+		expect(headline(today)).toEqual({ value: '3 of 7', unit: 'places' });
+	});
+
+	it('write the floats in thousands and say how many have no position', () => {
+		const today = said({ id: 'ocean-floats', value: 1234 }, [factSaid('without-position', 0)]);
+
+		expect(sentences(today)).toEqual([
+			'1,234 Argo floats sent a report from inside the sea in the 30 days to 2 March.'
+		]);
+		expect(headline(today).value).toBe('1,234');
+	});
+
+	it('say one day where a provider’s file comes a day after', () => {
+		const today = said({
+			id: 'ocean-floats',
+			state: 'late',
+			provider: 'Argo',
+			provider_delay_days: 1
+		});
+
+		expect(stateSaid(today)).toContain('Argo’s files come about one day after their day');
+	});
+
+	it('draw a count standing on zero, with the marks the product states', () => {
+		const history: History = {
+			series: [count('floats', [3000, 4000])],
+			preliminary: [],
+			marks: [{ key: 'highest', series: 'floats', value: 4000, day: '2030-03-03' }]
+		};
+		const view = countView(history, 'floats', 'all', 'T', 'f.png');
+
+		expect([view.zero, view.domain[0]]).toEqual([0, 0]);
+		expect(view.read(view.newest).big).toBe('4,000');
+		expect(view.marks).toEqual([
+			{ label: 'Highest day since 2020', value: '4,000', note: '3 March 2030' }
+		]);
 	});
 });
 

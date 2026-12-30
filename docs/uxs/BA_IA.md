@@ -187,7 +187,7 @@ no form or link for reporting an error (D9).
 Under Data also stands **What we watch**, at `/data/watch` (PRD-009, UXS-021): a list of the questions, each with
 today's answer, and a page for each at `/data/watch/{id}` (UXS-022). Two underlined tabs join it with Sources and
 credits, and a block at the top of Sources leads to it. A question whose product does not answer is neither listed
-nor linked; built today: ocean temperature, marine heatwaves, El Niño watch and the seas. It adds no download and no address for programs.
+nor linked; built today: all but reef heat. It adds no download and no address for programs.
 
 The footer pages stand beside it: **Credits** (every reused image and
 text, with author, licence and where it is used), **Colophon** (what
@@ -306,7 +306,7 @@ design flavours and is not part of the product.
 | Lab | `/lab` | `lab.html` | After V1 (D44) |
 | Sources and credits | `/data` | `sources.html` | Locked |
 | What we watch | `/data/watch` | not in the mock-up | Built (PRD-009, UXS-021) |
-| One question we watch | `/data/watch/{id}` | not in the mock-up | Built for `ocean-temperature`, `marine-heatwaves`, `el-nino` and `seas` (UXS-022) |
+| One question we watch | `/data/watch/{id}` | not in the mock-up | Built for `ocean-temperature`, `marine-heatwaves`, `el-nino`, `seas`, `places-today` and `ocean-floats` (UXS-022) |
 | Credits, Colophon, Library | `/credits`, `/colophon`, `/library` | `credits.html`, `colophon.html`, `library.html` | Proposed (RFC-007) |
 | About this project, Privacy | `/about`, `/privacy` | not in the mock-up | Built |
 | Sitemap and robots file | `/sitemap.xml`, `/robots.txt` | not in the mock-up | Built; only where the site's address is set (RFC-020) |

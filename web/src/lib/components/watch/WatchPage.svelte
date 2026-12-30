@@ -15,6 +15,7 @@ asked in the browser. -->
 	import {
 		anomalyView,
 		besideView,
+		countView,
 		heatwaveView,
 		reefView,
 		temperatureView,
@@ -102,6 +103,15 @@ asked in the browser. -->
 	const view = $derived.by((): View | null => {
 		if (!answer?.history.series.length) return null;
 		const { history } = answer;
+		if (id === 'places-today' || id === 'ocean-floats') {
+			return countView(
+				history,
+				id === 'places-today' ? 'in-heatwave' : 'floats',
+				range === 'years' ? 'all' : range,
+				of.cited,
+				`bathys-${id}.png`
+			);
+		}
 		if (id === 'reef-heat') return reefView(history, answer.today, from, reef);
 		if (id === 'marine-heatwaves') {
 			return heatwaveView(history, range === 'years' ? 'all' : range, baseline, answer.today);
@@ -159,8 +169,15 @@ asked in the browser. -->
 			)[]
 		).map((value) => ({ value, label: words.ranges[value] }))
 	);
-	// Only the pages whose product is a map have one.
-	const mapped = $derived(id === 'marine-heatwaves' || id === 'reef-heat');
+	// Only the pages whose product is a map have one, with the way to the large one.
+	const LARGE: Partial<Record<WatchId, { href: string; label: string }>> = {
+		'marine-heatwaves': { href: '/pulse', label: words.map.large(words.map.pulse) },
+		'reef-heat': { href: '/pulse/reefs', label: words.map.large(words.map.pulse) },
+		'places-today': { href: '/globe', label: words.map.onGlobe },
+		'ocean-floats': { href: '/pulse/slow-changes', label: words.map.large(words.map.pulse) }
+	};
+	const large = $derived(LARGE[id]);
+	const mapped = $derived(!!large);
 </script>
 
 <main class="watch" data-reg="3">
@@ -190,9 +207,7 @@ asked in the browser. -->
 				{:else}
 					<div class="ground map"></div>
 				{/if}
-				<a class="act" href={id === 'reef-heat' ? '/pulse/reefs' : '/pulse'}
-					>{words.map.large(words.map.pulse)}</a
-				>
+				<a class="act" href={large?.href}>{large?.label}</a>
 			</div>
 		{/if}
 	</div>
@@ -266,7 +281,7 @@ asked in the browser. -->
 						chosen={measure}
 						onchoose={(value) => (measure = value)}
 					/>
-				{:else}
+				{:else if id === 'marine-heatwaves'}
 					<Tabs
 						name={words.baselines.name}
 						tabs={[

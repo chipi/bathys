@@ -45,7 +45,7 @@ export const watch = {
 	shownBehind: (day: string, newest: string) =>
 		`Shown to ${day}, a week behind the newest day, ${newest}.`,
 	arrives: (provider: string, days: string, day: string | null) =>
-		`${provider}’s files come about ${days} days after their day` +
+		`${provider}’s files come about ${days} ${days === 'one' ? 'day' : 'days'} after their day` +
 		(day ? `; the newest one here was fetched on ${day}.` : '.'),
 	notBleaching: 'This is heat, not observed bleaching.',
 	sections: {
@@ -106,6 +106,8 @@ export const watch = {
 		eight: 'reefs at 8 or more',
 		oneReef: (name: string) => `${name}, each year’s most`,
 		usualAt: 'usual',
+		places: 'places in a marine heatwave, each day',
+		floats: 'floats with a profile in the 30 days to each day',
 		anomaly: 'above or below usual, each day',
 		record: (year: number) => `${year}, from the comparison record`
 	},
@@ -145,6 +147,10 @@ export const watch = {
 		pulse: 'Pulse',
 		strengths: ['moderate', 'strong', 'severe', 'extreme'],
 		under: 'under 4',
+		notWorkedOut: 'not worked out',
+		places: 'Map of our places and whether each was in a marine heatwave',
+		floats: 'Map of where the floats last surfaced',
+		onGlobe: 'See them on the Globe',
 		reefs: ['4', '8', '12 heat weeks']
 	},
 	use: {
@@ -422,6 +428,122 @@ export const watched: Record<WatchId, Words> = {
 		},
 		provider: 'Daily sea surface temperature at NOAA',
 		cited: 'The seas'
+	},
+	'places-today': {
+		name: 'Our places today',
+		question: 'What is the sea doing at our places?',
+		unit: 'places',
+		line: 'How many of the places Bathys writes about are in a marine heatwave today, how that is told, and what it cannot say.',
+		where: [
+			{
+				href: '/atlas/place',
+				label: 'Atlas, each place',
+				line: 'The sea there today, and the place itself.'
+			},
+			{ href: '/globe', label: 'Globe', line: 'Our places on the globe.' },
+			{ href: '/pulse', label: 'Pulse, Heat', line: 'The marine heatwaves of the whole ocean.' }
+		],
+		steps: [
+			{
+				head: 'A square for each place',
+				line: 'Each place with a position has the sea square of the daily map that holds it, or the nearest one within 30 km (19 miles).'
+			},
+			{
+				head: 'The same heatwaves',
+				line: 'Whether that square is in a marine heatwave is read from the daily detection, against 1982 to 2011. Nothing is worked out a second time.'
+			},
+			{
+				head: 'Every day since 2020',
+				line: 'Each day’s state of each square is read in the same way.'
+			},
+			{
+				head: 'We count them',
+				line: 'The number is how many places are in a heatwave, of those where it can be told.'
+			}
+		],
+		limits: [
+			{
+				head: 'One square is not the whole place',
+				line: 'A square is about 25 km wide. A lagoon, a slope or a trench within it can be warmer or cooler.'
+			},
+			{
+				head: 'Only our places',
+				line: 'They are the places Bathys writes about, not a sample of the ocean.'
+			},
+			{
+				head: 'Not told everywhere',
+				line: 'Where no sea square lies within 30 km, the place is left out of the count.'
+			},
+			{ head: 'Only the surface', line: 'A place deep under water is not read at its depth.' },
+			{
+				head: 'The newest days can change',
+				line: 'NOAA’s files are preliminary at first, and whether a day belongs to a heatwave depends on the days after it.'
+			}
+		],
+		method: {
+			line: 'The state of each place’s square in the marine heatwave detection, counted.',
+			history:
+				'From 1 January 2020, all by this one method, at the places as they are listed today.'
+		},
+		provider: 'Daily sea surface temperature at NOAA',
+		cited: 'Our places in a marine heatwave'
+	},
+	'ocean-floats': {
+		name: 'Ocean floats',
+		question: 'Where are the floats that reported lately?',
+		unit: 'floats',
+		line: 'How many Argo floats have reported from inside the sea in the last thirty days, where they surfaced, and what that does not say.',
+		where: [
+			{
+				href: '/pulse/slow-changes',
+				label: 'Pulse, Slow changes',
+				line: 'What the floats measured below the surface.'
+			}
+		],
+		steps: [
+			{
+				head: 'Floats drift and dive',
+				line: 'Argo floats drift with the sea, dive, and surface to send what they measured.'
+			},
+			{
+				head: 'A list of every report',
+				line: 'The Argo programme publishes an index of every profile its floats send, with its day and position.'
+			},
+			{
+				head: 'One float, counted once',
+				line: 'A float counts on a day when it has a profile in the thirty days that end on it.'
+			},
+			{
+				head: 'A dot where it surfaced',
+				line: 'Each dot is where the float’s newest profile was taken.'
+			}
+		],
+		limits: [
+			{
+				head: 'Where, not what',
+				line: 'This counts reports. It says nothing of the temperature or salt they measured.'
+			},
+			{ head: 'They have moved since', line: 'A dot is where a float was at its last report.' },
+			{
+				head: 'Not every float has a position',
+				line: 'Those without one are counted and not drawn.'
+			},
+			{
+				head: 'The newest counts can rise',
+				line: 'A report that reaches the index late is counted on its own day.'
+			},
+			{
+				head: 'Not every instrument in the sea',
+				line: 'Only Argo floats are here: no ships, moored buoys or other drifters.'
+			}
+		],
+		method: {
+			line: 'Floats with at least one profile in the thirty days that end on the day, from the index of profiles.',
+			history:
+				'From 1 January 2020, all counted from the newest index, so a late report changes its day.'
+		},
+		provider: 'Argo data at the programme',
+		cited: 'Argo floats with a profile in the last 30 days'
 	},
 	'reef-heat': {
 		name: 'Reef heat',

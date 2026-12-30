@@ -138,7 +138,29 @@ export function seaSentences(a: Today): string[] {
 	return out;
 }
 
+export const whole = (n: number) => n.toLocaleString('en-GB');
+
+export function placeSentences(a: Today): string[] {
+	const out = [
+		`${whole(a.value)} of our ${whole(a.of ?? 0)} places where it can be told were in a marine heatwave on ${shortDay(a.day)}.`
+	];
+	const left = factOf(a, 'not-worked-out');
+	if (left) out.push(`At ${whole(left)} more it is not worked out.`);
+	return out;
+}
+
+export function floatSentences(a: Today): string[] {
+	const out = [
+		`${whole(a.value)} Argo floats sent a report from inside the sea in the 30 days to ${shortDay(a.day)}.`
+	];
+	const left = factOf(a, 'without-position');
+	if (left) out.push(`${whole(left)} of them gave no position and are not on the map.`);
+	return out;
+}
+
 export function sentences(a: Today): string[] {
+	if (a.id === 'places-today') return placeSentences(a);
+	if (a.id === 'ocean-floats') return floatSentences(a);
 	if (a.id === 'ocean-temperature') return temperatureSentences(a);
 	if (a.id === 'marine-heatwaves') return heatwaveSentences(a);
 	if (a.id === 'el-nino') return ninoSentences(a);
@@ -147,6 +169,10 @@ export function sentences(a: Today): string[] {
 }
 
 export function headline(a: Today): { value: string; unit: string } {
+	if (a.id === 'places-today') {
+		return { value: `${whole(a.value)} of ${whole(a.of ?? 0)}`, unit: 'places' };
+	}
+	if (a.id === 'ocean-floats') return { value: whole(a.value), unit: 'floats' };
 	if (a.id === 'ocean-temperature') {
 		return { value: degrees(a.value, 2, false), unit: `(${(a.value * 1.8 + 32).toFixed(1)} °F)` };
 	}

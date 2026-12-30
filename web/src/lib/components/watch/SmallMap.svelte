@@ -8,9 +8,16 @@
 	// Each product's classes, from the lowest; a place in none is drawn pale.
 	const COLOURS: Record<string, string[]> = {
 		'marine-heatwaves': ['#deaa58', '#e77034', '#cd3034', '#8e164a'],
+		'places-today': ['#f2b84b', '#e6f4f7'],
+		'ocean-floats': ['#e6f4f7'],
 		'reef-heat': ['#ffb896', '#ff847a', '#f2587c']
 	};
-	const NONE = '#a9f0e6';
+	// A point of no class, and what the key calls it.
+	const NONE: Record<string, [string, string]> = {
+		'reef-heat': ['#a9f0e6', words.map.under],
+		'places-today': ['#6f8796', words.map.notWorkedOut]
+	};
+	const none = $derived(NONE[id]);
 	const LAND = 255;
 	// The longitude at the map's left edge.
 	const FROM = 20;
@@ -40,12 +47,13 @@
 
 	const cell = $derived(360 / info.columns);
 	const dots = $derived(
-		info.points.map((point) => ({
+		// The floats' dots are in the grid already.
+		(id === 'ocean-floats' ? [] : info.points).map((point) => ({
 			name: point.name,
 			x: ((point.lon - FROM + 720) % 360) / cell,
 			y: (info.north - point.lat) / cell,
 			r: point.code ? 16 : 10,
-			fill: colours[point.code - 1] ?? NONE
+			fill: colours[point.code - 1] ?? none?.[0]
 		}))
 	);
 </script>
@@ -61,10 +69,10 @@
 	{/if}
 </div>
 <ul class="key">
-	{#if info.points.length}<li><i style:background={NONE}></i>{words.map.under}</li>{/if}
 	{#each info.classes as one (one.code)}
 		<li><i style:background={colours[one.code - 1]}></i>{one.word}</li>
 	{/each}
+	{#if none}<li><i style:background={none[0]}></i>{none[1]}</li>{/if}
 </ul>
 
 <style>

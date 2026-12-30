@@ -75,7 +75,9 @@ describe('the list of what we watch', () => {
 			'/data/watch/ocean-temperature',
 			'/data/watch/marine-heatwaves',
 			'/data/watch/el-nino',
-			'/data/watch/seas'
+			'/data/watch/seas',
+			'/data/watch/places-today',
+			'/data/watch/ocean-floats'
 		]);
 		expect(text(body).replace('1997', '')).not.toMatch(/\d/);
 		expect(fetch).not.toHaveBeenCalled();
@@ -162,6 +164,17 @@ describe('the page of one question', () => {
 		expect(body).toContain('0.50 °C (0.9 °F) warmer than usual for 2 March.');
 		expect(body).toContain('/data/watch/x.');
 		expect(body).not.toContain('{address}');
+	});
+});
+
+describe('the choices of a page', () => {
+	it('offers the baselines on the heatwaves alone', () => {
+		const tabs = (id: 'marine-heatwaves' | 'places-today' | 'ocean-floats') =>
+			text(render(WatchPage, { props: { id } }).body);
+
+		expect(tabs('marine-heatwaves')).toContain('Against 1982–2011');
+		expect(tabs('places-today')).not.toContain('Against 1982–2011');
+		expect(tabs('ocean-floats')).not.toContain('Against 1982–2011');
 	});
 });
 

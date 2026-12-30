@@ -14,7 +14,14 @@ export const PRODUCT_IDS = [
 export type ProductId = (typeof PRODUCT_IDS)[number];
 
 // The questions the pages can draw.
-export type WatchId = 'ocean-temperature' | 'marine-heatwaves' | 'el-nino' | 'seas' | 'reef-heat';
+export type WatchId =
+	| 'ocean-temperature'
+	| 'marine-heatwaves'
+	| 'el-nino'
+	| 'seas'
+	| 'places-today'
+	| 'reef-heat'
+	| 'ocean-floats';
 
 // Those whose product answers. Only these are built, listed and linked: reef heat joins when its
 // product answers.
@@ -22,7 +29,9 @@ export const WATCH_IDS: readonly WatchId[] = [
 	'ocean-temperature',
 	'marine-heatwaves',
 	'el-nino',
-	'seas'
+	'seas',
+	'places-today',
+	'ocean-floats'
 ];
 
 export interface Fact {
