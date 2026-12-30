@@ -1,6 +1,6 @@
 # PRD-007 — Sources and credits
 
-> **Status** · Draft v0.8 · 2026-12-30  
+> **Status** · Draft v0.9 · 2026-12-30  
 > **Sources** · BA-02 §2, §9; BA-06; the mock-up (`web/mockup/sources.html`, `credits.html`, `colophon.html`,
 > `library.html`); the owner's decisions D9, D11, D12, D13, D16, D19, D42, D47 to D51, D202; RFC-007; ADR-002, ADR-008  
 > **Audiences** · developer-data-user, student-researcher, curious-non-specialist, diver (PA §audiences)  
@@ -90,7 +90,8 @@ first, they are how a thing gets onto the site at all.
 - Reporting an error from a page. It is not in V1.
 - Permission to reuse what Bathys shows under another's terms. Such material is shown with its licence named
   and left out of anything offered for reuse.
-- A reading list of books, documentaries and journals. The Library in V1 is the sources the site's pages link to.
+- A reading list and a watch list on this surface. They are two pages of Science
+  ([PRD-005](PRD-005-science.md), UXS-007). The Library stays the sources the site's pages link to, theirs among them.
 - A list of corrections on any page.
 - The mock-up's Map uses page (`uses.html`), a review page and not a surface of the site.
 - An assistant that answers questions about the sources. It comes later.
@@ -130,6 +131,8 @@ so.
 
 ## Changelog
 
+- v0.9 · 2026-12-30 · The owner has decided for a reading list and a watch list, which v0.8 left out of scope: they
+  are pages of Science from version 1.1. The Library is unchanged, the sources of our pages.
 - v0.8 · 2026-12-30 · Links PRD-009, the data products under the same surface.
 - v0.7 · 2026-12-26 · The photographer's own photographs are all rights reserved, shown with the photographer's
   permission (D202).

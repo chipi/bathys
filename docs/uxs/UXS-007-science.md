@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.28 · 2026-12-29  
+> **Status** · Draft v0.29 · 2026-12-30  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -33,7 +33,7 @@ work (D61, D64, D177).
 In scope · the landing (head, ocean in section, "Also here"); the tree of Science; the glossary's page; a science
 section (101 with its instrument, rows of science articles, neighbours); a science article in its one shape, with its
 figures, side column and sources; the "short piece" and "planned" states; the page as it looks on arrival at a term or
-zone.  
+zone; the reading list and the watch list.  
 Non-goals · the top bar, bottom bar, footer and the Science Lens (UXS-003); an instrument's own appearance (UXS-008);
 the writing of a 101, a science article or a term; how a picture is made (the
 [science article recipe](../recipes/science-article.md)).  
@@ -194,6 +194,23 @@ One page at `/science/articles`: a crumb, the title "Every science article" and 
 
 The page is reached by the link "Every science article": at the foot of the tree, under "Also here" on the landing, and at the foot of every science article after its neighbours. On the landing and the article it is a 44px line in weight 600.
 
+### The reading list and the watch list
+
+Two pages, `/science/reading-list` and `/science/watch-list`, in one shape, with no tree. At most 1120px wide, with one
+left edge for the crumb, the title, the text, the drawings and the sections. A crumb, the title, one line, a sentence
+that says none of the works is ours and none is reviewed by us, and links to the other list and the Library. Then the
+section names as links on one wrapping line between two hairlines.
+
+A section may open with a drawing of ours that fits it, shown whole at the page's width, never cropped, with its
+credit stamp. Below a hairline, the section's name (display family, weight 300) and its line stand beside the entries
+from 960px, held in view while they scroll, and above them on a narrower screen. An entry is not a card: the title,
+which is the link to its maker's, publisher's, broadcaster's or catalogue page, in the display family at 1.55rem; the
+maker; two or three sentences; one mono line with the year, the language where it is not English, who it is for and
+whose page the link is; and "Goes with", our own pages. No cover, poster, still or logo of anyone else's, no italics,
+no pills. The order of sections and entries runs from where a reader starts to where a reader goes furthest.
+
+The pages are reached from "Also here" on the Science landing, from the Library and from search.
+
 ### Figures
 
 | Kind | Rule |
@@ -345,6 +362,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.29 · 2026-12-30 · The reading list and the watch list.
 - v0.28 · 2026-12-29 · A third figure: a chart or a map of ours, linked at full size; at most two generated
   explainers.
 - v0.27 · 2026-12-29 · §Figures: the card of an interactive figure; the landing lists the figures (ADR-027).
