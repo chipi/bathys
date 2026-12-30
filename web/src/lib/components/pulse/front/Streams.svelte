@@ -4,12 +4,12 @@ lasted and how large they were. -->
 	import { eventAddress } from '#lib/address.ts';
 	import { front as words } from '#lib/strings/pulse-front.ts';
 	import {
-		capital,
+		areaName,
 		countWords,
 		dayOfYear,
+		longDay,
 		million,
 		month,
-		shortName,
 		type PulseData,
 		type PulseEvent
 	} from './front.ts';
@@ -43,10 +43,17 @@ lasted and how large they were. -->
 		'#9c4a4a'
 	];
 
-	// Each area day by day, from the days held of it: straight between them, then smoothed.
+	const name = (event: PulseEvent) => areaName(event.name ?? '');
+	const about = (event: PulseEvent) =>
+		words.strong.one(name(event), event.days, million(event.area));
+
+	// Each of the largest day by day, from its "since" day: straight between the days held of it,
+	// then smoothed. Before that day it has no width; from it on, at least a hairline.
 	const layers = $derived.by(() => {
-		const made = data.events.map((event) => {
+		const largest = [...data.events].sort((a, b) => b.area - a.area).slice(0, 14);
+		return largest.map((event) => {
 			const raw = new Array<number>(length).fill(0);
+			const since = event.since.startsWith(year) ? dayOfYear(event.since) - 1 : 0;
 			const points = event.series.map(([d, a]) => [d.startsWith(year) ? dayOfYear(d) - 1 : 0, a]);
 			for (let k = 0; k < points.length; k++) {
 				const [from, a] = points[k];
@@ -56,6 +63,7 @@ lasted and how large they were. -->
 				}
 			}
 			const values = raw.map((_, i) => {
+				if (i < since) return 0;
 				let sum = 0;
 				let weights = 0;
 				for (let q = -5; q <= 5; q++) {
@@ -66,29 +74,34 @@ lasted and how large they were. -->
 				}
 				return sum / weights;
 			});
-			return { event, values, total: values.reduce((a, b) => a + b, 0) };
+			return { event, since, values };
 		});
-		return made.filter((one) => one.total > 0).sort((a, b) => b.total - a.total);
 	});
 
+	const HAIR = 0.8;
 	const river = $derived.by(() => {
-		const largest = layers.slice(0, 14);
-		const order: typeof largest = [];
-		largest.forEach((one, i) => (i % 2 ? order.unshift(one) : order.push(one)));
+		const order: typeof layers = [];
+		layers.forEach((one, i) => (i % 2 ? order.unshift(one) : order.push(one)));
 		const sum = Array.from({ length }, (_, i) => order.reduce((a, l) => a + l.values[i], 0));
-		const scale = (height - 40) / Math.max(1, ...sum);
-		const base = sum.map((s) => height / 2 - (s * scale) / 2);
+		const scale = (height - 60) / Math.max(1, ...sum);
+		const tall = (l: (typeof layers)[number], i: number) =>
+			i < l.since ? 0 : Math.max(HAIR, l.values[i] * scale);
+		const base = Array.from(
+			{ length },
+			(_, i) => height / 2 - order.reduce((a, l) => a + tall(l, i), 0) / 2
+		);
 		const x = (i: number) => (i / (length - 1)) * width;
 		return order.map((one) => {
 			const low = [...base];
-			one.values.forEach((v, i) => (base[i] += v * scale));
+			one.values.forEach((_, i) => (base[i] += tall(one, i)));
 			const high = [...base];
-			const points = (a: number[]) => a.map((v, i) => `${x(i).toFixed(1)} ${v.toFixed(1)}`);
-			const rank = largest.indexOf(one);
-			const name = shortName(one.event.name ?? '');
+			const points = (a: number[]) =>
+				a.slice(one.since).map((v, i) => `${x(one.since + i).toFixed(1)} ${v.toFixed(1)}`);
+			const rank = layers.indexOf(one);
+			const label = name(one.event);
 			const days = words.strong.days(one.event.days);
 			// A name stands in a stream only where it fits there whole.
-			const half = Math.ceil(((name.length * 7.6 + 12) / 2 / width) * (length - 1));
+			const half = Math.ceil(((label.length * 7.6 + 12) / 2 / width) * (length - 1));
 			let best = { room: 0, at: 0, y: 0 };
 			for (let i = half; i < length - half; i++) {
 				let upper = -Infinity;
@@ -102,20 +115,25 @@ lasted and how large they were. -->
 			}
 			return {
 				event: one.event,
+				rank,
 				colour: SHADES[rank],
-				dark: rank > 0,
 				d: `M${points(low).join('L')}L${points(high).reverse().join('L')}Z`,
 				label:
-					best.room >= 18 ? { x: x(best.at), y: best.y, name, days, two: best.room > 36 } : null
+					best.room >= 18
+						? { x: x(best.at), y: best.y, name: label, days, two: best.room > 36 }
+						: null
 			};
 		});
 	});
 
+	// Days on a straight scale; each circle's area is the sea it covered at its peak.
 	const circles = $derived.by(() => {
 		const narrow = width < 700;
 		const k = Math.max(0.42, width / 1160);
-		const most = Math.max(200, ...data.events.map((e) => e.days));
-		const x = (d: number) => 20 * k + Math.sqrt(d / most) * (width - (narrow ? 70 : 150));
+		const most = Math.max(250, ...data.events.map((e) => e.days));
+		const radius = (km2: number) => Math.sqrt(km2 / 1e6) * 15.5 * k;
+		const right = Math.max(10, ...data.events.map((e) => radius(e.area)));
+		const x = (d: number) => 10 + (d / most) * (width - 10 - right);
 		const high = narrow ? 340 : 440;
 		const made = [...data.events]
 			.sort((a, b) => b.area - a.area)
@@ -123,7 +141,7 @@ lasted and how large they were. -->
 				event,
 				x: x(event.days),
 				y: high / 2 - 14,
-				r: Math.max(2.5, Math.sqrt(event.area / 1e6) * 15.5 * k)
+				r: Math.max(2.5, radius(event.area))
 			}));
 		for (let turn = 0; turn < 400; turn++) {
 			for (let a = 0; a < made.length; a++) {
@@ -146,7 +164,8 @@ lasted and how large they were. -->
 		return {
 			high,
 			made,
-			ticks: [7, 30, 60, 100, 150, 200].filter((d) => d <= most).map((d) => ({ d, x: x(d) }))
+			reference: radius(1e6),
+			ticks: [0, 50, 100, 150, 200, 250].map((d) => ({ d, x: x(d) }))
 		};
 	});
 
@@ -157,11 +176,7 @@ lasted and how large they were. -->
 			at: ((dayOfYear(`${year}-${String(m + 1).padStart(2, '0')}-01`) - 1) / (length - 1)) * width
 		})).filter((one) => one.at < width - 20)
 	);
-	const said = $derived(
-		read
-			? words.strong.one(capital(read.name ?? ''), read.days, million(read.area))
-			: words.strong.point
-	);
+	const said = $derived(read ? about(read) : words.strong.point);
 
 	function key(event: KeyboardEvent, k: number) {
 		const to = { ArrowRight: 1 - k, ArrowLeft: 1 - k, Home: 0, End: 1 }[event.key];
@@ -178,21 +193,24 @@ lasted and how large they were. -->
 
 <section class="pf-strong" aria-labelledby="pf-strong-h">
 	<h2 id="pf-strong-h">{words.strong.title}</h2>
-	<div class="pf-tabs" role="tablist" aria-label={words.strong.views.name}>
-		{#each VIEWS as one, k (one)}
-			<button
-				type="button"
-				role="tab"
-				id="pf-strong-{one}"
-				aria-selected={view === one}
-				aria-controls="pf-strong-panel"
-				tabindex={view === one ? 0 : -1}
-				onclick={() => (view = one)}
-				onkeydown={(event) => key(event, k)}
-			>
-				{names[one]}
-			</button>
-		{/each}
+	<div class="picked">
+		<div class="pf-tabs" role="tablist" aria-label={words.strong.views.name}>
+			{#each VIEWS as one, k (one)}
+				<button
+					type="button"
+					role="tab"
+					id="pf-strong-{one}"
+					aria-selected={view === one}
+					aria-controls="pf-strong-panel"
+					tabindex={view === one ? 0 : -1}
+					onclick={() => (view = one)}
+					onkeydown={(event) => key(event, k)}
+				>
+					{names[one]}
+				</button>
+			{/each}
+		</div>
+		<span class="day">{longDay(data.shown)}</span>
 	</div>
 	<div
 		id="pf-strong-panel"
@@ -212,11 +230,7 @@ lasted and how large they were. -->
 					<a
 						href={eventAddress(one.event.id)}
 						data-sveltekit-reload
-						aria-label={words.strong.one(
-							capital(one.event.name ?? ''),
-							one.event.days,
-							million(one.event.area)
-						)}
+						aria-label={about(one.event)}
 						onpointerenter={() => (read = one.event)}
 						onfocus={() => (read = one.event)}
 					>
@@ -225,34 +239,41 @@ lasted and how large they were. -->
 				{/each}
 				{#each river as one (one.event.id)}
 					{#if one.label}
-						<text
-							class={['in', { dark: one.dark }]}
-							x={one.label.x}
-							y={one.label.y + (one.label.two ? -2 : 5)}>{one.label.name}</text
+						<text class="in" x={one.label.x} y={one.label.y + (one.label.two ? -2 : 5)}
+							>{one.label.name}</text
 						>
-						{#if one.label.two}<text
-								class={['in', 'small', { dark: one.dark }]}
-								x={one.label.x}
-								y={one.label.y + 15}>{one.label.days}</text
+						{#if one.label.two}<text class="in small" x={one.label.x} y={one.label.y + 15}
+								>{one.label.days}</text
 							>{/if}
 					{/if}
 				{/each}
 			</svg>
+			{#if width < 700}
+				<ul class="three">
+					{#each river
+						.filter((one) => one.rank < 3)
+						.sort((a, b) => a.rank - b.rank) as one (one.event.id)}
+						<li><i style:background={one.colour}></i>{name(one.event)}</li>
+					{/each}
+				</ul>
+			{/if}
 		{:else}
 			<svg {width} height={circles.high} role="group" aria-label={words.strong.circles}>
 				{#each circles.ticks as tick (tick.d)}
 					<path class="month" d="M{tick.x} 0V{circles.high - 26}" />
-					<text class="tk mid" x={tick.x} y={circles.high - 8}>{words.strong.days(tick.d)}</text>
+					<text
+						class={['tk', { mid: tick.d > 0 && tick.d < 250, end: tick.d >= 250 }]}
+						x={tick.x}
+						y={circles.high - 8}>{words.strong.days(tick.d)}</text
+					>
 				{/each}
+				<circle class="reference" cx="14" cy="16" r={circles.reference} />
+				<text class="tk" x={20 + circles.reference} y="20">{words.strong.reference}</text>
 				{#each circles.made as one (one.event.id)}
 					<a
 						href={eventAddress(one.event.id)}
 						data-sveltekit-reload
-						aria-label={words.strong.one(
-							capital(one.event.name ?? ''),
-							one.event.days,
-							million(one.event.area)
-						)}
+						aria-label={about(one.event)}
 						onpointerenter={() => (read = one.event)}
 						onfocus={() => (read = one.event)}
 					>
@@ -265,8 +286,8 @@ lasted and how large they were. -->
 					</a>
 				{/each}
 				{#each circles.made.slice(0, 3) as one (one.event.id)}
-					{#if one.r * 2 > shortName(one.event.name ?? '').length * 7.6}
-						<text class="in" x={one.x} y={one.y - 1}>{shortName(one.event.name ?? '')}</text>
+					{#if one.r * 2 > name(one.event).length * 7.6}
+						<text class="in" x={one.x} y={one.y - 1}>{name(one.event)}</text>
 						<text class="in small" x={one.x} y={one.y + 16}
 							>{words.million((one.event.area / 1e6).toFixed(0))}</text
 						>
@@ -309,12 +330,48 @@ lasted and how large they were. -->
 	}
 	.tk {
 		fill: #b9ced8;
-		font-size: 11.5px;
+		font-size: 12.5px;
 	}
 	.mid {
 		text-anchor: middle;
 	}
+	.picked {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 4px 20px;
+	}
+	.day {
+		color: var(--muted);
+		font-size: 0.86rem;
+	}
+	.end {
+		text-anchor: end;
+	}
+	.reference {
+		fill: none;
+		stroke: #b9ced8;
+	}
+	.three {
+		display: grid;
+		gap: 4px;
+		margin: 8px 0 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.86rem;
+	}
+	.three i {
+		display: inline-block;
+		inline-size: 10px;
+		block-size: 10px;
+		margin-inline-end: 8px;
+		border-radius: 2px;
+	}
 	.in {
+		paint-order: stroke;
+		stroke: rgb(5 11 20 / 0.75);
+		stroke-width: 3px;
 		fill: #fff;
 		font-size: 14px;
 		font-weight: 500;
@@ -324,9 +381,6 @@ lasted and how large they were. -->
 	.in.small {
 		font-size: 12.5px;
 		font-weight: 400;
-	}
-	.in.dark {
-		fill: #2a1206;
 	}
 	.read {
 		min-block-size: 3em;

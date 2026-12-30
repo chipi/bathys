@@ -42,13 +42,20 @@ export const front = {
 		strength: (day: string) => `Share of the ocean in a heatwave, ${day}`,
 		seasons: (first: string, now: string) =>
 			`The same share, day by day: a ring a year since ${first}, ${now} in amber`,
-		latitude: 'How much warmer than usual, from north to south',
-		oceans: 'Share of each ocean in a heatwave; inner petal, strong or worse',
-		nino: 'The sea off Peru against the usual: this El Niño beside that of 1997',
-		ninoNot: 'The sea off Peru against the usual: this year and last beside 1997'
+		latitude: 'How much warmer than the 1971 to 2000 average, from north to south',
+		oceans:
+			'Share of each ocean in a heatwave; inner petal, strong or worse. The Caribbean is counted apart from the Atlantic.',
+		nino: 'The sea off Peru against its 1971 to 2000 average: this El Niño beside that of 1997',
+		ninoNot: 'The sea off Peru against its 1971 to 2000 average: this year and last beside 1997'
 	},
-	yearly: (from: string, to: string) => `From ${from} of the ocean to ${to}`,
+	yearly: 'Each year’s average share',
+	yearlyAlt: (first: number, from: string, last: number, to: string) =>
+		`From ${from} of the ocean in ${first} to ${to} in ${last} so far.`,
 	ofTheOcean: 'of the ocean',
+	baseline: '1971–2000',
+	baselineAcross: '1982–2011',
+	mapKey: 'Strength of heatwave',
+	yearSoFar: (year: number, share: string) => `${year} so far, ${share}`,
 	now: 'now',
 	usual: 'usual',
 	oceans: {
@@ -65,23 +72,23 @@ export const front = {
 		`${strength} · ${days} days · peak ${peak}`,
 	million: (value: string) => `${value} million km²`,
 	strip: {
-		sst: (day: string) => `the sea’s surface, ${day}`,
+		share: (day: string) => `of the ocean in a heatwave, ${day}`,
 		anom: 'above the 1971 to 2000 average',
-		peru: 'off Peru, where El Niño shows',
-		peruNot: 'off Peru, against the 1971 to 2000 average'
+		peru: 'off Peru'
 	},
-	stateLine: (day: string, late: boolean) =>
-		`Data to ${day}${late ? ', late' : ''}. The newest weeks are preliminary.`,
+	stateLine: (temperatures: string, heatwaves: string, late: boolean) =>
+		`Temperatures to ${temperatures}, heatwaves to ${heatwaves}; the newest weeks are preliminary.${late ? ' The data is late.' : ''}`,
 	years: {
 		title: 'Warmer, decade by decade',
 		line: (first: string) => `Every line is one year since ${first}`,
 		on: (day: string) => `on ${day}`,
+		shade: 'Lines shaded by year',
 		four: 'The four warmest years on this day of the year.',
 		alt: (first: string, last: string) =>
 			`The sea’s surface temperature through the year, one line for each year from ${first} to ${last}.`
 	},
 	stripes: {
-		line: 'Each year’s average sea temperature up to this day of the year: blue cooler, red warmer',
+		line: 'Each year’s average up to this day of the year',
 		alt: 'Each year’s average',
 		year: 'Year',
 		value: 'Average, °C'
@@ -90,7 +97,7 @@ export const front = {
 		title: 'El Niño’s year',
 		titleNot: 'The year in five seas',
 		views: { name: 'How the year is shown', seas: 'Sea by sea', pacific: 'Across the Pacific' },
-		lead: 'How much warmer than usual five seas were, on one scale, against the 1971 to 2000 average.',
+		lead: 'How much warmer than the 1971 to 2000 average five seas were, on one scale.',
 		first: (peru: string, equator: string) =>
 			`This year it showed off Peru first: 2 °C above usual there on ${peru}, at the Equator on ${equator}.`,
 		below: 'Below, on the same months, today’s strong heatwaves.',
@@ -103,9 +110,9 @@ export const front = {
 		} as Record<string, [string, string]>,
 		day: 'Day',
 		pacific:
-			'The Equator from Indonesia to South America, through the year from top to bottom. The brighter, the warmer than usual. Against the 1982 to 2011 average of the day, lightly smoothed.',
+			'The Equator from Indonesia to South America, through the year from top to bottom. The brighter, the warmer than the 1982 to 2011 average of the day. Lightly smoothed.',
 		pacificAlt: (from: string, to: string, warmest: string) =>
-			`The Equator across the Pacific from ${from} to ${to}. The warmest there on the last day is ${warmest} above usual.`,
+			`The Equator across the Pacific from ${from} to ${to}. The warmest there on the last day is ${warmest} above the 1982 to 2011 average.`,
 		places: ['Indonesia and New Guinea', 'date line', 'Galápagos', 'America'],
 		cooler: 'cooler',
 		warmer: (value: string) => `${value} °C warmer`
@@ -115,8 +122,8 @@ export const front = {
 		views: { name: 'How they are shown', river: 'As they grew', all: (n: string) => `All ${n}` },
 		river:
 			'The wider a stream, the more sea it covered that day. The largest are shown; heatwaves can join and split.',
-		circles:
-			'Farther right, it has lasted longer; the larger the circle, the more sea it covered at its peak.',
+		circles: 'The area of the circle is the sea it covered at its peak.',
+		reference: '1 million km²',
 		source: 'NOAA OISST v2.1, computed by Bathys. The newest weeks are preliminary.',
 		days: (n: number) => `${n} days`,
 		one: (name: string, days: number, area: string) => `${name}: ${days} days, ${area} at its peak`,
@@ -125,11 +132,9 @@ export const front = {
 	look: {
 		title: 'Look closer',
 		what: 'What the chart shows',
-		kinds: { anomaly: 'Above average', sst: 'Temperature', share: 'Share in a heatwave' },
+		kinds: { anomaly: 'Warmer than average', sst: 'Temperature', share: 'Share in a heatwave' },
 		move: 'Move along the line to read any day.',
-		judged: 'Heatwaves are judged against',
-		other: '; against the warmer years',
-		less: ', less of the ocean counts.',
+		less: 'Against the warmer years 1991 to 2020, less of the ocean counts.',
 		anomaly: 'Against the 1971 to 2000 average, 60°S to 60°N.',
 		sst: 'The mean of the ocean from 60°S to 60°N.',
 		highest: (value: string, day: string) => `highest: ${value}, ${day}`,

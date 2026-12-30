@@ -9,7 +9,7 @@
 	} from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import { position, shortDay, years } from '#lib/components/ui/format.ts';
-	import { countWords } from './front/front.ts';
+	import { areaName, countWords } from './front/front.ts';
 	import Citation from '#lib/components/ui/Citation.svelte';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { heatwave as words, live, pulse } from '#lib/strings/index.ts';
@@ -70,9 +70,7 @@
 		event.lat === null || event.lon === null ? null : position(event.lat, event.lon);
 
 	const named = (event: ListedEvent) =>
-		event.region_name
-			? event.region_name[0].toUpperCase() + event.region_name.slice(1)
-			: (centre(event) ?? event.id);
+		event.region_name ? areaName(event.region_name) : (centre(event) ?? event.id);
 
 	const COLOURS = ['#deaa58', '#df8a4a', '#c9413f', '#8e2458'];
 	// The circle's area is the sea's.
@@ -183,19 +181,19 @@
 		color: var(--muted);
 	}
 	.areas {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
 		column-gap: 56px;
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
 	@media (min-width: 900px) {
+		/* Read down the first column, then the second. */
 		.areas {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			columns: 2;
 		}
 	}
 	li {
+		break-inside: avoid;
 		border-top: 1px solid var(--rule);
 	}
 	li a {

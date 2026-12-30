@@ -5,7 +5,7 @@ headline, the largest two named where they are, and the display. -->
 	import { front as words } from '#lib/strings/pulse-front.ts';
 	import Display from './Display.svelte';
 	import { heat } from './paint.ts';
-	import { capital, longDay, million, shareWords, type PulseData } from './front.ts';
+	import { areaName, longDay, million, shareWords, type PulseData } from './front.ts';
 
 	let {
 		data,
@@ -35,6 +35,8 @@ headline, the largest two named where they are, and the display. -->
 	const headline = $derived(
 		data ? words.headline(shareWords(data.share.all)) : (still?.alt ?? words.without)
 	);
+
+	const STRENGTHS = ['#deaa58', '#e77034', '#cd3034', '#8e164a'];
 
 	let canvas = $state<HTMLCanvasElement>();
 
@@ -110,7 +112,7 @@ headline, the largest two named where they are, and the display. -->
 						<g class="callout">
 							<path d="M{x0} {y0}L{bx + 200} {by - 6}H{bx}" />
 							<circle cx={x0} cy={y0} r="3.4" />
-							<text class="ca" x={bx} y={by - 13}>{capital(event.name ?? '')}</text>
+							<text class="ca" x={bx} y={by - 13}>{areaName(event.name ?? '')}</text>
 							<text class="cb" x={bx} y={by + 11}
 								>{words.callout(
 									words.strength[event.severity - 1] ?? '',
@@ -126,6 +128,13 @@ headline, the largest two named where they are, and the display. -->
 			{/if}
 		</div>
 	</div>
+	{#if data}
+		<ul class="key" aria-label={words.mapKey}>
+			{#each words.strength as name, k (name)}
+				<li><i style:background={STRENGTHS[k]}></i>{name}</li>
+			{/each}
+		</ul>
+	{/if}
 	<p class="state" role="status">{failed ? words.failed : ''}</p>
 	<div class={['hud', { waiting: !data && !failed }]}>
 		{#if data}<Display {data} />{/if}
@@ -184,6 +193,32 @@ headline, the largest two named where they are, and the display. -->
 		inset-inline-end: var(--pf-edge);
 		inline-size: 372px;
 	}
+	.key {
+		position: absolute;
+		z-index: 2;
+		inset-block-start: 540px;
+		inset-inline-start: var(--pf-edge);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin: 0;
+		padding: 5px 10px;
+		list-style: none;
+		border-radius: 8px;
+		background: rgb(5 15 25 / 0.8);
+		color: var(--ink);
+		font-size: 0.78rem;
+	}
+	.key li {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+	.key i {
+		inline-size: 10px;
+		block-size: 10px;
+		border-radius: 2px;
+	}
 	.state {
 		margin: 0;
 		padding-inline: var(--pf-edge);
@@ -191,7 +226,7 @@ headline, the largest two named where they are, and the display. -->
 	}
 	text {
 		fill: #b9ced8;
-		font-size: 11.5px;
+		font-size: 12.5px;
 	}
 	.line {
 		stroke: rgb(207 230 239 / 0.13);
@@ -228,6 +263,10 @@ headline, the largest two named where they are, and the display. -->
 		font-size: 12px;
 	}
 	@media (max-width: 899px) {
+		.key {
+			position: static;
+			margin: 8px var(--pf-edge) 0;
+		}
 		h1 {
 			position: static;
 			padding-inline: var(--pf-edge);

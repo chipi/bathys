@@ -1,6 +1,6 @@
 # RFC-022 — Data for interactive figures
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §contracts/route-table · TA §constraints/every-number-has-evidence ·
 > TA §constraints/no-provider-data-in-repo · TA §constraints/hermetic-build  
 > **Related** · PRD-008, ADR-027, RFC-002, RFC-014  
@@ -61,6 +61,24 @@ home of the areas, the classes of a frame and the claims a figure may make.
 A first run on the held files, 1982 to 25 December 2026, without the database record: the time map's bundle of 2,348
 days took under half a minute and its six years of frames, drawn at two cells to a source cell, are under 1 MB gzipped, the larger edition about 0.6 MB; the year chart's, of 16,430 days, took a
 little over three minutes and its series are 0.55 MB before compression. Both are within the 3 MB of a figure.
+
+A figure keeps its current revision and the seven before it; a run removes the older ones once the pointer names the
+new one, and never the caches. A manifest names every input file and is about 3 MB, so a revision a day would add
+about a gigabyte a year. The rule is the same for every figure. An evidence record keeps the SHA-256 of a manifest
+that has been removed; the file itself can then be made again only from the same inputs under the same method.
+
+The Pulse bundle is written only where it agrees with what the site publishes: its day is the day of the open
+heatwaves and of the published share, and its share is that share. Where detection has not run, or has failed, since
+the newest days were loaded, the run fails with a line that says so and the bundle before it stands.
+
+The same command builds one more bundle, `pulse`, served by the same two routes: every number the Pulse page says
+down to its heatwaves' drawings, and the day's categories as one grid of the cells, which the page smooths and paints.
+Heatwaves are found by the site's own method against 1982 to 2011 and the listed areas are read from the database;
+"warmer than usual" is the daily files' anomaly against 1971 to 2000, and the Equator across the Pacific is against
+1982 to 2011. The daily share of each year since 1982 and the ocean's daily temperature take about half an hour to find
+the first time and are then kept in the data directory; a later run finds again only the years that can still change,
+and takes under a minute. On the files held to 25 December 2026 the bundle is 142 KB of numbers before compression and
+a 36 KB grid.
 
 ## Alternatives considered
 

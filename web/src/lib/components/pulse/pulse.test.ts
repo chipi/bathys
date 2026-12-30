@@ -464,7 +464,7 @@ describe('the name of a strong area', () => {
 		);
 
 		expect(shown).toContain(
-			'Tropical Pacific Ocean, east severe · since 1 Jan centred 11.6° S, 106.9° W'
+			'Tropical Pacific, east severe · since 1 Jan centred 11.6° S, 106.9° W'
 		);
 	});
 });

@@ -1,7 +1,7 @@
 <!-- The display on the map: one of five views of the day, over the line of each year's share. -->
 <script lang="ts">
 	import { front as words } from '#lib/strings/pulse-front.ts';
-	import { longDay, month, nearest, opening, signed, type PulseData } from './front.ts';
+	import { longDay, month, opening, signed, type PulseData } from './front.ts';
 
 	let { data }: { data: PulseData } = $props();
 
@@ -73,7 +73,7 @@
 
 	// Off Peru, two years side by side on one axis of 730 days.
 	const nx = (day: string, first: number) =>
-		30 + ((Date.parse(day) - Date.UTC(first, 0, 1)) / 86_400_000 / 730) * 288;
+		40 + ((Date.parse(day) - Date.UTC(first, 0, 1)) / 86_400_000 / 730) * 278;
 	const ny = (v: number) => 208 - ((v + 1.2) / 8.6) * 196;
 	const peru = $derived(
 		data.peru.map((pair) => ({
@@ -111,7 +111,6 @@
 	const yearly = $derived(data.yearly.map(([, v], k): [number, number] => [yx(k), yy(v)]));
 	const firstYear = $derived(data.yearly[0]);
 	const lastYear = $derived(data.yearly.at(-1)!);
-	const most = $derived(Math.max(...data.yearly.map(([, v]) => v)));
 
 	const caption = $derived(
 		view === 'strength'
@@ -200,11 +199,18 @@
 					<text class="ca mid" x={62 + warmest[1] * 92} y={zy(warmest[0]) - 22}
 						>{signed(warmest[1])} °C</text
 					>
-					<text class="tk mid" x="62" y="230">{words.usual}</text>
+					{#each [1, 2] as v (v)}
+						<path class="grid" d="M{62 + v * 92} 6V214" />
+						<text class="tk mid" x={62 + v * 92} y="230">+{v} °C</text>
+					{/each}
+					<text class="tk mid" x="62" y="230">{words.baseline}</text>
 				</svg>
 			{:else if view === 'oceans'}
 				<svg viewBox="-163 -122 326 246" role="img" aria-label={caption}>
-					{#each [25, 50, 75] as v (v)}<circle class="guide" r={petalR(v)} />{/each}
+					{#each [50, 100] as v (v)}
+						<circle class="guide" r={petalR(v)} />
+						<text class="tk mid" y={petalR(v) + 4}>{v}%</text>
+					{/each}
 					{#each petals as one (one.key)}
 						<path class="petal" d={one.outer} />
 						<path class="inner" d={one.inner} />
@@ -215,8 +221,9 @@
 			{:else}
 				<svg viewBox="0 0 326 236" role="img" aria-label={caption}>
 					{#each [0, 2, 4, 6] as v (v)}
-						<path class={v ? 'grid' : 'zero'} d="M30 {ny(v)}H322" />
-						<text class="tk" x="0" y={ny(v) + 4}>{v ? `+${v}°` : words.usual}</text>
+						<path class={v ? 'grid' : 'zero'} d="M40 {ny(v)}H322" />
+						<text class="tk" x="0" y={ny(v) + 4}>{v ? `+${v} °C` : '0 °C'}</text>
+						{#if !v}<text class="tk end" x="322" y={ny(0) + 14}>{words.baseline}</text>{/if}
 					{/each}
 					<defs>
 						<linearGradient id="pf-nino-area" x2="0" y2="1">
@@ -227,25 +234,30 @@
 					<path class="before" d={path(before.points)} />
 					<path
 						fill="url(#pf-nino-area)"
-						d="{path(current.points)}L{current.points.at(-1)![0]} {ny(0)}L30 {ny(0)}Z"
+						d="{path(current.points)}L{current.points.at(-1)![0]} {ny(0)}L40 {ny(0)}Z"
 					/>
 					<path class="now" d={path(current.points)} />
 					<circle class="dot" cx={current.points.at(-1)![0]} cy={current.points.at(-1)![1]} r="4" />
 					<text class="ca cool" x="232" y={ny(3.5)}>{before.first}–{before.first + 1}</text>
 					<text class="ca warm mid" x="110" y={ny(5.4)}>{current.first}</text>
 					{#each [0, 181, 365, 546] as d, i (d)}
-						<text class="tk" x={30 + (d / 730) * 288} y="230">{month(i % 2 ? 6 : 0)}</text>
+						<text class="tk" x={40 + (d / 730) * 278} y="230">{month(i % 2 ? 6 : 0)}</text>
 					{/each}
 				</svg>
 			{/if}
 		</div>
 		<p class="caption">{caption}</p>
 	</div>
-	<p class="flow">{words.yearly(nearest(firstYear[1] / 100)[1], nearest(most / 100)[1])}</p>
+	<p class="flow">{words.yearly}</p>
 	<svg
 		viewBox="0 0 326 108"
 		role="img"
-		aria-label={words.yearly(percent(firstYear[1]), percent(most))}
+		aria-label={words.yearlyAlt(
+			firstYear[0],
+			percent(firstYear[1]),
+			lastYear[0],
+			percent(lastYear[1])
+		)}
 	>
 		<defs>
 			<linearGradient id="pf-yearly-area" x2="1">
@@ -261,7 +273,7 @@
 		<path fill="url(#pf-yearly-area)" d="{path(yearly)}L318 88H2Z" />
 		<path fill="none" stroke="url(#pf-yearly-line)" stroke-width="2.2" d={path(yearly)} />
 		<circle class="dot" cx="318" cy={yy(lastYear[1])} r="4" />
-		<text class="ca end" x="306" y={yy(lastYear[1]) + 3}>{percent(lastYear[1])}</text>
+		<text class="ca end" x="310" y="12">{words.yearSoFar(lastYear[0], percent(lastYear[1]))}</text>
 		<text class="ca" x="2" y={yy(firstYear[1]) - 12}>{percent(firstYear[1])}</text>
 		<text class="tk" x="2" y="104">{firstYear[0]}</text>
 		<text class="tk end" x="320" y="104">{lastYear[0]}</text>
@@ -365,7 +377,7 @@
 	}
 	.tk {
 		fill: #b9ced8;
-		font-size: 11.5px;
+		font-size: 12.5px;
 	}
 	.ca {
 		font-size: 14px;

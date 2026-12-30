@@ -15,6 +15,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable, Sequence
@@ -46,6 +47,36 @@ WEIGHT = np.cos(np.radians(LAT))[:, None]
 BAND = np.abs(LAT)[:, None] < 60
 
 Read = Callable[[built.Input, str], np.ndarray]
+
+
+@dataclass(frozen=True)
+class Published:
+    """What the site says now, which the bundle has to agree with: the day its open heatwaves
+    stand on, and the share of the ocean with the day of that share."""
+
+    open_on: date | None
+    share_on: date | None
+    share: float | None
+
+
+class Mismatch(LookupError):
+    """The day files and the detected heatwaves do not speak of the same day."""
+
+
+def check_published(data: dict, published: Published) -> None:
+    """Refuses a bundle whose map would stand beside another day's heatwaves: the detection has
+    not run, or failed, since the newest days were loaded."""
+    shown = data["shown"]
+    for what, day in (("open heatwaves", published.open_on), ("share", published.share_on)):
+        if day is None or day.isoformat() != shown:
+            raise Mismatch(
+                f"the map is of {shown} and the published {what} of {day}; run heatwave-detect"
+            )
+    if published.share is None or abs(published.share - data["share"]["all"]) > 0.01:
+        raise Mismatch(
+            f"the share of {shown} is {data['share']['all']} here and {published.share} "
+            "as published; run heatwave-detect"
+        )
 
 
 def read_day(item: built.Input, variable: str) -> np.ndarray:
@@ -229,15 +260,23 @@ def _event(event: dict, year: int) -> dict:
     }
 
 
-def open_events(conn) -> list[dict]:
-    """The strong heatwave areas that are open, each with the size of its area day by day: the
-    list the pages' own route gives."""
+def open_events(conn) -> tuple[list[dict], Published]:
+    """The strong heatwave areas that are open, each with the size of its area day by day, as the
+    pages' own route lists them; with the day they stand on and the share the site publishes."""
     from sqlalchemy import select
 
     from .event_list import _list
+    from .series_routes import _share
     from .tables import ocean_event_day as of_day
 
-    listed = _list(conn, BASELINE, "open", None, None).model_dump(mode="json")["events"]
+    answer = _list(conn, BASELINE, "open", None, None)
+    listed = answer.model_dump(mode="json")["events"]
+    share = _share(conn, BASELINE, {})
+    published = Published(
+        open_on=answer.open_on,
+        share_on=share[0].as_of if share else None,
+        share=share[0].value if share else None,
+    )
     days: dict[str, list] = {}
     rows = conn.execute(
         select(of_day.c.event_id, of_day.c.day, of_day.c.area_km2)
@@ -246,7 +285,7 @@ def open_events(conn) -> list[dict]:
     )
     for event_id, day, area in rows:
         days.setdefault(event_id, []).append({"day": day.isoformat(), "area_km2": area})
-    return [{**e, "days": days.get(e["id"], [])} for e in listed]
+    return [{**e, "days": days.get(e["id"], [])} for e in listed], published
 
 
 def facts(
@@ -416,9 +455,11 @@ def build(
     out: Path,
     root: Path,
     events: Sequence[dict],
+    published: Published,
     read: Read = read_day,
 ) -> built.Bundle:
-    """The bundle, written under its revision."""
+    """The bundle, written under its revision; nothing of it where it would not agree with what is
+    published."""
     if not held:
         raise LookupError("no day file is held")
     thr = cells.thresholds(root, BASELINE)
@@ -433,6 +474,7 @@ def build(
         by_day, out / ID / "sst.json", built.METHOD_VERSION, lambda y: year_sst(by_day, y, read)
     )
     data, grid = facts(held, events, daily, sst, thr, root, read)
+    check_published(data, published)
     record_of = {
         "figure": ID,
         "method": {

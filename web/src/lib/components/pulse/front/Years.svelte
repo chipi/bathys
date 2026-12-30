@@ -20,6 +20,14 @@ day of the year. -->
 	const path = $derived((points: [number, number][]) =>
 		points.map(([d, v], k) => `${k ? 'L' : 'M'}${x(d).toFixed(1)} ${y(v).toFixed(1)}`).join('')
 	);
+	// Two whole degrees inside the lines' span, or the halves where it holds one.
+	const degreesAt = $derived.by(() => {
+		const whole = [];
+		for (let v = Math.ceil(span[0]); v <= span[1]; v++) whole.push(v);
+		return whole.length > 1
+			? whole.slice(-2)
+			: [Math.ceil(span[0] * 2) / 2, Math.floor(span[1] * 2) / 2];
+	});
 	const end = $derived(newest[1].at(-1)!);
 	const middle = $derived(newest[1][Math.floor(newest[1].length * 0.47)]);
 </script>
@@ -34,6 +42,10 @@ day of the year. -->
 					class="year"
 				/>
 			{/each}
+			{#each degreesAt as v (v)}
+				<path class="degree" d="M{width - 34} {y(v)}H{width}" />
+				<text class="tk end" x={width - 4} y={y(v) - 5}>{v} °C</text>
+			{/each}
 			<path class="now" d={path(newest[1])} />
 			<circle cx={x(end[0])} cy={y(end[1])} r="6" />
 			<text class="name" x={x(middle[0])} y={y(middle[1]) - 16}>{newest[0]}</text>
@@ -45,6 +57,10 @@ day of the year. -->
 	<aside>
 		<h2 id="pf-years-h">{words.years.title}</h2>
 		<p class="sub">{words.years.line(years[0][0])}</p>
+		<p class="shade">
+			<span class="vh">{words.years.shade}: </span>
+			<span>{years[0][0]}</span><i></i><span>{years.at(-2)?.[0]}</span>
+		</p>
 		<p class="today">
 			<b>{data.today.sst.toFixed(2)} °C</b><span>{words.years.on(longDay(data.last))}</span>
 		</p>
@@ -91,7 +107,7 @@ day of the year. -->
 	}
 	.tk {
 		fill: #b9ced8;
-		font-size: 11.5px;
+		font-size: 12.5px;
 	}
 	aside {
 		position: absolute;
@@ -115,6 +131,25 @@ day of the year. -->
 	.sub {
 		color: var(--muted);
 		font-size: 0.86rem;
+	}
+	.shade {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--muted);
+		font-size: 0.8rem;
+	}
+	.shade i {
+		flex: 1;
+		block-size: 6px;
+		border-radius: 3px;
+		background: linear-gradient(90deg, hsl(205 60% 24%), hsl(184 60% 56%));
+	}
+	.degree {
+		stroke: rgb(207 230 239 / 0.35);
+	}
+	.end {
+		text-anchor: end;
 	}
 	.today {
 		display: grid;

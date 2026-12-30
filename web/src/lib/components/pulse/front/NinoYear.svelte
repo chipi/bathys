@@ -129,6 +129,11 @@
 						</svg>
 					</div>
 				{/each}
+				<p class="months" aria-hidden="true">
+					{#each months as one (one.m)}
+						<span class={{ odd: one.m % 2 === 1 }} style:left="{one.at / 10}%">{month(one.m)}</span>
+					{/each}
+				</p>
 			</div>
 			<div class="vh">
 				<table>
@@ -185,9 +190,8 @@
 				<span class="end">{words.nino.places[3]}</span>
 			</div>
 			<p class="scale">
-				<span>{words.nino.cooler}</span><i></i><span>{words.usual}</span><i class="w"></i><span
-					>{words.nino.warmer('5')}</span
-				>
+				<span>{words.nino.cooler}</span><i></i><span>{words.baselineAcross}</span><i class="w"
+				></i><span>{words.nino.warmer('5')}</span>
 			</p>
 		{/if}
 	</div>
@@ -246,6 +250,21 @@
 		stroke: #ffd9a8;
 		stroke-width: 1.5;
 	}
+	.months {
+		position: relative;
+		block-size: 1.6em;
+		margin: 4px 0 0;
+		color: var(--muted);
+		font-size: 0.75rem;
+	}
+	.months span {
+		position: absolute;
+	}
+	@media (max-width: 599px) {
+		.months .odd {
+			display: none;
+		}
+	}
 	.across {
 		position: relative;
 	}
@@ -258,14 +277,14 @@
 		position: absolute;
 		left: 10px;
 		padding-block-start: 4px;
-		font-size: 0.72rem;
+		font-size: 0.75rem;
 		color: #e3edf1;
 		text-shadow: 0 0 4px #06131f;
 	}
 	.places {
 		position: relative;
 		block-size: 22px;
-		font-size: 0.72rem;
+		font-size: 0.75rem;
 		color: var(--muted);
 	}
 	.places span {

@@ -120,24 +120,18 @@
 		{#if bundle}
 			<ul class="pf-three">
 				<li>
-					<b>{bundle.today.sst.toFixed(1)} °C</b><span
-						>{front.strip.sst(shortDay(bundle.last))}</span
-					>
+					<b>{bundle.share.all.toFixed(1)}%</b>
+					<span>{front.strip.share(shortDay(bundle.shown))}</span>
 				</li>
 				<li><b>{signed(bundle.today.anom, 2)} °C</b><span>{front.strip.anom}</span></li>
-				<li>
-					<b>{signed(peru)} °C</b><span
-						>{bundle['el-nino']['under-way'] ? front.strip.peru : front.strip.peruNot}</span
-					>
-				</li>
+				<li><b>{signed(peru)} °C</b><span>{front.strip.peru}</span></li>
 			</ul>
 			<p class="pf-state">
-				{front.stateLine(longDay(bundle.last), now > 0 && late(bundle.last, now))}
-				{#if evidence}
-					{evidence.credit_text}
-					{evidence.licence}
-					<a href={evidence.source_url} target="_blank" rel="noopener">{words.source}</a>
-				{/if}
+				{front.stateLine(
+					shortDay(bundle.last),
+					longDay(bundle.shown),
+					now > 0 && late(bundle.last, now)
+				)}
 			</p>
 
 			<Years data={bundle} />
@@ -150,15 +144,15 @@
 	</div>
 
 	<div class="pf-wrap pf-below">
+		<section class="pl-events" aria-labelledby="ev-h">
+			<StrongAreas id="ev-h" {baseline} />
+		</section>
 		<LookCloser
 			bind:kind={look}
 			bind:range={lookRange}
 			bind:baseline={() => baseline ?? BASELINES[0], (chosen) => (baseline = chosen)}
 			ready={range !== null}
 		/>
-		<section class="pl-events" aria-labelledby="ev-h">
-			<StrongAreas id="ev-h" {baseline} />
-		</section>
 		<Foot
 			last={bundle?.last ?? null}
 			{now}
@@ -298,7 +292,8 @@
 		font-size: 0.95rem;
 		cursor: pointer;
 	}
-	main.pf :global(.pf-tabs button[aria-selected='true']) {
+	main.pf :global(.pf-tabs button[aria-selected='true']),
+	main.pf :global(.pf-tabs button[aria-pressed='true']) {
 		color: #fff;
 		border-block-end-color: var(--accent);
 	}
@@ -323,7 +318,7 @@
 		max-inline-size: 70ch;
 	}
 	.pl-events {
-		margin-block-start: 32px;
+		margin-block-end: 64px;
 	}
 	.stage {
 		display: grid;

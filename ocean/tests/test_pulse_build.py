@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import os
 from datetime import date, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
+import pytest
 
 from bathys_ocean import cells, interactive_build as built, pulse_build as pulse
 
@@ -112,3 +115,46 @@ def test_an_el_nino_is_not_under_way_in_a_usual_year(monkeypatch, tmp_path: Path
     assert data["el-nino"]["under-way"] is False
     assert data["first-warm"] == {"peru": None, "nino34": None}
     assert data["share"]["all"] == 0
+
+
+def test_a_bundle_that_disagrees_with_what_is_published_is_not_written(
+    monkeypatch, tmp_path: Path
+) -> None:
+    data = {"shown": "2025-05-25", "share": {"all": 47.8}, "events": []}
+    monkeypatch.setattr(
+        cells, "thresholds", lambda root, baseline: SimpleNamespace(evidence_name="")
+    )
+    monkeypatch.setattr(pulse, "shares", lambda *a, **k: {})
+    monkeypatch.setattr(
+        pulse, "facts", lambda *a, **k: (dict(data, map={}), np.zeros((2, 2), "u1"))
+    )
+    held = inputs(date(2025, 5, 1), date(2025, 6, 1))
+    day, before = date(2025, 5, 25), date(2025, 5, 18)
+    for published, said in (
+        (pulse.Published(before, day, 47.8), "open heatwaves of 2025-05-18"),
+        (pulse.Published(day, before, 47.8), "published share of 2025-05-18"),
+        (pulse.Published(None, None, None), "of None"),
+        (pulse.Published(day, day, 40.0), "40.0 as published"),
+    ):
+        with pytest.raises(pulse.Mismatch, match=said):
+            pulse.build(held, tmp_path, tmp_path, [], published)
+        assert not list(tmp_path.rglob("*"))
+    pulse.build(held, tmp_path, tmp_path, [], pulse.Published(day, day, 47.8001))
+    assert list((tmp_path / "pulse").glob("*/data.json"))
+
+
+def test_older_revisions_are_removed_and_the_caches_stay(tmp_path: Path) -> None:
+    revs = [f"{k:016x}" for k in range(12)]
+    for k, rev in enumerate(revs):
+        (tmp_path / rev).mkdir()
+        (tmp_path / rev / "manifest.json").write_text("{}")
+        os.utime(tmp_path / rev, ns=(k * 10**9, k * 10**9))
+    for name in ("current.json", "shares.json", "sst.json"):
+        (tmp_path / name).write_text("{}")
+    (tmp_path / "not-a-revision").mkdir()
+    # The current one stays though it is the oldest, and seven beside it.
+    built.prune(tmp_path, revs[0])
+    left = sorted(path.name for path in tmp_path.iterdir())
+    assert left == sorted(
+        [revs[0], *revs[5:], "current.json", "shares.json", "sst.json", "not-a-revision"]
+    )

@@ -8,6 +8,7 @@ export interface PulseEvent {
 	lat: number;
 	severity: number;
 	days: number;
+	since: string;
 	area: number;
 	series: [string, number][];
 }
@@ -61,10 +62,8 @@ export const signed = (value: number, places = 1) =>
 	`${value < 0 ? '−' : '+'}${Math.abs(value).toFixed(places)}`;
 export const million = (km2: number) => words.million((km2 / 1e6).toFixed(1));
 export const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-export const shortName = (name: string) =>
-	capital(name)
-		.replace(' Ocean', '')
-		.replace(/, (central|east|west)$/, '');
+// One name for an area everywhere on the page: "Tropical Pacific, east".
+export const areaName = (name: string) => capital(name).replace(' Ocean', '');
 
 // The named fraction nearest a share between 0 and 1.
 export function nearest(share: number): [number, string] {

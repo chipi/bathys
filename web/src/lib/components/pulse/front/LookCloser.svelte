@@ -188,14 +188,27 @@ heatwave, over thirty days, a year or since 2020. -->
 				>
 			{/each}
 		</div>
-		<div class="pf-tabs" role="group" aria-label={pulse.rangeName}>
-			{#each RANGES as one (one)}
-				<button
-					type="button"
-					aria-pressed={range === one}
-					onclick={() => choose(() => (range = one))}>{pulse.ranges[one]}</button
-				>
-			{/each}
+		<div class="right">
+			{#if share}
+				<div class="pf-tabs" role="group" aria-label={pulse.baselineName}>
+					{#each BASELINES as one (one)}
+						<button
+							type="button"
+							aria-pressed={baseline === one}
+							onclick={() => choose(() => (baseline = one))}>{years(one)}</button
+						>
+					{/each}
+				</div>
+			{/if}
+			<div class="pf-tabs" role="group" aria-label={pulse.rangeName}>
+				{#each RANGES as one (one)}
+					<button
+						type="button"
+						aria-pressed={range === one}
+						onclick={() => choose(() => (range = one))}>{pulse.ranges[one]}</button
+					>
+				{/each}
+			</div>
 		</div>
 	</div>
 
@@ -260,17 +273,7 @@ heatwave, over thirty days, a year or since 2020. -->
 	<p class="note">
 		{words.move}
 		{#if share}
-			{words.judged}
-			<button
-				type="button"
-				aria-pressed={baseline === BASELINES[0]}
-				onclick={() => choose(() => (baseline = BASELINES[0]))}>{years(BASELINES[0])}</button
-			>{words.other}
-			<button
-				type="button"
-				aria-pressed={baseline === BASELINES[1]}
-				onclick={() => choose(() => (baseline = BASELINES[1]))}>{years(BASELINES[1])}</button
-			>{words.less}
+			{words.less}
 		{:else}
 			{kind === 'sst' ? words.sst : words.anomaly}
 		{/if}
@@ -334,7 +337,7 @@ heatwave, over thirty days, a year or since 2020. -->
 	}
 	.tk {
 		fill: #b9ced8;
-		font-size: 11.5px;
+		font-size: 12.5px;
 	}
 	.ca {
 		fill: #fff;
@@ -376,21 +379,10 @@ heatwave, over thirty days, a year or since 2020. -->
 		color: var(--muted);
 		font-size: 0.9rem;
 	}
-	.note button {
-		min-block-size: 44px;
-		padding: 0 2px;
-		border: 0;
-		background: none;
-		color: var(--muted);
-		font: inherit;
-		text-decoration: underline;
-		text-decoration-color: #56707d;
-		text-underline-offset: 4px;
-		cursor: pointer;
-	}
-	.note button[aria-pressed='true'] {
-		color: #fff;
-		text-decoration-color: var(--accent);
+	.right {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 44px;
 	}
 	.retry {
 		min-block-size: 44px;
