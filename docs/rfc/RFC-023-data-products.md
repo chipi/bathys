@@ -1,6 +1,6 @@
 # RFC-023 — Data products
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/route-table ·
 > TA §constraints/every-number-has-evidence · TA §constraints/idempotent-jobs · TA §constraints/rights-never-inferred  
 > **Related** · PRD-009, PRD-002, PRD-007, RFC-001, RFC-002, RFC-014, RFC-022, ADR-014  
@@ -58,6 +58,7 @@ table says they exist.
 | The seas | How warm is each named sea beside its usual? | OISST | `seas`, after temperature | new | daily | `/data/products/seas` |
 | Places today | What is the sea doing at our places? | OISST, heatwave state, curated places | `places-today`, after heatwaves | new | daily | `/data/products/places` |
 | Reef heat | How long have our reefs been too warm? | Coral Reef Watch's daily files, our reef places | `reef-heat`, a head of its own | Coral Reef Watch's measure | daily | `/data/products/reef-heat` |
+| Sea ice | How much sea ice is there, and where is less than usual? | NSIDC Sea Ice Index: daily and regional extent, daily concentration maps | `sea-ice`, a head of its own | `sea-ice-v1` | daily | `/data/products/sea-ice` |
 | Ocean floats | Where are the floats that reported lately? | Argo profile index | `argo.index`, a head of its own | new | daily | `/data/products/ocean-floats` |
 
 | Product | Surfaces | State today | Missing |
@@ -68,7 +69,29 @@ table says they exist.
 | The seas | Pulse, the year chart | Begun: daily anomaly of five areas in the Pulse builder, temperature of two seas and the band in the year chart. No range of usual is worked out | A definition of each sea and of its usual range; page |
 | Places today | A place's panel and its timeline (routes 7 and 8) | Built, worked out when asked from the newest day file and the stored heatwave state | A published revision that names its inputs; page |
 | Reef heat | None | Not built. `crw.daily` is named in RFC-014 and not written | The check of the method against the literature and of the choice of reef pixels; page |
+| Sea ice | Pulse, sea ice | Built as a command run by hand, the first product (below) | The data job, its schedule and its page |
 | Ocean floats | The count in "See it now" (route 1); route 10 serves positions | Built as a data job: latest positions, the whole index each time | History of the count; a page that draws the positions; page |
+
+### Sea ice, the first product
+
+The command `sea-ice` (`sea_ice.py`, with its sums in `sea_ice_data.py`) keeps the contract below, without the
+platform's schedule.
+
+- One run fetches the provider's six tables and the two maps of the newest day that every table reaches, keeps each
+  file unchanged with its digest, and publishes one bundle, served by routes 28 and 29 under `sea-ice`.
+- The usual ice of a day of the year is counted from the maps of that day in 1981 to 2010, 30 for each pole, fetched
+  once and kept with their digests. The provider's median lines have gaps at the coast, so they are not used. The
+  usual figures are the provider's own daily climatology.
+- Its revision is the digest of every input's SHA-256, so a run that finds nothing new publishes nothing.
+- It publishes only where each map's extent equals the table's published value to 0.005 million km², the area usually
+  ice by the maps is within 0.3 million km² of the table's median, and the newest day does not go backwards.
+- The provider's tables of earlier days change now and then; each run reads them whole, so the history follows.
+  It has no comparison record of its own.
+
+Measured on 30 December 2026, for 29 December: the first run took 62 s and fetched about 50 MB, of which 38 MB are
+the 60 maps of the usual; it keeps 10 MB of the provider's files and 40 KB of the counted usual. A later run takes
+about 8 s and fetches about 11 MB. Every day of the year, counted as each comes, is about 22,000 maps and 14 GB
+fetched over the first year, and some 15 MB kept. That is arithmetic, not a measurement.
 
 ### The contract every product keeps
 
@@ -309,6 +332,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.4 · 2026-12-30 · Sea ice, the first product built: the catalogue and its own section.
 - v0.3 · 2026-12-30 · Decided: the comparison record is kept, and the server keeps the raw files from 2016.
 - v0.2 · 2026-12-30 · Decided: no downloads; the box off Peru; histories from 2020, with earlier years in a comparison
   record (new section and step 2a); Coral Reef Watch's measure for reef heat. New: what the server holds.

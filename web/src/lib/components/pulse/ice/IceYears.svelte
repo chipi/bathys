@@ -1,0 +1,218 @@
+<!-- The ice through the year, a line for each year, the newest in amber, with the four years of
+least ice on this day. -->
+<script lang="ts">
+	import { ice as words } from '#lib/strings/pulse-ice.ts';
+	import { longDay, month } from '../front/front.ts';
+	import { linePath } from './draw.ts';
+	import { yearsTitle, type IceData, type Pole } from './ice.ts';
+
+	let { data, pole }: { data: IceData; pole: Pole } = $props();
+
+	let width = $state(1440);
+	const H = $derived(width < 700 ? 340 : 640);
+	const shown = $derived(data.poles[pole]);
+	const newest = $derived(data.shown.slice(0, 4));
+	const years = $derived(Object.keys(shown.years.lines).sort());
+	const span = $derived.by(() => {
+		const all = Object.values(shown.years.lines)
+			.flat()
+			.filter((v) => v !== null);
+		return [Math.min(...all) - 0.6, Math.max(...all) + 0.4];
+	});
+	const x = $derived((day: number) => (day / 366) * width);
+	const y = $derived((v: number) => 40 + ((span[1] - v) / (span[1] - span[0])) * (H - 96));
+	const end = $derived(shown.years.end);
+	const points = $derived((year: string) => {
+		const held = shown.years.lines[year].map((v, i): [number, number] | null =>
+			v === null ? null : [x(shown.years.days[i]), y(v)]
+		);
+		if (year !== newest) return held;
+		return [
+			...held.filter((_, i) => shown.years.days[i] < end[0]),
+			[x(end[0]), y(end[1])] as [number, number]
+		];
+	});
+	const first = $derived(Number(years[0]));
+	const shade = $derived((year: string) => {
+		const k = (Number(year) - first) / Math.max(1, Number(newest) - 1 - first);
+		return `hsl(${200 + k * 8} ${28 + k * 44}% ${86 - k * 46}%)`;
+	});
+	// The newest year's name under its line, well into what is drawn of it.
+	const named = $derived.by(() => {
+		const i = Math.floor((shown.years.lines[newest].length - 1) * 0.72);
+		const v = shown.years.lines[newest][i] ?? end[1];
+		return { x: x(shown.years.days[i] ?? end[0]), y: y(v) + 30 };
+	});
+</script>
+
+<section class="pi-years" aria-labelledby="pi-years-h">
+	<div class="chart" bind:clientWidth={width}>
+		<svg
+			{width}
+			height={H}
+			role="img"
+			aria-label={words.years.alt(words.poles[pole], years[0], newest)}
+		>
+			{#each years.filter((year) => year !== newest) as year (year)}
+				<path class="year" d={linePath(points(year))} style:stroke={shade(year)} />
+			{/each}
+			{#each [5, 10, 15].filter((v) => v > span[0] && v < span[1]) as v (v)}
+				<path class="level" d="M{width - 62} {y(v)}H{width}" />
+				<text class="tk end" x={width - 8} y={y(v) - 6}>{words.years.extent(String(v))}</text>
+			{/each}
+			<path class="now" d={linePath(points(newest))} />
+			<circle cx={x(end[0]) - 4} cy={y(end[1])} r="6" />
+			<text class="name" x={named.x} y={named.y}>{newest}</text>
+			{#each [0, 2, 4, 6, 8, 10] as m (m)}
+				<text class="tk" x={x(m * 30.5 + 2) + 10} y={H - 12}>{month(m)}</text>
+			{/each}
+		</svg>
+	</div>
+	<aside>
+		<h2 id="pi-years-h">{yearsTitle(pole, shown)}</h2>
+		<p class="sub">{words.years.line(years[0])}</p>
+		<p class="shade">
+			<span class="vh">{words.years.shade}: </span>
+			<span>{years[0]}</span><i></i><span>{years.at(-2)}</span>
+		</p>
+		<p class="today">
+			<b>{words.years.extent(shown.extent.toFixed(2))}</b>
+			<span>{words.years.on(longDay(data.shown))}</span>
+		</p>
+		<ol>
+			{#each shown.rank.least as [year, value], k (year)}
+				<li>
+					<span>{k + 1}</span>
+					<b class={{ am: String(year) === newest }}>{year}</b>
+					<small>{value.toFixed(2)}</small>
+				</li>
+			{/each}
+		</ol>
+		<p class="sub">{words.years.four}</p>
+	</aside>
+</section>
+
+<style>
+	.pi-years {
+		position: relative;
+		background: linear-gradient(#050b14, #071827 30%, #050b14);
+	}
+	.chart {
+		min-inline-size: 0;
+	}
+	svg {
+		display: block;
+	}
+	.year {
+		fill: none;
+		stroke-width: 1.2;
+		opacity: 0.72;
+	}
+	.now {
+		fill: none;
+		stroke: #f2b84b;
+		stroke-width: 3.4;
+	}
+	circle,
+	.name {
+		fill: #f2b84b;
+	}
+	.name {
+		font-size: 18px;
+		text-anchor: middle;
+	}
+	.tk {
+		fill: #b9ced8;
+		font-size: 11.5px;
+	}
+	.end {
+		text-anchor: end;
+	}
+	.level {
+		stroke: rgb(207 230 239 / 0.3);
+	}
+	aside {
+		position: absolute;
+		inset-block-end: 46px;
+		inset-inline-start: var(--pf-edge);
+		inline-size: 310px;
+		padding: 16px 22px 12px;
+		border: 1px solid rgb(170 215 235 / 0.22);
+		border-radius: 14px;
+		background: rgb(5 15 25 / 0.82);
+		backdrop-filter: blur(16px) saturate(0.7);
+	}
+	h2 {
+		margin: 0;
+		font-size: 1.4rem;
+		font-weight: 300;
+	}
+	p {
+		margin: 4px 0;
+	}
+	.sub {
+		color: var(--muted);
+		font-size: 0.86rem;
+	}
+	.shade {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--muted);
+		font-size: 0.8rem;
+	}
+	.shade i {
+		flex: 1;
+		block-size: 4px;
+		border-radius: 2px;
+		background: linear-gradient(90deg, hsl(200 28% 86%), hsl(204 50% 63%), hsl(208 72% 40%));
+	}
+	.today {
+		display: grid;
+		margin-block-start: 8px;
+		padding-block: 9px;
+		border-block-start: 1px solid rgb(150 210 235 / 0.14);
+		color: var(--muted);
+		font-size: 0.86rem;
+	}
+	.today b {
+		color: var(--ink);
+		font-size: 1.55rem;
+		font-weight: 300;
+	}
+	ol {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	li {
+		display: flex;
+		align-items: baseline;
+		gap: 12px;
+		padding-block: 4px;
+		border-block-start: 1px solid rgb(150 210 235 / 0.14);
+	}
+	li span {
+		inline-size: 14px;
+		color: var(--muted);
+		font-size: 0.84rem;
+	}
+	li b {
+		font-size: 1.05rem;
+		font-weight: 400;
+	}
+	li small {
+		margin-inline-start: auto;
+		color: var(--muted);
+	}
+	.am {
+		color: #f2b84b;
+	}
+	@media (max-width: 899px) {
+		aside {
+			position: static;
+			inline-size: auto;
+			margin: 0 var(--pf-edge);
+		}
+	}
+</style>

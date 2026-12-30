@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.18  
+> **Status** · Draft v0.19  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -85,7 +85,7 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 | Marine heatwaves, derived from OISST | Nothing fetched | Daily | `heatwave.climatology` once, then `heatwave.detect` | `ocean_climatology`, `ocean_detection_day`, `ocean_event`, `ocean_event_day`, `ocean_event_status`, `ocean_region_value` | 1, 4, 5, 6, 7, 8 | "Follows the inputs: to verify" (§4.3); the one input is read and showable | Yes, from 2020 (D93, D94), under both baselines (D37), once the method's open numbers are settled |
 | Bleaching heat stress, NOAA Coral Reef Watch 5 km v3.1 | NOAA STAR NetCDF files | Daily | `crw.daily` | `ocean_region_value`, `ocean_event` | 1, 4, 5, 6 | Show: yes, "NOAA Coral Reef Watch" | Yes, once reef regions are chosen |
 | Tropical cyclones, NOAA IBTrACS | NCEI files; access to verify | To verify; the mock-up says weekly | `ibtracs.update` | `ocean_event` | 4, 5 | To verify (terms unclear) | Absent until the terms are read (D19) |
-| Arctic sea ice extent, NSIDC Sea Ice Index | To verify | Daily | `seaice.daily` | `ocean_region_value` | 1 | To verify | Absent until the terms are read (D19) |
+| Sea ice of both poles, NSIDC Sea Ice Index version 4 (G02135) | The provider's HTTPS tree of daily tables, regional tables and daily GeoTIFF maps | Daily | `sea-ice` | Files and a published bundle | 28, 29 | Terms read 30 December 2026: citation required, no licence named (below). To verify | Built; shown only where `dataset-show` says yes |
 | Named seas, Marine Regions IHO sea areas | One load of the provider's file | Rarely | `regions.load` | `ocean_region` | 4, 5, 6 (names) | Derived values with credit; the shapes are not offered | Yes |
 | Argo float positions | Global profile index, Ifremer GDAC | Daily | `argo.index` | `ocean_float` | 10 | Show: yes, CC BY 4.0, with the programme's sentence and the DOI (below) | Yes; on the Globe a layer off by default (D105) |
 | Species occurrences, OBIS | OBIS API v3 | Weekly in the mock-up; "on demand" in BA-03 | `obis.occurrences` | `ocean_sighting`, `ocean_place_record` | 9, 11 | Conditional, per dataset. Non-commercial records are shown with the licence named (D16; BA-04 OQ-47) | Yes, licence stored per dataset |
@@ -105,6 +105,28 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 | Wreck records | Not chosen | On refresh | None until a record is read | None yet | 12 (waiting) | None read | After V1 (D29) |
 | Vent records | Not chosen; the InterRidge database is a candidate | On refresh | None until a record is read | None yet | 13 (waiting) | Licence to read | After V1 (D29) |
 | Bottom-water temperature | Not chosen | Unknown | None | None | 7 (the field is left out) | None read | Absent until a source (D19) |
+
+### The sea ice terms
+
+Read on 30 December 2026.
+
+| Page | What it says |
+|---|---|
+| [The data set](https://nsidc.org/data/g02135/versions/4) | "As a condition of using these data, you must cite the use of this data set." |
+| [Citation policies](https://nsidc.org/about/data-use-and-copyright) | "You may download and use photographs, imagery, or text from our web site" unless a page states limits; NSIDC "requests that authors include a data citation" |
+| [Data policies](https://nsidc.org/data/data-policies) | "Most of the data held by NSIDC are government-funded and in the public domain"; where data carry restrictions, the data set's documentation states them |
+| [User guide](https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf) | No restriction found in its text |
+
+No page read names a licence, and none speaks of showing maps and figures worked out from the data. That is a
+reading to accept or not, so the dataset's row starts as `to_verify` and the page shows nothing until
+`dataset-show --dataset nsidc-g02135-v4 --show yes` says otherwise. The credit is the citation the data set's page
+asks: Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & Stafford, T. (2025). Sea Ice Index.
+(G02135, Version 4). [Data Set]. Boulder, Colorado USA. National Snow and Ice Data Center.
+<https://doi.org/10.7265/a98x-0f50>.
+
+The provider's help page shows scripted download with `wget` and tells it to set `robots=off`, while the file server's
+`robots.txt` disallows all crawling. The job is no crawler: it asks by name for eight files a day, and once for each
+day's maps of the baseline, with a pause between requests.
 
 ### The Argo credit
 
@@ -570,6 +592,7 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.19 · 2026-12-30 · Sea ice: the source, its terms as read, and the job `sea-ice`.
 - v0.18 · 2026-12-30 · §2 and the open questions: heatwaves are detected from 2016 and shown from 2020, as the
   code does.
 - v0.17 · 2026-12-30 · Of the baseline years, the server keeps the raw files from 2016 and a comparison record of 1982

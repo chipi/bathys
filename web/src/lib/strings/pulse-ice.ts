@@ -1,0 +1,133 @@
+// The words of the Ice view of Pulse. Every number, day and year in them comes from the data.
+export const ice = {
+	switcher: { name: 'What Pulse shows', heat: 'Heat', ice: 'Ice' },
+	title: 'Sea ice',
+	line: 'Sea ice in the Arctic and around Antarctica, day by day, beside what was usual.',
+	without: 'The sea ice today',
+	poles: { N: 'Arctic', S: 'Antarctic' },
+	// The sea each pole's sentences speak of.
+	around: { N: 'The Arctic is', S: 'Antarctica is' },
+	has: { N: 'The Arctic has', S: 'Antarctica has' },
+	smallest: { N: 'The Arctic’s', S: 'Antarctica’s' },
+	headline: {
+		least: (pole: string, day: string) => `Less ${pole} ice than on any ${day} on record.`,
+		leastTied: (pole: string, day: string) =>
+			`As little ${pole} ice as on the lowest ${day} on record.`,
+		most: (pole: string, day: string) => `More ${pole} ice than on any ${day} on record.`,
+		mostTied: (pole: string, day: string) =>
+			`As much ${pole} ice as on the highest ${day} on record.`,
+		nextLeast: (ordinal: string, pole: string, day: string) =>
+			`${ordinal} least ${pole} ice on any ${day} on record.`,
+		missing: (who: string, fraction: string) => `${who} missing ${fraction} of its usual sea ice.`,
+		usual: (pole: string, day: string) => `${pole} sea ice is close to its usual for ${day}.`,
+		extra: (who: string, fraction: string) => `${who} ${fraction} more sea ice than usual.`
+	},
+	ordinals: { 2: 'Second', 3: 'Third' } as Record<number, string>,
+	nearly: (fraction: string) => `nearly ${fraction}`,
+	moreThan: (fraction: string) => `more than ${fraction}`,
+	fractions: [
+		[0.05, 'a twentieth'],
+		[0.1, 'a tenth'],
+		[1 / 6, 'a sixth'],
+		[0.2, 'a fifth'],
+		[0.25, 'a quarter'],
+		[1 / 3, 'a third'],
+		[0.4, 'two fifths'],
+		[0.5, 'half'],
+		[0.6, 'three fifths'],
+		[2 / 3, 'two thirds'],
+		[0.75, 'three quarters'],
+		[0.8, 'four fifths'],
+		[0.9, 'nine tenths']
+	] as [number, string][],
+	sea: {
+		of: (fraction: string, whose: string) =>
+			fraction.endsWith('half')
+				? `${fraction} ${whose} usual ice`
+				: `${fraction} of ${whose} usual ice`,
+		none: (whose: string) => `almost none of ${whose} usual ice`,
+		usual: (whose: string) => `${whose} usual ice`,
+		more: (percent: number, whose: string) => `${percent}% more than ${whose} usual ice`
+	},
+	seas: {
+		barents: { name: 'Barents Sea', where: 'north of Norway and Russia', whose: 'its' },
+		kara: { name: 'Kara Sea', where: '', whose: 'its' },
+		hudson: { name: 'Hudson Bay', where: '', whose: 'its' },
+		baffin: { name: 'Baffin Bay and Labrador Sea', where: '', whose: 'its' },
+		bellingshausen: {
+			name: 'Bellingshausen and Amundsen seas',
+			where: 'Antarctica',
+			whose: 'their'
+		},
+		weddell: { name: 'Weddell Sea', where: 'Antarctica', whose: 'its' }
+	} as Record<string, { name: string; where: string; whose: string }>,
+	// Countries by land area in millions of km², the largest last, to say how large an area is.
+	countries: [
+		[0.357, 'Germany'],
+		[0.506, 'Spain'],
+		[0.604, 'Ukraine'],
+		[0.784, 'Turkey'],
+		[1.002, 'Egypt'],
+		[1.285, 'Peru'],
+		[1.648, 'Iran'],
+		[1.964, 'Mexico'],
+		[2.78, 'Argentina'],
+		[3.287, 'India']
+	] as [number, string][],
+	map: {
+		names: 'Which pole the map shows',
+		ice: 'sea ice',
+		missing: 'usually ice on this day, now open water',
+		alt: (pole: string, day: string, extent: string) =>
+			`A map of the ${pole} seen from above the pole: the sea ice of ${day}, ${extent} million km², and in orange where there is usually ice on this day and now open water.`
+	},
+	views: { name: 'What the display shows', season: 'Season', ring: 'Both poles' },
+	season: {
+		usual: (first: number, last: number) => `usual, ${first} to ${last}`,
+		caption: (pole: string) =>
+			`${pole} sea ice through the year, million km². The band holds eight of ten usual years`
+	},
+	ring: (year: number) => `The year as a ring. Pale areas: the usual ice; lines: ${year}`,
+	summer: {
+		title: (pole: string) => `The smallest ice of each summer, ${pole}`,
+		alt: (pole: string, first: number, from: string, last: number, to: string) =>
+			`The smallest ${pole} ice of each summer, from ${from} million km² in ${first} to ${to} million km² in ${last}.`
+	},
+	strip: {
+		arctic: (day: string) => `million km² of ice in the Arctic, ${day}`,
+		there: 'million km² against the usual there',
+		around: 'million km² against the usual around Antarctica',
+		larger: (country: string) => `: an area larger than ${country}`
+	},
+	years: {
+		falling: 'Less ice, decade by decade',
+		since: (year: number) => `Little ice since ${year}`,
+		plain: 'The ice, year by year',
+		line: (first: string) => `Every line is one year since ${first}`,
+		shade: 'Lines shaded by year',
+		extent: (value: string) => `${value} million km²`,
+		on: (day: string) => `on ${day}`,
+		four: 'The four years with the least ice on this day.',
+		alt: (pole: string, first: string, last: string) =>
+			`${pole} sea ice through the year, million km², one line for each year from ${first} to ${last}.`
+	},
+	stripes: {
+		line: (whose: string) => `${whose} smallest ice, summer by summer: the darker, the less`,
+		year: 'Year',
+		value: 'Smallest ice, million km²'
+	},
+	where: {
+		title: 'Where the ice is missing',
+		titlePlain: 'Six seas through the year',
+		lead: (year: number, day: string) =>
+			`Six seas through ${year}. White is the ice that was there, orange what was missing to the usual for that day. At the right, the ice of ${day} as a share of its usual.`,
+		noUsual: 'none usual',
+		day: 'Day',
+		now: 'Ice, million km²',
+		usual: 'Usual, million km²',
+		foot: (first: number, last: number) =>
+			`Each sea is drawn to its own largest usual ice, each day the average of the five days to it. NSIDC Sea Ice Index, version 4; the newest days are preliminary. Usual: the average of ${first} to ${last}.`,
+		late: (day: string) => `The data is late: it ends on ${day}.`
+	},
+	failed: 'The day’s data could not be loaded.'
+} as const;

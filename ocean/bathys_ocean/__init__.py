@@ -50,6 +50,7 @@ def _cli() -> dict:
         load,
         measure,
         obs,
+        sea_ice,
         series,
         worker,
     )
@@ -69,6 +70,7 @@ def _cli() -> dict:
         "interactive-build": CliCommand(
             parse=interactive_build.parse, run=interactive_build.run_cli
         ),
+        "sea-ice": CliCommand(parse=sea_ice.parse, run=sea_ice.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
     return obs.observed(commands)

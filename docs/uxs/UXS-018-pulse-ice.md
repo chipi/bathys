@@ -1,0 +1,143 @@
+# UXS-018 — Pulse, sea ice
+
+> **Status** · Draft v0.1 · 2026-12-30  
+> **Visual fidelity** · Verified against prototype (the owner's drawings of the whole page, both poles, compared with
+> the built page at 1440 and 390 px)  
+> **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shared-tokens  
+> **Related PRD** · PRD-002  
+> **Related ADRs** · ADR-002  
+> **Related RFC** · RFC-023 (the sea ice product), RFC-014 (its source), RFC-022 (the bundle's routes)
+
+## Why this UXS exists
+
+Ice that is missing cannot be seen in a picture of ice. This contract fixes how the page draws what was usual beside
+what is there, and which sentence it says of it.
+
+## Principles
+
+- White is ice. Orange is where there is usually ice on this day and now open water.
+- One map, one pole. The other pole stands one press away and in the figures.
+- Every sentence is worked out from the day's numbers, or not said.
+- The same calm panel and type as the rest of Pulse (UXS-005).
+
+## Scope
+
+In scope · the switch at the top left of Pulse and the page at `/pulse/ice`, desktop and phone.  
+Non-goals · the Heat view (UXS-005), apart from the switch; how the numbers are computed (RFC-023).  
+Boundary note · Behaviour rules belong in an RFC, not here.
+
+## Theme
+
+Dark only, on Pulse's ground (UXS-005).
+
+## Tokens
+
+### Inherited from IA
+
+`--accent`, `--ink`, `--muted`, `--gutter`, and the text family of IA §shared-tokens/type-tokens.
+
+### Defined here
+
+| Token | Value | Purpose |
+|---|---|---|
+| ice | `#ddecf4`, brighter where the ice is denser, with a fine grain where it is thin | Sea ice on the map |
+| missing | `#ec8836` | Usually ice on this day, now open water |
+| usual edge | `#ffce8c`, one pixel | Where ice lies in half of the years |
+| this year | `#f2b84b` | The newest year's line |
+| years | from pale blue to deep blue, older paler | A line a year |
+| summers | from deep to pale blue, darker for less ice | A stripe a summer |
+
+## Layout
+
+```text
+Pulse, sea ice, 900px and up
+┌────────────────────────────────────────────────────────────┐
+│ Heat  Ice                                        [display] │
+│ headline            map of one pole, full width            │
+│                              Arctic  Antarctic  · key      │
+│ three figures                                              │
+│ every year since 1979                                      │
+│ one stripe a summer                                        │
+│ Where the ice is missing: six seas through the year        │
+└────────────────────────────────────────────────────────────┘
+```
+
+| Region | Rule |
+|---|---|
+| Switch | The built views of Pulse as words with an amber rule under the chosen one, above the headline, on the content edge. A view that is not built is not named. Heat carries the same switch. |
+| Map | 680px high, the sea floor and land seen from above the pole, fading away from it. The sea's two largest departures from usual, by area, are named where they are. |
+| Headline | Worked out (below), over a soft dark ground at the upper left. |
+| Display | A plate at the right of the map with the picker Season, Both poles, over the smallest ice of each summer. Below 900px it stands under the map. |
+| Three figures | The Arctic's extent with its day; the Arctic against its usual; the Antarctic against its usual. |
+| Years | A line a year since 1979 across the full width, the newest amber; a panel with the heading, the day's extent and the four years with the least ice on this day. |
+| Stripes | One stripe for each summer that is over, its colour the smallest extent. |
+| Six seas | Barents, Kara, Hudson Bay, Baffin Bay and Labrador, Bellingshausen and Amundsen, Weddell: each through the year on its own scale, white what was there and orange what was missing, the day's share of the usual at the right. |
+| Sources | Under the seas: what the lines are, that the newest days are preliminary, the years of the usual, and the provider's citation linked to its DOI. |
+| Phone | The map keeps the pole in the middle without names on it; the figures stack; no horizontal scroll at 390px. |
+
+## Component states
+
+| State | Appearance |
+|-------|------------|
+| Default | The Arctic, Season chosen. |
+| Hover | A link turns `--accent`. |
+| Active | The chosen word is light with an amber rule under it. |
+| Focus | A 2px outline in `--accent` on links and pickers. |
+| Disabled | No control is drawn disabled. |
+| Loading | The switch and the headline "The sea ice today" on the empty ground, the room below held. |
+| Empty | A sea with hardly any usual ice on the day says "none usual" in place of a share, and is not named on the map. |
+| Error | "The day's data could not be loaded." under the map. |
+
+## Accessibility
+
+- The map and each drawing have a text alternative; the stripes and the seas have tables for a screen reader.
+- The display's picker is a tab list moved by the arrows; the poles are links.
+- Targets are at least 44px.
+- Colour never stands alone: the key names both colours, and the seas' shares are numbers.
+
+## Acceptance criteria
+
+- [ ] Every number on the page comes from the day's bundle.
+- [ ] Every sentence follows the patterns below, and their tests pass.
+- [ ] `/pulse/ice` opens on the Arctic and `?pole=antarctic` on the Antarctic.
+- [ ] No console errors and no horizontal scroll at 390px.
+- [ ] A first load on a phone within 700 KB.
+
+## As built
+
+The words, their conditions and what they are measured against. "Share" is the day's extent over the provider's mean
+of the same day of the year, 1981 to 2010. "Least" and "most" compare the day with the same calendar day of every
+year since 1979; before mid 1987, when the satellite gave one day in two, a year's value is the mean of the days on
+each side. The tests are `web/src/lib/components/pulse/ice/ice.test.ts`.
+
+Headline, the first pattern that holds:
+
+| Condition | Sentence |
+|---|---|
+| Least of every year, to two decimals, alone | "Less Arctic ice than on any 29 December on record." |
+| Least, level with another year | "As little Arctic ice as on the lowest 29 December on record." |
+| Most, alone | "More Arctic ice than on any 29 December on record." |
+| Most, level with another year | "As much Arctic ice as on the highest 29 December on record." |
+| Second or third least, and share under 1 | "Second least Arctic ice on any 29 December on record." |
+| Share 0.95 or less | "Antarctica is missing a fifth of its usual sea ice." |
+| Share 1.05 or more | "Antarctica has a tenth more sea ice than usual." |
+| Else | "Antarctic sea ice is close to its usual for 29 December." |
+
+A fraction is the named one nearest the figure: within 1.5 points its name, up to 5 short "nearly", else "more than"
+the one below.
+
+| Words | Condition |
+|---|---|
+| "Less ice, decade by decade" | Arctic only: the mean of the whole years of each decade from the 1980s is under that of the decade before. A decade counts once five of its years are whole |
+| "Little ice since 2016" | Every whole year from that one is under the 1981 to 2010 mean, there are at least five, and the day shown is under its usual |
+| "The ice, year by year" | Else |
+| "a sixth of its usual ice" | A sea's share: within 2 points of a named fraction its name, else as above |
+| "almost none of its usual ice" | A sea's share under 3% |
+| "its usual ice" | A sea's share from 97% to 103% |
+| "20% more than its usual ice" | A sea's share over 103% |
+| ": an area larger than Peru" | The Arctic's difference exceeds that country's land area, the largest such of a short list; nothing under 0.357 million km² |
+| "Where the ice is missing" | Some sea was at least 0.02 million km² under its usual on a day of the year; else "Six seas through the year" |
+| "The data is late" | More than three days have passed since the bundle's day |
+
+A sea is named on the map only where its usual on the day is at least 0.15 million km². Its values are the provider's,
+each the mean of the five days to its day.
