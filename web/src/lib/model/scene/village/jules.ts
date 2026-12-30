@@ -48,6 +48,47 @@ function raiseGill(body: THREE.BufferGeometry) {
 	body.computeVertexNormals();
 }
 
+// Gives each flank its own half of the picture, so that the two are not alike: the back stays at the
+// middle of it, and the belly is split so that one side ends at 0 and the other at 1.
+export function twoSided(body: THREE.BufferGeometry) {
+	const names = ['position', 'normal', 'uv'] as const;
+	const data = names.map((name) => Array.from(body.attributes[name].array as Float32Array));
+	const [position, , uv] = data;
+	const index = Array.from(body.index!.array);
+	const count = position.length / 3;
+	for (let i = 0; i < count; i++) {
+		const side = position[i * 3 + 2] < -1e-6 ? 1 : -1;
+		uv[i * 2 + 1] = 0.5 + side * uv[i * 2 + 1] * 0.5;
+	}
+	// The belly's points lie on the seam: the faces of the far side get their own.
+	const twin = new Map<number, number>();
+	for (let f = 0; f < index.length; f += 3) {
+		const face = index.slice(f, f + 3);
+		if (!face.some((i) => position[i * 3 + 2] < -1e-6)) continue;
+		for (let k = 0; k < 3; k++) {
+			const i = face[k];
+			if (Math.abs(position[i * 3 + 2]) > 1e-6 || uv[i * 2 + 1] > 0.25) continue;
+			if (!twin.has(i)) {
+				twin.set(i, position.length / 3);
+				for (const [a, size] of [
+					[0, 3],
+					[1, 3],
+					[2, 2]
+				]) {
+					for (let c = 0; c < size; c++) data[a].push(data[a][i * size + c]);
+				}
+				uv[uv.length - 1] = 1;
+			}
+			index[f + k] = twin.get(i)!;
+		}
+	}
+	names.forEach((name, a) => {
+		body.setAttribute(name, new THREE.Float32BufferAttribute(data[a], name === 'uv' ? 2 : 3));
+	});
+	body.setIndex(index);
+	return body;
+}
+
 function gaping(g: THREE.BufferGeometry) {
 	g.setAttribute(
 		'gape',
@@ -85,15 +126,15 @@ function teeth(sides: number) {
 	const below: THREE.BufferGeometry[] = [];
 	for (const s of [-1, 1]) {
 		// Uneven: mostly small, here and there a long one, with gaps between.
-		for (let x = 0.474; x > CORNER[0] + 0.022; x -= 0.0105 + random() * 0.009) {
+		for (let x = 0.466; x > CORNER[0] + 0.022; x -= 0.0105 + random() * 0.009) {
 			const size = random() < 0.25 ? 0.0085 + random() * 0.003 : 0.0035 + random() * 0.003;
 			const a = upper.bottom(x);
 			above.push(tooth(x, a + 0.0022, upper.half(x) * 0.74 * s, size + 0.001, -1, sides));
 			const xl = x + 0.005;
 			below.push(tooth(xl, lower.top(xl) - 0.002, lower.half(xl) * 0.7 * s, size, 1, sides));
 		}
-		above.push(tooth(0.47, upper.bottom(0.47) + 0.002, 0.0048 * s, 0.0125, -1, sides));
-		below.push(tooth(0.492, lower.top(0.492) - 0.002, 0.0032 * s, 0.0135, 1, sides));
+		above.push(tooth(0.462, upper.bottom(0.462) + 0.002, 0.0045 * s, 0.0105, -1, sides));
+		below.push(tooth(0.477, lower.top(0.477) - 0.002, 0.0036 * s, 0.0105, 1, sides));
 	}
 	below.forEach(gaping);
 	above.forEach((g) =>
@@ -134,25 +175,18 @@ function gullet(along: number) {
 	return mergeGeometries(walls);
 }
 
-// The eye's ball, shallow, looking out and a little forward, and the socket's rim about it.
+// The eye's ball, shallow, looking out and a little forward, set in the head with no rim.
 function eyes(round: number) {
-	const balls: THREE.BufferGeometry[] = [];
-	const rims: THREE.BufferGeometry[] = [];
-	for (const s of [-1, 1]) {
-		const ball = new THREE.SphereGeometry(EYE.r, round, Math.round(round * 0.75))
+	const balls = [-1, 1].map((s) =>
+		new THREE.SphereGeometry(EYE.r, round, Math.round(round * 0.75))
 			.rotateX(Math.PI / 2)
-			.scale(1, 1, 0.62);
-		const rim = new THREE.TorusGeometry(EYE.r * 1.03, 0.0013, 6, round).translate(0, 0, 0.0071);
-		for (const [list, g] of [
-			[balls, ball],
-			[rims, rim]
-		] as const) {
-			g.rotateY(0.19).rotateX(-0.12);
-			g.scale(1, 1, s).translate(EYE.x, EYE.y, EYE.z * s);
-			list.push(g);
-		}
-	}
-	return { balls: mergeGeometries(balls), rims: mergeGeometries(rims) };
+			.scale(1, 1, 0.62)
+			.rotateY(0.19)
+			.rotateX(-0.12)
+			.scale(1, 1, s)
+			.translate(EYE.x, EYE.y, EYE.z * s)
+	);
+	return mergeGeometries(balls);
 }
 
 interface Detail {
@@ -177,7 +211,7 @@ export const FAR: Detail = { along: 30, around: 16, jaw: [8, 10], fin: [8, 2], t
 // The meshes of one level of detail, and its two pectoral fins, which move by themselves.
 function model(
 	detail: Detail,
-	look: Record<'body' | 'jaw' | 'mouth' | 'eye' | 'rim' | 'tooth', THREE.Material> &
+	look: Record<'body' | 'jaw' | 'mouth' | 'eye' | 'tooth', THREE.Material> &
 		Record<Fin, THREE.Material>,
 	stroke: THREE.Material
 ) {
@@ -193,7 +227,7 @@ function model(
 		around: detail.around
 	});
 	raiseGill(body);
-	add('body', body, look.body);
+	add('body', twoSided(body), look.body);
 	add(
 		'jaw',
 		gaping(
@@ -231,12 +265,8 @@ function model(
 		return mesh;
 	});
 	add('mouth', gullet(Math.round(detail.jaw[0] / 2)), look.mouth);
-	const eye = eyes(detail.eye);
-	add('eyes', eye.balls, look.eye);
-	if (detail.tooth) {
-		add('rims', eye.rims, look.rim);
-		add('teeth', teeth(detail.tooth), look.tooth);
-	}
+	add('eyes', eyes(detail.eye), look.eye);
+	if (detail.tooth) add('teeth', teeth(detail.tooth), look.tooth);
 	return { group, pectorals };
 }
 
@@ -293,11 +323,16 @@ export function jules(
 	const sheetOf = (name: Fin, by = moves) =>
 		material(paint?.fins[name] ?? none, { see: true, rough: 0.45, glow: 0.05 }, by);
 	const look = {
-		body: material(paint?.body ?? none, { mirror: 0.62, rough: 0.34, metal: 0.22 }),
-		jaw: material(paint?.jaw ?? none, { mirror: 0.55, rough: 0.34, metal: 0.2 }),
+		body: material(paint?.body ?? none, {
+			mirror: 0.8,
+			glint: 1.3,
+			scales: [230, 62],
+			rough: 0.28,
+			metal: 0.28
+		}),
+		jaw: material(paint?.jaw ?? none, { mirror: 0.7, rough: 0.28, metal: 0.24 }),
 		mouth: material(flat('#3b2428'), { rough: 0.8, metal: 0, glow: 0.02 }),
 		eye: material(paint?.eye ?? none, { rough: 0.08, metal: 0, glow: 0.14 }),
-		rim: material(flat('#5d737b'), { rough: 0.3, metal: 0.25 }),
 		tooth: material(flat('#d9d5c4'), { rough: 0.4, metal: 0, glow: 0.07 }),
 		first: sheetOf('first'),
 		second: sheetOf('second'),
@@ -335,7 +370,7 @@ export function jules(
 		moves.uPhase.value += dt * (2.2 + now.effort * 17);
 		moves.uAmp.value = clock === 0 ? 0 : 0.009 + now.effort * 0.05;
 		// He breathes: the mouth never quite shuts.
-		moves.uGape.value = 0.055 + (clock === 0 ? 0 : 0.045 * Math.sin(clock * 1.9) ** 2);
+		moves.uGape.value = 0.018 + (clock === 0 ? 0 : 0.036 * Math.sin(clock * 1.9) ** 4);
 		let turn = 0;
 		if (watched && clock > 0) {
 			group.updateMatrixWorld();

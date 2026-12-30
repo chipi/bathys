@@ -74,7 +74,8 @@ it('bends and mirrors in the standard shader', () => {
 	material.onBeforeCompile(shader as never, null as never);
 	expect(shader.vertexShader).toContain('beastSpin(-uGape * gape)');
 	expect(shader.vertexShader).toContain('objectNormal.x -= slope');
-	expect(shader.fragmentShader).toContain('uMirror * sea');
+	expect(shader.fragmentShader).toContain('silver * sea');
+	expect(shader.uniforms.uGlint).toBeDefined();
 	expect(shader.uniforms.uTurn).toBeDefined();
 });
 

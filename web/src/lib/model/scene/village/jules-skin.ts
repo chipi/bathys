@@ -21,9 +21,9 @@ const soft = (d: number, edge: number) => 1 - smoothstep(d, -edge, edge);
 const SHADES: [number, Rgb, number][] = [
 	[0, rgb('#e9ecea'), 0.3],
 	[0.16, rgb('#e2e7e6'), 0.5],
-	[0.36, rgb('#bccace'), 0.8],
-	[0.56, rgb('#97aeb6'), 0.75],
-	[0.7, rgb('#557884'), 0.45],
+	[0.36, rgb('#c6d6da'), 0.9],
+	[0.56, rgb('#9fbbc4'), 0.88],
+	[0.7, rgb('#56808e'), 0.55],
 	[0.83, rgb('#264a55'), 0.18],
 	[1, rgb('#15303a'), 0.08]
 ];
@@ -63,7 +63,8 @@ function toLine(x: number, y: number, line: [number, number][]) {
 }
 
 // The body's picture at (u, v) of the lofted shape.
-export function bodyColour(u: number, v: number): Paint {
+// v runs from the back (0) to the belly (1) of one flank; `side` says which.
+export function bodyColour(u: number, v: number, side = 0): Paint {
 	const x = u - 0.5;
 	const top = body.top(x);
 	const bottom = body.bottom(x);
@@ -80,11 +81,11 @@ export function bodyColour(u: number, v: number): Paint {
 
 	if (!head) {
 		// Scales, small and close: a lattice aslant, each a little lighter or darker than its neighbours.
-		const a = (x + y * 1.15) / 0.0085;
-		const b = (x - y * 1.15) / 0.0085;
+		const a = (x + y * 1.15) / 0.0058;
+		const b = (x - y * 1.15) / 0.0058;
 		const each = noise(Math.floor(a) * 7.3, Math.floor(b) * 5.9, 1.7) - 0.5;
 		const rim = Math.min(a - Math.floor(a), b - Math.floor(b));
-		const light = 1 + each * 0.13 - 0.045 * (1 - smoothstep(rim, 0.05, 0.3));
+		const light = 1 + each * 0.1 - 0.028 * (1 - smoothstep(rim, 0.05, 0.4));
 		colour = colour.map((c) => c * light) as Rgb;
 		mirror *= 1 + each * 0.5;
 
@@ -97,9 +98,9 @@ export function bodyColour(u: number, v: number): Paint {
 			const high = clamp((y - line) / Math.max(0.01, top - line), 0, 1);
 			const wide = 0.0042 + high * 0.0045 + (noise(k * 1.9, 2.2, 0.2) - 0.5) * 0.0025;
 			const dark =
-				soft(Math.abs(slid - mid) - wide, 0.0025) *
+				soft(Math.abs(slid - mid) - wide, 0.0046) *
 				smoothstep(y - line, 0.001, 0.008) *
-				(0.62 + noise(k * 5.1, 1.1, 2.3) * 0.33);
+				(0.46 + noise(k * 5.1, 1.1, 2.3) * 0.3);
 			colour = mix(colour, rgb('#13272f'), dark);
 			mirror *= 1 - dark * 0.75;
 		}
@@ -107,7 +108,7 @@ export function bodyColour(u: number, v: number): Paint {
 		// The blotches: ragged, inky, a few small ones about them.
 		const px = x + (noise(x * 130, y * 130, 4.4) - 0.5) * 0.011;
 		const py = y + (noise(x * 130, y * 130, 9.2) - 0.5) * 0.011;
-		for (const [bx, by, rx, ry] of BLOTCHES) {
+		for (const [bx, by, rx, ry] of BLOTCHES[side]) {
 			const d = Math.hypot((px - bx) / rx, (py - by) / ry);
 			if (d > 2) continue;
 			const ragged = d + (noise(x * 300, y * 300, bx * 31) - 0.5) * 0.75;
@@ -142,12 +143,24 @@ export function bodyColour(u: number, v: number): Paint {
 		colour = mix(colour, rgb('#3d5660'), fold * 0.65);
 		// The bone over the mouth: a lighter blade with a dark upper seam.
 		const blade = soft(toLine(x, y, MAXILLA) - 0.0055, 0.0015);
-		colour = mix(colour, rgb('#c3d0d2'), blade * 0.55);
+		colour = mix(colour, rgb('#cbd8da'), blade * 0.75);
+		// Its round hind end, and the small bone that rides on it.
+		const end = soft(Math.abs(Math.hypot(x - 0.361, (y + 0.022) * 1.15) - 0.0085) - 0.0009, 0.0008);
+		colour = mix(colour, rgb('#2c454f'), end * smoothstep(-y, 0.014, 0.024) * 0.8);
+		const lip = soft(
+			toLine(
+				x,
+				y,
+				MAXILLA.map(([mx, my]) => [mx + 0.004, my - 0.0064])
+			) - 0.0008,
+			0.0007
+		);
+		colour = mix(colour, rgb('#22363e'), lip * 0.75);
 		const seam = soft(
 			toLine(
 				x,
 				y,
-				MAXILLA.map(([mx, my]) => [mx - 0.002, my + 0.0065])
+				MAXILLA.map(([mx, my]) => [mx - 0.002, my + 0.0066])
 			) - 0.0009,
 			0.0008
 		);
@@ -253,10 +266,10 @@ export function eyeColour(u: number, v: number): Paint {
 	const round = u * Math.PI * 2;
 	const way = [-Math.cos(round) * Math.sin(off), -Math.sin(round) * Math.sin(off), Math.cos(off)];
 	const glint = Math.acos(clamp(way[0] * 0.3 + way[1] * 0.34 + way[2] * 0.89, -1, 1));
-	let colour = mix(rgb('#c9cbb4'), rgb('#9fa68c'), noise(u * 60, v * 30, 2.6));
-	colour = mix(colour, rgb('#6c705a'), smoothstep(off, 0.72, 0.92));
-	colour = mix(colour, rgb('#c4d2d5'), smoothstep(off, 0.98, 1.12));
-	colour = mix(rgb('#05080a'), colour, smoothstep(off, 0.5, 0.56));
+	let colour = mix(rgb('#dcd8b4'), rgb('#b4ae7e'), noise(u * 60, v * 30, 2.6));
+	colour = mix(colour, rgb('#c9d3d0'), smoothstep(off, 0.76, 0.88));
+	colour = mix(rgb('#04070a'), colour, smoothstep(off, 0.55, 0.61));
+	colour = mix(colour, rgb('#2a3c44'), smoothstep(off, 0.93, 1.02));
 	colour = mix(colour, rgb('#ffffff'), 1 - smoothstep(glint, 0.1, 0.17));
 	return [...colour, glint < 0.15 ? 1 : 0.15];
 }
@@ -266,7 +279,10 @@ export function skins(small: boolean) {
 		(Object.keys(FINS) as Fin[]).map((fin) => [fin, paintTexture(256, 128, finColour(fin))])
 	) as Record<Fin, THREE.DataTexture>;
 	return {
-		body: paintTexture(small ? 1024 : 2048, small ? 192 : 384, bodyColour),
+		// Each flank has its half: from the back at v = 0.5 down to the belly at 0 and at 1.
+		body: paintTexture(small ? 1024 : 2048, small ? 320 : 640, (u, v) =>
+			bodyColour(u, Math.abs(1 - 2 * v), v < 0.5 ? 0 : 1)
+		),
 		jaw: paintTexture(512, 96, jawColour),
 		eye: paintTexture(128, 96, eyeColour),
 		fins

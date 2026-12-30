@@ -37,14 +37,14 @@ describe('the measures', () => {
 			for (let x = -0.02; x < 0.08; x += 0.002) low = Math.min(low, at(x, y)[1]);
 			return low;
 		};
-		expect(lightness(lineAt(0.03) + 0.02)).toBeLessThan(0.3);
+		expect(lightness(lineAt(0.03) + 0.02)).toBeLessThan(0.36);
 		expect(lightness(lineAt(0.03) - 0.02)).toBeGreaterThan(0.45);
 	});
 
 	it('gives the tail pale tips and dark lobes', () => {
 		const tail = finColour('tail');
 		expect(tail(0.02, 0.9)[0]).toBeGreaterThan(0.7);
-		expect(tail(0.12, 0.55)[0]).toBeLessThan(0.3);
+		expect(tail(0.12, 0.55)[0]).toBeLessThan(0.36);
 	});
 });
 
@@ -83,6 +83,7 @@ describe('Jules', () => {
 		expect(u.uTurn.value).toBe(0);
 		made.move(1);
 		expect(u.uAmp.value).toBeGreaterThan(0);
-		expect(u.uGape.value).toBeGreaterThan(0.05);
+		expect(u.uGape.value).toBeGreaterThan(0.018);
+		expect(u.uGape.value).toBeLessThan(0.06);
 	});
 });

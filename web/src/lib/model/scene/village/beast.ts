@@ -222,16 +222,35 @@ const MOVE_POINT = `#include <begin_vertex>
   transformed.z += uAmp * back * back * sin(at);
 }`;
 
-// The water round the animal as its flank mirrors it: the sky's own rule, lighter above than below.
+// The water round the animal as its flank mirrors it: lighter above than below, as the sky is drawn,
+// with the bright surface drawn out into a soft band along the upper side. Over it, single scales
+// each tilted a little their own way catch the light from above, and others as he turns.
 const MIRROR = `#include <emissivemap_fragment>
 totalEmissiveRadiance = diffuseColor.rgb * uGlow;
 #if defined(USE_FOG) && defined(USE_MAP)
 {
+  float silver = sampledDiffuseColor.a * uMirror;
   vec3 eye = normalize(vViewPosition);
   vec3 away = inverseTransformDirection(reflect(-eye, normal), viewMatrix);
-  vec3 sea = fogColor * (away.y > 0.0 ? 1.0 + pow(away.y, 1.3) * 1.9 : 1.0 - pow(-away.y, 0.7) * 0.72);
+  float up = max(away.y, 0.0);
+  vec3 sea = fogColor * (away.y > 0.0 ? 1.0 + pow(up, 1.3) * 2.6 : 1.0 - pow(-away.y, 0.7) * 0.72);
   float rim = pow(1.0 - abs(dot(normal, eye)), 3.0);
-  totalEmissiveRadiance += sampledDiffuseColor.a * uMirror * sea * mix(diffuseColor.rgb * 1.6, vec3(1.0), rim);
+  float band = exp(-pow((away.y - 0.45) * 3.2, 2.0));
+  sea += (fogColor * 1.6 + vec3(0.05, 0.07, 0.08)) * band;
+  totalEmissiveRadiance += silver * sea * mix(diffuseColor.rgb * 2.1, vec3(1.0), rim);
+  diffuseColor.rgb *= 1.0 - 0.22 * silver;
+  if (uGlint > 0.0) {
+    // A lattice aslant over the skin, each cell with its own tilt.
+    vec2 at = vMapUv * uScales;
+    at = vec2(at.x + at.y, at.x - at.y);
+    vec2 cell = floor(at);
+    float within = 1.0 - smoothstep(0.2, 0.5, length(at - cell - 0.5));
+    vec2 tilt = fract(sin(vec2(dot(cell, vec2(12.9898, 78.233)), dot(cell, vec2(39.3468, 11.135)))) * 43758.5453) - 0.5;
+    vec3 own = normalize(normal + vec3(tilt * 1.1, 0.0));
+    vec3 back = inverseTransformDirection(reflect(-eye, own), viewMatrix);
+    float spark = pow(max(dot(back, normalize(vec3(0.15, 1.0, 0.25))), 0.0), 40.0);
+    totalEmissiveRadiance += uGlint * within * smoothstep(0.25, 0.7, sampledDiffuseColor.a) * spark * (fogColor * 3.0 + vec3(0.35, 0.42, 0.45));
+  }
 }
 #endif`;
 
@@ -239,6 +258,8 @@ export function hide({
 	map,
 	swim: moves,
 	mirror = 0,
+	glint = 0,
+	scales = [120, 24],
 	rough = 0.55,
 	metal = 0.1,
 	glow = 0.04,
@@ -247,6 +268,9 @@ export function hide({
 	map: THREE.Texture;
 	swim: Swim;
 	mirror?: number;
+	// How brightly single scales flash, and how many there are along u and v.
+	glint?: number;
+	scales?: [number, number];
 	rough?: number;
 	metal?: number;
 	glow?: number;
@@ -263,7 +287,12 @@ export function hide({
 		alphaTest: see ? 0.04 : 0
 	});
 	material.customProgramCacheKey = () => `beast|${see}`;
-	const own = { uMirror: { value: see ? 0 : mirror }, uGlow: { value: glow } };
+	const own = {
+		uMirror: { value: see ? 0 : mirror },
+		uGlow: { value: glow },
+		uGlint: { value: see ? 0 : glint },
+		uScales: { value: new THREE.Vector2(...scales) }
+	};
 	material.onBeforeCompile = (shader) => {
 		Object.assign(shader.uniforms, moves, own);
 		shader.vertexShader = shader.vertexShader
@@ -271,7 +300,10 @@ export function hide({
 			.replace('#include <beginnormal_vertex>', MOVE_NORMAL)
 			.replace('#include <begin_vertex>', MOVE_POINT);
 		shader.fragmentShader = shader.fragmentShader
-			.replace('#include <common>', '#include <common>\nuniform float uMirror, uGlow;')
+			.replace(
+				'#include <common>',
+				'#include <common>\nuniform float uMirror, uGlow, uGlint;\nuniform vec2 uScales;'
+			)
 			.replace('#include <emissivemap_fragment>', MIRROR);
 	};
 	return material;
