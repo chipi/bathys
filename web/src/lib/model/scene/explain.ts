@@ -7,6 +7,7 @@ import { corners, tight } from './frame.ts';
 import type { How, HowOptions } from './how.ts';
 import { createMaterials } from './materials.ts';
 import { createStage } from './stage.ts';
+import { createSurface } from './surface.ts';
 
 export function createExplain(container: HTMLElement, data: SceneData, options: HowOptions): How {
 	const { steps } = data.how!;
@@ -15,6 +16,8 @@ export function createExplain(container: HTMLElement, data: SceneData, options: 
 	const materials = createMaterials(data);
 	const craft = buildCraft(data, materials, renderer, stage.small);
 	scene.add(craft.group);
+	const water = data.water ? createSurface(data.water, data.overall_box) : null;
+	if (water) scene.add(water.mesh);
 
 	let index = 0;
 	let frame = 0;
@@ -48,7 +51,11 @@ export function createExplain(container: HTMLElement, data: SceneData, options: 
 
 	function go(step: number) {
 		index = THREE.MathUtils.clamp(step, 0, steps.length - 1);
-		const { highlight, ghost, show } = steps[index];
+		const { highlight, ghost, show, hide, shift } = steps[index];
+		if (water) water.mesh.visible = !!steps[index].water;
+		stage.floor.visible = !steps[index].water;
+		craft.shift(shift);
+		craft.take([], hide);
 		craft.mounts(highlight ?? null, show);
 		craft.paint({ ghost: new Set(ghost ?? []), highlight: highlight ?? null });
 		aim(ready && !options.reducedMotion ? 1 : 0);
@@ -116,6 +123,7 @@ export function createExplain(container: HTMLElement, data: SceneData, options: 
 			sized.disconnect();
 			watched.disconnect();
 			document.removeEventListener('visibilitychange', invalidate);
+			water?.dispose();
 			craft.dispose();
 			materials.dispose();
 			stage.dispose();

@@ -100,12 +100,17 @@ function apartOf({ apart, parts }: ModelFile): Apart | undefined {
 // The drawing takes where each step looks and what it shows; its words stay on the page.
 function howOf({ how, explain }: ModelFile) {
 	if (explain) {
-		const steps = explain.steps.map(({ view, ghost, highlight, show }) => ({
-			view,
-			show: show ?? [],
-			ghost,
-			highlight
-		}));
+		const steps = explain.steps.map(
+			({ view, ghost, highlight, show, hide, shift, water }) => ({
+				view,
+				show: show ?? [],
+				ghost,
+				highlight,
+				hide,
+				shift,
+				water
+			})
+		);
 		return { steps };
 	}
 	if (!how) return undefined;

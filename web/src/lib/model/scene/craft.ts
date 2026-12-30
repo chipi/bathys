@@ -7,7 +7,13 @@ import type { createMaterials, State } from './materials.ts';
 type Materials = ReturnType<typeof createMaterials>;
 
 export interface PartMesh extends THREE.Mesh<THREE.BufferGeometry, THREE.Material> {
-	userData: { part: ScenePart; side: number; step: number; finish: string };
+	userData: {
+		part: ScenePart;
+		side: number;
+		step: number;
+		finish: string;
+		home: THREE.Vector3;
+	};
 }
 
 export const shaped = (part: ScenePart): part is ShapedPart =>
@@ -173,7 +179,7 @@ export function buildCraft(
 			mesh.position.copy(home);
 			mesh.castShadow = true;
 			mesh.receiveShadow = true;
-			mesh.userData = { part, side, step: step ?? 0, finish: finishOf(part, home.x) };
+			mesh.userData = { part, side, step: step ?? 0, finish: finishOf(part, home.x), home };
 			group.add(mesh);
 			meshes.push(mesh);
 
@@ -278,6 +284,14 @@ export function buildCraft(
 		mounts(last.chosen, last.shown);
 	}
 
+	// Where a step puts a thing it moves; every other part stands where the model has it.
+	function shift(moved?: { parts: string[]; by: number[] }) {
+		for (const mesh of meshes) {
+			mesh.position.copy(mesh.userData.home);
+			if (moved?.parts.includes(mesh.userData.part.id)) mesh.position.add(vec(moved.by));
+		}
+	}
+
 	const box = (list: PartMesh[] = meshes) => {
 		const out = new THREE.Box3();
 		group.updateMatrixWorld(true);
@@ -296,5 +310,5 @@ export function buildCraft(
 		});
 	}
 
-	return { group, meshes, meshesOf, paint, mounts, take, box, dispose };
+	return { group, meshes, meshesOf, paint, mounts, take, shift, box, dispose };
 }

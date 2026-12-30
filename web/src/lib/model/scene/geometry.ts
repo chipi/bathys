@@ -1156,9 +1156,9 @@ function skin(p: Params): Geometry {
 			}
 			const across = new THREE.Vector3().subVectors(c, a);
 			const out = new THREE.Vector3().subVectors(b, a).cross(across).normalize();
-			// Lifted clear of the surface it is drawn on, on the side away from the centre plane.
-			if (out.z * (a.z + b.z) + out.y * 1e-3 < 0) out.negate();
-			out.multiplyScalar(0.006);
+			// Lifted clear of the surface it is drawn on, on the side away from the ship's middle.
+			if (out.y * (a.y - (p.centre ?? 0)) + out.z * a.z < 0) out.negate();
+			out.multiplyScalar(0.008);
 			const wide = across.setLength(p.ribbons);
 			const [e, f] = [a.clone().add(out), b.clone().add(out)];
 			quad(e, f, e.clone().add(wide), f.clone().add(wide));
@@ -1285,7 +1285,8 @@ function oneSide(part: ShapedPart, parts: ScenePart[]): Copy[] {
 					)
 				);
 			if (p.groups) return p.groups.map((elements) => ({ geometry: build(elements), side: 0 }));
-			if (!part.at) return whole(build());
+			// `move` sets the whole elsewhere, as when one model's pieces stand in another.
+			if (!part.at) return whole(p.move ? build().translate(...p.move) : build());
 			return part.at.map((at) => {
 				const g = build();
 				g.applyQuaternion(

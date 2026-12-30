@@ -95,6 +95,10 @@ export interface Params {
 	rows?: Point[][];
 	ribbons?: number;
 	crease?: number;
+	// The height a sheet's outer side looks away from, for its ribbons.
+	centre?: number;
+	// compound
+	move?: Point;
 	// rail
 	every?: number;
 	bars?: number;
@@ -332,6 +336,11 @@ export interface Size {
 	};
 }
 
+export interface Shift {
+	parts: string[];
+	by: Point;
+}
+
 /** What a section passes through, by the kind of wall. */
 export type Section =
 	| { type: 'shell_slices'; parts: string[] }
@@ -361,6 +370,9 @@ export interface Diagram {
 }
 
 export interface HowStep {
+	hide?: string[];
+	shift?: Shift;
+	water?: boolean;
 	view: { dir: Point; only?: string[]; expand?: number };
 	show: string[];
 	depth_ft?: number;
@@ -462,8 +474,12 @@ export interface ExplainPlan {
 		text: Told[];
 		view: HowStep['view'];
 		ghost: string[];
-		// The parts set aside that this step shows.
+		// The parts set aside that this step shows, those it takes away, those it moves and by how
+		// much, and whether the sea is drawn.
 		show?: string[];
+		hide?: string[];
+		shift?: Shift;
+		water?: boolean;
 		highlight?: string;
 		figure?: { view_box: string; svg: string; aria: string; caption: string };
 		note?: string;
@@ -556,6 +572,8 @@ export type Particles = 'none' | 'snow' | 'plankton' | 'mud';
 export interface Water {
 	level: number;
 	colour: string;
+	// Where the hull meets the surface on the starboard side, as [x, z]; the other side is its mirror.
+	line?: Span[];
 }
 
 /** What `/model/{id}.json` holds: the geometry and the surfaces, and none of the page's text. */
