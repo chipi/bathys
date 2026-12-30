@@ -198,7 +198,7 @@ without them, and without scripts, the still and the sentences stand. -->
 						class="map-still"
 						{...imageAttrs(figure.still.src, '(min-width: 960px) 960px, 100vw')}
 						src={figure.still.src}
-						alt=""
+						alt={figure.still.alt}
 						loading="lazy"
 					/>
 				{/if}
