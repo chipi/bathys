@@ -197,10 +197,13 @@ export function temperatureView(all: History, range: Range, measure: Measure): V
 }
 
 // Every year since 2020 over one calendar, the newest in the accent.
-export function yearsView(all_: History, measure: Measure): View {
-	const history = dailyIn(all_, 'sst');
+export function yearsView(all_: History, measure: Measure, key = 'sst', name = ''): View {
+	const history = dailyIn(all_, key);
+	// A sea's series is its distance from usual already.
+	const sea = key !== 'sst';
 	const of = (i: number) =>
-		measure === 'value' ? history.values[i] : history.values[i] - (history.usual?.[i] ?? 0);
+		sea || measure === 'value' ? history.values[i] : history.values[i] - (history.usual?.[i] ?? 0);
+	const warmth = sea || measure === 'above';
 	const byYear = new Map<string, Map<string, number>>();
 	history.days.forEach((day, i) => {
 		const year = day.slice(0, 4);
@@ -212,8 +215,8 @@ export function yearsView(all_: History, measure: Measure): View {
 		[...byYear.get(year)!].map(([md, v]) => [calendarOf(`${year}-${md}`), v]);
 	const newest = years.at(-1)!;
 	const all = history.days.map((_, i) => of(i));
-	const step = measure === 'value' ? 0.2 : 0.25;
-	const domain = measure === 'value' ? scale(all, step) : scale(all, step, 0);
+	const step = sea ? stepFor(all) : warmth ? 0.25 : 0.2;
+	const domain = scale(all, step, sea || !warmth ? undefined : 0);
 	const calendar = [...new Set([...byYear.values()].flatMap((year) => [...year.keys()]))]
 		.sort()
 		.map((md) => `2024-${md}`);
@@ -223,7 +226,9 @@ export function yearsView(all_: History, measure: Measure): View {
 		points: line(newest),
 		span: [0, calendarOf('2024-12-31')],
 		domain: roomAbove(domain),
-		ticks: stepsOf(domain, step, (v) => (measure === 'value' ? v.toFixed(1) : `+${v.toFixed(2)}`)),
+		ticks: stepsOf(domain, step, (v) =>
+			sea ? signed(v) : warmth ? `+${v.toFixed(2)}` : v.toFixed(1)
+		),
 		zero: null,
 		colour: ACCENT,
 		stroke: ACCENT,
@@ -242,7 +247,7 @@ export function yearsView(all_: History, measure: Measure): View {
 					Math.abs(calendarOf(d) - t) < Math.abs(calendarOf(best) - t) ? d : best
 				)
 				.slice(5);
-			const say = measure === 'value' ? celsius : above;
+			const say = warmth ? above : celsius;
 			const value = byYear.get(newest)!.get(md);
 			return {
 				big: value === undefined ? '' : say(value),
@@ -266,11 +271,138 @@ export function yearsView(all_: History, measure: Measure): View {
 					] as const)
 				: [])
 		],
-		marks: temperatureMarks(all_),
+		marks: sea ? seaMarks(all_, key) : temperatureMarks(all_),
 		saved: {
-			title: watched['ocean-temperature'].cited,
-			line: `Each year from ${years[0]} to ${longDay(day)}, ${measure === 'value' ? '°C' : '°C above the 1971 to 2000 usual'}`,
-			file: 'bathys-ocean-temperature.png'
+			title: sea ? `${watched.seas.cited}: ${name}` : watched['ocean-temperature'].cited,
+			line: `Each year from ${years[0]} to ${longDay(day)}, ${warmth ? '°C from the 1971 to 2000 usual' : '°C'}`,
+			file: sea ? `bathys-sea-${key}.png` : 'bathys-ocean-temperature.png'
+		}
+	};
+}
+
+// A step of the scale that keeps a handful of them.
+const stepFor = (values: number[]) => {
+	const reach = Math.max(0, ...values) - Math.min(0, ...values);
+	return reach > 6 ? 2 : reach > 3 ? 1 : 0.5;
+};
+const signed = (v: number) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : words.key.usualAt);
+const seaMarks = (history: History, key: string) =>
+	mark(history, 'highest', key, () => words.marks.highestAbove, above);
+
+// A water's distance from usual day by day, standing on zero.
+export function anomalyView(
+	all: History,
+	key: string,
+	range: Range,
+	title: string,
+	file: string
+): View {
+	const history = dailyIn(all, key);
+	const held = cut(history, range);
+	const day = history.days.at(-1)!;
+	const step = stepFor(held.values);
+	const domain = scale([0, ...held.values], step);
+	return {
+		points: points(held.days, held.values),
+		span: [timeOf(held.days[0]), timeOf(day)],
+		domain: roomAbove(domain),
+		ticks: stepsOf(domain, step, signed),
+		zero: 0,
+		colour: ACCENT,
+		stroke: 'none',
+		more: runs(held.days, held.values, held.preliminary).map((run) => ({
+			points: run.points,
+			colour: ACCENT,
+			width: 1.6,
+			dash: run.preliminary ? DOTTED : undefined
+		})),
+		band: null,
+		axis: labels(held.days, range),
+		newest: timeOf(day),
+		read: (t) => {
+			const i = nearestDay(held.days, t);
+			return {
+				big: above(held.values[i]),
+				when: longDay(held.days[i]),
+				small: held.preliminary[i] ? words.preliminary : '',
+				point: [timeOf(held.days[i]), held.values[i]]
+			};
+		},
+		key: [
+			{ colour: ACCENT, text: words.key.anomaly, kind: 'line' },
+			{ colour: '', text: words.key.dotted, kind: 'note' }
+		],
+		marks: seaMarks(all, key),
+		saved: {
+			title,
+			line: `${longDay(held.days[0])} to ${longDay(day)}, °C from the 1971 to 2000 usual`,
+			file
+		}
+	};
+}
+
+// This year off Peru over one calendar with 1997, where the product holds that line.
+export function besideView(all: History): View | null {
+	const then = all.series.find((one) => one.choice === 'compare');
+	if (!then) return null;
+	const now = dailyIn(all, 'peru');
+	const past = dailyOf(then, []);
+	const day = now.days.at(-1)!;
+	const year = day.slice(0, 4);
+	const past0 = Number(then.first.slice(0, 4));
+	const of = (held: DailyHistory, wanted: string) =>
+		held.days.flatMap((d, i) => (d.startsWith(wanted) ? [{ day: d, value: held.values[i] }] : []));
+	const [current, earlier] = [of(now, year), of(past, String(past0))];
+	const line = (list: { day: string; value: number }[]): Point[] =>
+		list.map((one) => [calendarOf(one.day), one.value]);
+	const values = [...current, ...earlier].map((one) => one.value);
+	const step = stepFor(values);
+	const domain = scale([0, ...values], step);
+	const at = (list: { day: string; value: number }[], md: string) =>
+		list.find((one) => one.day.slice(5) === md)?.value;
+	const calendar = earlier.map((one) => `2024${one.day.slice(4)}`);
+	return {
+		points: line(current),
+		span: [0, calendarOf('2024-12-31')],
+		domain: roomAbove(domain),
+		ticks: stepsOf(domain, step, signed),
+		zero: null,
+		colour: ACCENT,
+		stroke: ACCENT,
+		more: [{ points: line(earlier), colour: MUTED, width: 1.4 }],
+		band: null,
+		axis: calendar
+			.filter((d) => d.endsWith('-01'))
+			.map((d) => ({ t: calendarOf(d), text: month(Number(d.slice(5, 7))) })),
+		newest: calendarOf(day),
+		read: (t) => {
+			const md = calendar
+				.reduce((best, d) =>
+					Math.abs(calendarOf(d) - t) < Math.abs(calendarOf(best) - t) ? d : best
+				)
+				.slice(5);
+			const [a, b] = [at(current, md), at(earlier, md)];
+			return {
+				big: a === undefined ? '' : above(a),
+				when: shortDay(`2024-${md}`),
+				small: [
+					a === undefined ? '' : `${year} ${above(a)}`,
+					b === undefined ? '' : `${past0} ${above(b)}`
+				]
+					.filter(Boolean)
+					.join(' · '),
+				point: a === undefined ? null : [calendarOf(`2024-${md}`), a]
+			};
+		},
+		key: [
+			{ colour: ACCENT, text: year, kind: 'line' },
+			{ colour: MUTED, text: words.key.record(past0), kind: 'line' }
+		],
+		marks: seaMarks(all, 'peru'),
+		saved: {
+			title: watched['el-nino'].cited,
+			line: `The sea off Peru, ${year} beside ${past0}, °C from the 1971 to 2000 usual`,
+			file: 'bathys-el-nino.png'
 		}
 	};
 }

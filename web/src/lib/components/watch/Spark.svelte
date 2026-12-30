@@ -1,23 +1,33 @@
-<!-- A small drawing of one series, with no scale of its own to read: the value stands beside it. -->
+<!-- A small drawing of one or two lines on one scale, a value a month, with no scale to read: the
+value stands beside it. -->
 <script lang="ts">
-	let { values, first, last }: { values: number[]; first: string; last: string } = $props();
+	import type { Line } from '#lib/watch/types.ts';
 
+	let { lines, height = 130 }: { lines: Line[]; height?: number } = $props();
+
+	const values = $derived(lines.flatMap((line) => line.values).filter((v) => v !== null));
 	const low = $derived(Math.min(...values));
 	const room = $derived(Math.max(...values) - low || 1);
-	const path = $derived(
-		values
+	const long = $derived(Math.max(2, ...lines.map((line) => line.values.length)));
+	const foot = $derived(height - 22);
+	const path = $derived((line: Line) => {
+		let pen = false;
+		return line.values
 			.map((v, i) => {
-				const x = (i / Math.max(1, values.length - 1)) * 296;
-				return `${i ? 'L' : 'M'}${x.toFixed(1)} ${(108 - ((v - low) / room) * 104).toFixed(1)}`;
+				if (v === null) return ((pen = false), '');
+				const x = (i / (long - 1)) * 296;
+				const step = pen ? 'L' : 'M';
+				pen = true;
+				return `${step}${x.toFixed(1)} ${(foot - ((v - low) / room) * (foot - 4)).toFixed(1)}`;
 			})
-			.join('')
-	);
+			.join('');
+	});
 </script>
 
-<svg viewBox="0 0 300 130" aria-hidden="true">
-	<path d={path} />
-	<text x="0" y="127">{first}</text>
-	<text x="296" y="127" text-anchor="end">{last}</text>
+<svg viewBox="0 0 300 {height}" aria-hidden="true">
+	{#each lines as line, i (line.key)}
+		<path class={{ second: i > 0 }} d={path(line)} />
+	{/each}
 </svg>
 
 <style>
@@ -30,8 +40,9 @@
 		stroke: var(--accent);
 		stroke-width: 1.6;
 	}
-	text {
-		fill: var(--muted);
-		font-size: 0.75rem;
+	.second {
+		stroke: var(--muted);
+		stroke-width: 1.2;
+		stroke-dasharray: 4 3;
 	}
 </style>

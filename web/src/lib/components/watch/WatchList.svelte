@@ -1,64 +1,47 @@
-<!-- What we watch: one row a question, with today's answer and a small drawing of its own data. -->
+<!-- What we watch: one row a question, with today's answer and a small drawing of its own data. One
+request answers the list; a map's grid is asked after it. -->
 <script lang="ts">
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
-	import { longDay, shortDay } from '#lib/components/pulse/front/front.ts';
+	import { longDay, shortDay, countWords } from '#lib/components/pulse/front/front.ts';
 	import { watch as words, watched } from '#lib/strings/watch.ts';
-	import { askDrawing, askToday, notHeld } from '#lib/watch/ask.ts';
+	import { askGrid, askList } from '#lib/watch/ask.ts';
 	import { headline, sentences } from '#lib/watch/sentences.ts';
-	import { WATCH_IDS, type Drawing, type Today, type WatchId } from '#lib/watch/types.ts';
-	import SmallMap from './SmallMap.svelte';
-	import Spark from './Spark.svelte';
+	import { WATCH_IDS, type Listed, type Today } from '#lib/watch/types.ts';
+	import Drawing from './Drawing.svelte';
 
-	type Phase = Asked<Today> | { phase: 'empty' };
+	let { initial = { phase: 'before' } }: { initial?: Asked<Listed[]> } = $props();
 
-	let { initial = {} }: { initial?: Partial<Record<WatchId, Phase>> } = $props();
-
-	let asked = $state<Partial<Record<WatchId, Phase>>>({});
-	let drawings = $state.raw<Partial<Record<WatchId, Drawing>>>({});
+	let answered = $state<Asked<Listed[]> | null>(null);
+	let grids = $state.raw<Record<string, Uint8Array>>({});
 	let attempt = $state(0);
+	const asked = $derived(answered ?? initial);
 
 	$effect(() => {
 		void attempt;
-		const stops = WATCH_IDS.map((id) =>
-			ask(
-				async (leave) => {
-					try {
-						const today = await askToday(id, leave);
-						// The drawing is an extra: a value stands without it.
-						askDrawing(today, leave).then(
-							(drawing) => drawing && (drawings = { ...drawings, [id]: drawing }),
-							() => {}
-						);
-						return today;
-					} catch (error) {
-						if (notHeld(error)) return null;
-						throw error;
-					}
-				},
-				(next) =>
-					(asked[id] =
-						next.phase !== 'answered'
-							? next
-							: next.answer
-								? { phase: 'answered', answer: next.answer }
-								: { phase: 'empty' })
-			)
+		return ask(
+			async (leave) => {
+				const list = await askList(leave);
+				// A drawing is an extra: a value stands without it.
+				for (const one of list) {
+					if (one.drawing?.kind !== 'map') continue;
+					askGrid(one, leave).then(
+						(grid) => (grids = { ...grids, [one.id]: grid }),
+						() => {}
+					);
+				}
+				return list;
+			},
+			(next) => (answered = next)
 		);
-		return () => stops.forEach((stop) => stop());
 	});
 
+	// Before the answer, the questions that are built; after it, those that are answered.
 	const rows = $derived(
-		WATCH_IDS.map((id) => {
-			const phase: Phase = asked[id] ?? initial[id] ?? { phase: 'before' };
-			const answer = phase.phase === 'answered' ? phase.answer : null;
-			return {
-				id,
-				of: watched[id],
-				phase,
-				answer,
-				said: answer && headline(answer),
-				drawing: answer ? drawings[id] : undefined
-			};
+		WATCH_IDS.flatMap((id) => {
+			const listed =
+				asked.phase === 'answered' ? asked.answer.find((one) => one.id === id) : undefined;
+			if (asked.phase === 'answered' && !listed) return [];
+			return [{ id, of: watched[id], listed, said: listed && headline(listed) }];
 		})
 	);
 	const until = (a: Today) =>
@@ -68,51 +51,52 @@
 		]
 			.filter(Boolean)
 			.join(', ');
-	// Said once, over the list: what is late of NOAA's temperature and what follows from it.
+	// Said once, over the list.
 	const late = $derived(
-		rows.flatMap((row) =>
-			row.answer?.state === 'late' && row.id !== 'reef-heat' ? [row.answer] : []
-		)[0]
+		rows.flatMap((row) => (row.listed?.state === 'late' ? [row.listed] : []))[0]
 	);
 </script>
 
 {#if late}
 	<p class="late">
 		{words.late(longDay(late.newest_input_day))}
-		{words.arrives('NOAA', late.last_loaded && shortDay(late.last_loaded))}
+		{words.arrives(
+			late.provider,
+			countWords(late.provider_delay_days),
+			late.last_loaded ? shortDay(late.last_loaded) : null
+		)}
 	</p>
+{/if}
+{#if asked.phase === 'answered' && !rows.length}
+	<p class="late">{words.states.empty}</p>
 {/if}
 
 <ul class="watched">
-	{#each rows as { id, of, phase, answer, said, drawing } (id)}
+	{#each rows as { id, of, listed, said } (id)}
 		<li data-watch={id}>
 			<div class="what">
 				<h2><a href="/data/watch/{id}">{of.name}</a></h2>
 				<p>{of.question}</p>
 			</div>
-			{#if answer && said}
+			{#if listed && said}
 				<p class="value"><b>{said.value}</b> <span>{said.unit}</span></p>
 				<div class="said">
-					<p>{sentences(answer)[0]}</p>
-					<p class="until">{until(answer)}</p>
+					<p>{sentences(listed)[0]}</p>
+					<p class="until">{until(listed)}</p>
 				</div>
 			{:else}
-				<p class="value wait" aria-busy={phase.phase === 'asking'}>
-					{#if phase.phase === 'failed'}
+				<p class="value wait" aria-busy={asked.phase === 'asking'}>
+					{#if asked.phase === 'failed'}
 						{words.states.failed}
 						<button type="button" onclick={() => attempt++}>{words.states.retry}</button>
-					{:else if phase.phase === 'empty'}
-						{words.states.empty}
-					{:else if phase.phase === 'asking'}
+					{:else if asked.phase === 'asking'}
 						{words.states.loading}
 					{/if}
 				</p>
 			{/if}
 			<div class="drawing">
-				{#if drawing?.kind === 'line'}
-					<Spark values={drawing.values} first={drawing.first} last={drawing.last} />
-				{:else if drawing?.kind === 'map'}
-					<SmallMap {id} info={drawing.info} grid={drawing.grid} />
+				{#if listed}
+					<Drawing {listed} grid={grids[id] ?? null} />
 				{:else}
 					<div class="ground"></div>
 				{/if}
@@ -216,6 +200,16 @@
 		}
 		.ground {
 			block-size: 80px;
+		}
+	}
+	/* Five named lines need the whole width of a phone. */
+	@media (max-width: 899px) {
+		li[data-watch='seas'] {
+			grid-template:
+				'what'
+				'value'
+				'said'
+				'drawing' auto / minmax(0, 1fr);
 		}
 	}
 	@media (max-width: 339px) {

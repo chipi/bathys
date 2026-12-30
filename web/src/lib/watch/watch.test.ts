@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import type { ReefData } from '#lib/components/pulse/reefs/reefs.ts';
-import type { EvidenceRecord } from '#lib/api.ts';
 import {
 	axis,
 	calendarOf,
@@ -16,37 +14,24 @@ import { wrap } from './save.ts';
 import type { History, Today } from './types.ts';
 import { headline, reefName, sentences, stateSaid } from './sentences.ts';
 import { notHeld } from './ask.ts';
-import { reefGrid, reefHistory, reefMapInfo, reefToday, answerOf } from './stand-in.ts';
-import { heatwaveView, reefView, scale, temperatureView, yearsView } from './views.ts';
+import {
+	anomalyView,
+	besideView,
+	heatwaveView,
+	reefView,
+	scale,
+	temperatureView,
+	yearsView
+} from './views.ts';
 
 // Every value here is made up.
-const record = (id: number, product_state = 'final'): EvidenceRecord => ({
-	id,
-	kind: 'observation',
-	dataset_id: 'made-up',
-	credit_text: 'Made-up credit.',
-	licence: 'Made-up licence',
-	source_url: 'https://example.org',
-	dataset_version: '1',
-	dataset_doi: null,
-	variables: [],
-	period_start: null,
-	period_end: null,
-	bbox: null,
-	provider_record_id: null,
-	file_name: 'made-up.nc',
-	product_state,
-	retrieved_at: '2031-03-04T10:00:00Z',
-	size_bytes: 1,
-	sha256: ''
-});
-
 const fact = (key: string, value: number) => ({
 	key,
 	value,
 	unit: null,
 	day: '2031-03-02',
-	subject: null
+	subject: null,
+	source: null
 });
 
 const temperature = (
@@ -65,11 +50,13 @@ const temperature = (
 	lag_days: 0,
 	state,
 	preliminary: true,
+	provider: 'NOAA',
+	provider_delay_days: 2,
 	facts: Object.entries(facts).map(([key, value]) => fact(key, value)),
 	revision: 'r',
 	method_version: 'made-up-v1',
 	published_at: '2031-03-04T10:00:00Z',
-	evidence: [record(1)]
+	evidence: []
 });
 
 const series = (key: string, choice: string, values: (number | null)[]) => ({
@@ -81,7 +68,8 @@ const series = (key: string, choice: string, values: (number | null)[]) => ({
 	first: '2030-03-02',
 	values,
 	usual: null,
-	error: null
+	error: null,
+	source: null
 });
 
 // A year and a day of made-up days, nothing held between the first three and the last.
@@ -203,91 +191,132 @@ describe('marine heatwaves', () => {
 	});
 });
 
-const reefs: ReefData = {
-	shown: '2031-01-05',
-	first: 2029,
-	share: 3,
-	events: [],
-	map: { columns: 4, rows: 2, north: 10, cell: 90, scale: 10 },
-	reefs: [
-		{
-			id: 'made-up-bank',
-			name: 'Made-up Bank',
-			short: 'Made-up Bank',
-			lon: 0,
-			lat: 0,
-			sea: 'x',
-			ocean: 'pacific',
-			now: 9,
-			alert: 3,
-			'peak-month': 1,
-			years: [2, 13, 9]
-		},
-		{
-			id: 'other',
-			name: 'Other',
-			short: 'Other',
-			lon: 9,
-			lat: 0,
-			sea: 'x',
-			ocean: 'pacific',
-			now: 1,
-			alert: 0,
-			'peak-month': 1,
-			years: [5, 1, 1]
-		}
-	]
-};
+const said = (change: Partial<Today>, facts: Today['facts'] = []): Today => ({
+	...temperature({}),
+	day: '2031-03-02',
+	facts,
+	...change
+});
+const factSaid = (key: string, value: number | string | null, day = '2031-03-02') => ({
+	...fact(key, 0),
+	value,
+	day
+});
 
-describe('the answer of reef heat', () => {
-	const today = () => reefToday(reefs, record(1), Date.parse('2031-01-06'));
+describe('El Niño watch', () => {
+	const nino = (facts: Today['facts']) => sentences(said({ id: 'el-nino', value: 1.25 }, facts));
 
-	it('counts the reefs at eight and names them', () => {
-		expect([today().value, today().of, today().state]).toEqual([1, 2, 'current']);
-		expect(sentences(today())).toEqual([
-			'At Made Up Bank (9.0 heat weeks) the heat stands at the level where sensitive corals are likely to die.'
-		]);
-		expect(reefName('cabo-pulmo')).toBe('Cabo Pulmo');
-		expect(reefToday(reefs, record(1), Date.parse('2031-01-09')).state).toBe('late');
+	it('says nothing that no fact holds', () => {
+		expect(nino([])).toEqual(['The sea off Peru is 1.3 °C (2.3 °F) above usual on 2 March.']);
 	});
 
-	it('speaks of the year before while January holds too little', () => {
-		const view = reefView(reefHistory(reefs), today(), 'all', '');
+	it('says whether one is under way, and the year set beside only when the record gives it', () => {
+		const running = nino([
+			factSaid('equator', -0.5),
+			factSaid('under-way', 1),
+			factSaid('since', '2030-06-07'),
+			factSaid('same-week-1997', 3.2, '1997-02-26')
+		]).join(' ');
 
+		expect(running).toContain('On the Equator, in the Niño 3.4 box, it is 0.5 °C below usual.');
+		expect(running).toContain('under way since 7 June 2030.');
+		expect(running).toContain('on 26 February 1997 the sea off Peru was 3.2 °C above usual.');
+		expect(nino([factSaid('under-way', 0), factSaid('since', null)])[1]).toBe(
+			'No El Niño is under way.'
+		);
+	});
+
+	const history: History = {
+		series: [
+			{ ...series('peru', 'anomaly', [1, 2]), first: '2031-03-01' },
+			{ ...series('peru-1997', 'compare', [0.5, 3]), first: '1997-03-01' }
+		],
+		preliminary: ['2031-03-02'],
+		marks: [{ key: 'highest', series: 'peru', value: 2, day: '2031-03-02' }]
+	};
+
+	it('stands the sea off Peru on zero, with the newest days dotted', () => {
+		const view = anomalyView(history, 'peru', 'all', 'T', 'f.png');
+
+		expect([view.zero, view.domain[0]]).toEqual([0, 0]);
+		expect(view.more.at(-1)!.dash).toBe('1 3');
+		expect(view.marks).toEqual([
+			{ label: 'Highest above usual since 2020', value: '+2.00 °C', note: '2 March 2031' }
+		]);
+	});
+
+	it('lays 1997 under this year, and not at all without that line', () => {
+		const view = besideView(history)!;
+
+		expect(view.key.map((one) => one.text)).toEqual(['2031', '1997, from the comparison record']);
+		expect(view.read(view.newest).small).toBe('2031 +2.00 °C · 1997 +3.00 °C');
+		expect(besideView({ ...history, series: [history.series[0]] })).toBeNull();
+	});
+});
+
+describe('the seas', () => {
+	const sea = (key: string, value: number) => factSaid(key, value);
+
+	it('names first the one further from its usual, and the ocean', () => {
+		expect(
+			sentences(said({ id: 'seas' }, [sea('carib', 0.5), sea('med', -1.5), sea('ocean', 0.9)]))
+		).toEqual([
+			'The Mediterranean is 1.5 °C (2.7 °F) below usual on 2 March, the Caribbean 0.5 °C above usual.',
+			'The ocean from 60° S to 60° N is 0.9 °C above usual.'
+		]);
+		expect(sentences(said({ id: 'seas' }, [sea('carib', 0.5)]))).toEqual([]);
+	});
+
+	it('lays every year of one sea over the calendar, below zero too', () => {
+		const history: History = {
+			series: [series('med', 'anomaly', gap(-1, -0.8, 0.5))],
+			preliminary: [],
+			marks: []
+		};
+		const view = yearsView(history, 'value', 'med', 'Mediterranean');
+
+		expect(view.domain[0]).toBeLessThan(0);
+		expect(view.saved.title).toBe('The seas: Mediterranean');
+		expect(view.read(calendarOf('2031-03-02')).small).toContain('2030 −1.00 °C');
+	});
+});
+
+describe('the drawing of reef heat, for when its product answers', () => {
+	const reef = (key: string, choice: string, values: number[]) => ({
+		...series(key, choice, values),
+		name: key,
+		step: 'year' as const,
+		first: '2029-01-01'
+	});
+	const history: History = {
+		series: [
+			reef('at-four', 'all', [1, 1, 1]),
+			reef('at-eight', 'all', [0, 1, 1]),
+			reef('made-up-bank', 'reef', [2, 13, 9]),
+			reef('other', 'reef', [5, 1, 1])
+		],
+		preliminary: [],
+		marks: []
+	};
+	const today = said({ id: 'reef-heat', value: 1, of: 2, day: '2031-01-05' }, [
+		{ ...factSaid('reef-at-eight', 9), subject: 'made-up-bank' }
+	]);
+
+	it('names a reef from its id and speaks of the year before while January holds little', () => {
+		expect(sentences(today)[0]).toContain('At Made Up Bank (9.0 heat weeks)');
+		expect(reefName('cabo-pulmo')).toBe('Cabo Pulmo');
+		const view = reefView(history, today, 'all', '');
 		expect(view.marks.map((m) => [m.label, m.value])).toContainEqual([
 			'Highest at one reef in 2030',
 			'13.0'
 		]);
-		expect(view.read(view.newest).when).toContain('2031, to 5 January');
 	});
 
 	it('draws one reef with the two thresholds as dashed lines', () => {
-		const view = reefView(reefHistory(reefs), today(), 'all', 'other');
+		const view = reefView(history, today, 'all', 'other');
 
 		expect(view.points.map((p) => p[1])).toEqual([5, 1, 1]);
 		expect(view.more.map((line) => line.points[0][1])).toEqual([4, 8]);
-		expect(view.zero).toBeNull();
-	});
-
-	it('leaves the address of its citation to the page', () => {
-		const answer = answerOf(today(), reefHistory(reefs), null, '5 January 2031');
-
-		expect(answer.citation.text).toContain('value for 5 January 2031. {address}. Made-up credit.');
-	});
-
-	it('gives the map the classes of heat, over the land of another grid', () => {
-		const weeks = new Uint8Array([0, 40, 80, 120, 0, 40, 80, 120]);
-		const land = {
-			grid: new Uint8Array([255, 0, 0, 0, 0, 0, 0, 0]),
-			columns: 4,
-			rows: 2,
-			west: -180,
-			north: 90
-		};
-		const grid = reefGrid(weeks, { ...reefs, map: { ...reefs.map, north: 90 } }, land);
-
-		expect([...grid]).toEqual([255, 1, 2, 3, 0, 1, 2, 3]);
-		expect(reefMapInfo(reefs, ['4', '8', '12'], 's').points!.map((p) => p.code)).toEqual([2, 0]);
 	});
 });
 

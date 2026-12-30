@@ -7,11 +7,14 @@ asked in the browser. -->
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import type { Baseline } from '#lib/api.ts';
 	import { watch as words, watched } from '#lib/strings/watch.ts';
-	import { askAnswer, askMap, notHeld } from '#lib/watch/ask.ts';
+	import { askAnswer, askGrid, notHeld, type Drawn } from '#lib/watch/ask.ts';
+	import { longDay } from '#lib/components/pulse/front/front.ts';
 	import type { Range } from '#lib/watch/chart.ts';
 	import { headline, sentences, stateSaid } from '#lib/watch/sentences.ts';
-	import type { Answer, MapInfo, WatchId } from '#lib/watch/types.ts';
+	import type { Answer, WatchId } from '#lib/watch/types.ts';
 	import {
+		anomalyView,
+		besideView,
 		heatwaveView,
 		reefView,
 		temperatureView,
@@ -32,7 +35,7 @@ asked in the browser. -->
 
 	let answered = $state<Phase | null>(null);
 	let attempt = $state(0);
-	let drawn = $state.raw<{ info: MapInfo; grid: Uint8Array } | null>(null);
+	let drawn = $state.raw<Drawn | null>(null);
 	const asked = $derived(answered ?? initial);
 	const answer = $derived(asked.phase === 'answered' ? asked.answer : null);
 	const today = $derived(answer?.today);
@@ -47,10 +50,13 @@ asked in the browser. -->
 				try {
 					const found = await askAnswer(asking, leave);
 					// The map is drawn only where it is of the value's own day.
-					askMap(found, leave).then(
-						(map) => map?.info.day === found.today.day && (drawn = map),
-						() => {}
-					);
+					const { map, today } = found;
+					if (map && map.day === today.day) {
+						askGrid(today, leave).then(
+							(grid) => (drawn = { info: map, grid }),
+							() => {}
+						);
+					}
 					return found;
 				} catch (error) {
 					if (notHeld(error)) return null;
@@ -73,6 +79,15 @@ asked in the browser. -->
 	let baseline = $state<Baseline>('1982-2011');
 	let from = $state<ReefFrom>('recent');
 	let reef = $state('');
+	let water = $state('');
+	let beside = $state(false);
+	// The water read on the El Niño and seas pages: the one the headline is of, until another is chosen.
+	const sea = $derived(
+		water ||
+			(id === 'seas'
+				? (answer?.today.facts.find((one) => one.subject === answer.today.subject)?.key ?? 'carib')
+				: 'peru')
+	);
 
 	const view = $derived.by((): View | null => {
 		if (!answer?.history.series.length) return null;
@@ -81,10 +96,27 @@ asked in the browser. -->
 		if (id === 'marine-heatwaves') {
 			return heatwaveView(history, range === 'years' ? 'all' : range, baseline, answer.today);
 		}
+		if (id === 'el-nino') {
+			if (beside && sea === 'peru') return besideView(history);
+			return anomalyView(
+				history,
+				sea,
+				range === 'years' ? 'all' : range,
+				`${of.cited}: ${words.places[sea as 'peru' | 'nino34']}`,
+				'bathys-el-nino.png'
+			);
+		}
+		if (id === 'seas') {
+			const name = words.seaNames[sea as keyof typeof words.seaNames];
+			return range === 'years'
+				? yearsView(history, measure, sea, name)
+				: anomalyView(history, sea, range, `${of.cited}: ${name}`, `bathys-sea-${sea}.png`);
+		}
 		return range === 'years'
 			? yearsView(history, measure)
 			: temperatureView(history, range, measure);
 	});
+	const comparable = $derived(!!answer?.history.series.some((one) => one.choice === 'compare'));
 	const reefs = $derived(
 		answer?.history.series
 			.filter((one) => one.choice === 'reef')
@@ -111,14 +143,14 @@ asked in the browser. -->
 	let chart = $state<WatchChart>();
 
 	const ranges = $derived(
-		(['all', '365', '90', ...(id === 'ocean-temperature' ? ['years'] : [])] as const).map(
-			(value) => ({
-				value: value as Range | 'years',
-				label: words.ranges[value as Range | 'years']
-			})
-		)
+		(
+			['all', '365', '90', ...(id === 'ocean-temperature' || id === 'seas' ? ['years'] : [])] as (
+				Range | 'years'
+			)[]
+		).map((value) => ({ value, label: words.ranges[value] }))
 	);
-	const mapped = $derived(id !== 'ocean-temperature');
+	// Only the pages whose product is a map have one.
+	const mapped = $derived(id === 'marine-heatwaves' || id === 'reef-heat');
 </script>
 
 <main class="watch" data-reg="3">
@@ -180,6 +212,38 @@ asked in the browser. -->
 						</select></label
 					>
 				{/if}
+			{:else if id === 'el-nino'}
+				<Tabs
+					name={words.ranges.name}
+					tabs={[
+						...ranges,
+						...(comparable && sea === 'peru'
+							? [{ value: 'beside' as const, label: words.beside }]
+							: [])
+					]}
+					chosen={beside && sea === 'peru' ? 'beside' : range}
+					onchoose={(value) => {
+						beside = value === 'beside';
+						if (value !== 'beside') range = value;
+					}}
+				/>
+				<Tabs
+					name={words.places.name}
+					tabs={[
+						{ value: 'peru', label: words.places.peru },
+						{ value: 'nino34', label: words.places.nino34 }
+					]}
+					chosen={sea}
+					onchoose={(value) => (water = value)}
+				/>
+			{:else if id === 'seas'}
+				<Tabs name={words.ranges.name} tabs={ranges} chosen={range} onchoose={(v) => (range = v)} />
+				<Tabs
+					name={words.places.name}
+					tabs={Object.entries(words.seaNames).map(([value, label]) => ({ value, label }))}
+					chosen={sea}
+					onchoose={(value) => (water = value)}
+				/>
 			{:else}
 				<Tabs name={words.ranges.name} tabs={ranges} chosen={range} onchoose={(v) => (range = v)} />
 				{#if id === 'ocean-temperature'}
@@ -286,7 +350,11 @@ asked in the browser. -->
 			<li>
 				<h3>{words.use.numbers}</h3>
 				<p>{words.use.numbersLine}</p>
-				<a class="act" href={of.provider.href} rel="noopener external">{of.provider.label}</a>
+				{#if answer}
+					<a class="act" href={answer.citation.provider_url} rel="noopener external"
+						>{of.provider}</a
+					>
+				{/if}
 			</li>
 		</ul>
 	</section>
@@ -295,17 +363,26 @@ asked in the browser. -->
 		<h2 id="history-h">{words.sections.history}</h2>
 		<ul>
 			<li>
-				<h3>Method {of.method.version}</h3>
+				<h3>{words.method}{answer ? ` ${answer.method.version}` : ''}</h3>
 				<p>{of.method.line}</p>
 			</li>
 			<li>
 				<p>{of.method.history}</p>
+				{#if answer}
+					{#each answer.method.changes as one (one.to_version)}
+						<p>{words.change(longDay(one.date), one.what)}</p>
+					{:else}
+						<p>{words.noChange}</p>
+					{/each}
+				{/if}
 			</li>
-			<li>
-				{#each of.sources as source (source.href)}
-					<a class="act source" href={source.href} rel="noopener external">{source.text}</a>
-				{/each}
-			</li>
+			{#if answer}
+				<li>
+					{#each answer.method.sources as source (source.url)}
+						<a class="act source" href={source.url} rel="noopener external">{source.name}</a>
+					{/each}
+				</li>
+			{/if}
 		</ul>
 	</section>
 </main>

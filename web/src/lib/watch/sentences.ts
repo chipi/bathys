@@ -1,6 +1,6 @@
 // Each sentence and the condition under which it is said. A sentence whose facts are missing is left
 // out; none is filled with a guess.
-import { shareWords, shortDay } from '#lib/components/pulse/front/front.ts';
+import { countWords, longDay, shareWords, shortDay } from '#lib/components/pulse/front/front.ts';
 import { degrees, percent } from '#lib/components/ui/format.ts';
 import { reefs as reefWords } from '#lib/strings/pulse-reefs.ts';
 import { watch as words } from '#lib/strings/watch.ts';
@@ -13,6 +13,20 @@ const NONE = 0.05;
 export const factOf = (a: Today, key: string): number | null => {
 	const value = a.facts.find((one) => one.key === key)?.value;
 	return typeof value === 'number' ? value : null;
+};
+const dayOf = (a: Today, key: string): string | null => {
+	const value = a.facts.find((one) => one.key === key)?.value;
+	return typeof value === 'string' ? value : null;
+};
+
+// "1.2 °C above usual", "0.4 °C below usual", "about as warm as usual".
+const fromUsual = (value: number, both = false) => {
+	const size = Math.abs(value);
+	if (size < NONE) return 'about as warm as usual';
+	const figure = both
+		? `${degrees(size, 1, false)} (${fahrenheit(size)} °F)`
+		: degrees(size, 1, false);
+	return `${figure} ${value > 0 ? 'above' : 'below'} usual`;
 };
 
 export function temperatureSentences(a: Today): string[] {
@@ -87,18 +101,60 @@ export function reefSentences(a: Today): string[] {
 	];
 }
 
-export const sentences = (a: Today): string[] =>
-	a.id === 'ocean-temperature'
-		? temperatureSentences(a)
-		: a.id === 'marine-heatwaves'
-			? heatwaveSentences(a)
-			: reefSentences(a);
+export function ninoSentences(a: Today): string[] {
+	const out = [`The sea off Peru is ${fromUsual(a.value, true)} on ${shortDay(a.day)}.`];
+	const equator = factOf(a, 'equator');
+	if (equator !== null)
+		out.push(`On the Equator, in the Niño 3.4 box, it is ${fromUsual(equator)}.`);
+	const underWay = factOf(a, 'under-way');
+	const since = dayOf(a, 'since');
+	if (underWay === 1 && since) out.push(`An El Niño has been under way since ${longDay(since)}.`);
+	else if (underWay === 0) out.push('No El Niño is under way.');
+	const then = a.facts.find((one) => one.key === 'same-week-1997');
+	if (then && typeof then.value === 'number' && then.day) {
+		out.push(
+			`For comparison, on ${longDay(then.day)} the sea off Peru was ${fromUsual(then.value)}.`
+		);
+	}
+	return out;
+}
+
+export function seaSentences(a: Today): string[] {
+	const day = shortDay(a.day);
+	const of = (key: string) => factOf(a, key);
+	const [carib, med, ocean] = [of('carib'), of('med'), of('ocean')];
+	const out: string[] = [];
+	if (carib !== null && med !== null) {
+		const seas = [
+			{ name: 'the Caribbean', value: carib },
+			{ name: 'the Mediterranean', value: med }
+		].sort((one, other) => Math.abs(other.value) - Math.abs(one.value));
+		const [first, second] = seas;
+		out.push(
+			`${first.name.replace('the', 'The')} is ${fromUsual(first.value, true)} on ${day}, ${second.name} ${fromUsual(second.value)}.`
+		);
+	}
+	if (ocean !== null) out.push(`The ocean from 60° S to 60° N is ${fromUsual(ocean)}.`);
+	return out;
+}
+
+export function sentences(a: Today): string[] {
+	if (a.id === 'ocean-temperature') return temperatureSentences(a);
+	if (a.id === 'marine-heatwaves') return heatwaveSentences(a);
+	if (a.id === 'el-nino') return ninoSentences(a);
+	if (a.id === 'seas') return seaSentences(a);
+	return reefSentences(a);
+}
 
 export function headline(a: Today): { value: string; unit: string } {
 	if (a.id === 'ocean-temperature') {
 		return { value: degrees(a.value, 2, false), unit: `(${(a.value * 1.8 + 32).toFixed(1)} °F)` };
 	}
 	if (a.id === 'marine-heatwaves') return { value: percent(a.value), unit: 'of the ocean' };
+	if (a.id === 'el-nino') return { value: degrees(a.value, 1, true), unit: 'off Peru' };
+	if (a.id === 'seas') {
+		return { value: degrees(a.value, 1, true), unit: a.subject.replace(/^The /, '') };
+	}
 	return { value: `${a.value} of ${a.of}`, unit: 'reefs' };
 }
 
@@ -114,9 +170,9 @@ export function stateSaid(a: Today): string {
 	} else {
 		parts.push(late ? words.late(day) : words.newest(day));
 	}
-	// How soon a file comes is known of NOAA's temperature files, not of the reef heat ones.
-	if (late && a.id !== 'reef-heat') {
-		parts.push(words.arrives('NOAA', a.last_loaded && shortDay(a.last_loaded)));
+	if (late) {
+		const loaded = a.last_loaded ? shortDay(a.last_loaded) : null;
+		parts.push(words.arrives(a.provider, countWords(a.provider_delay_days), loaded));
 	}
 	if (a.preliminary && a.lag_days === 0) parts.push(`The newest days are ${words.preliminary}.`);
 	if (a.id === 'reef-heat') parts.push(words.notBleaching);

@@ -12,20 +12,16 @@ interface Words {
 	where: { href: string; label: string; line: string }[];
 	steps: { head: string; line: string }[];
 	limits: { head: string; line: string; href?: string; linked?: string }[];
-	method: { version: string; line: string; history: string };
-	sources: { text: string; href: string }[];
-	provider: { href: string; label: string };
-	// What the citation and a saved picture name.
+	method: { line: string; history: string };
+	provider: string;
+	// What a saved picture is titled.
 	cited: string;
-	credited: string;
 }
 
-const NCEI = 'https://www.ncei.noaa.gov/products/optimum-interpolation-sst';
 const ATBD =
 	'https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Sea_Surface_Temperature_Optimum_Interpolation/AlgorithmDescription_01B-09.pdf';
-const CRW = 'https://coralreefwatch.noaa.gov/product/5km/index.php';
-const OISST_CREDIT =
-	'NOAA OISST v2.1, a NOAA Climate Data Record (Huang and others 2020, doi:10.25921/RE9P-PT57).';
+const CPC =
+	'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/enso-alert-readme.shtml';
 
 export const watch = {
 	name: 'What we watch',
@@ -48,8 +44,8 @@ export const watch = {
 	newest: (day: string) => `Newest day ${day}.`,
 	shownBehind: (day: string, newest: string) =>
 		`Shown to ${day}, a week behind the newest day, ${newest}.`,
-	arrives: (provider: string, day: string | null) =>
-		`${provider}’s files come about two days after their day` +
+	arrives: (provider: string, days: string, day: string | null) =>
+		`${provider}’s files come about ${days} days after their day` +
 		(day ? `; the newest one here was fetched on ${day}.` : '.'),
 	notBleaching: 'This is heat, not observed bleaching.',
 	sections: {
@@ -60,6 +56,9 @@ export const watch = {
 		use: 'Quote it, keep it',
 		history: 'Method and history'
 	},
+	method: 'Method',
+	noChange: 'No change of method is recorded.',
+	change: (day: string, what: string) => `${day}: ${what}`,
 	read: 'Touch or point at the chart to read it; the arrow keys do the same.',
 	ranges: {
 		name: 'Range',
@@ -76,6 +75,23 @@ export const watch = {
 		'1991-2020': 'Against 1991–2020'
 	},
 	which: 'Show',
+	places: { name: 'Where', peru: 'Off Peru', nino34: 'Along the Equator' },
+	seaNames: {
+		carib: 'Caribbean',
+		med: 'Mediterranean',
+		peru: 'Off Peru',
+		nino34: 'Equator, Pacific',
+		ocean: 'The ocean'
+	},
+	beside: 'Beside 1997',
+	captions: {
+		temperature: (from: string) => `Each month since ${from}; dashed, the usual`,
+		nino: (years: string[]) =>
+			years.length > 1
+				? `Off Peru by month: ${years[0]}, and ${years[1]} dashed`
+				: `Off Peru by month, ${years[0]}`,
+		seas: (year: string) => `${year} by month, against usual`
+	},
 	allReefs: (n: number) => `all ${n} reefs`,
 	key: {
 		day: 'each day',
@@ -89,7 +105,9 @@ export const watch = {
 		four: 'reefs at 4 heat weeks or more',
 		eight: 'reefs at 8 or more',
 		oneReef: (name: string) => `${name}, each year’s most`,
-		usualAt: 'usual'
+		usualAt: 'usual',
+		anomaly: 'above or below usual, each day',
+		record: (year: number) => `${year}, from the comparison record`
 	},
 	reading: {
 		fromUsual: (above: string, usual: string) => `${above} from usual · usual ${usual}`,
@@ -110,6 +128,7 @@ export const watch = {
 		before: 'A year before',
 		sameDay: (day: string) => `Warmest ${day} before this`,
 		strong: 'Strong heatwaves now',
+		highestAbove: 'Highest above usual since 2020',
 		areas: (day: string) => `areas on ${day}`,
 		mostReefs: 'Most reefs at 8 or more',
 		inYear: (year: number) => `in ${year}, the most of any year since 1986`,
@@ -217,21 +236,12 @@ export const watched: Record<WatchId, Words> = {
 			}
 		],
 		method: {
-			version: 'region-mean-v1',
-			line: 'The mean from 60° south to 60° north, each square weighted by its area. No change of method is recorded.',
+			line: 'The mean from 60° south to 60° north, each square weighted by its area.',
 			history:
 				'From 1 January 2020, all by this one method. Earlier years that are named are a comparison record and not this history.'
 		},
-		sources: [
-			{
-				text: 'NOAA National Centers for Environmental Information, Optimum Interpolation SST',
-				href: NCEI
-			},
-			{ text: 'NOAA’s algorithm description, of version 2 (2013)', href: ATBD }
-		],
-		provider: { href: NCEI, label: 'Daily sea surface temperature at NOAA' },
-		cited: 'Ocean temperature, sea surface 60° S to 60° N',
-		credited: OISST_CREDIT
+		provider: 'Daily sea surface temperature at NOAA',
+		cited: 'Ocean temperature, sea surface 60° S to 60° N'
 	},
 	'marine-heatwaves': {
 		name: 'Marine heatwaves',
@@ -292,27 +302,123 @@ export const watched: Record<WatchId, Words> = {
 			{ head: 'A draft method', line: 'Its version is named a draft.' }
 		],
 		method: {
-			version: 'hobday2016-v1-draft',
-			line: 'After Hobday and others, 2016 for the definition and 2018 for the four strengths. No change of method is recorded.',
+			line: 'After Hobday and others, 2016 for the definition and 2018 for the four strengths.',
 			history: 'From 1 January 2020, all by this one method, against either set of years.'
 		},
-		sources: [
+		provider: 'Daily sea surface temperature at NOAA',
+		cited: 'Marine heatwaves, share of the ocean 60° S to 60° N against 1982 to 2011'
+	},
+	'el-nino': {
+		name: 'El Niño watch',
+		question: 'Is the Pacific running hot?',
+		unit: 'off Peru',
+		line: 'How warm the sea off Peru and along the Equator is today, how this year stands beside 1997, and what Bathys counts as an El Niño.',
+		where: [
 			{
-				text: 'Hobday and others (2016), the definition',
-				href: 'https://doi.org/10.1016/j.pocean.2015.12.014'
+				href: '/pulse',
+				label: 'Pulse, Heat',
+				line: 'This El Niño beside earlier ones, and the Pacific along the Equator.'
 			},
 			{
-				text: 'Hobday and others (2018), the four strengths',
-				href: 'https://doi.org/10.5670/oceanog.2018.205'
+				href: '/science/figures/el-nino-peru',
+				label: 'The sea off Peru, week by week',
+				line: 'The map of 1997 and of this year, played.'
+			},
+			{ href: '/globe', label: 'Globe', line: 'The day’s temperature as a map, large.' }
+		],
+		steps: [
+			{
+				head: 'NOAA’s map of the day',
+				line: 'The same daily temperature map as ocean temperature, OISST v2.1, with how far each square is from its usual of 1971 to 2000.'
 			},
 			{
-				text: 'NOAA National Centers for Environmental Information, Optimum Interpolation SST',
-				href: NCEI
+				head: 'Two boxes of sea',
+				line: 'Off Peru, from 5° to 15° south and 82° to 76° west. Along the Equator, the box called Niño 3.4, from 5° south to 5° north and 170° to 120° west.'
+			},
+			{
+				head: 'One number a day for each',
+				line: 'The average over the box of how far the water is from usual, each square counted by its size.'
+			},
+			{
+				head: 'Is one under way?',
+				line: 'We count an El Niño as under way when the Niño 3.4 box has averaged 0.5 °C or more above usual over the last thirteen weeks.'
 			}
 		],
-		provider: { href: NCEI, label: 'Daily sea surface temperature at NOAA' },
-		cited: 'Marine heatwaves, share of the ocean 60° S to 60° N against 1982 to 2011',
-		credited: OISST_CREDIT
+		limits: [
+			{
+				head: '“Off Peru” is a box, not the coast',
+				line: 'The strip along the coast that a science article shows is another measure, and its number differs.'
+			},
+			{
+				head: 'Our count, not a declaration',
+				line: 'It reads the sea alone. NOAA’s Climate Prediction Center, which declares El Niño, uses its own measure and also asks for a response in the air.',
+				href: CPC,
+				linked: 'NOAA’s definitions'
+			},
+			{ head: 'Not a forecast', line: 'It says what the sea has done, not what it will do.' },
+			{ head: 'Nothing below the surface', line: 'Only the top of the sea is read.' },
+			{
+				head: 'The newest days can change',
+				line: 'NOAA’s preliminary files are replaced about two and a half weeks later.'
+			},
+			{
+				head: 'One usual for both years',
+				line: 'Both are measured against the same usual, of 1971 to 2000.'
+			}
+		],
+		method: {
+			line: 'The area-weighted mean of the anomaly in each box, from NOAA’s daily file.',
+			history:
+				'From 1 January 2020, all by this one method. The line of 1997 and 1998 comes from the comparison record and not from this history.'
+		},
+		provider: 'Daily sea surface temperature at NOAA',
+		cited: 'El Niño watch, the sea off Peru and along the Equator'
+	},
+	seas: {
+		name: 'The seas',
+		question: 'How warm is each sea?',
+		unit: '',
+		line: 'How far the Caribbean, the Mediterranean, the sea off Peru, the middle of the Pacific and the whole ocean are from their usual today.',
+		where: [
+			{ href: '/pulse', label: 'Pulse, Heat', line: 'The seas side by side through this year.' },
+			{ href: '/globe', label: 'Globe', line: 'The day’s temperature as a map, large.' }
+		],
+		steps: [
+			{
+				head: 'NOAA’s map of the day',
+				line: 'The same daily temperature map as ocean temperature, OISST v2.1, with how far each square is from its usual of 1971 to 2000.'
+			},
+			{
+				head: 'Five waters',
+				line: 'The Caribbean box, the Mediterranean, the box off Peru, the Niño 3.4 box of the Pacific and the ocean from 60° north to 60° south.'
+			},
+			{
+				head: 'One number a day for each',
+				line: 'The average over its squares of how far the water is from usual, each square counted by its size.'
+			},
+			{
+				head: 'The one furthest from usual',
+				line: 'The number at the top is of the Caribbean or the Mediterranean, whichever stands further from its usual.'
+			}
+		],
+		limits: [
+			{ head: 'Five waters, not every sea', line: 'These are the ones Pulse draws.' },
+			{
+				head: 'A box is not a whole sea',
+				line: 'The Caribbean here is a box from 9° to 22° north and 88° to 60° west; the sea off Peru is a box, not the coast.'
+			},
+			{ head: '“Usual” is an older sea', line: 'The years 1971 to 2000 were cooler than today.' },
+			{
+				head: 'The newest days can change',
+				line: 'NOAA’s preliminary files are replaced about two and a half weeks later.'
+			}
+		],
+		method: {
+			line: 'The area-weighted mean of the anomaly over each water, from NOAA’s daily file.',
+			history: 'From 1 January 2020, all by this one method.'
+		},
+		provider: 'Daily sea surface temperature at NOAA',
+		cited: 'The seas'
 	},
 	'reef-heat': {
 		name: 'Reef heat',
@@ -365,13 +471,10 @@ export const watched: Record<WatchId, Words> = {
 			}
 		],
 		method: {
-			version: 'reef-heat-v1',
-			line: 'Coral Reef Watch degree heating weeks, version 3.1, at the 90th percentile of the water around each reef. No change of method is recorded.',
+			line: 'Coral Reef Watch degree heating weeks, version 3.1, at the 90th percentile of the water around each reef.',
 			history: 'The page opens at 2020. “Since 1986” is the provider’s own record.'
 		},
-		sources: [{ text: 'NOAA Coral Reef Watch, daily global 5 km, version 3.1', href: CRW }],
-		provider: { href: CRW, label: 'Daily 5 km products at Coral Reef Watch' },
-		cited: 'Reef heat at our reefs',
-		credited: 'NOAA Coral Reef Watch, daily global 5 km, version 3.1.'
+		provider: 'Daily 5 km products at Coral Reef Watch',
+		cited: 'Reef heat at our reefs'
 	}
 };

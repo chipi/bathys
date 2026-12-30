@@ -40,7 +40,7 @@
 
 	const cell = $derived(360 / info.columns);
 	const dots = $derived(
-		(info.points ?? []).map((point) => ({
+		info.points.map((point) => ({
 			name: point.name,
 			x: ((point.lon - FROM + 720) % 360) / cell,
 			y: (info.north - point.lat) / cell,
@@ -61,7 +61,7 @@
 	{/if}
 </div>
 <ul class="key">
-	{#if info.points}<li><i style:background={NONE}></i>{words.map.under}</li>{/if}
+	{#if info.points.length}<li><i style:background={NONE}></i>{words.map.under}</li>{/if}
 	{#each info.classes as one (one.code)}
 		<li><i style:background={colours[one.code - 1]}></i>{one.word}</li>
 	{/each}

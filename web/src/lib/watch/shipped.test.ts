@@ -46,9 +46,16 @@ describe('what a build holds', () => {
 		expect(built).toContain(resolve('src/lib/watch/ask.ts'));
 	});
 
-	it('holds no answer put together in the browser', () => {
-		expect(existsSync('src/lib/watch/stand-in.ts')).toBe(true);
-		expect(built).not.toContain(resolve('src/lib/watch/stand-in.ts'));
+	it('asks only the products’ routes, and puts no answer together in the browser', () => {
+		const watch = [...built].filter((file) => /[\\/]watch[\\/]/.test(file));
+
+		expect(existsSync('src/lib/watch/stand-in.ts')).toBe(false);
+		for (const file of watch) {
+			expect(readFileSync(file, 'utf8'), file).not.toMatch(
+				/reefBundle|pulseBundle|figureFrames|oceanSeries|oceanToday/
+			);
+		}
+		expect(watch.length).toBeGreaterThan(8);
 	});
 
 	it('has no page for a question whose product does not answer', () => {

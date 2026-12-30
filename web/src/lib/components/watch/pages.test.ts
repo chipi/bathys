@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'svelte';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
-import type { Answer, Today } from '#lib/watch/types.ts';
+import type { Answer, Listed, Today } from '#lib/watch/types.ts';
 import DataTabs from './DataTabs.svelte';
 import WatchBlock from './WatchBlock.svelte';
 import WatchList from './WatchList.svelte';
@@ -23,7 +23,11 @@ const today: Today = {
 	lag_days: 0,
 	state: 'current',
 	preliminary: false,
-	facts: [{ key: 'anomaly', value: 0.5, unit: 'degC', day: '2031-03-02', subject: '' }],
+	provider: 'NOAA',
+	provider_delay_days: 2,
+	facts: [
+		{ key: 'anomaly', value: 0.5, unit: 'degC', day: '2031-03-02', subject: null, source: null }
+	],
 	revision: '',
 	method_version: 'made-up-v1',
 	published_at: '2031-03-04T10:00:00Z',
@@ -50,45 +54,75 @@ const text = (body: string) =>
 		.replace(/\s+/g, ' ');
 const hrefs = (body: string) => [...body.matchAll(/href="([^"]*)"/g)].map((found) => found[1]);
 
+const listed = (id: Listed['id'], change: Partial<Listed> = {}): Listed => ({
+	...today,
+	id,
+	drawing: null,
+	...change
+});
+
 describe('the list of what we watch', () => {
-	it('names and links only the questions that have an answer, with no request and no number', () => {
+	const list = (initial?: ComponentProps<typeof WatchList>['initial']) =>
+		render(WatchList, { props: initial ? { initial } : {} }).body;
+
+	it('names and links the questions that are built, with no request and no number', () => {
 		const fetch = vi.fn();
 		vi.stubGlobal('fetch', fetch);
-		const body = render(WatchList).body;
+		const body = list();
 		vi.unstubAllGlobals();
 
-		expect(hrefs(body)).toEqual(['/data/watch/ocean-temperature', '/data/watch/marine-heatwaves']);
-		expect(text(body)).not.toMatch(/\d/);
+		expect(hrefs(body)).toEqual([
+			'/data/watch/ocean-temperature',
+			'/data/watch/marine-heatwaves',
+			'/data/watch/el-nino',
+			'/data/watch/seas'
+		]);
+		expect(text(body).replace('1997', '')).not.toMatch(/\d/);
 		expect(fetch).not.toHaveBeenCalled();
 	});
 
-	it('says of each row whether it is loading, empty or failed', () => {
-		const body = render(WatchList, {
-			props: {
-				initial: {
-					'ocean-temperature': { phase: 'asking' },
-					'marine-heatwaves': { phase: 'empty' }
-				}
-			}
-		}).body;
+	it('says while the list is loading or has failed', () => {
+		expect(text(list({ phase: 'asking' }))).toContain('Loading the newest day.');
+		expect(text(list({ phase: 'failed' }))).toContain(
+			'The day’s data could not be loaded. Try again'
+		);
+	});
 
-		expect(text(body)).toContain('Loading the newest day.');
-		expect(text(body)).toContain('No day is held yet.');
-		const failed = render(WatchList, {
-			props: { initial: { 'ocean-temperature': { phase: 'failed' } } }
-		}).body;
-		expect(text(failed)).toContain('The day’s data could not be loaded. Try again');
+	it('lists only the questions that are answered', () => {
+		const body = list({ phase: 'answered', answer: [listed('ocean-temperature')] });
+
+		expect(hrefs(body)).toEqual(['/data/watch/ocean-temperature']);
+		expect(text(list({ phase: 'answered', answer: [] }))).toContain('No day is held yet.');
 	});
 
 	it('gives an answer with its day, and says late once, over the list', () => {
-		const late = { ...today, state: 'late' as const };
-		const body = render(WatchList, {
-			props: { initial: { 'ocean-temperature': { phase: 'answered', answer: late } } }
-		}).body;
+		const late = { state: 'late' as const };
+		const body = list({
+			phase: 'answered',
+			answer: [
+				listed('ocean-temperature', late),
+				listed('seas', { ...late, subject: 'The Caribbean' })
+			]
+		});
 
 		expect(text(body)).toContain('20.00 °C');
 		expect(text(body)).toContain('To 2 March');
 		expect(text(body).match(/Late:/g)).toHaveLength(1);
+		expect(text(body)).toContain('NOAA’s files come about two days after their day');
+	});
+
+	it('draws the seas one under the other, each with its own number of the day', () => {
+		const line = (key: string) => ({ key, name: key, first: '2031-01', values: [0.1, 0.2] });
+		const facts = [{ ...today.facts[0], key: 'med', value: 1.25 }];
+		const body = list({
+			phase: 'answered',
+			answer: [
+				listed('seas', { facts, drawing: { kind: 'line', lines: [line('med'), line('carib')] } })
+			]
+		});
+
+		expect(text(body)).toContain('Mediterranean +1.3 °C');
+		expect(text(body)).toContain('2031 by month, against usual');
 	});
 });
 
@@ -137,6 +171,7 @@ describe('the ways in from Sources and credits', () => {
 
 		expect(hrefs(body)).toContain('/data/watch');
 		expect(hrefs(body)).toContain('/data/watch/marine-heatwaves');
+		expect(hrefs(body)).toContain('/data/watch/seas');
 		expect(hrefs(body)).not.toContain('/data/watch/reef-heat');
 	});
 

@@ -5,7 +5,7 @@ const TIME_LIMIT_MS = 8000;
 import type { PulseData } from './components/pulse/front/front.ts';
 import type { IceData } from './components/pulse/ice/ice.ts';
 import type { ReefData } from './components/pulse/reefs/reefs.ts';
-import type { Answer as WatchAnswer, Today as WatchToday } from './watch/types.ts';
+import type { Answer as WatchAnswer, Listed as WatchListed } from './watch/types.ts';
 
 export interface Evidence {
 	id: number;
@@ -635,6 +635,8 @@ const watchTodayShape = shape({
 	newest_input_day: day,
 	lag_days: number,
 	state: oneOf('current', 'late'),
+	provider: text,
+	provider_delay_days: number,
 	last_loaded: day,
 	facts: listOf(shape({ key: text, unit: orNull(text), day: orNull(day), subject: orNull(text) })),
 	revision: text,
@@ -664,7 +666,7 @@ const watchAnswerShape = shape({
 	method: shape({ version: text, history_from: day })
 });
 
-export function watchList(leave: AbortSignal): Promise<{ answers: WatchToday[] }> {
+export function watchList(leave: AbortSignal): Promise<{ answers: WatchListed[] }> {
 	return getShaped('/watch', watchListShape, leave);
 }
 

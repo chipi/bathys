@@ -14,11 +14,16 @@ export const PRODUCT_IDS = [
 export type ProductId = (typeof PRODUCT_IDS)[number];
 
 // The questions the pages can draw.
-export type WatchId = 'ocean-temperature' | 'marine-heatwaves' | 'reef-heat';
+export type WatchId = 'ocean-temperature' | 'marine-heatwaves' | 'el-nino' | 'seas' | 'reef-heat';
 
 // Those whose product answers. Only these are built, listed and linked: reef heat joins when its
-// routes are served.
-export const WATCH_IDS: readonly WatchId[] = ['ocean-temperature', 'marine-heatwaves'];
+// product answers.
+export const WATCH_IDS: readonly WatchId[] = [
+	'ocean-temperature',
+	'marine-heatwaves',
+	'el-nino',
+	'seas'
+];
 
 export interface Fact {
 	key: string;
@@ -26,6 +31,8 @@ export interface Fact {
 	unit: string | null;
 	day: string | null;
 	subject: string | null;
+	// Where a number is not the product's own.
+	source: string | null;
 }
 
 export interface Today {
@@ -41,6 +48,9 @@ export interface Today {
 	lag_days: number;
 	state: 'current' | 'late';
 	preliminary: boolean;
+	// Who measures, and how many days their file usually comes after its day.
+	provider: string;
+	provider_delay_days: number;
 	facts: Fact[];
 	revision: string;
 	method_version: string;
@@ -57,7 +67,9 @@ export interface Series {
 	first: string;
 	values: (number | null)[];
 	usual: (number | null)[] | null;
+	// A half-width: the value lies within it on each side.
 	error: (number | null)[] | null;
+	source: string | null;
 }
 
 export interface Mark {
@@ -82,8 +94,8 @@ export interface MapInfo {
 	day: string;
 	classes: { code: number; word: string }[];
 	sentence: string;
-	// Asked for: places on the map, each with its class, 0 for none.
-	points?: { lon: number; lat: number; code: number; name: string }[];
+	// Places on the map, each with its class, 0 for none.
+	points: { lon: number; lat: number; code: number; name: string }[];
 }
 
 export interface Citation {
@@ -109,7 +121,15 @@ export interface Answer {
 	method: Method;
 }
 
-// The small drawing of the list. Asked for: the form has none without a product's whole answer.
-export type Drawing =
-	| { kind: 'line'; values: number[]; first: string; last: string }
-	| { kind: 'map'; info: MapInfo; grid: Uint8Array };
+// A line of a drawing, one value a month from `first` (YYYY-MM).
+export interface Line {
+	key: string;
+	name: string;
+	first: string;
+	values: (number | null)[];
+}
+
+// The small drawing of the list.
+export type Drawing = { kind: 'line'; lines: Line[] } | { kind: 'map'; info: MapInfo };
+
+export type Listed = Today & { drawing: Drawing | null };

@@ -3,25 +3,24 @@ held. The names stand without a request. -->
 <script lang="ts">
 	import { ask } from '#lib/components/ui/ask.ts';
 	import { watch as words, watched } from '#lib/strings/watch.ts';
-	import { askToday } from '#lib/watch/ask.ts';
+	import { askList } from '#lib/watch/ask.ts';
 	import { headline } from '#lib/watch/sentences.ts';
-	import { WATCH_IDS, type WatchId } from '#lib/watch/types.ts';
+	import { WATCH_IDS } from '#lib/watch/types.ts';
 
-	let values = $state<Partial<Record<WatchId, string>>>({});
+	let values = $state.raw<Record<string, string>>({});
 
-	$effect(() => {
-		const stops = WATCH_IDS.map((id) =>
-			ask(
-				(leave) => askToday(id, leave),
-				(next) => {
-					if (next.phase !== 'answered') return;
-					const said = headline(next.answer);
-					values[id] = id === 'reef-heat' ? `${said.value} ${said.unit}` : said.value;
-				}
-			)
-		);
-		return () => stops.forEach((stop) => stop());
-	});
+	$effect(() =>
+		ask(askList, (next) => {
+			if (next.phase !== 'answered') return;
+			values = Object.fromEntries(
+				next.answer.map((one) => {
+					const said = headline(one);
+					const value = one.id === 'ocean-temperature' || one.id === 'marine-heatwaves';
+					return [one.id, value ? said.value : `${said.value} ${said.unit}`];
+				})
+			);
+		})
+	);
 </script>
 
 <section aria-labelledby="watch-block">
