@@ -12,6 +12,8 @@ Reading it, for any view that draws the sea under the surface:
     month.usual        # the same month of 2004 to 2018
     month.temperature - month.usual
 
+``month.temperature`` has passed ``trim_warm``, the rule for the mapping's overshoot.
+
 ``month.pressure`` is in dbar, which the sea makes nearly metres; ``month.lat`` runs south to
 north and ``month.lon`` from 179.5 W eastwards. A cell with no value is NaN.
 
@@ -52,6 +54,9 @@ _EMPTY = -32768
 
 #: ``url`` and where to put it; False where the provider has no such file.
 Download = Callable[[str, Path], bool]
+
+#: From this surface temperature, degrees C, the water is warm: see ``trim_warm``.
+WARM = 25.0
 
 
 def month_name(year: int, month: int) -> str:
@@ -212,6 +217,18 @@ def read_usual(root: Path, download: Download) -> Usual:
         )
 
 
+def trim_warm(temperature: np.ndarray) -> tuple[np.ndarray, int]:
+    """``(temperature, cells changed)``. The mapping overshoots where few floats reported: in warm
+    water it can read warmer at depth than at the surface, which single profiles of the month do
+    not bear out. So under a surface of ``WARM`` or more no level reads warmer than the surface.
+    Colder water is left alone, where a warmer layer under a cold surface is real. The overshoot of
+    a whole warm patch, surface included, stays."""
+    surface = temperature[0]
+    ceiling = np.where(surface >= WARM, surface, np.inf)
+    over = temperature > ceiling
+    return np.where(over, ceiling, temperature), int(over.sum())
+
+
 @dataclass(frozen=True)
 class Month:
     year: int
@@ -222,6 +239,8 @@ class Month:
     temperature: np.ndarray
     usual: np.ndarray
     inputs: list[dict]
+    #: The cells ``trim_warm`` lowered.
+    trimmed: int
 
 
 def _month_file(root: Path, year: int, month: int, download: Download) -> Path | None:
@@ -259,13 +278,15 @@ def read_month(root: Path, year: int, month: int, usual: Usual, download: Downlo
         if not same:
             raise ValueError(f"{held.name} is on another grid than the record")
         anomaly = _values(ds["ARGO_TEMPERATURE_ANOMALY"][0])[..., order]
+    temperature, trimmed = trim_warm(usual.mean + anomaly)
     return Month(
         year=year,
         month=month,
         pressure=usual.pressure,
         lat=usual.lat,
         lon=usual.lon,
-        temperature=usual.mean + anomaly,
+        temperature=temperature,
+        trimmed=trimmed,
         usual=usual.of(month),
         inputs=usual.inputs
         + [{"file": held.name, "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}],

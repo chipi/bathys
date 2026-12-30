@@ -81,6 +81,14 @@ usual, every year since 1979 as a line, the smallest ice of each summer, and six
 ice held or grew for decades before it fell, so the page never tells its story decade by decade. The view has its own
 address, so a class can be sent straight to it.
 
+Some changes are too slow for a day or a year to show. A third view cuts the sea open, from the surface to the floor,
+first around the world along the way of the deep water, then through each ocean, along the Equator, or along any line
+a reader draws. The colour is oxygen, temperature, salt, the change since the 1950s, or the newest month against its
+usual. Under it stand the heat in the sea, its level, its acidity and its oxygen over the years, and the map of where
+there is too little to breathe. Every cut has an address. The four records can be explored: a finger reads one moment
+in all of them, the years shown can be narrowed, and each opens to its finest measurements with a few figures and
+what lies behind them.
+
 ## Why now
 
 The promise that the ocean is alive on this site is kept or broken here. A catalogue and a globe are as true next
@@ -123,6 +131,8 @@ the threat that matters most.
 - The page with two figures is drawn; with three it is not.
 - UXS-018 is the visual contract of the sea ice view. Its source is shown with the citation the
   provider asks (RFC-014).
+- UXS-020 is the visual contract of the view of slow changes. Three of its records name no licence, so each is shown
+  only once its terms are accepted (RFC-014).
 - UXS-005 is the visual contract of Pulse and the event page; RFC-001 covers the daily jobs and RFC-014 the sources.
 
 ## Links
@@ -133,7 +143,8 @@ the threat that matters most.
 
 ## Changelog
 
-- v0.9 · 2026-12-30 · El Niño's year also shows what is under the surface along the Equator, month by month.
+- v0.10 · 2026-12-30 · El Niño's year also shows what is under the surface along the Equator, month by month.
+- v0.9 · 2026-12-30 · A third view, slow changes: the sea cut open, and four records over the years.
 - v0.8 · 2026-12-30 · A second view, sea ice, with a switch and an address of its own.
 - v0.7 · 2026-12-30 · Pulse as redrawn: the map of the day's heatwaves, the display, every year since 1982. Events
   still start in 2020.

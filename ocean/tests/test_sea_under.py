@@ -7,7 +7,7 @@ from datetime import date
 import numpy as np
 import pytest
 
-from bathys_ocean import interactive_build as built, sea_month, sea_under
+from bathys_ocean import interactive_build as built, products, sea_month, sea_under
 
 PRESSURE = np.array([10.0, 100.0, 200.0, 400.0, 1000.0], "f4")
 LAT = np.array([-2.5, -1.5, 1.5, 2.5], "f4")
@@ -43,6 +43,18 @@ def test_twelve_months_end_with_the_newest_across_a_new_year():
     assert months[0] == (2026, 2) and months[-1] == (2027, 1) and len(months) == 12
 
 
+def test_a_month_says_its_coolest_water_and_the_middle_of_the_ocean():
+    cold = month()
+    # 4 C under usual from the surface to 100 m, in the middle of the ocean.
+    cold.temperature[:2, 1:3, 0] -= 4.0
+
+    said, _, _ = sea_under.cut_month(cold)
+
+    assert said["cool"] == [189.5, 10.0, -4.0]
+    assert said["peak"][2] == 0.0
+    assert said["middle"] < -0.5
+
+
 def test_the_box_runs_eastwards_from_130_e_and_keeps_two_degrees_either_side():
     levels, rows, columns = sea_under.box(PRESSURE, LAT, LON)
 
@@ -70,7 +82,7 @@ def test_a_month_with_a_bare_surface_is_not_published():
     bare = month()
     bare.temperature[:, :, :3] = np.nan
 
-    with pytest.raises(sea_under.CheckFailed, match="surface"):
+    with pytest.raises(products.CheckFailed, match="surface"):
         sea_under.cut_month(bare)
 
 
@@ -106,7 +118,7 @@ def test_the_newest_month_does_not_go_back(tmp_path, maps):
     built.point(out, sea_under.build(tmp_path, out, date(2026, 12, 30), None), 1)
     maps["newest"] = (2026, 10)
 
-    with pytest.raises(sea_under.CheckFailed, match="go back"):
+    with pytest.raises(products.CheckFailed, match="go back"):
         sea_under.build(tmp_path, out, date(2026, 12, 30), None)
 
 
@@ -122,11 +134,11 @@ def test_the_routes_serve_it_only_once_its_terms_are_cleared(http, tmp_path, mon
     with rw_engine().begin() as conn:
         conn.execute(
             ocean_dataset.update()
-            .where(ocean_dataset.c.dataset_id == sea_under.DATASET_ID)
+            .where(ocean_dataset.c.dataset_id == sea_under.DATASET.dataset_id)
             .values(show="yes")
         )
     answer = http.get("/api/app/ocean/interactive/sea-under").json()
-    assert answer["evidence"][0]["credit_text"] == sea_under.CREDIT
+    assert answer["evidence"][0]["credit_text"] == sea_under.DATASET.credit_text
     frames = http.get(f"/api/app/ocean/interactive/sea-under/frames/2026?rev={answer['rev']}")
     grid = answer["data"]["grid"]
     assert frames.status_code == 200
@@ -149,7 +161,7 @@ def test_a_new_database_is_given_the_evidence_of_the_bundle_that_stands(
     with rw_engine().begin() as conn:
         conn.execute(
             ocean_dataset.update()
-            .where(ocean_dataset.c.dataset_id == sea_under.DATASET_ID)
+            .where(ocean_dataset.c.dataset_id == sea_under.DATASET.dataset_id)
             .values(show="yes")
         )
     assert http.get("/api/app/ocean/interactive/sea-under").status_code == 200
@@ -181,7 +193,7 @@ def test_the_pulse_bundle_says_the_cut_is_there_only_while_it_is_served(
     def show(value: str) -> None:
         # The module shares one database, so the row is put in the state the test speaks of.
         with rw_engine().begin() as conn:
-            row = ocean_dataset.c.dataset_id == sea_under.DATASET_ID
+            row = ocean_dataset.c.dataset_id == sea_under.DATASET.dataset_id
             conn.execute(ocean_dataset.update().where(row).values(show=value))
 
     assert said() == {}

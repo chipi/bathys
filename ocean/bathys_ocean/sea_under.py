@@ -1,16 +1,16 @@
 """The cut along the Equator (RFC-023), drawn as "Under the surface" on Pulse, and the command
 ``sea-under``.
 
-``sea_month`` reads the mapped floats and the usual of each month; this product takes its own cut
-from them: the twelve newest months, the mean of 2 S to 2 N, from 130 E to 79 W and down to
-400 m. It publishes one bundle, ``interactive/sea-under/{rev}/``, served by the two routes of
-RFC-022: each month's degrees from usual, one byte a cell, and in ``data.json`` the depth of the
-20 C water this month and in its usual, and the warmest point.
+``sea_month`` reads the mapped floats and the usual of each month, and ``sea_this_month`` says what
+the warmest and the coolest of the mean along the Equator are, so that the two views of one month
+say one number. This product draws the twelve newest months of that cut, down to 400 m, and
+publishes one bundle, ``interactive/sea-under/{rev}/``, served by the two routes of RFC-022: each
+month's degrees from usual, one byte a cell, and in ``data.json`` the depth of the 20 C water this
+month and in its usual, the warmest and coolest points, and the mean of the middle of the ocean.
 """
 
 from __future__ import annotations
 
-import argparse
 import gzip
 import hashlib
 import json
@@ -22,41 +22,19 @@ from pathlib import Path
 import httpx
 import numpy as np
 from scipy import ndimage
-from sqlalchemy import select
 
-from . import dayfile, interactive_build as built, oisst, runs, sea_month
-from .tables import ocean_dataset, ocean_evidence
+from . import dayfile, interactive_build as built, products, sea_month, sea_this_month
+from .sea_this_month import DATASET, EAST, HALF_WIDTH, WEST
 
 ID = "sea-under"
 JOB = "sea-under"
-METHOD_VERSION = "sea-under-v1"
+METHOD_VERSION = "sea-under-v2"
 MONTHS = 12
 
-PROVIDER = "Scripps Institution of Oceanography"
-DATASET_ID = "argo-rg-2019"
-VERSION = "2019"
-DOI = "10.17882/42182"
-TITLE = "Roemmich-Gilson Argo Climatology, 2019 version, and its monthly extensions"
-SHORT_NAME = "Roemmich-Gilson Argo Climatology"
-LANDING_URL = "https://sio-argo.ucsd.edu/RG_Climatology.html"
-#: What the provider's pages say of terms; the product's page names no licence (RFC-014).
-LICENCE = "No named licence for the maps; the provider asks for acknowledgement"
-LICENCE_URL = "https://sio-argo.ucsd.edu/RG_Climatology.html"
-CREDIT = (
-    "Roemmich, D. and J. Gilson, 2009: The 2004-2008 mean and annual cycle of temperature, "
-    "salinity, and steric height in the global ocean from the Argo Program. Progress in "
-    "Oceanography, 82, 81-100. These data were collected and made freely available by the "
-    "International Argo Program and the national programs that contribute to it "
-    "(https://argo.ucsd.edu, https://www.ocean-ops.org). The Argo Program is part of the "
-    f"Global Ocean Observing System. Argo (2000), SEANOE, https://doi.org/{DOI}"
-)
-
-#: The box of the cut: degrees of latitude either side of the Equator, degrees east, dbar.
-HALF_WIDTH = 2.0
-WEST, EAST = 130.0, 281.0
 #: The levels kept reach just past the picture's 400 m, so that its foot can be drawn.
 DEEPEST_HELD = 420.0
-DEEPEST_DRAWN = 400.0
+#: The middle of the ocean, degrees east, and the depth its mean is taken to.
+MIDDLE_WEST, MIDDLE_EAST, MIDDLE_BOTTOM = 180.0, 260.0, 300.0
 #: The water whose lower edge is drawn, degrees C.
 EDGE = 20.0
 #: The smoothing of that edge, and the step of its points, in columns.
@@ -66,10 +44,6 @@ EDGE_STEP = 2
 PER_DEGREE, ZERO = 8, 128
 #: A month with less of the surface of the box than this held is not one to publish.
 LEAST_HELD = 0.9
-
-
-class CheckFailed(ValueError):
-    """An input or a result that must not be published."""
 
 
 def months_to(year: int, month: int, count: int = MONTHS) -> list[tuple[int, int]]:
@@ -109,12 +83,12 @@ def edge_depth(temperature: np.ndarray, pressure: np.ndarray) -> np.ndarray:
     return np.array([np.interp(-EDGE, -column, pressure) for column in smooth.T])
 
 
-def warmest(anomaly: np.ndarray, pressure: np.ndarray, lon: np.ndarray) -> list[float]:
-    """``[longitude, depth, degrees above usual]`` of the warmest cell that is drawn."""
-    drawn = np.where(pressure[:, None] <= DEEPEST_DRAWN, anomaly, np.nan)
-    level, column = np.unravel_index(np.nanargmax(drawn), drawn.shape)
-    value = round(float(drawn[level, column]), 1)
-    return [float(lon[column]), float(pressure[level]), value]
+def middle_mean(anomaly: np.ndarray, pressure: np.ndarray, lon: np.ndarray) -> float:
+    """The mean of the middle of the ocean down to ``MIDDLE_BOTTOM``, each metre counting alike."""
+    columns = (lon >= MIDDLE_WEST) & (lon <= MIDDLE_EAST)
+    by_level = np.nanmean(anomaly[:, columns], axis=1)
+    metres = np.arange(0.5, MIDDLE_BOTTOM)
+    return round(float(np.interp(metres, pressure, by_level).mean()), 2)
 
 
 def cells(anomaly: np.ndarray) -> np.ndarray:
@@ -134,9 +108,9 @@ def cut_month(month: sea_month.Month) -> tuple[dict, np.ndarray, dict]:
     lon = (month.lon % 360)[columns]
     name = f"{month.year}-{month.month:02d}"
     if np.isfinite(anomaly[0]).mean() < LEAST_HELD:
-        raise CheckFailed(f"{name}: too little of the surface of the cut holds a value")
+        raise products.CheckFailed(f"{name}: too little of the surface of the cut holds a value")
     if not np.nanmax(np.abs(anomaly)) < 20:
-        raise CheckFailed(f"{name}: degrees from usual out of any sense")
+        raise products.CheckFailed(f"{name}: degrees from usual out of any sense")
     lines = {
         key: [
             [float(x), round(float(d), 1)]
@@ -144,7 +118,13 @@ def cut_month(month: sea_month.Month) -> tuple[dict, np.ndarray, dict]:
         ]
         for key, field in (("now", now), ("usual", usual))
     }
-    said = {"month": name, **lines, "peak": warmest(anomaly, pressure, lon)}
+    found = sea_this_month.equator(month)
+    points = {
+        key: [point["lon"] % 360, point["depth"], point["value"]]
+        for key, point in (("peak", found["warm"]), ("cool", found["cool"]))
+    }
+    middle = middle_mean(anomaly, pressure, lon)
+    said = {"month": name, **lines, **points, "middle": middle}
     grid = {"lon": [float(x) for x in lon], "depth": [float(p) for p in pressure]}
     return said, cells(anomaly), grid
 
@@ -166,7 +146,7 @@ def build(root: Path, out: Path, today: date, download: sea_month.Download) -> b
     newest = sea_month.newest_month(today, root, download)
     before = published_month(out)
     if before and "{}-{:02d}".format(*newest) < before:
-        raise CheckFailed(f"the newest month would go back from {before}")
+        raise products.CheckFailed(f"the newest month would go back from {before}")
     said, frames, inputs, grid = [], [], {}, {}
     for year, number in months_to(*newest):
         month = sea_month.read_month(root, year, number, usual, download)
@@ -197,102 +177,28 @@ def build(root: Path, out: Path, today: date, download: sea_month.Download) -> b
     return built.Bundle(ID, rev, folder, manifest, [])
 
 
-def record(conn, bundle: built.Bundle, retrieved_at: datetime) -> int:
-    """The dataset's row and the bundle's evidence record, its manifest. What the row says of
-    showing is changed only by ``dataset-show``."""
-    from sqlalchemy.dialects.postgresql import insert
-
-    described = {
-        "title": TITLE,
-        "short_name": SHORT_NAME,
-        "doi": DOI,
-        "landing_url": LANDING_URL,
-        "licence": LICENCE,
-        "licence_url": LICENCE_URL,
-        "credit_text": CREDIT,
-        "cadence": "monthly",
-    }
-    conn.execute(
-        insert(ocean_dataset)
-        .values(provider=PROVIDER, dataset_id=DATASET_ID, **described)
-        .on_conflict_do_update(index_elements=["provider", "dataset_id"], set_=described)
-    )
-    months = json.loads((bundle.folder / "data.json").read_bytes())["months"]
-    year, number = (int(part) for part in months[-1]["month"].split("-"))
-    first_year, first_number = (int(part) for part in months[0]["month"].split("-"))
-    digest = hashlib.sha256(bundle.manifest).hexdigest()
-    name = f"{bundle.id}.{bundle.rev[:12]}.json"
-    conn.execute(
-        insert(ocean_evidence)
-        .values(
-            kind="observation",
-            dataset_id=DATASET_ID,
-            dataset_version=VERSION,
-            dataset_doi=DOI,
-            variables="temperature",
-            file_name=name,
-            source_url=sea_month.BASE,
-            # The provider may still map a month again.
-            product_state="preliminary",
-            retrieved_at=retrieved_at,
-            size_bytes=len(bundle.manifest),
-            sha256=digest,
-            period_start=date(first_year, first_number, 1),
-            period_end=date(year, number, monthrange(year, number)[1]),
-            method_version=METHOD_VERSION,
-            climatology=f"{sea_month.BASE_FIRST}-{sea_month.BASE_LAST}",
-        )
-        .on_conflict_do_nothing(constraint="ocean_evidence_file_sha")
-    )
-    return conn.execute(
-        select(ocean_evidence.c.id).where(
-            ocean_evidence.c.file_name == name, ocean_evidence.c.sha256 == digest
-        )
-    ).scalar_one()
-
-
 def publish(root: Path, today: date, download: sea_month.Download) -> int:
     """One run: builds, records and names the revision, the pointer last. Returns 1 when a new
-    revision stands and 0 when the inputs are those of the one that does."""
-    from podcast_scraper.db.engines import rw_engine
-
+    revision stands and 0 when the inputs are those of the one that does, which is named again:
+    a database made anew holds other ids than the pointer."""
     out = built.bundles_dir(root)
-    try:
-        current = json.loads((out / ID / "current.json").read_bytes())["rev"]
-    except FileNotFoundError:
-        current = None
+    current = products.current_rev(out, ID)
     bundle = build(root, out, today, download)
-    with rw_engine().begin() as conn:
-        evidence_id = record(conn, bundle, datetime.now(timezone.utc))
-    # Named again where nothing is new: a database made anew holds other ids than the pointer.
-    built.point(out, bundle, evidence_id)
-    built.prune(out / ID, bundle.rev)
+    months = json.loads((bundle.folder / "data.json").read_bytes())["months"]
+    first, last = (
+        [int(part) for part in one["month"].split("-")] for one in (months[0], months[-1])
+    )
+    end = date(*last, monthrange(*last)[1])
+    products.stand(out, bundle, DATASET, date(*first, 1), end)
     return int(bundle.rev != current)
 
 
-def parse(argv) -> argparse.Namespace:
-    ns = argparse.ArgumentParser(prog="podcast_scraper sea-under").parse_args(list(argv))
-    ns.command = "sea-under"
-    return ns
+parse = products.parser("sea-under")
 
 
-def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
-    root = oisst.data_dir()
-    changed: list[int] = []
+def run_cli(args, log: logging.Logger) -> int:
+    def job(root: Path, http: httpx.Client) -> int:
+        today = datetime.now(timezone.utc).date()
+        return publish(root, today, sea_month.web_download(http))
 
-    def work(day: date) -> int:
-        with httpx.Client(headers={"User-Agent": sea_month.USER_AGENT}, timeout=120) as http:
-            changed.append(publish(root, day, sea_month.web_download(http)))
-        return changed[-1]
-
-    job = runs.Job(name=JOB, dataset_id=DATASET_ID, work=work, max_attempts=2)
-    try:
-        ran = runs.run(job, [datetime.now(timezone.utc).date()])
-    except (LookupError, ValueError, OSError, httpx.HTTPError) as exc:
-        log.error("sea-under: %s", exc)
-        return 1
-    if ran is None:
-        log.info("sea-under: another process is running it")
-    else:
-        log.info("sea-under: %s", "published" if changed[-1] else "nothing new")
-    return 0
+    return products.run("sea-under", DATASET.dataset_id, log, job)

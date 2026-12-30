@@ -1,6 +1,6 @@
 // The words of the Ice view of Pulse. Every number, day and year in them comes from the data.
 export const ice = {
-	switcher: { name: 'What Pulse shows', heat: 'Heat', ice: 'Ice' },
+	switcher: { name: 'What Pulse shows', heat: 'Heat', ice: 'Ice', slow: 'Slow changes' },
 	title: 'Sea ice',
 	shows: (pole: string, day: string, extent: string, usual: string) =>
 		`${pole}, ${day}: ${extent} million km², against a usual of ${usual}.`,

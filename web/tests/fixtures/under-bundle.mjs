@@ -15,7 +15,9 @@ export function underBundle() {
 		month: `${k ? 1984 : 1983}-${String(k || 12).padStart(2, '0')}`,
 		now: line(180 - k, 40 + k * 12),
 		usual: line(175, 30),
-		peak: /** @type {[number, number, number]} */ ([170.5 + k * 7, 150 - k * 3, 3 + k * 0.8])
+		peak: /** @type {[number, number, number]} */ ([170.5 + k * 7, 150 - k * 3, 3 + k * 0.8]),
+		cool: /** @type {[number, number, number]} */ ([160.5, 100, -1]),
+		middle: 0.3 * k
 	}));
 	return { baseline: [1971, 1980], grid: { lon: LON, depth: DEPTH }, months };
 }

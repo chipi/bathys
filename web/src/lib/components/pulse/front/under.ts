@@ -11,8 +11,11 @@ export interface UnderMonth {
 	// Where the sea cools to 20 °C, this month and in its usual.
 	now: Line;
 	usual: Line;
-	// The warmest point: longitude, depth, degrees above usual.
+	// The warmest and the coolest point: longitude, depth, degrees from usual.
 	peak: [number, number, number];
+	cool: [number, number, number];
+	// The mean of 0 to 300 m from 180° to 100° W, degrees from usual.
+	middle: number;
 }
 
 export interface UnderData {
@@ -77,10 +80,25 @@ export function movedEast(months: UnderMonth[]): boolean {
 	);
 }
 
+// A fall from one month to the next of this many degrees in the mean of the middle is said.
+export const EASED_BY = 0.3;
+
+// The month before the newest, where the warmth has since eased in the middle of the ocean.
+export function easedSince(months: UnderMonth[]): string | null {
+	const [before, last] = months.slice(-2);
+	if (!last || !(before.middle > 0)) return null;
+	// The means are given to two places; their difference is compared as they read.
+	return Math.round((before.middle - last.middle) * 100) / 100 >= EASED_BY ? before.month : null;
+}
+
 export function lead({ months, baseline }: Pick<UnderData, 'months' | 'baseline'>): string {
+	const moved = movedEast(months);
+	// "It" is the warmth of the sentence before, so the second is said only after the first.
+	const eased = moved ? easedSince(months) : null;
 	return [
 		words.lead(...baseline),
-		movedEast(months) ? words.moved : '',
+		moved ? words.moved : '',
+		eased ? words.eased(monthOf(eased)) : '',
 		words.lines,
 		slopeWords(months)
 	]
@@ -108,10 +126,14 @@ export const metres = (depth: number) =>
 // Below this a month holds no warm water worth a point.
 export const WARM_FROM = 0.5;
 
-export function warmest([, depth, value]: UnderMonth['peak']): string {
-	return value < WARM_FROM
-		? words.none(String(WARM_FROM))
-		: words.warmest(value.toFixed(1), metres(depth));
+// The point a month names: its coolest where that lies further from usual than its warmest.
+export function named({ peak, cool }: UnderMonth): { point: UnderMonth['peak']; said: string } {
+	const colder = -cool[2] > peak[2];
+	const point = colder ? cool : peak;
+	const [, depth, value] = point;
+	const size = Math.abs(value);
+	if (size < WARM_FROM) return { point, said: words.none(String(WARM_FROM)) };
+	return { point, said: (colder ? words.coolest : words.warmest)(size.toFixed(1), metres(depth)) };
 }
 
 export function longitude(lon: number): string {

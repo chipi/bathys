@@ -17,6 +17,17 @@ from .maps import IMMUTABLE
 from .tables import ocean_dataset as dataset, ocean_evidence as evidence
 
 _REV = re.compile(r"[0-9a-f]{16}")
+_LAYER = re.compile(r"[a-z0-9-]{1,32}")
+#: The data products of RFC-023 whose bundles these routes carry as a figure's are.
+PRODUCTS = (
+    sea_ice.ID,
+    sea_under.ID,
+    "sea-slices",
+    "sea-this-month",
+    "sea-heat",
+    "sea-level",
+    "sea-acidity",
+)
 
 router = APIRouter()
 
@@ -30,8 +41,7 @@ class Bundle(BaseModel):
 def _current(figure_id: str) -> tuple[str, list[Evidence]]:
     """The revision that stands and its evidence; a figure whose dataset is not cleared has none."""
     gone = HTTPException(404, f"no data for {figure_id}", NO_STORE)
-    # The products of RFC-023 are carried as a figure's bundle is.
-    if figure_id not in built.FIGURES and figure_id not in (sea_ice.ID, sea_under.ID):
+    if figure_id not in built.FIGURES and figure_id not in PRODUCTS:
         raise gone
     try:
         pointer = json.loads((built.bundles_dir() / figure_id / "current.json").read_bytes())
@@ -96,6 +106,33 @@ def frames(request: Request, figure_id: str, year: int, rev: str) -> Response:
     except OSError as exc:
         raise HTTPException(503, "the frames cannot be read", NO_STORE) from exc
     etag = f'"{rev}-{year}"'
+    headers = {"Cache-Control": IMMUTABLE, "ETag": etag}
+    if etag in request.headers.get("if-none-match", ""):
+        return Response(status_code=304, headers=headers)
+    headers["Content-Encoding"] = "gzip"
+    return Response(content, media_type="application/octet-stream", headers=headers)
+
+
+@router.get(
+    "/interactive/{figure_id}/layers/{name}",
+    responses={
+        200: {"content": {"application/octet-stream": {}}},
+        404: {"description": "No such product, layer or revision"},
+    },
+)
+def layer(request: Request, figure_id: str, name: str, rev: str) -> Response:
+    """A layer of a product's map or slices under its revision, to be kept for good."""
+    gone = HTTPException(404, f"no layer {name} for {figure_id}", NO_STORE)
+    if not _REV.fullmatch(rev) or not _LAYER.fullmatch(name):
+        raise gone
+    _current(figure_id)
+    try:
+        content = (built.bundles_dir() / figure_id / rev / f"layer-{name}.bin.gz").read_bytes()
+    except FileNotFoundError as exc:
+        raise gone from exc
+    except OSError as exc:
+        raise HTTPException(503, "the layer cannot be read", NO_STORE) from exc
+    etag = f'"{rev}-{name}"'
     headers = {"Cache-Control": IMMUTABLE, "ETag": etag}
     if etag in request.headers.get("if-none-match", ""):
         return Response(status_code=304, headers=headers)

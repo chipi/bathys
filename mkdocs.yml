@@ -56,6 +56,7 @@ nav:
       - "UXS-016 The craft side by side": uxs/UXS-016-the-craft-side-by-side.md
       - "UXS-017 The sea week by week": uxs/UXS-017-the-sea-week-by-week.md
       - "UXS-018 Pulse, sea ice": uxs/UXS-018-pulse-ice.md
+      - "UXS-020 Pulse, slow changes": uxs/UXS-020-pulse-slow-changes.md
   - Open questions (RFCs):
       - rfc/index.md
       - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md

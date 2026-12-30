@@ -12,10 +12,11 @@ import {
 	lead,
 	shortMonth,
 	longitude,
+	easedSince,
 	movedEast,
+	named,
 	slope,
 	slopeWords,
-	warmest,
 	type Line,
 	type UnderData,
 	type UnderMonth
@@ -31,7 +32,9 @@ const one = (drop: number, month = '1984-11'): UnderMonth => ({
 	month,
 	now: edge(drop),
 	usual: edge(100),
-	peak: [200, 100, 3]
+	peak: [200, 100, 3],
+	cool: [160, 100, -1],
+	middle: 0
 });
 
 describe('the slope of the edge of the warm water', () => {
@@ -70,8 +73,8 @@ describe('water moving east', () => {
 
 	it('is said of far warmer water well east of an earlier warm patch', () => {
 		expect(movedEast(data().months)).toBe(true);
-		expect(lead(data())).toContain('has moved east below the surface');
-		expect(lead(data())).toContain('than in the same month of 1971 to 1980.');
+		expect(lead(data())).toContain('has built up from west to east.');
+		expect(lead(data())).toContain('than usual for the month, the average of 1971 to 1980.');
 	});
 
 	it.each([
@@ -81,14 +84,61 @@ describe('water moving east', () => {
 		['nothing warm before', [at(170, 150, 2, '1984-01'), at(250, 100, 9, '1984-11')]]
 	])('and not where it is %s', (_, months) => {
 		expect(movedEast(months)).toBe(false);
-		expect(lead({ months, baseline: [1971, 1980] })).not.toContain('moved east');
+		expect(lead({ months, baseline: [1971, 1980] })).not.toContain('built up');
 	});
 });
 
-it('names the warmest water by its value and depth, metres first', () => {
-	expect(warmest([246.5, 120, 13.3])).toBe('13.3 °C warmer than usual, 120 m (390 ft) down');
-	expect(warmest([246.5, 120, 0.4])).toBe('Nowhere more than 0.5 °C warmer than usual');
-	expect(warmest([246.5, 120, -0.2])).toBe('Nowhere more than 0.5 °C warmer than usual');
+describe('the point a month names', () => {
+	const month = (peak: number, cool: number) =>
+		({ ...one(100), peak: [246.5, 120, peak], cool: [210.5, 150, cool] }) as UnderMonth;
+
+	it('is the warmest by its value and depth, metres first', () => {
+		expect(named(month(13.3, -6.2)).said).toBe('13.3 °C warmer than usual, 120 m (390 ft) down');
+		expect(named(month(3, -3)).point[0]).toBe(246.5);
+	});
+
+	// The shape of a La Niña, as November 2010 was: a small warm patch, far colder water.
+	it('is the coolest where that lies further from usual', () => {
+		expect(named(month(2.4, -5.1))).toEqual({
+			point: [210.5, 150, -5.1],
+			said: '5.1 °C cooler than usual, 150 m (490 ft) down'
+		});
+	});
+
+	it('is neither where nothing is half a degree from usual', () => {
+		expect(named(month(0.4, -0.2)).said).toBe('Nowhere more than 0.5 °C warmer than usual');
+		expect(named(month(-0.2, 0.1)).said).toBe('Nowhere more than 0.5 °C warmer than usual');
+	});
+});
+
+describe('the easing in the middle of the ocean', () => {
+	const pair = (before: number, now: number): UnderMonth[] => [
+		{ ...one(100, '1984-10'), peak: [170, 150, 4.5], middle: before },
+		{ ...one(100, '1984-11'), peak: [250, 100, 9], middle: now }
+	];
+	const said = (months: UnderMonth[]) => lead({ months, baseline: [1971, 1980] });
+
+	it('is said with the month before, from a fall of 0.3 °C', () => {
+		expect(said(pair(3.39, 2.74))).toContain(
+			'Since October it has eased in the middle of the ocean.'
+		);
+		expect(easedSince(pair(3, 2.7))).toBe('1984-10');
+	});
+
+	it.each([
+		['a smaller fall', pair(3, 2.71)],
+		['a rise', pair(2.74, 3.39)],
+		['no warmth before', pair(-0.2, -1)],
+		['one month alone', pair(3, 2).slice(1)]
+	])('is not said of %s', (_, months) => {
+		expect(said(months)).not.toContain('eased');
+	});
+
+	it('is not said where the warmth was not said to have built up', () => {
+		const months = pair(3.39, 2.74);
+		months[0].peak = [250, 150, 4.5];
+		expect(said(months)).not.toContain('eased');
+	});
 });
 
 it('writes a longitude east and west', () => {
@@ -182,7 +232,9 @@ describe('the tab and its page', () => {
 	});
 
 	it('has its words for a reader who does not see the drawing, and its source', () => {
-		expect(body).toContain('The warmest water of each month');
+		expect(body).toContain('furthest from its usual in each month');
+		expect(body).toContain('Depths are hugely exaggerated');
+		expect(body).toContain('New Guinea');
 		expect(body).toContain('1971 to 1980');
 		expect(body).toContain('https://www.pmel.noaa.gov/elnino/what-is-el-nino');
 	});

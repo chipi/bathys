@@ -10,8 +10,8 @@
 		late,
 		lead,
 		longitude,
+		named,
 		shortMonth,
-		warmest,
 		WARM_FROM,
 		type Line,
 		type UnderData
@@ -39,10 +39,13 @@
 	const newest = $derived(data.months.at(-1)!.month);
 
 	const shown = $derived(data.months[chosen]);
-	const peak = $derived(shown.peak);
-	const warm = $derived(peak[2] >= WARM_FROM);
-	const east = $derived(peak[0] > 235);
-	const said = $derived(warmest(peak));
+	const one = $derived(named(shown));
+	const rows = $derived(data.months.map((m) => ({ month: m.month, point: named(m).point })));
+	const at = $derived(one.point);
+	// Whether the month has water far enough from its usual to be worth a dot.
+	const marked = $derived(Math.abs(at[2]) >= WARM_FROM);
+	const east = $derived(at[0] > 235);
+	const said = $derived(one.said);
 
 	const path = (line: Line) =>
 		line
@@ -94,7 +97,7 @@
 <p class="lead">{lead(data)}</p>
 {#if now > 0 && late(newest, now)}<p class="late">{words.late(dated(newest))}</p>{/if}
 
-<figure role="img" aria-label={words.alt(dated(shown.month), said, warm ? longitude(peak[0]) : '')}>
+<figure role="img" aria-label={words.alt(dated(shown.month), said, marked ? longitude(at[0]) : '')}>
 	<div class="picture">
 		<canvas {@attach paint(chosen, BIG)} width={BIG[0]} height={BIG[1]}></canvas>
 		<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -112,16 +115,16 @@
 				>{words.places[i]}</span
 			>
 		{/each}
-		{#if warm}
-			<i class="dot" style:left="{across(peak[0])}%" style:top="{down(peak[1])}%"></i>
+		{#if marked}
+			<i class="dot" style:left="{across(at[0])}%" style:top="{down(at[1])}%"></i>
 		{/if}
 		<b class="month">{dated(shown.month)}</b>
 	</div>
 	<!-- Over the picture on a wide screen, under it on a phone. -->
 	<span
-		class={['said', { east, none: !warm }]}
-		style:--x="{across(peak[0])}%"
-		style:--y="{down(peak[1])}%">{said}</span
+		class={['said', { east, none: !marked }]}
+		style:--x="{across(at[0])}%"
+		style:--y="{down(at[1])}%">{said}</span
 	>
 </figure>
 <div class="under-key">
@@ -173,12 +176,12 @@
 			</tr>
 		</thead>
 		<tbody>
-			{#each data.months as one (one.month)}
+			{#each rows as { month, point: [lon, depth, value] } (month)}
 				<tr>
-					<th scope="row">{dated(one.month)}</th>
-					<td>{one.peak[2].toFixed(1)}</td>
-					<td>{one.peak[1].toFixed(0)}</td>
-					<td>{longitude(one.peak[0])}</td>
+					<th scope="row">{dated(month)}</th>
+					<td>{value.toFixed(1)}</td>
+					<td>{depth.toFixed(0)}</td>
+					<td>{longitude(lon)}</td>
 				</tr>
 			{/each}
 		</tbody>

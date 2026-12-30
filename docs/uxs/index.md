@@ -39,6 +39,7 @@ realigned when the mock-up arrives.
 | [UXS-016](UXS-016-the-craft-side-by-side.md) | atlas: the craft side by side | Drafted from textual descriptions |
 | [UXS-017](UXS-017-the-sea-week-by-week.md) | science: the sea week by week | Verified against prototype |
 | [UXS-018](UXS-018-pulse-ice.md) | pulse: sea ice | Verified against prototype |
+| [UXS-020](UXS-020-pulse-slow-changes.md) | pulse: slow changes | Verified against prototype |
 
 Every surface has its contract. Each was read from the mock-up's code and none was checked in a browser by its writer,
 except UXS-004, which is rewritten from the built page.
