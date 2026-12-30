@@ -42,7 +42,10 @@ export const stories = {
 		const said = inWords(n);
 		return `${said.charAt(0).toUpperCase()}${said.slice(1)} ${n === 1 ? 'question' : 'questions'}`;
 	},
-	allFeatures: (n: number) => `All ${count(n, 'feature article', 'feature articles')}`,
+	allFeatures: (n: number) => `All ${count(n, 'long read', 'long reads')}`,
+	// Every verdict word the tallies can carry, in the order they are written.
+	counts:
+		'Under a story: how many of the ideas it weighs hold, are weakened, are open, were not found or are ruled out.',
 	minutes: (n: number) => `about ${n} min`,
 	tally: (word: string, n: number) => `${word} ${n}`,
 	chapters: (n: number) => count(n, 'chapter', 'chapters'),

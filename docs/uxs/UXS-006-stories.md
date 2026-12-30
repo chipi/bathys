@@ -96,15 +96,15 @@ story, 960px and up
 
 | Region | Rule |
 |---|---|
-| Index head | The number of stories in words, "Seventeen questions", at `clamp(2.3rem, 5vw, 3.6rem)`; one line in `--muted`, at most 64 characters wide. |
+| Index head | The number of stories in words, "Seventeen questions", at `clamp(2.3rem, 5vw, 3.6rem)`; one line in `--muted`, at most 64 characters wide, and under it one small line saying what the tallies count. |
 | Opening | The lead the order file names, large (at least 460px high, 420px on a phone), and the two stories marked to stand beside it, from 900px, under it on a phone. Each shows its theme, then its question, on the picture; the lead also its tallies and "about N min". |
 | Rows | One per theme in the order file's order, each with its own shape; a story given no place falls in behind the others by date. Every story stands on the page once. |
 | Tall row | Four 4:5 pictures with the question and the title under each; two to a row on a phone. |
 | Wide row | Three dark cards at least 330px high, theme and question on the picture; on a phone one row drawn sideways. |
 | List row | Two columns from 900px: a picture 120 by 82, the question, the title, then tallies and reading time in one quiet line. |
 | Words on a picture | On their own dark ground, from 0.93 at the foot to 0.8 where the text begins, so that any picture leaves 4.5:1. |
-| Feature articles | One link at the foot, "All N feature articles", to `/atlas/articles`, at least 44px high. |
-| Picture credit | Under every picture, one line in the text face at 0.75rem `--muted`: the names, cut where they run on and whole in the line's title, and the link to the source, never cut, bright only when pointed at. |
+| Long reads | One link at the foot, "All N long reads", to `/atlas/articles`, at least 44px high, amber, underlined when pointed at. |
+| Picture credit | Under every picture, in the text face at 0.75rem `--muted`: the author and licence, or "© name" where all rights are kept, the whole as the link to the source. No word is cut. The whole credit stands on the story and on Credits. |
 
 Reading time is counted when the site is built, from a story's chapters or an article's text, at 200 words a minute,
 rounded up. It is no field of a record. Each item of the index is one link, on its title or question, that covers the

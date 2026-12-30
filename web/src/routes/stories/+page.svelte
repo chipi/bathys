@@ -14,6 +14,7 @@
 	<header>
 		<h1>{words.heading(data.count)}</h1>
 		<p>{words.line}</p>
+		<p class="counts">{words.counts}</p>
 	</header>
 
 	{#if data.lead}
@@ -65,6 +66,10 @@
 		font-size: 1.08rem;
 		color: var(--muted);
 	}
+	header .counts {
+		margin-top: 8px;
+		font-size: 0.82rem;
+	}
 	.top {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -108,6 +113,11 @@
 		align-items: center;
 		min-height: 44px;
 		color: var(--link);
+		text-decoration: none;
+	}
+	.all a:hover,
+	.all a:focus-visible {
+		text-decoration: underline;
 	}
 	@media (min-width: 900px) {
 		.top {
