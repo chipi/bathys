@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.29 · 2026-12-30  
+> **Status** · Draft v0.30 · 2026-12-31  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -184,7 +184,7 @@ its terms.
 | "In the Atlas" | Links to the entries that show the subject. |
 | "Words used here" | Pills, one per glossary term, each leading to the term on the glossary's page. |
 | "Go on in Science" | Links to other science articles. |
-| Sources | A hairline, 40px above, heading 1.2rem, a numbered list of titles that open the source in a new tab, marked with an arrow. Then the checked line, a stamp: "Checked <date>. Drafted with a language model from these sources and reviewed by an independent scientific reviewer (ADR-002)." An unreviewed draft says "a draft, not yet reviewed" instead. |
+| Sources | A hairline, 40px above, heading 1.2rem, a numbered list of titles that open the source in a new tab, marked with an arrow. Then the checked line, a stamp: "Checked <date>.", the day the record holds; with no day, no line. No page says how a text was drafted or reviewed. |
 | Cite this page | Under the checked line: a small heading, then in mono `--muted` the title, "Bathys", the page's address and "Checked <date>.", as one line of text that a press selects whole. No button. |
 | Neighbours | As on a science section: the science article before and after it in the same science section, by title. |
 
@@ -218,7 +218,7 @@ Below 1024px a shelf scrolls sideways within itself, the next work cut as the hi
 it. With reduced motion nothing rises.
 
 **The foot.** Where the facts come from, with the Library; that the small pictures only identify each work, with the
-way to Credits; the other list; and the review stamp.
+way to Credits; the other list; and the checked date.
 
 The pages are reached from "Also here" on the Science landing, from the Library and from search.
 
@@ -373,6 +373,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.30 · 2026-12-31 · The stamps say the checked date alone.
 - v0.29 · 2026-12-30 · The reading list and the watch list, as shelves.
 - v0.28 · 2026-12-29 · A third figure: a chart or a map of ours, linked at full size; at most two generated
   explainers.

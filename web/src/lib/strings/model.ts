@@ -31,8 +31,6 @@ export const model = {
 		seen: 'seen in photographs',
 		unknown: 'not documented'
 	},
-	unreviewed: 'Draft: this model has not had its independent review.',
-	reviewed: (date: string) => `Reviewed ${date}`,
 	parts: {
 		heading: 'Parts',
 		system: (name: string, count: number) => `${name} (${count})`,

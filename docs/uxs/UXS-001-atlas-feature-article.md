@@ -1,6 +1,6 @@
 # UXS-001 — Atlas feature article
 
-> **Status** · Draft v0.12 · 2026-12-30  
+> **Status** · Draft v0.13 · 2026-12-31  
 > **Visual fidelity** · Verified against prototype (the mock-up, `web/mockup/migration.html`)  
 > **IA anchor** · IA §surfaces/atlas · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
@@ -140,7 +140,8 @@ Static appearance per state. No timing and no transitions.
 - [ ] Nothing but the route, its marks and names sits on the map imagery.
 - [ ] Inferred legs are dotted, and the legend says so.
 - [ ] Every photo carries author, licence and a link to its source; every drawing says it is drawn for Bathys and from which study.
-- [ ] The sources block says the text is drafted with AI from the cited sources (ADR-002).
+- [ ] The sources block says nothing about how the text was drafted or reviewed; the Colophon alone says that Bathys is
+  made with AI.
 - [ ] No text lies on the opening picture below 600px, below 1400px where it is a drawing, or at any width where the
   record says it has no free area.
 - [ ] No two figures in the text column are adjacent.
@@ -157,10 +158,11 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 - The gray whales chart is left out: its numbers have no source.
 - No picture zoom.
 - A sketch's labels stand as titled lines with the drawing; no position is asked of them (D113).
-- An article with no recorded review says it is not reviewed; a release gives it no page (ADR-019).
+- No page says whether an article was reviewed; a release gives an article with no recorded review no page (ADR-019).
 
 ## Changelog
 
+- v0.13 · 2026-12-31 · No line about drafting or review under an article.
 - v0.12 · 2026-12-30 · No italics but scientific names; titles, quotes and raised initials take the display face.
 - v0.11 · 2026-12-28 · A drawn opening is stacked below 1400px, the picture whole and the title under it, as every
   opening is below 600px: on a tablet and a narrow desktop window the tall crop put the title on the drawing's

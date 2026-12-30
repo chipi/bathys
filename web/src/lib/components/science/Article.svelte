@@ -114,8 +114,7 @@
 				</li>
 			{/each}
 		</ol>
-		<p class="stamp">{article.reviewed ? words.reviewed(article.reviewed) : words.unreviewed}</p>
-		{#if !article.reviewed}<Todo note="review" />{/if}
+		{#if article.reviewed}<p class="stamp">{words.checked(article.reviewed)}</p>{/if}
 	</section>
 	<Cite title={article.title} path={article.address} date={article.reviewed} />
 </article>

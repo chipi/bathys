@@ -56,7 +56,6 @@ export const stories = {
 	note: 'Note',
 	verdict: 'Verdict',
 	chapterNav: 'Chapters',
-	draft: 'a draft',
 	evidence: {
 		marker: 'Evidence',
 		title: 'Evidence',
@@ -72,11 +71,5 @@ export const stories = {
 	barsMark: (label: string, value: number) => `The line marks ${label}: ${value}.`,
 	lineMark: (label: string, value: number) => `The dashed line marks ${label}: ${value}.`,
 	follow: { atlas: 'In the Atlas', science: 'In Science', data: 'In the data' },
-	sources: 'Sources',
-	drafted: (reviewedOn?: string) =>
-		`Drafted with a language model from these sources${
-			reviewedOn
-				? ` and reviewed by an independent scientific reviewer on ${longDate(reviewedOn)}`
-				: '; a draft'
-		} (ADR-002).`
+	sources: 'Sources'
 };
