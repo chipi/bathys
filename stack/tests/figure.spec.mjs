@@ -926,6 +926,43 @@ test.describe("pulse", () => {
     });
   }
 
+  // The widths between a phone and the frame's own 1,440: a small laptop, a tablet held sideways.
+  for (const width of [900, 1024, 1280]) {
+    test(`keeps the map and its names inside the page at ${width}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await open(page);
+      await expect(page.locator(".pf-hero canvas")).toBeVisible();
+      await expect(page.locator(".pf-hero .callout")).toHaveCount(2);
+      expect(await sideways(page)).toBe(false);
+      // No name on the map is off the page or under the display, the key or the headline.
+      const hidden = () =>
+        page.evaluate(() => {
+          const covers = [".hud", ".key", "h1"].map((part) =>
+            document.querySelector(`.pf-hero ${part}`).getBoundingClientRect(),
+          );
+          return [...document.querySelectorAll(".pf-hero .callout text")]
+            .filter((name) => {
+              const box = name.getBoundingClientRect();
+              return (
+                box.left < 0 ||
+                box.right > document.documentElement.clientWidth ||
+                covers.some(
+                  (over) =>
+                    box.left < over.right &&
+                    over.left < box.right &&
+                    box.top < over.bottom &&
+                    over.top < box.bottom,
+                )
+              );
+            })
+            .map((name) => name.textContent);
+        });
+      await expect.poll(hidden).toEqual([]);
+    });
+  }
+
   test("changes its views and reads its days by the keyboard", async ({
     page,
   }) => {
