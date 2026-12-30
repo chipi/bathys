@@ -546,6 +546,9 @@ worked out, is in `ocean-temperature`. On the files held no number of Pulse or o
 The `pulse` bundle stays: the Pulse page reads it. Two things are not done. The builder still takes each year's mean
 and orders the same day of past years from the values it reads, and no test looks at what the pages work out.
 
+`named_areas.py` holds the two boxes along the Equator under their own names: Pulse's chart of the surface, 120° E to
+78° W, and the cut through the floats' mapped months, 130° E to 79° W.
+
 #### One module for the products
 
 Every product is written, recorded, named as current, run and read through `products.py`; none keeps a copy of those
