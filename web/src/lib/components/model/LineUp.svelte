@@ -105,7 +105,7 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 	.lu {
 		container-type: inline-size;
 		margin-block-start: 24px;
-		--column: 10rem;
+		--column: 8.75rem;
 	}
 	ul {
 		/* The metre as drawn: the wide craft take what the narrow columns leave. */
@@ -244,8 +244,9 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 		border: 1px solid currentcolor;
 		border-block-start: 0;
 	}
-	/* Narrow: one under another at one scale. A slim craft has its words beside it. */
-	@media (max-width: 899px) {
+	/* Narrow: one under another at one scale. A slim craft has its words beside it. The measure is the
+	row's own room: with many craft the columns do not fit long before the window is small. */
+	@container (max-width: 1200px) {
 		ul,
 		.lu-scale {
 			--metre: calc(100cqw / var(--widest));

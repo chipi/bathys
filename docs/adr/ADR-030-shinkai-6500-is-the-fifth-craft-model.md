@@ -9,18 +9,18 @@
 ## Context
 
 [ADR-029](ADR-029-alvin-is-the-fourth-craft-model.md) holds four craft models in V1 and puts further craft after it.
-SHINKAI 6500 is now modelled as she was in 2013, when a dive at the Beebe vent field was streamed live from the sea
+Shinkai 6500 is now modelled as she was in 2013, when a dive at the Beebe vent field was streamed live from the sea
 floor. Her sizes and proportions come from the general arrangement in her operator's user's guide, and her shapes are
 checked against freely licensed photographs.
 
 ## Decision
 
-Version 1.1 holds a fifth craft model, SHINKAI 6500, with all the views of the others, on every surface they stand on.
+Version 1.1 holds a fifth craft model, Shinkai 6500, with all the views of the others, on every surface they stand on.
 Her model and her dive wait for their independent review as theirs did
 ([ADR-018](ADR-018-independent-review-is-the-release-gate.md)).
 
 The operator's drawing serves only for sizes and proportions. Neither it, nor any picture of the operator's, nor a
-tracing of its lines is held in a repository, shown on the site or used as a texture. The operator's emblem is marked
+traced image of it is held in a repository, shown on the site or used as a texture. The operator's emblem is marked
 by a plain circle.
 
 ## Rationale
@@ -46,5 +46,5 @@ Negative:
 
 ## Implementation notes
 
-A model is `content/model/{id}.json` of the content repository, `schema/model.schema.json`. SHINKAI 6500 needs no code of
+A model is `content/model/{id}.json` of the content repository, `schema/model.schema.json`. Shinkai 6500 needs no code of
 her own.

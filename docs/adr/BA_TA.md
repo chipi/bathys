@@ -246,7 +246,7 @@ The Model view of a research asset (ADR-024): a craft reconstructed from its sou
 `/atlas/asset/{id}/model`. The page is prerendered with a still and the account of the model; its sources are a prerendered page of their own,
 `/atlas/asset/{id}/model/sources`; its
 geometry data is a second prerendered file, `/model/{id}.json`. V1 holds four craft models, the Trieste, the JIM
-suit, DEEPSEA CHALLENGER and Alvin, each with all six views. Version 1.1 adds SHINKAI 6500 (ADR-030). The viewer, `web/src/lib/model/scene/`, draws it
+suit, DEEPSEA CHALLENGER and Alvin, each with all six views. Version 1.1 adds Shinkai 6500 (ADR-030). The viewer, `web/src/lib/model/scene/`, draws it
 with Three.js, is reached by a dynamic import from the stage alone and reads data only: no craft's name or part is
 in the code. A part is met by choosing it on the craft, by pointer or by the arrow keys on the stage, and its card
 says what it is. Without WebGL 2 or with scripts off the still and the text stand. A list of every part and
@@ -2162,7 +2162,7 @@ RFC row here.
 
 - v0.89 · 2026-12-30 · The command `sea-ice`, the page `/pulse/ice` and route 28 for `sea-ice`; `map`: RFC-014 v0.19 and
   RFC-023 v0.4.
-- v0.89 · 2026-12-30 · ADR-030: version 1.1 adds a fifth craft model, SHINKAI 6500; `map` ADR-030 and RFC-021 v0.10.
+- v0.89 · 2026-12-30 · ADR-030: version 1.1 adds a fifth craft model, Shinkai 6500; `map` ADR-030 and RFC-021 v0.10.
 - v0.88 · 2026-12-30 · ADR-029: V1 holds four craft models, Alvin the fourth; `map` ADR-029.
 - v0.87 · 2026-12-30 · §contracts/open-points: V1 detects heatwaves from 2016 and shows them from 2020. `map`:
   RFC-014 v0.18 and RFC-016 v0.14.
