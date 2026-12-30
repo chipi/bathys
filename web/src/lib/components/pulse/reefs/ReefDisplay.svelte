@@ -2,6 +2,7 @@
 to east, over the count of reefs at eight heat weeks or more in each year. -->
 <script lang="ts">
 	import { reefs as words } from '#lib/strings/pulse-reefs.ts';
+	import Reader from '../chart/Reader.svelte';
 	import { shortDay } from '../front/front.ts';
 	import { curve } from '../ice/draw.ts';
 	import { colour } from './paint.ts';
@@ -156,30 +157,38 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 		</div>
 		<p class="cap">{words.anemone.caption(day, mostYear(data))}</p>
 		<h2>{words.curve.title}</h2>
-		<svg
-			viewBox="0 0 326 108"
-			role="img"
-			aria-label={words.curve.alt(data.first, year - 1, worst.count, worst.year)}
+		<Reader
+			label={words.read.curve}
+			count={counts.length}
+			place={(i) => ({ x: points[i][0] / 326 })}
+			find={(f) => Math.round(Math.min(1, Math.max(0, (f * 326 - 2) / 316)) * (counts.length - 1))}
+			say={(i) => [words.read.count(String(data.first + i), counts[i])]}
 		>
-			<defs>
-				<linearGradient id="pr-curve" x2="1">
-					<stop stop-color="#f09878" stop-opacity="0.25" />
-					<stop offset="1" stop-color="#ce3072" stop-opacity="0.75" />
-				</linearGradient>
-			</defs>
-			<path d="{curved}L318 90H2Z" fill="url(#pr-curve)" />
-			<path class="edge" d={curved} />
-			{#if worst.count && peak}
-				<circle class="dot" cx={peak[0]} cy={peak[1]} r="4" />
-				<text
-					class={['ca', { end: peak[0] > 110 }]}
-					x={peak[0] > 110 ? peak[0] - 9 : peak[0] + 9}
-					y={peak[1] + 4}>{words.curve.most(worst.count, worst.year)}</text
-				>
-			{/if}
-			<text class="tk" x="2" y="105">{data.first}</text>
-			<text class="tk end" x="318" y="105">{words.curve.last(year - 1)}</text>
-		</svg>
+			<svg
+				viewBox="0 0 326 108"
+				role="img"
+				aria-label={words.curve.alt(data.first, year - 1, worst.count, worst.year)}
+			>
+				<defs>
+					<linearGradient id="pr-curve" x2="1">
+						<stop stop-color="#f09878" stop-opacity="0.25" />
+						<stop offset="1" stop-color="#ce3072" stop-opacity="0.75" />
+					</linearGradient>
+				</defs>
+				<path d="{curved}L318 90H2Z" fill="url(#pr-curve)" />
+				<path class="edge" d={curved} />
+				{#if worst.count && peak}
+					<circle class="dot" cx={peak[0]} cy={peak[1]} r="4" />
+					<text
+						class={['ca', { end: peak[0] > 110 }]}
+						x={peak[0] > 110 ? peak[0] - 9 : peak[0] + 9}
+						y={peak[1] + 4}>{words.curve.most(worst.count, worst.year)}</text
+					>
+				{/if}
+				<text class="tk" x="2" y="105">{data.first}</text>
+				<text class="tk end" x="318" y="105">{words.curve.last(year - 1)}</text>
+			</svg>
+		</Reader>
 	</div>
 </div>
 

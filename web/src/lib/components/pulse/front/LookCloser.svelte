@@ -3,6 +3,7 @@ heatwave, over thirty days, a year or since 2020. -->
 <script lang="ts">
 	import { oceanSeries, type Baseline, type Series, type SeriesPoint } from '#lib/api.ts';
 	import { degrees, percent, shortDay, years } from '#lib/components/ui/format.ts';
+	import { keyStep, reading } from '../chart/read.ts';
 	import { pulse, live } from '#lib/strings/index.ts';
 	import { front } from '#lib/strings/pulse-front.ts';
 	import { BASELINES, inRange, RANGES, SERIES_ID, type Charted, type Range } from '../view.ts';
@@ -141,27 +142,20 @@ heatwave, over thirty days, a year or since 2020. -->
 		});
 	});
 
-	function point(event: PointerEvent) {
-		const box = (event.currentTarget as SVGElement).getBoundingClientRect();
-		const q = (event.clientX - box.left - LEFT) / (width - LEFT - 8);
-		picked = Math.round(Math.max(0, Math.min(1, q)) * (points.length - 1));
-	}
-
-	function move(event: KeyboardEvent) {
-		const to = {
-			ArrowRight: at + 1,
-			ArrowUp: at + 1,
-			ArrowLeft: at - 1,
-			ArrowDown: at - 1,
-			PageUp: at + 30,
-			PageDown: at - 30,
-			Home: 0,
-			End: points.length - 1
-		}[event.key];
-		if (to === undefined) return;
-		event.preventDefault();
-		picked = Math.max(0, Math.min(points.length - 1, to));
-	}
+	// Read as every chart of Pulse is; lifting the finger returns to the newest day.
+	const behaviour = reading({
+		at: (x) => {
+			const q = (x * width - LEFT) / (width - LEFT - 8);
+			picked = Math.round(Math.max(0, Math.min(1, q)) * (points.length - 1));
+		},
+		key: (pressed) => {
+			const to = keyStep(picked === null ? null : at, points.length, pressed, 30);
+			if (to !== null) picked = to;
+			return to !== null;
+		},
+		away: () => (picked = null),
+		held: () => picked !== null
+	});
 
 	const choose = (change: () => void) => {
 		picked = null;
@@ -225,9 +219,7 @@ heatwave, over thirty days, a year or since 2020. -->
 				aria-valuemax={points.length - 1}
 				aria-valuenow={at}
 				aria-valuetext="{shortDay(read.day)}: {value(read)}"
-				onpointerdown={point}
-				onpointermove={point}
-				onkeydown={move}
+				{@attach behaviour}
 			>
 				<defs>
 					<linearGradient id="pf-look-fill" x2="0" y2="1">
@@ -262,7 +254,10 @@ heatwave, over thirty days, a year or since 2020. -->
 				<path class="now" d="M{x(at)} {y(read.value)}V{height - FOOT}" />
 				<circle class="dot" cx={x(at)} cy={y(read.value)} r="5" />
 			</svg>
-			<p class="read"><b>{value(read)}</b> <span>{shortDay(read.day)}</span></p>
+			<p class="read" aria-live="polite"><b>{value(read)}</b> <span>{shortDay(read.day)}</span></p>
+		{:else if initial || answered?.key === key}
+			<!-- Answered, with nothing in it: that is said, not waited for. -->
+			<p class="stamp">{words.none}</p>
 		{:else if failed}
 			<p class="stamp">{live.failed}</p>
 			<button type="button" class="retry" onclick={() => attempt++}>{live.retry}</button>

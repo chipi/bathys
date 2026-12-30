@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { keptPlace } from '#lib/components/pulse/keep.svelte.ts';
 	import { afterNavigate } from '$app/navigation';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import IceHero from '#lib/components/pulse/ice/IceHero.svelte';
@@ -23,6 +24,14 @@
 	let failed = $state(false);
 	let now = $state(0);
 	let pole = $state<Pole>('N');
+
+	// Back from another page: the same place in this one, once its body stands.
+	const kept = keptPlace(
+		'pulse-ice',
+		() => null,
+		() => {}
+	);
+	$effect(() => void kept.arrive(!!bundle));
 
 	onMount(() => {
 		const leave = new AbortController();
@@ -74,6 +83,7 @@
 			<p class="pi-basis">
 				{words.strip.basis(longDay(bundle.shown), shortDay(bundle.shown), ...bundle.baseline)}
 				{words.strip.record}
+				{words.read.hint}
 				{#if bundle.poles[pole].beyond >= 0.005}
 					{words.strip.beyond(words.poles[pole], bundle.poles[pole].beyond.toFixed(2))}
 				{/if}

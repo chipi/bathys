@@ -1,8 +1,9 @@
 <!-- One stripe a year: the heat of all our reefs together. -->
 <script lang="ts">
 	import { reefs as words } from '#lib/strings/pulse-reefs.ts';
+	import Reader from '../chart/Reader.svelte';
 	import { colour } from './paint.ts';
-	import { lastLabel, type ReefData } from './reefs.ts';
+	import { lastLabel, yearSaid, type ReefData } from './reefs.ts';
 
 	let { data }: { data: ReefData } = $props();
 
@@ -13,9 +14,17 @@
 	);
 </script>
 
-<div class="stripes" aria-hidden="true">
-	{#each means as mean, i (i)}<i style:background={colour(mean * 1.55)}></i>{/each}
-</div>
+<Reader
+	label={words.read.stripes}
+	count={means.length}
+	place={(i) => ({ x: (i + 0.5) / means.length })}
+	find={(f) => Math.min(means.length - 1, Math.floor(f * means.length))}
+	say={(i) => [words.read.mean(yearSaid(data, i), means[i].toFixed(1))]}
+>
+	<div class="stripes" aria-hidden="true">
+		{#each means as mean, i (i)}<i style:background={colour(mean * 1.55)}></i>{/each}
+	</div>
+</Reader>
 <p class="line">
 	<span>{data.first}</span>
 	<span>{words.stripes.line}</span>

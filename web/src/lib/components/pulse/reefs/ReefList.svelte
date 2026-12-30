@@ -3,20 +3,48 @@
 	import { reefs as words } from '#lib/strings/pulse-reefs.ts';
 	import { countWords, shortDay } from '../front/front.ts';
 	import type { EvidenceRecord } from '#lib/api.ts';
+	import LineChart from '../chart/LineChart.svelte';
+	import { nearest, type Point } from '../chart/series.ts';
 	import { colour } from './paint.ts';
-	import { BLEACHING, byHeat, record, restWords, standing, type ReefData } from './reefs.ts';
+	import {
+		BLEACHING,
+		byHeat,
+		DYING,
+		record,
+		restWords,
+		standing,
+		yearOf,
+		yearSaid,
+		type Reef,
+		type ReefData
+	} from './reefs.ts';
 
 	let {
 		data,
 		evidence,
 		pages,
-		all = $bindable(false)
+		all = $bindable(false),
+		opened = $bindable(null)
 	}: {
 		data: ReefData;
 		evidence: EvidenceRecord | null;
 		pages: string[];
 		all?: boolean;
+		// The reef whose years are open.
+		opened?: string | null;
 	} = $props();
+
+	// The moment read in the open reef's years.
+	let at = $state<number | null>(null);
+	function toggle(id: string) {
+		opened = opened === id ? null : id;
+		at = null;
+	}
+	const yearsOf = (reef: Reef): Point[] => reef.years.map((w, i) => [data.first + i + 0.5, w]);
+	const saidOf = (reef: Reef, t: number) => {
+		const i = Math.min(reef.years.length - 1, Math.max(0, Math.floor(t) - data.first));
+		return words.read.year(yearSaid(data, i), reef.years[i].toFixed(1));
+	};
 
 	const SHOWN = 12;
 	const list = $derived([...data.reefs].sort(byHeat));
@@ -53,6 +81,33 @@
 						<b>{most.value.toFixed(1)}</b><small>{words.list.most(most.year)}</small>
 					</span>
 				</svelte:element>
+				<button
+					type="button"
+					class="its"
+					aria-expanded={opened === reef.id}
+					aria-label={(opened === reef.id ? words.read.closeName : words.read.openName)(reef.short)}
+					onclick={() => toggle(reef.id)}
+					>{opened === reef.id ? words.read.close : words.read.open}</button
+				>
+				{#if opened === reef.id}
+					<div class="years">
+						<p>{saidOf(reef, at ?? yearOf(data) + 0.5)}</p>
+						<LineChart
+							points={yearsOf(reef)}
+							span={[data.first, yearOf(data) + 1]}
+							domain={[0, Math.max(DYING + 2, most.value * 1.1)]}
+							height={130}
+							label={words.read.reef(reef.short)}
+							valuetext={saidOf(reef, at ?? yearOf(data) + 0.5)}
+							{at}
+							read={at === null ? null : nearest(yearsOf(reef), at, 0.6)}
+							zero={0}
+							colour="#f09878"
+							ticks={[BLEACHING, DYING].map((value) => ({ value, text: String(value) }))}
+							onread={(t) => (at = t)}
+						/>
+					</div>
+				{/if}
 			</li>
 		{/each}
 	</ul>
@@ -104,6 +159,27 @@
 	}
 	li {
 		border-block-start: 1px solid rgb(170 215 235 / 0.16);
+	}
+	li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 14px;
+		align-items: center;
+	}
+	.its {
+		min-inline-size: 44px;
+		margin: 0;
+		font-size: 0.8rem;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.years {
+		grid-column: 1 / -1;
+		padding-block-end: 12px;
+	}
+	.years p {
+		margin: 0 0 6px;
+		font-size: 0.86rem;
 	}
 	.row {
 		display: grid;

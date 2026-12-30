@@ -154,5 +154,22 @@ export const reefs = {
 		state: (day: string) => `Heat to ${day}; the newest days are preliminary.`,
 		late: dataLate
 	},
+	// What a finger, the pointer or the arrow keys read from the drawings.
+	read: {
+		hint: 'Touch or point at a chart to read it; the arrow keys do the same.',
+		curve: 'Reefs at eight heat weeks or more, year by year: arrow keys read one year',
+		stripes: 'The heat of all our reefs, year by year: arrow keys read one year',
+		threads: 'Every reef’s thread: arrow keys read one year down all of them',
+		count: (year: string, count: number) =>
+			`${year}: ${count} ${count === 1 ? 'reef' : 'reefs'} at eight heat weeks or more`,
+		mean: (year: string, value: string) => `${year}: ${value} heat weeks, the average of our reefs`,
+		strongest: (name: string, value: string) => `${name}: ${value} heat weeks`,
+		open: 'Its years',
+		close: 'Close',
+		openName: (name: string) => `The years of ${name}`,
+		closeName: (name: string) => `Close the years of ${name}`,
+		reef: (name: string) => `${name}, the most of each year: arrow keys read one year`,
+		year: (year: string, value: string) => `${year}: ${value} heat weeks`
+	},
 	failed: 'The day’s data could not be loaded.'
 } as const;

@@ -2,6 +2,7 @@
 bands are the global bleaching events; under it the counts by decade. -->
 <script lang="ts">
 	import { reefs as words } from '#lib/strings/pulse-reefs.ts';
+	import Reader from '../chart/Reader.svelte';
 	import { countWords } from '../front/front.ts';
 	import { colour } from './paint.ts';
 	import {
@@ -11,6 +12,7 @@ bands are the global bleaching events; under it the counts by decade. -->
 		record,
 		title,
 		yearOf,
+		yearSaid,
 		type Reef,
 		type ReefData
 	} from './reefs.ts';
@@ -91,6 +93,15 @@ bands are the global bleaching events; under it the counts by decade. -->
 			}))
 	);
 	const counted = $derived(decades(data));
+
+	// One year, read down every thread: how many reefs were at the level, and the strongest.
+	function said(i: number): string[] {
+		const strongest = [...data.reefs].sort((a, b) => b.years[i] - a.years[i]).slice(0, 3);
+		return [
+			words.read.count(yearSaid(data, i), data.reefs.filter((r) => r.years[i] >= DYING).length),
+			...strongest.map((r) => words.read.strongest(r.short, r.years[i].toFixed(1)))
+		];
+	}
 </script>
 
 <section class="thr" aria-labelledby="pr-threads-h">
@@ -100,60 +111,70 @@ bands are the global bleaching events; under it the counts by decade. -->
 	</div>
 	<div class="measure" bind:clientWidth={width}>
 		<span class="edge" bind:clientWidth={edge}></span>
-		<svg
-			{width}
-			height={laid.height}
-			role="img"
-			aria-label={words.threads.alt(data.reefs.length, data.first, yearOf(data))}
+		<Reader
+			label={words.read.threads}
+			count={years}
+			follow
+			place={(i) => ({ x: X(i) / width })}
+			find={(f) =>
+				Math.min(years - 1, Math.max(0, Math.floor(((f * width - x0) / (x1 - x0)) * years)))}
+			say={said}
 		>
-			{#each bands as band (band.name)}
-				<rect x={band.left} y="62" width={band.width} height={laid.height - 96} />
-				<text class="ca mid" x={band.middle} y={narrow && band.name.length > 4 ? 32 : 50}
-					>{narrow ? band.short : band.name}</text
-				>
-			{/each}
-			{#each laid.groups as group (group.key)}
-				<text class="gp" x={edge} y={group.head + 4}>{group.name}</text>
-				{#if narrow}
-					{#each ticks as tick (tick.year)}
-						<text
-							class={['tk', tick.year === yearOf(data) ? 'end' : 'mid']}
-							x={tick.year === yearOf(data) ? x1 : tick.x}
-							y={group.head + 20}>{tick.text}</text
-						>
-					{/each}
-				{/if}
-				{#each group.rows as { reef, y }, n (reef.id)}
-					<text
-						class={['rn', { end: !narrow }]}
-						x={narrow ? edge : x0 - 18}
-						y={narrow ? y - 12 : y + 4}>{reef.short}</text
+			<svg
+				{width}
+				height={laid.height}
+				role="img"
+				aria-label={words.threads.alt(data.reefs.length, data.first, yearOf(data))}
+			>
+				{#each bands as band (band.name)}
+					<rect x={band.left} y="62" width={band.width} height={laid.height - 96} />
+					<text class="ca mid" x={band.middle} y={narrow && band.name.length > 4 ? 32 : 50}
+						>{narrow ? band.short : band.name}</text
 					>
-					<linearGradient
-						id="pr-t-{group.key}-{n}"
-						gradientUnits="userSpaceOnUse"
-						x1={X(0)}
-						x2={X(years - 1)}
-					>
-						{#each reef.years as weeks, i (i)}
-							<stop
-								offset={(i / (years - 1)).toFixed(3)}
-								stop-color={colour(weeks)}
-								stop-opacity={weeks < 1 ? 0.62 : 1}
-							/>
-						{/each}
-					</linearGradient>
-					<path d={thread(reef, y)} fill="url(#pr-t-{group.key}-{n})" />
 				{/each}
-			{/each}
-			{#each ticks as tick (tick.year)}
-				<text
-					class={['tk', tick.year === yearOf(data) ? 'end' : 'mid']}
-					x={tick.year === yearOf(data) ? x1 : tick.x}
-					y={laid.height - 8}>{tick.text}</text
-				>
-			{/each}
-		</svg>
+				{#each laid.groups as group (group.key)}
+					<text class="gp" x={edge} y={group.head + 4}>{group.name}</text>
+					{#if narrow}
+						{#each ticks as tick (tick.year)}
+							<text
+								class={['tk', tick.year === yearOf(data) ? 'end' : 'mid']}
+								x={tick.year === yearOf(data) ? x1 : tick.x}
+								y={group.head + 20}>{tick.text}</text
+							>
+						{/each}
+					{/if}
+					{#each group.rows as { reef, y }, n (reef.id)}
+						<text
+							class={['rn', { end: !narrow }]}
+							x={narrow ? edge : x0 - 18}
+							y={narrow ? y - 12 : y + 4}>{reef.short}</text
+						>
+						<linearGradient
+							id="pr-t-{group.key}-{n}"
+							gradientUnits="userSpaceOnUse"
+							x1={X(0)}
+							x2={X(years - 1)}
+						>
+							{#each reef.years as weeks, i (i)}
+								<stop
+									offset={(i / (years - 1)).toFixed(3)}
+									stop-color={colour(weeks)}
+									stop-opacity={weeks < 1 ? 0.62 : 1}
+								/>
+							{/each}
+						</linearGradient>
+						<path d={thread(reef, y)} fill="url(#pr-t-{group.key}-{n})" />
+					{/each}
+				{/each}
+				{#each ticks as tick (tick.year)}
+					<text
+						class={['tk', tick.year === yearOf(data) ? 'end' : 'mid']}
+						x={tick.year === yearOf(data) ? x1 : tick.x}
+						y={laid.height - 8}>{tick.text}</text
+					>
+				{/each}
+			</svg>
+		</Reader>
 	</div>
 	<div class="vh">
 		<table>

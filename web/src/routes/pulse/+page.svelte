@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { keptPlace } from '#lib/components/pulse/keep.svelte.ts';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { afterNavigate } from '$app/navigation';
 	import Choices from '#lib/components/pulse/Choices.svelte';
@@ -57,6 +58,14 @@
 	let evidence = $state.raw<EvidenceRecord | null>(null);
 	let failed = $state(false);
 	let now = $state(0);
+
+	// Back from another page: the same place in this one, once its body stands.
+	const kept = keptPlace(
+		'pulse-heat',
+		() => null,
+		() => {}
+	);
+	$effect(() => void kept.arrive(!!bundle));
 
 	onMount(() => {
 		const leave = new AbortController();
@@ -133,6 +142,7 @@
 					longDay(bundle.shown),
 					now > 0 && late(bundle.last, now)
 				)}
+				{front.read.hint}
 			</p>
 
 			<Years data={bundle} />

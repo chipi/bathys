@@ -963,6 +963,10 @@ colour and the depth. -->
 		h1 {
 			font-size: 2rem;
 		}
+		/* The switch stands as high as on the other views. */
+		.say {
+			padding-block-start: 0;
+		}
 		.inset {
 			flex: none;
 			padding-block-start: 4px;

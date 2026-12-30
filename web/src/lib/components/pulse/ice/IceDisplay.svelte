@@ -2,7 +2,9 @@
 the smallest ice of each summer. -->
 <script lang="ts">
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
-	import { longDay, month } from '../front/front.ts';
+	import Reader from '../chart/Reader.svelte';
+	import { nearestIndex } from '../chart/read.ts';
+	import { dayOfAnyYear, longDay, month } from '../front/front.ts';
 	import { curve, linePath } from './draw.ts';
 	import { keepsYearBefore, lowestIsOfAll, POLES, type IceData, type Pole } from './ice.ts';
 
@@ -76,7 +78,6 @@ the smallest ice of each summer. -->
 			(best, [d, v]) => (v !== null && Math.abs(d - day) < Math.abs(best[0] - day) ? [d, v] : best),
 			[9999, 0]
 		);
-	const usualAt = $derived(usual[Math.floor(usual.length * (pole === 'N' ? 0.3 : 0.1))]);
 	// The low year is named under its own lowest point, where no other line runs.
 	const lowAt = $derived(
 		low.reduce<[number, number]>(
@@ -84,6 +85,44 @@ the smallest ice of each summer. -->
 			[0, Infinity]
 		)
 	);
+
+	// What stands at one day of the season's drawing.
+	const km = (v: number) => v.toFixed(2);
+	const valueOn = (line: [number, number | null][], day: number) => {
+		const [d, v] = pointNear(line, day);
+		return Math.abs(d - day) <= 3 ? v : null;
+	};
+	const ofYear = (name: number, line: [number, number | null][], day: number) => {
+		const v = valueOn(line, day);
+		return v === null ? words.read.none(name) : words.read.year(name, km(v));
+	};
+	function seasonSaid(i: number): string[] {
+		const day = i + 1;
+		const [, mean, low10, high90] =
+			usual[
+				nearestIndex(
+					usual.map((u) => u[0]),
+					day
+				)
+			];
+		const out = [dayOfAnyYear(day), ofYear(year, now, day)];
+		if (early) out.push(ofYear(year - 1, before, day));
+		out.push(words.read.usual(km(mean)), words.read.band(km(low10), km(high90)));
+		if (low.length) out.push(ofYear(shown['lowest-summer']!, low, day));
+		return out;
+	}
+	const summerSaid = (i: number) => [words.read.year(lows[i][0], km(lows[i][1]))];
+
+	// A label stands above whatever is drawn under it, so that no line runs through its words.
+	const clearOf = (points: [number, number | null][], from: number, to: number) =>
+		Math.min(
+			200,
+			...points
+				.filter((p) => p[1] !== null && x(p[0]) >= from && x(p[0]) <= to)
+				.map((p) => y(p[1]!))
+		);
+	const bandTop = $derived(usual.map((u): [number, number] => [u[0], u[3]]));
+	const allLines = $derived([...now, ...before, ...low, ...bandTop]);
 
 	// The year as a ring, both poles.
 	const radius = (v: number) => 14 + v * 5.6;
@@ -137,43 +176,68 @@ the smallest ice of each summer. -->
 	</div>
 	<div id="pi-panel" role="tabpanel" aria-labelledby="pi-view-{view}">
 		{#if view === 'season'}
-			<svg viewBox="0 0 326 226" role="img" aria-label="{caption} {shows(pole)}">
-				{#each [5, 10, 15, 20].filter((v) => v < top) as v (v)}
-					<path class="grid" d="M24 {y(v)}H322" />
-					<text class="tk" x="0" y={y(v) + 4}>{v}</text>
-				{/each}
-				<path class="band" d={band} />
-				<path class="usual" d={linePath(usual.map((u) => [x(u[0]), y(u[1])]))} />
-				<path class="low" d={linePath(low.map(at))} />
-				{#if early}<path class="before" d={linePath(before.map(at))} />{/if}
-				<path class="now" d={linePath(now.map(at))} />
-				<circle class="dot" cx={x(end[0])} cy={y(end[1])} r="4" />
-				{#each [0, 3, 6, 9] as m (m)}
-					<text class="tk" x={x(m * 30.5)} y="220">{month(m)}</text>
-				{/each}
-				<text
-					class="tk mid halo"
-					x={x(pole === 'N' ? 190 : 100)}
-					y={Math.max(12, y(usualAt[3]) - (pole === 'N' ? 22 : 14))}
-					>{words.season.usual(...data.baseline)}</text
-				>
-				{#if low.length}
-					<text class="tk low-name mid" x={x(lowAt[0])} y={Math.min(206, y(lowAt[1]) + 16)}
-						>{shown['lowest-summer']}</text
+			<Reader
+				label={words.read.season(words.poles[pole])}
+				count={366}
+				page={30}
+				place={(i) => ({ x: x(i + 1) / 326 })}
+				find={(f) => Math.round(Math.min(366, Math.max(1, ((f * 326 - 24) / 298) * 366))) - 1}
+				say={seasonSaid}
+			>
+				<svg viewBox="0 0 326 226" role="img" aria-label="{caption} {shows(pole)}">
+					{#each [5, 10, 15, 20].filter((v) => v < top) as v (v)}
+						<path class="grid" d="M24 {y(v)}H322" />
+						<text class="tk" x="0" y={y(v) + 4}>{v}</text>
+					{/each}
+					<path class="band" d={band} />
+					<path class="usual" d={linePath(usual.map((u) => [x(u[0]), y(u[1])]))} />
+					<path class="low" d={linePath(low.map(at))} />
+					{#if early}<path class="before" d={linePath(before.map(at))} />{/if}
+					<path class="now" d={linePath(now.map(at))} />
+					<circle class="dot" cx={x(end[0])} cy={y(end[1])} r="4" />
+					{#each [0, 3, 6, 9] as m (m)}
+						<text class="tk" x={x(m * 30.5)} y="220">{month(m)}</text>
+					{/each}
+					<text
+						class="tk mid halo"
+						x={x(pole === 'N' ? 190 : 100)}
+						y={Math.max(
+							10,
+							clearOf(
+								allLines,
+								x(pole === 'N' ? 190 : 100) - 60,
+								x(pole === 'N' ? 190 : 100) + 60
+							) - 7
+						)}>{words.season.usual(...data.baseline)}</text
 					>
-				{/if}
-				{#if early}
-					{@render yearName(year - 1, x(300), y(pointNear(before, 300)[1]) + 16, 'ca was mid')}
-					{@render yearName(year, x(end[0]) + 6, y(end[1]) - 6, 'ca am')}
-				{:else}
-					{@render yearName(
-						year,
-						x(Math.min(end[0], 335)),
-						Math.min(198, y(pointNear(now, end[0] - 60)[1]) + 16),
-						'ca am mid'
-					)}
-				{/if}
-			</svg>
+					{#if low.length}
+						<text class="tk low-name mid halo" x={x(lowAt[0])} y={Math.min(206, y(lowAt[1]) + 16)}
+							>{shown['lowest-summer']}</text
+						>
+					{/if}
+					{#if early}
+						{@render yearName(
+							year - 1,
+							x(300),
+							y(pointNear(before, 300)[1]) + 16,
+							'ca was mid halo'
+						)}
+						{@render yearName(
+							year,
+							Math.min(x(end[0]) + 6, 296),
+							Math.max(10, clearOf(allLines, Math.min(x(end[0]) + 6, 296) - 4, 326) - 6),
+							'ca am halo'
+						)}
+					{:else}
+						{@render yearName(
+							year,
+							x(Math.min(end[0], 335)),
+							Math.min(198, y(pointNear(now, end[0] - 60)[1]) + 16),
+							'ca am mid halo'
+						)}
+					{/if}
+				</svg>
+			</Reader>
 			<p class="cap">{caption}</p>
 		{:else}
 			<svg
@@ -203,33 +267,53 @@ the smallest ice of each summer. -->
 	</div>
 	{#if lows.length > 1}
 		<h2>{words.summer.title(words.poles[pole])}</h2>
-		<svg
-			viewBox="0 0 326 108"
-			role="img"
-			aria-label={words.summer.alt(
-				words.poles[pole],
-				lows[0][0],
-				lows[0][1].toFixed(1),
-				lows.at(-1)![0],
-				lows.at(-1)![1].toFixed(1)
-			)}
+		<Reader
+			label={words.read.summers(words.poles[pole])}
+			count={lows.length}
+			place={(i) => ({ x: lx(i) / 326 })}
+			find={(f) => Math.round(Math.min(1, Math.max(0, (f * 326 - 2) / 316)) * (lows.length - 1))}
+			say={summerSaid}
 		>
-			<defs>
-				<linearGradient id="pi-min" x2="0" y2="1">
-					<stop stop-color="#d9ecf5" stop-opacity=".5" />
-					<stop offset="1" stop-color="#d9ecf5" stop-opacity=".06" />
-				</linearGradient>
-			</defs>
-			<path d="{smallest}L318 90H2Z" fill="url(#pi-min)" />
-			<path class="edge" d={smallest} />
-			<circle class="dot" cx="318" cy={ly(lows.at(-1)![1])} r="4" />
-			<text class="ca halo" x="2" y={ly(lows[0][1]) - 12}>{lows[0][1].toFixed(1)}</text>
-			<text class="ca halo end" x="318" y={ly(lows.at(-1)![1]) - 10}
-				>{words.years.extent(lows.at(-1)![1].toFixed(1))}</text
+			<svg
+				viewBox="0 0 326 108"
+				role="img"
+				aria-label={words.summer.alt(
+					words.poles[pole],
+					lows[0][0],
+					lows[0][1].toFixed(1),
+					lows.at(-1)![0],
+					lows.at(-1)![1].toFixed(1)
+				)}
 			>
-			<text class="tk" x="2" y="105">{lows[0][0]}</text>
-			<text class="tk end" x="318" y="105">{lows.at(-1)![0]}</text>
-		</svg>
+				<defs>
+					<linearGradient id="pi-min" x2="0" y2="1">
+						<stop stop-color="#d9ecf5" stop-opacity=".5" />
+						<stop offset="1" stop-color="#d9ecf5" stop-opacity=".06" />
+					</linearGradient>
+				</defs>
+				<path d="{smallest}L318 90H2Z" fill="url(#pi-min)" />
+				<path class="edge" d={smallest} />
+				<circle class="dot" cx="318" cy={ly(lows.at(-1)![1])} r="4" />
+				<text
+					class="ca halo"
+					x="2"
+					y={Math.max(
+						12,
+						Math.min(...lows.slice(0, Math.ceil(lows.length * 0.12)).map((m) => ly(m[1]))) - 7
+					)}>{lows[0][1].toFixed(1)}</text
+				>
+				<text
+					class="ca halo end"
+					x="318"
+					y={Math.max(
+						12,
+						Math.min(...lows.slice(-Math.ceil(lows.length * 0.4)).map((m) => ly(m[1]))) - 7
+					)}>{words.years.extent(lows.at(-1)![1].toFixed(1))}</text
+				>
+				<text class="tk" x="2" y="105">{lows[0][0]}</text>
+				<text class="tk end" x="318" y="105">{lows.at(-1)![0]}</text>
+			</svg>
+		</Reader>
 	{/if}
 </div>
 

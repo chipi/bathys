@@ -148,6 +148,7 @@ export const front = {
 		highest: (value: string, day: string) => `highest: ${value}, ${day}`,
 		preliminary: 'preliminary',
 		slider: 'Day read from the chart',
+		none: 'There are no values for this choice.',
 		to: (day: string) => `To ${day}.`,
 		table: 'First, last, lowest and highest day'
 	},
@@ -171,5 +172,23 @@ export const front = {
 		take: 'To take along',
 		tables: 'Every figure as a table, with its source and citation'
 	},
-	failed: 'The day’s data could not be loaded.'
+	failed: 'The day’s data could not be loaded.',
+	// What a finger, the pointer or the arrow keys read from the drawings.
+	read: {
+		hint: 'Touch or point at a chart to read it; the arrow keys do the same.',
+		nino: 'Off Peru, two showings side by side: arrow keys read one day',
+		seasons: 'The share of the ocean in a heatwave, through each year: arrow keys read one day',
+		yearly: 'The share of each year: arrow keys read one year',
+		years: 'Every year’s temperature: arrow keys read one day',
+		seas: 'Five seas over twelve months: arrow keys read one day in all five',
+		degrees: (name: string | number, value: string) => `${name}: ${value} °C`,
+		share: (year: string | number, value: string) => `${year}: ${value}% of the ocean`,
+		none: (name: string | number) => `${name}: no value for this day`,
+		coldest: (year: string, value: string) => `coldest, ${year}: ${value} °C`,
+		warmest: (year: string, value: string) => `warmest, ${year}: ${value} °C`,
+		least: (year: string, value: string) => `least, ${year}: ${value}%`,
+		most: (year: string, value: string) => `most, ${year}: ${value}%`,
+		compare: 'Compare with',
+		no: 'no year'
+	}
 } as const;

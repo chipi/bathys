@@ -1,7 +1,18 @@
 <!-- The display on the map: one of five views of the day, over the line of each year's share. -->
 <script lang="ts">
 	import { front as words } from '#lib/strings/pulse-front.ts';
-	import { leading, longDay, month, opening, signed, type PulseData } from './front.ts';
+	import Reader from '../chart/Reader.svelte';
+	import { nearestIndex } from '../chart/read.ts';
+	import {
+		dayOfAnyYear,
+		leading,
+		longDay,
+		month,
+		opening,
+		shortDay,
+		signed,
+		type PulseData
+	} from './front.ts';
 
 	let { data }: { data: PulseData } = $props();
 
@@ -123,6 +134,66 @@
 	// The last year drawn is still running while the shown day lies in it.
 	const running = $derived(lastYear[0] === Number(data.shown.slice(0, 4)));
 
+	// The two showings off Peru at the same day of their two years.
+	function ninoSaid(k: number): string[] {
+		const out: string[] = [];
+		for (const pair of [...data.peru].reverse()) {
+			const start = Date.UTC(pair.first, 0, 1);
+			const day = new Date(start + k * 86_400_000).toISOString().slice(0, 10);
+			const near = pair.points.find(
+				([d]) => Math.abs(Date.parse(d) - Date.parse(day)) <= 4 * 86_400_000
+			);
+			const name = `${shortDay(day)} ${day.slice(0, 4)}`;
+			out.push(near ? words.read.degrees(name, signed(near[1])) : words.read.none(name));
+		}
+		return out;
+	}
+
+	// One day of the ring, in every year that reached it.
+	const shareOn = (points: [number, number][], day: number) => {
+		const [d, v] =
+			points[
+				nearestIndex(
+					points.map((p) => p[0]),
+					day
+				)
+			];
+		return Math.abs(d - day) <= 4 ? v : null;
+	};
+	function seasonSaid(i: number): string[] {
+		const day = i + 1;
+		const all = Object.entries(data.seasons)
+			.map(([year, points]) => [year, shareOn(points, day)] as const)
+			.filter((one): one is readonly [string, number] => one[1] !== null);
+		const out = [dayOfAnyYear(day)];
+		const year = newest?.year ?? '';
+		const now = all.find(([y]) => y === year);
+		out.push(now ? words.read.share(year, now[1].toFixed(1)) : words.read.none(year));
+		if (all.length) {
+			const least = all.reduce((a, b) => (b[1] < a[1] ? b : a));
+			const most = all.reduce((a, b) => (b[1] > a[1] ? b : a));
+			out.push(
+				words.read.least(least[0], least[1].toFixed(1)),
+				words.read.most(most[0], most[1].toFixed(1))
+			);
+		}
+		return out;
+	}
+	// Where the dot stands on the ring: the newest year's line, or the one before where it ends.
+	function seasonPlace(i: number) {
+		const day = i + 1;
+		const v =
+			shareOn(data.seasons[newest?.year ?? ''] ?? [], day) ??
+			shareOn(data.seasons[lead?.year ?? ''] ?? [], day) ??
+			0;
+		const q = (day / 365.25) * 2 * Math.PI;
+		return { x: (radius(v) * Math.sin(q) + 164) / 328, y: (160 - radius(v) * Math.cos(q)) / 320 };
+	}
+	const seasonFind = (x: number, y: number) => {
+		const turn = Math.atan2(x * 328 - 164, 160 - y * 320) / (2 * Math.PI);
+		return Math.min(364, Math.floor((turn < 0 ? turn + 1 : turn) * 365));
+	};
+
 	const caption = $derived(
 		view === 'strength'
 			? words.captions.strength(longDay(data.shown))
@@ -171,29 +242,45 @@
 					</ul>
 				</div>
 			{:else if view === 'seasons'}
-				<svg viewBox="-164 -160 328 320" role="img" aria-label={caption}>
-					{#each [10, 30, 50] as v (v)}
-						<circle class="guide" r={radius(v)} />
-						<text class="tk" x="3" y={-radius(v) - 3}>{v}%</text>
-					{/each}
-					{#each quarters as one (one.name)}
-						<text class="tk mid" x={one.x} y={one.y}>{one.name}</text>
-					{/each}
-					{#each older as ring, k (ring.year)}
-						<path
-							class="ring"
-							d={path(ring.points)}
-							style:opacity={0.35 + (0.6 * k) / rings.length}
-						/>
-					{/each}
-					{#if newest && lead}
-						{#if lead !== newest}<path class="now" d={path(lead.points)} />{/if}
-						<path class="now" d={path(newest.points)} />
-						<circle class="dot" cx={newest.points.at(-1)![0]} cy={newest.points.at(-1)![1]} r="5" />
-					{/if}
-					<text class="big small" y="4">{share}</text>
-					<text class="tk mid" y="19">{words.now}</text>
-				</svg>
+				<Reader
+					label={words.read.seasons}
+					count={365}
+					page={30}
+					dot
+					follow
+					place={seasonPlace}
+					find={seasonFind}
+					say={seasonSaid}
+				>
+					<svg viewBox="-164 -160 328 320" role="img" aria-label={caption}>
+						{#each [10, 30, 50] as v (v)}
+							<circle class="guide" r={radius(v)} />
+							<text class="tk" x="3" y={-radius(v) - 3}>{v}%</text>
+						{/each}
+						{#each quarters as one (one.name)}
+							<text class="tk mid" x={one.x} y={one.y}>{one.name}</text>
+						{/each}
+						{#each older as ring, k (ring.year)}
+							<path
+								class="ring"
+								d={path(ring.points)}
+								style:opacity={0.35 + (0.6 * k) / rings.length}
+							/>
+						{/each}
+						{#if newest && lead}
+							{#if lead !== newest}<path class="now" d={path(lead.points)} />{/if}
+							<path class="now" d={path(newest.points)} />
+							<circle
+								class="dot"
+								cx={newest.points.at(-1)![0]}
+								cy={newest.points.at(-1)![1]}
+								r="5"
+							/>
+						{/if}
+						<text class="big small" y="4">{share}</text>
+						<text class="tk mid" y="19">{words.now}</text>
+					</svg>
+				</Reader>
 			{:else if view === 'latitude'}
 				<svg viewBox="0 0 326 236" role="img" aria-label={caption}>
 					{#each [60, 30, 0, -30, -60] as lat (lat)}
@@ -232,70 +319,93 @@
 					{/each}
 				</svg>
 			{:else}
-				<svg viewBox="0 0 326 236" role="img" aria-label={caption}>
-					{#each [0, 2, 4, 6] as v (v)}
-						<path class={v ? 'grid' : 'zero'} d="M40 {ny(v)}H322" />
-						<text class="tk" x="0" y={ny(v) + 4}>{v ? `+${v} °C` : '0 °C'}</text>
-						{#if !v}<text class="tk end" x="322" y={ny(0) + 31}>{words.baseline}</text>{/if}
-					{/each}
-					<defs>
-						<linearGradient id="pf-nino-area" x2="0" y2="1">
-							<stop stop-color="#f2b84b" stop-opacity=".45" />
-							<stop offset="1" stop-color="#f2b84b" stop-opacity="0" />
-						</linearGradient>
-					</defs>
-					<path class="before" d={path(before.points)} />
-					<path
-						fill="url(#pf-nino-area)"
-						d="{path(current.points)}L{current.points.at(-1)![0]} {ny(0)}L40 {ny(0)}Z"
-					/>
-					<path class="now" d={path(current.points)} />
-					<circle class="dot" cx={current.points.at(-1)![0]} cy={current.points.at(-1)![1]} r="4" />
-					<text class="ca cool" x="232" y={ny(3.5)}>{before.first}–{before.first + 1}</text>
-					<text class="ca warm mid" x={currentName.length > 4 ? 90 : 110} y={ny(5.4)}
-						>{currentName}</text
-					>
-					{#each [0, 181, 365, 546] as d, i (d)}
-						<text class="tk" x={40 + (d / 730) * 278} y="230">{month(i % 2 ? 6 : 0)}</text>
-					{/each}
-				</svg>
+				<Reader
+					label={words.read.nino}
+					count={730}
+					page={30}
+					place={(i) => ({ x: (40 + (i / 730) * 278) / 326 })}
+					find={(f) => Math.round(Math.min(729, Math.max(0, ((f * 326 - 40) / 278) * 730)))}
+					say={ninoSaid}
+				>
+					<svg viewBox="0 0 326 236" role="img" aria-label={caption}>
+						{#each [0, 2, 4, 6] as v (v)}
+							<path class={v ? 'grid' : 'zero'} d="M40 {ny(v)}H322" />
+							<text class="tk" x="0" y={ny(v) + 4}>{v ? `+${v} °C` : '0 °C'}</text>
+							{#if !v}<text class="tk end" x="322" y={ny(0) + 31}>{words.baseline}</text>{/if}
+						{/each}
+						<defs>
+							<linearGradient id="pf-nino-area" x2="0" y2="1">
+								<stop stop-color="#f2b84b" stop-opacity=".45" />
+								<stop offset="1" stop-color="#f2b84b" stop-opacity="0" />
+							</linearGradient>
+						</defs>
+						<path class="before" d={path(before.points)} />
+						<path
+							fill="url(#pf-nino-area)"
+							d="{path(current.points)}L{current.points.at(-1)![0]} {ny(0)}L40 {ny(0)}Z"
+						/>
+						<path class="now" d={path(current.points)} />
+						<circle
+							class="dot"
+							cx={current.points.at(-1)![0]}
+							cy={current.points.at(-1)![1]}
+							r="4"
+						/>
+						<text class="ca cool" x="232" y={ny(3.5)}>{before.first}–{before.first + 1}</text>
+						<text class="ca warm mid" x={currentName.length > 4 ? 90 : 110} y={ny(5.4)}
+							>{currentName}</text
+						>
+						{#each [0, 181, 365, 546] as d, i (d)}
+							<text class="tk" x={40 + (d / 730) * 278} y="230">{month(i % 2 ? 6 : 0)}</text>
+						{/each}
+					</svg>
+				</Reader>
 			{/if}
 		</div>
 		<p class="caption">{caption}</p>
 	</div>
 	<p class="flow">{words.yearly}</p>
-	<svg
-		viewBox="0 0 326 108"
-		role="img"
-		aria-label={words.yearlyAlt(
-			firstYear[0],
-			percent(firstYear[1]),
-			lastYear[0],
-			percent(lastYear[1]),
-			running
-		)}
+	<Reader
+		label={words.read.yearly}
+		count={data.yearly.length}
+		place={(i) => ({ x: yx(i) / 326 })}
+		find={(f) =>
+			Math.round(Math.min(1, Math.max(0, (f * 326 - 2) / 316)) * (data.yearly.length - 1))}
+		say={(i) => [words.read.share(data.yearly[i][0], data.yearly[i][1].toFixed(1))]}
 	>
-		<defs>
-			<linearGradient id="pf-yearly-area" x2="1">
-				<stop stop-color="#5f8ea3" stop-opacity=".25" />
-				<stop offset="1" stop-color="#f2b84b" stop-opacity=".55" />
-			</linearGradient>
-			<linearGradient id="pf-yearly-line" gradientUnits="userSpaceOnUse" x1="2" x2="318">
-				<stop stop-color="#7fb0c6" />
-				<stop offset=".7" stop-color="#a9c0b0" />
-				<stop offset="1" stop-color="#f2b84b" />
-			</linearGradient>
-		</defs>
-		<path fill="url(#pf-yearly-area)" d="{path(yearly)}L318 88H2Z" />
-		<path fill="none" stroke="url(#pf-yearly-line)" stroke-width="2.2" d={path(yearly)} />
-		<circle class="dot" cx="318" cy={yy(lastYear[1])} r="4" />
-		<text class="ca end" x="310" y="12"
-			>{words.yearShare(lastYear[0], percent(lastYear[1]), running)}</text
+		<svg
+			viewBox="0 0 326 108"
+			role="img"
+			aria-label={words.yearlyAlt(
+				firstYear[0],
+				percent(firstYear[1]),
+				lastYear[0],
+				percent(lastYear[1]),
+				running
+			)}
 		>
-		<text class="ca" x="2" y={yy(firstYear[1]) - 12}>{percent(firstYear[1])}</text>
-		<text class="tk" x="2" y="104">{firstYear[0]}</text>
-		<text class="tk end" x="320" y="104">{lastYear[0]}</text>
-	</svg>
+			<defs>
+				<linearGradient id="pf-yearly-area" x2="1">
+					<stop stop-color="#5f8ea3" stop-opacity=".25" />
+					<stop offset="1" stop-color="#f2b84b" stop-opacity=".55" />
+				</linearGradient>
+				<linearGradient id="pf-yearly-line" gradientUnits="userSpaceOnUse" x1="2" x2="318">
+					<stop stop-color="#7fb0c6" />
+					<stop offset=".7" stop-color="#a9c0b0" />
+					<stop offset="1" stop-color="#f2b84b" />
+				</linearGradient>
+			</defs>
+			<path fill="url(#pf-yearly-area)" d="{path(yearly)}L318 88H2Z" />
+			<path fill="none" stroke="url(#pf-yearly-line)" stroke-width="2.2" d={path(yearly)} />
+			<circle class="dot" cx="318" cy={yy(lastYear[1])} r="4" />
+			<text class="ca end" x="310" y="12"
+				>{words.yearShare(lastYear[0], percent(lastYear[1]), running)}</text
+			>
+			<text class="ca" x="2" y={yy(firstYear[1]) - 12}>{percent(firstYear[1])}</text>
+			<text class="tk" x="2" y="104">{firstYear[0]}</text>
+			<text class="tk end" x="320" y="104">{lastYear[0]}</text>
+		</svg>
+	</Reader>
 </div>
 
 <style>

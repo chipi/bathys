@@ -39,10 +39,11 @@
 
 	// Back from a reef's page: the whole list as it was left, and the same place in it.
 	let all = $state(false);
+	let opened = $state<string | null>(null);
 	const kept = keptPlace(
 		'pulse-reefs',
-		() => all,
-		(open) => (all = open)
+		() => ({ all, opened }),
+		(was) => ({ all, opened } = was)
 	);
 	$effect(() => void kept.arrive(!!bundle));
 
@@ -71,10 +72,11 @@
 				{#if now > 0 && late(bundle.shown, now)}<b>{words.source.late(longDay(bundle.shown))}</b
 					>{/if}
 				{words.source.observed}
+				{words.read.hint}
 			</p>
 			<ReefThreads data={bundle} />
 			<ReefStripes data={bundle} />
-			<ReefList data={bundle} {evidence} pages={data?.pages ?? []} bind:all />
+			<ReefList data={bundle} {evidence} pages={data?.pages ?? []} bind:all bind:opened />
 		{/if}
 	</div>
 </main>
