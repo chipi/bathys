@@ -24,7 +24,7 @@ from typing import Callable, Sequence
 import numpy as np
 from scipy import ndimage
 
-from . import cells, climatology, dayfile, interactive_build as built
+from . import cells, climatology, dayfile, interactive_build as built, named_areas
 from .basins import region_name
 
 ID = "pulse"
@@ -50,7 +50,7 @@ OCEANS = ("pacific", "atlantic", "indian", "mediterranean", "caribbean")
 
 LAT, LON = built.LAT, built.LON
 WEIGHT = np.cos(np.radians(LAT))[:, None]
-BAND = np.abs(LAT)[:, None] < 60
+BAND = named_areas.BAND.rows(LAT)[:, None]
 
 Read = Callable[[built.Input, str], np.ndarray]
 
@@ -90,11 +90,7 @@ def read_day(item: built.Input, variable: str) -> np.ndarray:
 
 
 def areas(sea: np.ndarray) -> dict[str, np.ndarray]:
-    out = built.areas(sea, ("peru", "med", "ocean"))
-    lat, lon = LAT[:, None], LON[None, :]
-    out["nino34"] = (lat > -5) & (lat < 5) & (lon > 190) & (lon < 240)
-    out["carib"] = (lat > 9) & (lat < 22) & (lon > 272) & (lon < 300)
-    return out
+    return built.areas(sea, ("peru", "med", "ocean", "nino34", "carib"))
 
 
 def ocean_of(sea: np.ndarray) -> np.ndarray:
@@ -190,11 +186,11 @@ def year_sst(held: dict[date, built.Input], year: int, read: Read = read_day) ->
 def pacific(
     by_day: dict[date, built.Input], days: Sequence[date], thr: cells.Thresholds, read: Read
 ) -> dict:
-    """The Equator, 2 S to 2 N, from 120 E to the American coast, a column a degree and a row for
-    each of ``days``: tenths of a degree from the 1982 to 2011 mean of the day, lightly smoothed,
-    null over land."""
-    rows = np.abs(LAT) < 2
-    cols = (LON > 120) & (LON < 282)
+    """The Pacific along the Equator, from 120 E to the American coast, a column a degree and a row
+    for each of ``days``: tenths of a degree from the 1982 to 2011 mean of the day, lightly
+    smoothed, null over land."""
+    box = named_areas.EQUATOR_PACIFIC
+    rows, cols = box.rows(LAT), box.cols(LON)
     taken = []
     for day in days:
         part = (read(by_day[day], "sst") - thr.day(day)[0])[np.ix_(rows, cols)]
@@ -218,8 +214,8 @@ def pacific(
             cut = slice(c * 4, c * 4 + 4)
             values.append(None if land[cut].sum() > 2 else int(round(float(row[cut].mean()) * 10)))
     return {
-        "west": 120,
-        "east": 282,
+        "west": box.west,
+        "east": box.east,
         "columns": wide,
         "days": [d.isoformat() for d in days],
         "values": values,

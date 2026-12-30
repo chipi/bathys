@@ -8,32 +8,14 @@ and no dataset or file of outlines is behind them.
 
 from __future__ import annotations
 
+from . import named_areas
+
 TROPIC = 23.5
 POLAR = 66.5
 SOUTHERN = -60.0
 
-# (name, south, north, west, east), the first that holds the point wins.
-SEAS = (
-    ("Black Sea", 41, 47, 27, 42),
-    ("Mediterranean Sea", 30, 46, -5.5, 36),
-    ("Baltic Sea", 53, 66.5, 10, 30),
-    ("North Sea", 51, 61, -4, 10),
-    ("Red Sea", 12.5, 30, 32, 43.5),
-    ("Persian Gulf", 23.5, 30.5, 47.5, 56.5),
-    ("Arabian Sea", 8, 26, 45, 77),
-    ("Bay of Bengal", 5, 23, 80, 95),
-    ("Gulf of Mexico", 18, 31, -98, -81),
-    ("Caribbean Sea", 9, 22, -88, -60),
-    ("Sea of Japan", 35, 48, 128, 142),
-    ("Sea of Okhotsk", 44, 62, 142, 156),
-    ("East China Sea", 23.5, 34, 118, 128),
-    ("South China Sea", 2, 23.5, 105, 121),
-    ("Philippine Sea", 5, 34, 122, 142),
-    ("Coral Sea", -30, -10, 145, 165),
-    ("Tasman Sea", -47, -30, 148, 173),
-    ("Bering Sea", 52, 66.5, 163, 180),
-    ("Bering Sea", 54, 66.5, -180, -158),
-)
+#: Listed with the other areas; the first that holds the point wins.
+SEAS = named_areas.NAMING_SEAS
 
 
 def _americas(lat: float) -> float:

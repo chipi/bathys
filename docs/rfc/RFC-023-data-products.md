@@ -1,6 +1,6 @@
 # RFC-023 — Data products
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/route-table ·
 > TA §constraints/every-number-has-evidence · TA §constraints/idempotent-jobs · TA §constraints/rights-never-inferred  
 > **Related** · PRD-009, PRD-002, PRD-007, RFC-001, RFC-002, RFC-014, RFC-022, ADR-014  
@@ -226,6 +226,16 @@ Each lands alone. Steps 1 to 9 need nothing from the platform and run by hand, a
 Reef heat shows Coral Reef Watch's own measure for our reefs. Its method and the choice of reef pixels are checked
 against the literature first; neither is checked yet. Its own steps need no platform release either.
 
+#### Step 1, built
+
+Every area a number is worked out over is defined in `named_areas.py`, and the builders of the figures, of Pulse, of
+the global band, of the coastal figures and of the share read it from there. No number changes. Two places still hold
+two things under one name, both outside this step:
+
+- the box that names a heatwave area "Mediterranean Sea" and parts it off among Pulse's five oceans is not the
+  Mediterranean whose temperature Pulse and the year chart draw;
+- the science article's words do not yet name the coast of central Peru as a measure of its own (step 5).
+
 These need the platform's next release. It has no date; the platform names its tag.
 
 | Step | What lands |
@@ -309,6 +319,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.4 · 2026-12-30 · Step 1 built: one file of named areas.
 - v0.3 · 2026-12-30 · Decided: the comparison record is kept, and the server keeps the raw files from 2016.
 - v0.2 · 2026-12-30 · Decided: no downloads; the box off Peru; histories from 2020, with earlier years in a comparison
   record (new section and step 2a); Coral Reef Watch's measure for reef heat. New: what the server holds.

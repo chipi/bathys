@@ -34,7 +34,7 @@ from scipy import ndimage
 from sqlalchemy import select
 from sqlalchemy.engine import Connection
 
-from . import climatology, dayfile, oisst, runs
+from . import climatology, dayfile, named_areas, oisst, runs
 from .tables import ocean_evidence
 
 JOB = "oisst.interactive"
@@ -99,28 +99,19 @@ class ClaimFailed(ValueError):
 def areas(sea: np.ndarray, names: Sequence[str]) -> dict[str, np.ndarray]:
     """The cells of each named area on the grid of the files; ``sea`` is true where a day file
     holds a value."""
-    lat = LAT[:, None]
-    lon = LON[None, :]
-    signed = (lon + 180) % 360 - 180
     out = {}
     for name in names:
-        if name == "ocean":
-            out[name] = np.broadcast_to(np.abs(lat) <= 60, sea.shape)
-        elif name == "coral":
-            out[name] = (lat >= -24) & (lat <= -10) & (lon >= 142) & (lon <= 154)
-        elif name == "peru":
-            out[name] = (lat >= -15) & (lat <= -5) & (lon >= 278) & (lon <= 284)
-        elif name == "med":
-            keep = sea & (lat > 30) & (lat < 46) & (signed > -5.6) & (signed < 37)
-            # The Bay of Biscay, then the Sea of Marmara and the Black Sea, are no part of it.
-            keep &= ~((signed < 0) & (lat > 40))
-            keep &= ~((signed > 26.7) & (lat > 40))
+        area = named_areas.area(name)
+        if isinstance(area, named_areas.Basin):
+            keep = sea & area.bounds.cells(LAT, LON)
+            for box in area.without:
+                keep &= ~box.cells(LAT, LON)
             # The files begin at Greenwich, which the sea crosses: turned half round to be joined.
             labels, found = ndimage.label(np.roll(keep, 720, axis=1), structure=np.ones((3, 3)))
             largest = np.bincount(labels.ravel())[1:].argmax() + 1 if found else -1
             out[name] = np.roll(labels == largest, -720, axis=1)
         else:
-            raise ValueError(f"no area {name}")
+            out[name] = np.broadcast_to(area.cells(LAT, LON), sea.shape)
     return out
 
 
