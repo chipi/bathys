@@ -106,6 +106,24 @@ const LISTS: Record<string, { list: () => Promise<string>; pieces: () => string[
 			pieces: () => ids('model').map((id) => `/atlas/asset/${id}/model`)
 		}
 	}),
+	// A visit is reached from the panel of its mission; a body of content may hold none.
+	...(ids('site').length > 0 && {
+		site: {
+			list: async () => {
+				const panels = all<{ id: string; mission: string }>('site').map(async ({ mission }) => {
+					const params = { kind: 'mission', id: mission };
+					return drawn(
+						'./atlas/[kind]/[id]/+page.svelte',
+						await load('./atlas/[kind]/[id]/+page.server.ts', params),
+						params
+					);
+				});
+				return (await Promise.all(panels)).join('');
+			},
+			pieces: () =>
+				all<{ id: string; mission: string }>('site').map((s) => `/atlas/mission/${s.mission}/visit`)
+		}
+	}),
 	// A figure is listed on the landing of Science; a body of content may hold none.
 	...(ids('interactive').length > 0 && {
 		interactive: {
