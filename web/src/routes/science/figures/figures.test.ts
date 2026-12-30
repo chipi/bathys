@@ -1,7 +1,7 @@
 // A figure's page as it is built, which is what a reader without scripts has, and what a release does
 // with a figure no reviewer read.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { dated } from '#lib/components/interactive/years.ts';
+import { dated, sentence, type Said } from '#lib/components/interactive/years.ts';
 import { all, CONTENT } from '../../../../tests/body';
 import { edit, fixtureContent, removeCopies } from '../../../../tests/fixtures/content-copy';
 
@@ -89,7 +89,8 @@ describe.skipIf(!figures.length)(`a figure's page on ${CONTENT}`, () => {
 			const said = plain(html);
 			for (const sea of figure.seas!) {
 				expect(said).toContain(sea.heading);
-				for (const one of sea.says) expect(said).toContain(dated(one.text, figure.to!));
+				for (const one of sea.says)
+					expect(said).toContain(sentence(one as unknown as Said, undefined, figure.to!));
 			}
 		}
 	});

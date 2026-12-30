@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { pulseBundle, pulseGrid } from "../../web/tests/fixtures/pulse-bundle.mjs";
+import { sentence } from "../../web/src/lib/components/interactive/years.ts";
 import { contentDir } from "../../web/scripts/roots.mjs";
 
 const all = (folder) =>
@@ -516,14 +517,8 @@ function madeUp() {
 
 for (const figure of charts) {
   // A sentence as the page shows it before the values are in, and after them in this test.
-  const said = (one, to) =>
-    one.text.replace(
-      "{to}",
-      new Intl.DateTimeFormat("en-GB", {
-        dateStyle: "long",
-        timeZone: "UTC",
-      }).format(new Date(to)),
-    );
+  // The made-up values name nothing, so a sentence says what the content states.
+  const said = (one, to) => sentence(one, undefined, to);
   const route = `**/api/app/ocean/interactive/${figure.id}`;
   const open = async (page) => {
     await page.route(route, (request) => request.fulfill({ json: madeUp() }));
