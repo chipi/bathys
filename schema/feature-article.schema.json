@@ -7,6 +7,7 @@
   "properties": {
     "kicker": { "$ref": "bathys:common#/$defs/text" },
     "title": { "$ref": "bathys:common#/$defs/text" },
+    "animal": { "description": "The one animal the article follows, as a reader calls it.", "$ref": "bathys:common#/$defs/text" },
     "dek": { "$ref": "bathys:common#/$defs/text" },
     "hero": { "$ref": "bathys:common#/$defs/slug" },
     "body": {

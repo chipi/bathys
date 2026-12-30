@@ -21,7 +21,13 @@ import { science } from '#lib/strings/science.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
 import { model as modelWords } from '#lib/strings/model.ts';
 import { content, type Entry, type EntryKind, type Source } from './content';
-import { featureArticles, firstLesson, scienceSections, type ScienceArticle } from './editorial';
+import {
+	featureArticles,
+	firstLesson,
+	ordering,
+	scienceSections,
+	type ScienceArticle
+} from './editorial';
 import { newestCards } from '../../routes/atlas/articles/cards.server';
 import { told } from '../../routes/stories/views.server';
 import { files, inOneRead, single } from './files';
@@ -235,6 +241,12 @@ function atlasUses(u: Uses) {
 const features = () => featureArticles().filter((a) => !release || a.reviewed);
 
 function featureUses(u: Uses) {
+	// The Atlas index shows the reads and the category pictures that order.json chooses.
+	const chosen = ordering()?.atlas;
+	const front = new Set(chosen && [chosen.lead, ...chosen.follow, ...chosen.dives]);
+	for (const id of Object.values(chosen?.pictures ?? {})) {
+		u.use(id, page(PAGE_NAMES.atlas, '/atlas'));
+	}
 	const articles = features();
 	const places = content().kinds.get('place');
 	const list = page(atlas.articles.title, '/atlas/articles');
@@ -262,8 +274,8 @@ function featureUses(u: Uses) {
 			u.use(`plate-${place.route}`, on, 'graphics');
 			u.use(`map-${place.route}`, on);
 		}
-		if (place && (place.kind === 'migration' || place.kind === 'range')) {
-			u.use(frameId(u, 'place', place), page(PAGE_NAMES.atlas, '/atlas'));
+		if (front.has(article.id)) {
+			u.use(article.hero, page(PAGE_NAMES.atlas, '/atlas'));
 		}
 		for (const other of articles) {
 			if (other.id !== article.id) u.use(other.hero, on);

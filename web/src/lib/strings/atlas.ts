@@ -3,7 +3,25 @@ export const atlas = {
 	title: 'Atlas · Bathys',
 	line: 'Every place, species, ship or machine, expedition and organization in Bathys.',
 	kindsLabel: 'Kinds',
-	journeys: 'Journeys',
+	front: {
+		longRead: 'Long read',
+		longReads: 'Long reads',
+		follow: 'Follow an animal',
+		followLine: 'Where one animal travels or gathers, and what is known about why.',
+		allAnimals: (n: number) =>
+			`All ${['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n - 1] ?? n}`,
+		dives: 'Dives and wrecks',
+		divesLine: 'One descent or one wreck, told from its sources.',
+		allReads: 'All long reads',
+		lines: {
+			place: 'Reefs, wrecks, vents and trenches',
+			species: 'The animals you meet in our stories',
+			asset: 'What carries people and instruments down',
+			mission: 'Who went, when, and what they found',
+			organization: 'The people behind the work',
+			articles: 'One place, animal or dive, told in full'
+		}
+	},
 	articles: {
 		title: 'Every feature article',
 		line: 'The long reads of the Atlas, each about one place: its wrecks, reefs, vent fields and the routes animals travel.',

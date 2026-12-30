@@ -8,6 +8,30 @@
   "properties": {
     "sections": { "type": "array", "items": {"$ref": "bathys:common#/$defs/slug"}, "uniqueItems": true },
     "lead_story": { "$ref": "bathys:common#/$defs/slug" },
+    "atlas": {
+      "description": "What the Atlas index opens with: one long read, the long reads of its two rows and the picture of each category.",
+      "type": "object",
+      "required": ["lead", "line", "follow", "dives", "pictures"],
+      "additionalProperties": false,
+      "properties": {
+        "lead": { "$ref": "bathys:common#/$defs/slug" },
+        "line": { "$ref": "bathys:common#/$defs/text" },
+        "follow": { "type": "array", "items": {"$ref": "bathys:common#/$defs/slug"}, "uniqueItems": true, "maxItems": 4 },
+        "dives": { "type": "array", "items": {"$ref": "bathys:common#/$defs/slug"}, "uniqueItems": true, "maxItems": 3 },
+        "pictures": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "place": { "$ref": "bathys:common#/$defs/slug" },
+            "species": { "$ref": "bathys:common#/$defs/slug" },
+            "asset": { "$ref": "bathys:common#/$defs/slug" },
+            "mission": { "$ref": "bathys:common#/$defs/slug" },
+            "organization": { "$ref": "bathys:common#/$defs/slug" },
+            "articles": { "$ref": "bathys:common#/$defs/slug" }
+          }
+        }
+      }
+    },
     "collections": {
       "type": "array",
       "items": {

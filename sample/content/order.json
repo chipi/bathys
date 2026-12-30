@@ -6,6 +6,20 @@
 		"test-sound"
 	],
 	"lead_story": "test-story",
+	"atlas": {
+		"lead": "test-range",
+		"line": "Nothing here happened.",
+		"follow": ["test-migration", "test-range"],
+		"dives": ["test-reef", "test-bay"],
+		"pictures": {
+			"place": "reef-photo",
+			"species": "sample-diver-photo",
+			"asset": "test-ship",
+			"mission": "test-expedition-photo",
+			"organization": "test-agency-photo",
+			"articles": "reef-photo"
+		}
+	},
 	"collections": [
 		{
 			"id": "the-deep",

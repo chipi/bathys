@@ -130,11 +130,20 @@ export interface FeatureArticle extends Piece {
 	title: string;
 	dek: string;
 	hero?: string;
+	// The one animal the article follows, where it follows one.
+	animal?: string;
 	body: Block[];
 	relations: Relation[];
 }
 
 export interface Ordering {
+	atlas?: {
+		lead: string;
+		line: string;
+		follow: string[];
+		dives: string[];
+		pictures: Partial<Record<string, string>>;
+	};
 	sections: string[];
 	lead_story: string;
 	collections: { id: string; title: string; line: string; stories: string[] }[];
