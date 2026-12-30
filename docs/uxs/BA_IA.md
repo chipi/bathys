@@ -291,6 +291,8 @@ design flavours and is not part of the product.
 | The sources of a craft model | `/atlas/asset/{id}/model/sources`, with `#src-{source}` for one | not in the mock-up | Built; linked from the Model view; holds the counts of parts and the finishes too |
 | The craft side by side | `/atlas/models` | not in the mock-up | Built; every craft with a model at one scale, reached from the research assets and each model page (UXS-016) |
 | A craft's dive | `/atlas/asset/{id}/model/dive` | not in the mock-up | Built; only for a model with a scene; from the Model view, the Model tab and the mission |
+| A visit to a site | `/atlas/mission/{id}/visit` | not in the mock-up | Built; only for a mission with a site (RFC-024); from the panels of the mission, its place and the assets that stand in it |
+| A site's data | `/site/{id}.json` | not in the mock-up | Built; fetched by the visit alone |
 | A craft model's data | `/model/{id}.json` | not in the mock-up | Built; fetched by the Model view alone |
 | Every feature article | `/atlas/articles` | not in the mock-up | Built. No Atlas kind is `articles` |
 | Science | `/science`, with `#` for a zone | `science.html#sunlit` | `/science` locked; fragments as built |
@@ -577,6 +579,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.45 · 2026-12-30 · A visit to a site, a place walked round: §url-structure.
 - v0.44 · 2026-12-30 · Pulse shows two views, Heat and Ice: §surfaces/pulse, §url-structure, §surface-map (UXS-018).
 - v0.43 · 2026-12-30 · Data products proposed under `/data` (PRD-009): §surfaces/data, §url-structure, §surface-map.
 - v0.42 · 2026-12-30 · The front of Stories: §surfaces/stories; the collection shown as The sea is changing.
