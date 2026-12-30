@@ -19,15 +19,15 @@ source. No word of it is cut. The whole credit stands on the story and on Credit
 
 {#if said}
 	<p class="credit">
+		{said}
 		{#if picture.credit?.href}
 			<a
 				href={picture.credit.href}
+				aria-label={picture.credit.from}
 				title={picture.credit.from}
 				target="_blank"
-				rel="noopener noreferrer external">{said} ↗</a
+				rel="noopener noreferrer external">↗</a
 			>
-		{:else}
-			{said}
 		{/if}
 	</p>
 {/if}
@@ -38,23 +38,19 @@ source. No word of it is cut. The whole credit stands on the story and on Credit
 		font: 0.75rem/1.35 var(--text-font);
 		color: var(--muted);
 	}
-	/* Above the link that covers the whole card. */
+	/* The arrow is the link: its pressable ground is 44px square and takes no room in the line. Above
+	   the link that covers the whole card. */
 	a {
 		position: relative;
 		z-index: 1;
+		display: inline-block;
+		padding: 13px 17px;
+		margin: -13px -17px;
 		color: inherit;
 		text-decoration: none;
 	}
 	a:hover,
 	a:focus-visible {
 		color: var(--link);
-		text-decoration: underline;
-	}
-	@media (max-width: 959px) {
-		a {
-			display: inline-flex;
-			align-items: center;
-			min-height: 44px;
-		}
 	}
 </style>
