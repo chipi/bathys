@@ -57,6 +57,8 @@ export const model = {
 		notDrawn: 'Not drawn',
 		reading: 'Our reading of the photographs.',
 		mount: 'Placed; mount not documented.',
+		readingBuilding: 'Our reading of the plan, the pictures and the accounts.',
+		doesReadingBuilding: 'What it does: our reading of the plan, the pictures and the accounts.',
 		accuracyHeading: 'Sources and accuracy',
 		does: 'What it does:',
 		doesReading: 'What it does: our reading of the photographs.',
@@ -169,7 +171,10 @@ export const model = {
 		blueprint: 'Blueprint',
 		how: 'How it works',
 		dive: 'The dive',
-		size: 'Size'
+		size: 'Size',
+		// A building of a site has these two beside them: itself, and the place it stood.
+		building: 'The building',
+		sea: 'In the village'
 	},
 	principal: 'The main parts',
 	finishes: 'Colours and finishes',

@@ -41,7 +41,9 @@
 	<button type="button" class="mv-close" aria-label={card.close} onclick={onclose}>×</button>
 	<h2>{part.name}</h2>
 	<p>{part.does}</p>
-	{#if part.reading}<p class="mv-basis">{card.reading}</p>{/if}
+	{#if part.reading}<p class="mv-basis">
+			{part.building ? card.readingBuilding : card.reading}
+		</p>{/if}
 	{#if part.mount}<p class="mv-basis">{card.mount}</p>{/if}
 	<dl>
 		<dt>{card.confidence}</dt>
@@ -59,7 +61,7 @@
 		{#if part.doesSources}
 			<p>{card.does} {@render cited(part.doesSources)}</p>
 		{:else}
-			<p>{card.doesReading}</p>
+			<p>{part.building ? card.doesReadingBuilding : card.doesReading}</p>
 		{/if}
 		{#if part.sizeSources}
 			<p>{card.sizeAndPlace} {@render cited(part.sizeSources)}</p>

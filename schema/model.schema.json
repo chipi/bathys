@@ -34,7 +34,7 @@
     "of": { "enum": ["building"] },
     "holds": {
       "type": "object",
-      "required": ["model", "position", "turn"],
+      "required": ["model", "position", "turn", "leave"],
       "additionalProperties": false,
       "properties": {
         "model": { "$ref": "bathys:common#/$defs/slug" },

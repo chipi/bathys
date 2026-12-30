@@ -6,7 +6,12 @@ import { createMaterials } from './materials.ts';
 
 // Another craft as its own model has it, standing in a scene: its pieces gathered by surface. Nothing of the
 // model is changed, and none of its pieces can be chosen.
-export function heldCraft(model: SceneData, leave: string[], renderer: THREE.WebGLRenderer, small: boolean) {
+export function heldCraft(
+	model: SceneData,
+	leave: string[],
+	renderer: THREE.WebGLRenderer,
+	small: boolean
+) {
 	const materials = createMaterials(model);
 	const craft = buildCraft(model, materials, renderer, small);
 	craft.mounts(null);

@@ -1,4 +1,4 @@
-// The craft that have a model, each as an outline to one scale, for the page that stands them side
+// The craft that have a model (a site's buildings are no craft), each as an outline to one scale, for the page that stands them side
 // by side. A craft appears when its model file exists.
 import { modelAddress } from '#lib/address.ts';
 import { silhouette } from '#lib/model/silhouette.ts';
@@ -83,6 +83,7 @@ function craft(model: ModelFile): LineCraft[] {
 /** Largest first, by the longer side. */
 export function lineUp(): LineCraft[] {
 	return publishedModels()
+		.filter((model) => model.of !== 'building')
 		.flatMap(craft)
 		.sort((a, b) => Math.max(b.width, b.height) - Math.max(a.width, a.height));
 }

@@ -88,7 +88,15 @@ export function sweep({ section, from, to, closed, caps, round_end, dome }: Swee
 	return faceted(points, index);
 }
 
-export function prism({ outline, from, to }: { outline: [number, number][]; from: number; to: number }) {
+export function prism({
+	outline,
+	from,
+	to
+}: {
+	outline: [number, number][];
+	from: number;
+	to: number;
+}) {
 	const n = outline.length;
 	const points: V[] = [from, to].flatMap((y) => outline.map(([x, z]): V => [x, y, z]));
 	const index: number[][] = [];

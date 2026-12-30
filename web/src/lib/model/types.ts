@@ -287,7 +287,8 @@ export interface Holds {
 	model: string;
 	position: Point;
 	turn: number;
-	leave?: string[];
+	// The parts of it that are not drawn here.
+	leave: string[];
 }
 
 /** One flat shape of the Size view, in metres with y upward. */
@@ -567,7 +568,10 @@ export interface SceneData {
 	holds?: Omit<Holds, 'model'> & { href: string };
 }
 
-export interface ModelFile extends Omit<SceneData, 'apart' | 'how' | 'blueprint' | 'scene' | 'holds'> {
+export interface ModelFile extends Omit<
+	SceneData,
+	'apart' | 'how' | 'blueprint' | 'scene' | 'holds'
+> {
 	blueprint?: BlueprintPlan;
 	how?: HowPlan;
 	explain?: ExplainPlan;
@@ -613,6 +617,8 @@ export interface PartView {
 	size: string;
 	does: string;
 	reading: boolean;
+	// A part of a building, whose reading rests on more than photographs.
+	building?: boolean;
 	mount: boolean;
 	material?: string;
 	partOf?: string;

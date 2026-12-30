@@ -25,6 +25,7 @@ import type {
 import { files } from './files';
 import { picture } from './media';
 import { release } from './release';
+import { visitOf } from './sites';
 
 /** A release has no page, tab, data file or credit for a model with no recorded review. */
 export function publishedModels(): ModelFile[] {
@@ -201,7 +202,10 @@ export const apartModels = () => publishedModels().filter((found) => found.apart
 /** The models with a drawing of how big they are. */
 export const sizeModels = () => publishedModels().filter((found) => found.size);
 
-export type ViewName = 'craft' | 'apart' | 'blueprint' | 'how' | 'dive' | 'size';
+export type ViewName = 'craft' | 'apart' | 'blueprint' | 'how' | 'dive' | 'size' | 'sea';
+
+const labelOf = (found: ModelFile, name: ViewName) =>
+	words.views[name === 'craft' && found.of === 'building' ? 'building' : name];
 
 /** The line of views under a model's title: none where the craft is all there is. */
 export function viewLinks(found: ModelFile, open: ViewName) {
@@ -214,10 +218,11 @@ export function viewLinks(found: ModelFile, open: ViewName) {
 			'dive',
 			divingModels().some(({ model }) => model.id === found.id) && modelDiveAddress(found.id)
 		],
-		['size', !!found.size && modelSizeAddress(found.id)]
+		['size', !!found.size && modelSizeAddress(found.id)],
+		['sea', (found.of === 'building' && visitOf('asset', found.id)) || false]
 	];
 	const links = views.flatMap(([name, href]) =>
-		href ? [{ label: words.views[name], href, open: name === open }] : []
+		href ? [{ label: labelOf(found, name), href, open: name === open }] : []
 	);
 	return links.length > 1 ? links : [];
 }
@@ -343,6 +348,7 @@ function partViews(model: ModelFile): { system: string; view: PartView }[] {
 			size: sizeWords(part),
 			does: part.does,
 			reading: part.does_basis === 'reading',
+			building: model.of === 'building' || undefined,
 			mount: !!part.mount,
 			material: part.material,
 			partOf: names.get(part.parent),
