@@ -10,7 +10,9 @@ import { noise } from './noise.ts';
 
 const v = (x: number, y: number, z = 0) => new THREE.Vector3(x, y, z);
 
-export const PERCH_RADIUS = 0.015;
+// The perch is 3 cm thick. The bird is drawn a fifth under its size and then enlarged, to about 32 cm.
+export const SCALE = 1.2;
+export const PERCH_RADIUS = 0.015 / SCALE;
 
 // Head, neck and body are one skin, drawn round a single line from the root of the tail to the face:
 // each row is how far along, the point of the line, the half height and the half width.
@@ -373,7 +375,7 @@ function make(paint: ReturnType<typeof textures>, moves: Swim, fine: boolean) {
 		return mesh;
 	};
 
-	const body = skinShape(n(50, 12), n(32, 10));
+	const body = skinShape(n(50, 12), n(30, 10));
 	onHead(body, materials.skin, (i) => step(body.attributes.uv.getX(i), NECK_FROM, NECK_TO));
 	// The upper mandible, short and high, hooks down over the lower one close to the face.
 	onHead(
@@ -412,7 +414,7 @@ function make(paint: ReturnType<typeof textures>, moves: Swim, fine: boolean) {
 	onHead(joined(eyes), materials.eye);
 	// The nostrils, two dark pits in the pale skin at the bill's root.
 	const pits = ([1, -1] as const).map((side) =>
-		new THREE.SphereGeometry(0.0021, n(8), n(6)).translate(0.086, 0.1665, side * 0.0085)
+		new THREE.SphereGeometry(0.0021, n(6), n(5)).translate(0.086, 0.1665, side * 0.0085)
 	);
 	onHead(joined(pits), materials.claw);
 
@@ -431,7 +433,7 @@ function make(paint: ReturnType<typeof textures>, moves: Swim, fine: boolean) {
 	for (let i = -2; i <= 2; i++) {
 		const from = v(-0.047, 0.05 - Math.abs(i) * 0.0008, i * 0.0065);
 		const to = v(-0.104, 0.008 - Math.abs(i) * 0.0008, i * 0.0125);
-		const half = v(0, 0, 0.0075);
+		const half = v(-0.003, 0.0045, 0.0062 * (i < 0 ? -1 : 1));
 		const g = sheet(
 			[from.clone().sub(half), to.clone().sub(half)],
 			[from.clone().add(half), to.clone().add(half)],
@@ -569,6 +571,8 @@ export function claude({ far = 6 } = {}) {
 	const paint = textures();
 	const near = make(paint, moves, true);
 	const distant = make(paint, moves, false);
+	near.group.scale.setScalar(SCALE);
+	distant.group.scale.setScalar(SCALE);
 	const object = levels(near.group, distant.group, far);
 	let last = -1;
 	const move = (clock: number) => {

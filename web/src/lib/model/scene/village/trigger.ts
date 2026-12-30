@@ -192,10 +192,10 @@ function make(
 	const dorsal = rippling(
 		[on(0.055), on(-0.07), on(-0.18), on(-0.29)],
 		[
-			v(0.005, 0.262),
-			v(-0.055, 0.303),
-			v(-0.13, 0.288),
-			v(-0.22, 0.245),
+			v(0.005, 0.25),
+			v(-0.055, 0.285),
+			v(-0.13, 0.268),
+			v(-0.22, 0.228),
 			v(-0.3, 0.2),
 			v(-0.325, 0.13)
 		],
@@ -205,9 +205,9 @@ function make(
 	const anal = rippling(
 		[under(-0.045), under(-0.13), under(-0.22), under(-0.315)],
 		[
-			v(-0.08, -0.245),
-			v(-0.14, -0.278),
-			v(-0.21, -0.255),
+			v(-0.08, -0.232),
+			v(-0.14, -0.258),
+			v(-0.21, -0.238),
 			v(-0.29, -0.21),
 			v(-0.345, -0.165),
 			v(-0.352, -0.08)
@@ -217,10 +217,13 @@ function make(
 	);
 	const tail = rippling(
 		[v(-0.365, 0.05), v(-0.372, 0.01), v(-0.365, -0.032)],
-		[v(-0.5, 0.145), v(-0.468, 0.085), v(-0.46, 0.01), v(-0.468, -0.065), v(-0.5, -0.125)],
+		[v(-0.5, 0.122), v(-0.468, 0.085), v(-0.46, 0.01), v(-0.468, -0.065), v(-0.5, -0.125)],
 		n(20),
 		n(6)
 	);
+	// One picture of rays serves both: the fin below has fewer than the one above.
+	const uv = anal.geometry.attributes.uv;
+	for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * (23 / 25));
 	const large = new THREE.Mesh(joined([dorsal.geometry, anal.geometry]), skin(paint.large));
 	const rear = new THREE.Mesh(tail.geometry, skin(paint.tail));
 	// The joined copy is what is drawn, so it is what must move.
@@ -263,7 +266,17 @@ function make(
 		n(6),
 		n(3)
 	);
-	group.add(new THREE.Mesh(joined([spine, web.geometry]), skin(paint.spine)));
+	// The second and third spines, short, which hold the first one locked.
+	const after = [
+		[0.155, 0.05],
+		[0.115, 0.03]
+	].map(([x, high]) =>
+		new THREE.ConeGeometry(0.008, high, near ? 6 : 3)
+			.translate(0, high / 2, 0)
+			.rotateZ(0.9)
+			.translate(x, line.top(x) - 0.006, 0)
+	);
+	group.add(new THREE.Mesh(joined([spine, ...after, web.geometry]), skin(paint.spine)));
 	// The flap of skin along the keel of the belly, with the spine that stands in it.
 	const flap = rippling(
 		[under(0.07), under(-0.04)],
