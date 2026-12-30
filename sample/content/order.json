@@ -13,7 +13,9 @@
 			"line": "Far down.",
 			"stories": [
 				"test-story"
-			]
+			],
+			"shape": "wide",
+			"row_title": "The deep, and what joins it"
 		},
 		{
 			"id": "the-surface",
@@ -23,7 +25,15 @@
 				"test-line-story",
 				"test-bare-story",
 				"draft-story"
-			]
+			],
+			"shape": "tall"
+		},
+		{
+			"id": "the-shore",
+			"title": "The shore",
+			"line": "Where it meets land.",
+			"stories": [],
+			"row": "the-deep"
 		}
 	]
 }

@@ -880,7 +880,8 @@ numbers. See also: Great Oxidation Event, stromatolite.
 
 **Data story**
 A story form where the data is the plot. Written by a person,
-drawn from platform data, closed by a method block (BA-02 §5).
+drawn from platform data, closed by a method block (BA-02 §5). The collection of them is shown as **The sea is
+changing**; its key and addresses keep `data-stories`.
 
 **Data (surface)**
 The Bathys surface at `/data`, named "Sources and credits" (owner,

@@ -102,6 +102,8 @@ export interface Story extends Piece {
 	question: string;
 	dek: string;
 	collection: string;
+	// Its place beside the lead on the front of Stories.
+	beside?: number;
 	published: string;
 	interactive?: string;
 	hero?: { picture: string; alt: string; caption: string };
@@ -137,7 +139,18 @@ export interface FeatureArticle extends Piece {
 export interface Ordering {
 	sections: string[];
 	lead_story: string;
-	collections: { id: string; title: string; line: string; stories: string[] }[];
+	// Their order is the order of the rows on the front of Stories.
+	collections: {
+		id: string;
+		title: string;
+		line: string;
+		stories: string[];
+		// The shape of its row; a list where none is given.
+		shape?: 'tall' | 'wide';
+		// The collection whose row it stands in, and a title for a row that two share.
+		row?: string;
+		row_title?: string;
+	}[];
 }
 
 function pieces<T>(kind: string): Map<string, T> {

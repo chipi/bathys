@@ -50,28 +50,16 @@ async function open(id: string) {
 const count = (html: string, pattern: RegExp) => [...html.matchAll(pattern)].length;
 
 describe('stories index', () => {
-	it('lists every story once, the lead first, then the newest', () => {
-		// Stories published on one day keep the order file's order.
-		const listed = [...new Set(order.collections.flatMap((c) => c.stories))];
-		const at = (id: string) => (listed.indexOf(id) + 1 || listed.length + 1) - 1;
-		const expected = [
-			order.lead_story,
-			...files
-				.filter((file) => file.id !== order.lead_story)
-				.sort((a, b) => b.published.localeCompare(a.published) || at(a.id) - at(b.id))
-				.map((file) => file.id)
-		];
+	it('lists every story once, the lead first', () => {
 		const data = index();
+		const shown = [data.lead!, ...data.beside, ...data.rows.flatMap((row) => row.stories)];
 
-		expect([data.lead, ...data.more].map((card) => card.id)).toEqual(expected);
-		expect(expected).toHaveLength(files.length);
+		expect(shown[0].id).toBe(order.lead_story);
+		expect(shown.map((card) => card.id).sort()).toEqual(files.map((file) => file.id).sort());
 		const html = render(IndexPage, { props: { data: data as never } }).body;
 		const linked = [...html.matchAll(/href="\/stories\/([a-z0-9-]+)"/g)].map((found) => found[1]);
-		expect(linked).toEqual(expected);
-		for (const card of [data.lead, ...data.more]) {
-			expect(html).toContain(text(card.question));
-			expect(html).toContain(text(card.dek));
-		}
+		expect(linked).toEqual(shown.map((card) => card.id));
+		for (const card of shown) expect(html).toContain(text(card.question));
 		const absent = checks().absent['/stories'];
 		expect(absent.length).toBeGreaterThan(0);
 		for (const words of absent) expect(html).not.toContain(words);

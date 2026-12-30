@@ -7,7 +7,7 @@ import { creditOf, graphic, picture, shotOf } from '#lib/server/media.ts';
 import { minutes } from '#lib/server/reading.ts';
 import { parseInline } from '#lib/server/refs.ts';
 import { release } from '#lib/server/release.ts';
-import { featureCards, newestCards } from '../atlas/articles/cards.server.ts';
+import { featureCards } from '../atlas/articles/cards.server.ts';
 
 // A release tells no story without a recorded review (D99).
 export function told(): Story[] {
@@ -75,26 +75,46 @@ function shown(found: ReturnType<typeof card>) {
 	return { ...rest, picture: picture?.src ? { ...picture, src: picture.src } : undefined };
 }
 
-// The lead first, then the newest; stories of one day keep the order file's order.
+// The front page: the lead the order file names and the two stories that ask to stand beside it, then a
+// row for each collection in the order file's order. A story given no place falls in behind by date.
 export function index() {
 	const order = ordering();
-	const listed = (order?.collections ?? []).flatMap((collection) => collection.stories);
-	const ids = new Set([order?.lead_story ?? '', ...listed, ...told().map((found) => found.id)]);
-	const [lead, ...rest] = [...ids].flatMap((id) => {
-		const found = toldStory(id);
-		return found ? [shown(card(found))] : [];
-	});
+	const collections = order?.collections ?? [];
+	const listed = collections.flatMap((collection) => collection.stories);
+	const place = (id: string) => (listed.indexOf(id) + 1 || listed.length + 1) - 1;
+	const newest = told().sort(
+		(a, b) => b.published.localeCompare(a.published) || place(a.id) - place(b.id)
+	);
+	const lead = toldStory(order?.lead_story ?? '') ?? newest[0];
+	const named = newest.filter((found) => found.beside).sort((a, b) => a.beside! - b.beside!);
+	const beside = [...new Set([...named, ...newest])]
+		.filter((found) => found.id !== lead?.id)
+		.slice(0, 2);
+	const opened = new Set([lead, ...beside].map((found) => found?.id));
+	const rest = newest.filter((found) => !opened.has(found.id));
+
 	return {
-		lead,
-		more: rest.sort((a, b) => b.published.localeCompare(a.published)),
-		features: newestCards(),
-		total: featureCards().length,
-		collections: (order?.collections ?? []).map(({ id, title, line, stories: held }) => ({
-			id,
-			title,
-			line,
-			count: held.filter((name) => toldStory(name)).length
-		}))
+		count: newest.length,
+		lead: lead && shown(card(lead)),
+		beside: beside.map((found) => shown(card(found))),
+		rows: collections
+			.filter((collection) => !collection.row)
+			.flatMap(({ id, title, row_title, shape }) => {
+				const joined = collections.filter((other) => other.id === id || other.row === id);
+				const given = joined.flatMap((collection) => collection.stories);
+				const at = (story: string) => (given.indexOf(story) + 1 || given.length + 1) - 1;
+				const stories = rest
+					.filter((found) => joined.some((collection) => collection.id === found.collection))
+					.sort((a, b) => at(a.id) - at(b.id));
+				if (!stories.length) return [];
+				return {
+					id,
+					title: row_title ?? title,
+					shape: shape ?? ('list' as const),
+					stories: stories.map((found) => shown(card(found)))
+				};
+			}),
+		total: featureCards().length
 	};
 }
 

@@ -59,5 +59,6 @@ export interface Row {
 	dek: string;
 	collection: string;
 	tally: Tally[];
+	minutes?: number;
 	picture?: Shot;
 }

@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.40 · 2026-12-29  
+> **Status** · v0.41 · 2026-12-30  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -111,9 +111,9 @@ instrument panel.
 
 ### stories
 
-An index put together as an issue: a lead story, the other stories as rows led
-by their questions, the newest feature articles as picture tiles with a link to all of them (`/atlas/articles`), and
-the collections (Data stories, Life in the sea, The deep, Living under the sea), each with its story count. Cousteau's material is told as feature articles in the Atlas (D90);
+A magazine front: the number of stories as its heading, a lead story with two beside it, then a row per
+theme (Life in the sea; The deep, and living in it; The sea is changing), every story once, and a link to all the
+feature articles (`/atlas/articles`). Cousteau's material is told as feature articles in the Atlas (D90);
 whether the index keeps a Cousteau row that leads to them is open (O105),
 though the mock-up draws one. A story page is long-form, with chapters, linked
 Atlas objects and charts with citation lines. Stories in V1 are the
@@ -561,6 +561,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.41 · 2026-12-30 · The front of Stories: §surfaces/stories; the collection shown as The sea is changing.
 - v0.40 · 2026-12-29 · The map played week by week: §surface-map (UXS-017).
 - v0.39 · 2026-12-29 · A craft's dive, a second view of its model: §url-structure.
 - v0.38 · 2026-12-29 · The craft side by side (`/atlas/models`): §url-structure, §surface-map (UXS-016).

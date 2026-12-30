@@ -18,7 +18,10 @@
           "id": { "$ref": "bathys:common#/$defs/slug" },
           "title": { "$ref": "bathys:common#/$defs/text" },
           "line": { "$ref": "bathys:common#/$defs/text" },
-          "stories": { "type": "array", "items": {"$ref": "bathys:common#/$defs/slug"}, "uniqueItems": true }
+          "stories": { "type": "array", "items": {"$ref": "bathys:common#/$defs/slug"}, "uniqueItems": true },
+          "shape": { "enum": ["tall", "wide"] },
+          "row": { "$ref": "bathys:common#/$defs/slug" },
+          "row_title": { "$ref": "bathys:common#/$defs/text" }
         }
       }
     }

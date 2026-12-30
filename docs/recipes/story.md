@@ -102,7 +102,10 @@ Units are metric first, imperial in brackets ([content pipeline](content-pipelin
 step").
 
 One file, `{content}/story/<id>.json`, its id added to its collection in `{content}/order.json`. A rewrite keeps the
-story's id and address. `collection` is one of three ids: `living-under-the-sea`, `the-deep`, `data-stories`. No story is filed under Cousteau: that material is told as feature articles
+story's id and address. `collection` is one of three ids: `living-under-the-sea`, `the-deep`, `data-stories`, shown as "The sea is changing".
+The front of Stories has a row for each collection, in the order of `order.json`: `shape` makes it `tall` or `wide` (a
+list without one), `row` puts a collection in another's row, `row_title` names a shared one, and a story's place in its
+collection's list is its place in the row. A story with `beside` (1 or 2) stands beside the lead. No story is filed under Cousteau: that material is told as feature articles
 (D90), and whether the index keeps a
 Cousteau row that leads to them is open (O105). V1 needs twelve stories
 ([ADR-017](../adr/ADR-017-twelve-stories-cousteau-as-feature-articles.md)). A story that fits no collection is
