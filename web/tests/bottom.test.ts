@@ -1,6 +1,7 @@
 // Every animal of every drawn bottom is in the water: none under the floor or inside a chimney or a block.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { contentDir } from '#roots';
 import {
@@ -12,6 +13,7 @@ import {
 } from '../src/lib/model/scene/abyss/ground.ts';
 import { createLight } from '../src/lib/model/scene/abyss/light.ts';
 import { placesOf, positionAt, type Kind } from '../src/lib/model/scene/abyss/places.ts';
+import { onTop, wood } from '../src/lib/model/scene/abyss/shapes.ts';
 import type { ModelFile } from '../src/lib/model/types.ts';
 
 const folder = join(contentDir(), 'model');
@@ -44,13 +46,20 @@ describe.skipIf(!models.length).each(models)('the bottom under $id', (model) => 
 			const at: [number, number, number] = [0, 0, 0];
 			for (const [kind, list] of Object.entries(places) as [Kind, (typeof places)['near']][]) {
 				// Those that rest are tried once; the swarm and the fish move.
-				const moving = kind === 'near' || kind === 'far' || kind === 'rattail';
+				const moving = kind === 'near' || kind === 'swim' || kind === 'far' || kind === 'rattail';
 				for (let clock = 0; clock < (moving ? 60 : 1); clock += 4) {
 					for (const animal of list) {
 						positionAt(kind, animal, clock, at);
 						// A body's middle, a little off what it sits on.
-						const lift = kind === 'near' || kind === 'far' || kind === 'lobster' ? 0 : 0.02;
-						const deep = depthInRock(ground, at[0], at[1] + lift, at[2], false);
+						const lift = ['near', 'swim', 'far', 'lobster'].includes(kind) ? 0 : 0.02;
+						const [nx, ny, nz] = animal.normal;
+						const deep = depthInRock(
+							ground,
+							at[0] + nx * lift,
+							at[1] + ny * lift,
+							at[2] + nz * lift,
+							false
+						);
 						if (deep > 0.02) faults.push(`${kind}: ${deep.toFixed(3)} m in the rock`);
 					}
 				}
@@ -64,11 +73,35 @@ describe.skipIf(!models.length).each(models)('the bottom under $id', (model) => 
 		const places = placesOf(ground, false);
 		const asked = (name: 'anemones' | 'snails') =>
 			bottom.chimneys.reduce((sum, one) => sum + one[name], bottom.field[name]);
-		expect(places.anemone.length).toBeGreaterThan(asked('anemones') * 0.9);
+		expect(places.anemone.length + places.peach.length).toBeGreaterThan(asked('anemones') * 0.9);
 		expect(places.snail.length).toBeGreaterThan(asked('snails') * 0.9);
 		expect(places.star.length).toBeGreaterThan(bottom.chimlets.stars * 0.9);
 		const shrimp = bottom.chimneys.reduce((sum, one) => sum + one.shrimp, 0);
 		expect(places.near.length + places.far.length).toBeGreaterThan(shrimp * 0.9);
+		expect(places.swim.length).toBeGreaterThan(200);
+	});
+
+	it('seats each squat lobster on its feet: on the floor, or on the bone', () => {
+		placesOf(ground, false).lobster.forEach(({ at }, i) => {
+			const [e, n] = bottom.lobsters[i];
+			const bone = bottom.things.find(
+				(thing) => thing.kind === 'bone' && Math.hypot(thing.at[0] - e, thing.at[1] - n) < 0.4
+			);
+			const above = at[1] - ground.surface(at[0], -at[2]);
+			if (!bone) expect(above).toBeCloseTo(0.021, 2);
+			else expect(above).toBeGreaterThan(0.1);
+		});
+	});
+
+	it('puts small things on top of a shape, none in the water over it', () => {
+		const geometry = wood();
+		geometry.computeBoundingBox();
+		const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+		const ray = new THREE.Raycaster();
+		for (const [x, y, z] of onTop(geometry, 40, 5)) {
+			ray.set(new THREE.Vector3(x, y + 0.003, z), new THREE.Vector3(0, -1, 0));
+			expect(ray.intersectObject(mesh)[0]?.distance).toBeLessThan(0.006);
+		}
 	});
 
 	it('has nothing alive on the hot mouth of the broken chimney', () => {

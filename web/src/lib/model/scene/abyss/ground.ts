@@ -99,6 +99,8 @@ export function createGround(bottom: Bottom, order: Placed[]) {
 	function surface(e: number, n: number) {
 		const floor = height(e, n);
 		let top = floor;
+		const [a, b] = bottom.field.at;
+		if (Math.hypot(e - a, n - b) > bottom.field.radius + 1.5) return floor;
 		for (const pillow of pillows) {
 			const q = Math.hypot(e - pillow.e, n - pillow.n) / pillow.r;
 			if (q >= 1) continue;
@@ -191,6 +193,9 @@ export function wallOf(chimney: Chimney, h: number, angle: number, broken: boole
 		0.24 * (noise(x * 4.5 + seed, h * 3, z * 4.5) - 0.5) +
 		0.07 * (noise(x * 11 + seed, h * 13, z * 11) - 0.5) +
 		0.19 * layer * clear;
+	// Crusts and sharp little ridges, a hand across.
+	const ridge = 1 - Math.abs(noise(x * 13 + seed, h * 10, z * 13) - 0.5) * 2;
+	r += 0.035 * (ridge ** 3 - 0.45) + 0.014 * (noise(x * 31, h * 27, z * 31) - 0.5);
 	// The foot spreads into its own rubble.
 	r *= 1 + 0.5 * (1 - step(0, 0.7, h));
 	return Math.max(0.03, r);
@@ -237,10 +242,12 @@ export function onWall(
 
 /** How deep a point of the site lies in floor or chimney, in metres; 0 in the water. */
 export function depthInRock(ground: Ground, x: number, y: number, z: number, broken: boolean) {
-	let deep = Math.max(0, ground.surface(x, -z) - y);
+	const floor = ground.surface(x, -z);
+	let deep = Math.max(0, floor - y);
 	const i = Math.floor(x / CELL);
 	const j = Math.floor(-z / CELL);
-	for (let di = -2; di <= 2; di++) {
+	// No fallen block stands higher than this over the floor.
+	for (let di = -2; di <= 2 && y < floor + 1.3; di++) {
 		for (let dj = -2; dj <= 2; dj++) {
 			const block = ground.block(i + di, j + dj);
 			if (!block) continue;
@@ -258,6 +265,8 @@ export function depthInRock(ground: Ground, x: number, y: number, z: number, bro
 		if (h < 0 || h > topOf(chimney, broken)) continue;
 		const dx = x - chimney.at[0];
 		const dz = z + chimney.at[1];
+		// Far from its axis there is nothing of it: its wall is not worked out.
+		if (Math.abs(dx) > chimney.radius * 2.4 || Math.abs(dz) > chimney.radius * 2.4) continue;
 		const inside = wallOf(chimney, h, Math.atan2(dz, dx), broken) - Math.hypot(dx, dz);
 		deep = Math.max(deep, inside);
 	}

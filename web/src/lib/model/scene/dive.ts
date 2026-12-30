@@ -60,6 +60,22 @@ export interface DiverOptions {
 	onLabels?: (labels: Label[]) => void;
 }
 
+// A picture a few pixels high, one colour falling into another.
+function gradient(above: string, below: string) {
+	const canvas = document.createElement('canvas');
+	canvas.width = 4;
+	canvas.height = 64;
+	const g = canvas.getContext('2d')!;
+	const fall = g.createLinearGradient(0, 0, 0, 64);
+	fall.addColorStop(0, above);
+	fall.addColorStop(1, below);
+	g.fillStyle = fall;
+	g.fillRect(0, 0, 4, 64);
+	const texture = new THREE.CanvasTexture(canvas);
+	texture.colorSpace = THREE.SRGBColorSpace;
+	return texture;
+}
+
 export function createDiver(container: HTMLElement, data: SceneData, options: DiverOptions): Diver {
 	const world = data.scene!;
 	const stage = createStage(data, options);
@@ -98,6 +114,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	scene.add(sky, sun, rim, front);
 	const water = new THREE.Color();
 	const fog = new THREE.FogExp2(0x000000, 0.009);
+	const sky_blue = gradient('#6fb6d6', '#10415f');
 	scene.background = water;
 	scene.fog = fog;
 
@@ -183,6 +200,9 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 			water.set(DARK);
 			fog.color.set(DARK);
 		}
+		// Near the surface the sea in the window is lighter above than below.
+		if (abyss && view === 'window' && day > 0.2) scene.background = sky_blue;
+		else scene.background = water;
 		if (view === 'cabin') water.set('#0b0a09');
 		scene.fog = view === 'cabin' ? null : fog;
 		const outside = view === 'out';
@@ -348,7 +368,8 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		const living = !!abyss && !options.reducedMotion && performance.now() < alive;
 		const rings = moment.rings && running > 0 && !options.reducedMotion;
 		if (rings) running -= dt || 1 / 60;
-		if ((playing || rings || living) && !options.reducedMotion) clock += dt;
+		const ease = living && !playing ? Math.min(1, (alive - performance.now()) / 2000) : 1;
+		if ((playing || rings || living) && !options.reducedMotion) clock += dt * ease;
 		if (playing && !options.reducedMotion) sea?.drift(dt * 0.35 * sinking);
 		const moving = view === 'out' && stage.step(dt || 1 / 60);
 		apply(dt);
@@ -392,6 +413,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 			view = next;
 			gaze.yaw = gaze.pitch = 0;
 			moved = false;
+			alive = performance.now() + ALIVE;
 			arrange();
 			place();
 			invalidate();
@@ -406,6 +428,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 				Math.min(limit, 40)
 			);
 			aimInside();
+			alive = performance.now() + ALIVE;
 			invalidate();
 		},
 		show(next) {
@@ -433,6 +456,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 			canvas.removeEventListener('webglcontextlost', lost);
 			canvas.removeEventListener('pointerdown', wake);
 			sea?.dispose();
+			sky_blue.dispose();
 			abyss?.dispose();
 			lining.dispose();
 			craft.dispose();

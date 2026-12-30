@@ -1386,6 +1386,7 @@
 		"bottom": {
 			"datum_m": 9000,
 			"ours": "A made-up floor with made-up animals, drawn to try the page.",
+			"outside": "A made-up line on a view nobody had.",
 			"current": {
 				"toward": 90,
 				"speed": 0.05

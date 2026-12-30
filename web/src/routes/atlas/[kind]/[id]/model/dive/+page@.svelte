@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { FOOT, metresOf } from '#lib/components/interactive/section.ts';
 	import DiveStage from '#lib/components/model/DiveStage.svelte';
+	import Latin from '#lib/components/model/Latin.svelte';
 	import ViewLinks from '#lib/components/model/ViewLinks.svelte';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { model as words } from '#lib/strings/model.ts';
@@ -49,7 +50,7 @@
 						{/if}
 					</p>
 					<p>{stop.text}</p>
-					{#if data.dive.seen[stop.id]}<p>{data.dive.seen[stop.id]}</p>{/if}
+					{#if data.dive.seen[stop.id]}<p><Latin text={data.dive.seen[stop.id]} /></p>{/if}
 					{#if stop.quote}
 						<blockquote>
 							<p>“{stop.quote.text}”</p>

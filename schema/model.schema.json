@@ -410,6 +410,7 @@
           "required": [
             "datum_m",
             "ours",
+            "outside",
             "current",
             "cliff",
             "rises",
@@ -429,6 +430,9 @@
               "exclusiveMinimum": 0
             },
             "ours": {
+              "$ref": "bathys:common#/$defs/text"
+            },
+            "outside": {
               "$ref": "bathys:common#/$defs/text"
             },
             "current": {

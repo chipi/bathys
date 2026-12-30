@@ -63,7 +63,7 @@ export function snow(light: Light, count: number) {
 	const position = new Float32Array(count * 3);
 	const seed = new Float32Array(count);
 	for (let i = 0; i < count; i++) {
-		position.set([random() * 18, random() * 12, random() * 14], i * 3);
+		position.set([random() * 10, random() * 7, random() * 8], i * 3);
 		seed[i] = random();
 	}
 	const geometry = new THREE.BufferGeometry();
@@ -80,11 +80,11 @@ export function snow(light: Light, count: number) {
 		`attribute float seed; uniform vec3 carried; uniform float scale, floorY; varying vec3 vC;
       ${light.glsl}
       void main() {
-        vec3 box = vec3(18.0, 12.0, 14.0);
-        vec3 p = mod(position + carried * (0.8 + seed * 0.4), box) - box * 0.5 + vec3(3.0, 1.5, 0.0);
+        vec3 box = vec3(10.0, 7.0, 8.0);
+        vec3 p = mod(position + carried * (0.8 + seed * 0.4), box) - box * 0.5 + vec3(4.0, 1.5, 0.0);
         vec4 mv = viewMatrix * vec4(p, 1.0);
         float size = 0.0015 + fract(seed * 3.1) * 0.002 + step(0.985, seed) * 0.005;
-        vC = lit(p, vec3(0.0)) * (0.25 + fract(seed * 7.3) * 0.55) * step(floorY, p.y) * smoothstep(0.15, 0.7, -mv.z);
+        vC = lit(p, vec3(0.0)) * (0.15 + fract(seed * 7.3) * 0.4) * step(floorY, p.y) * smoothstep(0.15, 0.7, -mv.z);
         gl_Position = projectionMatrix * mv;
         gl_PointSize = clamp(scale * size * 2.0 / -mv.z, 1.0, 6.0);
       }`,
@@ -99,38 +99,63 @@ export function snow(light: Light, count: number) {
 	return { object: points, uniforms };
 }
 
-/** Brief points of living light, with the lamps out: what a diver might see, not what was recorded. */
+/** Brief points of living light, with the lamps out: what may pass, not what was recorded. They come in
+ * little groups that flash one after another. */
 export function sparks(count: number) {
 	const random = seeded(43);
 	const position = new Float32Array(count * 3);
 	const seed = new Float32Array(count);
+	const turn = new Float32Array(count);
+	const middle = [0, 0, 0];
+	let left = 0;
+	let phase = 0;
+	let order = 0;
 	for (let i = 0; i < count; i++) {
-		position.set([(random() - 0.3) * 30, (random() - 0.4) * 18, (random() - 0.5) * 30], i * 3);
+		if (!left) {
+			left = 3 + Math.floor(random() * 6);
+			middle.splice(0, 3, (random() - 0.3) * 30, (random() - 0.4) * 18, (random() - 0.5) * 30);
+			phase = random() * 9;
+			order = 0;
+		}
+		left--;
+		position.set(
+			middle.map((at) => at + (random() - 0.5) * 0.7),
+			i * 3
+		);
 		seed[i] = random();
+		turn[i] = phase - order++ * 0.022;
 	}
 	const geometry = new THREE.BufferGeometry();
 	geometry.setAttribute('position', new THREE.BufferAttribute(position, 3));
 	geometry.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
-	const uniforms = { time: { value: 0 }, amount: { value: 0 }, scale: { value: 700 } };
+	geometry.setAttribute('turn', new THREE.BufferAttribute(turn, 1));
+	const uniforms = {
+		time: { value: 0 },
+		amount: { value: 0 },
+		held: { value: 0 },
+		scale: { value: 700 }
+	};
 	const material = new THREE.ShaderMaterial({
 		transparent: true,
 		depthWrite: false,
 		blending: THREE.AdditiveBlending,
 		uniforms,
-		vertexShader: `attribute float seed; uniform float time, amount, scale; varying float vA;
+		vertexShader: `attribute float seed, turn; uniform float time, amount, held, scale; varying float vA;
       void main() {
-        float t = fract(time * (0.07 + fract(seed * 5.7) * 0.11) + seed * 9.3);
-        // Each shines for under a second, and many stand in clusters.
-        vA = step(fract(seed * 13.1), amount) * smoothstep(0.0, 0.02, t) * smoothstep(0.09, 0.03, t);
+        float t = fract(time * 0.16 + turn);
+        // Each shines for under a second; held still, a few stay.
+        float flash = step(fract(seed * 13.1), amount) * smoothstep(0.0, 0.02, t) * smoothstep(0.13, 0.05, t);
+        float still = step(fract(seed * 13.1), 0.06 + amount * 0.1) * (0.45 + 0.55 * fract(seed * 29.0));
+        vA = mix(flash, still, held);
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
         gl_Position = projectionMatrix * mv;
-        gl_PointSize = clamp(scale * (0.012 + fract(seed * 3.7) * 0.02) / -mv.z, 1.5, 6.0);
+        gl_PointSize = clamp(scale * (0.06 + fract(seed * 3.7) * 0.09) / -mv.z, 3.0, 7.0);
       }`,
 		fragmentShader: `varying float vA; void main() { float d = length(gl_PointCoord - 0.5);
-      gl_FragColor = vec4(0.35, 0.72, 1.0, vA * smoothstep(0.5, 0.1, d));
-      
-#include <colorspace_fragment>
-}`
+      if (vA <= 0.0) discard;
+      gl_FragColor = vec4(0.4, 0.78, 1.0, vA * smoothstep(0.5, 0.08, d));
+      #include <colorspace_fragment>
+    }`
 	});
 	const points = new THREE.Points(geometry, material);
 	points.frustumCulled = false;
@@ -162,8 +187,8 @@ export function wisps(light: Light, starts: [number, number, number][]) {
         float size = 0.05 + 0.15 * age;
         mv.xy += position.xy * size * vec2(1.0, 1.7);
         vUv = uv; vSeed = seed + b.y;
-        vA = 0.42 * sin(3.14159 * age) * smoothstep(0.2, 0.8, -mv.z);
-        vC = vec3(0.035, 0.03, 0.026) * lit(p, vec3(0.0));
+        vA = 0.6 * sin(3.14159 * age) * smoothstep(0.2, 0.8, -mv.z);
+        vC = vec3(0.06, 0.05, 0.042) * lit(p, vec3(0.0));
         gl_Position = projectionMatrix * mv;
       }`,
 		`varying vec2 vUv; varying float vA, vSeed; varying vec3 vC; ${SOFT}
@@ -195,8 +220,10 @@ export function jet(light: Light, count: number) {
       ${light.glsl}
       void main() {
         // Height grows with age a little faster than it: fast at the mouth, slower above.
-        float age = fract(time / 14.0 + a.x);
-        float h = 9.0 * pow(age, 1.35);
+        // The last puffs of each are small ones that fill the first half metre, where the jet is fastest.
+        float low = b.z;
+        float age = fract(time / mix(36.0, 0.6, low) + a.x);
+        float h = mix(9.0 * pow(age, 0.62), 0.5 * age, low);
         float radius = 0.045 + 0.12 * h;
         vec3 mouth = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
         float roll = time * (1.6 / (1.0 + h)) + a.w * 30.0;
@@ -208,11 +235,11 @@ export function jet(light: Light, count: number) {
         mv.xy += mat2(cos(turn), -sin(turn), sin(turn), cos(turn)) * position.xy * size;
         vUv = uv; vSeed = a.w;
         // Thinned as it mixes: nearly opaque low down, a haze at ten metres.
-        float thick = h < 0.3 ? 0.95 : 0.95 * pow(0.3 / h, 0.66);
-        vA = thick * 0.85 * smoothstep(0.02, 0.1, h) * smoothstep(0.2, 0.7, -mv.z) * (1.0 - smoothstep(0.85, 1.0, age));
-        vec3 shine = lit(p + vec3(a.y - 0.5, 0.2, a.z - 0.5) * radius, vec3(0.0));
+        float thick = h < 0.5 ? 0.95 : 0.95 * pow(0.5 / h, 0.55);
+        vA = thick * 0.85 * smoothstep(0.2, 0.7, -mv.z) * (1.0 - smoothstep(0.85, 1.0, age));
+        float shine = dot(lit(p + vec3(a.y - 0.5, 0.2, a.z - 0.5) * radius, vec3(0.0)), vec3(0.2, 0.55, 0.25));
         // Black where it has just broken out; grey-brown as it rolls and mixes.
-        vC = mix(vec3(0.001, 0.0009, 0.0008), vec3(0.11, 0.082, 0.056), smoothstep(0.35, 1.8, h) * (0.45 + 0.55 * b.y)) * shine;
+        vC = mix(vec3(0.001, 0.0009, 0.0008), vec3(0.1, 0.077, 0.055), smoothstep(0.35, 1.8, h) * (0.45 + 0.55 * b.y)) * shine;
         vH = h;
         gl_Position = projectionMatrix * mv;
       }`,
@@ -222,14 +249,23 @@ export function jet(light: Light, count: number) {
         // The lamps catch the billows' edges; the core stays dark.
         // The lamps stand to one side: that edge of each billow is lit, and the more the higher.
         float rim = smoothstep(0.1, 0.42, length(vUv - 0.5)) * smoothstep(0.55, 0.2, vUv.x);
-        vec3 c = vC + vec3(0.16, 0.13, 0.1) * rim * smoothstep(0.12, 0.7, vH) * min(1.0, length(vC) * 40.0);
-        gl_FragColor = vec4(c, vA * round);
+        vec3 c = vC + vec3(0.055, 0.043, 0.032) * rim * smoothstep(0.12, 0.7, vH) * min(1.0, length(vC) * 40.0);
+        gl_FragColor = vec4(c + vec3(0.0004, 0.0012, 0.0035), vA * round);
         ${END}
       }`
 	);
 	const mesh = billboards(
 		count,
-		(i) => [(i + random() * 0.6) / count, random(), random(), random(), random(), random(), 0, 0],
+		(i) => [
+			(i + random() * 0.6) / count,
+			random(),
+			random(),
+			random(),
+			random(),
+			random(),
+			i % 6 ? 0 : 1,
+			0
+		],
 		material
 	);
 	mesh.renderOrder = 4;
@@ -255,8 +291,8 @@ export function silt(light: Light, count: number) {
         vec4 mv = viewMatrix * vec4(p, 1.0);
         mv.xy += position.xy * size * vec2(1.35, 0.8);
         vUv = uv; vSeed = b.y;
-        vA = 0.17 * smoothstep(0.0, 0.2, grow) * smoothstep(0.6, 2.5, -mv.z);
-        vC = vec3(0.2, 0.15, 0.1) * lit(p, vec3(0.0));
+        vA = 0.26 * smoothstep(0.0, 0.2, grow) * smoothstep(0.6, 2.5, -mv.z);
+        vC = vec3(0.27, 0.2, 0.135) * lit(p, vec3(0.0));
         gl_Position = projectionMatrix * mv;
       }`,
 		`varying vec2 vUv; varying float vA, vSeed; varying vec3 vC; ${SOFT}
@@ -322,7 +358,7 @@ export function createShimmer(time: THREE.IUniform<number>) {
         vec2 wave = vec2(noise(q), noise(q + 17.0)) - 0.5;
         float facing = abs(dot(vN, normalize(cameraPosition - vP)));
         float strength = smoothstep(0.05, 0.6, facing) * (1.0 - smoothstep(0.75, 1.0, vH)) * (1.0 - smoothstep(6.0, 12.0, vD));
-        vec2 move = wave * clamp(8.0 / vD, 1.0, 7.0) * ratio * strength;
+        vec2 move = wave * clamp(24.0 / vD, 3.0, 10.0) * ratio * strength;
         gl_FragColor = vec4(texture2D(picture, (gl_FragCoord.xy + move) / size).rgb, 1.0);
       }`
 	});

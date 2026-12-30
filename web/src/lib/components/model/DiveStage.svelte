@@ -7,6 +7,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	import type { Stop } from '#lib/components/interactive/types.ts';
 	import Player from '#lib/components/player/Player.svelte';
 	import Gauge from '#lib/components/model/Gauge.svelte';
+	import Latin from '#lib/components/model/Latin.svelte';
 	import type { Diver, Label, View } from '#lib/model/scene/index.ts';
 	import { firstSentence } from '#lib/model/sentence.ts';
 	import type { SceneData } from '#lib/model/types.ts';
@@ -313,7 +314,10 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 		</div>
 		<div class="mv-foot">
 			{#if sideNote}<p class="mv-side">{sideNote}</p>{/if}
-			{#if world?.bottom}<p class="mv-side">{world.bottom.ours}</p>{/if}
+			{#if world?.bottom}
+				<p class="mv-side">{world.bottom.ours}</p>
+				{#if view === 'out'}<p class="mv-side mv-wide">{world.bottom.outside}</p>{/if}
+			{/if}
 			<div class="mv-caption">
 				<p>{line}</p>
 				<!-- The whole of the stop, one step away: nothing said of it is left off the page. -->
@@ -324,7 +328,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 					{#if more}
 						<div class="mv-full">
 							<p>{stop.text}</p>
-							{#if seen}<p>{seen}</p>{/if}
+							{#if seen}<p><Latin text={seen} /></p>{/if}
 							{#if stop.quote}
 								<blockquote>
 									<p>“{stop.quote.text}”</p>
@@ -561,9 +565,13 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			padding-inline: 9px;
 			font-size: 0.72rem;
 		}
+		/* A phone has room for one line about the picture: the other stands in the page's note. */
+		.mv-wide {
+			display: none;
+		}
 		.mv-side {
-			margin-inline: 6px;
-			font-size: 0.68rem;
+			margin-inline: 2px;
+			font-size: 0.62rem;
 		}
 		.mv-gauge {
 			inset-inline-end: 12px;

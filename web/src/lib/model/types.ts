@@ -552,6 +552,8 @@ export interface Bottom {
 	datum_m: number;
 	// The one line that stays on the screen: what of the picture is ours.
 	ours: string;
+	// What the view from the water takes for itself, said under it where there is room.
+	outside: string;
 	// Where the water goes, in compass degrees, and how fast, in metres a second.
 	current: { toward: number; speed: number };
 	// A step in the floor along an east line: its north side stands lower, until `east`.

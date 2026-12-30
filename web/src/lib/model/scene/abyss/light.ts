@@ -99,11 +99,11 @@ export function createLight(lamps: Lamp[]) {
         float relief(vec3 p) {
           #ifdef ROCK
           // Ribs that run down the sulphide, and small knobs.
-          return grain(p * vec3(15.0, 3.0, 15.0)) * 0.022 + grain(p * 27.0) * 0.008;
+          return grain(p * vec3(15.0, 3.0, 15.0)) * 0.038 + grain(p * 27.0) * 0.016 + grain(p * 60.0) * 0.005;
           #endif
           #ifdef MUD
           // Fine settled mud: low swellings, and here and there a burrow.
-          return grain(p * 5.0) * 0.012 - smoothstep(0.9, 0.96, grain(p * 11.0)) * 0.014;
+          return grain(p * 5.0) * 0.02 + grain(p * 19.0) * 0.006 - smoothstep(0.86, 0.95, grain(p * 11.0)) * 0.022;
           #endif
           #ifdef BONE
           return grain(p * 30.0) * 0.004;
@@ -121,7 +121,8 @@ export function createLight(lamps: Lamp[]) {
           slope /= 0.012;
           n = normalize(n - (slope - n * dot(slope, n)) * near);
           #endif
-          gl_FragColor = vec4(colour * lit(vP, n), 1.0);
+          // As a camera set for lamps at about three metres would show it: the loss along the way stands.
+          gl_FragColor = vec4(colour * lit(vP, n) * vec3(1.65, 1.0, 0.92), 1.0);
           #include <tonemapping_fragment>
           gl_FragColor.rgb += dark;
           #include <colorspace_fragment>
