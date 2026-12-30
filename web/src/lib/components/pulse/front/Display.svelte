@@ -290,6 +290,7 @@
 	}
 	.tabs {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		margin-block-end: 8px;
 	}

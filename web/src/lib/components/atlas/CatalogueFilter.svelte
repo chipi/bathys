@@ -159,7 +159,7 @@
 	/* One row of tiles on a wide screen, however many kinds there are, so the cards stay in sight. */
 	@media (min-width: 1000px) {
 		.fold :global(.cat-tiles) {
-			grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+			grid-template-columns: repeat(auto-fill, minmax(9.375rem, 1fr));
 		}
 	}
 	@media (max-width: 599px) {
