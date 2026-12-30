@@ -97,7 +97,7 @@ def test_the_facts_of_a_day(monkeypatch, tmp_path: Path) -> None:
     assert data["first-warm"] == {"peru": "2025-03-01", "nino34": "2025-03-01"}
     assert 0 < data["share"]["all"] < 100
     assert data["preliminary"] == ["2025-06-01"]
-    assert data["events"][0]["series"] == [("2025-05-01", 4)]
+    assert data["events"][0]["series"] == [("2024-12-31", 9), ("2025-05-01", 4)]
     assert [p["first"] for p in data["peru"]] == [1997, 2025]
     assert [row[0] for row in data["stripes"]] == [1997, 2024, 2025]
     assert data["pacific"]["columns"] == 162
