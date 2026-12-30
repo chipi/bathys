@@ -40,6 +40,20 @@ RANGES = {
     "carib-anomaly": (-8, 8),
 }
 
+#: Each change of the method, as the page lists them.
+CHANGES = (
+    watch.Change(
+        date=date(2026, 12, 30),
+        from_version="region-mean-v1",
+        to_version="region-mean-v2",
+        what=(
+            "Values outside the range NOAA's file declares valid are left out of every mean, as on "
+            "9 February 2026, when 21 cells off eastern North America held an anomaly of -12 to "
+            "-16 degrees."
+        ),
+    ),
+)
+
 Read = Callable[[Path, str], np.ndarray]
 
 
@@ -196,7 +210,7 @@ def _page(span: list[built.Input], held: dict[str, dict[date, float]]) -> watch.
         ),
         map=None,
         citation=watch.citation("Ocean temperature", "60° S to 60° N", version, day, fetched),
-        method=watch.method(version, FIRST),
+        method=watch.method(version, FIRST, CHANGES),
     )
 
 

@@ -194,7 +194,7 @@ def citation(title: str, area: str, version: str, day: date, retrieved_at: datet
     )
 
 
-def method(version: str, history_from: date) -> Method:
+def method(version: str, history_from: date, changes: Sequence[Change] = ()) -> Method:
     return Method(
         version=version,
         history_from=history_from,
@@ -205,7 +205,7 @@ def method(version: str, history_from: date) -> Method:
                 says=dayfile.LICENCE,
             )
         ],
-        changes=[],
+        changes=list(changes),
     )
 
 

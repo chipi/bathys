@@ -89,7 +89,8 @@ def test_the_temperature_states_its_day_and_every_number_of_its_sentences(
         "year-before",
         "next-warmest-same-day",
     }
-    assert "{address}" in page.citation.text and "region-mean-v1" in page.citation.text
+    assert "{address}" in page.citation.text and series.METHOD_VERSION in page.citation.text
+    assert page.method.changes[-1].to_version == series.METHOD_VERSION
 
 
 def test_the_heatwaves_are_a_week_behind_by_design(made_up_heat: None, tmp_path: Path) -> None:

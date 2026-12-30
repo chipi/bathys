@@ -1,6 +1,6 @@
 # RFC-023 — Data products
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/route-table ·
 > TA §constraints/every-number-has-evidence · TA §constraints/idempotent-jobs · TA §constraints/rights-never-inferred  
 > **Related** · PRD-009, PRD-002, PRD-007, RFC-001, RFC-002, RFC-014, RFC-022, ADR-014  
@@ -52,7 +52,7 @@ table says they exist.
 
 | Product | Question | Inputs | Job (chain) | Method version | Freshness | Page |
 |---|---|---|---|---|---|---|
-| Ocean temperature | How warm is the sea today, and how has it been since 2020? | OISST daily files from 2020 | `ocean-temperature`, head | `region-mean-v1` | daily | `/data/watch/ocean-temperature` |
+| Ocean temperature | How warm is the sea today, and how has it been since 2020? | OISST daily files from 2020 | `ocean-temperature`, head | `region-mean-v2` | daily | `/data/watch/ocean-temperature` |
 | Marine heatwaves | Where is the sea in a heatwave, and how much of it? | OISST, thresholds of two baselines, places | `marine-heatwaves`, after temperature | `hobday2016-v1-draft` | daily; the share a week behind | `/data/watch/marine-heatwaves` |
 | El Niño watch | How warm is the sea off Peru and along the Equator, and how does it stand beside 1997? | OISST from 2020, one set of thresholds, the comparison record | `el-nino`, after temperature | `interactive-v3`, until it has its own | daily | `/data/watch/el-nino` |
 | The seas | How warm is each named sea beside its usual? | OISST | `seas`, after temperature | new | daily | `/data/watch/seas` |
@@ -340,29 +340,17 @@ Niño 3.4 box and the Caribbean box, worked out from the raw daily files as the 
 Pulse page take their days from 2020 from it, naming its revision. No number changes. `make refresh` runs it before
 the figures.
 
-Route 1 and route 2 still read the global band of `series-build`, so the global mean is still worked out twice. On
-30 December 2026, over the files held:
+#### The range a value has to lie in
 
-- The day files of 2020 on hold exactly what the raw files hold, every cell of 2,551 days.
-- The temperature differs only by the rounding of single precision, at most 0.0000005 °C; to three decimals, on 12 of
-  16,430 days, 3 of them from 2020.
-- The anomaly differs by up to 0.0009 °C. The figures' reader drops the cells outside the range the file declares
-  valid, −12 to +12 °C; the day files keep them. On 9 February 2026 they are 21 cells off the east coast of North
-  America, at −12 to −16 °C.
+**Values outside the range NOAA's file declares valid are left out of every number.** The daily file declares it for
+each variable: the temperature from −3 to 45 °C, the anomaly from −12 to +12 °C, the error estimate from 0 to 10 °C.
+On 9 February 2026, 21 cells off eastern North America hold an anomaly of −12 to −16 °C; they are in no mean.
 
-Which of the two readings is the product's is open: either one changes a number a reader sees.
-
-#### Step 4, built
-
-The command `marine-heatwaves` (`marine_heatwaves.py`) publishes, from 2020, the share of the ocean in a heatwave day
-by day against each baseline and, of the shown day, its categories, its shares by strength and ocean, a small map and
-the number of strong areas. It finds a year's shares again only when its files change, and refuses a shown day or a
-share that the detection has not published, or a map whose share is not its year's. The Pulse page takes the shares
-from 2020 and the shown day from it and names its revision; the yearly shares before 2020 stay the builder's until
-step 8. No number changes. `make refresh` runs it after the detection.
-
-Routes 30 to 32 serve the answers of "The answer a product publishes" (`watch.py`), for ocean temperature and marine
-heatwaves so far.
+The figures, Pulse and the product read the raw files that way. The routes, the coast figures and a place's values
+read a day file, which holds every value of its source, through `dayfile.read_valid`, which does the same; the global
+band is worked out in single precision, as the files scale their values, so that route 1, route 2 and the product
+give one number. They are still worked out in two places, `series-build` and `ocean-temperature`, held equal by a
+test, until step 8. The method is `region-mean-v2`, and the temperature's answer lists the change.
 
 These need the platform's next release. It has no date; the platform names its tag.
 
@@ -401,8 +389,10 @@ These need the platform's next release. It has no date; the platform names its t
 ## Open questions
 
 1. **Who finds a provider's change to a final file**, and how often.
-2. **Whether an anomaly outside the range the file declares valid counts.** It decides which reading is the daily
-   global mean's (step 3, above), and the Globe and the place figures keep such cells today.
+2. **What the Globe shows for a value outside the declared range.** It draws the day file, which holds it: on
+   9 February 2026 the 21 cells off eastern North America are painted in the darkest blue of the difference layer, the
+   colour of −5 °C or less, as the cold water round them is, and the value read at the pointer is as low as −16.1 °C.
+   The routes, the figures and the means leave them out. Left as it is for now.
 
 ### Decided on 30 December 2026
 
@@ -449,6 +439,25 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.5 · 2026-12-30 · Method `region-mean-v2`: values outside the range NOAA's file declares valid are left out, for
+  the routes as for the figures and the product. Route 1 and route 2 change in digits past those shown, and on these
+  days from 2020 the anomaly of the global band changes at two decimals (°C):
+
+  | Day | Before | After |
+  |---|---|---|
+  | 2021-08-18 | 0.4352 | 0.4349 |
+  | 2021-08-22 | 0.4450 | 0.4447 |
+  | 2022-08-18 | 0.4151 | 0.4147 |
+  | 2023-01-01 | 0.365 | 0.365, rounding the other way |
+  | 2024-07-07 | 0.6950 | 0.6948 |
+  | 2025-07-22 | 0.6151 | 0.6150 |
+  | 2025-07-25 | 0.6251 | 0.6249 |
+  | 2026-06-30 | 0.7351 | 0.7349 |
+  | 2026-07-03 | 0.7450 | 0.7448 |
+  | 2026-08-06 | 0.8252 | 0.8249 |
+  | 2026-08-10 | 0.8351 | 0.8348 |
+
+  No month's value changes at two decimals.
 - v0.4 · 2026-12-30 · Steps 1, 2, 2a and, but for one home of the global mean, 3 built: one file of named areas,
   input revisions, the comparison record, ocean temperature. Rule 4: no new revision where no input differs. New:
   the answer a product publishes; the pages at `/data/watch`.

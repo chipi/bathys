@@ -227,7 +227,7 @@ def _figure(
 def _coast_means(path: Path) -> dict[str, tuple[float, float | None]]:
     """Each coastal figure's mean and mean error estimate in one day file; a region with no value
     there is left out."""
-    held = dayfile.decode(path.read_bytes())
+    held = dayfile.read_valid(path.read_bytes())
     land = held.mask == dayfile.LAND
     means = {}
     for key, variable, region, _ in COASTS:
