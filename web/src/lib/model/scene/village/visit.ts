@@ -8,6 +8,7 @@ import type { SceneData, ScenePart } from '../../types.ts';
 import { heldCraft } from '../held.ts';
 import { createMaterials } from '../materials.ts';
 import { finishesOf, piecesOf } from './built-from.ts';
+import { growth, type Growth } from './growth.ts';
 import { animals } from './fauna.ts';
 import type { Kit } from './film/kit.ts';
 import { KEY_KINDS, keyAnimals } from './key-animals.ts';
@@ -302,6 +303,7 @@ export function createVisit(
 
 	let keyed: ReturnType<typeof keyAnimals> | null = null;
 	let air: ReturnType<typeof bubbles> | undefined;
+	let worn: Growth | undefined;
 	let stop: SiteStop = data.stops[0];
 	let moving = !reducedMotion;
 	let seen = true;
@@ -474,6 +476,7 @@ export function createVisit(
 		if (air) air.time.value = clock;
 		if (moving) alive?.move(clock);
 		keyed?.move(clock, camera.position);
+		worn?.update(hidden, camera.position);
 		if (craftMade) {
 			// It stands inside the hangar: from far off none of it is seen.
 			const away = camera.position.distanceTo(craftMade.group.position);
@@ -529,6 +532,9 @@ export function createVisit(
 		scene.add(alive.group, keyed.group);
 		// The crowds take their levels of detail from where the eye now is.
 		keyed.move(clock, camera.position);
+		// Steel after a year or two in the sea, on the buildings the village draws.
+		worn = growth(data.buildings.map(perched), data.parts, data.lights, small, built);
+		scene.add(worn.group);
 		air = bubbles(data.bubbles);
 		scene.add(air.points);
 		// Every triangle of the scene, so that no view a reader turns to can pass the limit. Of a thing

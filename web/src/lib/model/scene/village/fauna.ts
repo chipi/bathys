@@ -2,9 +2,9 @@
 // shapes are simplified and the places are ours. Sizes are each kind's own, in metres.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { Life } from '#lib/site/types.ts';
+import type { Life, SiteData } from '#lib/site/types.ts';
 import { jules } from './jules.ts';
-import { nearest, type Ground } from './reef.ts';
+import { nearest, underwater, type Ground } from './reef.ts';
 import { noise, seeded } from './noise.ts';
 
 type V = THREE.Vector3;
@@ -320,17 +320,20 @@ function moray() {
 
 // Clusters of eggs, like small bunches of grapes, in a shallow hollow dug in the sand.
 function eggs(random: () => number) {
+	// A shallow bowl in the sand itself: the sand's own colour, a little shaded within, with no lip.
 	const dish = new THREE.LatheGeometry(
-		[
-			new THREE.Vector2(0.001, 0.034),
-			new THREE.Vector2(0.11, 0.036),
-			new THREE.Vector2(0.19, 0.055),
-			new THREE.Vector2(0.23, 0.058),
-			new THREE.Vector2(0.32, -0.03)
-		],
-		22
+		[0.001, 0.07, 0.12, 0.17, 0.22, 0.27, 0.32].map(
+			(r) => new THREE.Vector2(r, r > 0.3 ? 0.002 : 0.006)
+		),
+		26
 	);
-	const out = [paint(dish, (x, y) => (y < 0.045 ? '#857a60' : '#b3a684'))];
+	const out = [
+		paint(dish, (x, y, z) => {
+			// Deepest in the middle, by its shade alone.
+			const r = Math.hypot(x, z);
+			return r < 0.09 ? '#77705a' : r < 0.14 ? '#857d64' : r < 0.2 ? '#938a6e' : '#a29a7c';
+		})
+	];
 	for (let i = 0; i < 6; i++) {
 		const a = (i / 6) * Math.PI * 2 + random() * 0.7;
 		const r = i ? 0.075 + random() * 0.045 : 0;
@@ -343,7 +346,7 @@ function eggs(random: () => number) {
 				paint(
 					new THREE.IcosahedronGeometry(0.0105, 0).translate(
 						Math.cos(a) * r + Math.cos(round) * wide,
-						0.045 + up * 0.03,
+						0.014 + up * 0.028,
 						Math.sin(a) * r + Math.sin(round) * wide
 					),
 					() => tint
@@ -653,13 +656,45 @@ function specks(lamps: { at: [number, number, number]; intensity: number }[], sm
 	return { points, move };
 }
 
+// How high the ledge stands at a place, by the face of it that lies there.
+function heightAt({ position, index }: Ground, x: number, z: number, near: number) {
+	let found = near;
+	let off = Infinity;
+	for (let i = 0; i < index.length; i += 3) {
+		const [a, b, c] = [index[i] * 3, index[i + 1] * 3, index[i + 2] * 3];
+		const [ax, az] = [position[a], position[a + 2]];
+		if (Math.abs(ax - x) > 3 || Math.abs(az - z) > 3 || position[a + 1] < -14) continue;
+		const [bx, bz] = [position[b] - ax, position[b + 2] - az];
+		const [cx, cz] = [position[c] - ax, position[c + 2] - az];
+		const area = bx * cz - cx * bz;
+		if (!area) continue;
+		const u = ((x - ax) * cz - cx * (z - az)) / area;
+		const w = (bx * (z - az) - (x - ax) * bz) / area;
+		if (u < 0 || w < 0 || u + w > 1) continue;
+		const y = position[a + 1] * (1 - u - w) + position[b + 1] * u + position[c + 1] * w;
+		if (Math.abs(y - near) < off) [found, off] = [y, Math.abs(y - near)];
+	}
+	return found;
+}
+
+// Lays a flat thing onto the ledge, each of its points by the ground under it.
+function drape(geometry: THREE.BufferGeometry, ground: Ground, centre: V, size: number) {
+	const P = geometry.attributes.position;
+	for (let i = 0; i < P.count; i++) {
+		const x = centre.x + P.getX(i) * size;
+		const z = centre.z + P.getZ(i) * size;
+		P.setY(i, P.getY(i) + (heightAt(ground, x, z, centre.y) - centre.y) / size);
+	}
+	geometry.computeVertexNormals();
+}
+
 export function animals(
 	all: Life[],
 	small: boolean,
 	ground?: Ground,
 	// Puts a material under the water's rule of colour.
 	wetten: (material: THREE.MeshStandardMaterial) => void = () => {},
-	lamps: { at: [number, number, number]; intensity: number }[] = []
+	lamps: SiteData['lights'] = []
 ) {
 	const random = seeded(91);
 	// Its own run of numbers, so that who swims where does not shift with how each moves.
@@ -683,7 +718,7 @@ export function animals(
 		const count = Math.max(1, Math.round(kind.count * (small && crowd ? 0.6 : 1)));
 		const material = skin(way.beat, time);
 		// The parrot is in the dry, and shows in the dry's colours.
-		if (kind.kind !== 'parrot') wetten(material);
+		if (kind.kind !== 'parrot' && kind.kind !== 'eggs') wetten(material);
 		const mesh = new THREE.InstancedMesh(make(kind.kind, random), material, count);
 		mesh.frustumCulled = false;
 		mesh.name = kind.kind;
@@ -704,8 +739,12 @@ export function animals(
 			);
 		}
 		if (kind.kind === 'eggs' && ground) {
-			// The hollow lies on the sand that is there.
-			centre.y = nearest(ground, [centre.x, -12, centre.z]).at.y + 0.035;
+			// The hollow follows the sand that is there, and takes its grain from it.
+			centre.y = nearest(ground, [centre.x, -12, centre.z]).at.y;
+			drape(mesh.geometry, ground, centre, kind.size);
+			// Not turned: it was laid on the ground as it lies.
+			face = new THREE.Quaternion();
+			underwater(material, lamps, 0.07);
 		}
 		const loose = LOOSE[kind.kind];
 		const spot = (next: () => number) =>
