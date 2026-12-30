@@ -20,9 +20,6 @@
 		<p class="stamp mv-back"><a href={data.model}>← {words.sourcesPage.back}</a></p>
 		<h1>{words.sources}</h1>
 		<p class="mv-line">{words.sourcesPage.line(data.fullName)}</p>
-		<p class="stamp mv-review">
-			{data.reviewed ? words.reviewed(data.reviewed) : words.unreviewed}
-		</p>
 	</header>
 
 	<p class="mv-counts">{data.counts}</p>
@@ -84,8 +81,7 @@
 	.mv-line {
 		color: var(--muted);
 	}
-	.mv-back,
-	.mv-review {
+	.mv-back {
 		font-size: 0.75rem;
 		color: var(--muted);
 	}

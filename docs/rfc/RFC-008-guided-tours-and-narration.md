@@ -1,6 +1,6 @@
 # RFC-008 — Guided tours: narrated episodes that drive the interface
 
-> **Status** · Draft v0.6
+> **Status** · Draft v0.7
 > **TA anchor** · TA §components/web-app · TA §contracts/curated-files · TA §constraints/no-browser-storage · TA §constraints/own-origin-only · TA §constraints/no-machine-made-text · TA §constraints/rtl-from-day-one
 > **Related** · BA-02 §5 (audio tours), BA-05 §8 (story player), PRD-003, ADR-002, ADR-013, ADR-004, ADR-012, RFC-007 (provenance manifests), IA §url-structure, the mock-up's Stories pages and Globe tour
 > **Closes into** · ADR-NNN (pending): the episode and stage format and the player; ADR-NNN (pending): who writes and who voices the narration
@@ -285,6 +285,8 @@ link at its time; captions are on under reduced motion.
 
 ## Changelog
 
+- v0.7 · 2026-12-31 · [ADR-031](../adr/ADR-031-ai-made-is-disclosed-once-on-the-colophon.md) removes from this plan
+  the line a tour player was to show about its script: disclosure stands on the Colophon alone.
 - v0.6 · 2026-12-25 · The release gate for a drafted script is the independent scientific review (D102, ADR-018).
 - v0.5 · 2026-12-25 · References repointed: ADR-013 supersedes ADR-003 (D79).
 - v0.4 · 2026-12-24 · Guided tours are not in V1 (D18): stated at the top, the closing slice set to after V1, and the mock-up's player described in the past.

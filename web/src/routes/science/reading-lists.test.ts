@@ -67,10 +67,9 @@ describe.each(PAGES)('the %s list', (name, other, page, load) => {
 		}
 	});
 
-	it('says whether the list has been reviewed', () => {
-		const review = found.reviewed ? science.reviewed(found.reviewed.on) : science.unreviewed;
-
-		expect(html).toContain(review);
+	it('says nothing about how it was drafted or reviewed', () => {
+		expect(html).not.toMatch(/language model|drafted|reviewed by|reviewer|a draft/i);
+		if (found.reviewed) expect(html).toContain(science.checked(found.reviewed.on));
 	});
 
 	it('is in the search and its sources are in the Library', () => {

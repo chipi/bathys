@@ -89,7 +89,7 @@ first day.
 
 The prose may be drafted with a language model. Each science article is written from a source pack and reviewed by a
 reviewer who did not write it, one is made and reviewed heavily first and the rest follow its recipe, the Colophon says
-how, and no claim or number about the ocean comes from a model (ADR-002).
+how, and no claim or number about the ocean comes from a model (ADR-002, ADR-031).
 
 ## Success looks like
 

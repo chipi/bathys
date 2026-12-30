@@ -420,8 +420,7 @@ function pageDocuments(): Document[] {
 		colophon.diagrams,
 		colophon.depth,
 		colophon.font,
-		colophon.code,
-		colophon.writing
+		colophon.code
 	].flatMap((item) => [item.what, item.made]);
 	const said = privacyFor({ errors: __BATHYS_ERRORS__, stats: !!__BATHYS_STATS_SITE__ });
 	const pages: [string, string, (string | undefined)[]][] = [

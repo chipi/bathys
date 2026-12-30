@@ -1,6 +1,6 @@
 # BA_PA — Product reference
 
-> **Status** · v0.10 · 2026-12-28  
+> **Status** · v0.11 · 2026-12-31  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-01 Vision, BA-02 Project Concept, the owner's decisions of 2026-12-23 to 2026-12-25, ADR-002,
 > the mock-up (`web/mockup/`)
@@ -152,11 +152,11 @@ ADR-023). (BA-02 §1, §11; owner,
 
 ### drafting-is-disclosed
 
-**Where a language model drafted or a machine translated what you read,
-Bathys says so.** Drafted prose passes an independent scientific review
-before it ships, every such text records how it was made and with what, and the
-Colophon says so. Claims and numbers about the ocean are never taken
-from a model. (ADR-002, ADR-018.)
+**Bathys says that it is made with AI, once, on the Colophon.** No other
+page carries a line about how its text was drafted or reviewed. Drafted prose
+passes an independent scientific review before it ships, as an internal check,
+and every such text records how it was made and with what. Claims and numbers about the ocean are never taken
+from a model. (ADR-002, ADR-018, ADR-031.)
 
 ### in-your-language
 
@@ -249,6 +249,7 @@ no source at all is absent (D19), and neither shows a stand-in. (BA-02 §11; BA-
 
 ## Changelog
 
+- v0.11 · 2026-12-31 · §promises/drafting-is-disclosed: said once, on the Colophon; reviews are internal.
 - v0.10 · 2026-12-28 · §promises/open-to-everyone: the one choice stops fault reports too (D238; ADR-023).
 - v0.9 · 2026-12-27 · §promises/open-to-everyone: the opt-out flag of the visit counter (D190; ADR-021).
 - v0.8 · 2026-12-26 · §promises/open-to-everyone says what the one stored thing is: the open tab's scroll position

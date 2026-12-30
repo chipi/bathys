@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.91 · 2026-12-30  
+> **Status** · v0.93 · 2026-12-31  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -444,8 +444,8 @@ stated in the kind's descriptor. A language's address is `/{locale}/...`,
 with English unprefixed, and "stable" is one month public with no change
 beyond corrections (D52). Names of seas and common names of animals are
 translated where an official one exists, the scientific name always beside
-an animal; names of ships and expeditions are never translated; a page in a
-language nobody has reviewed says so (D53).
+an animal; names of ships and expeditions are never translated; no page says
+whether its translation was reviewed (ADR-031).
 
 ### decompression-engine
 
@@ -1921,7 +1921,9 @@ owner's own service and text drafted with a language model are allowed.
 The release gate for drafted text is the independent scientific review; the
 owner's own review of each piece is not required (D102; ADR-018). Each
 translated or drafted text records how it was made in its provenance
-record and on the Colophon. (BA-04 §15, §17; ADR-002, ADR-018.)
+record, and the Colophon alone says that Bathys is made with AI: no other
+page carries a line about drafting or review. (BA-04 §15, §17; ADR-002,
+ADR-018, ADR-031.)
 
 ### structured-records-no-text-stages
 
@@ -2101,12 +2103,12 @@ used.
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.13 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
 | RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.13 | ADRs (pending) | Part 1, the static site | none |
-| RFC-008 | Guided tours and narration | Draft v0.6 | ADRs (pending) | After V1 | none |
+| RFC-008 | Guided tours and narration | Draft v0.7 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.7 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.10 | ADRs (pending) | Part 3, the Globe | none |
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.10 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.11 | ADR (pending) | Part 1, the static site | none |
-| RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
+| RFC-013 | Translation at build time | Draft v0.6 | ADR (pending) | After V1 | none |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.19 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-016 | Development and operations | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
@@ -2140,7 +2142,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR | Title | Status |
 |---|---|---|
 | ADR-001 | CesiumJS renders the globe and the seafloor and water explorer | Accepted |
-| ADR-002 | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted; the owner's review superseded by ADR-018 |
+| ADR-002 | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted; the owner's review superseded by ADR-018, where disclosure stands by ADR-031 |
 | ADR-003 | Pages are prerendered from authored files; the browser calls its own origin only; there are no accounts | Superseded by ADR-013 |
 | ADR-004 | Curated content is written as files in the web repository and reviewed by commit | Accepted; where the files sit amended by ADR-020 |
 | ADR-005 | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Superseded by ADR-014 |
@@ -2167,6 +2169,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-028 | A map may hold a narrow file for phones | Accepted |
 | ADR-029 | Alvin is the fourth craft model of V1 | Accepted |
 | ADR-030 | Shinkai 6500 is the fifth craft model, in version 1.1 | Accepted |
+| ADR-031 | That Bathys is made with AI is said once, on the Colophon | Accepted |
 
 ### External dependencies
 
@@ -2185,6 +2188,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.93 · 2026-12-31 · ADR-031: §constraints/no-machine-made-text and §components say that disclosure stands on the
+  Colophon alone. `map`: ADR-031, RFC-008 v0.7, RFC-013 v0.6.
 - v0.92 · 2026-12-30 · §contracts/curated-files: a scene may draw the bottom of its dive (`bottom`).
 - v0.91 · 2026-12-30 · §components/ocean-extension Commands: `el-nino`, `seas`, `places-today` and `ocean-floats`.
   `map`: RFC-023 v0.5.

@@ -162,8 +162,8 @@ checks the shape. The body is a list of blocks:
 - At most two quotations, each taken word for word from a source and attributed.
 - Use only facts from the research note. Where sources disagree, say so; do not pick one.
 - Say what is not known. An inferred leg is called inferred in the text and on the map.
-- The page's one intro line is "Bathys Atlas · <subject>". That the text is drafted with AI is said in the sources
-  block at the foot of the page (ADR-002).
+- The page's one intro line is "Bathys Atlas · <subject>". No line says that the text is drafted with AI: the Colophon
+  says that of the whole site, once (ADR-031).
 
 ### 6a. Scientific review
 
@@ -195,7 +195,7 @@ Open `/atlas/place/{id}/story` at 1440px and 390px (`npm run dev` in `web/`): no
 every picture with its credit line. Then count the words, check that no two figures in the text column are adjacent,
 and read the article once against UXS-001's acceptance criteria. The scientific review (6a) is part of verification:
 when every mark is resolved, `reviewed` holds `{ "on": "<date>", "file": "<review file in {research}>" }`
-(ADR-018). Until then the page says it is not reviewed, and a release build gives it no page (ADR-019).
+(ADR-018). Until then a release build gives it no page (ADR-019). No page says whether it was reviewed.
 
 ## Troubleshooting
 

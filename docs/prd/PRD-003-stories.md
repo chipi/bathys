@@ -1,6 +1,6 @@
 # PRD-003 — Stories
 
-> **Status** · Draft v0.7 · 2026-12-27  
+> **Status** · Draft v0.8 · 2026-12-31  
 > **Sources** · BA-02 §5, ADR-002, ADR-011, the owner's decisions D5, D18, D38, D39, D90 and D102, the mock-up
 > (`web/mockup/stories-index.html`, `stories.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
@@ -35,8 +35,8 @@ warm water, to fishing and to what is not known. Animals and places named in the
 its Atlas page. A claim carries a small marker that opens the evidence: the claim, what was observed, and the source.
 A margin note says what a sentence alone would mislead about: a school is not a hunt. A chart sits where the text
 needs it, with the region, the average it is measured against and the product named under it. The story is read, at
-the reader's own pace, and nothing plays it for her. Where its words were drafted with a language model, Bathys says
-so, and they have passed an independent scientific review.
+the reader's own pace, and nothing plays it for her. The page carries no label about how its words were made; the
+Colophon says once that Bathys is made with AI (ADR-031).
 
 A dive or an expedition also carries a story inside its Atlas entry, told in dated beats (see
 [PRD-004](PRD-004-atlas.md)). With the Science Lens on, a word that Science explains is marked, and a note says what
@@ -96,6 +96,7 @@ story in V1 has only its telling to do so. The first six of each are written to 
 
 ## Changelog
 
+- v0.8 · 2026-12-31 · A story carries no line about drafting or review.
 - v0.7 · 2026-12-27 · Stories opens on a lead story, then the other stories by their questions, then feature articles by
   their pictures, then the collections.
 - v0.6 · 2026-12-25 · The release gate for drafted prose is the independent scientific review (D102, ADR-018); ADR-017
