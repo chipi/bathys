@@ -40,6 +40,7 @@ realigned when the mock-up arrives.
 | [UXS-017](UXS-017-the-sea-week-by-week.md) | science: the sea week by week | Verified against prototype |
 | [UXS-018](UXS-018-pulse-ice.md) | pulse: sea ice | Verified against prototype |
 | [UXS-019](UXS-019-pulse-reefs.md) | pulse: reefs | Verified against prototype |
+| [UXS-020](UXS-020-pulse-slow-changes.md) | pulse: slow changes | Verified against prototype |
 | [UXS-021](UXS-021-what-we-watch.md) | data: What we watch, the list | Verified against prototype |
 | [UXS-022](UXS-022-a-watch-page.md) | data: the page of one question | Verified against prototype |
 

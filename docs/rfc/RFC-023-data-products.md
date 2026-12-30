@@ -59,6 +59,10 @@ table says they exist.
 | Places today | What is the sea doing at our places? | OISST, heatwave state, curated places | `places-today`, after heatwaves | new | daily | `/data/watch/places` |
 | Reef heat | How long have our reefs been too warm? | Coral Reef Watch's daily files, our reef places | `reef-heat`, a head of its own | Coral Reef Watch's measure | daily | `/data/watch/reef-heat` |
 | Sea ice | How much sea ice is there, and where is less than usual? | NSIDC Sea Ice Index: daily and regional extent, daily concentration maps | `sea-ice`, a head of its own | `sea-ice-v1` | daily | `/data/watch/sea-ice` |
+| Sea slices | What is the sea like from the surface to the floor along any line? | World Ocean Atlas 2023; ETOPO1 sea floor | `sea-slices`, a head of its own | `sea-slices-v1` | with a new edition | `/data/watch/sea-slices` |
+| Sea this month | How does the sea below the surface differ from usual? | Argo floats mapped by Roemmich and Gilson | `sea-this-month`, a head of its own | `sea-month-v1` | monthly | `/data/watch/sea-this-month` |
+| Slow records | How have the heat, level and acidity of the sea changed? | NOAA NCEI, University of Colorado, Hawaii Ocean Time-series | `slow-records`, a head of its own | `slow-records-v1` | as each provider adds | `/data/watch/slow-records` |
+| The cut along the Equator | How much warmer or cooler than usual is the water under the Equator? | Argo floats mapped by Roemmich and Gilson | `sea-under`, on `sea_month`'s reading | `sea-under-v2` | monthly | `/data/watch/sea-under` |
 | Ocean floats | Where are the floats that reported lately? | Argo profile index | `argo.index`, a head of its own | new | daily | `/data/watch/ocean-floats` |
 
 | Product | Surfaces | State today | Missing |
@@ -70,6 +74,9 @@ table says they exist.
 | Places today | A place's panel and its timeline (routes 7 and 8) | Built, worked out when asked from the newest day file and the stored heatwave state | A published revision that names its inputs; page |
 | Reef heat | Pulse, reefs | Built as a command run by hand (below) | The data job and its schedule; a reef's own page |
 | Sea ice | Pulse, sea ice | Built as a command run by hand, the first product (below) | The data job, its schedule and its page |
+| Sea slices | Pulse, slow changes | Built as a command run by hand (below) | The data job, its schedule and its page |
+| Sea this month | Pulse, slow changes | Built as a command run by hand (below) | The same |
+| Slow records | Pulse, slow changes | Built as a command run by hand (below) | The same |
 | Ocean floats | The count in "See it now" (route 1); route 10 serves positions | Built as a data job: latest positions, the whole index each time | History of the count; a page that draws the positions; page |
 
 ### Sea ice, the first product
@@ -160,6 +167,38 @@ days, which can be a little lower.
 Measured on 30 December 2026, for 29 December: the first run took 120 s and fetched about 660 MB in 82 files, all but
 5 MB removed once read; it keeps the newest day's two files, about 5 MB, and the values read. A run with nothing new
 takes about 1 s. The bundle is 12 KB of numbers and 120 KB of map.
+
+### The products of the slow changes
+
+Three commands keep the contract below, without the platform's schedule. Route 28 serves each bundle and route 30 its
+layers.
+
+- `sea-slices` (`sea_slices.py`) takes oxygen, temperature and salt of the World Ocean Atlas 2023 at 31 depths, and
+  the temperature of 1955 to 1964 and 2015 to 2022 with the count of observations behind each, one value a degree.
+  The change is shown only where both periods were measured nearby, with a soft edge. The sea floor is the deepest
+  value of each tenth of a degree from NOAA ETOPO1: every second arc-minute, and every arc-minute where the sea is
+  deeper than 6,000 m, so that a trench keeps its depth. It publishes only where the oxygen lies in a plausible range
+  and the floor holds a trench deeper than 10,500 m.
+- `sea-this-month` (`sea_this_month.py`, reading with `sea_month.py`) takes the newest month of the floats' mapped
+  temperature against the same month of 2004 to 2018, counted once from the provider's record of 695 MB, which is
+  removed once reduced. The mapping overshoots where few floats reported: under a surface of 25 °C or more no level
+  reads warmer than the surface. A warm patch that is high from the surface down stays. For the cut along the
+  Equator it also counts the warmest and the coolest of the mean from 2° south to 2° north, down to 400 m, the box of
+  "Under the surface", so that one month has one number.
+- `slow-records` (`slow_records.py`) publishes `sea-heat`, `sea-level` and `sea-acidity`, each with its own evidence,
+  so that each is shown only where its provider's terms allow. A year of sea level counts once it holds its January
+  and its December. The finer records, heat by quarter and every measurement of the sea level, are a layer of their
+  bundle named `detail`, holding JSON, fetched only when a reader opens the chart.
+
+### The cut along the Equator
+
+The command `sea-under` (`sea_under.py`) reads the mapped floats and the usual of each month through `sea_month.py`
+and publishes the twelve newest months of the cut from 130° E to 79° W, 2° S to 2° N, down to 400 m, served by routes
+28 and 29 under `sea-under`. Its warmest and coolest points are those `sea_this_month.py` counts, so that one month has one number in both
+views, and it shares that product's dataset row and its showing. It publishes only where all twelve months are held, each holds a value in nine tenths of
+the surface of the cut and no cell is 20 °C or more from its usual, and where the newest month does not go back. Its
+revision is the digest of every input's SHA-256. Measured on 30 December 2026 with the usual already counted and one
+month held: 6 s, 11 months of about 6.7 MB each fetched, a bundle of 27 KB of figures and 21 KB of frames.
 
 ### The contract every product keeps
 
@@ -581,7 +620,9 @@ One ADR: what a data product is, its contract, and how the products are chained 
   | 2026-08-10 | 0.8351 | 0.8348 |
 
   No month's value changes at two decimals.
-- v0.4 · 2026-12-30 · Sea ice, the first product built: the catalogue and its own section.
+- v0.4 · 2026-12-30 · The first products built, sea ice, reef heat, those of the slow changes and the cut along the
+  Equator, `sea-under`: the catalogue and a section for each, with the check of the reef thresholds and of a reef's
+  value against the provider's pages and station series.
   Steps 1, 2, 2a and, but for one home of the global mean, 3 built: one file of named areas,
   input revisions, the comparison record, ocean temperature. Rule 4: no new revision where no input differs. New:
   the answer a product publishes; the pages at `/data/watch`.

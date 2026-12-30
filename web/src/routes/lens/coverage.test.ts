@@ -106,6 +106,11 @@ const ROUTES: Route[] = [
 		load: 'pulse/reefs/+page.server.ts',
 		address: () => '/pulse/reefs'
 	},
+	{
+		page: 'pulse/slow-changes/+page.svelte',
+		load: 'pulse/slow-changes/+page.server.ts',
+		address: () => '/pulse/slow-changes'
+	},
 	{ page: 'stories/+page.svelte', load: 'stories/+page.server.ts', address: () => '/stories' },
 	{
 		page: 'stories/[id]/+page.svelte',

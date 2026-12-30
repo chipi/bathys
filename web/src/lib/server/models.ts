@@ -266,10 +266,14 @@ export type DiveDay = Day & { craft: { src: string | null }; own: boolean };
 
 // The scene's own stops, or those of the figure it names; beside the depth, the craft as drawn.
 function dayOf(model: ModelFile): DiveDay | undefined {
-	const { stops, figure } = model.scene!;
+	const { stops, figure, opens } = model.scene!;
 	if (stops) {
 		const drawn = model.side ? stillOf(model, model.side) : undefined;
-		return { ...ownDay(stops, model.sources), craft: { src: drawn?.src ?? null }, own: true };
+		return {
+			...ownDay(stops, model.sources, opens),
+			craft: { src: drawn?.src ?? null },
+			own: true
+		};
 	}
 	const section = figureView(figure!)?.section;
 	return section && { ...section, own: false };

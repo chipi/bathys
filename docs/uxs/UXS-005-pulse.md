@@ -107,6 +107,7 @@ An event, 960px and up
 | Years | A line a year, older darker, the newest amber, with a key of the shade and two degree marks; a panel with today's temperature to two decimals and the four warmest years on this day. While the newest year holds fewer than 30 days, the year before stays amber and named beside it, and the newest is marked by its dot and number. |
 | Stripes | One thin stripe a year, its colour the year's average to today's day of the year. While the newest year holds fewer than 30 days it has no stripe, each colour is the whole year's average, and the line under the band says so. |
 | El Niño's year | Five seas on one scale with month names under the last; or the Equator across the Pacific, the twelve months from top to bottom, a fine line at each degree. Both run through the twelve months to the newest day; the year stands under the first month named and under January. |
+| Under the surface | A third view of El Niño's year, there only while the section has that title and the cut's data is served. The Pacific cut open along the Equator from Indonesia and New Guinea to Ecuador, 131° E to 80° W, 0 to 400 m, one month large: degrees from the same month of the baseline in colour, the 20 °C depth as a solid line and its usual as a dashed one, the warmest point named with value and depth (under the picture below 600px), the month's name and the word surface at the top. Fine contours at −4, 4 and 7 °C and a bold one at 10 °C, so that the core reads without colour vision. Under it a key with those values and both lines, a text button that plays the months, absent with reduced motion, one small picture for each of the last twelve months (four to a row below 600px; the first and January with their year), the source and the citation the provider asks for, linked to its DOI. The three views stay on one row; below 600px, where the screen is 600px high or more, the large picture stays in view while the small ones are used. The last twelve months, not the calendar year, so that January shows a year. |
 | Today's strong heatwaves | A river of the fourteen largest over the same twelve months, each from its "since" day or from their start, names only where they fit whole (the three largest as a key on a phone); or every area as a circle on a straight scale of days, with a reference circle of 1 million km². The day stands beside the picker. |
 | Where they are | Rows of a circle to scale, name, strength and start, days, and sea covered at its peak; twelve, then the rest from a summary. |
 | Look closer | One chart: Warmer than average, Temperature or Share in a heatwave; 30 days, 1 year, Since 2020; for the share the two baselines as a picker of the same kind. Its values' names stand left of the plot; the day read, the highest day and the preliminary end are marked. |
@@ -131,9 +132,9 @@ Static appearance per state. No timing and no transitions.
 | Active | The chosen picker word is light with an amber rule under it. |
 | Focus | A 2px outline in `--accent` on links, pickers, summaries, the chart and each stream and circle. |
 | Disabled | No control is drawn disabled. |
-| Loading | The stored still of the map with its sentence; the room of the day is held, so that nothing below jumps. |
+| Loading | The stored still of the map with its sentence until the day is known, then the sea floor alone until that day's map is there; the room of the day is held, so that nothing below jumps. |
 | Empty | "No strong heatwave area on" the day. Corrections reads "None for this event. Corrections stay visible on the record." |
-| Error | "The day's data could not be loaded." under the still; each block below says so for itself, with "Try again". |
+| Error | "The day's data could not be loaded." under the still, or under the sea floor alone where the day is known and its map is not; each block below says so for itself, with "Try again". |
 
 ## Accessibility
 
@@ -172,6 +173,21 @@ Pulse reads one bundle a day (RFC-022) for everything down to the river and circ
   2000 average. The sentence that it showed off Peru first is said only of a year in which one is under way and the sea
   off Peru passed +2 °C before the Equator did.
 
+- Under the surface asks for its months only when the view is first opened, and nothing moves until the reader presses
+  to play. It reads the bundle `sea-under` (RFC-023), served only once its dataset
+  is cleared; until then there is no tab. The server says in the day's Pulse bundle whether it is, so no request is
+  added. A line under the lead says the data is late from the sixteenth day after the end of the month that should
+  follow. Its words are worked out from the newest month. The slope of the 20 °C line is its mean
+  depth from 140° E to 180° less that from 130° W to 90° W, taken as a share of the usual slope: within a quarter of
+  level it has "nearly gone" where an earlier month held three quarters, and else lies "nearly level"; further the
+  other way it "slopes the other way"; under three quarters "less than usual", up to five quarters "much as usual",
+  above that "more steeply". Warmth is said to have built up from west to east only
+  where the newest warmest point is 6 °C or more above usual, 50 m or deeper, and at least 40° east of an earlier one of
+  4 °C or more; after it, that it has eased in the middle of the ocean since the month before, where the mean of 0 to
+  300 m from 180° to 100° W, above usual then, has fallen by 0.3 °C or more. A month names its coolest water in place
+  of its warmest where that lies further from usual. The source line says that the pictures are smooth monthly maps of
+  scattered floats and that depth is exaggerated against distance. What an El Niño does there is
+  [NOAA's account](https://www.pmel.noaa.gov/elnino/what-is-el-nino).
 - An event's page names the area by the ocean region of its centre, then the place it was found at, then one ruled
   row each for status, since, last day or "Still going", days, peak area, category, peak warmth, peak day, centre,
   baseline and method.
@@ -195,7 +211,8 @@ Pulse reads one bundle a day (RFC-022) for everything down to the river and circ
 
 - v0.10 · 2026-12-30 · Across a new year: twelve months to the newest day in El Niño's year and the river, the El Niño's
   year of beginning, the year before beside a new one with few days, stripes and shares from 30 days. From 900px to
-  1,439px the map is cut at the sides and no longer widens the page.
+  1,439px the map is cut at the sides and no longer widens the page. The still never stands under the words of
+  another day. A third view of El Niño's year, Under the surface, with the numbers of Slow changes.
 - v0.9 · 2026-12-30 · Pulse drawn anew: the map and its display, the years, El Niño's year, the heatwaves as a river
   and circles, the list, one chart to look closer and three closing columns. The anomaly globe, the month's strip and
   the method block of the mock-up are gone from it.

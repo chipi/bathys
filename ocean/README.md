@@ -137,9 +137,10 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 
 The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `ocean-temperature`,
 `el-nino`, `seas`, `interactive-build` for each figure, `heatwave-detect` for both baselines, `marine-heatwaves`,
-`interactive-build --id pulse`, `sea-ice`, `reef-heat` and `argo-index`. `heatwave-detect` needs the thresholds that
-`heatwave-climatology` builds once. A figure's bundle that is not built, a refused claim among the reasons, stays as
-it was: the steps after it run, and `make refresh` fails at its end.
+`interactive-build --id pulse`, `sea-ice`, `reef-heat`, `sea-slices`, `sea-this-month`, `sea-under`,
+`slow-records` and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once. A
+figure's bundle that is not built, a refused claim among the reasons, stays as it was: the steps after it run, and
+`make refresh` fails at its end.
 
 | Command | Does |
 |---|---|
@@ -254,6 +255,34 @@ bundle of `/pulse/reefs`. The first run fetches about 660 MB and keeps only the 
 The relief picture under its map is drawn once from NOAA ETOPO1 by `scripts/paint_reef_relief.py` and kept with the
 site's pictures.
 
+## Slow changes
+
+`sea-slices`, `sea-this-month` and `slow-records` publish the bundles of `/pulse/slow-changes` (RFC-023). The first
+run of `sea-slices` fetches about 250 MB and takes as long as the atlas's server takes; the first run of
+`sea-this-month` fetches the record of 2004 to 2018, 695 MB, and needs about 3 GB of free disk while it reduces it.
+Later runs fetch only what is new. A record is served only once its dataset is cleared.
+
+```bash
+.venv/bin/python -m podcast_scraper.cli sea-slices
+.venv/bin/python -m podcast_scraper.cli sea-this-month
+.venv/bin/python -m podcast_scraper.cli slow-records
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset noaa-woa23 --show yes --basis "why"
+```
+
+The datasets are `noaa-woa23`, `scripps-rg-argo`, `noaa-ncei-ocean-heat`, `cu-gmsl` and `hot-surface-co2`.
+
+## Under the surface
+
+`sea-under` fetches the monthly maps of the Argo floats that it does not hold into `$OCEAN_DATA_DIR/raw/argo-rg/`
+and publishes the cut along the Equator drawn on `/pulse`. The first run of any view of these maps also fetches the
+record of 2004 to 2018, about 695 MB, keeps what it counts from it in `$OCEAN_DATA_DIR/argo-rg/` and removes it.
+Nothing is served until the dataset is cleared (RFC-014, "The terms of the slow changes").
+
+```bash
+.venv/bin/python -m podcast_scraper.cli sea-under
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset scripps-rg-argo --show yes --basis "why"
+```
+
 ## Argo floats
 
 `argo-index` stores the latest position of each Argo float from the global profile index, one file of about 60 MB
@@ -308,7 +337,7 @@ share's), `/events?status=&baseline=` (route 4, the strong heatwave areas), `/pl
 route 21), the day file (`/day-files/{day}?rev=`), the days held (`/days?from=&to=`, route 26), one day's revision
 and evidence (`/days/{day}`, route 27) and the Argo floats in a box
 (`/layers/floats?bbox=west,south,east,north`, route 10), and the data products' answers (`/watch`, `/watch/{id}` and
-`/watch/{id}/map?rev=`, routes 30 to 32; RFC-023).
+`/watch/{id}/map?rev=`, routes 31 to 33; RFC-023).
 A value's `state` is `late` when its day is more than 3 days old, or when the job that writes what is served has not
 succeeded for more than 2 days (RFC-001 §6): `series-build` (`oisst.aggregate`) for `/today` and `/series`;
 `days-load` (`oisst.daily`) or `day-file` (`dayfile.write`) for `/days`; `argo-index` (`argo.index`) for

@@ -476,6 +476,8 @@ export interface Apart extends Omit<ApartPlan, 'rows' | 'inner'> {
 export interface SceneWorld extends ShippedScene {
 	// The scene's own day, where no figure tells it. Times are given for every stop or for none.
 	stops?: OwnStop[];
+	// The stop of its own day the page opens on, where that is not the deepest.
+	opens?: string;
 	// The scene is reviewed apart from its model; a release draws none that is not.
 	reviewed: false | { on: string; file: string };
 }

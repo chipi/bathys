@@ -55,8 +55,12 @@ def _cli() -> dict:
         obs,
         reef_heat,
         sea_ice,
+        sea_slices,
+        sea_this_month,
+        sea_under,
         seas,
         series,
+        slow_records,
         temperature,
         worker,
     )
@@ -83,6 +87,10 @@ def _cli() -> dict:
         "marine-heatwaves": CliCommand(parse=marine_heatwaves.parse, run=marine_heatwaves.run_cli),
         "el-nino": CliCommand(parse=el_nino.parse, run=el_nino.run_cli),
         "seas": CliCommand(parse=seas.parse, run=seas.run_cli),
+        "sea-slices": CliCommand(parse=sea_slices.parse, run=sea_slices.run_cli),
+        "sea-this-month": CliCommand(parse=sea_this_month.parse, run=sea_this_month.run_cli),
+        "sea-under": CliCommand(parse=sea_under.parse, run=sea_under.run_cli),
+        "slow-records": CliCommand(parse=slow_records.parse, run=slow_records.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
     return obs.observed(commands)

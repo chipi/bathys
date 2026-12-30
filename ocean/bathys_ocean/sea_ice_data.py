@@ -151,7 +151,7 @@ def map_fields(today: np.ndarray, share: np.ndarray, shelves: bool) -> list[np.n
 
 
 def beyond_usual(share: np.ndarray, today: np.ndarray, areas: np.ndarray) -> float:
-    """The area of today's ice where there is usually none, which the page's orange does not
+    """The area of today's ice where there is usually none, which the page's violet does not
     take from what is missing."""
     return float(areas[icy(today) & ~(share >= 0.5)].sum())
 
