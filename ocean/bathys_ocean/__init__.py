@@ -52,6 +52,7 @@ def _cli() -> dict:
         measure,
         obs,
         series,
+        temperature,
         worker,
     )
 
@@ -71,6 +72,7 @@ def _cli() -> dict:
         "interactive-build": CliCommand(
             parse=interactive_build.parse, run=interactive_build.run_cli
         ),
+        "ocean-temperature": CliCommand(parse=temperature.parse, run=temperature.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
     return obs.observed(commands)

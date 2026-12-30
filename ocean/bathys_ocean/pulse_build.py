@@ -358,8 +358,11 @@ def facts(
     thr: cells.Thresholds,
     root: Path,
     read: Read = read_day,
+    given: dict | None = None,
 ) -> tuple[dict, np.ndarray]:
-    """``(data, map)``: what the page says and the grid it paints."""
+    """``(data, map)``: what the page says and the grid it paints. ``given`` is what products hold,
+    taken in place of working it out here."""
+    given = given or {}
     by_day = {item.day: item for item in held}
     last = max(by_day)
     shown = last - timedelta(days=SHOWN_BACK)
@@ -510,7 +513,7 @@ def facts(
         "pacific": pacific(by_day, sea_days, thr, read),
         "today": {
             "sst": round(daily_sst[last.isoformat()], 3),
-            "anom": _mean(anom, taken["ocean"]),
+            "anom": given.get("today-anom", _mean(anom, taken["ocean"])),
             "same-day": sorted(on_day, key=lambda p: -p[1])[:4],
         },
         "events": [_event(e, first_day) for e in events],
@@ -533,9 +536,11 @@ def build(
     events: Sequence[dict],
     published: Published,
     read: Read = read_day,
+    temperature=None,
 ) -> built.Bundle:
     """The bundle, written under its revision; nothing of it where it would not agree with what is
-    published."""
+    published. ``temperature`` is what the product ``ocean-temperature`` holds
+    (``temperature.Known``): the page takes the days it has from it."""
     if not held:
         raise LookupError("no day file is held")
     thr = cells.thresholds(root, BASELINE)
@@ -547,10 +552,18 @@ def build(
         lambda year: year_shares(root, by_day, year, thr),
         lambda year: share_days(by_day, year),
     )
-    sst = shares(
-        by_day, out / ID / "sst.json", built.METHOD_VERSION, lambda y: year_sst(by_day, y, read)
-    )
-    data, grid = facts(held, events, daily, sst, thr, root, read)
+    taken = {} if temperature is None else temperature.series["ocean"]
+    of_product = {d.isoformat(): round(v, 4) for d, v in taken.items() if d in by_day}
+
+    def sst_of(year: int) -> dict[str, float]:
+        found = {d: v for d, v in of_product.items() if d.startswith(f"{year}-")}
+        return found or year_sst(by_day, year, read)
+
+    sst = shares(by_day, out / ID / "sst.json", built.METHOD_VERSION, sst_of) | of_product
+    given = {}
+    if temperature is not None:
+        given["today-anom"] = temperature.series["ocean-anomaly"][max(by_day)]
+    data, grid = facts(held, events, daily, sst, thr, root, read, given)
     check_published(data, published)
     record_of = {
         "figure": ID,
@@ -573,6 +586,8 @@ def build(
         },
         "events": _digest(data["events"]),
     }
+    if temperature is not None:
+        record_of["products"] = {temperature.product: temperature.rev}
     manifest = (json.dumps(record_of, indent=1) + "\n").encode("utf-8")
     rev = hashlib.sha256(manifest).hexdigest()[:16]
     folder = out / ID / rev

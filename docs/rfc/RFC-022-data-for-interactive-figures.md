@@ -51,7 +51,8 @@ The `ocean` extension builds a bundle per figure, as it builds day files.
 The command `interactive-build` and routes 28 and 29 (TA §contracts/route-table), with `interactive_build.py` as the one
 home of the areas, the classes of a frame and the claims a figure may make.
 
-- The year chart takes every day held; the time map one day in seven, as its prototype does.
+- The year chart takes every day held, from 2020 as the product `ocean-temperature` holds it
+  ([RFC-023](RFC-023-data-products.md)); the time map one day in seven, as its prototype does.
 - A bundle's evidence is its manifest, every input file with its SHA-256, recorded as a monthly region value's is.
 - The revision is the manifest's digest. The manifest names every input file, the areas and the method version, and
   a test holds the bytes of a made-up record's bundles to that version
@@ -142,6 +143,7 @@ One ADR: how figure data is built, stored, served and refreshed.
 
 ## Changelog
 
-- v0.6 · 2026-12-30 · The manifests name everything read; the kept years are keyed by their files.
+- v0.6 · 2026-12-30 · The manifests name everything read; the kept years are keyed by their files; the year chart
+  and Pulse take the days from 2020 from `ocean-temperature`.
 - v0.5 · 2026-12-30 · The Pulse bundle across a new year; the sentences of the sea year by year name
   whole years; a figure that is not built no longer stops the refresh.

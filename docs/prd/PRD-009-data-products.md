@@ -1,6 +1,6 @@
 # PRD-009 — Data products
 
-> **Status** · Draft v0.2 · 2026-12-30  
+> **Status** · Draft v0.3 · 2026-12-30  
 > **Sources** · The owner's request of 2026-12-30; PRD-002, PRD-007; [RFC-023](../rfc/RFC-023-data-products.md)  
 > **Audiences** · curious-non-specialist, diver, student-researcher, developer-data-user (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher, PA §audiences/developer-data-user)  
 > **Promises** · the-ocean-today, evidence-on-every-claim, science-you-can-check, open-data-with-terms (PA §promises/the-ocean-today, PA §promises/evidence-on-every-claim, PA §promises/science-you-can-check, PA §promises/open-data-with-terms)  
@@ -42,7 +42,7 @@ data behind it, the day of the value and the page's address. Reuse its chart: th
 to put beneath it, under the terms the page states. Link to it: the address stays. There is no file of numbers here
 and no address for programs; a reader who wants the numbers gets them from the people who made the measurements.
 
-**Where it lives.** The pages stand under Data, at `/data/products`. Data in the bar opens Sources and credits, and a
+**Where it lives.** The pages stand under Data, at `/data/watch`, under the name "What we watch". Data in the bar opens Sources and credits, and a
 block at its top leads to the products. A number on Pulse, on a figure or in an article leads to its product.
 
 ## Why now
@@ -87,6 +87,7 @@ gives the number more authority than it has, and quoting it correctly spreads th
 
 ## Changelog
 
+- v0.3 · 2026-12-30 · The section is "What we watch", at `/data/watch`.
 - v0.2 · 2026-12-30 · No downloads or public address; histories from 2020; Coral Reef Watch's measure for reef heat;
   Data in the bar still opens Sources and credits.
 - v0.1 · 2026-12-30 · Created.

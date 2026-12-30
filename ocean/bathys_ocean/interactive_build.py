@@ -313,9 +313,11 @@ def series_of(
     names: Sequence[str],
     read: Callable[[Path, str], np.ndarray],
     box: Map | None = None,
+    known: dict[str, dict[date, float]] | None = None,
 ) -> tuple[dict[str, list], dict[int, list[np.ndarray]], dict[int, list[str]]]:
     """``(series, frames, drawn)``: each named area's mean of ``variable`` on each day of ``held``
-    and, with a ``box``, the frames of the days of its editions by year, with those days."""
+    and, with a ``box``, the frames of the days of its editions by year, with those days. A day
+    whose every value ``known`` holds, and that has no frame, is not read."""
     # The sea's mask is the same on every day; the newest gives it.
     sea = np.isfinite(read(held[-1].path, variable))
     taken = areas(sea, names)
@@ -323,11 +325,16 @@ def series_of(
     frames: dict[int, list[np.ndarray]] = {}
     drawn: dict[int, list[str]] = {}
     for item in held:
+        year = item.day.year
+        framed = bool(box) and any(a <= year <= b for a, b in box.editions)
+        if known and not framed and all(item.day in known.get(name, ()) for name in names):
+            for name in names:
+                series[name].append(known[name][item.day])
+            continue
         field = read(item.path, variable)
         for name, area in taken.items():
             series[name].append(mean_over(field, area))
-        year = item.day.year
-        if box and any(a <= year <= b for a, b in box.editions):
+        if framed:
             frames.setdefault(year, []).append(classes(field, box))
             drawn.setdefault(year, []).append(item.day.isoformat())
     return series, frames, drawn
@@ -362,13 +369,17 @@ def build(
     claims: Sequence[dict] = (),
     read: Callable[[Path, str], np.ndarray] = read_field,
     stated_to: str | None = None,
+    known=None,
 ) -> Bundle:
     """The bundle of one figure from ``held``, written under its revision. ``stated_to`` is the day
-    of which the content states what its sentences name."""
+    of which the content states what its sentences name. ``known`` is the values a product holds
+    (``temperature.Known``), taken in place of the files of its days."""
     figure = FIGURES[figure_id]
     if not held:
         raise LookupError("no day file is held")
-    series, frames, drawn = series_of(held, figure.variable, figure.series, read, figure.map)
+    series, frames, drawn = series_of(
+        held, figure.variable, figure.series, read, figure.map, known and known.series
+    )
     dates = [item.day for item in held]
     named = name_claims(claims, dates, series)
     check_claims(claims, dates, series, named)
@@ -403,6 +414,8 @@ def build(
         for item in held
     ]
     record_of = {"figure": figure_id, "method": method, "inputs": listed}
+    if known:
+        record_of["products"] = {known.product: known.rev}
     manifest = (json.dumps(record_of, indent=1) + "\n").encode("utf-8")
     rev = hashlib.sha256(manifest).hexdigest()[:16]
     data = {
@@ -426,7 +439,7 @@ def build(
     return Bundle(figure_id, rev, folder, manifest, held)
 
 
-def record(conn: Connection, bundle: Bundle) -> int:
+def record(conn: Connection, bundle: Bundle, baseline: str | None = None) -> int:
     """The bundle's evidence record: its manifest, as a month's value has one (``series.py``)."""
     from sqlalchemy.dialects.postgresql import insert
 
@@ -453,7 +466,8 @@ def record(conn: Connection, bundle: Bundle) -> int:
             bbox="-180,-90,180,90",
             method_version=METHOD_VERSION,
             # The comparison record holds the anomaly off Peru among its values.
-            climatology=(
+            climatology=baseline
+            or (
                 None
                 if bundle.id in FIGURES and FIGURES[bundle.id].variable != "anom"
                 else "1971-2000"
@@ -526,15 +540,20 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     today = datetime.now(timezone.utc).date()
 
     def work(day: date) -> int:
+        from . import temperature
+
         held = inputs(root, day, FIGURES[args.id].step)
+        out = bundles_dir(root)
         if args.id == "pulse":
             from . import pulse_build
 
+            known = temperature.values(out, held)
             with rw_engine().connect() as conn:
                 events, published = pulse_build.open_events(conn)
-            bundle = pulse_build.build(held, bundles_dir(root), root, events, published)
+            bundle = pulse_build.build(held, out, root, events, published, temperature=known)
         else:
-            bundle = build(args.id, held, bundles_dir(root), claims, stated_to=stated_to)
+            known = temperature.values(out, held) if args.id == "sea-surface-years" else None
+            bundle = build(args.id, held, out, claims, stated_to=stated_to, known=known)
         with rw_engine().begin() as conn:
             evidence_id = record(conn, bundle)
         point(bundles_dir(root), bundle, evidence_id)

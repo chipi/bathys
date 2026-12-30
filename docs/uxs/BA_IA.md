@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.43 · 2026-12-30  
+> **Status** · v0.44 · 2026-12-30  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -178,8 +178,8 @@ provider) and a reuse kit for a chart (citation, image, credit line, no
 data). There is no API documentation, there are no downloads, and V1 has
 no form or link for reporting an error (D9).
 
-Proposed (PRD-009, not built): the data products at `/data/products`, with a page for each at
-`/data/products/{id}`: the question it answers, today's value, how it is made, its limits, freshness, sources,
+Proposed (PRD-009, not built): the catalogue "What we watch" of the data products at `/data/watch`, with a page for each at
+`/data/watch/{id}`: the question it answers, today's value, how it is made, its limits, freshness, sources,
 where it appears and how to read, cite, reuse and link it. Sources and credits leads to them from its top. They
 add no download and no address for programs.
 
@@ -296,8 +296,8 @@ design flavours and is not part of the product.
 | Every science article | `/science/articles` | not in the mock-up | Built. No science section takes the id `articles` |
 | Lab | `/lab` | `lab.html` | After V1 (D44) |
 | Sources and credits | `/data` | `sources.html` | Locked |
-| Data products | `/data/products` | not in the mock-up | Proposed (PRD-009); not built |
-| One data product | `/data/products/{id}` | not in the mock-up | Proposed (PRD-009); not built |
+| Data products | `/data/watch` | not in the mock-up | Proposed (PRD-009); not built |
+| One data product | `/data/watch/{id}` | not in the mock-up | Proposed (PRD-009); not built |
 | Credits, Colophon, Library | `/credits`, `/colophon`, `/library` | `credits.html`, `colophon.html`, `library.html` | Proposed (RFC-007) |
 | About this project, Privacy | `/about`, `/privacy` | not in the mock-up | Built |
 | Sitemap and robots file | `/sitemap.xml`, `/robots.txt` | not in the mock-up | Built; only where the site's address is set (RFC-020) |
@@ -572,6 +572,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.44 · 2026-12-30 · The catalogue of data products is "What we watch", at `/data/watch` (PRD-009).
 - v0.43 · 2026-12-30 · Data products proposed under `/data` (PRD-009): §surfaces/data, §url-structure, §surface-map.
 - v0.42 · 2026-12-30 · The front of Stories: §surfaces/stories; the collection shown as The sea is changing.
 - v0.41 · 2026-12-30 · Names are upright in the text face and only scientific names italic; the catalogues of missions and

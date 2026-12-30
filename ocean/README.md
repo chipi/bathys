@@ -135,7 +135,8 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 .venv/bin/python -m podcast_scraper.cli datasets-export --out datasets.json            # before a site build
 ```
 
-The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `interactive-build` for each figure,
+The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `ocean-temperature`,
+`interactive-build` for each figure,
 `heatwave-detect` for both baselines, `interactive-build --id pulse` and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once. A
 figure's bundle that is not built, a refused claim among the reasons, stays as it was: the steps after it run, and
 `make refresh` fails at its end.
@@ -147,6 +148,7 @@ figure's bundle that is not built, a refused claim among the reasons, stays as i
 | `heatwave-climatology [--baseline B] [--check]` | Builds the heatwave thresholds of the baselines from the raw files of their years; `--check` checks what is built |
 | `heatwave-detect --baseline B [--full] [--check]` | Detects the heatwaves of one baseline through the newest listed day and publishes them: the daily share, the strong areas and each place's state; goes on from the stored state unless `--full` is given; `--check` checks what is published |
 | `oisst-fetch --date DAY`, `day-file --day DAY` | One day's rows, and one day's map file |
+| `ocean-temperature` | From the raw files of 2020 on, each day's mean temperature of the band, the Mediterranean and the Coral Sea box and the anomaly of the band and of each named sea (RFC-023). Reads only the days whose files changed. The year chart and `pulse` refuse to build without it |
 | `comparison-record [--check]` | Builds, once, what Pulse and the year chart and El Niño figures show of 1982 to 2019, from every raw file of those years and January 2020 and the 1982-2011 thresholds (RFC-023); `--check` checks the record held and names inputs that have changed. No step of `make refresh` |
 
 Each command but `curated-import`, `dataset-show` and `datasets-export` writes a row of `ocean_run` for each period it
