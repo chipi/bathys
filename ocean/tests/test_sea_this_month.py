@@ -6,7 +6,7 @@ from datetime import date
 
 import numpy as np
 import pytest
-from tests.test_sea_month import Provider
+from test_sea_month import Provider
 
 from bathys_ocean import products, sea_month, sea_this_month
 
