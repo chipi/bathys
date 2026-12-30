@@ -43,10 +43,12 @@ export function siteStill(id: string) {
 export function siteData(site: SiteFile): SiteData {
 	const { finishes, glow, parts, figures, reef, life, bubbles, lights, water, saucer, places } =
 		site;
-	const stops = site.stops.map(({ id, eye, look, hide, wide }) => ({
+	const stops = site.stops.map(({ id, eye, look, eye_narrow, look_narrow, hide, wide }) => ({
 		id,
 		eye,
 		look,
+		eye_narrow,
+		look_narrow,
 		hide,
 		wide
 	}));

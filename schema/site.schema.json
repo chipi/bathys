@@ -148,6 +148,12 @@
             "items": {
               "$ref": "bathys:common#/$defs/slug"
             }
+          },
+          "eye_narrow": {
+            "$ref": "bathys:model#/$defs/point"
+          },
+          "look_narrow": {
+            "$ref": "bathys:model#/$defs/point"
           }
         }
       },
@@ -487,7 +493,7 @@
           }
         }
       },
-      "maxItems": 8
+      "maxItems": 10
     },
     "water": {
       "type": "object",

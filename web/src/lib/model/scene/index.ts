@@ -296,5 +296,5 @@ export function createViewer(
 	};
 }
 
-// A site walked round is built by a module of its own, fetched when a visit asks for it.
-export const loadVisit = () => import('./village/visit.ts');
+// A site walked round is one more stage of the same viewer.
+export { createVisit, type Visit } from './village/visit.ts';

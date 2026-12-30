@@ -52,7 +52,7 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 			const [data, craft, scene] = await Promise.all([
 				read<SiteData>(dataHref),
 				craftHref ? read<SceneData>(craftHref) : null,
-				import('#lib/model/scene/index.ts').then((viewer) => viewer.loadVisit())
+				import('#lib/model/scene/index.ts')
 			]);
 			await new Promise(requestAnimationFrame);
 			if (gone) return;
@@ -313,7 +313,7 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 	}
 	@media (min-width: 700px) {
 		.mv-visit {
-			block-size: clamp(32rem, 100vh - 16rem, 56rem);
+			block-size: clamp(32rem, 100vh - 15rem, 56rem);
 		}
 	}
 	@media (max-width: 699px) {

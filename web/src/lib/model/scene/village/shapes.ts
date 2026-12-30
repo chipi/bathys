@@ -130,12 +130,7 @@ export function shapesOf(part: SitePart): THREE.BufferGeometry[] {
 	}
 	if (part.shape === 'torus') {
 		// Coarser than a craft's: a village has many rings, none seen close.
-		const ring = new THREE.TorusGeometry(
-			(p.diameter as number) / 2,
-			(p.tube as number) / 2,
-			6,
-			32
-		);
+		const ring = new THREE.TorusGeometry((p.diameter as number) / 2, (p.tube as number) / 2, 6, 32);
 		ring.applyQuaternion(
 			new THREE.Quaternion().setFromUnitVectors(
 				new THREE.Vector3(0, 0, 1),

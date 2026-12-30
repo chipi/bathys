@@ -19,7 +19,6 @@
 		<p class="stamp mv-back"><a href={data.back}>← {words.back}</a></p>
 		<h1>{words.visit}</h1>
 		<p class="mv-line">{data.line}</p>
-		<p class="mv-line">{data.moment} {data.note}</p>
 	</header>
 
 	{#key data.id}
@@ -32,6 +31,7 @@
 		/>
 	{/key}
 	{#if data.still}<p class="stamp mv-credit">{data.still.credit}</p>{/if}
+	<p class="mv-line">{data.moment} {data.note}</p>
 
 	<section aria-labelledby="stops-heading">
 		<h2 id="stops-heading">{words.stops}</h2>
@@ -133,7 +133,7 @@
 		font-size: 0.75rem;
 	}
 	.mv-credit {
-		margin-block: -24px 24px;
+		margin-block: -24px 12px;
 	}
 	section {
 		max-inline-size: 72ch;

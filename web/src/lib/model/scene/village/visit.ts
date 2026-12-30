@@ -8,7 +8,7 @@ import type { SceneData, ScenePart } from '../../types.ts';
 import { buildCraft } from '../craft.ts';
 import { createMaterials } from '../materials.ts';
 import { animals, bubbles, figures } from './life.ts';
-import { corals, createSurface, reefMesh } from './reef.ts';
+import { corals, ground as groundOf, reefMesh } from './reef.ts';
 import { shapesOf } from './shapes.ts';
 import { createWater } from './water.ts';
 
@@ -73,6 +73,8 @@ function buildings(data: SiteData, materials: ReturnType<typeof createMaterials>
 		const glow = data.glow[part.finish];
 		if (glow)
 			Object.assign(material, { emissive: material.color.clone(), emissiveIntensity: glow });
+		// Paint in shadow takes the dusk's blue, and does not turn a flat green.
+		else material.emissive.set('#07173e');
 		const mesh = new THREE.Mesh(geometry, material);
 		mesh.userData = { group: part.group, layer: part.layer };
 		if (material.transparent) mesh.renderOrder = 3;
@@ -81,12 +83,7 @@ function buildings(data: SiteData, materials: ReturnType<typeof createMaterials>
 }
 
 // The saucer as its model has it, its pieces gathered by surface. Nothing of the model is changed.
-function saucer(
-	model: SceneData,
-	leave: string[],
-	renderer: THREE.WebGLRenderer,
-	small: boolean
-) {
+function saucer(model: SceneData, leave: string[], renderer: THREE.WebGLRenderer, small: boolean) {
 	const materials = createMaterials(model);
 	const craft = buildCraft(model, materials, renderer, small);
 	craft.mounts(null);
@@ -157,12 +154,11 @@ export function createVisit(
 	scene.fog = water.fog;
 	scene.add(water.group);
 	// Evening: a low sun from the sea side, the water's own light, and the lamps of the village.
-	const above = new THREE.HemisphereLight('#8fc6dc', '#18323a', 1.7);
-	const sun = new THREE.DirectionalLight('#ffd5a0', 1.5);
-	sun.position.set(-30, 22, 10);
-	const fill = new THREE.DirectionalLight('#7aa7c4', 0.55);
-	fill.position.set(12, 8, -20);
-	scene.add(above, sun, fill);
+	const above = new THREE.HemisphereLight('#8aa6ee', '#141a3c', 1);
+	// The last of the day, from high over the open sea to the west.
+	const sun = new THREE.DirectionalLight('#a9c4f2', 1);
+	sun.position.set(-18, 30, 8);
+	scene.add(above, sun);
 	for (const { at, colour, intensity, reach } of data.lights) {
 		const light = new THREE.PointLight(colour, intensity, reach, 1.6);
 		light.position.set(...at);
@@ -176,14 +172,14 @@ export function createVisit(
 			new THREE.SpriteMaterial({
 				map: halo,
 				color: colour,
-				opacity: 0.2,
+				opacity: 0.26,
 				blending: THREE.AdditiveBlending,
 				depthWrite: false,
 				transparent: true
 			})
 		);
 		glow.position.set(...at);
-		glow.scale.setScalar(Math.min(6, reach * 0.55));
+		glow.scale.setScalar(Math.min(6, reach * 0.42));
 		glow.renderOrder = 4;
 		scene.add(glow);
 	}
@@ -195,9 +191,8 @@ export function createVisit(
 	} as unknown as SceneData);
 	const built = buildings(data, materials);
 	scene.add(...built);
-	const surface = createSurface(data.reef);
-	const ground = reefMesh(data.reef, surface, small);
-	scene.add(ground.mesh);
+	const surface = groundOf(data.reef, small);
+	scene.add(reefMesh(data.reef, data.lights, surface));
 	const people = figures(data.figures);
 	for (const group of people.values()) scene.add(group);
 	const craftMade = craft && saucer(craft, data.saucer.leave ?? [], renderer, small);
@@ -252,8 +247,10 @@ export function createVisit(
 		turned = false;
 		hide(stop.hide ?? []);
 		lens();
-		const eye = new THREE.Vector3(...stop.eye);
-		const look = new THREE.Vector3(...stop.look);
+		// A phone held upright is composed for on its own, where the stop says how.
+		const narrow = container.clientWidth < container.clientHeight;
+		const eye = new THREE.Vector3(...((narrow && stop.eye_narrow) || stop.eye));
+		const look = new THREE.Vector3(...((narrow && stop.look_narrow) || stop.look));
 		if (!fly || reducedMotion) {
 			camera.position.copy(eye);
 			controls.target.copy(look);
@@ -320,12 +317,12 @@ export function createVisit(
 		if (!flight) hold();
 		camera.lookAt(controls.target);
 		if (moving) clock += dt;
-		ground.time.value = water.time.value = clock;
+		water.time.value = clock;
 		if (air) air.time.value = clock;
 		if (moving) alive?.move(clock);
 		const day = water.from(camera.position);
-		above.intensity = 0.45 + 3.2 * day;
-		sun.intensity = 0.15 + 3 * day;
+		above.intensity = 0.65 + 3.2 * day;
+		sun.intensity = 0.25 + 2.8 * day;
 		const points = renderer.domElement.height * 0.9;
 		water.scale.value = points;
 		if (air) air.scale.value = points;
@@ -355,7 +352,7 @@ export function createVisit(
 
 	function populate() {
 		if (dead) return;
-		scene.add(corals(data.reef, surface, small));
+		scene.add(corals(data.reef, data.lights, surface, small));
 		alive = animals(data.life, small);
 		scene.add(alive.group);
 		air = bubbles(data.bubbles);

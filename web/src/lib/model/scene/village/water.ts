@@ -29,7 +29,9 @@ export function createWater(water: Water, small: boolean) {
 			vertexShader: `varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
 			fragmentShader: `uniform vec3 water; varying vec3 vP;
         void main() { float h = normalize(vP).y;
-          vec3 c = h > 0.0 ? water * (1.0 + pow(h, 1.4) * 1.5) : water * (1.0 - pow(-h, 0.7) * 0.72);
+          vec3 c = h > 0.0 ? water * (1.0 + pow(h, 1.3) * 1.9) : water * (1.0 - pow(-h, 0.7) * 0.72);
+          // Darker out over the open sea, to the west.
+          c *= 1.0 - 0.45 * smoothstep(0.1, 1.0, -normalize(vP).x) * (1.0 - max(h, 0.0));
           gl_FragColor = vec4(c, 1.0);
           #include <colorspace_fragment>
         }`
@@ -52,8 +54,8 @@ export function createWater(water: Water, small: boolean) {
           float d = length(vW - cameraPosition);
           float down = max(0.0, normalize(vW - cameraPosition).y);
           float window = smoothstep(0.55, 0.85, down + a * 0.06);
-          vec3 c = mix(water * 1.25, vec3(0.55, 0.76, 0.8), window * 0.75);
-          c += vec3(0.95, 0.72, 0.45) * pow(max(0.0, a * 0.55), 3.0) * (0.25 + window);
+          vec3 c = mix(water * 1.25, vec3(0.3, 0.45, 0.66), window * 0.75);
+          c += vec3(0.95, 0.62, 0.42) * pow(max(0.0, a * 0.55), 3.0) * (0.15 + window * 0.7);
           float fade = exp(-pow(d * density * 0.8, 2.0));
           gl_FragColor = vec4(mix(water * 1.3, c, fade), 0.96);
           #include <colorspace_fragment>

@@ -1,14 +1,10 @@
-// The reef: the cut through it swept along its length and roughened, then coral set on it. Its depths
-// are the site file's; its shape, its coral and their places are illustration, and the page says so.
+// The reef: the cut through it swept along its length, broken into ledges, overhangs and cracks, then
+// coral set on the rock itself. Its depths are the site file's; its shape, its coral and their places are
+// illustration, and the page says so.
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { CoralKind, Reef } from '#lib/site/types.ts';
+import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { CoralKind, Reef, SiteData } from '#lib/site/types.ts';
 import { noise, seeded } from './noise.ts';
-
-export interface Spot {
-	at: THREE.Vector3;
-	up: THREE.Vector3;
-}
 
 interface Station {
 	x: number;
@@ -18,14 +14,19 @@ interface Station {
 	ny: number;
 }
 
-function stations(profile: [number, number][]): Station[] {
+const smooth = THREE.MathUtils.smoothstep;
+
+function stations(profile: [number, number][], small: boolean): Station[] {
 	const out: Station[] = [];
 	// From the lagoon to the deep, so that the normal to the left of the way looks into the water.
 	for (let i = 1; i < profile.length; i++) {
 		const [ax, ay] = profile[i - 1];
 		const [bx, by] = profile[i];
 		const length = Math.hypot(bx - ax, by - ay);
-		const step = by < -55 ? 4 : 0.8;
+		// Fine where the reader comes near: the drop-off and the wall down past the cabin.
+		const deep = Math.min(ay, by);
+		const step =
+			(deep < -56 ? 5 : deep < -34 ? 1.1 : deep < -11.9 ? 0.45 : 1.1) * (small ? 1.4 : 1);
 		const count = Math.max(1, Math.ceil(length / step));
 		for (let k = i === 1 ? 0 : 1; k <= count; k++) {
 			const t = k / count;
@@ -40,133 +41,207 @@ function stations(profile: [number, number][]): Station[] {
 	return out;
 }
 
-/** How far the ground is level by the buildings, 1 on it and 0 well away. */
-function level(reef: Reef, x: number, z: number) {
-	let out = 0;
-	for (const [cx, cz, hx, hz] of reef.clear) {
-		const d = Math.max(Math.abs(x - cx) - hx, Math.abs(z - cz) - hz);
-		out = Math.max(out, 1 - THREE.MathUtils.smoothstep(d, 0, 2.5));
+// Where the columns of the mesh stand along the reef: close in the middle, wide apart at the ends.
+function columns([from, to]: [number, number], small: boolean) {
+	const out = [from];
+	while (out[out.length - 1] < to) {
+		const z = out[out.length - 1];
+		const step = (Math.abs(z) < 24 ? 0.6 : Math.abs(z) < 40 ? 1.2 : 3) * (small ? 1.45 : 1);
+		out.push(Math.min(to, z + step));
 	}
 	return out;
 }
 
-export function createSurface(reef: Reef) {
-	const rows = stations(reef.profile);
-	const [z0, z1] = reef.width;
-
-	// The ground at the profile's station `i` and at `z`.
-	function point(i: number, z: number, out: THREE.Vector3) {
-		const { x, y, nx, ny } = rows[i];
-		const steep = 1 - Math.abs(ny);
-		// Level by the buildings on top; on the wall, only the cabin's own perch is kept clear.
-		const flat =
-			y > -13
-				? level(reef, x, z)
-				: y > -29 && y < -20
-					? 1 - THREE.MathUtils.smoothstep(Math.abs(z - 0.5), 1.2, 3.5)
-					: 0;
-		const big = (noise(x * 0.22, y * 0.22, z * 0.22) - 0.5) * 2;
-		const rough = (noise(x * 0.6, y * 0.6, z * 0.6) - 0.5) * 2;
-		const fine = (noise(x * 1.7, y * 1.7, z * 1.7) - 0.5) * 2;
-		const amount = (0.14 + steep * 1.25) * (1 - flat) + 0.012;
-		const push = (big * steep * 1.3 + rough + fine * 0.35) * amount;
-		// Spurs and gullies, so that the edge of the ledge runs unevenly. The cabin's perch keeps its line.
-		const edge = THREE.MathUtils.smoothstep(-y, 9, 12.5);
-		const spur =
-			edge *
-			((noise(z * 0.11, y * 0.035, 3) - 0.5) * 6 + (noise(z * 0.33, y * 0.1, 8) - 0.5) * 2) *
-			THREE.MathUtils.smoothstep(Math.abs(z - 0.5), 2.5, 11);
-		return out.set(x + nx * push + spur, y + ny * push, z + fine * steep * 0.4);
+/** How far the ground is level by the buildings, 1 on it and 0 well away. */
+export function level(reef: Reef, x: number, z: number) {
+	let out = 0;
+	for (const [cx, cz, hx, hz] of reef.clear) {
+		const d = Math.max(Math.abs(x - cx) - hx, Math.abs(z - cz) - hz);
+		out = Math.max(out, 1 - smooth(d, 0, 2.5));
 	}
-
-	// A station of the profile by the share of the way along it, down to `floor` metres.
-	const within = (floor: number) =>
-		rows.map((row, i) => [row, i] as const).filter(([r]) => r.y > floor);
-
-	return { rows, z0, z1, point, within };
+	return out;
 }
 
-export type Surface = ReturnType<typeof createSurface>;
+// The rock's shape at a station of the profile and a place along the reef; returns how deep in a crack.
+function shape(reef: Reef, { x, y, nx, ny }: Station, z: number, out: THREE.Vector3) {
+	const steep = smooth(1 - Math.abs(ny), 0.25, 0.75);
+	// Level by the buildings on top; on the wall, only the cabin's own perch is kept plain.
+	const flat =
+		y > -13 ? level(reef, x, z) : y > -30 && y < -19 ? 1 - smooth(Math.abs(z - 0.5), 1.8, 4) : 0;
+	const rough = (noise(x * 0.6, y * 0.6, z * 0.6) - 0.5) * 2;
+	const fine = (noise(x * 1.9, y * 1.9, z * 1.9) - 0.5) * 2;
+	const big = (noise(x * 0.2, y * 0.2, z * 0.2) - 0.5) * 2;
+	// Ledges that run along the wall and break off, some with rock hanging out above them.
+	const band = (y + 2.4 * noise(z * 0.11, 2, 0) + 0.5 * noise(z * 0.7, 5, 0)) / 2.7;
+	const within = band - Math.floor(band);
+	const hang = smooth(noise(z * 0.16, Math.floor(band) * 3.1, 7), 0.42, 0.62);
+	const shelf = hang * (1 - within) ** 2 + (1 - hang) * within ** 3;
+	const ledge = (shelf - 0.3) * 1.7 * noise(z * 0.23, y * 0.23, 11);
+	// Cracks and chimneys that run down it.
+	const line = Math.abs(noise(z * 0.42 + noise(y * 0.35, z, 1) * 1.3, y * 0.06, 5) - 0.5);
+	const crack = (1 - smooth(line, 0.012, 0.075)) * smooth(noise(z * 0.13, y * 0.13, 9), 0.35, 0.6);
+	const wall = steep * (1 - flat);
+	const push =
+		wall * (big * 1.1 + ledge * 1.5 - crack * 0.95 + rough * 0.45) +
+		rough * 0.16 * (1 - flat) +
+		fine * (0.012 + 0.11 * (1 - flat));
+	// Spurs and gullies, so that the edge of the ledge runs unevenly. The cabin's perch keeps its line.
+	const spur =
+		smooth(-y, 9, 12.5) *
+		((noise(z * 0.11, y * 0.035, 3) - 0.5) * 6 + (noise(z * 0.37, y * 0.1, 8) - 0.5) * 2.4) *
+		smooth(Math.abs(z - 0.5), 2.5, 11);
+	out.set(x + nx * push + spur, y + ny * push, z + fine * steep * 0.25);
+	return crack * wall;
+}
 
-export function reefMesh(reef: Reef, surface: Surface, small: boolean) {
-	const { rows, z0, z1, point } = surface;
-	const across = Math.round((z1 - z0) / (small ? 1.6 : 1.05));
-	const position = new Float32Array(rows.length * (across + 1) * 3);
+export interface Ground {
+	position: Float32Array;
+	index: number[];
+	normal: Float32Array;
+}
+
+/** The reef's surface as triangles, with the dark of its cracks at each point. */
+export function ground(reef: Reef, small: boolean): Ground & { crack: Float32Array } {
+	const rows = stations(reef.profile, small);
+	const across = columns(reef.width, small);
+	const position = new Float32Array(rows.length * across.length * 3);
+	const crack = new Float32Array(rows.length * across.length);
 	const v = new THREE.Vector3();
-	rows.forEach((_, i) => {
-		for (let k = 0; k <= across; k++) {
-			point(i, z0 + ((z1 - z0) * k) / across, v);
-			v.toArray(position, (i * (across + 1) + k) * 3);
-		}
+	rows.forEach((row, i) => {
+		across.forEach((z, k) => {
+			const at = i * across.length + k;
+			crack[at] = shape(reef, row, z, v);
+			v.toArray(position, at * 3);
+		});
 	});
 	const index: number[] = [];
+	const n = across.length;
 	for (let i = 1; i < rows.length; i++) {
-		for (let k = 0; k < across; k++) {
-			const a = (i - 1) * (across + 1) + k;
-			const b = i * (across + 1) + k;
-			index.push(a, a + 1, b, a + 1, b + 1, b);
+		for (let k = 0; k < n - 1; k++) {
+			const a = (i - 1) * n + k;
+			const b = i * n + k;
+			index.push(a, b, a + 1, a + 1, b, b + 1);
 		}
 	}
 	const geometry = new THREE.BufferGeometry();
 	geometry.setAttribute('position', new THREE.BufferAttribute(position, 3));
 	geometry.setIndex(index);
 	geometry.computeVertexNormals();
-	const normal = geometry.attributes.normal;
+	const normal = geometry.attributes.normal.array as Float32Array;
+	return { position, index, normal, crack };
+}
+
+// --- what the water takes from colour ----------------------------------------------------------------
+
+export type Lamps = SiteData['lights'];
+
+const NOISE = /* glsl */ `
+float h3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float n3(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z);
+}`;
+
+/**
+ * Red goes first with depth, then yellow: what lies deep turns blue and grey, except where a lamp of the
+ * village reaches it. With `grain`, the surface is also broken up finely, as rock is.
+ */
+export function underwater(material: THREE.MeshStandardMaterial, lamps: Lamps, grain = 0) {
+	const count = Math.max(1, lamps.length);
+	material.customProgramCacheKey = () => `water|${grain}`;
+	material.onBeforeCompile = (shader) => {
+		shader.uniforms.uLamps = { value: lamps.map((l) => new THREE.Vector4(...l.at, l.reach)) };
+		shader.vertexShader = shader.vertexShader
+			.replace('#include <common>', '#include <common>\nvarying vec3 vAt;')
+			.replace(
+				'#include <project_vertex>',
+				`#include <project_vertex>
+        vec4 at = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          at = instanceMatrix * at;
+        #endif
+        vAt = (modelMatrix * at).xyz;`
+			);
+		shader.fragmentShader = shader.fragmentShader
+			.replace(
+				'#include <common>',
+				`#include <common>\nuniform vec4 uLamps[${count}];\nvarying vec3 vAt;\n${NOISE}`
+			)
+			.replace(
+				'#include <color_fragment>',
+				`#include <color_fragment>
+        {
+          float lamp = 0.0;
+          for (int i = 0; i < ${count}; i++) lamp = max(lamp, 1.0 - smoothstep(0.0, uLamps[i].w * 0.85, distance(vAt, uLamps[i].xyz)));
+          float deep = max(-vAt.y - 4.0, 0.0);
+          vec3 left = exp(-deep * vec3(0.085, 0.022, 0.006));
+          diffuseColor.rgb *= mix(left, vec3(1.0), lamp);
+          ${grain ? 'diffuseColor.rgb *= 0.55 + 0.6 * n3(vAt * 2.3) + 0.3 * n3(vAt * 9.0);' : ''}
+        }`
+			);
+		if (grain) {
+			shader.fragmentShader = shader.fragmentShader.replace(
+				'#include <normal_fragment_maps>',
+				`#include <normal_fragment_maps>
+        {
+          float h = (n3(vAt * 2.6) + n3(vAt * 7.0) * 0.4 + n3(vAt * 19.0) * 0.12) * ${grain.toFixed(3)};
+          vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition);
+          vec3 r1 = cross(sy, normal), r2 = cross(normal, sx);
+          float det = dot(sx, r1);
+          vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+          normal = normalize(abs(det) * normal - g);
+        }`
+			);
+		}
+	};
+}
+
+export function reefMesh(reef: Reef, lamps: Lamps, surface: ReturnType<typeof ground>) {
+	const { position, index, normal, crack } = surface;
 	const colour = new Float32Array(position.length);
-	const sand = new THREE.Color('#b3a27e');
-	const rock = new THREE.Color('#645a4c');
-	const pink = new THREE.Color('#8a6472');
-	const green = new THREE.Color('#596344');
+	const sand = new THREE.Color('#bcae8c');
+	const rock = new THREE.Color('#6d6555');
+	const rust = new THREE.Color('#6e4f4c');
+	const olive = new THREE.Color('#55593f');
+	const chalk = new THREE.Color('#8d877a');
 	const c = new THREE.Color();
-	for (let i = 0; i < normal.count; i++) {
+	for (let i = 0; i < crack.length; i++) {
 		const [x, y, z] = [position[i * 3], position[i * 3 + 1], position[i * 3 + 2]];
-		const up = Math.abs(normal.getY(i));
+		const up = normal[i * 3 + 1];
 		c.copy(rock)
-			.lerp(pink, THREE.MathUtils.smoothstep(noise(x * 0.9, y * 0.9, z * 0.9), 0.55, 0.75))
-			.lerp(green, THREE.MathUtils.smoothstep(noise(x * 0.5 + 9, y * 0.5, z * 0.5), 0.55, 0.75));
+			.lerp(chalk, smooth(noise(x * 0.35, y * 0.35, z * 0.35), 0.52, 0.72))
+			.lerp(rust, smooth(noise(x * 1.1, y * 1.1, z * 1.1), 0.62, 0.78) * 0.7)
+			.lerp(olive, smooth(noise(x * 0.8 + 9, y * 0.8, z * 0.8), 0.6, 0.78) * 0.7);
+		// Sand lies where the rock is level: most of the ledge, and pockets below it.
 		const sandy =
-			THREE.MathUtils.smoothstep(up, 0.72, 0.9) *
+			smooth(up, 0.8, 0.95) *
 			Math.max(
 				level(reef, x, z),
-				THREE.MathUtils.smoothstep(noise(x * 0.17, 1, z * 0.17), 0.34, 0.5)
+				smooth(noise(x * 0.3, y * 0.05, z * 0.3), y > -13 ? 0.18 : 0.3, 0.5)
 			);
-		c.lerp(sand, sandy).multiplyScalar(
-			0.6 + noise(x * 3, y * 3, z * 3) * 0.3 + noise(x * 0.8 + 3, y * 0.8, z * 0.8) * 0.45
-		);
+		c.lerp(sand, sandy);
+		// The dark of the cracks, and of what faces down.
+		c.multiplyScalar((1 - crack[i] * 0.7) * (1 - smooth(-up, 0, 0.6) * 0.5));
 		c.toArray(colour, i * 3);
 	}
+	const geometry = new THREE.BufferGeometry();
+	geometry.setAttribute('position', new THREE.BufferAttribute(position, 3));
+	geometry.setAttribute('normal', new THREE.BufferAttribute(normal, 3));
 	geometry.setAttribute('color', new THREE.BufferAttribute(colour, 3));
-	const time = { value: 0 };
+	geometry.setIndex(index);
 	const material = new THREE.MeshStandardMaterial({
 		vertexColors: true,
 		roughness: 1,
 		metalness: 0,
 		side: THREE.DoubleSide
 	});
-	// The sun's moving net of light on the shallow ground.
-	material.onBeforeCompile = (shader) => {
-		shader.uniforms.uTime = time;
-		shader.vertexShader = shader.vertexShader
-			.replace('#include <common>', '#include <common>\nvarying vec3 vAt;')
-			.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position;');
-		shader.fragmentShader = shader.fragmentShader
-			.replace('#include <common>', '#include <common>\nuniform float uTime;\nvarying vec3 vAt;')
-			.replace(
-				'#include <color_fragment>',
-				`#include <color_fragment>
-        {
-          vec2 p = vAt.xz * 1.9;
-          float a = sin(p.x + sin(p.y * 1.3 + uTime * 0.7)) + sin(p.y * 1.1 + sin(p.x * 0.9 - uTime * 0.6));
-          float b = sin(p.x * 0.7 - p.y * 0.8 + uTime * 0.5);
-          float net = pow(max(0.0, 1.0 - abs(a + b * 0.5) * 0.9), 3.0);
-          diffuseColor.rgb *= 1.0 + net * 0.22 * smoothstep(-22.0, -9.0, vAt.y);
-        }`
-			);
-	};
-	return { mesh: new THREE.Mesh(geometry, material), time };
+	underwater(material, lamps, 0.07);
+	return new THREE.Mesh(geometry, material);
 }
 
-// --- coral -----------------------------------------------------------------------------------------
+// --- coral -------------------------------------------------------------------------------------------
 
 function lumpy(geometry: THREE.BufferGeometry, amount: number, scale: number) {
 	const P = geometry.attributes.position;
@@ -180,19 +255,22 @@ function lumpy(geometry: THREE.BufferGeometry, amount: number, scale: number) {
 	return geometry;
 }
 
-const plain = (list: THREE.BufferGeometry[]) =>
-	mergeGeometries(
-		list.map((g) => {
-			const out = g.index ? g.toNonIndexed() : g;
-			out.deleteAttribute('uv');
-			return out;
-		})
-	);
+// Each piece keeps its own shade, so that a tip reads paler than the stem it grows from.
+function shaded(geometry: THREE.BufferGeometry, shade: number) {
+	const out = geometry.index ? geometry.toNonIndexed() : geometry;
+	out.deleteAttribute('uv');
+	const count = out.attributes.position.count;
+	out.setAttribute('color', new THREE.BufferAttribute(new Float32Array(count * 3).fill(shade), 3));
+	return out;
+}
 
-// A stick from `a` to `b`, thinner at its end.
-function stick(a: THREE.Vector3, b: THREE.Vector3, thick: number) {
+const whole = (list: THREE.BufferGeometry[]) =>
+	toCreasedNormals(mergeGeometries(list), Math.PI / 2.4);
+
+// A branch from `a` to `b`, thinner at its end.
+function branch(a: THREE.Vector3, b: THREE.Vector3, thick: number, end = 0.6, sides = 5) {
 	const way = b.clone().sub(a);
-	const g = new THREE.CylinderGeometry(thick * 0.55, thick, way.length(), 4, 1, true);
+	const g = new THREE.CylinderGeometry(thick * end, thick, way.length(), sides, 1, true);
 	g.translate(0, way.length() / 2, 0);
 	g.applyQuaternion(
 		new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), way.normalize())
@@ -200,207 +278,297 @@ function stick(a: THREE.Vector3, b: THREE.Vector3, thick: number) {
 	return g.translate(a.x, a.y, a.z);
 }
 
-function bush(random: () => number, arms: number, height: number, spread: number, thick: number) {
-	const out: THREE.BufferGeometry[] = [];
-	for (let i = 0; i < arms; i++) {
-		const a = (i / arms) * Math.PI * 2 + random();
-		const mid = new THREE.Vector3(
-			Math.cos(a) * spread * 0.55 * random(),
-			height * (0.4 + random() * 0.25),
-			Math.sin(a) * spread * 0.55 * random()
-		);
-		const tip = mid
-			.clone()
-			.add(
-				new THREE.Vector3(
-					(random() - 0.5) * spread,
-					height * (0.3 + random() * 0.3),
-					(random() - 0.5) * spread
-				)
-			);
-		out.push(stick(new THREE.Vector3(), mid, thick), stick(mid, tip, thick * 0.7));
-		out.push(
-			stick(
-				mid,
-				mid
-					.clone()
-					.add(
-						new THREE.Vector3((random() - 0.5) * spread, height * 0.28, (random() - 0.5) * spread)
-					),
-				thick * 0.6
-			)
-		);
-	}
-	return plain(out);
-}
-
 function shapes(): Record<CoralKind, THREE.BufferGeometry> {
 	const random = seeded(77);
-	const table = plain([
-		new THREE.CylinderGeometry(0.07, 0.11, 0.35, 5, 1, true).translate(0, 0.17, 0),
-		lumpy(new THREE.CylinderGeometry(0.62, 0.42, 0.09, 13, 1), 0.35, 4).translate(0, 0.38, 0)
-	]);
-	const soft = plain([
-		new THREE.CylinderGeometry(0.06, 0.09, 0.22, 5, 1, true).translate(0, 0.1, 0),
-		...Array.from({ length: 7 }, () =>
-			lumpy(new THREE.IcosahedronGeometry(0.1 + random() * 0.09, 0), 0.7, 14).translate(
-				(random() - 0.5) * 0.36,
-				0.24 + random() * 0.32,
-				(random() - 0.5) * 0.36
-			)
-		)
-	]);
-	const brain = lumpy(
-		new THREE.SphereGeometry(0.34, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2),
-		0.3,
-		9
-	).scale(1, 0.75, 1);
+	const off = (spread: number) => (random() - 0.5) * spread;
+	const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+
+	// A table of fine twigs: a thin wavy plate on a short stalk, bristling on top.
+	const plate = lumpy(new THREE.CylinderGeometry(0.62, 0.5, 0.035, 22, 1), 0.45, 5);
+	const table = [
+		shaded(branch(v(0, -0.05, 0), v(0.03, 0.29, 0), 0.1, 0.8, 7), 0.55),
+		shaded(plate.translate(0, 0.3, 0), 0.8),
+		...Array.from({ length: 46 }, () => {
+			const a = random() * Math.PI * 2;
+			const r = Math.sqrt(random()) * 0.56;
+			const from = v(Math.cos(a) * r, 0.31, Math.sin(a) * r);
+			const to = from.clone().add(v(off(0.05), 0.04 + random() * 0.035, off(0.05)));
+			return shaded(branch(from, to, 0.014, 0.45, 3), 1.2);
+		})
+	];
+	// A stand of antlers: branches that fork, pale at the tips.
+	const branching: THREE.BufferGeometry[] = [];
+	for (let i = 0; i < 9; i++) {
+		const a = (i / 9) * Math.PI * 2 + random();
+		const reach = 0.08 + random() * 0.16;
+		const mid = v(Math.cos(a) * reach, 0.16 + random() * 0.1, Math.sin(a) * reach);
+		branching.push(shaded(branch(v(0, -0.03, 0), mid, 0.055, 0.7, 4), 0.7));
+		for (let k = 0; k < 2; k++) {
+			const tip = mid.clone().add(v(off(0.2), 0.1 + random() * 0.16, off(0.2)));
+			branching.push(shaded(branch(mid, tip, 0.038, 0.5, 4), 1.15));
+		}
+	}
+	// A soft coral: a thick trunk, a few arms and many small clusters.
+	const soft = [shaded(branch(v(0, -0.04, 0), v(0, 0.2, 0), 0.075, 0.65, 7), 1.35)];
+	for (let i = 0; i < 6; i++) {
+		const a = (i / 6) * Math.PI * 2 + random();
+		const out = 0.1 + random() * 0.14;
+		const tip = v(Math.cos(a) * out, 0.24 + random() * 0.24, Math.sin(a) * out);
+		soft.push(shaded(branch(v(0, 0.13 + random() * 0.07, 0), tip, 0.05, 0.7, 4), 1.2));
+		for (let k = 0; k < 4; k++) {
+			const bud = new THREE.OctahedronGeometry(0.055 + random() * 0.05, 0);
+			bud.translate(tip.x + off(0.11), tip.y + off(0.09), tip.z + off(0.11));
+			soft.push(shaded(bud, 0.85 + random() * 0.3));
+		}
+	}
+	// A brain coral: a smooth dome, its winding grooves darker.
+	const sphere = new THREE.SphereGeometry(0.34, 16, 9, 0, Math.PI * 2, 0, Math.PI * 0.58);
+	const dome = lumpy(sphere, 0.22, 6).toNonIndexed();
+	dome.deleteAttribute('uv');
+	const P = dome.attributes.position;
+	const grooves = new Float32Array(P.count * 3);
+	for (let i = 0; i < P.count; i++) {
+		const n = noise(P.getX(i) * 13, P.getY(i) * 13, P.getZ(i) * 13);
+		grooves.fill(Math.abs(n - 0.5) < 0.09 ? 0.6 : 1.05, i * 3, i * 3 + 3);
+	}
+	dome.setAttribute('color', new THREE.BufferAttribute(grooves, 3));
+	// A sea fan: a flat net of fine twigs.
 	const fan: THREE.BufferGeometry[] = [];
-	const branch = (from: THREE.Vector3, angle: number, length: number, depth: number) => {
-		const to = from
-			.clone()
-			.add(new THREE.Vector3(Math.sin(angle) * length, Math.cos(angle) * length, 0));
-		fan.push(stick(from, to, 0.006 + depth * 0.006));
-		if (depth) {
-			branch(to, angle - 0.35 - random() * 0.2, length * 0.8, depth - 1);
-			branch(to, angle + 0.35 + random() * 0.2, length * 0.8, depth - 1);
+	const twig = (from: THREE.Vector3, angle: number, length: number, depth: number) => {
+		const to = from.clone().add(v(Math.sin(angle) * length, Math.cos(angle) * length, off(0.03)));
+		fan.push(shaded(branch(from, to, 0.005 + depth * 0.005, 0.8, 3), 0.8 + (4 - depth) * 0.1));
+		if (!depth) return;
+		for (const s of [-1, 0.05, 1]) {
+			twig(to, angle + s * (0.45 + random() * 0.2), length * 0.74, depth - 1);
 		}
 	};
-	branch(new THREE.Vector3(), 0, 0.3, 3);
+	twig(v(0, -0.02, 0), 0, 0.23, 3);
+	// Fire coral: upright blades with rounded, pale crests.
+	const fire = Array.from({ length: 6 }, (_, i) => {
+		const blade = lumpy(new THREE.SphereGeometry(0.16, 8, 7), 0.5, 11).scale(1, 1.25, 0.16);
+		blade.rotateY((i / 6) * Math.PI + random());
+		blade.translate(off(0.22), 0.13 + random() * 0.05, off(0.22));
+		return shaded(blade, 1);
+	});
+	// Black coral: a loose dark bush, taller than the rest.
+	const black: THREE.BufferGeometry[] = [];
+	const limb = (from: THREE.Vector3, way: THREE.Vector3, length: number, depth: number) => {
+		const to = from.clone().addScaledVector(way, length);
+		black.push(shaded(branch(from, to, 0.008 + depth * 0.008, 0.75, 3), 1));
+		if (!depth) return;
+		for (let k = 0; k < 3; k++) {
+			const next = way
+				.clone()
+				.add(v(off(1.5), off(0.9), off(1.5)))
+				.normalize();
+			limb(to, next, length * 0.72, depth - 1);
+		}
+	};
+	limb(v(0, -0.02, 0), v(0, 1, 0), 0.34, 3);
 	return {
-		table,
-		soft,
-		brain,
-		fan: plain(fan),
-		branching: bush(random, 6, 0.55, 0.45, 0.04),
-		fire: plain([
-			bush(random, 5, 0.4, 0.3, 0.05),
-			new THREE.BoxGeometry(0.34, 0.3, 0.04).translate(0, 0.28, 0)
-		]),
-		black: bush(random, 9, 1.1, 0.75, 0.018)
+		table: whole(table),
+		branching: whole(branching),
+		soft: whole(soft),
+		brain: toCreasedNormals(dome, Math.PI / 2.4),
+		fan: whole(fan),
+		fire: whole(fire),
+		black: whole(black)
 	};
 }
 
+// Muted: what a photograph in the sea's own light shows, not what a lamp shows close up.
 const COLOURS: Record<CoralKind, string[]> = {
-	table: ['#8f8a5e', '#7c6f55', '#a39572'],
-	branching: ['#b98a5e', '#c4a15c', '#8d7fae', '#b96f6a', '#9aa06a'],
-	soft: ['#d0748c', '#c95f4a', '#d9a0b8', '#b06fb0', '#d8b06a'],
-	brain: ['#8b8c62', '#94795c', '#7d8a78'],
-	fan: ['#b4473c', '#a04f7a', '#c4713a'],
-	fire: ['#b88a3c', '#a97a34'],
-	black: ['#2a302a', '#383a2c']
+	table: ['#b3ab84', '#a29270', '#bdb592', '#98a37c'],
+	branching: ['#cba577', '#c4b473', '#a898b8', '#c28d84', '#a5b084', '#dcc292'],
+	soft: ['#cf8a94', '#c97d64', '#cfa8b6', '#a283ae', '#cfae7e'],
+	brain: ['#a9aa78', '#b0946f', '#93a292'],
+	fan: ['#c95a4c', '#b25c87', '#d4824c'],
+	fire: ['#cfa255', '#b99043', '#dcb366'],
+	black: ['#3d443a', '#525640']
 };
 
-// Where each kind grows: depths in metres, and how level the ground it takes.
-const HOME: Record<CoralKind, { from: number; to: number; up: [number, number] }> = {
-	table: { from: -15, to: -2, up: [0.75, 1] },
-	branching: { from: -30, to: -1.5, up: [0.3, 1] },
-	soft: { from: -48, to: -5, up: [-1, 0.8] },
-	brain: { from: -20, to: -2, up: [0.6, 1] },
-	fan: { from: -55, to: -13, up: [-1, 0.6] },
-	fire: { from: -13, to: -1.2, up: [0.3, 1] },
-	black: { from: -62, to: -46, up: [-1, 1] }
+interface Home {
+	from: number;
+	to: number;
+	// How level the rock it takes: the normal's upward share.
+	up: [number, number];
+	// How far it grows along the rock's own normal; the rest of the way it grows straight up.
+	lean: number;
+	size: [number, number];
+}
+
+const HOME: Record<CoralKind, Home> = {
+	table: { from: -16, to: -2, up: [0.65, 1], lean: 0.2, size: [0.35, 1.5] },
+	branching: { from: -30, to: -1.5, up: [0.2, 1], lean: 0.55, size: [0.45, 1.6] },
+	soft: { from: -46, to: -7, up: [-1, 0.35], lean: 1, size: [0.45, 1.5] },
+	brain: { from: -22, to: -2, up: [0.45, 1], lean: 0.8, size: [0.3, 1.4] },
+	fan: { from: -55, to: -14, up: [-0.4, 0.45], lean: 0.8, size: [0.5, 1.5] },
+	fire: { from: -14, to: -1.2, up: [0.2, 1], lean: 0.5, size: [0.4, 1.4] },
+	black: { from: -60, to: -46, up: [-1, 1], lean: 0.6, size: [0.6, 1.6] }
 };
 
-export function corals(reef: Reef, surface: Surface, small: boolean) {
+const STONE: Home = { from: -50, to: -2, up: [0.75, 1], lean: 0, size: [0.12, 0.9] };
+
+export interface Seat {
+	kind: CoralKind | 'rock';
+	at: THREE.Vector3;
+	// The rock's normal where it sits.
+	normal: THREE.Vector3;
+	size: number;
+}
+
+// The normal of one triangle, turned out of the rock as the surface's own normals are.
+function face({ position, index, normal }: Ground, i: number) {
+	const a = new THREE.Vector3().fromArray(position, index[i] * 3);
+	const out = new THREE.Vector3()
+		.fromArray(position, index[i + 1] * 3)
+		.sub(a)
+		.cross(new THREE.Vector3().fromArray(position, index[i + 2] * 3).sub(a))
+		.normalize();
+	const own = new THREE.Vector3().fromArray(normal, index[i] * 3);
+	return out.dot(own) < 0 ? out.negate() : out;
+}
+
+/**
+ * Where each coral and rock sits: a point on a triangle of the reef's own surface, chosen by the share of
+ * the surface that suits its kind. Thick at the drop-off and on the upper wall, thin on the sand.
+ */
+export function seats(reef: Reef, surface: Ground, small: boolean): Seat[] {
 	const random = seeded(reef.seed);
+	const { position, index } = surface;
+	const [a, b, c] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+	const corners = (i: number) => {
+		a.fromArray(position, index[i] * 3);
+		b.fromArray(position, index[i + 1] * 3);
+		c.fromArray(position, index[i + 2] * 3);
+	};
+	const triangles: { i: number; y: number; up: number; weight: number; level: number }[] = [];
+	for (let i = 0; i < index.length; i += 3) {
+		corners(i);
+		const x = (a.x + b.x + c.x) / 3;
+		const y = (a.y + b.y + c.y) / 3;
+		const z = (a.z + b.z + c.z) / 3;
+		if (y < -61 || x > 36) continue;
+		const area = b.clone().sub(a).cross(c.clone().sub(a)).length() / 2;
+		if (!area) continue;
+		const up = face(surface, i).y;
+		const edge = y < -11.6 && y > -24 ? 5 : y < -24 ? 1.2 : up > 0.9 ? 0.25 : 1;
+		// Coral stands in colonies, with bare rock between them.
+		const patch = 0.03 + smooth(noise(x * 0.42, y * 0.42, z * 0.42), 0.52, 0.68);
+		const near = 1.25 - Math.min(1, Math.abs(z) / 60);
+		triangles.push({ i, y, up, weight: area * edge * patch * near, level: level(reef, x, z) });
+	}
+	const out: Seat[] = [];
+	const choose = (kind: Seat['kind'], home: Home, wanted: number) => {
+		const suited = triangles.filter(
+			(t) =>
+				t.y >= home.from &&
+				t.y <= home.to &&
+				t.up >= home.up[0] &&
+				t.up <= home.up[1] &&
+				(t.y < -13 || t.level < 0.05)
+		);
+		const sums: number[] = [];
+		let sum = 0;
+		for (const t of suited) sums.push((sum += t.weight));
+		if (!sum) return;
+		for (let k = 0, tries = 0; k < wanted && tries < wanted * 4; tries++) {
+			const goal = random() * sum;
+			let lo = 0;
+			let hi = sums.length - 1;
+			while (lo < hi) {
+				const mid = (lo + hi) >> 1;
+				if (sums[mid] < goal) lo = mid + 1;
+				else hi = mid;
+			}
+			const { i } = suited[lo];
+			corners(i);
+			const root = Math.sqrt(random());
+			const share = random();
+			const at = a
+				.clone()
+				.multiplyScalar(1 - root)
+				.addScaledVector(b, root * (1 - share))
+				.addScaledVector(c, root * share);
+			// The cabin stands clear of them.
+			if (at.y < -18 && at.y > -30 && Math.abs(at.z - 0.5) < 2.2) continue;
+			const size = home.size[0] + random() ** 2.2 * (home.size[1] - home.size[0]);
+			out.push({ kind, at, normal: face(surface, i), size });
+			k++;
+		}
+	};
+	for (const kind of Object.keys(reef.corals) as CoralKind[]) {
+		choose(kind, HOME[kind], Math.round(reef.corals[kind] * (small ? 0.6 : 1)));
+	}
+	choose('rock', STONE, small ? 90 : 160);
+	// Rocks heaped where the parrotfish sleep, each on the ground's nearest point.
+	for (const [x, , z] of reef.grottoes) {
+		for (let k = 0; k < 7; k++) {
+			const [gx, gz] = [x + 0.8 + random() * 0.5, z + (k / 6 - 0.5) * 2.6];
+			let best = -1;
+			let near = Infinity;
+			for (let i = 0; i < position.length; i += 3) {
+				if (position[i + 1] < -14) continue;
+				const d = (position[i] - gx) ** 2 + (position[i + 2] - gz) ** 2;
+				if (d < near) [best, near] = [i, d];
+			}
+			const at = new THREE.Vector3().fromArray(position, best);
+			out.push({
+				kind: 'rock',
+				at,
+				normal: new THREE.Vector3(0, 1, 0),
+				size: 0.7 + random() * 0.4
+			});
+		}
+	}
+	return out;
+}
+
+export function corals(reef: Reef, lamps: Lamps, surface: Ground, small: boolean) {
+	const random = seeded(reef.seed + 1);
 	const group = new THREE.Group();
 	const geometries = shapes();
 	const material = new THREE.MeshStandardMaterial({
-		roughness: 0.9,
+		roughness: 0.92,
 		metalness: 0,
-		flatShading: true,
+		vertexColors: true,
 		side: THREE.DoubleSide
 	});
-	const { rows, point } = surface;
-	const [a, b, c] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+	underwater(material, lamps);
+	const stone = new THREE.MeshStandardMaterial({ color: '#6b6354', roughness: 1 });
+	underwater(stone, lamps, 0.06);
+	const rock = lumpy(new THREE.SphereGeometry(1, 12, 9), 0.75, 1.9);
 	const dummy = new THREE.Object3D();
 	const UP = new THREE.Vector3(0, 1, 0);
-	for (const kind of Object.keys(reef.corals) as CoralKind[]) {
-		const home = HOME[kind];
-		const found = surface.within(home.from).filter(([r]) => r.y <= home.to && r.x < 36);
-		const wanted = Math.round(reef.corals[kind] * (small ? 0.65 : 1));
-		const mesh = new THREE.InstancedMesh(geometries[kind], material, wanted);
-		let made = 0;
-		for (let tries = 0; made < wanted && tries < wanted * 30; tries++) {
-			const [, i] = found[Math.floor(random() * found.length)];
-			const [lo, hi] = reef.width;
-			// Thickest near the village, thinning to the ends.
-			const z = THREE.MathUtils.clamp(
-				(random() + random() + random() - 1.5) * (hi - lo) * 0.55,
-				lo,
-				hi
-			);
-			point(i, z, a);
-			if (level(reef, a.x, a.z) > 0.05) continue;
-			// Coral grows in patches, with sand between.
-			if (noise(a.x * 0.17, 1, a.z * 0.17) < (rows[i].ny > 0.9 ? 0.45 : 0.2)) continue;
-			point(Math.max(0, i - 1), z, b).sub(a);
-			point(i, z + 0.4, c).sub(a);
-			const normal = c.clone().cross(b).normalize();
-			if (normal.x * rows[i].nx + normal.y * rows[i].ny < 0) normal.negate();
-			if (normal.y < home.up[0] || normal.y > home.up[1]) continue;
-			dummy.position.copy(a).addScaledVector(normal, -0.05);
-			dummy.quaternion.setFromUnitVectors(UP, normal.clone().lerp(UP, 0.45).normalize());
-			dummy.rotateY(random() * Math.PI * 2);
-			dummy.scale.setScalar(0.6 + random() ** 2 * 1.5);
+	const all = seats(reef, surface, small);
+	for (const kind of [...(Object.keys(reef.corals) as CoralKind[]), 'rock' as const]) {
+		const found = all.filter((seat) => seat.kind === kind);
+		if (!found.length) continue;
+		const mesh = new THREE.InstancedMesh(
+			kind === 'rock' ? rock : geometries[kind],
+			kind === 'rock' ? stone : material,
+			found.length
+		);
+		found.forEach(({ at, normal, size }, i) => {
+			if (kind === 'rock') {
+				// Half sunk, so that it is part of the ground.
+				dummy.position.copy(at).y -= size * 0.18;
+				dummy.rotation.set(0, random() * 6, 0);
+				dummy.scale.set(size, size * (0.45 + random() * 0.25), size * (0.6 + random() * 0.6));
+			} else {
+				dummy.position.copy(at).addScaledVector(normal, -0.02);
+				const up = UP.clone().lerp(normal, HOME[kind].lean).normalize();
+				dummy.quaternion.setFromUnitVectors(UP, up);
+				dummy.rotateY(random() * Math.PI * 2);
+				dummy.scale.setScalar(size);
+				const tints = COLOURS[kind];
+				mesh.setColorAt(i, new THREE.Color(tints[Math.floor(random() * tints.length)]));
+			}
 			dummy.updateMatrix();
-			mesh.setMatrixAt(made, dummy.matrix);
-			const tints = COLOURS[kind];
-			mesh.setColorAt(made, new THREE.Color(tints[Math.floor(random() * tints.length)]));
-			made++;
-		}
-		mesh.count = made;
+			mesh.setMatrixAt(i, dummy.matrix);
+		});
+		mesh.computeBoundingSphere();
 		group.add(mesh);
 	}
-	// Rocks: along the reef's shoulder, and heaped over the hollows where the parrotfish sleep.
-	const rock = lumpy(new THREE.IcosahedronGeometry(1, 1), 0.7, 2.2);
-	const rocks = new THREE.InstancedMesh(
-		rock,
-		new THREE.MeshStandardMaterial({ roughness: 1, color: '#6b604f', flatShading: true }),
-		350 + reef.grottoes.length * 9
-	);
-	let made = 0;
-	const set = (x: number, y: number, z: number, sx: number, sy: number) => {
-		dummy.position.set(x, y, z);
-		dummy.rotation.set(random() * 3, random() * 3, random() * 3);
-		dummy.scale.set(sx, sy, sx * (0.7 + random() * 0.6));
-		dummy.updateMatrix();
-		rocks.setMatrixAt(made++, dummy.matrix);
-	};
-	const shoulder = surface.within(-14).filter(([r]) => r.x < 36);
-	for (let tries = 0; made < 130 && tries < 2000; tries++) {
-		const [, i] = shoulder[Math.floor(random() * shoulder.length)];
-		point(i, reef.width[0] + random() * (reef.width[1] - reef.width[0]), a);
-		if (level(reef, a.x, a.z) > 0.01) continue;
-		const size = 0.2 + random() ** 3 * 1.2;
-		set(a.x, a.y - size * 0.3, a.z, size, size * (0.5 + random() * 0.5));
-	}
-	for (const [x, y, z] of reef.grottoes) {
-		for (let k = 0; k < 9; k++) {
-			const t = (k / 8) * Math.PI;
-			set(
-				x + 0.7 + random() * 0.4,
-				y - 0.4 + Math.sin(t) * 1.25,
-				z + Math.cos(t) * 1.4,
-				0.55 + random() * 0.3,
-				0.45
-			);
-		}
-	}
-	// And out of the wall, flattened, so that its face is broken.
-	const wall = surface.within(-62).filter(([r]) => r.y < -13 && Math.abs(r.nx) > 0.7);
-	for (let tries = 0, n = 0; n < 220 && tries < 3000; tries++) {
-		const [, i] = wall[Math.floor(random() * wall.length)];
-		const z = (random() + random() - 1) * reef.width[1];
-		point(i, z, a);
-		if (Math.abs(z - 0.5) < 3.5 && a.y < -19) continue;
-		const size = 0.3 + random() ** 2 * 1.1;
-		set(a.x + 0.15, a.y, a.z, size * 0.8, size * 0.55);
-		n++;
-	}
-	rocks.count = made;
-	rocks.computeBoundingSphere();
-	group.add(rocks);
 	return group;
 }

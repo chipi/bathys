@@ -44,6 +44,9 @@ export interface SiteStop {
 	id: string;
 	eye: Point;
 	look: Point;
+	// The view for a picture taller than it is wide.
+	eye_narrow?: Point;
+	look_narrow?: Point;
 	hide?: string[];
 	// A close room is seen with a wider eye.
 	wide?: boolean;
