@@ -1468,7 +1468,8 @@ come from a route, never from the file; which route is open.
 #### Craft models
 
 A model's `scene` is `{figure | stops, reviewed, still, missions, note, water, floor, silt, snow, view, moments?, window?,
-cabin?, hatch?}`: `figure` an interactive figure of a section; or `stops`, the scene's own day, each
+cabin?, hatch?, lamps?, coral?}` (`lamps` light that is not the craft's, `coral` stalks on the floor whose rings of
+light run where a moment says `rings`): `figure` an interactive figure of a section; or `stops`, the scene's own day, each
 `{id, title, text, feet, lamps, citations, minute?, clock?, bar?, signs?, quote?}` with `citations` the model's sources
 and times given for every stop or for none (with none the dive shows no clock and is not played); `water` `[feet, colour, daylight]` from the surface down,
 `moments` by stop id. The content check asks that the figure, the still, each mission, each part and each stop named

@@ -167,7 +167,8 @@ from the line of views under the title, from the asset's Model tab and from its 
 
 While it plays, the buttons and the line stand back after three seconds and return on a movement, a key or a touch;
 the time and the stop's name stay. With reduced motion there is no play and nothing drifts: the steps and the range
-move the day. A day that no source gives times to shows no clock and no play, only the steps. Without WebGL 2 or with scripts off the still of the scene and the stops in words stand. On a phone the
+move the day. Where coral stands by the craft it is drawn simply, with rings of blue light, and a phone frames it
+beside the craft. A day that no source gives times to shows no clock and no play, only the steps. Without WebGL 2 or with scripts off the still of the scene and the stops in words stand. On a phone the
 player is one row.
 
 ## Component states

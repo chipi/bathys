@@ -317,7 +317,7 @@ function bamboo({ height, at }: NonNullable<ShippedScene['coral']>) {
 	const glowLight = halo(0.22);
 	const rings: { ring: THREE.Group; curve: THREE.CatmullRomCurve3; phase: number }[] = [];
 	for (const [x, z] of at) {
-		const tall = height * (0.8 + random() * 0.3);
+		const tall = height * (0.82 + random() * 0.27);
 		const turns = 1.2 + random() * 1.4;
 		const wide = 0.1 + random() * 0.14;
 		const from = random() * Math.PI * 2;
