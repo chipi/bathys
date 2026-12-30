@@ -130,3 +130,15 @@ def test_a_download_takes_up_the_part_it_holds(tmp_path):
         assert sea_month.web_download(http)("https://example.test/file", tmp_path / "file")
 
     assert (tmp_path / "file").read_bytes() == body
+
+
+def test_warm_water_reads_no_warmer_below_than_at_its_surface():
+    # A column of the eastern Pacific as mapped in November 2026, and a polar one.
+    column = np.array([[30.6, 1.0, np.nan], [31.3, 2.5, 28.0], [29.2, 0.5, 20.0]])
+
+    out, changed = sea_month.trim_warm(column[:, None, :])
+
+    assert changed == 1
+    assert out[:, 0, 0].tolist() == pytest.approx([30.6, 30.6, 29.2])
+    assert out[:, 0, 1].tolist() == pytest.approx([1.0, 2.5, 0.5])
+    assert out[1:, 0, 2].tolist() == [28.0, 20.0]
