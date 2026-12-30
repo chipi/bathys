@@ -2,7 +2,7 @@
 
 ## BA-04 · Technical Architecture
 
-> v0.14 · Draft · December 2026
+> v0.15 · Draft · December 2026
 > What changed in v0.14 (2026-12-26): the owner's photographs are all
 > rights reserved (D202; §10.3, §21).
 >
@@ -1175,9 +1175,9 @@ exist, from these storage rows.
 **Backfill:** V1 is an MVP on real data from 2020: those days are loaded once
 before release, and a day is added each day after it (D93, which replaces D31's
 whole record since 1981 for V1; the long record is V2). The heatwave baseline
-years are fetched once, reduced to the thresholds and not kept, which is the
-coordinating session's reading of D94, which the owner confirmed (RFC-003
-§4). For scale,
+years are fetched once and reduced to the thresholds (D94). The server keeps
+the raw daily files from 1 January 2016, and a comparison record of 1982 to
+2019 is kept (decided on 30 December 2026; RFC-003 §4). For scale,
 365 days are ~0.6 GB raw, ~657,000 Postgres rows for the 5° grid and regions
 (~1,800 rows a day), about 80 MB, and 365 map files. The other layers are
 loaded from 2020 too, and heatwaves are detected from 2020; how far back either
@@ -1686,6 +1686,7 @@ public platform first, and Bathys uses them only after that (§16.2).
 
 ## Changelog
 
+- v0.15 · 2026-12-30 · §14.3: the server keeps the raw files from 2016 and a comparison record of 1982 to 2019 is kept.
 - v0.14 · 2026-12-26 · The owner's own photographs are all rights reserved, shown with the photographer's permission
   (D202; §10.3, OQ-54).
 - v0.13 · 2026-12-25 · A day's map is a data file and the ground tiles are ADR-016's (D95, D96; §3, §14.3); the owner

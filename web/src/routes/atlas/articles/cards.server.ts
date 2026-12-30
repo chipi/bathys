@@ -30,8 +30,3 @@ export const featureCards = () =>
 			reviewed: article.reviewed ? article.reviewed.on : ''
 		};
 	});
-
-// What the front page of Stories shows. The sort is stable: articles reviewed on one day keep the
-// order of their files.
-export const newestCards = () =>
-	[...featureCards()].sort((a, b) => b.reviewed.localeCompare(a.reviewed)).slice(0, 6);

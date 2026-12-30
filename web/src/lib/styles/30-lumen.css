@@ -12,7 +12,6 @@
 	--display-weight: 300;
 	--display-track: -0.02em;
 	--text-font: 'Figtree', 'Figtree Fallback', system-ui, sans-serif;
-	--name-font: 'Bodoni Moda', 'Bodoni Moda Fallback', Georgia, serif;
 	--label-font: 'Figtree', 'Figtree Fallback', sans-serif;
 	--mark-font: 'Figtree', 'Figtree Fallback', sans-serif;
 	--mark-weight: 300;
@@ -90,16 +89,15 @@
 	}
 }
 [data-f='lumen'] .g-pin span {
-	font-family: var(--name-font);
-	font-style: italic;
+	font-family: var(--text-font);
 	font-size: 0.95rem;
 }
 [data-f='lumen'] .chip {
-	font-family: var(--name-font);
-	font-style: italic;
-	text-decoration: underline;
-	text-decoration-color: rgba(242, 184, 75, 0.45);
-	text-underline-offset: 0.3em;
+	font-family: var(--text-font);
+}
+/* The colour and the dot say that a name is a link; the line under it comes with the pointer. */
+[data-f='lumen'] a.chip {
+	color: var(--link);
 }
 [data-f='lumen'] .chip:hover {
 	text-decoration-color: var(--kind);

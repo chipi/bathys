@@ -20,19 +20,36 @@ const longDate = (iso: string) => {
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
+const units =
+	'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(
+		' '
+	);
+const tens = 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+
+/** A count under a hundred as words; from there on, in figures. */
+export const inWords = (n: number): string => {
+	if (n < 20) return units[n];
+	if (n >= 100) return String(n);
+	const ten = tens[Math.floor(n / 10) - 2];
+	return n % 10 ? `${ten}-${units[n % 10]}` : ten;
+};
+
 export const stories = {
 	name: 'Stories',
 	title: 'Stories · Bathys',
-	line: 'Long reads about the ocean, every story with its sources, every chart with its source.',
-	more: 'Stories: one question each',
-	features: 'Feature articles: places and animals',
-	allFeatures: (n: number) => `All ${count(n, 'feature article', 'feature articles')}`,
+	line: 'Each story follows one question the ocean has not fully answered, and says what holds, what weakened and what is still open.',
+	heading: (n: number) => {
+		const said = inWords(n);
+		return `${said.charAt(0).toUpperCase()}${said.slice(1)} ${n === 1 ? 'question' : 'questions'}`;
+	},
+	allFeatures: (n: number) => `All ${count(n, 'long read', 'long reads')}`,
+	// Every verdict word the tallies can carry, in the order they are written.
+	counts:
+		'Under a story: how many of the ideas it weighs hold, are weakened, are open, were not found or are ruled out.',
 	minutes: (n: number) => `about ${n} min`,
 	tally: (word: string, n: number) => `${word} ${n}`,
-	collections: 'Collections',
 	chapters: (n: number) => count(n, 'chapter', 'chapters'),
 	sourceCount: (n: number) => count(n, 'source', 'sources'),
-	storyCount: (n: number) => count(n, 'story', 'stories'),
 	date: longDate,
 	story: 'Story',
 	question: 'The question',

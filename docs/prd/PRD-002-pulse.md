@@ -1,6 +1,6 @@
 # PRD-002 — Pulse
 
-> **Status** · Draft v0.6 · 2026-12-25  
+> **Status** · Draft v0.7 · 2026-12-30  
 > **Sources** · BA-02 §4, ADR-011, the owner's decisions D5, D6, D9, D19, D33 to D37, D93, D94, the mock-up
 > (`web/mockup/pulse.html`, `event.html`), the [heatwave baseline research](../research/2026-12-25-heatwave-baselines.md)  
 > **Audiences** · curious-non-specialist, diver, student-researcher, developer-data-user (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher, PA §audiences/developer-data-user)  
@@ -23,18 +23,17 @@ believing the sentence and ignoring it.
 
 ## The experience
 
-Pulse is one calm page. Its title says what it is: the ocean now, set in its record since 2020.
+Pulse is one calm page. It shows the ocean now, set beside every year since 1982.
 
-At the top is the sea surface anomaly on a globe, with a legend in degrees and the average it is measured against
-named beside it. A control moves the view from today to thirty days, a year or everything since 2020. Two
-figures are the heart of the page, both worked out from that long temperature record: the global mean anomaly and the
-share of the ocean in a marine heatwave. Two more are drawn for it, the number of active bleaching alerts and the
-extent of Arctic sea ice, and each takes its place only when its source is real and its terms are read. Until then it
-is absent, with no empty box and no sample number: a page with two figures that hold is Pulse, and a page with four of
-which two cannot be checked is not. Each carries its own "as of" date, so a figure that is a day older than its
-neighbour says so. Every block of data also shows its state in a word: current, late or unavailable. A reader never
-has to work out from a date whether something has stopped. The days since 2020 are there on the first day the
-page is public; the longer record comes after.
+At the top is a map of the day's marine heatwaves over the sea floor, each in its own shape and strength, under a
+headline made from the day's numbers. A display beside it answers one question at a time: how strong, in which season,
+at which latitude, in which ocean, and how El Niño stands. Below, every year since 1982 is a line of its own with this
+year's marked, and then come El Niño's year sea by sea, the day's strong heatwaves as they grew, where they are, and
+one chart to look closer with. The two figures at the heart of the page are the global mean anomaly and the share of
+the ocean in a marine heatwave. A figure stands only when its source is real and its terms are read; until then it is
+absent, with no empty box and no sample number. Each carries its own "as of" date, so a figure that is a day older
+than its neighbour says so, and dated data shows its state in a word: current, late or unavailable. A reader never has
+to work out from a date whether something has stopped.
 
 A heatwave is water unusually warm compared with what was usual for that place at that time of year, and "usual" has
 to be worked out from some span of past years, called the baseline. Jonas can choose which: 1982 to 2011, or the later
@@ -124,6 +123,8 @@ the threat that matters most.
 
 ## Changelog
 
+- v0.7 · 2026-12-30 · Pulse as redrawn: the map of the day's heatwaves, the display, every year since 1982. Events
+  still start in 2020.
 - v0.6 · 2026-12-25 · Pulse looks back to 2020 (D93); heatwaves stay, detected from 2020 against the two baselines, and
   what that cannot say (D94, read by the coordinating session as the baseline years being read once; not confirmed by
   the owner).

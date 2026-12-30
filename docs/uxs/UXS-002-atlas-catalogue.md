@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.22 · 2026-12-29  
+> **Status** · Draft v0.23 · 2026-12-30  
 > **Visual fidelity** · Drafted from textual descriptions: the search and filter section, and the first views of
 > places, species and organizations, have no drawing. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -143,7 +143,7 @@ Each entry appears once, as a link to its own address. Group headings are displa
 | Kind and view | Grouped and ordered | Each item | Wide | Below 600px | Without the fact |
 |---|---|---|---|---|---|
 | Places, by region | The side of the globe its position faces, by the Globe's six names; A to Z | Picture or the kind's line icon, name, kind, `where`, depth | Jump links, then compact cards four across (two from 600 to 959px) | Jump links wrap; one row per place with a 96px picture | A place with no position stands under "No single point", last. No coordinate is shown |
-| Species, plates | Kind; A to Z | Plate on plate paper, shown whole, common name, scientific name in italic in the name face, status, length, or the width where the record has no length, under the record's own label | Four across (three from 600 to 959px) | Two across | A species with no plate shows its photograph in the plate's box; a status or a size the record lacks is left out |
+| Species, plates | Kind; A to Z | Plate on plate paper, shown whole, common name, scientific name in italic in the reading serif, status, length, or the width where the record has no length, under the record's own label | Four across (three from 600 to 959px) | Two across | A species with no plate shows its photograph in the plate's box; a status or a size the record lacks is left out |
 | Research assets, sheet (second view) | Kind; deepest first | Picture (the asset's drawing where that is its picture), name, years, status, depth in mono 1.5rem with its note, a bar on the stretched depth scale, two facts | One row per asset, columns aligned | Picture and name, then depth, bar and facts (the same below 960px) | An asset with no depth figure, such as a surface ship with no vehicle's depth recorded, has no figure, no bar and no empty column (its facts take the place), and stands after the rest of its kind, by name |
 | Missions, timeline (second view) | Decade of the start year, newest first | `years` as written, name, type, status, the summary line | A rail 160px wide with the decade, entries two across (one below 960px) | The decade is a heading over its entries | A mission with no year stands under "Year not recorded", last |
 | Organizations, register | Kind; A to Z. No pictures | Colour dot, name, short name, type, years, the card's facts | One table per kind, columns aligned | The name, then the facts under it (the same below 960px) | A short name or years the record lacks leave an empty cell |
@@ -242,6 +242,7 @@ verify" and
 
 ## Changelog
 
+- v0.23 · 2026-12-30 · Names are upright; the catalogues are headed Expeditions and Ships and machines.
 - v0.22 · 2026-12-29 · A place with no position says that nothing is measured for it.
 - v0.20 · 2026-12-29 · A picture record's `alt` is read where the picture is looked at.
 - v0.21 · 2026-12-29 · A picture record's `alt` is read where the picture is looked at.

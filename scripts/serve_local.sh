@@ -88,7 +88,7 @@ mode_of() {
   case $1 in
     days-load) echo "from stored state: only the days missing or not yet final are fetched" ;;
     series-build) echo "from stored state: only the days whose day file changed, and their months" ;;
-    interactive-build) echo "full: every day held is read again" ;;
+    interactive-build) echo "built again from the day files; the Pulse bundle keeps its settled years" ;;
     argo-index) echo "full: the whole index is downloaded and replaces the floats held" ;;
     *)
       "$python" -c '
@@ -244,7 +244,7 @@ print("{key} {value} {unit} on {as_of}, state {state}".format(**f))
       [ -z "$lan" ] || echo "From a phone on the same network: http://$lan:${address##*:}/"
     fi
     echo "This loaded no data. To refresh it, once a day: make refresh"
-    echo "(days-load, series-build, interactive-build, heatwave-detect, argo-index, then the site). To stop: make serve-stop"
+    echo "(days-load, series-build, interactive-build, heatwave-detect, the Pulse bundle, argo-index, then the site). To stop: make serve-stop"
     ;;
   days)
     if pgrep -f scripts/baseline_fetch.py >/dev/null; then
@@ -277,6 +277,8 @@ print("heatwave-detect" in EXTENSION.cli_commands)') || fail "the extension cann
       say "heatwave-detect SKIPPED: not a command of this checkout; heatwave events are not updated"
     fi
     ;;
+  # After the detection: the bundle is written only where it agrees with the day it published.
+  pulse) job interactive-build --id pulse ;;
   argo) job argo-index ;;
   stop)
     if pid=$(server_pid); then
@@ -300,6 +302,6 @@ print("heatwave-detect" in EXTENSION.cli_commands)') || fail "the extension cann
     say "the database is left running"
     ;;
   *)
-    fail "usage: serve_local.sh ports|database|tables|snapshot|pictures|site [again]|tiles|start [api|web]|status|check|days|series|heatwaves|argo|stop"
+    fail "usage: serve_local.sh ports|database|tables|snapshot|pictures|site [again]|tiles|start [api|web]|status|check|days|series|heatwaves|pulse|argo|stop"
     ;;
 esac

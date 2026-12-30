@@ -1225,6 +1225,11 @@ class Check:
         for section in document["sections"]:
             self.need(where, "science-section", section)
         self.need(where, "story", document["lead_story"], "lead_story")
+        held = {collection["id"] for collection in document["collections"]}
+        for collection in document["collections"]:
+            if "row" in collection and collection["row"] not in held - {collection["id"]}:
+                message = f"collection '{collection['id']}' joins the row of no other collection"
+                self.fault(where, message, "relation")
         self.repeated(where, "collection id", [c["id"] for c in document["collections"]])
         for collection in document["collections"]:
             for story in collection["stories"]:

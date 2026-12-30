@@ -97,7 +97,7 @@ describe('the lines of a place’s timeline', () => {
 	it('shows a machine’s line by its year and name, and says where such lines come from', () => {
 		const { lines, foot } = draw({ ...events, entries: [dive, ...events.entries] });
 
-		expect(lines[0]).toBe('1960 Research asset: Test Sub');
+		expect(lines[0]).toBe('1960 Ship or machine: Test Sub');
 		expect(foot).toContain('from their Atlas entries');
 	});
 

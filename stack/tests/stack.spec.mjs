@@ -191,8 +191,8 @@ test('Pulse holds the room of its figures and chart while it asks', async ({ pag
   await page.goto('/pulse');
   const height = async (selector) => (await page.locator(selector).first().boundingBox()).height;
 
-  await expect.poll(() => height('.series')).toBeGreaterThanOrEqual(500);
-  await expect.poll(() => height('.pulse-figs')).toBeGreaterThanOrEqual(390);
+  await expect.poll(() => height('.pf-look .room')).toBeGreaterThanOrEqual(260);
+  await expect.poll(() => height('.areas-block')).toBeGreaterThanOrEqual(700);
 });
 
 // Every page the build wrote, as the address a visitor types.

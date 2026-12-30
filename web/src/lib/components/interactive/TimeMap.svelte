@@ -349,7 +349,7 @@ without them, and without scripts, the still and the sentences stand. -->
 		stroke-linejoin: round;
 	}
 	.sea {
-		font: italic 400 13px var(--serif);
+		font: 400 13px var(--serif);
 		letter-spacing: 0.14em;
 		fill: #2c4a66;
 	}
@@ -426,7 +426,7 @@ without them, and without scripts, the still and the sentences stand. -->
 	.map-label {
 		margin: 0;
 		text-align: right;
-		font: italic 400 0.8rem var(--serif);
+		font: 400 0.8rem var(--serif);
 	}
 	h2 {
 		font: 600 1.3rem/1.2 var(--serif);

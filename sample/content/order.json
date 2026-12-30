@@ -6,6 +6,20 @@
 		"test-sound"
 	],
 	"lead_story": "test-story",
+	"atlas": {
+		"lead": "test-range",
+		"line": "Nothing here happened.",
+		"follow": ["test-migration", "test-range"],
+		"dives": ["test-reef", "test-bay"],
+		"pictures": {
+			"place": "reef-photo",
+			"species": "sample-diver-photo",
+			"asset": "test-ship",
+			"mission": "test-expedition-photo",
+			"organization": "test-agency-photo",
+			"articles": "reef-photo"
+		}
+	},
 	"collections": [
 		{
 			"id": "the-deep",
@@ -13,7 +27,9 @@
 			"line": "Far down.",
 			"stories": [
 				"test-story"
-			]
+			],
+			"shape": "wide",
+			"row_title": "The deep, and what joins it"
 		},
 		{
 			"id": "the-surface",
@@ -23,7 +39,15 @@
 				"test-line-story",
 				"test-bare-story",
 				"draft-story"
-			]
+			],
+			"shape": "tall"
+		},
+		{
+			"id": "the-shore",
+			"title": "The shore",
+			"line": "Where it meets land.",
+			"stories": [],
+			"row": "the-deep"
 		}
 	]
 }

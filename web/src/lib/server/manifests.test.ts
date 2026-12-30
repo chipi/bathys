@@ -13,7 +13,7 @@ import {
 } from '../../routes/atlas/[kind]/[id]/story/view.server';
 import { load as featureList } from '../../routes/atlas/articles/+page.server';
 import { load as lineUpPage } from '../../routes/atlas/models/+page.server';
-import { catalogueCards, entryView, journeys } from '../../routes/atlas/views.server';
+import { atlasFront, catalogueCards, entryView } from '../../routes/atlas/views.server';
 import { articleView as science, sectionView } from '../../routes/science/views.server';
 import { index, page } from '../../routes/stories/views.server';
 import { getEntry, listEntries } from './catalogue';
@@ -59,11 +59,15 @@ function pictured(value: unknown, found: string[] = []): string[] {
 	return found;
 }
 
-// Each page of the site that draws from content/, with what its own view builder puts on it.
-function sitePages(): [string, unknown][] {
+// Each page of the site that draws from content/, with what its own view builder puts on it. Built
+// once and read by both tests, which change nothing in it.
+let built: [string, unknown][] | undefined;
+const sitePages = (): [string, unknown][] => (built ??= buildPages());
+
+function buildPages(): [string, unknown][] {
 	const pages: [string, unknown][] = [
 		['/', home({} as Parameters<typeof home>[0])],
-		['/atlas', journeys()],
+		['/atlas', atlasFront()],
 		['/atlas/articles', featureList({} as Parameters<typeof featureList>[0])],
 		['/atlas/models', lineUpPage({} as Parameters<typeof lineUpPage>[0])],
 		['/stories', index()],

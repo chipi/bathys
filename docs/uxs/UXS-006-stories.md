@@ -1,6 +1,6 @@
 # UXS-006 — Stories: the index and the written story
 
-> **Status** · Draft v0.11 · 2026-12-29  
+> **Status** · Draft v0.13 · 2026-12-30  
 > **Visual fidelity** · Drafted from textual descriptions (the index: the mock-up does not show this layout; the written
 > story was verified against the mock-up: `web/mockup/stories.html`, `mockup.js`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/stories · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -64,20 +64,20 @@ Dark only. Only strong turquoise is ruled out; pale mint text and dark teal-lean
 ## Layout
 
 ```text
-index (up to 1240px), 960px and up          index, below 640px
+index (1160px of content), 900px and up     index, below 600px
 ┌──────────────────────────────────────┐    ┌──────────────────┐
-│ Stories + one line                   │    │ Stories          │
-│ ┌──────── lead picture 16:9 ───────┐ │    │ [lead picture]   │
-│ collection · question · title        │    │ question, title  │
-│ standfirst · time, chapters, sources │    │ │ [picture]      │
-│ Stories: one question each           │    │ │ question …     │
-│ │ question            [picture 220]  │    │ [tile]           │
-│ │ title, standfirst, tally           │    │ [tile]           │
-│ Feature articles: places and animals │    │ All N …          │
-│ [tile]      [tile]      [tile]       │    │ Collections      │
-│ All N feature articles               │    └──────────────────┘
-│ Collections                          │
-└──────────────────────────────────────┘
+│ Seventeen questions + one line       │    │ heading          │
+│ ┌──── lead ────────────┐ ┌─ beside ┐ │    │ [lead]           │
+│ │                      │ ├─ beside ┤ │    │ [beside]         │
+│ └──────────────────────┘ └─────────┘ │    │ [beside]         │
+│ theme                                │    │ theme            │
+│ [tall] [tall] [tall] [tall]          │    │ [tall] [tall]    │
+│ theme                                │    │ theme            │
+│ [ wide ]    [ wide ]    [ wide ]     │    │ [wide] [wi…  →   │
+│ theme                                │    │ theme            │
+│ [row]             [row]              │    │ [row]            │
+│ All N feature articles               │    │ All N …          │
+└──────────────────────────────────────┘    └──────────────────┘
 
 story, 960px and up
 ┌────────┬───────────────────────────┐
@@ -96,13 +96,15 @@ story, 960px and up
 
 | Region | Rule |
 |---|---|
-| Index head | Title `clamp(2.3rem, 5vw, 3.6rem)`; one line in `--muted`, at most 60 characters wide. |
-| Lead | The story the order file names. Its picture at 16:9 across the page with `--radius-img`; under it the collection as a label, the question at `clamp(1.8rem, 4vw, 2.8rem)` at most 30 characters wide, the title in `--muted` 1.05rem, the standfirst in `--muted` 1.1rem at most 58 characters wide, and a stamp: "about N min · N chapters · N sources". A hairline closes it. |
-| Stories | Headed "Stories: one question each": every other story, newest publication first, stories of one day in the order file's order. A row between hairlines with the 10px depth bar at its left: the question in the display family at 1.5rem, the title small under it in `--muted`, the standfirst, the collection as a label, and the tally of the chapters' verdicts in their own words ("Holds 2 · Open 1") where a story has verdicts. The picture, 220px at 3:2, stands at the right from 720px and above the question below it. With no picture the text takes the full width: no box, no icon. |
-| Feature articles | Headed "Feature articles: places and animals": the six most recently reviewed, as feature tiles, one column below 640px, two from 640px, three from 960px; then "All N feature articles", a link to `/atlas/articles`, at least 44px high. |
-| Feature tile | The picture at 4:3 with `--radius-img`, then the kicker in mono capitals 0.7rem `--muted`, the title in the name family at 1.4rem, the standfirst and "about N min". With no picture, a 4:3 block on the ground of register 1 under a hairline, holding the depth bar, the kicker and the title large (`clamp(1.8rem, 3vw, 2.4rem)`); the standfirst stands under the block. |
-| Picture credit | Under every picture of the index, 0.7rem `--muted`: the author, licence and source of a photograph, or "Bathys illustration · CC BY 4.0". |
-| Collections | Heading 1.4rem, then one row per collection over a hairline: name at 1.35rem, one line with the story count in `--muted`. Four story collections: Data stories, Life in the sea, The deep, Living under the sea; a Cousteau row is open (O105). |
+| Index head | The number of stories in words, "Seventeen questions", at `clamp(2.3rem, 5vw, 3.6rem)`; one line in `--muted`, at most 64 characters wide, and under it one small line saying what the tallies count. |
+| Opening | The lead the order file names, large (at least 460px high, 420px on a phone), and the two stories marked to stand beside it, from 900px, under it on a phone. Each shows its theme, then its question, on the picture; the lead also its tallies and "about N min". |
+| Rows | One per theme in the order file's order, each with its own shape; a story given no place falls in behind the others by date. Every story stands on the page once. |
+| Tall row | Four 4:5 pictures with the question and the title under each; two to a row on a phone. |
+| Wide row | Three dark cards at least 330px high, theme and question on the picture; on a phone one row drawn sideways. |
+| List row | Two columns from 900px: a picture 120 by 82, the question, the title, then tallies and reading time in one quiet line. |
+| Words on a picture | On their own dark ground, from 0.93 at the foot to 0.8 where the text begins, so that any picture leaves 4.5:1. |
+| Long reads | One link at the foot, "All N long reads", to `/atlas/articles`, at least 44px high, amber, underlined when pointed at. |
+| Picture credit | Under every picture, in the text face at 0.75rem `--muted`: the author and licence, or "© name" where all rights are kept, the arrow after them the link to the source with a 44px ground of its own. No word is cut. The whole credit stands on the story and on Credits. |
 
 Reading time is counted when the site is built, from a story's chapters or an article's text, at 200 words a minute,
 rounded up. It is no field of a record. Each item of the index is one link, on its title or question, that covers the
@@ -112,7 +114,7 @@ whole item; a credit's own link lies above it.
 |---|---|
 | Story opening | Photo at 3:2 with `--radius-img`, its lower third fading into the ground, never wider than 300px, the credit under it in `--muted` 13px. From 960px it stands left of the title, bottom-aligned; below, above it. The caption of a drawing is followed by "Bathys illustration" unless it names that already; a crop keeps the focal point of a photo or a drawing in view. Title `clamp(2.4rem, 5.6vw, 4.4rem)`; a label line; standfirst 1.2rem `--muted`; a publication stamp. |
 | Chapter row | Between two hairlines, wrapping: numbered names at 0.92rem `--muted`, each at least 36px high, the number in mono 12px; the current one in `--ink`. |
-| Text column | 700px, centred, 1.15rem with a 1.7 line height; chapter headings 1.7rem with 48px above. Names of species and places are italic linked names with a kind dot; a sourced claim ends in a round 24px evidence marker. |
+| Text column | 700px, centred, 1.15rem with a 1.7 line height; chapter headings 1.7rem with 48px above. Names of species and places are upright linked names with a kind dot; a sourced claim ends in a round 24px evidence marker. |
 | Note | In the column after its paragraph: the label "Note" and a sentence in `--muted` 0.95rem. |
 | Chart | Full column width, 120px high, axis in mono 12px, then a stamp with region, measure, baseline and product. |
 | Page foot | 120px of clear ground under the text, then the footer. |
@@ -172,6 +174,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.13 · 2026-12-30 · The index as a magazine front: the lead with two beside it, a row per theme with its own shape.
+- v0.12 · 2026-12-30 · Linked names are upright.
 - v0.11 · 2026-12-29 · A chapter may hold one stored chart or map of ours, at the column's width, with its caption and
   credit, linked at its full size.
 - v0.10 · 2026-12-28 · A drawn story opening is called a Bathys illustration, once, and keeps its focal point in view.

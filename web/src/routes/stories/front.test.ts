@@ -14,6 +14,7 @@ vi.mock('$app/env', () => ({ building: true }));
 
 interface Story {
 	id: string;
+	beside?: number;
 	published: string;
 	chapters: { verdicts?: { word: string }[] }[];
 }
@@ -22,10 +23,12 @@ interface Feature {
 	reviewed?: { on: string } | false;
 }
 
-const order = read<{ lead_story: string; collections: { stories: string[] }[] }>('order');
+const order = read<{
+	lead_story: string;
+	collections: { stories: string[] }[];
+}>('order');
 const files = all<Story>('story');
 const features = all<Feature>('feature-article');
-const reviewedOn = (one: Feature) => (one.reviewed ? one.reviewed.on : '');
 
 type Data = Parameters<typeof render<typeof IndexPage>>[1];
 
@@ -49,44 +52,42 @@ describe('reading time', () => {
 	});
 });
 
-describe('the front page of Stories', () => {
-	it('leads with the lead story and goes on by publication, newest first', () => {
-		const listed = [...new Set(order.collections.flatMap((c) => c.stories))];
-		const at = (id: string) => (listed.indexOf(id) + 1 || listed.length + 1) - 1;
-		const rest = files
-			.filter((story) => story.id !== order.lead_story)
-			.sort((a, b) => b.published.localeCompare(a.published) || at(a.id) - at(b.id));
-		const expected = [order.lead_story, ...rest.map((story) => story.id)];
-		const linked = [...html().matchAll(/href="\/stories\/([a-z0-9-]+)"/g)].map((found) => found[1]);
+const cards = () => {
+	const { lead, beside, rows } = data();
+	return [...(lead ? [lead] : []), ...beside, ...rows.flatMap((row) => row.stories)];
+};
 
-		expect(linked).toEqual(expected);
+describe('the front page of Stories', () => {
+	it('opens with the lead and those that stand beside it, then every story once', () => {
+		const linked = [...html().matchAll(/href="\/stories\/([a-z0-9-]+)"/g)].map((found) => found[1]);
+		const named = files
+			.filter((story) => story.beside)
+			.sort((a, b) => a.beside! - b.beside!)
+			.map((story) => story.id);
+		const opening = [order.lead_story, ...named];
+
+		expect(linked.slice(0, opening.length)).toEqual(opening);
+		expect([...linked].sort()).toEqual(files.map((story) => story.id).sort());
 		expect(articles(html())[0]).toContain(`href="/stories/${order.lead_story}"`);
 	});
 
-	it('shows the six newest reviewed feature articles and leads to all of them', () => {
-		const shown = data().features;
-		const dates = features
-			.map(reviewedOn)
-			.sort((a, b) => b.localeCompare(a))
-			.slice(0, 6);
-		const reviewed = new Map(
-			features.map((one) => [`/atlas/place/${one.id}/story`, reviewedOn(one)])
-		);
-
-		expect(shown.map((card) => reviewed.get(card.href))).toEqual(dates);
+	it('counts the stories in words, and leads to all the feature articles', () => {
+		expect(html()).toContain(words.heading(files.length));
 		expect(data().total).toBe(features.length);
 		expect(html()).toContain(words.allFeatures(features.length));
 		expect(html()).toMatch(/<a[^>]*href="\/atlas\/articles"/);
-		for (const card of shown) expect(html()).toContain(`href="${card.href}"`);
 	});
 
-	it('gives each story its reading time and the tally of its verdicts', () => {
+	it('gives the lead and each listed story its reading time and the tally of its verdicts', () => {
 		const page = html();
 		expect(page).toContain(words.minutes(data().lead!.minutes));
-		for (const card of data().more) {
-			const file = files.find((story) => story.id === card.id)!;
+		for (const card of cards()) {
+			const file = files.find((story) => `/stories/${story.id}` === card.href)!;
 			const verdicts = file.chapters.flatMap((chapter) => chapter.verdicts ?? []);
 			expect(card.tally.reduce((sum, one) => sum + one.count, 0)).toBe(verdicts.length);
+		}
+		const listed = data().rows.filter((row) => row.shape === 'list');
+		for (const card of [data().lead!, ...listed.flatMap((row) => row.stories)]) {
 			for (const { word, count } of card.tally) expect(page).toContain(words.tally(word, count));
 		}
 	});
@@ -138,6 +139,19 @@ describe('a story row', () => {
 	it('gives its text the width where there is no picture: no box, no icon', () => {
 		const row = render(StoryRow, { props: { story: { ...story, picture: undefined } } }).body;
 		expect(row).not.toMatch(/<(img|figure|svg)\b/);
+	});
+});
+
+describe('a count in words', () => {
+	it('says the number as a heading says it', () => {
+		expect([1, 8, 17, 20, 23, 100].map((n) => words.heading(n))).toEqual([
+			'One question',
+			'Eight questions',
+			'Seventeen questions',
+			'Twenty questions',
+			'Twenty-three questions',
+			'100 questions'
+		]);
 	});
 });
 

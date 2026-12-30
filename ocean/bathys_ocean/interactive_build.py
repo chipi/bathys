@@ -19,6 +19,8 @@ import gzip
 import hashlib
 import json
 import logging
+import re
+import shutil
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -82,6 +84,8 @@ FIGURES = {
         step=7,
         map=Map(west=-140, south=-22, east=-68, north=12, editions=((1997, 1998), (2023, 2026))),
     ),
+    # The Pulse page's numbers and its map, which ``pulse_build`` makes.
+    "pulse": Figure(series=(), variable="anom", step=1),
 }
 
 
@@ -371,6 +375,27 @@ def point(out: Path, bundle: Bundle, evidence_id: int) -> None:
     dayfile._publish(out / bundle.id, "current.json", json.dumps(pointer).encode("utf-8"))
 
 
+#: The revisions of a figure that are kept beside the current one. A manifest is some megabytes,
+#: and a revision a day would otherwise add about a gigabyte a year.
+KEPT = 7
+
+
+def prune(folder: Path, current: str) -> None:
+    """Removes a figure's older revisions, the newest ``KEPT`` and ``current`` staying. Only a
+    folder named as a revision is one: the pointer and the caches beside them are never touched."""
+    older = sorted(
+        (
+            path
+            for path in folder.iterdir()
+            if path.is_dir() and path.name != current and re.fullmatch(r"[0-9a-f]{16}", path.name)
+        ),
+        key=lambda path: path.stat().st_mtime_ns,
+        reverse=True,
+    )
+    for path in older[KEPT:]:
+        shutil.rmtree(path)
+
+
 def claims_of(document: list | dict) -> list:
     """The claims of a list, or of a figure's content file, where each sentence carries its own."""
     if isinstance(document, list):
@@ -401,10 +426,18 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
 
     def work(day: date) -> int:
         held = inputs(root, day, FIGURES[args.id].step)
-        bundle = build(args.id, held, bundles_dir(root), claims)
+        if args.id == "pulse":
+            from . import pulse_build
+
+            with rw_engine().connect() as conn:
+                events, published = pulse_build.open_events(conn)
+            bundle = pulse_build.build(held, bundles_dir(root), root, events, published)
+        else:
+            bundle = build(args.id, held, bundles_dir(root), claims)
         with rw_engine().begin() as conn:
             evidence_id = record(conn, bundle)
         point(bundles_dir(root), bundle, evidence_id)
+        prune(bundles_dir(root) / bundle.id, bundle.rev)
         log.info("interactive-build: %s %s, %d days", args.id, bundle.rev, len(held))
         return len(held)
 
