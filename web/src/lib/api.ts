@@ -524,6 +524,8 @@ export interface FigureSeries {
 		last: string;
 		dates: string[];
 		series: Record<string, (number | null)[]>;
+		// The year chart alone: each series' mean by year, as its product worked it out.
+		means?: Record<string, [number, number][]>;
 		preliminary: string[];
 		// What the sentences of a chart of the years name, worked out by the bundle's build.
 		named?: { series: string; kind: string; years?: number[]; year?: number }[];

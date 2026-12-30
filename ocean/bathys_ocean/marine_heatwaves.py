@@ -56,6 +56,8 @@ class Known:
     rev: str
     shares: dict[str, float]
     day: tuple[dict, np.ndarray]
+    #: ``yearly``; ``None`` where the product was built without the comparison record.
+    yearly: list | None = None
     product: str = ID
 
 
@@ -178,6 +180,18 @@ SMALL_WEST, SMALL_NORTH = 20.0, 78.0
 CATEGORIES = ("moderate", "strong", "severe", "extreme")
 
 
+def yearly(daily: dict[str, float], shown: date) -> list:
+    """Each year's mean share through ``shown``, ``[[year, mean, days]]``; a new year has none until
+    it holds enough days."""
+    held: dict[int, list[float]] = {}
+    for day, value in daily.items():
+        if day <= shown.isoformat():
+            held.setdefault(int(day[:4]), []).append(value)
+    if len(held) > 1 and len(held[max(held)]) < products.ENOUGH_DAYS:
+        del held[max(held)]
+    return [[y, round(float(np.mean(v)), 2), len(v)] for y, v in sorted(held.items())]
+
+
 def small_grid(state: np.ndarray, sea: np.ndarray) -> np.ndarray:
     """The shown day's categories for the small map, rows from the north, classed as
     ``map_grid`` classes them."""
@@ -190,6 +204,7 @@ def small_grid(state: np.ndarray, sea: np.ndarray) -> np.ndarray:
 def method(thr: cells.Thresholds, other: cells.Thresholds) -> dict:
     return {
         "page": 3,
+        "years": 1,
         "thresholds-1991-2020": other.evidence_name,
         "version": climatology.METHOD_VERSION,
         "sums": built.METHOD_VERSION,
@@ -209,6 +224,7 @@ def build(
     detection=None,
     strong_areas: int | None = None,
     read: Read | None = None,
+    record=None,
 ) -> built.Bundle:
     """The bundle through the newest day of ``held``; the one that stands where nothing it was
     built from has changed. ``detection`` is what the detection publishes
@@ -229,6 +245,8 @@ def build(
             "strong-areas": strong_areas,
             "evidence": [{"file": name, "sha256": sha} for name, sha in detection.evidence],
         }
+    if record is not None:
+        extra["comparison"] = record.rev
     before = products.current(out, ID)
     kept: dict = {}
     if before:
@@ -239,7 +257,7 @@ def build(
             kept = before.data
             of = {line["day"]: line["sha256"] for line in said["inputs"]}
             same = of == {i.day.isoformat(): i.sha256 for i in span}
-            if same and said.get("detection") == extra.get("detection"):
+            if same and all(said.get(k) == extra.get(k) for k in ("detection", "comparison")):
                 return built.Bundle(ID, before.rev, before.folder, before.manifest, span)
 
     years: dict[str, str] = {}
@@ -290,6 +308,9 @@ def build(
         "map": {"columns": grid.shape[1], "rows": grid.shape[0]},
         "preliminary": [i.day.isoformat() for i in span if i.day >= FIRST and i.state != "final"],
     }
+    if record is not None:
+        then = {d.isoformat(): v for d, v in record.series("share").items()}
+        data["yearly"] = yearly(then | of_baseline[BASELINE], shown)
     data["watch"] = watch.stored(_page(span, shown, of_baseline, said_of_day, small, strong_areas))
     packed = {
         f"frames-{shown.year}.bin.gz": grid,
@@ -404,6 +425,7 @@ def values(out: Path, root: Path, held: list[built.Input]) -> Known:
         found.rev,
         dict(zip(data["dates"], data[f"shares-{BASELINE}"])),
         ({"share": data["share"], "oceans": data["oceans"]}, grid),
+        data.get("yearly"),
     )
 
 
@@ -413,7 +435,7 @@ parse = products.parser(ID)
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     from podcast_scraper.db.engines import rw_engine
 
-    from . import pulse_build
+    from . import comparison, pulse_build
 
     def made(root: Path, day: date) -> built.Bundle:
         with rw_engine().connect() as conn:
@@ -424,6 +446,7 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
             root,
             detection=published,
             strong_areas=len(events),
+            record=comparison.reading(root),
         )
 
     return products.run_held(ID, log, made, baseline=BASELINE)

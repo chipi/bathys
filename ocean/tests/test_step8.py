@@ -5,6 +5,7 @@ no daily file."""
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
 from types import SimpleNamespace
@@ -63,20 +64,11 @@ def world(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     )
     recent = [i for i in HELD if i.day >= date(2019, 11, 2)]
     out = tmp_path
-    made = temperature.build(recent, out, read=read)
-    built.point(out, made, 1)
-    of_temperature = temperature.values(out, recent)
-    for made in (
-        heat.build(recent, out, out, read=read_item),
-        el_nino.build(recent, out, out, of_temperature, read=read_item),
-        seas.build(recent, out, of_temperature),
-    ):
-        built.point(out, made, 1)
     earlier = [i for i in HELD if i.day < date(2020, 1, 1)]
     weeks = [i for i in earlier if (i.day - built.FIRST_DAY).days % 7 == 0 and i.day.year < 1999]
     shown = built.build("el-nino-peru", weeks, out / "record", read=read)
     data = json.loads((shown.folder / "data.json").read_bytes())
-    found, _, _ = built.series_of(earlier, "sst", ("ocean", "med", "coral"), read)
+    found, _, _ = built.series_of(earlier, "sst", comparison.TEMPERATURES, read)
     peru, _, _ = built.series_of(earlier, "anom", ("peru",), read)
     record = comparison.Record(
         "made-up",
@@ -88,6 +80,15 @@ def world(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         },
         shown.folder,
     )
+    made = temperature.build(recent, out, read=read, record=record)
+    built.point(out, made, 1)
+    of_temperature = temperature.values(out, recent)
+    for made in (
+        heat.build(recent, out, out, read=read_item, record=record),
+        el_nino.build(recent, out, out, of_temperature, read=read_item, record=record),
+        seas.build(recent, out, of_temperature),
+    ):
+        built.point(out, made, 1)
     return SimpleNamespace(
         out=out,
         record=record,
@@ -120,6 +121,8 @@ def test_the_builder_opens_no_daily_file_and_detects_nothing(world, monkeypatch)
     monkeypatch.setattr(cells, "flags", never)
     monkeypatch.setattr(pulse, "year_shares", never)
     monkeypatch.setattr(pulse, "year_sst", never)
+    for worked_out in ("stripes", "same_day", "yearly"):
+        monkeypatch.setattr(pulse, worked_out, never)
     monkeypatch.setattr(climatology_of(pulse), "read_sst", never)
 
     data, manifest = build_page(
@@ -220,7 +223,28 @@ def test_a_figure_reads_only_the_newest_days_mask(world, tmp_path, figure, produ
     alone = built.build(figure, held, tmp_path / "alone", read=read)
 
     assert set(seen) == {held[-1].day.isoformat()}
-    assert (with_both.folder / "data.json").read_bytes() == (
-        alone.folder / "data.json"
-    ).read_bytes()
+    found = json.loads((with_both.folder / "data.json").read_bytes())
+    means = found.pop("means", None)
+    assert found == json.loads((alone.folder / "data.json").read_bytes())
+    if figure == "sea-surface-years":
+        assert [year for year, _ in means["ocean"]] == [1997, 1998, 2019, 2020, 2021]
+    else:
+        assert means is None
     assert json.loads(with_both.manifest)["comparison"] == "made-up"
+
+
+def test_a_product_built_before_the_record_is_named_with_the_commands(world) -> None:
+    before_the_record = replace(world.temperature, years=None)
+
+    with pytest.raises(LookupError, match="run comparison-record, then ocean-temperature"):
+        build_page(
+            world,
+            HELD,
+            world.out / "page",
+            never,
+            temperature=before_the_record,
+            heatwaves=world.heat,
+            el_nino=world.nino,
+            seas=world.seas,
+            record=world.record,
+        )

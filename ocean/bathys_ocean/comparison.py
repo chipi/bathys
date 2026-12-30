@@ -241,6 +241,8 @@ class Beside:
     comparison: str
     series: dict[str, dict[date, float]]
     frames: dict[date, np.ndarray]
+    #: Each series' mean by year, as the temperature holds them; ``None`` for a map.
+    means: dict | None = None
 
 
 def frames(record: Record) -> dict[date, np.ndarray]:
@@ -259,7 +261,17 @@ def beside(record: Record, known, names: Sequence[str], framed: bool = False) ->
     ``names`` and, where ``framed``, the frames."""
     series_of = {name: record.series(name) | known.series[name] for name in names}
     held = frames(record) | getattr(known, "frames", {}) if framed else {}
-    return Beside(known.rev, known.product, record.rev, series_of, held)
+    years = getattr(known, "years", None)
+    return Beside(
+        known.rev, known.product, record.rev, series_of, held, years["means"] if years else None
+    )
+
+
+def without(product: str) -> str:
+    """The refusal where a product was built before the record was held."""
+    return (
+        f"{product} was built without the comparison record; run comparison-record, then {product}"
+    )
 
 
 def reading(root: Path) -> Record | None:
