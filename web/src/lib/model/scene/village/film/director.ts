@@ -42,6 +42,8 @@ export interface Stage {
 	// A craft drawn with its moving parts apart; and the one that stands in the site, which makes way for it.
 	craft?(sets: Record<string, string[]>, leave: string[]): Parted;
 	standing?: THREE.Group;
+	// The lamp of a craft on its way, which the water's colour knows of.
+	lamp?: { at: { value: THREE.Vector4 }; to: { value: THREE.Vector3 } };
 	lamps: { light: THREE.PointLight; glow: THREE.Sprite }[];
 	water: { fog: THREE.FogExp2; time: { value: number } };
 	// What lives here and the standing bubbles, once they are built.
@@ -137,7 +139,13 @@ export function createDirector(
 		: null;
 	const cast = people.map((thing, i) => {
 		const figure = stage.maker.make(
-			{ suit: thing.suit ?? 'plain', gear: thing.gear, beanie: thing.beanie, who: thing.who ?? i },
+			{
+				suit: thing.suit ?? 'plain',
+				gear: thing.gear,
+				beanie: thing.beanie,
+				wear: thing.wear,
+				who: thing.who ?? i
+			},
 			{ wetten: stage.wetten },
 			thing.torch
 		);
@@ -252,7 +260,10 @@ export function createDirector(
 			if (beam) beam.visible = wet;
 		}
 		breath.set(t);
-		for (const craft of crafts) craft.set(t);
+		for (const craft of crafts) {
+			craft.set(t);
+			if (stage.lamp) craft.light(t, stage.lamp);
+		}
 		if (cable && followed) {
 			const length = track(film.tracks?.cable, t, 0);
 			cable.visible = length > 0;
@@ -412,6 +423,7 @@ export function createDirector(
 			}
 			for (const { figure } of cast) figure.dispose();
 			for (const craft of crafts) craft.dispose();
+			if (stage.lamp) stage.lamp.at.value.w = 0;
 			for (const mesh of taken) mesh.visible = true;
 			breath.dispose();
 			for (const group of stood) group.visible = true;

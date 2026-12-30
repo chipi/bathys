@@ -897,6 +897,9 @@
                 "gear": {
                   "type": "boolean"
                 },
+                "wear": {
+                  "enum": ["dress", "tunic"]
+                },
                 "beanie": {
                   "type": "boolean"
                 },

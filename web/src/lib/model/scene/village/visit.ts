@@ -14,7 +14,7 @@ import type { Kit } from './film/kit.ts';
 import { bubbles } from './life.ts';
 import { partedCraft } from './parted.ts';
 import { createPeople } from './people.ts';
-import { corals, ground as groundOf, reefMesh, underwater } from './reef.ts';
+import { craftLamp, corals, ground as groundOf, reefMesh, underwater } from './reef.ts';
 import { shapesOf } from './shapes.ts';
 import { createWater } from './water.ts';
 
@@ -622,6 +622,7 @@ export function createVisit(
 								)
 						: undefined,
 					standing: craftMade?.group,
+					lamp: craftLamp,
 					lamps: points.map((light, i) => ({ light, glow: glows[i] })),
 					water: { fog: water.fog, time: water.time },
 					animals: alive?.group,

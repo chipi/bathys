@@ -53,6 +53,7 @@ export interface Thing {
 	// Mask, air cylinders and fins.
 	gear?: boolean;
 	beanie?: boolean;
+	wear?: 'dress' | 'tunic';
 	// In the dry though the water is all round: inside a craft.
 	dry?: boolean;
 	// Which of the family of figures, so that one person is the same in two things.

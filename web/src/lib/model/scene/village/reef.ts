@@ -137,6 +137,12 @@ export function ground(reef: Reef, small: boolean): Ground & { crack: Float32Arr
 
 export type Lamps = SiteData['lights'];
 
+/** A lamp that moves, on a craft: where it is and how far it reaches, and the way it points. */
+export const craftLamp = {
+	at: { value: new THREE.Vector4() },
+	to: { value: new THREE.Vector3(1, 0, 0) }
+};
+
 const NOISE = /* glsl */ `
 float h3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
 float n3(vec3 p) {
@@ -169,6 +175,8 @@ export function underwater(
 		before.call(material, shader, renderer);
 		shader.uniforms.uLamps = { value: lamps.map((l) => new THREE.Vector4(...l.at, l.reach)) };
 		shader.uniforms.uWet = wet;
+		shader.uniforms.uCraft = craftLamp.at;
+		shader.uniforms.uCraftDir = craftLamp.to;
 		shader.vertexShader = shader.vertexShader
 			.replace('#include <common>', '#include <common>\nvarying vec3 vWet;')
 			.replace(
@@ -185,7 +193,7 @@ export function underwater(
 		shader.fragmentShader = shader.fragmentShader
 			.replace(
 				'#include <common>',
-				`#include <common>\nuniform vec4 uLamps[${count}];\nuniform float uWet;\nvarying vec3 vWet;\n${NOISE}`
+				`#include <common>\nuniform vec4 uLamps[${count}];\nuniform float uWet;\nuniform vec4 uCraft;\nuniform vec3 uCraftDir;\nvarying vec3 vWet;\n${NOISE}`
 			)
 			.replace(
 				'#include <lights_physical_fragment>',
@@ -198,8 +206,15 @@ export function underwater(
             float close = 1.0 - smoothstep(uLamps[i].w * 0.3, uLamps[i].w * 0.8, d);
             if (close > lamp) { lamp = close; way = d; }
           }
+          // A craft's own lamp brings the colour back to what it is turned on.
+          if (uCraft.w > 0.0) {
+            vec3 ahead = vWet - uCraft.xyz;
+            float d = max(length(ahead), 0.001);
+            float its = (1.0 - smoothstep(uCraft.w * 0.3, uCraft.w, d)) * smoothstep(0.5, 0.85, dot(ahead / d, uCraftDir));
+            if (its > lamp) { lamp = its; way = d; }
+          }
           // The way to the eye counts for half: the water is drawn about twice as clear as it is.
-          vec3 sun = exp(-max(max(-vWet.y, 0.0) + eye * 0.5 - 6.0, 0.0) * rate);
+          vec3 sun = exp(-max(max(-vWet.y, 0.0) + eye * 0.5 - 6.0, 0.0) * vec3(0.07, 0.034, 0.015));
           vec3 lit = exp(-max(way + eye * 0.35 - 6.0, 0.0) * rate);
           diffuseColor.rgb *= mix(vec3(1.0), mix(sun, lit, lamp), uWet);
           ${grain ? 'diffuseColor.rgb *= 0.55 + 0.6 * n3(vWet * 2.3) + 0.3 * n3(vWet * 9.0);' : ''}

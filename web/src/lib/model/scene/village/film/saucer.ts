@@ -127,6 +127,14 @@ export function createSaucer(
 
 	return {
 		scale,
+		/** Where her lamp is and where it points, for the water's rule of colour. */
+		light(t: number, lamp: { at: { value: THREE.Vector4 }; to: { value: THREE.Vector3 } }) {
+			const shown = t >= thing.from && t <= thing.to;
+			const from = onCraft(thing, t, [1.4, 1.05, 0]);
+			const to = onCraft(thing, t, [2.4, 0.95, 0]);
+			lamp.at.value.set(...from, shown ? 9 * track(tracks.lamps, t, 0) : 0);
+			lamp.to.value.set(to[0] - from[0], to[1] - from[1], to[2] - from[2]).normalize();
+		},
 		/** Her small fittings, drawn only where the eye is near enough to tell them. */
 		near(eye: Point) {
 			const at = body.position;

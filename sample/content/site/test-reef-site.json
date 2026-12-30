@@ -850,7 +850,8 @@
               "t": 0,
               "at": [-12, -6, 2]
             }
-          ]
+          ],
+          "wear": "dress"
         },
         {
           "id": "test-waiter",
@@ -863,7 +864,8 @@
               "t": 0,
               "at": [-12, -6, 3]
             }
-          ]
+          ],
+          "wear": "tunic"
         },
         {
           "id": "test-craft-thing",
