@@ -412,12 +412,16 @@ asked in the browser. -->
 					{/each}
 				</li>
 			{/if}
+			{#if answer}<li><p class="version">{words.version(answer.method.version)}</p></li>{/if}
 		</ul>
-		{#if answer}<p class="version">{words.version(answer.method.version)}</p>{/if}
 	</section>
 </main>
 
 <style>
+	.version {
+		color: var(--muted);
+		font-size: 0.86rem;
+	}
 	main.watch {
 		--edge: max(var(--gutter), calc((100% - 1160px) / 2));
 		max-width: none;
