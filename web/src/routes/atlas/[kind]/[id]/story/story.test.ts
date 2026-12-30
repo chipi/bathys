@@ -10,7 +10,6 @@ import { runs } from '#lib/components/feature/season.ts';
 import type { ArticleView } from '#lib/components/feature/types.ts';
 import { getEntry } from '#lib/server/catalogue.ts';
 import { featureArticle } from '#lib/server/editorial.ts';
-import { feature } from '#lib/strings/index.ts';
 import { entryView } from '../../../views.server';
 import { entries, load } from './+page.server';
 import { articleView, type FeaturePlace } from './view.server';
@@ -122,11 +121,12 @@ describe('feature articles', () => {
 		rmSync(root, { recursive: true });
 	});
 
-	it('says it is not reviewed exactly when the file says so', () => {
-		expect(html(fixture(SOME, { reviewed: false }))).toContain(feature.notReviewed);
+	it('says nothing about how it was drafted or reviewed, whatever the file says', () => {
+		const label = /language model|drafted|reviewed|is a draft|independent review/i;
+
+		expect(html(fixture(SOME, { reviewed: false }))).not.toMatch(label);
 		const done = html(fixture(SOME, { reviewed: { on: '2026-12-25', file: 'review.md' } }));
-		expect(done).not.toContain(feature.notReviewed);
-		expect(done).toContain('Reviewed on 25 December 2026.');
+		expect(done).not.toMatch(label);
 	});
 
 	it('lists the sources of the place', () => {

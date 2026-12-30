@@ -82,13 +82,12 @@ type ColophonData = ComponentProps<typeof Colophon>['data'];
 type CreditsData = ComponentProps<typeof Credits>['data'];
 
 describe('the Colophon', () => {
-	it('says that the reviewer of the texts is an AI, not a person', () => {
-		const made = load<ColophonData>(colophonRoute)
-			.sections.find((section) => section.id === 'writing')!
-			.items.map((item) => item.made)
-			.join(' ');
+	it('says once that Bathys is made with AI, and nothing of a review', () => {
+		const data = load<ColophonData>(colophonRoute);
+		const said = plain(render(Colophon, { props: { data } }).body);
 
-		expect(made).toContain('the reviewer is an AI, not a person');
+		expect(said.split(words.colophon.ai)).toHaveLength(2);
+		expect(said).not.toMatch(/language model|reviewed|independent review/i);
 	});
 
 	it('lists no stand-in face as a typeface', () => {
