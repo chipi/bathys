@@ -51,7 +51,7 @@ make refresh
 ```
 
 It runs `days-load`, `series-build`, `heatwave-detect` (skipped, and said so, in a checkout without that
-command), `sea-ice` and `argo-index`, stops at the first that fails, and rebuilds the site. Each step prints how long it took
+command), `sea-ice`, `sea-slices`, `sea-this-month`, `slow-records` and `argo-index`, stops at the first that fails, and rebuilds the site. Each step prints how long it took
 and whether it started from what is stored: `heatwave-detect` computes only the days after its stored state, and
 says why when it computes all of them ([`ocean/README.md`](ocean/README.md), "Jobs").
 

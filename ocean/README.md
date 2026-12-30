@@ -136,7 +136,7 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 ```
 
 The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `interactive-build` for each figure,
-`heatwave-detect` for both baselines, `interactive-build --id pulse`, `sea-ice` and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once.
+`heatwave-detect` for both baselines, `interactive-build --id pulse`, `sea-ice`, `sea-slices`, `sea-this-month`, `slow-records` and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once.
 
 | Command | Does |
 |---|---|
@@ -230,6 +230,22 @@ fetches the 60 maps of that day in 1981 to 2010, about 38 MB, and keeps what it 
 
 The two relief pictures under its map are drawn once from NOAA ETOPO1 by `scripts/paint_polar_relief.py` and kept
 with the site's pictures.
+
+## Slow changes
+
+`sea-slices`, `sea-this-month` and `slow-records` publish the bundles of `/pulse/slow-changes` (RFC-023). The first
+run of `sea-slices` fetches about 250 MB and takes as long as the atlas's server takes; the first run of
+`sea-this-month` fetches the record of 2004 to 2018, 695 MB, and needs about 3 GB of free disk while it reduces it.
+Later runs fetch only what is new. A record is served only once its dataset is cleared.
+
+```bash
+.venv/bin/python -m podcast_scraper.cli sea-slices
+.venv/bin/python -m podcast_scraper.cli sea-this-month
+.venv/bin/python -m podcast_scraper.cli slow-records
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset noaa-woa23 --show yes --basis "why"
+```
+
+The datasets are `noaa-woa23`, `scripps-rg-argo`, `noaa-ncei-ocean-heat`, `cu-gmsl` and `hot-surface-co2`.
 
 ## Argo floats
 

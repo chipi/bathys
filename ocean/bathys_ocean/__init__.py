@@ -51,7 +51,10 @@ def _cli() -> dict:
         measure,
         obs,
         sea_ice,
+        sea_slices,
+        sea_this_month,
         series,
+        slow_records,
         worker,
     )
 
@@ -71,6 +74,9 @@ def _cli() -> dict:
             parse=interactive_build.parse, run=interactive_build.run_cli
         ),
         "sea-ice": CliCommand(parse=sea_ice.parse, run=sea_ice.run_cli),
+        "sea-slices": CliCommand(parse=sea_slices.parse, run=sea_slices.run_cli),
+        "sea-this-month": CliCommand(parse=sea_this_month.parse, run=sea_this_month.run_cli),
+        "slow-records": CliCommand(parse=slow_records.parse, run=slow_records.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
     return obs.observed(commands)
