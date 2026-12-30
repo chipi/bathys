@@ -23,6 +23,8 @@ export interface Shot {
 	look_narrow?: Point[];
 	hide?: string[];
 	wide?: boolean;
+	// How wide the eye sees from side to side, in degrees, where the usual does not do.
+	across?: number;
 	// The stop of the walk a reader can leave for.
 	stop?: string;
 	sound?: Sound[];

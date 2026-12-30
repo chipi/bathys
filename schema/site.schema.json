@@ -816,6 +816,11 @@
                     "$ref": "bathys:common#/$defs/slug"
                   }
                 },
+                "across": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 120
+                },
                 "wide": {
                   "type": "boolean"
                 },

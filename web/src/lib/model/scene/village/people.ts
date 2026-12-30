@@ -65,8 +65,8 @@ function angles(pose: Pose, gone: number, t: number, speed: number, torch: boole
 		hip: [0, 0],
 		knee: [0, 0],
 		ankle: 90,
-		shoulder: [4, 2],
-		elbow: [12, 9]
+		shoulder: [5, -1],
+		elbow: [20, 14]
 	};
 	if (pose === 'stand') return still;
 	if (pose === 'sit') {
@@ -107,17 +107,17 @@ function angles(pose: Pose, gone: number, t: number, speed: number, torch: boole
 		};
 	}
 	if (pose === 'work') {
-		// On one knee, the other foot flat before: the weight is on the floor.
+		// Squatting on the heels, both feet flat.
 		const busy = Math.sin(t * 1.9);
 		return {
 			...still,
-			rise: 0.52,
-			lean: -30,
-			hip: [72, 12],
-			knee: [-112, -138],
-			ankle: 80,
-			shoulder: [54 + 6 * busy, 46 - 8 * busy],
-			elbow: [42 - 12 * busy, 50 + 12 * busy]
+			rise: 0.36,
+			lean: -22,
+			hip: [98, 92],
+			knee: [-143, -136],
+			ankle: 96,
+			shoulder: [56 + 6 * busy, 48 - 8 * busy],
+			elbow: [38 - 12 * busy, 46 + 12 * busy]
 		};
 	}
 	// In the water: a kick from the hip with the knees following, about one a second.
@@ -185,7 +185,9 @@ export function createPeople(kit: Kit) {
 		ink.onBeforeCompile = (shader) => {
 			shader.vertexShader = shader.vertexShader.replace(
 				'#include <begin_vertex>',
-				'#include <begin_vertex>\ntransformed += normalize(normal) * 0.0075;'
+				`#include <begin_vertex>
+        float away = -(modelViewMatrix * vec4(position, 1.0)).z;
+        transformed += normalize(normal) * clamp(away * 0.0013, 0.0016, 0.0062);`
 			);
 		};
 		ink.customProgramCacheKey = () => 'clear-line';
@@ -448,6 +450,8 @@ export function createPeople(kit: Kit) {
 				arms.forEach((arm, i) => {
 					arm.shoulder.rotation.z = rad(a.shoulder[i]);
 					arm.elbow.rotation.z = rad(a.elbow[i]);
+					// Arms hang a little clear of the body.
+					arm.shoulder.rotation.x = rad((i ? -1 : 1) * (a.pitch < -40 ? 2 : 7));
 				});
 				for (const mesh of meshes) mesh.material = underwater ? wet : dry;
 			},

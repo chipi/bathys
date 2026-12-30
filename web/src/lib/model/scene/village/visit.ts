@@ -345,6 +345,7 @@ export function createVisit(
 	let size = '';
 	let turned = false;
 	let film: Director | null = null;
+	let lensed = '';
 	let drawn = 0;
 	let flight: {
 		t: number;
@@ -363,11 +364,12 @@ export function createVisit(
 	function lens() {
 		const aspect = camera.aspect;
 		const wide = film ? film.wide : stop.wide;
-		const across = THREE.MathUtils.degToRad((aspect < 1 ? 52 : 70) + (wide ? 22 : 0));
+		const own = film?.across;
+		const across = THREE.MathUtils.degToRad(own ?? (aspect < 1 ? 52 : 70) + (wide ? 22 : 0));
 		camera.fov = THREE.MathUtils.clamp(
 			THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(across / 2) / aspect)),
 			34,
-			78
+			own ? 96 : 78
 		);
 		camera.updateProjectionMatrix();
 	}
@@ -467,9 +469,11 @@ export function createVisit(
 		}
 		const turning = controls.update();
 		if (film) {
-			const wide = film.wide;
 			film.frame(dt);
-			if (film.wide !== wide) lens();
+			// The second may have been sought to, so the lens is held to what was last drawn.
+			const asked = `${film.wide} ${film.across}`;
+			if (asked !== lensed) lens();
+			lensed = asked;
 			// A reader who has taken hold is kept in the water, as on the walk.
 			if (film.held) hold();
 		} else if (!flight) hold();

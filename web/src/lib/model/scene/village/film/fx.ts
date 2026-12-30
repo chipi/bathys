@@ -211,7 +211,7 @@ export function createDrops(kit: Kit) {
         float a = 0.0;
         // A sheet of water drawing off downward, then streaks and drops.
         float edge = 1.0 - age * 1.7 + 0.04 * sin(vUv.x * 23.0) + 0.02 * sin(vUv.x * 71.0);
-        a += 0.45 * smoothstep(0.02, -0.02, vUv.y - edge) * (1.0 - smoothstep(0.0, 0.7, age));
+        a += 0.3 * smoothstep(0.02, -0.02, vUv.y - edge) * smoothstep(-0.4, 0.0, vUv.y - edge) * (1.0 - smoothstep(0.0, 0.7, age));
         a += 0.35 * smoothstep(0.03, 0.0, abs(vUv.y - edge)) * (1.0 - smoothstep(0.3, 0.8, age));
         for (int i = 0; i < 26; i++) {
           float n = float(i);
@@ -287,41 +287,89 @@ export function createShaft(kit: Kit, [x, y, z]: Point, radius: number) {
 }
 
 /**
- * A small soft coral on the sand, dull as all red things are down here, until a torch brings its colour
- * back: `lit` goes from 0 to 1.
+ * A rock with a small soft coral on it, dull as all red things are down here, until a torch brings the
+ * colour back: `lit` goes from 0 to 1.
  */
 export function createBloom(kit: Kit, [x, y, z]: Point, radius: number) {
 	const lit = { value: 0 };
-	const parts: THREE.BufferGeometry[] = [];
-	for (let i = 0; i < 44; i++) {
-		const [a, b] = [hash(i) * Math.PI * 2, hash(i + 91)];
-		const out = radius * Math.sqrt(hash(i + 37)) * 0.9;
-		const high = radius * (0.35 + 0.9 * b * (1 - out / radius / 1.4));
-		parts.push(
-			new kit.CylinderGeometry(radius * 0.02, radius * 0.05, high, 5)
-				.translate(Math.cos(a) * out * 0.6, high / 2, Math.sin(a) * out * 0.6)
-				.toNonIndexed(),
-			new kit.SphereGeometry(radius * (0.08 + 0.07 * hash(i + 5)), 7, 5)
-				.translate(Math.cos(a) * out * 0.6, high, Math.sin(a) * out * 0.6)
-				.toNonIndexed()
-		);
+	const surface = (dull: string, bright: string) =>
+		new kit.ShaderMaterial({
+			uniforms: {
+				lit,
+				dull: { value: new kit.Color(dull) },
+				bright: { value: new kit.Color(bright) }
+			},
+			vertexShader: `varying vec3 vN; varying vec3 vP; void main() { vN = normalize(normalMatrix * normal); vP = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+			fragmentShader: `uniform float lit; uniform vec3 dull, bright; varying vec3 vN, vP;
+        void main() {
+          float round = 0.35 + 0.65 * abs(vN.z) + 0.15 * vN.y;
+          float speck = 0.85 + 0.3 * fract(sin(dot(floor(vP * 38.0), vec3(12.9, 78.2, 37.7))) * 43758.5453);
+          gl_FragColor = vec4(mix(dull, bright, lit) * round * speck, 1.0);
+          #include <colorspace_fragment>
+        }`
+		});
+	const merged = (parts: THREE.BufferGeometry[]) => {
+		const whole = kit.mergeGeometries(parts);
+		for (const one of parts) one.dispose();
+		return whole;
+	};
+	// A lump of old reef rock, half sunk in the sand.
+	const rock = new kit.SphereGeometry(radius, 18, 12);
+	const at = rock.attributes.position;
+	for (let i = 0; i < at.count; i++) {
+		const [px, py, pz] = [at.getX(i), at.getY(i), at.getZ(i)];
+		const rough =
+			1 + 0.18 * Math.sin(px * 23 + pz * 17) + 0.14 * Math.sin(py * 31 + px * 11 + pz * 29);
+		at.setXYZ(i, px * rough * 1.25, py * rough * 0.62, pz * rough);
 	}
-	const geometry = kit.mergeGeometries(parts);
-	for (const one of parts) one.dispose();
-	const material = new kit.ShaderMaterial({
-		uniforms: { lit },
-		vertexShader: `varying vec3 vN; varying float vH; void main() { vN = normalize(normalMatrix * normal); vH = position.y;
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-		fragmentShader: `uniform float lit; varying vec3 vN; varying float vH;
-      void main() {
-        float round = 0.45 + 0.55 * abs(vN.z);
-        vec3 dull = vec3(0.04, 0.07, 0.13);
-        vec3 bright = mix(vec3(0.75, 0.08, 0.12), vec3(1.0, 0.42, 0.2), smoothstep(0.1, 0.5, vH));
-        gl_FragColor = vec4(mix(dull, bright, lit) * round, 1.0);
-        #include <colorspace_fragment>
-      }`
-	});
-	const mesh = new kit.Mesh(geometry, material);
-	mesh.position.set(x, y, z);
-	return { mesh, lit };
+	rock.computeVertexNormals();
+	const top = radius * 0.55;
+	const stems: THREE.BufferGeometry[] = [];
+	const heads: THREE.BufferGeometry[] = [];
+	const stem = (from: THREE.Vector3, to: THREE.Vector3, thick: number) => {
+		const way = to.clone().sub(from);
+		const one = new kit.CylinderGeometry(thick * 0.65, thick, way.length(), 6).translate(
+			0,
+			way.length() / 2,
+			0
+		);
+		one.applyQuaternion(
+			new kit.Quaternion().setFromUnitVectors(new kit.Vector3(0, 1, 0), way.normalize())
+		);
+		stems.push(one.translate(from.x, from.y, from.z).toNonIndexed());
+	};
+	const foot = new kit.Vector3(0, top * 0.8, 0);
+	const fork = new kit.Vector3(0.02, top + radius * 0.45, 0);
+	stem(foot, fork, radius * 0.11);
+	for (let arm = 0; arm < 7; arm++) {
+		const a = arm * 0.9 + hash(arm);
+		const out = radius * (0.25 + 0.35 * hash(arm + 7));
+		const tip = new kit.Vector3(
+			Math.cos(a) * out,
+			fork.y + radius * (0.15 + 0.6 * hash(arm + 13)),
+			Math.sin(a) * out
+		);
+		stem(fork, tip, radius * 0.05);
+		for (let bud = 0; bud < 7; bud++) {
+			const n = arm * 7 + bud;
+			heads.push(
+				new kit.SphereGeometry(radius * (0.05 + 0.05 * hash(n + 5)), 6, 4)
+					.translate(
+						tip.x + (hash(n + 1) - 0.5) * radius * 0.28,
+						tip.y + (hash(n + 2) - 0.5) * radius * 0.24,
+						tip.z + (hash(n + 3) - 0.5) * radius * 0.28
+					)
+					.toNonIndexed()
+			);
+		}
+	}
+	const group = new kit.Group();
+	group.add(
+		new kit.Mesh(rock, surface('#0d1b2b', '#6b5a4a')),
+		new kit.Mesh(merged(stems), surface('#1a2a3c', '#e6c9bd')),
+		new kit.Mesh(merged(heads), surface('#0c1626', '#d8303a'))
+	);
+	group.position.set(x, y, z);
+	return { mesh: group, lit };
 }
