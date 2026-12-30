@@ -149,6 +149,7 @@ export const front = {
 		kinds: { anomaly: 'Warmer than average', sst: 'Temperature', share: 'Share in a heatwave' },
 		move: 'Move along the line to read any day.',
 		less: 'Against the warmer years 1991 to 2020, less of the ocean counts.',
+		lessInstead: 'Chosen instead, 1991 to 2020 is warmer, and less of the ocean counts.',
 		anomaly: 'Against the 1971 to 2000 average, 60°S to 60°N.',
 		sst: 'The mean of the ocean from 60°S to 60°N.',
 		highest: (value: string, day: string) => `highest: ${value}, ${day}`,
