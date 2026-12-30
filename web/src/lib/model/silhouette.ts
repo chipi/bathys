@@ -43,13 +43,24 @@ function fill(grid: Uint8Array, width: number, height: number, [a, b, c]: Point[
 		(q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]);
 	const xs = [a[0], b[0], c[0]];
 	const ys = [a[1], b[1], c[1]];
-	for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y++) {
-		for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x++) {
+	const [left, right] = [
+		Math.max(0, Math.floor(Math.min(...xs))),
+		Math.min(width - 1, Math.max(...xs))
+	];
+	const [top, bottom] = [
+		Math.max(0, Math.floor(Math.min(...ys))),
+		Math.min(height - 1, Math.max(...ys))
+	];
+	for (let y = top; y <= bottom; y++) {
+		for (let x = left; x <= right; x++) {
+			// A craft's surfaces lie over each other, so most cells are filled long before the last triangle.
+			if (grid[y * width + x]) continue;
 			// Three numbers, not a list of them: this runs for every cell of every triangle's box.
 			const ab = side(a, b, x + 0.5, y + 0.5);
 			const bc = side(b, c, x + 0.5, y + 0.5);
 			const ca = side(c, a, x + 0.5, y + 0.5);
-			if ((ab >= 0 && bc >= 0 && ca >= 0) || (ab <= 0 && bc <= 0 && ca <= 0)) set(x, y);
+			if ((ab >= 0 && bc >= 0 && ca >= 0) || (ab <= 0 && bc <= 0 && ca <= 0))
+				grid[y * width + x] = 1;
 		}
 	}
 	for (const [p, q] of [
