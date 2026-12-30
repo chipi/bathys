@@ -555,6 +555,70 @@ export interface ShippedScene {
 		labels: { part: string; text: string }[];
 	};
 	hatch?: { note: string; view_box: string; svg: string };
+	// The sea floor of the dive, where the scene has one in place of the flat floor.
+	bottom?: Bottom;
+}
+
+/** A place on the bottom: metres east and north of the landing point. */
+export type Spot = [number, number];
+
+export interface Told {
+	text: string;
+	citations: Citation[];
+}
+
+/** Where the craft stands at a stop, and from where it is looked at. */
+export interface BottomStop {
+	at: Spot;
+	// Compass degrees her bow points to.
+	heading: number;
+	// Metres above the floor; 0 where her skids stand on it.
+	up: number;
+	// The outside camera in the craft frame, and the one for an upright screen.
+	eye: Point;
+	aim: Point;
+	phone: { eye: Point; aim: Point };
+	// What is in view, said under the stop's words.
+	seen: Told;
+	// Where her arm's sampler or probe reaches, in the craft frame.
+	reach?: Point;
+}
+
+export type ThingKind = 'experiment' | 'marker' | 'bone' | 'wood' | 'plates';
+
+export interface Bottom {
+	// The depth of the landing point, in metres: the floor's zero.
+	datum_m: number;
+	// The one line that stays on the screen: what of the picture is ours.
+	ours: string;
+	// What that line leaves out, said under "More".
+	outside: string;
+	// Where the water goes, in compass degrees, and how fast, in metres a second.
+	current: { toward: number; speed: number };
+	// A step in the floor along an east line: its north side stands lower, until `east`.
+	cliff: { north: number; drop: number; east: [number, number] };
+	// Broad rises and hollows of the floor.
+	rises: { at: Spot; radius: number; height: number }[];
+	chimneys: {
+		at: Spot;
+		height: number;
+		radius: number;
+		shrimp: number;
+		anemones: number;
+		snails: number;
+		breaks: boolean;
+	}[];
+	// The stop from which the chimney that breaks stands broken.
+	broken_from: string;
+	// A field of anemones, apart from the chimneys.
+	field: { at: Spot; radius: number; anemones: number; snails: number };
+	// Small chimneys by warm cracks, where the brittle stars were recorded with shrimp.
+	chimlets: { at: Spot; radius: number; stars: number };
+	lobsters: Spot[];
+	rattail: Spot;
+	// Things on the floor, each from one stop until another.
+	things: { kind: ThingKind; at: Spot; turn: number; from: string; until: string }[];
+	stops: Record<string, BottomStop>;
 }
 
 export interface OwnStop {

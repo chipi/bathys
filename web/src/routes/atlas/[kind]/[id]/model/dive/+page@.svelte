@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { FOOT, metresOf } from '#lib/components/interactive/section.ts';
 	import DiveStage from '#lib/components/model/DiveStage.svelte';
+	import Latin from '#lib/components/model/Latin.svelte';
 	import ViewLinks from '#lib/components/model/ViewLinks.svelte';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { model as words } from '#lib/strings/model.ts';
@@ -29,6 +30,8 @@
 		<DiveStage name={data.fullName} dive={data.dive} dataHref={data.dataHref} still={data.still} />
 	{/key}
 
+	{#if data.ours}<p class="mv-line">{data.ours}</p>{/if}
+
 	<!-- The day in words: the whole scene, for a reader who does not see or run it. -->
 	<section aria-labelledby="stops-heading">
 		<h2 id="stops-heading">{words.dive.stops}</h2>
@@ -47,6 +50,7 @@
 						{/if}
 					</p>
 					<p>{stop.text}</p>
+					{#if data.dive.seen[stop.id]}<p><Latin text={data.dive.seen[stop.id]} /></p>{/if}
 					{#if stop.quote}
 						<blockquote>
 							<p>“{stop.quote.text}”</p>
