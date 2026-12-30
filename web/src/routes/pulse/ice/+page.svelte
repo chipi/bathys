@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import type { Snapshot } from './$types';
+	import { keptPlace } from '#lib/components/pulse/keep.svelte.ts';
 	import { afterNavigate } from '$app/navigation';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import IceHero from '#lib/components/pulse/ice/IceHero.svelte';
@@ -10,6 +12,7 @@
 	import { late, longDay, shortDay } from '#lib/components/pulse/front/front.ts';
 	import { figureFrames, iceBundle, type EvidenceRecord } from '#lib/api.ts';
 	import { shell } from '#lib/strings/index.ts';
+	import { averageOf, stateLine } from '#lib/strings/pulse-shared.ts';
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
 
 	type Onward = { kind: 'article' | 'story'; href: string; title: string };
@@ -23,6 +26,14 @@
 	let failed = $state(false);
 	let now = $state(0);
 	let pole = $state<Pole>('N');
+
+	// Back from another page: the same place in this one, once its body stands.
+	const kept = keptPlace(
+		() => null,
+		() => {}
+	);
+	export const snapshot: Snapshot = kept.snapshot;
+	$effect(() => void kept.arrive(!!bundle));
 
 	onMount(() => {
 		const leave = new AbortController();
@@ -72,12 +83,16 @@
 				{/each}
 			</ul>
 			<p class="pi-basis">
-				{words.strip.basis(longDay(bundle.shown), shortDay(bundle.shown), ...bundle.baseline)}
+				{stateLine(
+					`To ${longDay(bundle.shown)}`,
+					averageOf(...bundle.baseline),
+					now > 0 && late(bundle.shown, now) ? words.where.late(longDay(bundle.shown)) : ''
+				)}
 				{words.strip.record}
+				{words.read.hint}
 				{#if bundle.poles[pole].beyond >= 0.005}
 					{words.strip.beyond(words.poles[pole], bundle.poles[pole].beyond.toFixed(2))}
 				{/if}
-				{#if now > 0 && late(bundle.shown, now)}{words.where.late(longDay(bundle.shown))}{/if}
 			</p>
 			<IceYears data={bundle} {pole} />
 			<IceStripes data={bundle} {pole} />

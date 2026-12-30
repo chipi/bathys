@@ -44,7 +44,7 @@
 					part.name,
 					drawn.indexOf(part) + 1,
 					drawn.length,
-					words.confidence[part.confidence],
+					part.how ?? words.confidence[part.confidence],
 					part.size,
 					part.does
 				)

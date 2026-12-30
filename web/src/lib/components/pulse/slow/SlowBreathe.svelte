@@ -5,8 +5,12 @@
 	import type { Arrays, SlicesData } from './slow.ts';
 	import { nearest } from './words.ts';
 
-	let { data, relief, onnear }: { data: SlicesData; relief: Arrays | null; onnear: () => void } =
-		$props();
+	let {
+		data,
+		relief,
+		failed = false,
+		onnear
+	}: { data: SlicesData; relief: Arrays | null; failed?: boolean; onnear: () => void } = $props();
 
 	let canvas = $state<HTMLCanvasElement>();
 	const watch = (node: HTMLElement) => {
@@ -57,6 +61,9 @@
 		<p>{words.breathe.text(share)}</p>
 	</div>
 	<div class="map">
+		{#if !relief}
+			<p class="wait" role="status">{failed ? words.breathe.failed : words.breathe.drawing}</p>
+		{/if}
 		<div role="img" aria-label={words.breathe.alt}>
 			<canvas bind:this={canvas} width="1440" height="584"></canvas>
 		</div>
@@ -87,6 +94,13 @@
 	}
 	.map {
 		position: relative;
+	}
+	.wait {
+		position: absolute;
+		inset-block-start: 45%;
+		inset-inline: 0;
+		margin: 0;
+		text-align: center;
 	}
 	canvas {
 		display: block;
