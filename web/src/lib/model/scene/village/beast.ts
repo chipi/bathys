@@ -14,6 +14,8 @@ export interface Section {
 	half: number;
 	// The superellipse power of the cross section: 2 is an ellipse, more is squarer, less is keeled.
 	n?: number;
+	// The same for the lower half, where it differs: a flat underside or a flat top of a jaw.
+	under?: number;
 }
 
 // Smooth between the given points and never past them (Fritsch and Carlson).
@@ -57,6 +59,7 @@ export function loft(
 	const bottom = of((s) => s.bottom);
 	const half = of((s) => s.half);
 	const power = of((s) => s.n ?? 2);
+	const low = of((s) => s.under ?? s.n ?? 2);
 	const at = Array.isArray(along)
 		? along
 		: Array.from(
@@ -68,9 +71,10 @@ export function loft(
 	const index: number[] = [];
 	const bent = (c: number, e: number) => Math.sign(c) * Math.abs(c) ** e;
 	for (const x of at) {
-		const [a, b, w, e] = [top(x), bottom(x), Math.max(0, half(x)), 2 / power(x)];
+		const [a, b, w] = [top(x), bottom(x), Math.max(0, half(x))];
 		for (let j = 0; j < around; j++) {
 			const turn = (j / around) * Math.PI * 2;
+			const e = 2 / (Math.cos(turn) < 0 ? low(x) : power(x));
 			position.push(x, (a + b) / 2 + ((a - b) / 2) * bent(Math.cos(turn), e));
 			position.push(w * bent(Math.sin(turn), e));
 			const share = (j / around) * 2;
@@ -100,10 +104,20 @@ export function sheet(
 	along: number,
 	rows: number
 ): THREE.BufferGeometry {
+	// Straight from point to point, by length: a fin's corners stay corners.
 	const line = (points: THREE.Vector3[]) => {
-		if (points.length === 1) return () => points[0].clone();
-		const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal');
-		return (t: number) => curve.getPoint(t);
+		const run = [0];
+		for (let i = 1; i < points.length; i++) {
+			run.push(run[i - 1] + points[i].distanceTo(points[i - 1]));
+		}
+		return (t: number) => {
+			const goal = t * run[run.length - 1];
+			let k = 1;
+			while (k < points.length - 1 && run[k] < goal) k++;
+			if (points.length === 1) return points[0].clone();
+			const share = run[k] > run[k - 1] ? (goal - run[k - 1]) / (run[k] - run[k - 1]) : 0;
+			return points[k - 1].clone().lerp(points[k], THREE.MathUtils.clamp(share, 0, 1));
+		};
 	};
 	const [from, to] = [line(root), line(edge)];
 	const position: number[] = [];
