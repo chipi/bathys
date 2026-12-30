@@ -32,16 +32,7 @@ export interface Reef {
 }
 
 export type CoralKind =
-	| 'table'
-	| 'branching'
-	| 'soft'
-	| 'brain'
-	| 'fan'
-	| 'fire'
-	| 'black'
-	| 'crust'
-	| 'sponge'
-	| 'whip';
+	'table' | 'branching' | 'soft' | 'brain' | 'fan' | 'fire' | 'black' | 'crust' | 'sponge' | 'whip';
 
 export interface Life {
 	kind: 'school' | 'sleeper' | 'trigger' | 'barracuda' | 'grouper' | 'basketstar';
