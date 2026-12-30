@@ -9,28 +9,50 @@ export const reefs = {
 		hot: (who: string) => `At ${who} the sea is too hot for corals.`,
 		built: (who: string) => `At ${who} the sea has been too warm for corals for too long.`,
 		bleaching: (who: string) =>
-			`At ${who} the heat has reached the level where corals are expected to bleach.`,
-		none: (day: string) => `No reef of ours is at the level where corals bleach, ${day}.`,
+			`At ${who} the heat has reached the level where corals are at risk of bleaching.`,
+		none: (day: string) =>
+			`No reef of ours has built up enough heat for corals to risk bleaching, ${day}.`,
 		both: (first: string, second: string) => `${first} and ${second}`,
 		many: (count: string) => `${count} of our reefs`
 	},
+	// The reefs whose names take "the" inside a sentence, by id, and how each is then written.
+	named: {
+		'abrolhos-bank': 'the Abrolhos Bank',
+		'belize-barrier-reef': 'the Belize Barrier Reef',
+		'brothers-islands': 'the Brothers Islands',
+		chagos: 'the Chagos Archipelago',
+		'florida-reef': 'the Florida Reef',
+		'great-barrier-reef': 'the Great Barrier Reef',
+		'great-sea-reef': 'the Great Sea Reef',
+		'jardines-de-la-reina': 'the Jardines de la Reina',
+		'phoenix-islands': 'the Phoenix Islands',
+		quirimbas: 'the Quirimbas Islands',
+		ribbon: 'the ribbon reefs',
+		'rock-islands': 'the Rock Islands in Palau',
+		'sekisei-lagoon': 'the Sekisei Lagoon',
+		tubbataha: 'the Tubbataha Reefs'
+	} as Record<string, string>,
 	heat: {
 		exact: (n: string) => n,
 		more: (n: string) => `more than ${n}`,
 		nearly: (n: string) => `nearly ${n}`,
 		weeks: (text: string) => `${text} heat weeks`,
-		after: (now: string, peak: string, when: string) => `${now}, after ${peak} in ${when}`
+		after: (now: string, peak: string, when: string) => `${now}, after ${peak} in ${when}`,
+		cooled: (text: string) => `${text}; sea since cooled`
 	},
 	map: {
 		reef: 'our reefs',
-		weeks: (n: number) => `${n} weeks`,
+		weeks: (n: number) => `${n} heat weeks`,
+		means:
+			'A heat week: one week at 1 °C (1.8 °F) above the warmest usual month, added up over twelve weeks.',
+		open: 'Heat in all the sea, not only at reefs.',
 		most: '20 and more',
 		unnamed: (count: number) =>
 			count === 1
-				? 'one more reef at 8 weeks or more is ringed, not named'
-				: `${count} more reefs at 8 weeks or more are ringed, not named`,
-		alt: (day: string, hot: number, count: number) =>
-			`A map of the world’s sea floor with the Pacific in the middle: the heat built up over twelve weeks to ${day}, and our ${count} reefs as dots, ${hot} of them at eight heat weeks or more.`
+				? 'One more reef at 8 heat weeks or more has no name on this map.'
+				: `${count} more reefs at 8 heat weeks or more have no name on this map.`,
+		alt: (day: string, hot: number, count: number, named: string) =>
+			`A map of the world’s sea floor with the Pacific in the middle: the heat built up over twelve weeks to ${day}, and our ${count} reefs as dots, ${hot} of them at eight heat weeks or more.${named && ` Heat weeks at the reefs named: ${named}.`}`
 	},
 	views: {
 		name: 'Which reefs the display shows',
@@ -42,9 +64,9 @@ export const reefs = {
 	anemone: {
 		reefs: 'reefs',
 		caption: (day: string, year: number) =>
-			`Weeks of heat, ${day}. Pale: the most each reef had in ${year}`,
-		alt: (count: number, hot: number, day: string, year: number) =>
-			`A sea anemone with a tentacle for each of ${count} reefs, as long as its heat weeks on ${day}, and pale as long as the most it had in ${year}. ${hot} are at eight heat weeks or more.`
+			`Heat weeks, ${day}. Pale: the most each reef had in ${year}. The rings mark 4, 8 and 16; lengths are not in proportion.`,
+		alt: (count: number, hot: number, day: string, year: number, top: string, most: string) =>
+			`A sea anemone with a tentacle for each of ${count} reefs, as long as its heat weeks on ${day}, and pale as long as the most it had in ${year}. ${hot} ${hot === 1 ? 'is' : 'are'} at eight heat weeks or more. The longest today is ${top}; the longest pale one is ${most}.`
 	},
 	curve: {
 		title: 'Reefs with eight heat weeks or more, each year',
@@ -54,16 +76,16 @@ export const reefs = {
 	},
 	strip: {
 		of: (count: number, all: number) => `${count} of ${all}`,
-		now: (day: string) =>
-			`of our reefs are at eight heat weeks or more, where sensitive corals are likely to die, ${day}. A heat week is a week one degree above the warmest usual month.`,
-		most: (year: number, since: number) =>
-			`were there at some time in ${year}, more than in any other year since ${since}`,
-		tied: (year: number, since: number) =>
-			`were there at some time in ${year}, as many as in any year since ${since}`,
+		now: (count: number, day: string) =>
+			`of our reefs ${count === 1 ? 'is' : 'are'} at eight heat weeks or more, where sensitive corals are likely to die, ${day}. A heat week is one week at 1 °C (1.8 °F) above the warmest usual month, added up over the last twelve weeks.`,
+		most: (count: number, year: number, since: number) =>
+			`${count === 1 ? 'was' : 'were'} there at some time in ${year}, more than in any other year since ${since}`,
+		tied: (count: number, year: number, since: number) =>
+			`${count === 1 ? 'was' : 'were'} there at some time in ${year}, as many as in any year since ${since}`,
 		never: (since: number) => `were there in any year since ${since}`,
 		share: (percent: number) => (percent < 1 ? 'under 1%' : `${percent}%`),
 		none: 'none',
-		sea: 'of the tropical sea has at least four weeks of heat behind it'
+		sea: 'of all the sea between 30° north and 30° south has at least four heat weeks'
 	},
 	threads: {
 		title: (years: string, count: string) => `${years} years at ${count} reefs`,
@@ -89,18 +111,19 @@ export const reefs = {
 		year: 'Year of the most'
 	},
 	stripes: {
-		line: 'All our reefs together, each year’s heat',
+		line: 'All our reefs together, each year’s heat; the colours are stretched to show the years apart',
 		year: 'Year',
 		value: 'Heat weeks, the average of our reefs'
 	},
 	list: {
 		title: 'How they are today',
 		lead: (day: string, since: number) =>
-			`Heat weeks on ${day}, and the most each reef has known since ${since}. A heat week is a week one degree above the warmest usual month, as it was around 1985 to 1993; two degrees for half a week count the same. From four, corals are expected to bleach; from eight, the sensitive ones are likely to begin to die.`,
+			`Heat weeks on ${day}, and the most each reef has known since ${since}. A heat week is one week at 1 °C (1.8 °F) above the warmest usual month. Heat weeks are added up over the last twelve weeks; only days at least 1 °C (1.8 °F) above count, and half a week at 2 °C (3.6 °F) makes one heat week too. The warmest usual month is as it was around 1985 to 1993. From four, corals are at risk of bleaching; from eight, the sensitive ones are likely to begin to die. From twelve, many kinds of coral are likely to die; from twenty, nearly all.`,
 		rest: (shown: string, others: string, most: string) =>
-			`Shown: the ${shown} with the most heat today. The other ${others} have ${most} heat weeks or less.`,
+			`Shown: the ${shown} with the most heat today. The other ${others} ${others === 'one' ? 'has' : 'have'} ${most} heat weeks or less.`,
 		dying: 'at the level where sensitive corals are likely to die',
-		bleaching: 'at the level where corals are expected to bleach',
+		bleaching: 'at the level where corals are at risk of bleaching',
+		cooled: 'heat built up; the sea has since cooled',
 		warm: 'some heat, below the bleaching level',
 		calm: 'no heat stress',
 		now: 'now',
@@ -109,13 +132,14 @@ export const reefs = {
 		fewer: 'Show fewer'
 	},
 	source: {
-		heat: 'Degree heating weeks, NOAA Coral Reef Watch, daily 5 km, version 3.1. A reef’s value is the one that nine tenths of the water within about 25 km of its point stay at or below; it is our summary, not one of Coral Reef Watch’s station values.',
+		heat: 'Degree heating weeks, NOAA Coral Reef Watch, daily 5 km, version 3.1. A reef’s value is near the highest in the water within about 25 km (15 miles) of its point: nine tenths of that water is at or below it, and half of it can be well below. Coral Reef Watch’s station values are worked out differently, from reef waters only and over a whole region.',
 		observed:
 			'This is heat, not observed bleaching: what the corals did can only be seen under water.',
 		which:
-			'Our reefs here are those of warm-water corals with a published position; deep, cold-water and temperate reefs, and reefs with no published position, are not among them.',
-		most: 'A year’s most is taken the same way, from the highest each part of that water reached in the year.',
+			'Our reefs here are those of warm-water corals with a published position; deep, cold-water and temperate reefs, and reefs with no published position, are not among them. They are reefs this atlas writes about, not a sample of the world’s reefs.',
+		most: 'A past year’s most is taken from the highest each part of that water reached in the year; the current year’s is the highest of its months’ and days’ values, which can be a little lower.',
 		thresholds: 'What four and eight heat weeks mean, in Coral Reef Watch’s words',
+		higher: 'What twelve and twenty mean',
 		events: 'The four global bleaching events, as Coral Reef Watch lists them',
 		preliminary: 'The newest days are preliminary.',
 		late: (day: string) => `The data is late: it ends on ${day}.`

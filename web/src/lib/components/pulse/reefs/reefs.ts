@@ -32,11 +32,11 @@ export interface ReefData {
 	reefs: Reef[];
 }
 
-// The levels, in degree heating weeks, and the alert level from which the sea is warm enough on
-// the day itself to add to them.
+// The levels, in degree heating weeks. From the alert level WARM_NOW up, the water has been at
+// least 1 °C above the warmest usual month in the last seven days; under it, it has not.
 export const BLEACHING = 4;
 export const DYING = 8;
-export const HOT_NOW = 3;
+export const WARM_NOW = 2;
 
 export const yearOf = (data: ReefData) => Number(data.shown.slice(0, 4));
 export const byHeat = (a: Reef, b: Reef) =>
@@ -88,10 +88,16 @@ export function worstYear(data: ReefData): { year: number; count: number; tied: 
 
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
+// A reef's name as it stands inside a sentence.
+export const inSentence = (reef: Reef) => words.named[reef.id] ?? reef.short;
+
+// Heat that stands at the bleaching level over water no longer warm enough to add to it.
+export const cooled = (reef: Reef) => reef.now >= BLEACHING && reef.alert < WARM_NOW;
+
 function who(list: Reef[]): string {
 	const h = words.headline;
-	if (list.length === 1) return list[0].short;
-	if (list.length === 2) return h.both(list[0].short, list[1].short);
+	if (list.length === 1) return inSentence(list[0]);
+	if (list.length === 2) return h.both(inSentence(list[0]), inSentence(list[1]));
 	return h.many(countWords(list.length));
 }
 
@@ -101,7 +107,7 @@ export function headline(data: ReefData, day: string): string {
 	const dying = atLeast(list, DYING);
 	if (dying.length) {
 		// "Too hot" is of the day itself; heat that only stands from the weeks before is not.
-		const hot = dying.every((r) => r.alert >= HOT_NOW);
+		const hot = dying.every((r) => r.alert >= WARM_NOW);
 		return (hot ? h.hot : h.built)(who(dying));
 	}
 	const bleaching = atLeast(list, BLEACHING);
@@ -120,11 +126,12 @@ export function weekWords(value: number): string {
 // the fall is said too: after the month of it, or in January after the year before.
 export function calloutWords(data: ReefData, reef: Reef): string {
 	const peak = lately(data, reef);
+	let text = words.heat.weeks(weekWords(reef.now));
 	if (peak >= DYING && peak >= 2 * reef.now) {
 		const when = january(data) ? String(mostYear(data)) : month(reef['peak-month'] - 1, 'long');
-		return words.heat.after(weekWords(reef.now), countWords(Math.round(peak)), when);
+		text = words.heat.after(text, countWords(Math.round(peak)), when);
 	}
-	return words.heat.weeks(weekWords(reef.now));
+	return cooled(reef) ? words.heat.cooled(text) : text;
 }
 
 // The reefs named on the map: those at eight heat weeks or more, the five highest at most, and,
@@ -148,6 +155,7 @@ export function restWords(data: ReefData, shown: number): string {
 
 export function standing(reef: Reef): string {
 	const l = words.list;
+	if (cooled(reef)) return l.cooled;
 	if (reef.now >= DYING) return l.dying;
 	if (reef.now >= BLEACHING) return l.bleaching;
 	return reef.now > 0 ? l.warm : l.calm;
@@ -160,11 +168,12 @@ export function figures(data: ReefData, day: string): { value: string; label: st
 	const most = worst.count
 		? {
 				value: s.of(worst.count, all),
-				label: (worst.tied ? s.tied : s.most)(worst.year, data.first)
+				label: (worst.tied ? s.tied : s.most)(worst.count, worst.year, data.first)
 			}
 		: { value: sentence(s.none), label: s.never(data.first) };
+	const today = atLeast(data.reefs, DYING).length;
 	return [
-		{ value: s.of(atLeast(data.reefs, DYING).length, all), label: s.now(day) },
+		{ value: s.of(today, all), label: s.now(today, day) },
 		most,
 		{ value: s.share(Math.round(data.share)), label: s.sea }
 	];

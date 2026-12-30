@@ -56,6 +56,7 @@
 					<li><b>{figure.value}</b><span>{figure.label}</span></li>
 				{/each}
 			</ul>
+			<p class="pr-observed">{words.source.observed}</p>
 			<ReefThreads data={bundle} />
 			<ReefStripes data={bundle} />
 			<ReefList data={bundle} {evidence} {now} pages={data?.pages ?? []} />
@@ -107,6 +108,12 @@
 		line-height: 1.1;
 	}
 	.pr-three span {
+		color: var(--muted);
+		font-size: 0.86rem;
+	}
+	.pr-observed {
+		margin: 0;
+		padding: 10px var(--pf-edge) 0;
 		color: var(--muted);
 		font-size: 0.86rem;
 	}

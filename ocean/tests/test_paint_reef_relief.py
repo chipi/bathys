@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-_SOURCE = Path(__file__).resolve().parents[1] / "paint_reef_relief.py"
+_SOURCE = Path(__file__).resolve().parents[2] / "scripts" / "paint_reef_relief.py"
 _spec = importlib.util.spec_from_file_location("paint_reef_relief", _SOURCE)
 painter = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(painter)

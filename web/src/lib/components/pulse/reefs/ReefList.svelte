@@ -24,6 +24,7 @@
 	const rows = $derived(
 		(all ? list : list.slice(0, SHOWN)).map((reef) => ({ reef, most: record(data, reef) }))
 	);
+	const LEVELS = 'https://coralreefwatch.noaa.gov/product/5km/index_5km_dhw.php';
 	// Coral Reef Watch's page on how its data is cited.
 	const CITE = 'https://coralreefwatch.noaa.gov/satellite/docs/recommendations_crw_citation.php';
 	const METHOD = 'https://coralreefwatch.noaa.gov/product/5km/methodology.php';
@@ -72,16 +73,18 @@
 	</p>
 	<p class="src">
 		<a href={METHOD}>{words.source.thresholds}</a> ·
+		<a href={LEVELS}>{words.source.higher}</a> ·
 		<a href={EVENTS}>{words.source.events}</a>
 		{#if evidence}· <a href={CITE}>{evidence.credit_text}</a>{/if}
 	</p>
 </section>
 
 <style>
+	/* The same left edge as everything above it. */
 	.wrap {
-		max-inline-size: 1160px;
-		margin-inline: auto;
-		padding: 40px var(--gutter) 0;
+		container: pr-list / inline-size;
+		margin-inline: var(--pf-edge);
+		padding-block-start: 40px;
 	}
 	h2 {
 		margin: 0 0 8px;
@@ -107,14 +110,17 @@
 	}
 	.row {
 		display: grid;
-		grid-template-columns: 44px minmax(0, 1fr) 70px 96px;
+		grid-template-columns: 44px minmax(0, 1fr) minmax(70px, max-content) minmax(96px, max-content);
+		column-gap: 14px;
 		align-items: center;
 		min-block-size: 44px;
 		padding-block: 9px;
 		color: inherit;
 		text-decoration: none;
 	}
-	a.row:hover b {
+	a.row:hover b,
+	button:hover,
+	.src a:hover {
 		color: var(--accent);
 	}
 	a:focus-visible,
@@ -164,12 +170,15 @@
 	.src a {
 		color: inherit;
 	}
-	@media (max-width: 899px) {
+	@container pr-list (max-width: 52rem) {
 		ul {
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.row {
-			grid-template-columns: 40px minmax(0, 1fr) 52px 76px;
+			grid-template-columns: 40px minmax(0, 1fr) minmax(52px, max-content) minmax(
+					76px,
+					max-content
+				);
 		}
 	}
 </style>

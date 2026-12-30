@@ -116,7 +116,11 @@ heating week adds up, over 12 weeks, a seventh of every day's HotSpot of 1 °C o
 that month is of a climatology of 1985 to 1990 and 1993. "DHWs over 4 °C-weeks have been shown to cause significant
 coral bleaching; values over 8 °C-weeks have caused severe bleaching and significant mortality", and by 8
 "reef-wide coral bleaching with mortality of heat-sensitive corals can be expected". These are correlations with
-field observations, not observations of our reefs.
+field observations, not observations of our reefs. The alert levels of the same page call 4 to 8 heat weeks a "Risk
+of Reef-Wide Bleaching", so the page says risk and not expectation; from 12 and from 20 it takes the words of the
+[degree heating week page](https://coralreefwatch.noaa.gov/product/5km/index_5km_dhw.php). Whether the water is still
+warm enough to add heat is read from the alert of the day: under Bleaching Warning, no day of the last seven reached
+1 °C above the warmest usual month.
 
 **A reef's value** is the 90th percentile of the sea within five cells (about 25 km) of its published point, on the
 day, and for a year or month the same percentile of each cell's highest. It is not how the provider works out its
@@ -135,6 +139,14 @@ Beside the station series of five places, 1986 to 2025, yearly highest:
 
 The stations of Chagos and the Phoenix Islands cover whole archipelagos; ours is the water round one atoll. In all
 five our value is on average at or under the station's. The page names the value as our summary.
+
+The percentile is a choice, and a high one: half of the water can be well below it. With the middle value instead, the
+science review of 30 December 2026 counts 1 reef at 8 or more on 29 December (2 as built), 13 in 2024 (19), and 2, 4,
+12 and 52 for the four decades (5, 5, 25 and 79). The 90th percentile stands until decided otherwise.
+
+A year is the calendar year, so a warm season that runs over New Year, as in the southern hemisphere, is divided
+between two years. A past year's most comes from the provider's annual file, the current year's from the months and
+days, which can be a little lower.
 
 Measured on 30 December 2026, for 29 December: the first run took 120 s and fetched about 660 MB in 82 files, all but
 5 MB removed once read; it keeps the newest day's two files, about 5 MB, and the values read. A run with nothing new

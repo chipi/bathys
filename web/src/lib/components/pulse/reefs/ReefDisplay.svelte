@@ -8,7 +8,9 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 	import {
 		atLeast,
 		BLEACHING,
+		byHeat,
 		DYING,
+		inSentence,
 		lately,
 		mostYear,
 		perYear,
@@ -62,6 +64,20 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 			})
 	);
 
+	// The drawing in words, with the longest of each kind of tentacle.
+	const alt = $derived.by(() => {
+		const top = [...chosen].sort(byHeat)[0];
+		const most = [...chosen].sort((a, b) => lately(data, b) - lately(data, a))[0];
+		return words.anemone.alt(
+			chosen.length,
+			atLeast(chosen, DYING).length,
+			day,
+			mostYear(data),
+			`${inSentence(top)} at ${top.now.toFixed(1)}`,
+			`${inSentence(most)} at ${lately(data, most).toFixed(1)}`
+		);
+	});
+
 	// The count of each whole year.
 	const counts = $derived(perYear(chosen).slice(0, -1));
 	const worst = $derived(
@@ -93,16 +109,7 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 		{/each}
 	</div>
 	<div id="pr-panel" role="tabpanel" aria-labelledby="pr-view-{view}">
-		<svg
-			viewBox="-163 -128 326 252"
-			role="img"
-			aria-label={words.anemone.alt(
-				chosen.length,
-				atLeast(chosen, DYING).length,
-				day,
-				mostYear(data)
-			)}
-		>
+		<svg viewBox="-163 -128 326 252" role="img" aria-label={alt}>
 			{#each [4, 8, 16] as weeks (weeks)}
 				<circle class="guide" r={reach(weeks)} />
 				<text class="tk mid" x="0" y={-reach(weeks) - 3}>{weeks}</text>
@@ -152,14 +159,22 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 		background: rgb(6 52 86 / 0.74);
 		backdrop-filter: blur(18px) saturate(1.1);
 	}
+	/* Words in a drawing keep a ground of their own under them. */
+	text {
+		paint-order: stroke;
+		stroke: rgb(6 52 86 / 0.85);
+		stroke-width: 3px;
+	}
 	.tabs {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: 12px;
 		margin-block-end: 6px;
 	}
 	button {
 		min-block-size: 44px;
+		min-inline-size: 44px;
 		padding: 4px 0;
 		border: 0;
 		border-block-end: 2px solid transparent;
@@ -169,6 +184,9 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 		font-size: 0.9rem;
 		white-space: nowrap;
 		cursor: pointer;
+	}
+	button:hover {
+		color: var(--accent);
 	}
 	button[aria-selected='true'] {
 		color: #fff;

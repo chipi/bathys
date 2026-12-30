@@ -1,6 +1,6 @@
 // The sentences of the Reefs view, each against the condition under which it is said.
 import { describe, expect, it } from 'vitest';
-import { labels, place } from './paint.ts';
+import { crosses, labels, place } from './paint.ts';
 import {
 	calloutWords,
 	decades,
@@ -67,12 +67,41 @@ describe('the headline', () => {
 		);
 	});
 
-	it('speaks of bleaching from four heat weeks, and else of none', () => {
+	it('speaks of the risk of bleaching from four heat weeks, and else of none', () => {
 		expect(say([hot('Cabo Pulmo', 4, 0)])).toBe(
-			'At Cabo Pulmo the heat has reached the level where corals are expected to bleach.'
+			'At Cabo Pulmo the heat has reached the level where corals are at risk of bleaching.'
 		);
 		expect(say([hot('Cabo Pulmo', 3.9)])).toBe(
-			'No reef of ours is at the level where corals bleach, 29 December.'
+			'No reef of ours has built up enough heat for corals to risk bleaching, 29 December.'
+		);
+	});
+
+	it('gives a name its "the" inside a sentence, and only where it takes one', () => {
+		const one = (id: string, short: string) => reef(id, { short, now: 9, alert: 3 });
+		expect(
+			say([{ ...one('phoenix-islands', 'Phoenix Islands'), now: 14 }, one('komodo', 'Komodo')])
+		).toBe('At the Phoenix Islands and Komodo the sea is too hot for corals.');
+		expect(say([one('rock-islands', 'Rock Islands, Palau')])).toBe(
+			'At the Rock Islands in Palau the sea is too hot for corals.'
+		);
+	});
+});
+
+describe('heat that stands over a sea since cooled', () => {
+	// The provider's alert of the day: 2 and up only where the water is 1 °C above its usual.
+	const at = (now: number, alert: number) => reef('a', { now, alert });
+
+	it('is said from four heat weeks, by the alert and not by the heat weeks', () => {
+		expect(standing(at(5.9, 0))).toBe('heat built up; the sea has since cooled');
+		expect(standing(at(9, 1))).toBe('heat built up; the sea has since cooled');
+		expect(standing(at(5.9, 2))).toBe('at the level where corals are at risk of bleaching');
+		expect(standing(at(3.9, 0))).toBe('some heat, below the bleaching level');
+	});
+
+	it('is said under the name on the map too', () => {
+		const cabo = reef('a', { now: 5.9, alert: 0, years: years({ 2026: 24.1 }) });
+		expect(calloutWords(data([]), cabo)).toBe(
+			'six heat weeks, after twenty-four in October; sea since cooled'
 		);
 	});
 });
@@ -85,8 +114,8 @@ describe('the names on the map', () => {
 	});
 
 	it('says the fall from a year’s most only where it was at eight and twice today’s', () => {
-		const fallen = reef('Cabo Pulmo', { now: 5.9, years: years({ 2026: 24.1 }) });
-		expect(calloutWords(data([]), fallen)).toBe('six, after twenty-four in October');
+		const fallen = reef('Cabo Pulmo', { alert: 2, now: 5.9, years: years({ 2026: 24.1 }) });
+		expect(calloutWords(data([]), fallen)).toBe('six heat weeks, after twenty-four in October');
 		expect(calloutWords(data([]), { ...fallen, now: 14.55 })).toBe('nearly fifteen heat weeks');
 		expect(calloutWords(data([]), { ...fallen, years: years({ 2026: 7.9 }), now: 3 })).toBe(
 			'three heat weeks'
@@ -101,16 +130,58 @@ describe('the names on the map', () => {
 		expect(named(data([reef('calm')]))).toEqual([]);
 	});
 
-	it('stands no name on another or on the display', () => {
-		const points: [number, number][] = [place(-171.7, -2.8), place(119.5, -8.5)];
-		points.push(place(-109.4, 23.5));
-		const placed = labels(points).map((l) => l!);
-		expect(placed.every((l) => l.tx + 186 <= 915)).toBe(true);
-		for (const [i, a] of placed.entries()) {
-			for (const b of placed.slice(i + 1)) {
-				expect(Math.abs(a.tx - b.tx) >= 186 || Math.abs(a.ty - b.ty) >= 50).toBe(true);
+	// The map at each width, with the switch, the headline, the key and the display over it.
+	it.each([900, 1024, 1280, 1440, 1920])(
+		'keeps the names inside the map and clear at %i px',
+		(width) => {
+			const edge = Math.max(28, (width - 1240) / 2 + 28);
+			const taken = [
+				{ x0: edge, y0: 10, x1: edge + 250, y1: 60 },
+				{ x0: edge, y0: 480, x1: edge + 420, y1: 634 },
+				{ x0: width - edge - 430, y0: 560, x1: width - edge, y1: 648 },
+				{ x0: width - edge - 372, y0: 22, x1: width - edge, y1: 535 }
+			];
+			const scale = Math.max(width, 1440) / 1440;
+			const shift = Math.min(0, (width - 1440) * 0.45);
+			const reefs = [
+				[-171.7, -2.8],
+				[119.5, -8.5],
+				[-109.4, 23.5]
+			].map(([lon, lat]) => {
+				const [x, y] = place(lon, lat);
+				return { at: [x * scale + shift, y * scale] as [number, number], width: 196 };
+			});
+			const placed = labels({ width, height: 660 }, taken, reefs).filter((l) => l !== null);
+			if (width >= 1280) expect(placed).toHaveLength(3);
+			for (const a of placed) {
+				expect(a.tx).toBeGreaterThanOrEqual(0);
+				expect(a.tx + a.width).toBeLessThanOrEqual(width);
+				const own = { x0: a.tx, y0: a.ty - 28, x1: a.tx + a.width, y1: a.ty + 20 };
+				for (const box of taken) {
+					expect(own.x0 < box.x1 && box.x0 < own.x1 && own.y0 < box.y1 && box.y0 < own.y1).toBe(
+						false
+					);
+				}
+				for (const b of placed) {
+					const name = { x0: b.tx, y0: b.ty - 28, x1: b.tx + b.width, y1: b.ty - 8 };
+					expect(crosses([a.x, a.y], a.end, name)).toBe(false);
+				}
 			}
 		}
+	);
+
+	it('names no reef that lies under the display', () => {
+		const display = { x0: 500, y0: 0, x1: 900, y1: 600 };
+		const reef = { at: [600, 200] as [number, number], width: 190 };
+		expect(labels({ width: 900, height: 660 }, [display], [reef])).toEqual([null]);
+	});
+
+	it('knows a line that passes through words from one that passes beside them', () => {
+		const box = { x0: 10, y0: 10, x1: 20, y1: 20 };
+		expect(crosses([0, 15], [30, 15], box)).toBe(true);
+		expect(crosses([0, 0], [30, 30], box)).toBe(true);
+		expect(crosses([0, 25], [30, 25], box)).toBe(false);
+		expect(crosses([5, 0], [8, 30], box)).toBe(false);
 	});
 });
 
@@ -125,24 +196,30 @@ describe('the figures', () => {
 			{
 				value: '1 of 2',
 				label:
-					'of our reefs are at eight heat weeks or more, where sensitive corals are likely to die, 29 December. A heat week is a week one degree above the warmest usual month.'
+					'of our reefs is at eight heat weeks or more, where sensitive corals are likely to die, 29 December. A heat week is one week at 1 °C (1.8 °F) above the warmest usual month, added up over the last twelve weeks.'
 			},
 			{
 				value: '2 of 2',
 				label: 'were there at some time in 2024, more than in any other year since 1986'
 			},
-			{ value: '22%', label: 'of the tropical sea has at least four weeks of heat behind it' }
+			{
+				value: '22%',
+				label: 'of all the sea between 30° north and 30° south has at least four heat weeks'
+			}
 		]);
 	});
 
 	it('says as many where another year matched, and none where no reef was ever there', () => {
 		const tied = [reef('a', { years: years({ 1998: 9, 2024: 9 }) })];
 		expect(figures(data(tied), '')[1].label).toBe(
-			'were there at some time in 2024, as many as in any year since 1986'
+			'was there at some time in 2024, as many as in any year since 1986'
 		);
 		expect(figures(data([reef('a')], 0.2), '').slice(1)).toEqual([
 			{ value: 'None', label: 'were there in any year since 1986' },
-			{ value: 'under 1%', label: 'of the tropical sea has at least four weeks of heat behind it' }
+			{
+				value: 'under 1%',
+				label: 'of all the sea between 30° north and 30° south has at least four heat weeks'
+			}
 		]);
 		expect(worstYear(data(tied)).tied).toBe(true);
 	});
@@ -165,12 +242,12 @@ describe('the figures', () => {
 describe.each(['2027-01-01', '2027-01-02', '2027-01-31'])('on %s', (shown) => {
 	const turned = (list: Reef[]): ReefData => ({ ...data(list), shown });
 	// 1986 to 2027: the year before is whole, the new one holds its first days.
-	const cabo = reef('Cabo Pulmo', { now: 6.1, years: [...years({ 2026: 24.1 }), 6.2] });
+	const cabo = reef('Cabo Pulmo', { alert: 2, now: 6.1, years: [...years({ 2026: 24.1 }), 6.2] });
 
 	it('takes the most from the year before and says which', () => {
 		expect(mostYear(turned([cabo]))).toBe(2026);
 		expect(lately(turned([cabo]), cabo)).toBe(24.1);
-		expect(calloutWords(turned([cabo]), cabo)).toBe('six, after twenty-four in 2026');
+		expect(calloutWords(turned([cabo]), cabo)).toBe('six heat weeks, after twenty-four in 2026');
 	});
 
 	it('names the newest year as only begun, and counts its whole years', () => {
@@ -194,10 +271,10 @@ it('says of the reefs not shown how much heat they have', () => {
 });
 
 it('says where a reef stands today', () => {
-	const at = (now: number) => standing(reef('a', { now }));
+	const at = (now: number) => standing(reef('a', { now, alert: now >= 4 ? 3 : 0 }));
 	expect([at(8), at(4), at(0.1), at(0)]).toEqual([
 		'at the level where sensitive corals are likely to die',
-		'at the level where corals are expected to bleach',
+		'at the level where corals are at risk of bleaching',
 		'some heat, below the bleaching level',
 		'no heat stress'
 	]);

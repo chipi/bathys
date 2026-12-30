@@ -6,15 +6,15 @@ are, the headline and the display. -->
 	import { reefs as words } from '#lib/strings/pulse-reefs.ts';
 	import { longDay, shortDay } from '../front/front.ts';
 	import ReefDisplay from './ReefDisplay.svelte';
-	import { colour, FRAME, labels, paintHeat, place } from './paint.ts';
+	import { colour, FRAME, labels, labelWidth, paintHeat, place, type Box } from './paint.ts';
 	import {
 		atLeast,
 		BLEACHING,
-		byHeat,
 		calloutWords,
 		DYING,
 		headline,
 		named,
+		type Reef,
 		type ReefData
 	} from './reefs.ts';
 
@@ -45,14 +45,52 @@ are, the headline and the display. -->
 			return { reef, x, y, ringed: reef.now >= BLEACHING };
 		})
 	);
-	const callouts = $derived.by(() => {
-		if (!data) return [];
-		const list = named(data);
-		const places = labels(list.map((r) => place(r.lon, r.lat)));
-		return [...list].sort(byHeat).flatMap((reef) => {
-			const at = places[list.indexOf(reef)];
-			return at ? [{ reef, ...at }] : [];
+	// The map's own width, and what lies over it, which the names keep clear of.
+	let width = $state(0);
+	let frame = $state<HTMLElement>();
+	let say = $state<HTMLElement>();
+	let head = $state<HTMLElement>();
+	let key = $state<HTMLElement>();
+	let plate = $state<HTMLElement>();
+	let sizes = $state({ say: 0, head: 0, key: 0, plate: 0 });
+	let taken = $state.raw<Box[]>([]);
+	$effect(() => {
+		// Read again when any of them, or the map, changes size.
+		if (!width || !frame || !(sizes.head + sizes.plate + sizes.say + sizes.key)) return;
+		const from = frame.getBoundingClientRect();
+		// The switch is as wide as its words, not as the block that holds it.
+		taken = [say?.querySelector('nav'), head, key, plate].flatMap((one) => {
+			if (!one) return [];
+			const r = one.getBoundingClientRect();
+			return [
+				{
+					x0: r.left - from.left,
+					y0: r.top - from.top,
+					x1: r.right - from.left,
+					y1: r.bottom - from.top
+				}
+			];
 		});
+	});
+
+	// The layers keep the frame's shape: wider than 1440 they grow, narrower they shift.
+	const seen = $derived((reef: Reef): [number, number] => {
+		const [x, y] = place(reef.lon, reef.lat);
+		const scale = Math.max(width, FRAME.width) / FRAME.width;
+		return [x * scale + Math.min(0, (width - FRAME.width) * 0.45), y * scale];
+	});
+	const callouts = $derived.by(() => {
+		if (!data || !width) return [];
+		const list = named(data);
+		const places = labels(
+			{ width, height: FRAME.height },
+			taken,
+			list.map((reef) => ({
+				at: seen(reef),
+				width: labelWidth(reef.short, calloutWords(data, reef))
+			}))
+		);
+		return list.flatMap((reef, i) => (places[i] ? [{ reef, ...places[i] }] : []));
 	});
 	// Reefs at eight or more that the map rings and leaves without a name.
 	const unnamed = $derived(
@@ -61,7 +99,20 @@ are, the headline and the display. -->
 			: 0
 	);
 	const mask = $derived(pictures.sea ? `url("${encodeURI(pictures.sea)}")` : null);
-	const key = [
+	// The map in words, with the numbers of the reefs named on it.
+	const alt = $derived(
+		data
+			? words.map.alt(
+					longDay(data.shown),
+					atLeast(data.reefs, DYING).length,
+					data.reefs.length,
+					named(data)
+						.map((reef) => `${reef.short} ${reef.now.toFixed(1)}`)
+						.join(', ')
+				)
+			: ''
+	);
+	const scale = [
 		[5, words.map.weeks(4)],
 		[9, '8'],
 		[13, '12'],
@@ -70,37 +121,23 @@ are, the headline and the display. -->
 </script>
 
 <section class="pr-hero" aria-labelledby="pr-head">
-	<div class="say top">
+	<div class="say" bind:this={say} bind:offsetHeight={sizes.say}>
 		<ViewSwitch current="reefs" />
 	</div>
-	<div class="frame">
+	<div class="frame" bind:this={frame} bind:clientWidth={width}>
 		<div class="layers">
+			<!-- The relief's address is the page's own, so it stands before the day's data come. -->
+			{#if pictures.relief}
+				<img
+					{...imageAttrs(pictures.relief, '(max-width: 899px) 115vw, 100vw', true)}
+					src={pictures.relief}
+					alt=""
+				/>
+			{/if}
 			{#if data && grid}
-				{#if pictures.relief}
-					<img
-						{...imageAttrs(pictures.relief, '(max-width: 899px) 115vw, 100vw', true)}
-						src={pictures.relief}
-						alt=""
-					/>
-				{/if}
 				<canvas bind:this={canvas} width={FRAME.width} height={FRAME.height} style:mask-image={mask}
 				></canvas>
-				<svg
-					viewBox="0 0 {FRAME.width} {FRAME.height}"
-					role="img"
-					aria-label={words.map.alt(
-						longDay(data.shown),
-						atLeast(data.reefs, DYING).length,
-						data.reefs.length
-					)}
-				>
-					{#each callouts as { reef, x, y, tx, ty } (reef.id)}
-						<g class="callout">
-							<path d="M{x} {y}L{tx > x ? tx - 8 : tx + 178} {ty - 5}H{tx > x ? tx + 176 : tx}" />
-							<text class="ca" x={tx} y={ty - 13}>{reef.short}</text>
-							<text class="cb" x={tx} y={ty + 13}>{calloutWords(data, reef)}</text>
-						</g>
-					{/each}
+				<svg viewBox="0 0 {FRAME.width} {FRAME.height}" aria-hidden="true">
 					{#each dots as { reef, x, y, ringed } (reef.id)}
 						<circle class="halo" cx={x} cy={y} r={ringed ? 8.5 : 6.5} />
 						<circle class={ringed ? 'hot' : 'dot'} cx={x} cy={y} r={ringed ? 5.4 : 3.7} />
@@ -108,17 +145,43 @@ are, the headline and the display. -->
 				</svg>
 			{/if}
 		</div>
+		{#if data && grid}
+			<svg class="names" role="img" aria-label={alt}>
+				{#each callouts as { reef, x, y, tx, ty, width: wide, end } (reef.id)}
+					<g class="callout">
+						<path d="M{x} {y}L{end[0]} {end[1]}H{tx > x ? tx + wide : tx}" />
+						<text class="ca" x={tx} y={ty - 13}>{reef.short}</text>
+						<text class="cb" x={tx} y={ty + 13}>{calloutWords(data, reef)}</text>
+					</g>
+				{/each}
+			</svg>
+		{/if}
 	</div>
-	<h1 id="pr-head">{said}</h1>
-	<p class="foot">
-		<span><i class="white"></i>{words.map.reef}</span>
-		{#each key as [weeks, text] (text)}
-			<span><i style:background={colour(weeks)}></i>{text}</span>
-		{/each}
-		{#if unnamed}<span class="unnamed">{words.map.unnamed(unnamed)}</span>{/if}
-	</p>
+	<h1 id="pr-head" aria-live="polite" bind:this={head} bind:offsetHeight={sizes.head}>{said}</h1>
+	<!-- Where the map is too narrow for names on it, they stand here. -->
+	{#if data}
+		<ul class="told">
+			{#each named(data) as reef (reef.id)}
+				<li><b>{reef.short}</b> {calloutWords(data, reef)}</li>
+			{/each}
+		</ul>
+	{/if}
+	<div class="foot" bind:this={key} bind:offsetHeight={sizes.key}>
+		<p>
+			<span><i class="white"></i>{words.map.reef}</span>
+			{#each scale as [weeks, text] (text)}
+				<span><i style:background={colour(weeks)}></i>{text}</span>
+			{/each}
+		</p>
+		<p class="means">{words.map.open} {words.map.means}</p>
+		{#if unnamed}<p class="unnamed">{words.map.unnamed(unnamed)}</p>{/if}
+	</div>
 	<p class="state" role="status">{failed ? words.failed : ''}</p>
-	<div class={['plate', { waiting: !data && !failed }]}>
+	<div
+		class={['plate', { waiting: !data && !failed }]}
+		bind:this={plate}
+		bind:offsetHeight={sizes.plate}
+	>
 		{#if data}<ReefDisplay {data} />{/if}
 	</div>
 </section>
@@ -126,6 +189,10 @@ are, the headline and the display. -->
 <style>
 	.pr-hero {
 		position: relative;
+		container: pr / inline-size;
+	}
+	.frame {
+		container-type: normal;
 	}
 	.frame {
 		position: relative;
@@ -196,6 +263,16 @@ are, the headline and the display. -->
 	svg {
 		z-index: 1;
 	}
+	.names {
+		position: absolute;
+		z-index: 2;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
+	}
+	.told {
+		display: none;
+	}
 	.halo {
 		fill: rgb(6 50 79 / 0.5);
 	}
@@ -217,17 +294,28 @@ are, the headline and the display. -->
 	.foot {
 		position: absolute;
 		z-index: 2;
-		inset-block-start: 602px;
+		inset-block-start: 660px;
 		inset-inline-end: var(--pf-edge);
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0 26px;
+		translate: 0 calc(-100% - 12px);
+		max-inline-size: clamp(430px, 40%, 520px);
 		margin: 0;
 		padding: 9px 18px 9px 14px;
 		border-radius: 10px;
 		background: rgb(6 52 86 / 0.7);
 		color: #dbe8ee;
 		font-size: 0.84rem;
+	}
+	.foot p {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 24px;
+		margin: 0;
+	}
+	.foot .means,
+	.foot .unnamed {
+		margin-block-start: 4px;
+		color: #d3e8f1;
+		font-size: 0.8rem;
 	}
 	.foot i {
 		display: inline-block;
@@ -262,9 +350,17 @@ are, the headline and the display. -->
 		fill: none;
 		stroke: rgb(255 255 255 / 0.7);
 	}
-	@media (max-width: 899px) {
-		.say {
+	/* In rem, so that large text on a wide screen flows as a narrow page does. */
+	@container pr (max-width: 56.24rem) {
+		.say,
+		.foot,
+		.plate {
 			position: static;
+			inline-size: auto;
+			max-inline-size: none;
+			translate: none;
+		}
+		.say {
 			padding-inline: var(--pf-edge);
 		}
 		h1 {
@@ -285,7 +381,7 @@ are, the headline and the display. -->
 		}
 		.frame::before,
 		.frame::after,
-		.callout {
+		.names {
 			display: none;
 		}
 		/* The map is a third of its size here: the dots are drawn larger to stay seen. */
@@ -299,13 +395,23 @@ are, the headline and the display. -->
 			r: 13px;
 			stroke-width: 5;
 		}
-		.foot,
-		.plate {
-			position: static;
-			inline-size: auto;
+		.told {
+			display: grid;
+			gap: 2px;
+			margin: 10px var(--pf-edge) 0;
+			padding: 0;
+			list-style: none;
+			color: #d3e8f1;
+			font-size: 0.9rem;
+		}
+		.told b {
+			color: #fff;
+			font-weight: 500;
 		}
 		.foot {
 			margin: 10px var(--pf-edge) 0;
+		}
+		.foot p:first-child {
 			gap: 6px 18px;
 		}
 		.plate {
