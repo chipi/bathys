@@ -91,6 +91,13 @@ export interface Params {
 	groups?: Element[][];
 	overall?: number[];
 	flat?: { at: Point; normal: Point };
+	// skin
+	rows?: Point[][];
+	ribbons?: number;
+	crease?: number;
+	// rail
+	every?: number;
+	bars?: number;
 }
 
 export interface Station {
@@ -145,6 +152,8 @@ export type Shape =
 	| 'limb'
 	| 'compound'
 	| 'loft'
+	| 'skin'
+	| 'rail'
 	| 'plan_loft'
 	| 'plate'
 	| 'tower'
@@ -178,6 +187,8 @@ export interface ScenePart {
 	explode?: Explode;
 	// The plane that opens this part where a view shows a section.
 	cut?: string;
+	// Shown only when it is chosen, or where a step of How it works names it.
+	aside?: boolean;
 	id: string;
 	finish: string;
 	name: string;
@@ -274,6 +285,13 @@ export interface Preset {
 	dir: Point;
 	margin?: number;
 	ids?: string[];
+	// The direction where the stage stands taller than it is wide: a long thing turned to fill it.
+	tall?: Point;
+	// The parts whose port side is taken away, to look in; and the parts left out altogether.
+	open?: string[];
+	without?: string[];
+	// The sea's surface is drawn, at the model's water level.
+	water?: boolean;
 }
 
 /** One flat shape of the Size view, in metres with y upward. */
@@ -444,6 +462,8 @@ export interface ExplainPlan {
 		text: Told[];
 		view: HowStep['view'];
 		ghost: string[];
+		// The parts set aside that this step shows.
+		show?: string[];
 		highlight?: string;
 		figure?: { view_box: string; svg: string; aria: string; caption: string };
 		note?: string;
@@ -532,6 +552,12 @@ export interface OwnStop {
 
 export type Particles = 'none' | 'snow' | 'plankton' | 'mud';
 
+/** The sea a ship floats in: the height of its surface in the model's frame. */
+export interface Water {
+	level: number;
+	colour: string;
+}
+
 /** What `/model/{id}.json` holds: the geometry and the surfaces, and none of the page's text. */
 export interface SceneData {
 	overall_box: { x: Span; y: Span; z: Span };
@@ -545,6 +571,7 @@ export interface SceneData {
 	paint_schemes?: Record<string, PaintScheme>;
 	decals?: Decal[];
 	parts: ScenePart[];
+	water?: Water;
 	apart?: Apart;
 	how?: { steps: HowStep[]; diagram?: Diagram; full_depth_ft?: number };
 	blueprint?: BlueprintScene;
@@ -610,11 +637,13 @@ export interface PartView {
 
 /** What stands under a craft on the page that shows the craft side by side. */
 export interface Lineup {
+	// A ship stays on the surface: it stands in a row of its own, with no depth reached.
+	kind?: 'ship';
 	length_m: number;
 	// "long" or "tall".
 	measure: string;
 	year: number;
-	depth_m: number;
-	depth_note: string;
+	depth_m?: number;
+	depth_note?: string;
 	citations: Citation[];
 }

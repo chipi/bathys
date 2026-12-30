@@ -6,7 +6,7 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 	import type { LineCraft } from '#lib/server/line-up.ts';
 	import { model as words } from '#lib/strings/model.ts';
 
-	let { craft }: { craft: LineCraft[] } = $props();
+	let { craft, label }: { craft: LineCraft[]; label?: string } = $props();
 	const text = words.lineUp;
 
 	// The bar is a round length near a quarter of the longest craft.
@@ -30,7 +30,7 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 	class="lu"
 	style="--widest:{widest}; --share:{share}; --others:{craft.length + 1 - wide.length}"
 >
-	<ul role="list" aria-label={text.list}>
+	<ul role="list" aria-label={label ?? text.list}>
 		{#each craft as one (one.id)}
 			<li class={[one.width < widest / 4 && 'lu-narrow']} style="--w:{one.width}; --h:{one.height}">
 				<a class="lu-craft" href={one.href} aria-label="{text.model}: {one.name}">

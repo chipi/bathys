@@ -140,6 +140,11 @@ export const model = {
 		list: 'The craft, largest first',
 		model: 'See the model',
 		scale: 'Scale',
+		ships: {
+			title: 'The ships',
+			line: 'The craft go down from ships. These stand at a scale of their own.',
+			list: 'The ships, largest first'
+		},
 		diver: 'A diver with fins',
 		diverNote: 'For scale: a drawing, taken as 1.8\u00a0m\u00a0(5.9\u00a0ft) tall.',
 		outline: (name: string) => `Outline of ${name}, seen from its right`,

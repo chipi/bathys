@@ -48,8 +48,8 @@ export function createExplain(container: HTMLElement, data: SceneData, options: 
 
 	function go(step: number) {
 		index = THREE.MathUtils.clamp(step, 0, steps.length - 1);
-		const { highlight, ghost } = steps[index];
-		craft.mounts(highlight ?? null);
+		const { highlight, ghost, show } = steps[index];
+		craft.mounts(highlight ?? null, show);
 		craft.paint({ ghost: new Set(ghost ?? []), highlight: highlight ?? null });
 		aim(ready && !options.reducedMotion ? 1 : 0);
 		renderer.shadowMap.needsUpdate = true;

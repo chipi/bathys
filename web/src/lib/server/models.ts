@@ -81,7 +81,8 @@ const PARTS_OF_A_SCENE = [
 	'lamp',
 	'count',
 	'explode',
-	'cut'
+	'cut',
+	'aside'
 ] as const;
 
 function apartOf({ apart, parts }: ModelFile): Apart | undefined {
@@ -99,9 +100,9 @@ function apartOf({ apart, parts }: ModelFile): Apart | undefined {
 // The drawing takes where each step looks and what it shows; its words stay on the page.
 function howOf({ how, explain }: ModelFile) {
 	if (explain) {
-		const steps = explain.steps.map(({ view, ghost, highlight }) => ({
+		const steps = explain.steps.map(({ view, ghost, highlight, show }) => ({
 			view,
-			show: [],
+			show: show ?? [],
 			ghost,
 			highlight
 		}));
@@ -255,6 +256,7 @@ export function sceneData(model: ModelFile): SceneData {
 		paint_schemes,
 		decals,
 		parts,
+		water: model.water,
 		apart: apartOf(model),
 		how: howOf(model),
 		blueprint: blueprintOf(model),

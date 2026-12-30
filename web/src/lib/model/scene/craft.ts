@@ -256,13 +256,26 @@ export function buildCraft(
 		}
 	}
 
+	// What a view takes away: whole parts, and the port side of others.
+	let taken = { open: new Set<string>(), without: new Set<string>() };
+	let last: { chosen: string | null; shown: string[] } = { chosen: null, shown: [] };
+
 	// A fitting whose mount is not documented would hang in the air: it is drawn only while it is the
-	// part chosen.
-	function mounts(chosen: string | null) {
+	// part chosen. A part set aside is drawn where it is chosen or a step names it.
+	function mounts(chosen: string | null, shown: string[] = []) {
+		last = { chosen, shown };
 		for (const mesh of meshes) {
-			const { part } = mesh.userData;
-			mesh.visible = !part.mount || part.id === chosen;
+			const { part, side } = mesh.userData;
+			const stands = !part.mount && !part.aside;
+			const away =
+				taken.without.has(part.id) || (side < 0 && taken.open.has(part.id) && part.id !== chosen);
+			mesh.visible = part.id === chosen || shown.includes(part.id) || (stands && !away);
 		}
+	}
+
+	function take(open: string[] = [], without: string[] = []) {
+		taken = { open: new Set(open), without: new Set(without) };
+		mounts(last.chosen, last.shown);
 	}
 
 	const box = (list: PartMesh[] = meshes) => {
@@ -283,5 +296,5 @@ export function buildCraft(
 		});
 	}
 
-	return { group, meshes, meshesOf, paint, mounts, box, dispose };
+	return { group, meshes, meshesOf, paint, mounts, take, box, dispose };
 }

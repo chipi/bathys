@@ -15,7 +15,7 @@ function triangles(parts: ModelFile['parts'], leaveOut: string[], turn: number):
 	const found: Point[][] = [];
 	for (const part of parts) {
 		// A fitting whose mount is not documented is not drawn standing.
-		if (!part.modelled || !part.shape || part.shape === 'paint' || part.mount) continue;
+		if (!part.modelled || !part.shape || part.shape === 'paint' || part.mount || part.aside) continue;
 		if (leaveOut.includes(part.system)) continue;
 		for (const { geometry } of buildCopies(part as ShapedPart, parts)) {
 			const at = geometry.attributes.position;
