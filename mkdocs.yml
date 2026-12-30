@@ -80,6 +80,7 @@ nav:
       - "RFC-021 Craft models": rfc/RFC-021-craft-models-data-loading-and-views.md
       - "RFC-022 Data for interactive figures": rfc/RFC-022-data-for-interactive-figures.md
       - "RFC-023 Data products": rfc/RFC-023-data-products.md
+      - "RFC-025 Ship models": rfc/RFC-025-ship-models.md
       - "RFC template": rfc/RFC_TEMPLATE.md
   - Decisions (ADRs):
       - adr/index.md
@@ -124,6 +125,7 @@ nav:
       - "Map plates": recipes/map-plates.md
       - "Plate charts": recipes/plate-charts.md
       - "Catalogue entry": recipes/catalogue-entry.md
+      - "Ship model": recipes/ship-model.md
       - "Picking pictures": recipes/picking-pictures.md
       - "Glossary term": recipes/glossary-term.md
       - "Connecting content": recipes/connecting-content.md
