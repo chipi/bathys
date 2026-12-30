@@ -2,6 +2,7 @@
 // take from them.
 import { visitAddress } from '#lib/address.ts';
 import { citer } from '#lib/model/cite.ts';
+import type { FilmData, FilmView } from '#lib/site/film.ts';
 import type { SiteData, SiteFile } from '#lib/site/types.ts';
 import { files } from './files';
 import { picture } from './media';
@@ -81,6 +82,47 @@ export function siteData(site: SiteFile): SiteData {
 	};
 }
 
+// What a film's run needs, fetched when it is started; its words stay on the page.
+export function filmData(site: SiteFile, id: string): FilmData | undefined {
+	const film = site.films?.find((one) => one.id === id);
+	if (!film) return undefined;
+	const { lamps, tracks, things } = film;
+	const shots = film.shots.map(
+		({ id, seconds, eye, look, eye_narrow, look_narrow, hide, wide, stop, sound }) => ({
+			id,
+			seconds,
+			eye,
+			look,
+			eye_narrow,
+			look_narrow,
+			hide,
+			wide,
+			stop,
+			sound
+		})
+	);
+	return { id, lamps, tracks, things, shots };
+}
+
+function filmViews(site: SiteFile, cite: ReturnType<typeof citer>): FilmView[] {
+	return (site.films ?? []).map(({ id, title, button, mark, note, shots }) => ({
+		id,
+		title,
+		button,
+		mark,
+		note,
+		shots: shots.map((shot) => ({
+			id: shot.id,
+			seconds: shot.seconds,
+			text: shot.text,
+			stop: shot.stop,
+			status: shot.status,
+			sources: cite.grouped(shot.citations),
+			still: shot.still ? siteStill(shot.still) : undefined
+		}))
+	}));
+}
+
 export function siteView(site: SiteFile) {
 	const cite = citer(site.sources);
 	const then = site.then_now;
@@ -112,6 +154,7 @@ export function siteView(site: SiteFile) {
 			then && before && after
 				? { ...then, before, after, sources: cite.grouped(then.citations) }
 				: undefined,
+		films: filmViews(site, cite),
 		sources: site.sources
 	};
 }

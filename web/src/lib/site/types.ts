@@ -1,5 +1,6 @@
 // A site as schema/site.schema.json has it: a place that is walked round, not a craft on a day.
 import type { Citation, Finish, Point, ScenePart, Source } from '#lib/model/types.ts';
+import type { FilmFile } from './film.ts';
 
 export interface SitePart extends Pick<ScenePart, 'id' | 'finish' | 'position' | 'axis' | 'at'> {
 	group: string;
@@ -153,5 +154,6 @@ export interface SiteFile extends Omit<SiteData, 'stops'> {
 		citations: Citation[];
 	};
 	species: string[];
+	films?: FilmFile[];
 	sources: (Omit<Source, 'short'> & { short: string })[];
 }

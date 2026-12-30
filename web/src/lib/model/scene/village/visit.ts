@@ -8,6 +8,8 @@ import type { SceneData, ScenePart } from '../../types.ts';
 import { buildCraft } from '../craft.ts';
 import { createMaterials } from '../materials.ts';
 import { animals } from './fauna.ts';
+import type { Director, Stage } from './film/director.ts';
+import type { Kit } from './film/kit.ts';
 import { bubbles, figures } from './life.ts';
 import { corals, ground as groundOf, reefMesh, underwater } from './reef.ts';
 import { shapesOf } from './shapes.ts';
@@ -26,6 +28,10 @@ export interface Visit {
 	move(on: boolean): void;
 	// Turns and draws the eye nearer or further, for keys and buttons.
 	nudge(yaw: number, pitch: number, closer: number): void;
+	// The one opening for a film: it takes the scene over until `direct(null)`, and the stop comes back.
+	direct(make: ((stage: Stage) => Director) | null): Director | null;
+	// Draws again, after a press has changed what the film is at.
+	redraw(): void;
 	destroy(): void;
 }
 
@@ -70,6 +76,29 @@ function ripple(material: THREE.MeshStandardMaterial, time: { value: number }) {
 
 // Rooms held dry by air: they keep their colours, and their lamps make them warm.
 const DRY = ['house-inside', 'cabin-inside'];
+
+// What a film is lent of the drawing library.
+const kit: Kit = {
+	AdditiveBlending: THREE.AdditiveBlending,
+	BoxGeometry: THREE.BoxGeometry,
+	BufferAttribute: THREE.BufferAttribute,
+	BufferGeometry: THREE.BufferGeometry,
+	CircleGeometry: THREE.CircleGeometry,
+	Color: THREE.Color,
+	ConeGeometry: THREE.ConeGeometry,
+	CylinderGeometry: THREE.CylinderGeometry,
+	DoubleSide: THREE.DoubleSide,
+	Group: THREE.Group,
+	Mesh: THREE.Mesh,
+	MeshStandardMaterial: THREE.MeshStandardMaterial,
+	PlaneGeometry: THREE.PlaneGeometry,
+	Points: THREE.Points,
+	Quaternion: THREE.Quaternion,
+	ShaderMaterial: THREE.ShaderMaterial,
+	SphereGeometry: THREE.SphereGeometry,
+	Vector3: THREE.Vector3,
+	mergeGeometries
+};
 
 // Parts gathered into one mesh for each group, lid and finish: few draw calls for a thousand pieces.
 function buildings(
@@ -122,7 +151,7 @@ function buildings(
 			made.set(key, material);
 		}
 		const mesh = new THREE.Mesh(geometry, material);
-		mesh.userData = { group: part.group, layer: part.layer };
+		mesh.userData = { group: part.group, layer: part.layer, finish: part.finish };
 		if (material.transparent) mesh.renderOrder = 3;
 		return mesh;
 	});
@@ -226,15 +255,16 @@ export function createVisit(
 	const moon = new THREE.DirectionalLight('#b8c8e8', 0.12);
 	moon.position.set(19.8, 20.1, 10.2);
 	scene.add(above, moon);
-	for (const { at, colour, intensity, reach } of data.lights) {
+	const points = data.lights.map(({ at, colour, intensity, reach }) => {
 		const light = new THREE.PointLight(colour, intensity, reach, 1.6);
 		light.position.set(...at);
 		scene.add(light);
-	}
+		return light;
+	});
 
 	// A soft glow where a lamp or a lit window shows through the water.
 	const halo = glowTexture();
-	for (const { at, colour, reach, halo: wide } of data.lights) {
+	const glows = data.lights.map(({ at, colour, reach, halo: wide }) => {
 		const glow = new THREE.Sprite(
 			new THREE.SpriteMaterial({
 				map: halo,
@@ -255,7 +285,8 @@ export function createVisit(
 		if (wide) glow.material.color.set('#ff9d3f');
 		glow.renderOrder = 4;
 		scene.add(glow);
-	}
+		return glow;
+	});
 
 	const materials = createMaterials({
 		finishes: data.finishes,
@@ -306,6 +337,8 @@ export function createVisit(
 	let slow = 0;
 	let size = '';
 	let turned = false;
+	let film: Director | null = null;
+	let drawn = 0;
 	let flight: {
 		t: number;
 		eye: THREE.Vector3;
@@ -322,7 +355,8 @@ export function createVisit(
 	// Narrow pictures see wider, so that a house still fits a phone held upright.
 	function lens() {
 		const aspect = camera.aspect;
-		const across = THREE.MathUtils.degToRad((aspect < 1 ? 52 : 70) + (stop.wide ? 22 : 0));
+		const wide = film ? film.wide : stop.wide;
+		const across = THREE.MathUtils.degToRad((aspect < 1 ? 52 : 70) + (wide ? 22 : 0));
 		camera.fov = THREE.MathUtils.clamp(
 			THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(across / 2) / aspect)),
 			34,
@@ -336,6 +370,7 @@ export function createVisit(
 		if (!next) return;
 		stop = next;
 		turned = false;
+		if (film) return;
 		hide(stop.hide ?? []);
 		lens();
 		// A phone held upright is composed for on its own, where the stop says how.
@@ -389,7 +424,9 @@ export function createVisit(
 
 	function labels() {
 		if (!options.onLabels) return;
-		if (turned || flight || !['village', 'arrive'].includes(stop.id)) return options.onLabels([]);
+		if (film || turned || flight || !['village', 'arrive'].includes(stop.id)) {
+			return options.onLabels([]);
+		}
 		camera.updateMatrixWorld();
 		options.onLabels(
 			data.places.flatMap(({ name, at }) => {
@@ -408,6 +445,9 @@ export function createVisit(
 
 	function draw(now: number) {
 		frame = 0;
+		// A film on a phone is drawn thirty times a second, which spares its battery.
+		if (film?.running && small && now - drawn < 30) return invalidate();
+		drawn = now;
 		const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
 		previous = now;
 		sync();
@@ -419,12 +459,19 @@ export function createVisit(
 			if (flight.t === 1) flight = null;
 		}
 		const turning = controls.update();
-		if (!flight) hold();
+		if (film) {
+			const wide = film.wide;
+			film.frame(dt);
+			if (film.wide !== wide) lens();
+			// A reader who has taken hold is kept in the water, as on the walk.
+			if (film.held) hold();
+		} else if (!flight) hold();
 		camera.lookAt(controls.target);
-		if (moving) clock += dt;
+		if (film) clock = film.clock;
+		else if (moving) clock += dt;
 		water.time.value = clock;
 		if (air) air.time.value = clock;
-		if (moving) alive?.move(clock);
+		if (moving || film) alive?.move(clock);
 		if (craftMade) {
 			// It stands inside the hangar: from far off none of it is seen.
 			const away = camera.position.distanceTo(craftMade.group.position);
@@ -436,6 +483,7 @@ export function createVisit(
 		const points = renderer.domElement.height * 0.9;
 		water.scale.value = points;
 		if (air) air.scale.value = points;
+		film?.after();
 		renderer.render(scene, camera);
 		container.dataset.frames = String(++frames);
 		container.dataset.calls = String(renderer.info.render.calls);
@@ -455,7 +503,7 @@ export function createVisit(
 			size = '';
 			slow = 0;
 		}
-		if (moving || flight || turning) return invalidate();
+		if ((film ? film.running : moving) || flight || turning) return invalidate();
 		previous = 0;
 		container.dataset.rest = String(!frame);
 	}
@@ -485,18 +533,26 @@ export function createVisit(
 	controls.addEventListener('start', () => {
 		turned = true;
 		flight = null;
+		film?.take();
+		invalidate();
 	});
+	const hidden = () => {
+		previous = 0;
+		if (document.hidden) film?.away();
+		invalidate();
+	};
 	const lost = (event: Event) => {
 		event.preventDefault();
 		options.onFail();
 	};
 	canvas.addEventListener('webglcontextlost', lost);
-	document.addEventListener('visibilitychange', invalidate);
+	document.addEventListener('visibilitychange', hidden);
 	const sized = new ResizeObserver(invalidate);
 	sized.observe(container);
 	const watched = new IntersectionObserver(([entry]) => {
 		seen = entry.isIntersecting;
 		previous = 0;
+		if (!seen) film?.away();
 		invalidate();
 	});
 	watched.observe(container);
@@ -504,6 +560,7 @@ export function createVisit(
 	go(stop.id, false);
 
 	return {
+		redraw: invalidate,
 		go: (id) => go(id),
 		move(on) {
 			moving = on;
@@ -512,6 +569,7 @@ export function createVisit(
 		nudge(yaw, pitch, closer) {
 			turned = true;
 			flight = null;
+			film?.take();
 			const offset = camera.position.clone().sub(controls.target);
 			const round = new THREE.Spherical().setFromVector3(offset);
 			round.theta += yaw;
@@ -524,13 +582,42 @@ export function createVisit(
 			camera.position.setFromSpherical(round).add(controls.target);
 			invalidate();
 		},
+		direct(make) {
+			film?.dispose();
+			film = null;
+			flight = null;
+			previous = 0;
+			if (make) {
+				film = make({
+					kit,
+					data,
+					scene,
+					camera,
+					target: controls.target,
+					built,
+					people,
+					lamps: points.map((light, i) => ({ light, glow: glows[i] })),
+					water: { fog: water.fog, time: water.time },
+					animals: alive?.group,
+					bubbles: air?.points,
+					wetten,
+					hide,
+					height: () => renderer.domElement.height
+				});
+				if (air) air.points.visible = true;
+				lens();
+				invalidate();
+			} else go(stop.id, false);
+			return film;
+		},
 		destroy() {
 			dead = true;
 			cancelAnimationFrame(frame);
 			sized.disconnect();
 			watched.disconnect();
 			container.removeEventListener('wheel', wheel, { capture: true });
-			document.removeEventListener('visibilitychange', invalidate);
+			document.removeEventListener('visibilitychange', hidden);
+			film?.dispose();
 			canvas.removeEventListener('webglcontextlost', lost);
 			controls.dispose();
 			craftMade?.dispose();

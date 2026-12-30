@@ -898,6 +898,17 @@ class Check:
                 known("a thing", [thing["asset"]], document["assets"])
         if then:
             cited("then and now", then["citations"])
+        for film in document.get("films", []):
+            self.repeated(where, "shot id", [shot["id"] for shot in film["shots"]])
+            self.repeated(where, "a film's thing", [thing["id"] for thing in film["things"]])
+            for shot in film["shots"]:
+                what = f"shot '{shot['id']}' of film '{film['id']}'"
+                cited(what, shot["citations"])
+                known(what, shot.get("hide", []), layers)
+                if "stop" in shot:
+                    known(what, [shot["stop"]], {stop["id"] for stop in stops})
+                if "still" in shot:
+                    self.picture(where, shot["still"], drawings=False)
         for name, finish in finishes.items():
             cited(f"finish '{name}'", finish.get("citations", []))
 
