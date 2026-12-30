@@ -184,6 +184,10 @@ const perched = (building: SiteData['buildings'][number]) =>
 		: building;
 const PARROT = ['parrot', 'parrot-tail'];
 
+// The saucer stands closed here: what its own model keeps inside the hull is never seen.
+const sealedIn = (craft: SceneData) =>
+	craft.parts.filter((one) => one.hidden_inside).map((one) => one.id);
+
 export function createVisit(
 	container: HTMLElement,
 	data: SiteData,
@@ -290,7 +294,7 @@ export function createVisit(
 	const saucerWet = { value: 1 };
 	const craftMade =
 		craft &&
-		heldCraft(craft, data.saucer.leave ?? [], renderer, small, (material) =>
+		heldCraft(craft, [...(data.saucer.leave ?? []), ...sealedIn(craft)], renderer, small, (material) =>
 			underwater(material, data.lights, 0, saucerWet)
 		);
 	if (craftMade) {
@@ -476,7 +480,6 @@ export function createVisit(
 		if (air) air.time.value = clock;
 		if (moving) alive?.move(clock);
 		keyed?.move(clock, camera.position);
-		worn?.update(hidden, camera.position);
 		if (craftMade) {
 			// It stands inside the hangar: from far off none of it is seen.
 			const away = camera.position.distanceTo(craftMade.group.position);
@@ -491,8 +494,15 @@ export function createVisit(
 				show();
 			}
 			craftMade.group.visible = seen && away < 13;
-			craftMade.fine.visible = away < 4.5;
+			// From under the water its small fittings are not made out; in the dry, or with the dome off, they are.
+			craftMade.fine.visible = away < 4.5 && (enclosed || open);
 			saucerWet.value = away < 3.4 ? 0 : 1;
+		}
+		if (worn) {
+			// The saucer is a large share of a frame: while it is seen, only the nearest bodies are drawn.
+			worn.update(hidden, camera.position, craftMade?.group.visible ? 5 : 11);
+			// From inside the hangar's dome nothing that grows outside is seen.
+			worn.group.visible = !within;
 		}
 		approach();
 		water.from(camera.position);

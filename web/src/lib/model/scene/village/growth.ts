@@ -415,8 +415,8 @@ interface Seat {
 
 export interface Growth {
 	group: THREE.Group;
-	/** Draws the small bodies only for who stands near, and not on a roof that is taken off. */
-	update(hidden: string[], eye: V): void;
+	/** Draws the small bodies only for who stands within `near` metres, and not on a roof that is taken off. */
+	update(hidden: string[], eye: V, near?: number): void;
 }
 
 export function growth(
@@ -580,9 +580,9 @@ export function growth(
 
 	return {
 		group,
-		update(hidden, eye) {
+		update(hidden, eye, near = 11) {
 			for (const { at, layer, mesh } of places) {
-				mesh.visible = (!layer || !hidden.includes(layer)) && eye.distanceTo(at) < 11;
+				mesh.visible = (!layer || !hidden.includes(layer)) && eye.distanceTo(at) < near;
 			}
 		}
 	};
