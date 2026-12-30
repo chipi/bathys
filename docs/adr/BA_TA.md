@@ -1475,11 +1475,14 @@ come from a route, never from the file; which route is open.
 #### Craft models
 
 A model's `scene` is `{figure | stops, reviewed, still, missions, note, water, floor, silt, snow, view, moments?, window?,
-cabin?, hatch?, lamps?, coral?}` (`lamps` light that is not the craft's, `coral` stalks on the floor whose rings of
+cabin?, hatch?, lamps?, coral?, bottom?}` (`lamps` light that is not the craft's, `coral` stalks on the floor whose rings of
 light run where a moment says `rings`): `figure` an interactive figure of a section; or `stops`, the scene's own day, each
 `{id, title, text, feet, lamps, citations, minute?, clock?, bar?, signs?, quote?}` with `citations` the model's sources
 and times given for every stop or for none (with none the dive shows no clock and is not played); `water` `[feet, colour, daylight]` from the surface down,
-`moments` by stop id. The content check asks that the figure, the still, each mission, each part and each stop named
+`moments` by stop id. `bottom` is a drawn sea floor in place of the flat one: the depth of the landing point, the
+floor's cliff and rises, the chimneys, the things laid on it, the animals by place and number, the camera and the words
+of each stop on it, and the one line that says what is ours. It names stops of the day, has one chimney that breaks
+and cites the model's sources. The content check asks that the figure, the still, each mission, each part and each stop named
 exist and that the water is listed downward; a release asks for the scene's own review.
 
 A craft model is `model/{id}.json`, with `{id}` the id of the asset it shows, and the asset names it:
@@ -2167,6 +2170,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.90 · 2026-12-30 · §contracts/curated-files: a scene may draw the bottom of its dive (`bottom`).
 - v0.89 · 2026-12-30 · The commands `sea-ice`, `reef-heat`, `sea-slices`, `sea-this-month`, `sea-under` and
   `slow-records`, the pages `/pulse/ice`, `/pulse/reefs` and `/pulse/slow-changes`, route 28 for their products and
   route 30. The sea year by year: its sentences name whole years from the bundle. §contracts/open-points: the
