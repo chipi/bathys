@@ -118,7 +118,8 @@ layers.
   "Under the surface", so that one month has one number.
 - `slow-records` (`slow_records.py`) publishes `sea-heat`, `sea-level` and `sea-acidity`, each with its own evidence,
   so that each is shown only where its provider's terms allow. A year of sea level counts once it holds its January
-  and its December.
+  and its December. The finer records, heat by quarter and every measurement of the sea level, are a layer of their
+  bundle named `detail`, holding JSON, fetched only when a reader opens the chart.
 
 ### The contract every product keeps
 

@@ -164,6 +164,15 @@ litre, many fish cannot live ([Vaquer-Sunyer and Duarte 2008](https://pmc.ncbi.n
 higher seas push storm surges inland ([NOAA](https://oceanservice.noaa.gov/facts/sealevel.html)); more acid water
 makes shells harder to build ([NOAA](https://oceanservice.noaa.gov/facts/acidification.html)).
 
+The heat of the sea is said beside all the energy supplied to people in 2025, a little over 0.6 × 10²¹ J by the
+Energy Institute's Statistical Review of World Energy 2026, taken as 0.6 and said to one figure. The loss of oxygen
+drawn from 1960 to 2010, with a margin of about 1 to 3 per cent, is Schmidtko, Stramma and Visbeck (2017, the
+abstract read at Europe PMC, <https://europepmc.org/article/MED/28202958>). The two marks on the sea level rest on NASA's accounts of
+[2023](https://www.nasa.gov/missions/jason-cs-sentinel-6/sentinel-6/nasa-analysis-sees-spike-in-2023-global-sea-level-due-to-el-nino/)
+and of [2025](https://science.nasa.gov/photojournal/nasa-analysis-shows-la-nina-limited-sea-level-rise-in-2025/). That
+91 per cent of the extra heating went into the sea from 1971 to 2018 is the IPCC's Sixth Assessment, Working Group I,
+chapter 7 (by the science article on the ocean’s heat).
+
 ### The Argo credit
 
 The credit is the programme's own sentence, followed by the DOI, as its page

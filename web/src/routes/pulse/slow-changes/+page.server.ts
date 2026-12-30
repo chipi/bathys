@@ -1,4 +1,5 @@
 import { listEntries } from '#lib/server/catalogue.ts';
+import { scienceArticle } from '#lib/server/editorial.ts';
 import { catalogueCards } from '../../atlas/views.server.ts';
 import type { PageServerLoad } from './$types';
 
@@ -15,5 +16,16 @@ export const load: PageServerLoad = () => {
 		if (!card || !position) return [];
 		return { id, name: card.name, lon: position.lon, lat: position.lat, href: card.href };
 	});
-	return { places };
+	// A science article is linked only where this build has it written.
+	const article = (section: string, id: string) => {
+		const found = scienceArticle(id);
+		return found && found.state !== 'planned' ? `/science/${section}/${id}` : undefined;
+	};
+	const articles = {
+		heat: article('temperature', 'ocean-heat'),
+		sea: article('temperature', 'sea-level-rise'),
+		acid: article('chemistry', 'carbon-and-acidity'),
+		oxygen: article('chemistry', 'oxygen-in-the-sea')
+	};
+	return { places, articles };
 };

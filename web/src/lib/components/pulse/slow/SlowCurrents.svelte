@@ -1,99 +1,309 @@
-<!-- Four slow currents on one axis of years, and the heat of each year as a stripe. A filled
+<!-- Four slow currents on one axis of years, read together at one moment, over the stretch a
+reader chooses, each openable to its finest data; then the heat of each year as a stripe. A filled
 area stands on zero: the first year's heat, and the first year's level. -->
 <script lang="ts">
 	import { slow as words } from '#lib/strings/pulse-slow.ts';
+	import LineChart from '../chart/LineChart.svelte';
+	import {
+		dateSaid,
+		figuresOf,
+		fit,
+		nearest,
+		RANGES,
+		ticks,
+		windowOf,
+		within,
+		type Point,
+		type RangeName
+	} from '../chart/series.ts';
 	import { colourOf } from './paint.ts';
-	import { acidOf, heatOf, riseOf, type AcidData, type HeatData, type SeaData } from './records.ts';
+	import {
+		acidOf,
+		energyYears,
+		heatOf,
+		OXYGEN,
+		riseOf,
+		SEA_MARKS,
+		type AcidData,
+		type HeatData,
+		type HeatDetail,
+		type SeaData,
+		type SeaDetail
+	} from './records.ts';
 
-	let { heat, sea, acid }: { heat: HeatData | null; sea: SeaData | null; acid: AcidData | null } =
-		$props();
+	type Key = 'heat' | 'sea' | 'acid' | 'oxygen';
+
+	let {
+		heat,
+		sea,
+		acid,
+		articles = {},
+		details = {},
+		onopen = () => {}
+	}: {
+		heat: HeatData | null;
+		sea: SeaData | null;
+		acid: AcidData | null;
+		// The science article of each, where the site has one.
+		articles?: Partial<Record<Key, string>>;
+		// The finer records, once a chart has been opened; false where one could not be read.
+		details?: { heat?: HeatDetail | false; sea?: SeaDetail | false };
+		onopen?: (key: 'heat' | 'sea') => void;
+	} = $props();
 
 	const c = words.currents;
-	let wide = $state(0);
-	const W = $derived(Math.max(320, wide || 1440));
-	const narrow = $derived(W < 700);
-	// The page's own edge is outside the picture, so that one left edge runs down the page.
-	const edge = 0;
-	const ROW = 168;
+	let range = $state<RangeName>('all');
+	let open = $state<Key | null>(null);
+	// The moment being read in all four, or null for the newest values.
+	let at = $state<number | null>(null);
 
-	const FIRST = 1955;
-	const end = $derived(
-		Math.max(
-			2025,
-			heat?.['upper-700'].at(-1)?.[0] ?? 0,
-			sea?.years.at(-1)?.[0] ?? 0,
-			Math.floor(acid?.line[1][0] ?? 0)
-		) + 1
+	const signed = (v: number, digits: number) =>
+		`${v < 0 && v.toFixed(digits) !== (0).toFixed(digits) ? '−' : '+'}${Math.abs(v).toFixed(digits)}`;
+
+	// Each record in its own unit: heat in 10^21 J above the first year, the level in cm above the
+	// first year, pH, and oxygen in per cent.
+	const records = $derived.by(() => {
+		const out: {
+			key: Key;
+			points: Point[];
+			fine: Point[] | null;
+			kind: 'year' | 'quarter' | 'day' | 'month';
+			reach: number;
+		}[] = [];
+		if (heat) {
+			const zero = heat['upper-700'][0][1];
+			const rows = (list: [number, number][], middle: number): Point[] =>
+				list.map(([t, v]) => [t + middle, (v - zero) * 10]);
+			const opened = open === 'heat' && details.heat;
+			out.push({
+				key: 'heat',
+				points: rows(heat['upper-700'], 0.5),
+				fine: opened ? rows(opened.quarters, 0) : null,
+				kind: opened ? 'quarter' : 'year',
+				reach: opened ? 0.2 : 0.6
+			});
+		}
+		if (sea) {
+			const zero = sea.years[0][1];
+			const rows = (list: [number, number][], middle: number): Point[] =>
+				list.map(([t, v]) => [t + middle, (v - zero) / 10]);
+			const opened = open === 'sea' && details.sea;
+			out.push({
+				key: 'sea',
+				points: rows(sea.years, 0.5),
+				fine: opened ? rows(opened.points, 0) : null,
+				kind: opened ? 'day' : 'year',
+				reach: opened ? 0.1 : 0.6
+			});
+		}
+		if (acid) {
+			out.push({ key: 'acid', points: acid.voyages, fine: null, kind: 'month', reach: 0.5 });
+		}
+		out.push({ key: 'oxygen', points: OXYGEN, fine: null, kind: 'year', reach: 0.6 });
+		return out;
+	});
+
+	const newest = $derived(
+		Math.max(2025, ...records.flatMap((r) => (r.fine ?? r.points).slice(-1).map((p) => p[0])))
 	);
-	const x = $derived((t: number) => edge + ((t - FIRST) / (end - FIRST)) * (W - 2 * edge));
+	const span = $derived(windowOf(range, 1955, Math.ceil(newest)));
+	const years = $derived.by(() => {
+		const every = span[1] - span[0] > 40 ? 10 : span[1] - span[0] > 15 ? 5 : 2;
+		const out = [];
+		for (let t = Math.ceil(span[0] / every) * every; t < span[1]; t += every) out.push(t);
+		return out;
+	});
 
-	const smooth = (p: number[][]) =>
-		p.reduce((s, [a, b], i) => {
-			if (!i) return `M${a.toFixed(1)} ${b.toFixed(1)}`;
-			const [u, v] = p[i - 1];
-			const m = ((u + a) / 2).toFixed(1);
-			return `${s}C${m} ${v.toFixed(1)} ${m} ${b.toFixed(1)} ${a.toFixed(1)} ${b.toFixed(1)}`;
-		}, '');
+	const unit = (key: Key, v: number) =>
+		key === 'heat'
+			? c.joules(signed(v, 0))
+			: key === 'sea'
+				? c.rise(signed(v, 1))
+				: key === 'acid'
+					? `pH ${v.toFixed(2)}`
+					: `${signed(v, 0)}%`;
+	const change = (key: Key, v: number) =>
+		key === 'heat'
+			? c.energy(energyYears(v), v >= 0)
+			: key === 'sea'
+				? c.rise(signed(v, 1))
+				: key === 'acid'
+					? `pH ${signed(v, 2)}`
+					: `${signed(v, 0)}%`;
 
-	/** A filled series against its first value, which is the row's zero. */
-	function filled(rows: [number, number][], scale: number) {
-		const zero = 150;
-		const points = rows.map(([t, v]) => [x(t + 0.5), zero - (v - rows[0][1]) * scale]);
-		const line = smooth(points);
+	function rowOf(record: (typeof records)[number]) {
+		const { key, kind, reach } = record;
+		const held = record.fine ?? record.points;
+		const shown = key === 'oxygen' ? held : within(held, span);
+		const big = open === key;
+		const values = shown.map((p) => p[1]);
+		let low = Math.min(...values);
+		let high = Math.max(...values);
+		const zero = key === 'heat' || key === 'sea' ? 0 : null;
+		if (zero !== null) [low, high] = [Math.min(low, 0), Math.max(high, 0)];
+		if (key === 'oxygen') [low, high] = [-3, 0.5];
+		if (!values.length) [low, high] = [0, 1];
+		const marked = ticks(low, high, big ? 5 : 2)
+			.filter(() => key !== 'oxygen')
+			.map((t) => ({
+				value: t.value,
+				text:
+					key === 'sea'
+						? c.rise(t.value.toFixed(t.digits))
+						: key === 'heat'
+							? t.value.toLocaleString('en-US')
+							: t.value.toFixed(Math.max(2, t.digits))
+			}));
+
+		// The moment read, and what the series holds there.
+		let read: Point | null = null;
+		let value = '';
+		let under = '';
+		if (at !== null) {
+			if (key === 'oxygen') {
+				read = nearest(OXYGEN, at, reach);
+				value = read ? (read[0] === 1960 ? c.oxygenStart : c.oxygenEnd) : c.between;
+				under = dateSaid(at, 'year');
+			} else {
+				read = nearest(shown, at, reach);
+				const from = shown[0];
+				value = read ? unit(key, read[1]) : at < (held[0]?.[0] ?? 0) ? c.none : c.later;
+				under = read ? dateSaid(read[0], kind) : dateSaid(at, 'year');
+				if (read && from) {
+					const gained = read[1] - from[1];
+					const since = dateSaid(from[0], kind);
+					// Heat is said by what a person can grasp, the joules second.
+					if (key === 'heat') {
+						value = c.since(c.energy(energyYears(gained), gained >= 0), since);
+						under += `. ${unit(key, gained)}`;
+					} else under += `. ${c.since(change(key, gained), since)}`;
+				}
+			}
+		}
 		return {
+			...record,
+			shown,
+			big,
+			domain: [low, high] as [number, number],
 			zero,
-			line,
-			area: `${line}L${points.at(-1)![0].toFixed(1)} ${zero}L${points[0][0].toFixed(1)} ${zero}Z`,
-			end: points.at(-1)!,
-			start: points[0][0]
+			marked,
+			read,
+			value,
+			under
 		};
 	}
+	const rows = $derived(records.map(rowOf));
 
-	const heatRow = $derived.by(() => {
-		if (!heat) return null;
-		const rows = heat['upper-700'];
-		const span = Math.max(...rows.map((r) => r[1] - rows[0][1]), 1);
-		return { ...heatOf(rows), ...filled(rows, 86 / span) };
-	});
-	const seaRow = $derived.by(() => {
-		if (!sea) return null;
-		const span = Math.max(...sea.years.map((r) => r[1] - sea.years[0][1]), 1);
-		return { ...riseOf(sea), ...filled(sea.years, 86 / span) };
-	});
-	const acidRow = $derived.by(() => {
-		if (!acid) return null;
-		const values = acid.voyages.map((v) => v[1]);
-		const [low, high] = [Math.min(...values), Math.max(...values)];
-		const y = (v: number) => 74 + ((high - v) / (high - low)) * 80;
-		return {
-			...acidOf(acid),
-			dots: acid.voyages.map(([t, v]) => [x(t), y(v)]),
-			line: acid.line.map(([t, v]) => [x(t), y(v)])
+	// What each row says while no moment is read.
+	const resting = $derived.by(() => {
+		const out: Record<Key, [string, string]> = {
+			heat: ['', ''],
+			sea: ['', ''],
+			acid: ['', ''],
+			oxygen: [c.oxygenLess, c.noLine]
 		};
+		if (heat) {
+			const h = heatOf(heat['upper-700']);
+			out.heat =
+				h.most === h.last
+					? [c.most(h.last), c.ofAll(h.count, energyYears(h.more), h.first, h.more.toString())]
+					: [c.mostWas(h.most), c.energy(energyYears(h.more), h.more >= 0)];
+		}
+		if (sea) {
+			const r = riseOf(sea);
+			out.sea = [c.rise(signed(r.cm, 1)), c.span(r.first, r.last)];
+		}
+		if (acid) {
+			const a = acidOf(acid);
+			out.acid = [c.ph(a.first, a.last), c.voyages(a.voyages)];
+		}
+		return out;
 	});
+	const about = (key: Key): string =>
+		key === 'heat'
+			? c.heatIn(heat!['upper-700'][0][0])
+			: key === 'sea'
+				? c.seaSince(sea!.years[0][0])
+				: key === 'acid'
+					? c.acidSince(Math.floor(acid!.voyages[0][0]))
+					: c.oxygenSince;
 
-	const rows = $derived(
-		[heatRow && 'heat', seaRow && 'sea', acidRow && 'acid', 'oxygen'].filter(Boolean) as string[]
-	);
-	const tall = $derived(rows.length * ROW + 34);
-	const at = $derived((key: string) => rows.indexOf(key) * ROW);
-	const years = $derived(
-		Array.from({ length: 8 }, (_, i) => 1960 + i * 10).filter(
-			(t) => t < end && (!narrow || t % 20 === 0)
-		)
-	);
+	const guideOf = (shown: Point[]): [Point, Point] | null => {
+		if (shown.length < 2) return null;
+		const line = fit(shown);
+		const [a, b] = [shown[0][0], shown.at(-1)![0]];
+		return [
+			[a, line.at(a)],
+			[b, line.at(b)]
+		];
+	};
 
-	// The drawing in words, with its numbers.
-	const spoken = $derived(
-		[
-			heatRow && `${c.heat}: ${c.ofAll(heatRow.count, heatRow.more.toString(), heatRow.first)}.`,
-			seaRow &&
-				`${c.sea}: ${c.rise(`+${seaRow.cm.toFixed(1)}`)}, ${c.span(seaRow.first, seaRow.last)}.`,
-			acidRow &&
-				`${c.acid}: pH ${c.ph(acidRow.first, acidRow.last)}, ${c.voyages(acidRow.voyages)}.`,
-			`${c.oxygen}: ${c.oxygenLess}, ${c.noLine}.`
-		].filter(Boolean) as string[]
-	);
+	// The few figures of an opened chart, for the years chosen.
+	function figures(row: (typeof rows)[number]): [string, string][] {
+		const found = figuresOf(row.shown);
+		if (!found || row.key === 'oxygen') return [];
+		const { key, kind } = row;
+		const f = c.figures;
+		const value = (v: number) => unit(key, v);
+		const dated = (p: Point) => f.dated(value(p[1]), dateSaid(p[0], kind));
+		// The voyages swing with the seasons: their change is that of the fitted line.
+		const total =
+			key === 'acid'
+				? (found.decade / 10) * (found.last[0] - found.first[0])
+				: found.last[1] - found.first[1];
+		const more = (v: number) =>
+			key === 'heat'
+				? `${c.energy(energyYears(v), v >= 0)} (${c.joules(signed(v, 0))})`
+				: change(key, v);
+		const out: [string, string][] = [
+			[f.start, dated(found.first)],
+			[f.now, dated(found.last)],
+			[f.change, more(total)],
+			[f.pace, key === 'acid' ? `pH ${signed(found.decade, 3)}` : unit(key, found.decade)]
+		];
+		if (found.fastest && key !== 'acid') {
+			const t = found.fastest;
+			out.push([f.fastest, f.span(dateSaid(t.from, kind), dateSaid(t.to, kind), more(t.change))]);
+		}
+		out.push([f.high, dated(found.high)], [f.low, dated(found.low)]);
+		return out;
+	}
+
+	function toggle(key: Key) {
+		open = open === key ? null : key;
+		at = null;
+		if (open === 'heat' || open === 'sea') onopen(open);
+	}
+	function choose(name: RangeName) {
+		range = name;
+		at = null;
+	}
+
+	// The years of each table, one value a year.
+	const tables = $derived.by(() => {
+		const yearly = (points: Point[]) => {
+			const by: Record<number, number[]> = {};
+			for (const [t, v] of points) (by[Math.floor(t)] ??= []).push(v);
+			return Object.entries(by).map(([year, list]) => [
+				year,
+				list.reduce((a, b) => a + b, 0) / list.length
+			]) as [string, number][];
+		};
+		return records
+			.filter((r) => r.key !== 'oxygen')
+			.map((r) => ({
+				key: r.key,
+				name: c[r.key as 'heat' | 'sea' | 'acid'],
+				unit:
+					r.key === 'heat'
+						? c.heatValue(heat!['upper-700'][0][0])
+						: r.key === 'sea'
+							? c.seaValue(sea!.years[0][0])
+							: c.acidValue,
+				digits: r.key === 'heat' ? 0 : r.key === 'sea' ? 1 : 3,
+				rows: yearly(within(r.points, span))
+			}));
+	});
 
 	const STRIPES = {
 		stops: [0, 0.25, 0.5, 0.75, 1],
@@ -111,128 +321,142 @@ area stands on zero: the first year's heat, and the first year's level. -->
 		const [low, high] = [Math.min(...values), Math.max(...values)];
 		return heat['upper-700'].map(([year, v]) => ({
 			year,
-			more: Math.round((v - values[0]) * 10),
 			colour: `rgb(${colourOf(STRIPES, (v - low) / (high - low || 1))
 				.map(Math.round)
 				.join(' ')})`
 		}));
 	});
+
+	const COLOURS: Record<Key, string> = {
+		heat: '#ffc98a',
+		sea: '#a9e4ff',
+		acid: '#eafff4',
+		oxygen: '#c7bdf5'
+	};
 </script>
 
 <section class="currents" aria-labelledby="ps-currents">
 	<div class="head">
 		<h2 id="ps-currents">{c.title}</h2>
 		<p>{c.lead}</p>
-	</div>
-	<div class="picture">
-		<div bind:clientWidth={wide}>
-			<svg viewBox="0 0 {W} {tall}" height={tall} role="img" aria-label={c.alt(spoken)}>
-				<defs>
-					<linearGradient id="ps-heat" x2="1">
-						<stop stop-color="#3f8fc4" stop-opacity=".25" /><stop
-							offset="1"
-							stop-color="#ffb964"
-							stop-opacity=".62"
-						/>
-					</linearGradient>
-					<linearGradient id="ps-sea" x2="1">
-						<stop stop-color="#2f7fb8" stop-opacity=".25" /><stop
-							offset="1"
-							stop-color="#8fe3ff"
-							stop-opacity=".62"
-						/>
-					</linearGradient>
-				</defs>
-				{#each years as year (year)}
-					<path class="year" d="M{x(year)} 20V{tall - 26}" />
-					<text class="small" x={x(year)} y={tall - 6} text-anchor="middle">{year}</text>
-				{/each}
-				{#snippet title(name: string, sub: string, value: string, under: string)}
-					<text class="name" x={edge} y="34">{name}</text>
-					<text class="value" x={W - edge} y="34" text-anchor="end">{value}</text>
-					{#if !narrow}
-						<text class="small" x={edge} y="55">{sub}</text>
-						<text class="small" x={W - edge} y="55" text-anchor="end">{under}</text>
-					{/if}
-				{/snippet}
-				{#if heatRow}
-					<g transform="translate(0 {at('heat')})">
-						{@render title(
-							c.heat,
-							c.heatIn(heatRow.first),
-							heatRow.most === heatRow.last ? c.most(heatRow.last) : c.mostWas(heatRow.most),
-							heatRow.most === heatRow.last
-								? c.ofAll(heatRow.count, heatRow.more.toString(), heatRow.first)
-								: c.last(heatRow.more.toString(), heatRow.last, heatRow.first)
-						)}
-						<path d={heatRow.area} fill="url(#ps-heat)" />
-						<path class="zero" d="M{heatRow.start} {heatRow.zero}H{heatRow.end[0]}" />
-						<path class="line" d={heatRow.line} stroke="#ffd9a6" />
-						<circle cx={heatRow.end[0]} cy={heatRow.end[1]} r="4" />
-					</g>
-				{/if}
-				{#if seaRow}
-					<g transform="translate(0 {at('sea')})">
-						{@render title(
-							c.sea,
-							c.seaSince(seaRow.first),
-							c.rise(`+${seaRow.cm.toFixed(1)}`),
-							c.span(seaRow.first, seaRow.last)
-						)}
-						<path d={seaRow.area} fill="url(#ps-sea)" />
-						<path class="zero" d="M{seaRow.start} {seaRow.zero}H{seaRow.end[0]}" />
-						<path class="line" d={seaRow.line} stroke="#c9f1ff" />
-						<circle cx={seaRow.end[0]} cy={seaRow.end[1]} r="4" />
-					</g>
-				{/if}
-				{#if acidRow}
-					<g transform="translate(0 {at('acid')})">
-						{@render title(
-							c.acid,
-							c.acidSince(acidRow.since),
-							c.ph(acidRow.first, acidRow.last),
-							c.voyages(acidRow.voyages)
-						)}
-						{#each acidRow.dots as [cx, cy], i (i)}<circle
-								class="voyage"
-								{cx}
-								{cy}
-								r="2.1"
-							/>{/each}
-						<path class="line" d="M{acidRow.line[0]}L{acidRow.line[1]}" stroke="#eafff4" />
-						<circle cx={acidRow.line[1][0]} cy={acidRow.line[1][1]} r="4" />
-					</g>
-				{/if}
-				<g transform="translate(0 {at('oxygen')})">
-					{@render title(c.oxygen, c.oxygenSince, c.oxygenLess, c.noLine)}
-					<path class="dotted" d="M{x(1957)} 92C{x(1985)} 96 {x(1995)} 126 {x(2017)} 132" />
-					<circle cx={x(1957)} cy="92" r="4" />
-					<circle cx={x(2017)} cy="132" r="4" />
-					{#if !narrow}<text class="small" x={x(1986)} y="154" text-anchor="middle">{c.ends}</text
-						>{/if}
-				</g>
-			</svg>
+		<p class="hint">{c.hint}</p>
+		<div class="times" role="group" aria-label={c.times}>
+			{#each RANGES as name (name)}
+				<button type="button" aria-pressed={range === name} onclick={() => choose(name)}
+					>{c.ranges[name]}</button
+				>
+			{/each}
 		</div>
 	</div>
 
-	<!-- On a narrow screen the lines of words stand under the picture. -->
-	<ul class="told">
-		{#if heatRow}<li>
-				<b>{c.heat}</b>
-				{c.heatIn(heatRow.first)}; {heatRow.most === heatRow.last
-					? c.ofAll(heatRow.count, heatRow.more.toString(), heatRow.first)
-					: c.last(heatRow.more.toString(), heatRow.last, heatRow.first)}.
-			</li>{/if}
-		{#if seaRow}<li>
-				<b>{c.sea}</b>
-				{c.seaSince(seaRow.first)}; {c.span(seaRow.first, seaRow.last)}.
-			</li>{/if}
-		{#if acidRow}<li>
-				<b>{c.acid}</b>
-				{c.acidSince(acidRow.since)}; {c.voyages(acidRow.voyages)}.
-			</li>{/if}
-		<li><b>{c.oxygen}</b> {c.oxygenSince}: {c.noLine}; {c.ends}.</li>
-	</ul>
+	{#each rows as row (row.key)}
+		<article class={['row', { folded: open && !row.big }]}>
+			<header>
+				<div>
+					<h3>{c[row.key]}</h3>
+					<p>{about(row.key)}</p>
+				</div>
+				<div class="value">
+					<p class="big">{at === null ? resting[row.key][0] : row.value}</p>
+					<p>{at === null ? resting[row.key][1] : row.under}</p>
+				</div>
+				<button
+					type="button"
+					class="open"
+					aria-expanded={row.big}
+					aria-label={(row.big ? c.closeName : c.openName)(c[row.key])}
+					onclick={() => toggle(row.key)}>{row.big ? c.close : c.open}</button
+				>
+			</header>
+			{#if !open || row.big}
+				{#if row.key === 'oxygen' && !within(OXYGEN, span).length}
+					<p class="empty">{c.noneHere}</p>
+				{:else}
+					<LineChart
+						points={row.shown}
+						{span}
+						domain={row.domain}
+						height={row.big ? 320 : 104}
+						label={c.label(c[row.key])}
+						valuetext={at === null ? resting[row.key].join('. ') : `${row.value}. ${row.under}`}
+						{at}
+						read={row.read}
+						zero={row.zero}
+						look={row.key === 'acid' ? 'dots' : row.key === 'oxygen' ? 'ends' : 'line'}
+						colour={COLOURS[row.key]}
+						guide={row.key === 'acid' ? guideOf(row.shown) : null}
+						ticks={row.marked}
+						{years}
+						marks={row.big && row.key === 'sea' ? SEA_MARKS : []}
+						onread={(t) => (at = t)}
+					/>
+				{/if}
+				<p class="years" aria-hidden="true">
+					{#each years as year (year)}
+						<span style:inset-inline-start="{((year - span[0]) / (span[1] - span[0])) * 100}%"
+							>{year}</span
+						>
+					{/each}
+				</p>
+				{#if row.key === 'oxygen'}<p class="ends">{c.ends}</p>{/if}
+			{/if}
+			{#if row.big}
+				<div class="closer">
+					{#if (row.key === 'heat' || row.key === 'sea') && !row.fine}
+						<p role="status">{details[row.key] === false ? c.detail.failed : c.detail.loading}</p>
+					{:else}
+						<p>{c.detail[row.key]}</p>
+					{/if}
+					{#if figures(row).length}
+						<h4>{c.figures.title(c[row.key])}</h4>
+						<dl>
+							{#each figures(row) as [name, value] (name)}
+								<div>
+									<dt>{name}</dt>
+									<dd>{value}</dd>
+								</div>
+							{/each}
+						</dl>
+						<p class="note">{row.key === 'acid' ? c.figures.fitted : c.figures.single}</p>
+					{/if}
+					{#if row.key === 'sea'}
+						<h4>{c.marks.title}</h4>
+						<ol>
+							{#each SEA_MARKS as mark (mark.name)}
+								<li>
+									{c.marks[mark.name as '2023' | '2025']}
+									<a href={mark.url} rel="external">{c.marks.source}</a>
+								</li>
+							{/each}
+						</ol>
+					{/if}
+					<p>{c.more[row.key]}</p>
+					{#if articles[row.key]}
+						<p><a href={articles[row.key]}>{c.article[row.key]}</a></p>
+					{/if}
+				</div>
+			{/if}
+		</article>
+	{/each}
+
+	<p class="vh" aria-live="polite">
+		{at === null ? '' : rows.map((r) => `${c[r.key]}: ${r.value}, ${r.under}`).join('. ')}
+	</p>
+	<div class="vh">
+		{#each tables as table (table.key)}
+			<table>
+				<caption>{table.name}</caption>
+				<thead>
+					<tr><th scope="col">{c.year}</th><th scope="col">{table.unit}</th></tr>
+				</thead>
+				<tbody>
+					{#each table.rows as [year, value] (year)}
+						<tr><th scope="row">{year}</th><td>{value.toFixed(table.digits)}</td></tr>
+					{/each}
+				</tbody>
+			</table>
+		{/each}
+	</div>
 
 	{#if stripes.length}
 		<div class="stripes" aria-hidden="true">
@@ -241,15 +465,6 @@ area stands on zero: the first year's heat, and the first year's level. -->
 		<p class="under">
 			<span>{stripes[0].year}</span><span>{c.stripes}</span><span>{stripes.at(-1)!.year}</span>
 		</p>
-		<div class="vh">
-			<table>
-				<caption>{c.stripes}</caption>
-				<thead><tr><th>{c.year}</th><th>{c.heatValue(stripes[0].year)}</th></tr></thead>
-				<tbody>
-					{#each stripes as s (s.year)}<tr><td>{s.year}</td><td>{s.more}</td></tr>{/each}
-				</tbody>
-			</table>
-		</div>
 	{/if}
 </section>
 
@@ -258,71 +473,148 @@ area stands on zero: the first year's heat, and the first year's level. -->
 		padding-block: 48px 0;
 		color: #fff;
 	}
-	.head {
-		padding: 0 var(--pf-edge) 18px;
+	.head,
+	.row {
+		padding-inline: var(--pf-edge);
 	}
 	h2 {
 		margin: 0 0 8px;
 		font-size: 2rem;
 		font-weight: 300;
 	}
+	p {
+		margin: 0;
+	}
 	.head p {
 		max-inline-size: 74ch;
-		margin: 0;
 		color: #cfe3ee;
 	}
-	.picture {
-		padding-inline: var(--pf-edge);
+	.head .hint {
+		margin-block-start: 8px;
+		font-size: 0.86rem;
 	}
-	svg {
-		overflow: visible;
-		display: block;
-		inline-size: 100%;
+	.times {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 24px;
+		margin-block: 8px 12px;
 	}
-	/* Words stand clear of the lines of the years. */
-	text {
-		fill: #fff;
-		paint-order: stroke;
-		stroke: #083760;
-		stroke-width: 4px;
+	button {
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		padding: 0;
+		border: 0;
+		border-block-end: 2px solid transparent;
+		border-radius: 0;
+		background: none;
+		color: #c4dbe8;
+		font: inherit;
+		cursor: pointer;
 	}
-	.name {
-		font-size: 19px;
+	button:hover {
+		color: var(--accent);
+	}
+	button[aria-pressed='true'] {
+		color: #fff;
+		border-block-end-color: var(--accent);
+	}
+	button:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	.row {
+		padding-block: 6px;
+	}
+	.row.folded {
+		border-block-start: 1px solid rgb(200 235 250 / 0.14);
+	}
+	header {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+		gap: 4px 24px;
+		align-items: start;
+		margin-block-end: 6px;
+	}
+	h3 {
+		margin: 0;
+		font-size: 1.2rem;
 		font-weight: 300;
+	}
+	header p {
+		color: #dcecf5;
+		font-size: 0.75rem;
 	}
 	.value {
-		font-size: 20px;
+		text-align: end;
+	}
+	.value .big {
+		color: #fff;
+		font-size: 1.25rem;
 		font-weight: 300;
 	}
-	.small {
-		fill: #dcecf5;
-		font-size: 11.5px;
+	.open {
+		font-size: 0.86rem;
+		text-decoration: underline;
+		text-underline-offset: 4px;
 	}
-	.year {
-		stroke: rgb(230 247 255 / 0.08);
+	.years {
+		position: relative;
+		block-size: 1.5em;
+		color: #dcecf5;
+		font-size: 0.72rem;
 	}
-	.zero {
-		stroke: rgb(230 247 255 / 0.4);
+	.years span {
+		position: absolute;
+		translate: -50% 0;
 	}
-	.line {
-		fill: none;
-		stroke-width: 2;
+	.ends,
+	.empty {
+		color: #dcecf5;
+		font-size: 0.75rem;
+		text-align: center;
 	}
-	.dotted {
-		fill: none;
-		stroke: #c7bdf5;
-		stroke-width: 1.6;
-		stroke-dasharray: 3 7;
+	.closer {
+		display: grid;
+		gap: 12px;
+		max-inline-size: 74ch;
+		padding-block: 12px 16px;
+		color: #cfe3ee;
+		font-size: 0.9rem;
 	}
-	circle {
-		fill: #fff;
+	h4 {
+		margin: 8px 0 0;
+		color: #fff;
+		font-size: 1rem;
+		font-weight: 500;
 	}
-	.voyage {
-		fill: #b9f0d6;
-		fill-opacity: 0.62;
+	dl {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 22ch), 1fr));
+		gap: 10px 24px;
+		margin: 0;
 	}
-	.told {
-		display: none;
+	dt {
+		font-size: 0.78rem;
+	}
+	dd {
+		margin: 0;
+		color: #fff;
+	}
+	ol {
+		margin: 0;
+		padding-inline-start: 1.4em;
+	}
+	.closer a {
+		display: inline-block;
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		line-height: 44px;
+		color: #fff;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.note {
+		font-size: 0.78rem;
 	}
 	.stripes {
 		display: flex;
@@ -343,18 +635,17 @@ area stands on zero: the first year's heat, and the first year's level. -->
 		text-align: center;
 	}
 	@media (max-width: 699px) {
-		.told {
-			display: grid;
-			gap: 8px;
-			margin: 0;
-			padding: 12px var(--pf-edge) 0;
-			list-style: none;
-			color: #cfe3ee;
-			font-size: 0.86rem;
+		header {
+			grid-template-columns: minmax(0, 1fr) auto;
 		}
-		.told b {
-			color: #fff;
-			font-weight: 500;
+		.value {
+			grid-column: 1 / -1;
+			grid-row: 2;
+			text-align: start;
+		}
+		.open {
+			grid-column: 2;
+			grid-row: 1;
 		}
 	}
 </style>

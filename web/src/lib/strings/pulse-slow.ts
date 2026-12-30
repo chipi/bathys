@@ -191,14 +191,27 @@ export const slow = {
 	currents: {
 		title: 'Four slow currents',
 		lead: 'None of them can be felt on a day at the sea. Over a lifetime they change where animals can live, how high a storm reaches, and whether a shell can grow.',
+		hint: 'Touch or point at a chart to read a moment in all four; the arrow keys do the same.',
+		times: 'Which years the charts show',
+		ranges: { all: 'All', '1993': 'Since 1993', '20': '20 years', '10': '10 years' },
+		open: 'Look closer',
+		close: 'Close',
+		openName: (name: string) => `Look closer: ${name}`,
+		closeName: (name: string) => `Close: ${name}`,
+		none: 'not measured yet',
+		later: 'no value yet',
+		between: 'no values between the two ends',
+		noneHere: 'no value in these years',
+		since: (change: string, when: string) => `${change} since ${when}`,
 		heat: 'Heat',
 		heatIn: (year: number) => `in the upper 700 m, above where it stood in ${year}`,
 		most: (year: number) => `the most in ${year}`,
-		ofAll: (n: number, more: string, first: number) =>
-			`of all ${n} years: ${more} thousand billion billion joules more than in ${first}`,
+		ofAll: (n: number, years: number, first: number, joules: string) =>
+			`of all ${n} years. The sea has taken up about ${years} years of the world’s energy use since ${first} (${joules} thousand billion billion joules)`,
 		mostWas: (year: number) => `the most was in ${year}`,
-		last: (more: string, year: number, first: number) =>
-			`${year}: ${more} thousand billion billion joules more than in ${first}`,
+		energy: (years: number, more: boolean) =>
+			`${more ? 'as much as' : 'less by'} ${years ? `about ${years} years` : 'under a year'} of the world’s energy use`,
+		joules: (value: string) => `${value} thousand billion billion joules`,
 		sea: 'Sea level',
 		seaSince: (year: number) => `measured from space, above where it stood in ${year}`,
 		rise: (cm: string) => `${cm} cm`,
@@ -213,10 +226,58 @@ export const slow = {
 		oxygenLess: 'about 2% less',
 		noLine: 'there is no honest line year by year',
 		ends: 'only the start and the end are known well enough; the way between is not drawn to scale',
+		oxygenStart: '1960, where the study begins',
+		oxygenEnd: 'about 2% less',
 		stripes: 'Heat in the upper 700 m, year by year',
 		year: 'Year',
 		heatValue: (first: number) => `Heat more than in ${first}, thousand billion billion joules`,
-		alt: (lines: string[]) => `Four records over the years. ${lines.join(' ')}`
+		seaValue: (first: number) => `Higher than in ${first}, cm`,
+		acidValue: 'pH, the average of the year’s voyages',
+		label: (name: string) => `${name}: arrow keys read one moment after another`,
+		figures: {
+			title: (name: string) => `${name} in these years`,
+			start: 'At the start',
+			now: 'At the end',
+			change: 'Change',
+			pace: 'Pace over ten years',
+			fastest: 'Fastest ten years',
+			high: 'Highest',
+			low: 'Lowest',
+			span: (from: string, to: string, change: string) => `${from} to ${to}: ${change}`,
+			dated: (value: string, when: string) => `${value}, ${when}`,
+			single:
+				'These are of single measurements; the figure over the chart compares the averages of whole years.',
+			fitted:
+				'Change and pace are of the straight line that fits the voyages best: single voyages swing with the seasons.'
+		},
+		detail: {
+			heat: 'Every quarter year, as NOAA gives it.',
+			sea: 'Every measurement the University of Colorado gives, about ten days apart, with the seasons taken out.',
+			acid: 'Each voyage to the station is a point of its own.',
+			oxygen:
+				'Oxygen is measured in water samples and by sensors, few and unevenly spread. The study gives one figure for the whole fifty years, 1960 to 2010, with a wide margin: by our calculation between about 1 and 3 per cent. No years are drawn in between.',
+			loading: 'Reading the finer record.',
+			failed: 'The finer record could not be loaded.'
+		},
+		more: {
+			heat: 'Most of the extra heat the planet gains goes into the sea: 91 per cent from 1971 to 2018, by the world’s climate panel. It is worked out from thermometer readings at many depths, by ships and, since the 2000s, by robot floats.',
+			sea: 'Warmer water swells, and ice from the land melts into the sea; higher seas push storm surges farther inland. Satellites time a radar signal off the water.',
+			acid: 'The sea takes up carbon dioxide and some of it turns into a weak acid, which makes shells and skeletons harder to build. Ships take water from one station north of Hawaii, visit after visit.',
+			oxygen:
+				'Warmer water holds less oxygen and mixes less with the water below. Large, fast fish such as tuna and sharks feel the loss first.'
+		},
+		article: {
+			heat: 'Read: The ocean’s heat',
+			sea: 'Read: Sea level rise',
+			acid: 'Read: Carbon and acidity',
+			oxygen: 'Read: Oxygen in the sea'
+		},
+		marks: {
+			title: 'Marks in the line',
+			'2023': '2023: NASA measured a jump, mostly from the warming climate and a strong El Niño.',
+			'2025': '2025: NASA measured a small rise; La Niña kept water on land for a while.',
+			source: 'NASA’s account'
+		}
 	},
 	breathe: {
 		title: 'Where the sea can hardly breathe',

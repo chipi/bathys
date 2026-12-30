@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { acidOf, heatOf, riseOf } from './records.ts';
+import { acidOf, energyYears, heatOf, riseOf } from './records.ts';
 import { extremes, paintCut, shown, type Sea } from './paint.ts';
 import {
 	acrossEquator,
@@ -328,5 +328,14 @@ describe('the newest month', () => {
 		const said = cutSentence('month', found({ high }), false, { name: 'November', long: month });
 
 		expect(said).toContain('13.3 °C warmer than usual in November, at about 120 m near 113.5° W');
+	});
+});
+
+describe('the heat said so that it can be grasped', () => {
+	it('is years of the world’s energy use, to one figure', () => {
+		expect(energyYears(260)).toBe(400);
+		expect(energyYears(-75)).toBe(100);
+		expect(energyYears(0.3)).toBe(0);
+		expect(words.currents.energy(0, true)).toContain('under a year');
 	});
 });

@@ -49,3 +49,16 @@ def test_the_acidity_is_each_voyage_and_the_line_through_them():
     assert len(said["voyages"]) == 240
     assert said["voyages"][0][0] == pytest.approx(1989.0, abs=0.01)
     assert said["line"][0][1] > said["line"][1][1]
+
+
+def test_the_quarters_are_put_in_order_and_a_gap_stops_them():
+    def quarter(middle: float) -> str:
+        return "".join(f"   {year + middle}  {year - 1990}.0 0.1\n" for year in range(1960, 1990))
+
+    texts = [quarter(m) for m in (0.875, 0.125, 0.625, 0.375)]
+
+    out = slow_records.heat_quarters(texts)
+
+    assert [t for t, _ in out[:4]] == [1960.125, 1960.375, 1960.625, 1960.875]
+    with pytest.raises(products.CheckFailed):
+        slow_records.heat_quarters(texts[:3])

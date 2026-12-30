@@ -11,7 +11,9 @@
 		riseOf,
 		type AcidData,
 		type HeatData,
-		type SeaData
+		type HeatDetail,
+		type SeaData,
+		type SeaDetail
 	} from '#lib/components/pulse/slow/records.ts';
 	import {
 		addressOf,
@@ -30,7 +32,8 @@
 	import { shell } from '#lib/strings/index.ts';
 	import { slow as words } from '#lib/strings/pulse-slow.ts';
 
-	let { data }: { data?: { places: Placed[] } } = $props();
+	type Articles = Partial<Record<'heat' | 'sea' | 'acid' | 'oxygen', string>>;
+	let { data }: { data?: { places: Placed[]; articles: Articles } } = $props();
 
 	const WORLD: Point[] = [
 		[66, -29],
@@ -50,6 +53,8 @@
 	let inset = $state.raw<Arrays | null>(null);
 	let relief = $state.raw<Arrays | null>(null);
 	let failed = $state(false);
+	let details = $state.raw<{ heat?: HeatDetail | false; sea?: SeaDetail | false }>({});
+	const revisions: Record<string, string> = {};
 	let asked = 0;
 	let ready = false;
 
@@ -119,11 +124,17 @@
 		});
 		// Each record stands by itself: one that is not there leaves the others.
 		productBundle<HeatData>('sea-heat', signal).then(
-			(a) => (heat = a.data),
+			(a) => {
+				revisions['sea-heat'] = a.rev;
+				heat = a.data;
+			},
 			() => {}
 		);
 		productBundle<SeaData>('sea-level', signal).then(
-			(a) => (level = a.data),
+			(a) => {
+				revisions['sea-level'] = a.rev;
+				level = a.data;
+			},
 			() => {}
 		);
 		productBundle<AcidData>('sea-acidity', signal).then(
@@ -132,6 +143,18 @@
 		);
 		return () => leave!.abort();
 	});
+
+	// The finer record of a chart, asked for when a reader opens it.
+	function detail(key: 'heat' | 'sea') {
+		if (details[key]) return;
+		const id = key === 'heat' ? 'sea-heat' : 'sea-level';
+		productLayer(id, 'detail', revisions[id], leave!.signal)
+			.then((bytes) => JSON.parse(new TextDecoder().decode(bytes)))
+			.then(
+				(found) => (details = { ...details, [key]: found }),
+				() => (details = { ...details, [key]: false })
+			);
+	}
 
 	// A link to another cut of this page. Read in the browser only: a prerendered page has no query.
 	afterNavigate(({ type }) => {
@@ -198,7 +221,14 @@
 				<li><b>{figure.value}</b><span>{figure.label}</span></li>
 			{/each}
 		</ul>
-		<SlowCurrents {heat} sea={level} {acid} />
+		<SlowCurrents
+			{heat}
+			sea={level}
+			{acid}
+			{details}
+			articles={data?.articles ?? {}}
+			onopen={detail}
+		/>
 		{#if slices}
 			<SlowBreathe
 				data={slices.data}

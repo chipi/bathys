@@ -124,8 +124,10 @@ def write(
     inputs: Sequence[dict],
     said: dict,
     layers: dict[str, dict[str, np.ndarray]] | None = None,
+    detail: dict | None = None,
 ) -> built.Bundle:
-    """The bundle under its revision. Nothing is named as current here."""
+    """The bundle under its revision. Nothing is named as current here. ``detail`` is what a page
+    fetches only when a reader asks to see more: a layer of its own, holding JSON."""
     manifest, rev = manifest_of(product, method, inputs)
     folder = out / product / rev
     folder.mkdir(parents=True, exist_ok=True)
@@ -133,6 +135,10 @@ def write(
     for name, arrays in (layers or {}).items():
         shapes[name] = [{"name": key, "shape": list(a.shape)} for key, a in arrays.items()]
         dayfile._publish(folder, f"layer-{name}.bin.gz", pack_layer(list(arrays.values())))
+    if detail is not None:
+        text = json.dumps(detail, separators=(",", ":"), allow_nan=False).encode("utf-8")
+        packed = gzip.compress(text, compresslevel=9, mtime=0)
+        dayfile._publish(folder, "layer-detail.bin.gz", packed)
     said = {"id": product, **said, **({"layers": shapes} if shapes else {})}
     body = json.dumps(said, separators=(",", ":"), allow_nan=False).encode("utf-8")
     dayfile._publish(folder, "data.json", body)

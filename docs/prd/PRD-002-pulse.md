@@ -85,7 +85,9 @@ Some changes are too slow for a day or a year to show. A third view cuts the sea
 first around the world along the way of the deep water, then through each ocean, along the Equator, or along any line
 a reader draws. The colour is oxygen, temperature, salt, the change since the 1950s, or the newest month against its
 usual. Under it stand the heat in the sea, its level, its acidity and its oxygen over the years, and the map of where
-there is too little to breathe. Every cut has an address.
+there is too little to breathe. Every cut has an address. The four records can be explored: a finger reads one moment
+in all of them, the years shown can be narrowed, and each opens to its finest measurements with a few figures and
+what lies behind them.
 
 ## Why now
 
