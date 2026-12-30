@@ -199,7 +199,8 @@ export function underwater(
             if (close > lamp) { lamp = close; way = d; }
           }
           // The way to the eye counts for half: the water is drawn about twice as clear as it is.
-          vec3 sun = exp(-max(max(-vWet.y, 0.0) + eye * 0.5 - 6.0, 0.0) * rate);
+          // Daylight alone loses its red sooner than a lamp's light does here.
+          vec3 sun = exp(-max(max(-vWet.y, 0.0) + eye * 0.5 - 6.0, 0.0) * vec3(0.12, 0.035, 0.022));
           vec3 lit = exp(-max(way + eye * 0.35 - 6.0, 0.0) * rate);
           diffuseColor.rgb *= mix(vec3(1.0), mix(sun, lit, lamp), uWet);
           ${grain ? 'diffuseColor.rgb *= 0.55 + 0.6 * n3(vWet * 2.3) + 0.3 * n3(vWet * 9.0);' : ''}

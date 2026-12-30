@@ -14,6 +14,7 @@ import { bubbles } from './life.ts';
 import { createPeople } from './people.ts';
 import { corals, ground as groundOf, reefMesh, underwater } from './reef.ts';
 import { shapesOf } from './shapes.ts';
+import { createSkin } from './skin.ts';
 import { createWater } from './water.ts';
 
 /** Where a building's name stands on the picture, as shares of its width and height. */
@@ -51,24 +52,6 @@ function glowTexture() {
 	g.fillStyle = fall;
 	g.fillRect(0, 0, 64, 64);
 	return new THREE.CanvasTexture(canvas);
-}
-
-// The open water standing in a hatch or a hangar's floor moves a little.
-function ripple(material: THREE.MeshStandardMaterial, time: { value: number }) {
-	material.customProgramCacheKey = () => 'ripple';
-	material.onBeforeCompile = (shader) => {
-		shader.uniforms.uTime = time;
-		shader.vertexShader = shader.vertexShader
-			.replace('#include <common>', '#include <common>\nvarying vec3 vSkin;')
-			.replace('#include <begin_vertex>', '#include <begin_vertex>\nvSkin = position;');
-		shader.fragmentShader = shader.fragmentShader
-			.replace('#include <common>', '#include <common>\nuniform float uTime;\nvarying vec3 vSkin;')
-			.replace(
-				'#include <normal_fragment_maps>',
-				`#include <normal_fragment_maps>
-        normal = normalize(normal + 0.12 * vec3(sin(vSkin.x * 9.0 + uTime * 1.7), sin(vSkin.z * 11.0 - uTime * 1.3), 0.0));`
-			);
-	};
 }
 
 // Rooms held dry by air: they keep their colours, and their lamps make them warm.
@@ -148,6 +131,16 @@ function buildings(
 	return [...found.values()].map(({ part, geometries }) => {
 		const geometry = mergeGeometries(geometries);
 		for (const one of geometries) one.dispose();
+		if (part.finish === 'water') {
+			// Open water in a hatch or a floor is a skin of its own: bright from below, dark from above.
+			geometry.computeBoundingBox();
+			const box = geometry.boundingBox!;
+			const at = box.getCenter(new THREE.Vector3());
+			const skin = createSkin(THREE, [at.x, box.max.y, at.z], (box.max.x - box.min.x) / 2, time);
+			skin.userData = { group: part.group, layer: part.layer, fine: part.fine };
+			geometry.dispose();
+			return skin;
+		}
 		const dry = DRY.includes(part.group) || part.finish.startsWith('lining');
 		const shared = materials.get(part as unknown as ScenePart);
 		const key = `${shared.uuid}|${dry}`;
@@ -165,7 +158,6 @@ function buildings(
 			}
 			// Paint in shadow takes the dusk's blue, and does not turn a flat green.
 			else material.emissive.set('#07173e');
-			if (part.finish === 'water') ripple(material, time);
 			// What shines keeps its own colour: only the haze takes from it.
 			if (!dry && !(glow && part.finish !== 'lining')) wetten(material);
 			made.set(key, material);
@@ -225,6 +217,7 @@ export function createVisit(
 
 	// A soft glow where a lamp or a lit window shows through the water.
 	const halo = glowTexture();
+	const beacons: THREE.Sprite[] = [];
 	for (const { at, colour, reach, halo: wide } of data.lights) {
 		const glow = new THREE.Sprite(
 			new THREE.SpriteMaterial({
@@ -244,6 +237,7 @@ export function createVisit(
 		// The wide glow is what the eye has of a lit place far off: the haze does not take it.
 		glow.material.fog = !wide;
 		if (wide) glow.material.color.set('#ff9d3f');
+		if (wide) beacons.push(glow);
 		glow.renderOrder = 4;
 		scene.add(glow);
 	}
@@ -356,6 +350,10 @@ export function createVisit(
 		camera.updateProjectionMatrix();
 	}
 
+	// How far a reader may tilt under a stop's own view: from further below, the open floors show what
+	// no eye in the sea would.
+	let tilt = Math.PI - 0.15;
+
 	function go(id: string, fly = true) {
 		const next = data.stops.find((one) => one.id === id);
 		if (!next) return;
@@ -367,7 +365,10 @@ export function createVisit(
 		const narrow = container.clientWidth < container.clientHeight;
 		const eye = new THREE.Vector3(...((narrow && stop.eye_narrow) || stop.eye));
 		const look = new THREE.Vector3(...((narrow && stop.look_narrow) || stop.look));
+		const from = new THREE.Spherical().setFromVector3(eye.clone().sub(look));
+		tilt = Math.min(Math.PI - 0.15, from.phi + 0.25);
 		if (!fly || reducedMotion) {
+			controls.maxPolarAngle = tilt;
 			camera.position.copy(eye);
 			controls.target.copy(look);
 			flight = null;
@@ -443,11 +444,17 @@ export function createVisit(
 			controls.target.lerpVectors(flight.at, flight.look, k);
 			if (flight.t === 1) flight = null;
 		}
+		controls.maxPolarAngle = flight ? Math.PI - 0.15 : tilt;
 		const turning = controls.update();
 		if (!flight) hold();
 		camera.lookAt(controls.target);
 		if (moving) clock += dt;
 		water.time.value = clock;
+		// Near by, the lit place itself is seen, and the wide glow round it fades.
+		for (const glow of beacons) {
+			const far = THREE.MathUtils.smoothstep(camera.position.distanceTo(glow.position), 8, 25);
+			glow.material.opacity = THREE.MathUtils.lerp(0.1, 0.75, far);
+		}
 		if (air) air.time.value = clock;
 		if (moving) alive?.move(clock);
 		if (craftMade) {
@@ -499,7 +506,7 @@ export function createVisit(
 	function populate() {
 		if (dead) return;
 		scene.add(corals(data.reef, data.lights, surface, small, bed.geometry));
-		alive = animals(data.life, small, surface, wetten);
+		alive = animals(data.life, small, surface, wetten, data.lights);
 		scene.add(alive.group);
 		air = bubbles(data.bubbles);
 		scene.add(air.points);
@@ -551,7 +558,7 @@ export function createVisit(
 			const offset = camera.position.clone().sub(controls.target);
 			const round = new THREE.Spherical().setFromVector3(offset);
 			round.theta += yaw;
-			round.phi = THREE.MathUtils.clamp(round.phi + pitch, 0.15, Math.PI - 0.15);
+			round.phi = THREE.MathUtils.clamp(round.phi + pitch, 0.15, tilt);
 			round.radius = THREE.MathUtils.clamp(
 				round.radius * closer,
 				controls.minDistance,
