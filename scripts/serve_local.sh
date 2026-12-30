@@ -168,6 +168,9 @@ case "${1:-}" in
     # container looking at a directory that is gone.
     rsync -a --delete web/build/ "$work/site/"
     say "site built ($kind, $((SECONDS - started)) s, full)"
+    if [ "${2:-}" = again ] && [ -s "$work/figures-refused" ]; then
+      fail "not built in this refresh: $(tr '\n' ' ' <"$work/figures-refused")(see the interactive step)"
+    fi
     ;;
   tiles)
     if [ "$BATHYS_TILES" = "$work/tiles" ]; then
@@ -258,13 +261,20 @@ print("{key} {value} {unit} on {as_of}, state {state}".format(**f))
   interactive)
     # The bundles of the figures, with what each figure's words claim proved against them.
     content=$(python3 scripts/roots.py content)
+    rm -f "$work/figures-refused"
     for id in el-nino-peru sea-surface-years; do
       claims="$content/interactive/$id.json"
-      if [ -f "$claims" ]; then
-        job interactive-build --id "$id" --claims "$claims"
-      else
-        job interactive-build --id "$id"
-      fi
+      with=()
+      if [ -f "$claims" ]; then with=(--claims "$claims"); fi
+      # A figure that is not built keeps its last bundle. It does not stop the heatwaves and the
+      # Pulse page: the refresh goes on, and fails at its end.
+      (
+        fail() {
+          echo "serve: $id was not built; its last bundle stays" >&2
+          exit 1
+        }
+        job interactive-build --id "$id" ${with[@]+"${with[@]}"}
+      ) || echo "$id" >>"$work/figures-refused"
     done
     ;;
   heatwaves)
