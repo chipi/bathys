@@ -88,6 +88,26 @@ export function worstYear(data: ReefData): { year: number; count: number; tied: 
 
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
+// Where an arrow, Home or End takes the focus among `n` things; undefined for any other key.
+export function step(key: string, k: number, n: number): number | undefined {
+	return {
+		ArrowRight: (k + 1) % n,
+		ArrowDown: (k + 1) % n,
+		ArrowLeft: (k + n - 1) % n,
+		ArrowUp: (k + n - 1) % n,
+		Home: 0,
+		End: n - 1
+	}[key];
+}
+
+// The reefs round the world from west to east, as the anemone and the map are walked.
+export const westToEast = (list: Reef[]) =>
+	[...list].sort((a, b) => ((a.lon + 330) % 360) - ((b.lon + 330) % 360));
+
+// A reef in one line: its heat on the day and the most of its year.
+export const told = (data: ReefData, reef: Reef, day: string) =>
+	words.reef(reef.short, reef.now.toFixed(1), day, lately(data, reef).toFixed(1), mostYear(data));
+
 // A reef's name as it stands inside a sentence.
 export const inSentence = (reef: Reef) => words.named[reef.id] ?? reef.short;
 

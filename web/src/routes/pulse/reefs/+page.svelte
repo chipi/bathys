@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import type { Snapshot } from './$types';
+	import { keptPlace } from '#lib/components/pulse/keep.svelte.ts';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import ReefHero from '#lib/components/pulse/reefs/ReefHero.svelte';
 	import ReefList from '#lib/components/pulse/reefs/ReefList.svelte';
 	import ReefStripes from '#lib/components/pulse/reefs/ReefStripes.svelte';
 	import ReefThreads from '#lib/components/pulse/reefs/ReefThreads.svelte';
 	import { figures, type ReefData } from '#lib/components/pulse/reefs/reefs.ts';
-	import { shortDay } from '#lib/components/pulse/front/front.ts';
+	import { late, longDay, shortDay } from '#lib/components/pulse/front/front.ts';
 	import { figureFrames, reefBundle, type EvidenceRecord } from '#lib/api.ts';
 	import { shell } from '#lib/strings/index.ts';
 	import { reefs as words } from '#lib/strings/pulse-reefs.ts';
@@ -36,6 +38,15 @@
 		return () => leave.abort();
 	});
 
+	// Back from a reef's page: the whole list as it was left, and the same place in it.
+	let all = $state(false);
+	const kept = keptPlace(
+		() => all,
+		(open) => (all = open)
+	);
+	export const snapshot: Snapshot = kept.snapshot;
+	$effect(() => void kept.arrive(!!bundle));
+
 	const three = $derived(bundle ? figures(bundle, shortDay(bundle.shown)) : []);
 </script>
 
@@ -56,10 +67,15 @@
 					<li><b>{figure.value}</b><span>{figure.label}</span></li>
 				{/each}
 			</ul>
-			<p class="pr-observed">{words.source.observed}</p>
+			<p class="pr-observed">
+				{words.source.state(longDay(bundle.shown))}
+				{#if now > 0 && late(bundle.shown, now)}<b>{words.source.late(longDay(bundle.shown))}</b
+					>{/if}
+				{words.source.observed}
+			</p>
 			<ReefThreads data={bundle} />
 			<ReefStripes data={bundle} />
-			<ReefList data={bundle} {evidence} {now} pages={data?.pages ?? []} />
+			<ReefList data={bundle} {evidence} pages={data?.pages ?? []} bind:all />
 		{/if}
 	</div>
 </main>

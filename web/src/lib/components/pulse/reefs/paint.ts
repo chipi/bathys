@@ -6,11 +6,26 @@ export const FRAME = { width: 1440, height: 660 };
 const WEST = 27;
 const NORTH = 77;
 const PER_DEGREE = 3.5;
+// One whole turn of the world, in the frame's pixels.
+const TURN = 360 * PER_DEGREE;
 
 export const place = (lon: number, lat: number): [number, number] => [
 	((lon - WEST + 720) % 360) * PER_DEGREE,
 	(NORTH - lat) * PER_DEGREE
 ];
+
+// How the frame stands on a page `width` pixels wide: never larger than drawn, centred where the
+// page is wider, and small enough on a narrower one that a whole turn is seen.
+export const mapAt = (width: number) => ({
+	scale: Math.min(1, width / TURN),
+	left: Math.max(0, (width - FRAME.width) / 2)
+});
+
+export const seenAt = (width: number, lon: number, lat: number): [number, number] => {
+	const { scale, left } = mapAt(width);
+	const [x, y] = place(lon, lat);
+	return [x * scale + left, y * scale];
+};
 
 type Stop = [number, ...number[]];
 
@@ -116,110 +131,4 @@ export function paintHeat(grid: Uint8Array, map: ReefData['map']): Uint8ClampedA
 		}
 	}
 	return out;
-}
-
-export interface Box {
-	x0: number;
-	y0: number;
-	x1: number;
-	y1: number;
-}
-
-// Where a name may stand from its reef, in the order tried: a reef of the north looks up first,
-// one of the south down.
-const UP: [number, number][] = [
-	[25, -72],
-	[165, -85],
-	[-200, -72],
-	[-290, -85],
-	[40, -135]
-];
-const DOWN: [number, number][] = [
-	[45, 115],
-	[150, 115],
-	[105, 150],
-	[-230, 115],
-	[-330, 115],
-	[40, 185]
-];
-
-const meets = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
-
-// Whether the straight line from `a` to `b` passes through the box.
-export function crosses(a: [number, number], b: [number, number], box: Box): boolean {
-	let from = 0;
-	let to = 1;
-	const axes = [
-		[a[0], b[0] - a[0], box.x0, box.x1],
-		[a[1], b[1] - a[1], box.y0, box.y1]
-	];
-	for (const [start, run, low, high] of axes) {
-		if (!run) {
-			if (start <= low || start >= high) return false;
-			continue;
-		}
-		const [s, t] = [(low - start) / run, (high - start) / run];
-		from = Math.max(from, Math.min(s, t));
-		to = Math.min(to, Math.max(s, t));
-	}
-	return from < to;
-}
-
-export interface Label {
-	x: number;
-	y: number;
-	tx: number;
-	ty: number;
-	width: number;
-	// The line from the reef to the near end of its rule.
-	end: [number, number];
-}
-
-// The words of a name and of what stands under it.
-const wordsOf = ({ tx, ty, width }: Label): Box[] => [
-	{ x0: tx, y0: ty - 28, x1: tx + width, y1: ty - 8 },
-	{ x0: tx, y0: ty, x1: tx + width, y1: ty + 20 }
-];
-
-export const labelWidth = (name: string, line: string) =>
-	Math.ceil(Math.max(name.length * 8, line.length * 6.3)) + 4;
-
-// A place for each reef's name: inside the map, clear of what lies over it, of the other reefs
-// and names, and crossed by no line. Null where none of the places tried is free.
-export function labels(
-	frame: { width: number; height: number },
-	taken: Box[],
-	reefs: { at: [number, number]; width: number }[]
-): (Label | null)[] {
-	const dots = reefs.map(({ at: [x, y] }) => ({ x0: x - 9, y0: y - 9, x1: x + 9, y1: y + 9 }));
-	const solid = [...taken, ...dots];
-	const placed: Label[] = [];
-	const north = (NORTH * PER_DEGREE * Math.max(frame.width, FRAME.width)) / FRAME.width;
-	return reefs.map(({ at: [x, y], width }) => {
-		if (x < 0 || x > frame.width || y < 0 || y > frame.height) return null;
-		// A reef that lies under the display or the words is not seen, so it is not named.
-		if (taken.some((b) => x > b.x0 && x < b.x1 && y > b.y0 && y < b.y1)) return null;
-		for (const [dx, dy] of y < north ? [...UP, ...DOWN] : [...DOWN, ...UP]) {
-			const [tx, ty] = [x + dx, y + dy];
-			const box = { x0: tx - 8, y0: ty - 30, x1: tx + width + 8, y1: ty + 20 };
-			if (box.x0 < 0 || box.x1 > frame.width || box.y0 < 0 || box.y1 > frame.height) continue;
-			// The line comes to whichever end of the rule is nearer, and never from under the words.
-			if (tx < x + 16 && tx + width > x - 16) continue;
-			const end: [number, number] = [tx > x ? tx - 14 : tx + width + 10, ty - 5];
-			const label = { x, y, tx, ty, width, end };
-			const own = wordsOf(label);
-			if (solid.some((other) => meets(box, other))) continue;
-			if (own.some((words) => crosses([x, y], end, words))) continue;
-			const clash = placed.some(
-				(other) =>
-					wordsOf(other).some(
-						(words) => own.some((mine) => meets(mine, words)) || crosses([x, y], end, words)
-					) || own.some((words) => crosses([other.x, other.y], other.end, words))
-			);
-			if (clash) continue;
-			placed.push(label);
-			return label;
-		}
-		return null;
-	});
 }

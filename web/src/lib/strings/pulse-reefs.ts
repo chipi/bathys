@@ -40,11 +40,18 @@ export const reefs = {
 		after: (now: string, peak: string, when: string) => `${now}, after ${peak} in ${when}`,
 		cooled: (text: string) => `${text}; sea since cooled`
 	},
+	// What a dot or a tentacle says when it is pointed at.
+	reef: (name: string, now: string, day: string, most: string, year: number) =>
+		`${name}: ${now} heat weeks on ${day}; most in ${year}, ${most}.`,
+	onward: 'How long it has been too warm here: Reefs, on Pulse',
 	map: {
 		reef: 'our reefs',
+		reefs: 'Our reefs on the map, west to east; the arrows move between them',
+		ringed: 'at 4 heat weeks or more',
+		below: 'below the bleaching level, in the drawings',
 		weeks: (n: number) => `${n} heat weeks`,
 		means:
-			'A heat week: one week at 1 °C (1.8 °F) above the warmest usual month, added up over twelve weeks.',
+			'A heat week (a degree heating week): one week at 1 °C (1.8 °F) above the warmest usual month, added up over twelve weeks.',
 		open: 'Heat in all the sea, not only at reefs.',
 		most: '20 and more',
 		unnamed: (count: number) =>
@@ -64,13 +71,14 @@ export const reefs = {
 	anemone: {
 		reefs: 'reefs',
 		caption: (day: string, year: number) =>
-			`Heat weeks, ${day}. Pale: the most each reef had in ${year}. The rings mark 4, 8 and 16; lengths are not in proportion.`,
+			`Heat weeks, ${day}. Pale: the most each reef had in ${year}. Round from west to east. The rings mark 4, 8 and 16; lengths are not in proportion.`,
 		alt: (count: number, hot: number, day: string, year: number, top: string, most: string) =>
 			`A sea anemone with a tentacle for each of ${count} reefs, as long as its heat weeks on ${day}, and pale as long as the most it had in ${year}. ${hot} ${hot === 1 ? 'is' : 'are'} at eight heat weeks or more. The longest today is ${top}; the longest pale one is ${most}.`
 	},
 	curve: {
 		title: 'Reefs with eight heat weeks or more, each year',
 		most: (count: number, year: number) => `${count} in ${year}`,
+		last: (year: number) => `${year}, the last whole year`,
 		alt: (first: number, last: number, count: number, year: number) =>
 			`The number of reefs with eight heat weeks or more in each year from ${first} to ${last}; the most, ${count}, in ${year}.`
 	},
@@ -104,7 +112,7 @@ export const reefs = {
 		} as Record<string, string>,
 		alt: (count: number, first: number, last: number) =>
 			`The heat weeks of ${count} reefs, a thread for each, year by year from ${first} to ${last}.`,
-		table: 'Each reef since the first year',
+		table: 'Each reef since the first year, with each year’s heat weeks',
 		reef: 'Reef',
 		times: 'Years with eight heat weeks or more',
 		most: 'Most heat weeks',
@@ -141,7 +149,7 @@ export const reefs = {
 		thresholds: 'What four and eight heat weeks mean, in Coral Reef Watch’s words',
 		higher: 'What twelve and twenty mean',
 		events: 'The four global bleaching events, as Coral Reef Watch lists them',
-		preliminary: 'The newest days are preliminary.',
+		state: (day: string) => `Heat to ${day}; the newest days are preliminary.`,
 		late: (day: string) => `The data is late: it ends on ${day}.`
 	},
 	failed: 'The day’s data could not be loaded.'

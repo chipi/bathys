@@ -1,6 +1,6 @@
 # UXS-019 — Pulse, reefs
 
-> **Status** · Draft v0.1 · 2026-12-30  
+> **Status** · Draft v0.2 · 2026-12-30  
 > **Visual fidelity** · Verified against prototype (the owner's drawing of the whole page, compared with the built page
 > at 1440 px; the drawing has no phone page, so 390 px is as built)  
 > **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shared-tokens  
@@ -54,8 +54,9 @@ Pulse, reefs, 900px and up
 ┌────────────────────────────────────────────────────────────┐
 │ Heat  Ice  Reefs                                 [display] │
 │            map of the world, the Pacific in the middle     │
-│ headline                                              key  │
-│ three figures                                              │
+│ headline                                          [ key ]  │
+│ what a heat week is                                        │
+│ three figures, and the line of the day                     │
 │ forty years at the reefs: a thread each, by sea            │
 │ the counts by decade                                       │
 │ one stripe a year                                          │
@@ -65,34 +66,40 @@ Pulse, reefs, 900px and up
 
 | Region | Rule |
 |---|---|
-| Map | 660px high. The sea floor and land with 77° N at the top and 27° E at the left, a turn and a seventh of the world. The day's heat between 36° N and 36° S, with a pale line at 4, 8, 12 and 16. Each reef a white dot; from four heat weeks the dot is coral red and larger. |
-| Names on the map | Each reef at eight heat weeks or more, the five highest at most, filled to three from four heat weeks. A name stands clear of the others and of the display, or is left out, and the key says how many at eight or more have none. |
-| Headline | Worked out (below), at the lower left. |
-| Display | A plate at the right: the picker Our reefs, Pacific, Indian Ocean, Atlantic; a sea anemone with a tentacle for each reef, round from west to east, its length today's heat and pale the most of the year, with rings at 4, 8 and 16; under it the count of reefs at eight or more each whole year, filled from zero. |
-| Three figures | Reefs at eight or more today, with what a heat week is; the most reefs in one year; the share of all the sea from 30° N to 30° S at four or more; under them, that this is heat and not bleaching. |
-| Threads | A thread a reef, grouped by sea, swelling with each year's heat; pale bands for the global bleaching events, named. |
+| Map | 660px high, taller only where the display and the key need it. 77° N at the top, 27° E at the left. Never larger than 1440px wide: centred with fading edges on a wider page, and smaller on one under 1260px so that one whole turn of the world is seen. The day's heat between 36° N and 36° S, with a pale line at 4, 8, 12 and 16. |
+| Dots | A white dot a reef; from four heat weeks coral red and larger. Each answers to a pointer, a tap and the keyboard with its name, its heat weeks and the most of its year; one stop of the keyboard, walked with the arrows, west to east. |
+| Names on the map | Each reef at eight heat weeks or more, the five highest at most, filled to three from four heat weeks, placed as the names of UXS-018 are: inside the map, clear of the headline, the display and the key, or left out, and then said under the headline. |
+| Headline | Worked out (below), at the lower left, and under it that the colours are heat in all the sea and what a heat week is. |
+| Display | A plate at the right: the picker Our reefs, Pacific, Indian Ocean, Atlantic; a sea anemone with a tentacle for each reef, round from west to east, its length today's heat and pale, with a light outline, the most of the year, with rings at 4, 8 and 16; each tentacle answers as a dot does. Under it the count of reefs at eight or more each whole year, filled from zero, its last year named as the last whole one. |
+| Key | Under the display, as wide: our reefs, the coral ring from four, the colours of heat, the aqua of a reef below the bleaching level in the drawings. |
+| Three figures | Reefs at eight or more today, with what a heat week is; the most reefs in one year; the share of the sea from 30° N to 30° S at four or more. |
+| Line of the day | Under the figures: the day, that the newest days are preliminary, that the data is late where it is, and that this is heat and not observed bleaching. |
+| Threads | A thread a reef, grouped by sea, swelling with each year's heat; pale bands for the global bleaching events, named. A table holds every reef's every year. |
 | Decades | The times a reef reached eight or more, in whole blocks of ten years from 1986. |
-| Stripes | One a year, the average of the reefs. |
-| Today | The twelve with the most heat, two to a row, each a link to its page; how much the others have, and a button that shows them. |
-| Phone | The map shows one turn of the world, without names; the display stands under the headline and the key; a reef's name stands over its thread; no horizontal scroll at 390px. |
+| Stripes | One a year, the average of the reefs, the colours stretched and said to be. |
+| Today | The twelve with the most heat, two to a row, each a link to its page; how much the others have, and a button that shows them. Going back from a reef's page returns to the same line with the list as it was left. |
+| A reef's page | Under what is measured there today, one line that leads to this view. |
+| Phone | The headline stands over the map, the names of its reefs under it; the map shows one turn of the world; the display stands under the key; a reef's name stands over its thread and the years are marked again under each sea's heading; no horizontal scroll at 390px, at 200 per cent text too. |
 
 ## Component states
 
 | State | Appearance |
 |-------|------------|
 | Default | Our reefs chosen, twelve lines of the list. |
-| Hover | A reef's line turns its name `--accent`. |
+| Hover | A link, a picker and a reef's line turn `--accent`; a dot or a tentacle is outlined in it and named. |
 | Active | The chosen word is light with an amber rule under it. |
-| Focus | A 2px outline in `--accent` on links, pickers and the button. |
+| Focus | A 2px outline in `--accent` on links, pickers, the button, the dot and the tentacle. |
 | Disabled | No control is drawn disabled. |
-| Loading | The switch and the headline "The heat at our reefs today" on the empty ground, the room below held. |
+| Loading | The switch, the headline "The heat at our reefs today" and the relief, the room below held. |
 | Empty | With no reef at four heat weeks the headline says so and the map names none. |
-| Error | "The day's data could not be loaded." under the map. |
+| Error | The relief stands, and "The day's data could not be loaded." under it. |
 
 ## Accessibility
 
 - The map and each drawing have a text alternative; the threads and the stripes have tables for a screen reader.
-- The display's picker is a tab list moved by the arrows.
+- The display's picker is a tab list moved by the arrows; the dots and the tentacles are walked with the arrows.
+- Targets are 44px, but for the dots and tentacles: reefs stand closer than that, and every reef is also a line of the
+  list, 44px and more.
 - Colour never stands alone: the key names the colours, and every reef's heat is a number in the list.
 - Nothing on the page moves by itself.
 

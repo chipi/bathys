@@ -33,7 +33,8 @@ bands are the global bleaching events; under it the counts by decade. -->
 			const list = data.reefs.filter((r) => r.sea === key).sort((a, b) => a.lon - b.lon);
 			if (!list.length) return [];
 			const head = y;
-			y += narrow ? 12 : 24;
+			// Narrow, the years are marked again under each sea's heading.
+			y += narrow ? 30 : 24;
 			const rows = list.map((reef) => {
 				const at = (y += row) - row + (narrow ? 28 : 0);
 				return { reef, y: at };
@@ -113,6 +114,15 @@ bands are the global bleaching events; under it the counts by decade. -->
 			{/each}
 			{#each laid.groups as group (group.key)}
 				<text class="gp" x={edge} y={group.head + 4}>{group.name}</text>
+				{#if narrow}
+					{#each ticks as tick (tick.year)}
+						<text
+							class={['tk', tick.year === yearOf(data) ? 'end' : 'mid']}
+							x={tick.year === yearOf(data) ? x1 : tick.x}
+							y={group.head + 20}>{tick.text}</text
+						>
+					{/each}
+				{/if}
 				{#each group.rows as { reef, y }, n (reef.id)}
 					<text
 						class={['rn', { end: !narrow }]}
@@ -154,6 +164,7 @@ bands are the global bleaching events; under it the counts by decade. -->
 					<th>{words.threads.times}</th>
 					<th>{words.threads.most}</th>
 					<th>{words.threads.year}</th>
+					{#each data.reefs[0].years.keys() as i (i)}<th>{data.first + i}</th>{/each}
 				</tr>
 			</thead>
 			<tbody>
@@ -163,6 +174,7 @@ bands are the global bleaching events; under it the counts by decade. -->
 						<td>{reef.years.filter((w) => w >= DYING).length}</td>
 						<td>{record(data, reef).value.toFixed(1)}</td>
 						<td>{record(data, reef).year}</td>
+						{#each reef.years as weeks, i (i)}<td>{weeks.toFixed(1)}</td>{/each}
 					</tr>
 				{/each}
 			</tbody>

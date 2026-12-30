@@ -1,7 +1,7 @@
 <!-- Each reef on the day, the hottest first, with the most it has known, and the sources. -->
 <script lang="ts">
 	import { reefs as words } from '#lib/strings/pulse-reefs.ts';
-	import { countWords, late, longDay, shortDay } from '../front/front.ts';
+	import { countWords, shortDay } from '../front/front.ts';
 	import type { EvidenceRecord } from '#lib/api.ts';
 	import { colour } from './paint.ts';
 	import { BLEACHING, byHeat, record, restWords, standing, type ReefData } from './reefs.ts';
@@ -9,17 +9,16 @@
 	let {
 		data,
 		evidence,
-		now,
-		pages
+		pages,
+		all = $bindable(false)
 	}: {
 		data: ReefData;
 		evidence: EvidenceRecord | null;
-		now: number;
 		pages: string[];
+		all?: boolean;
 	} = $props();
 
 	const SHOWN = 12;
-	let all = $state(false);
 	const list = $derived([...data.reefs].sort(byHeat));
 	const rows = $derived(
 		(all ? list : list.slice(0, SHOWN)).map((reef) => ({ reef, most: record(data, reef) }))
@@ -68,8 +67,6 @@
 		{words.source.observed}
 		{words.source.most}
 		{words.source.which}
-		{words.source.preliminary}
-		{#if now && late(data.shown, now)}{words.source.late(longDay(data.shown))}{/if}
 	</p>
 	<p class="src">
 		<a href={METHOD}>{words.source.thresholds}</a> ·
@@ -167,7 +164,12 @@
 		font-size: 0.8rem;
 		line-height: 1.5;
 	}
+	/* 44px high, and a long title still wraps. */
 	.src a {
+		display: inline-block;
+		max-inline-size: 100%;
+		padding-block: 13px;
+		overflow-wrap: anywhere;
 		color: inherit;
 	}
 	@container pr-list (max-width: 52rem) {

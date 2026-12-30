@@ -1,6 +1,6 @@
 // The sentences of the Reefs view, each against the condition under which it is said.
 import { describe, expect, it } from 'vitest';
-import { crosses, labels, place } from './paint.ts';
+import { mapAt, seenAt } from './paint.ts';
 import {
 	calloutWords,
 	decades,
@@ -12,6 +12,9 @@ import {
 	named,
 	restWords,
 	standing,
+	step,
+	told,
+	westToEast,
 	title,
 	weekWords,
 	worstYear,
@@ -130,58 +133,36 @@ describe('the names on the map', () => {
 		expect(named(data([reef('calm')]))).toEqual([]);
 	});
 
-	// The map at each width, with the switch, the headline, the key and the display over it.
-	it.each([900, 1024, 1280, 1440, 1920])(
-		'keeps the names inside the map and clear at %i px',
-		(width) => {
-			const edge = Math.max(28, (width - 1240) / 2 + 28);
-			const taken = [
-				{ x0: edge, y0: 10, x1: edge + 250, y1: 60 },
-				{ x0: edge, y0: 480, x1: edge + 420, y1: 634 },
-				{ x0: width - edge - 430, y0: 560, x1: width - edge, y1: 648 },
-				{ x0: width - edge - 372, y0: 22, x1: width - edge, y1: 535 }
-			];
-			const scale = Math.max(width, 1440) / 1440;
-			const shift = Math.min(0, (width - 1440) * 0.45);
-			const reefs = [
-				[-171.7, -2.8],
-				[119.5, -8.5],
-				[-109.4, 23.5]
-			].map(([lon, lat]) => {
-				const [x, y] = place(lon, lat);
-				return { at: [x * scale + shift, y * scale] as [number, number], width: 196 };
-			});
-			const placed = labels({ width, height: 660 }, taken, reefs).filter((l) => l !== null);
-			if (width >= 1280) expect(placed).toHaveLength(3);
-			for (const a of placed) {
-				expect(a.tx).toBeGreaterThanOrEqual(0);
-				expect(a.tx + a.width).toBeLessThanOrEqual(width);
-				const own = { x0: a.tx, y0: a.ty - 28, x1: a.tx + a.width, y1: a.ty + 20 };
-				for (const box of taken) {
-					expect(own.x0 < box.x1 && box.x0 < own.x1 && own.y0 < box.y1 && box.y0 < own.y1).toBe(
-						false
-					);
-				}
-				for (const b of placed) {
-					const name = { x0: b.tx, y0: b.ty - 28, x1: b.tx + b.width, y1: b.ty - 8 };
-					expect(crosses([a.x, a.y], a.end, name)).toBe(false);
-				}
-			}
+	// At every width the whole turn is seen up to 1440, and the map is not enlarged past it.
+	it.each([360, 768, 900, 1024, 1280, 1440, 1920, 2560])('shows every reef at %i px', (width) => {
+		for (let lon = -180; lon < 180; lon += 1) {
+			const [x, y] = seenAt(width, lon, 30);
+			expect(x >= 0 && x <= Math.max(width, 0)).toBe(true);
+			expect(y).toBeLessThan(660);
 		}
-	);
-
-	it('names no reef that lies under the display', () => {
-		const display = { x0: 500, y0: 0, x1: 900, y1: 600 };
-		const reef = { at: [600, 200] as [number, number], width: 190 };
-		expect(labels({ width: 900, height: 660 }, [display], [reef])).toEqual([null]);
+		expect(mapAt(width).scale).toBeLessThanOrEqual(1);
 	});
 
-	it('knows a line that passes through words from one that passes beside them', () => {
-		const box = { x0: 10, y0: 10, x1: 20, y1: 20 };
-		expect(crosses([0, 15], [30, 15], box)).toBe(true);
-		expect(crosses([0, 0], [30, 30], box)).toBe(true);
-		expect(crosses([0, 25], [30, 25], box)).toBe(false);
-		expect(crosses([5, 0], [8, 30], box)).toBe(false);
+	it('is centred where the page is wider than the map', () => {
+		expect(mapAt(2560)).toEqual({ scale: 1, left: 560 });
+		expect(mapAt(630)).toEqual({ scale: 0.5, left: 0 });
+	});
+
+	it('walks the reefs from west to east, and round at the ends', () => {
+		const list = [reef('pacific', { lon: -150 }), reef('red-sea', { lon: 34 })];
+		expect(westToEast(list).map((r) => r.id)).toEqual(['red-sea', 'pacific']);
+		expect([step('ArrowRight', 1, 2), step('ArrowLeft', 0, 2), step('a', 0, 2)]).toEqual([
+			0,
+			1,
+			undefined
+		]);
+	});
+
+	it('tells a dot and a tentacle in one line', () => {
+		const one = reef('Komodo', { now: 8.48, years: years({ 2026: 8.5 }) });
+		expect(told(data([one]), one, '29 December')).toBe(
+			'Komodo: 8.5 heat weeks on 29 December; most in 2026, 8.5.'
+		);
 	});
 });
 

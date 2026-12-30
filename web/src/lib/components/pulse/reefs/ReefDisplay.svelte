@@ -14,6 +14,9 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 		lately,
 		mostYear,
 		perYear,
+		step,
+		told,
+		westToEast,
 		worstYear,
 		yearOf,
 		type ReefData
@@ -49,20 +52,32 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 		return `M${at(28, -wide)}C${at(mid, -wide * 0.95)} ${at(length - 3, -wide * 0.9)} ${at(length, 0)}C${at(length - 3, wide * 0.9)} ${at(mid, wide * 0.95)} ${at(28, wide)}Z`;
 	}
 	const ring = $derived(
-		[...chosen]
-			.sort((a, b) => ((a.lon + 330) % 360) - ((b.lon + 330) % 360))
-			.map((reef, i, all) => {
-				const angle = ((i + 0.5) / all.length) * 2 * Math.PI;
-				const most = lately(data, reef);
-				return {
-					id: reef.id,
-					most: tentacle(angle, reach(most) + 1, 4.6),
-					now: tentacle(angle, reach(reef.now) + 1, 4.6),
-					pale: colour(most),
-					full: reef.now >= BLEACHING ? colour(reef.now + 3) : '#a5f1ea'
-				};
-			})
+		westToEast(chosen).map((reef, i, all) => {
+			const angle = ((i + 0.5) / all.length) * 2 * Math.PI;
+			const most = lately(data, reef);
+			return {
+				id: reef.id,
+				said: told(data, reef, day),
+				most: tentacle(angle, reach(most) + 1, 4.6),
+				now: tentacle(angle, reach(reef.now) + 1, 4.6),
+				pale: colour(most),
+				full: reef.now >= BLEACHING ? colour(reef.now + 3) : '#a5f1ea'
+			};
+		})
 	);
+
+	// The tentacles: one stop of the keyboard, walked with the arrows.
+	let stop = $state(0);
+	let pointed = $state<string | null>(null);
+	const line = $derived(ring.find((one) => one.id === pointed)?.said ?? '');
+	function walk(event: KeyboardEvent, k: number) {
+		const to = step(event.key, k, ring.length);
+		if (to === undefined) return;
+		event.preventDefault();
+		stop = to;
+		const all = (event.currentTarget as SVGElement).parentElement!.querySelectorAll('.arm');
+		(all[to] as SVGElement).focus();
+	}
 
 	// The drawing in words, with the longest of each kind of tentacle.
 	const alt = $derived.by(() => {
@@ -89,7 +104,7 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 			90 - (count / Math.max(1, worst.count)) * 70
 		])
 	);
-	const line = $derived(curve(points));
+	const curved = $derived(curve(points));
 	const peak = $derived(points[worst.year - data.first]);
 </script>
 
@@ -109,19 +124,36 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 		{/each}
 	</div>
 	<div id="pr-panel" role="tabpanel" aria-labelledby="pr-view-{view}">
-		<svg viewBox="-163 -128 326 252" role="img" aria-label={alt}>
-			{#each [4, 8, 16] as weeks (weeks)}
-				<circle class="guide" r={reach(weeks)} />
-				<text class="tk mid" x="0" y={-reach(weeks) - 3}>{weeks}</text>
-			{/each}
-			{#each ring as one (one.id)}
-				<path d={one.most} fill={one.pale} fill-opacity="0.42" />
-				<path d={one.now} fill={one.full} />
-			{/each}
-			<circle class="heart" r="25" />
-			<text class="count mid" y="1">{chosen.length}</text>
-			<text class="tk mid" y="14">{words.anemone.reefs}</text>
-		</svg>
+		<div class="anemone">
+			<svg viewBox="-163 -128 326 252" role="group" aria-label={alt}>
+				{#each [4, 8, 16] as weeks (weeks)}
+					<circle class="guide" r={reach(weeks)} />
+					<text class="tk mid" x="0" y={-reach(weeks) - 3}>{weeks}</text>
+				{/each}
+				{#each ring as one, k (one.id)}
+					<g
+						class="arm"
+						role="button"
+						tabindex={k === Math.min(stop, ring.length - 1) ? 0 : -1}
+						aria-label={one.said}
+						onfocus={() => ((stop = k), (pointed = one.id))}
+						onblur={() => (pointed = null)}
+						onpointerenter={() => (pointed = one.id)}
+						onpointerleave={() => (pointed = null)}
+						onclick={() => (pointed = one.id)}
+						onkeydown={(event) => walk(event, k)}
+					>
+						<path class="pale" d={one.most} fill={one.pale} />
+						<path d={one.now} fill={one.full} />
+					</g>
+				{/each}
+				<circle class="heart" r="25" />
+				<text class="count mid" y="1">{chosen.length}</text>
+				<text class="tk mid" y="14">{words.anemone.reefs}</text>
+			</svg>
+			<!-- Over the drawing's foot, so that naming a tentacle moves nothing. -->
+			{#if line}<p class="pointed" aria-hidden="true">{line}</p>{/if}
+		</div>
 		<p class="cap">{words.anemone.caption(day, mostYear(data))}</p>
 		<h2>{words.curve.title}</h2>
 		<svg
@@ -135,8 +167,8 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 					<stop offset="1" stop-color="#ce3072" stop-opacity="0.75" />
 				</linearGradient>
 			</defs>
-			<path d="{line}L318 90H2Z" fill="url(#pr-curve)" />
-			<path class="edge" d={line} />
+			<path d="{curved}L318 90H2Z" fill="url(#pr-curve)" />
+			<path class="edge" d={curved} />
 			{#if worst.count && peak}
 				<circle class="dot" cx={peak[0]} cy={peak[1]} r="4" />
 				<text
@@ -146,7 +178,7 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 				>
 			{/if}
 			<text class="tk" x="2" y="105">{data.first}</text>
-			<text class="tk end" x="318" y="105">{year - 1}</text>
+			<text class="tk end" x="318" y="105">{words.curve.last(year - 1)}</text>
 		</svg>
 	</div>
 </div>
@@ -199,6 +231,36 @@ to east, over the count of reefs at eight heat weeks or more in each year. -->
 	svg {
 		display: block;
 		inline-size: 100%;
+	}
+	/* A light outline keeps the pale tentacles clear of the plate. */
+	.pale {
+		fill-opacity: 0.42;
+		stroke: rgb(233 246 250 / 0.75);
+		stroke-width: 0.8;
+	}
+	.arm {
+		cursor: pointer;
+		outline: none;
+	}
+	.arm:hover path,
+	.arm:focus-visible path {
+		stroke: var(--accent);
+		stroke-width: 1.6;
+	}
+	.anemone {
+		position: relative;
+	}
+	.pointed {
+		position: absolute;
+		inset-inline: 0;
+		inset-block-end: 0;
+		margin: 0;
+		padding: 4px 8px;
+		border-radius: 8px;
+		background: rgb(6 40 66 / 0.94);
+		color: #fff;
+		font-size: 0.8rem;
+		line-height: 1.4;
 	}
 	.cap {
 		margin: 4px 0 8px;
