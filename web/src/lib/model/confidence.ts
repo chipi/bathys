@@ -6,5 +6,6 @@ export const CONFIDENCE_COLOURS: Record<Confidence, string> = {
 	maker: '#9b7bea',
 	drawn: '#5b86f5',
 	seen: '#f2b12e',
+	eye: '#f07a3c',
 	unknown: '#e2468f'
 };

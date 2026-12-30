@@ -5,6 +5,7 @@ import {
 	modelAddress,
 	modelApartAddress,
 	modelBlueprintAddress,
+	modelDataAddress,
 	modelDiveAddress,
 	modelHowAddress,
 	modelSizeAddress
@@ -221,6 +222,13 @@ export function viewLinks(found: ModelFile, open: ViewName) {
 	return links.length > 1 ? links : [];
 }
 
+// A held model that is not published is left out, as its data is not served.
+function holdsOf({ holds }: ModelFile): SceneData['holds'] {
+	if (!holds || !modelOf(holds.model)) return undefined;
+	const { model, ...rest } = holds;
+	return { ...rest, href: modelDataAddress(model) };
+}
+
 export function sceneData(model: ModelFile): SceneData {
 	const { overall_box, floor_y, contact_shadow, colours, presets, shells, halves } = model;
 	const { paint_schemes, decals } = model;
@@ -258,7 +266,8 @@ export function sceneData(model: ModelFile): SceneData {
 		apart: apartOf(model),
 		how: howOf(model),
 		blueprint: blueprintOf(model),
-		scene
+		scene,
+		holds: holdsOf(model)
 	};
 }
 
@@ -315,7 +324,7 @@ export interface ModelView {
 	principal: { id: string; name: string; does: string }[];
 }
 
-const CONFIDENCE: Confidence[] = ['measured', 'maker', 'drawn', 'seen', 'unknown'];
+const CONFIDENCE: Confidence[] = ['measured', 'maker', 'drawn', 'seen', 'eye', 'unknown'];
 const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
 function partViews(model: ModelFile): { system: string; view: PartView }[] {

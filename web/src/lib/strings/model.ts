@@ -29,6 +29,7 @@ export const model = {
 		maker: 'published figure',
 		drawn: 'drawn from a plan',
 		seen: 'seen in photographs',
+		eye: 'judged by eye',
 		unknown: 'not documented'
 	},
 	unreviewed: 'Draft: this model has not had its independent review.',
@@ -188,7 +189,8 @@ export const model = {
 		unknown: 'Size not documented',
 		judged: {
 			drawn: 'judged from a plan or drawing',
-			seen: 'judged from photographs'
+			seen: 'judged from photographs',
+			eye: 'judged by eye'
 		},
 		about: (figures: string, basis: string) => `about ${figures} (${basis})`,
 		each: (count: number, figures: string) => `${count} of them; each ${figures}`,

@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import type { SceneData } from '../types.ts';
 import { buildCraft, type PartMesh } from './craft.ts';
+import { holdIn } from './held.ts';
 import { createMaterials } from './materials.ts';
 import { FRAMES } from './plan.ts';
 import { createContactShadow, createShade } from './shade.ts';
@@ -42,6 +43,10 @@ export function createViewer(
 	const materials = createMaterials(data);
 	const craft = buildCraft(data, materials, renderer, stage.small);
 	scene.add(craft.group);
+	const release = holdIn(scene, data, renderer, stage.small, () => {
+		stage.changed();
+		invalidate();
+	});
 	const shade = createShade(stage);
 	const contact = createContactShadow(stage, data);
 	const canvas = renderer.domElement;
@@ -264,6 +269,8 @@ export function createViewer(
 			if (!found) return;
 			select(null);
 			preset = found;
+			craft.hide(data.shells?.[found.hide ?? ''] ?? [], null);
+			stage.changed();
 			controls.autoRotate = false;
 			before = null;
 			moved = false;
@@ -286,6 +293,7 @@ export function createViewer(
 			canvas.removeEventListener('pointerdown', down);
 			canvas.removeEventListener('pointerup', up);
 			canvas.removeEventListener('webglcontextlost', lost);
+			release();
 			craft.dispose();
 			materials.dispose();
 			shade.dispose();

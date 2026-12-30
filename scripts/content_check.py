@@ -21,7 +21,7 @@ RESERVED = "all-rights-reserved"
 INLINE_LINK = re.compile(r"\[[^\]]+\]\(([^)]*)\)")
 MARKER = re.compile(r"\{ev:([^}]*)\}")
 # The counts a craft model's disclosure may ask the build to fill in.
-COUNTED = {"modelled", "measured", "maker", "drawn", "seen", "unknown"}
+COUNTED = {"modelled", "measured", "maker", "drawn", "seen", "eye", "unknown"}
 PLACEHOLDER = re.compile(r"\{([^}]*)\}")
 # A page of a source, which a part's card names among its sources and not in the material.
 PAGE_REFERENCE = re.compile(r"\bpp?\.\s?\d|\bFig\.")

@@ -5,7 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { SiteData, SitePart, SiteStop } from '#lib/site/types.ts';
 import type { SceneData, ScenePart } from '../../types.ts';
-import { buildCraft } from '../craft.ts';
+import { heldCraft } from '../held.ts';
 import { createMaterials } from '../materials.ts';
 import { animals, bubbles, figures } from './life.ts';
 import { corals, ground as groundOf, reefMesh } from './reef.ts';
@@ -80,43 +80,6 @@ function buildings(data: SiteData, materials: ReturnType<typeof createMaterials>
 		if (material.transparent) mesh.renderOrder = 3;
 		return mesh;
 	});
-}
-
-// The saucer as its model has it, its pieces gathered by surface. Nothing of the model is changed.
-function saucer(model: SceneData, leave: string[], renderer: THREE.WebGLRenderer, small: boolean) {
-	const materials = createMaterials(model);
-	const craft = buildCraft(model, materials, renderer, small);
-	craft.mounts(null);
-	const by = new Map<THREE.Material, THREE.BufferGeometry[]>();
-	const loose: THREE.Object3D[] = [];
-	craft.group.updateMatrixWorld(true);
-	for (const mesh of craft.meshes) {
-		if (!mesh.visible || leave.includes(mesh.userData.part.id)) continue;
-		const geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
-		for (const name of Object.keys(geometry.attributes)) {
-			if (!['position', 'normal', 'aCraft'].includes(name)) geometry.deleteAttribute(name);
-		}
-		geometry.clearGroups();
-		by.set(mesh.material, [...(by.get(mesh.material) ?? []), geometry]);
-		for (const child of mesh.children) {
-			const own = child.clone();
-			child.matrixWorld.decompose(own.position, own.quaternion, own.scale);
-			loose.push(own);
-		}
-	}
-	const group = new THREE.Group();
-	for (const [material, geometries] of by) {
-		group.add(new THREE.Mesh(mergeGeometries(geometries), material));
-		for (const one of geometries) one.dispose();
-	}
-	group.add(...loose);
-	return {
-		group,
-		dispose() {
-			craft.dispose();
-			materials.dispose();
-		}
-	};
 }
 
 export function createVisit(
@@ -196,7 +159,7 @@ export function createVisit(
 	scene.add(bed);
 	const people = figures(data.figures);
 	for (const group of people.values()) scene.add(group);
-	const craftMade = craft && saucer(craft, data.saucer.leave ?? [], renderer, small);
+	const craftMade = craft && heldCraft(craft, data.saucer.leave ?? [], renderer, small);
 	if (craftMade) {
 		craftMade.group.position.set(...data.saucer.position);
 		craftMade.group.rotation.y = data.saucer.turn;
