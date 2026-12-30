@@ -289,8 +289,8 @@ export function body(kind: Kind): THREE.BufferGeometry {
 			const height = (t: number, a: number) =>
 				0.17 + t * t * 0.07 + noise(Math.cos(a) * 3 * t, 7, Math.sin(a) * 3 * t) * 0.035;
 			for (const [under, shade] of [
-				[0, 1.25],
-				[0.028, 0.65]
+				[0, 1.15],
+				[0.012, 0.7]
 			]) {
 				const points: number[] = [];
 				const index: number[] = [];
@@ -299,7 +299,7 @@ export function body(kind: Kind): THREE.BufferGeometry {
 						const a = ((i % round) / round) * Math.PI * 2;
 						const t = j / rings;
 						const r = rim(a) * t;
-						const y = height(t, a) - under * (1.6 - t);
+						const y = height(t, a) - under * (1.8 - t);
 						points.push(0.36 + Math.cos(a) * r, y, Math.sin(a) * r);
 					}
 				}
@@ -317,18 +317,27 @@ export function body(kind: Kind): THREE.BufferGeometry {
 				g.userData.shade = shade;
 				parts.push(g);
 			}
-			const foot = limb(v(-0.1, -0.1, 0), v(0.26, 0.15, 0), 0.13, 0.1, 9);
-			foot.userData.shade = 0.55;
+			const foot = limb(v(-0.1, -0.1, 0), v(0.26, 0.16, 0), 0.13, 0.09, 9);
+			foot.userData.shade = 0.6;
 			parts.push(foot);
-			for (let i = 0; i < 190; i++) {
+			// Its face is a lawn of short branchlets, pale at their tips; beneath, the ribs of its branches.
+			for (let i = 0; i < 340; i++) {
 				const a = random() * Math.PI * 2;
-				const t = Math.sqrt(random()) * 0.97;
+				const t = Math.sqrt(random()) * 1.02;
 				const r = rim(a) * t;
-				const from = v(0.36 + Math.cos(a) * r, height(t, a) - 0.004, Math.sin(a) * r);
-				const to = from.clone().add(v(off(0.035), 0.03 + random() * 0.025, off(0.035)));
-				const twig = limb(from, to, 0.011, 0.006, 3);
-				twig.userData.shade = 1.45;
+				const from = v(0.36 + Math.cos(a) * r, height(Math.min(1, t), a) - 0.004, Math.sin(a) * r);
+				const to = from.clone().add(v(off(0.04), 0.022 + random() * 0.028, off(0.04)));
+				const twig = limb(from, to, 0.009, 0.004, 3);
+				twig.userData.shade = 0.95 + random() * 0.55;
 				parts.push(twig);
+			}
+			for (let i = 0; i < 26; i++) {
+				const a = (i / 26) * Math.PI * 2;
+				const r = rim(a) * (0.9 + random() * 0.14);
+				const end = v(0.36 + Math.cos(a) * r, height(0.95, a) - 0.016, Math.sin(a) * r);
+				const rib = limb(v(0.3, 0.12, 0), end, 0.022, 0.006, 3);
+				rib.userData.shade = 0.95;
+				parts.push(rib);
 			}
 			break;
 		}
@@ -394,7 +403,7 @@ export function body(kind: Kind): THREE.BufferGeometry {
 export const TINTS: Record<Kind, string[]> = {
 	bush: ['#c9a266', '#b8a86a', '#d8b9a0', '#a9855a', '#8f9a68', '#c07a78', '#9a7a98'],
 	staghorn: ['#a38a48', '#8a7440', '#b09a5c', '#72783c', '#96804e'],
-	table: ['#d8c688', '#c4b478', '#e0cc94', '#b0ac74'],
+	table: ['#c2ac6c', '#ae9a5e', '#ccb676', '#9c985e'],
 	mound: ['#8a7a42', '#6e6a34', '#9a8656', '#6c765a', '#7c5c40'],
 	knob: ['#8a7a42', '#6e6a34', '#9a8656', '#6c765a', '#7c5c40'],
 	tubes: ['#a0603c', '#86664a', '#9a8a48', '#8a5670'],

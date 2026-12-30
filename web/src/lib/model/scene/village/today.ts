@@ -65,7 +65,7 @@ function planter(group: THREE.Group, small: boolean) {
 				const list = small ? all.filter((_, i) => i % 5 < 3) : all;
 				// A table is seen from below as often as not: a little of its own light keeps it from black.
 				const own = kind === 'table' ? reefSkin(dark, 2, THREE.DoubleSide) : material;
-				if (kind === 'table') own.emissive.set('#36321e');
+				if (kind === 'table') own.emissive.set('#1e1c10');
 				const mesh = new THREE.InstancedMesh(body(kind), own, list.length);
 				const tints = TINTS[kind];
 				list.forEach(({ at, to, size }, i) => {
@@ -73,6 +73,8 @@ function planter(group: THREE.Group, small: boolean) {
 					if (kind === 'table') {
 						// Level, reaching outwards.
 						dummy.quaternion.setFromAxisAngle(UP, Math.atan2(-to.z, to.x));
+						// Its rim hangs a little, and shows its face to who looks from beside it.
+						dummy.rotateZ(-0.3);
 					} else {
 						dummy.quaternion.setFromUnitVectors(UP, to.clone().normalize());
 						dummy.rotateY(random() * Math.PI * 2);
@@ -278,14 +280,15 @@ function garage(building: SiteBuilding, small: boolean, time: { value: number })
 	grow('tubes', 55, [0.8, dome.foot], [0.5, 1.1], up(1));
 	// Few, and good: where a reader sees their faces and their rims.
 	for (const [a, b, size] of [
-		[3.5, 1.15, 1.5],
-		[2.55, 1.35, 1.15],
-		[4.6, 1.25, 1.25],
-		[0.5, 1.2, 1]
+		[3.5, 1.3, 1.55],
+		[2.55, 1.55, 1.2],
+		[4.6, 1.45, 1.3],
+		[0.5, 1.35, 1.05]
 	]) {
 		const at = outside(a, b).at;
 		const out = at.clone().sub(middle).normalize();
-		plants.plant('table', { at: at.addScaledVector(out, -0.06), to: out, size });
+		// Rooted deep, so that the crust holds half of it.
+		plants.plant('table', { at: at.addScaledVector(out, -0.2 * size), to: out, size });
 	}
 	const hang = () => v(random() * 0.2 - 0.1, -1, random() * 0.2 - 0.1);
 	grow('whip', 85, [dome.foot - 0.3, dome.foot], [0.6, 1.3], hang, 0);
@@ -585,39 +588,58 @@ function middleOfShape(g: THREE.BufferGeometry) {
 	return g.boundingBox!.getCenter(v(0, 0, 0));
 }
 
-// The tool shed, a tunnel open at both ends, under the same crust as the garage: rounded at its edges and
-// thickest along the ridge. Its section is the site's own.
+// The tool shed as photographs show it now: a thick-set gable, its broad walls about half a metre of
+// steel and growth, a rounded doorway at each end and the light of the far one seen through it. It stands
+// where the site's shed stands and is as long; its thickness is judged by eye.
 function shed(parts: SitePart[], small: boolean) {
 	const group = new THREE.Group();
 	const made = parts.find(
 		(p) => p.group === 'shed' && p.shape === 'sweep' && p.finish === 'yellow-dull'
 	);
-	const params = made?.params as
-		{ section: [number, number][]; from: number[]; to: number[] } | undefined;
+	const params = made?.params as { from: number[]; to: number[] } | undefined;
 	if (!params) return group;
-	const { section, from, to } = params;
-	// The corners of the section, rounded off.
-	const curve = new THREE.CatmullRomCurve3(
-		section.map(([z, y]) => v(0, y, z)),
-		false,
-		'centripetal'
-	);
-	const [long, round] = small ? [36, 34] : [56, 52];
-	const middle = v((from[0] + to[0]) / 2, from[1] + 0.7, from[2]);
-	// A point of the tunnel: how far along, how far round, and how far out of the steel.
-	const point = (s: number, t: number, out: boolean) => {
-		const at = curve.getPoint(t);
-		const jag = (noise(t * 9, s < 0.5 ? 1 : 5, 2) - 0.5) * 0.3;
-		const x = from[0] + (to[0] - from[0]) * s + (s === 0 || s === 1 ? jag : 0);
-		const p = v(x, from[1] + at.y, from[2] + at.z);
-		const way = v(0, at.y - 0.6, at.z).normalize();
-		if (!out) return p;
-		const ridge = Math.max(0, way.y) ** 3;
-		const body = noise(p.x * 2.6, p.y * 2.6, p.z * 2.6);
+	const { from, to } = params;
+	const curve = (points: [number, number][]) =>
+		new THREE.CatmullRomCurve3(
+			points.map(([z, y]) => v(0, y, z)),
+			false,
+			'centripetal'
+		);
+	const outline = curve([
+		[-2.05, 0],
+		[-1.45, 1.1],
+		[-0.8, 2.15],
+		[0, 2.55],
+		[0.8, 2.15],
+		[1.45, 1.1],
+		[2.05, 0]
+	]);
+	const doorway = curve([
+		[-1.08, 0],
+		[-1.02, 0.95],
+		[-0.68, 1.55],
+		[0, 1.82],
+		[0.68, 1.55],
+		[1.02, 0.95],
+		[1.08, 0]
+	]);
+	const [long, round] = small ? [34, 40] : [52, 60];
+	const middle = v((from[0] + to[0]) / 2, from[1] + 0.8, from[2]);
+	// A point of the tunnel: how far along, how far round, and how far from the doorway to the outside.
+	const point = (s: number, t: number, out: number) => {
+		const inner = doorway.getPoint(t);
+		const outer = outline.getPoint(t);
+		const y = inner.y + (outer.y - inner.y) * out;
+		const z = inner.z + (outer.z - inner.z) * out;
+		// Its feet are bedded in the sand.
+		const p = v(from[0] + (to[0] - from[0]) * s, from[1] + y - 0.16, from[2] + z);
+		const way = v(0, y - 0.6, z).normalize();
+		const body = noise(p.x * 2.4, p.y * 2.4, p.z * 2.4);
 		const knob = Math.max(0, noise(p.x * 6, p.y * 6 + 4, p.z * 6) - 0.45);
-		const ends = 1.5 - 0.5 * Math.min(1, Math.min(s, 1 - s) * 8);
-		const thick = (0.08 + ridge * 0.16 + body * body * 0.3 + knob * 0.24) * ends;
-		return p.addScaledVector(way, thick);
+		p.addScaledVector(way, out * (body * 0.3 + knob * 0.34 - 0.1));
+		// The two fronts are lumpy, not cut flat.
+		if (s === 0 || s === 1) p.x += (s ? 1 : -1) * (body - 0.4 + knob) * 0.34 * Math.sin(out * 3.1);
+		return p;
 	};
 	const material = reefSkin(dark, 3, THREE.DoubleSide);
 	const sheet = (rows: number, cols: number, at: (i: number, j: number) => V, shade: number) => {
@@ -630,7 +652,10 @@ function shed(parts: SitePart[], small: boolean) {
 			for (let i = 0; i <= cols; i++) {
 				const p = at(i / cols, j / rows);
 				points.push(p.x, p.y, p.z);
-				crustColour(p, 0.35, c).multiplyScalar(shade).toArray(colours, colours.length);
+				const hollow = 0.6 + noise(p.x * 5 + 2, p.y * 5, p.z * 5) * 0.8;
+				crustColour(p, 0.5, c)
+					.multiplyScalar(shade * hollow)
+					.toArray(colours, colours.length);
 				uvs.push((i / cols) * 3, j / rows);
 			}
 		}
@@ -650,19 +675,22 @@ function shed(parts: SitePart[], small: boolean) {
 		group.add(new THREE.Mesh(g, material));
 		return g;
 	};
-	const outer = sheet(long, round, (t, s) => point(s, t, true), 1.05);
-	sheet(long, round, (t, s) => point(s, t, false), 0.55);
-	// The two mouths' thickness.
-	for (const s of [0, 1])
-		sheet(3, round, (t, k) => point(s, t, false).lerp(point(s, t, true), k), 0.85);
-	const faces = facesOf([outer], (at) => v(at.x, middle.y, middle.z));
+	const outer = sheet(long, round, (t, s) => point(s, t, 1), 1.1);
+	sheet(long, round, (t, s) => point(s, t, 0), 0.8);
+	const fronts = [0, 1].map((s) => sheet(10, round, (t, k) => point(s, t, k), 1.05));
 	const plants = planter(group, small);
+	const faces = facesOf([outer], (at) => v(at.x, middle.y, middle.z));
 	const top = (n: V) => n.y > 0.25;
-	const side = (n: V) => Math.abs(n.y) <= 0.5;
-	sow(plants, faces, 'knob', 140, [0.22, 0.6], 1);
-	sow(plants, faces, 'staghorn', 24, [0.35, 0.75], 0.5, top);
-	sow(plants, faces, 'bush', 34, [0.3, 0.7], 0.8, side);
-	sow(plants, faces, 'tubes', 24, [0.4, 0.9], 1, side);
+	const side = (n: V) => Math.abs(n.y) <= 0.55;
+	sow(plants, faces, 'knob', 110, [0.22, 0.6], 1);
+	sow(plants, faces, 'staghorn', 22, [0.35, 0.75], 0.5, top);
+	sow(plants, faces, 'bush', 28, [0.3, 0.7], 0.8, side);
+	sow(plants, faces, 'tubes', 20, [0.4, 0.9], 1, side);
+	// Corals on the fronts too, round the doorways.
+	const front = facesOf(fronts, () => middle);
+	sow(plants, front, 'knob', 70, [0.14, 0.42], 1);
+	sow(plants, front, 'bush', 10, [0.2, 0.42], 0.9);
+	sow(plants, front, 'tubes', 10, [0.3, 0.5], 1);
 	plants.done();
 	return group;
 }
