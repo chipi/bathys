@@ -1812,6 +1812,7 @@ of the owner's decisions; the others are not in that register.
 | Whether counts of Bathys's own runs and events need evidence (`events_open`, `changes[].count`) | not listed |
 | What the condition is for a source whose `show` is `conditional`; the served routes leave it out | not listed |
 | Whether the pins of curated places, depth zones and dive sites come from files or routes (D8 names data layers) | not listed |
+| SvelteKit 3 deprecates a route's `export const snapshot`, which keeps the place on Reefs and Slow changes (`web/src/lib/components/pulse/keep.svelte.ts`). The build warns. The `snapshot` helper of `$app/navigation` replaces it | not listed |
 
 ## constraints
 
@@ -2167,8 +2168,8 @@ RFC row here.
 
 - v0.89 · 2026-12-30 · The commands `sea-ice`, `reef-heat`, `sea-slices`, `sea-this-month`, `sea-under` and
   `slow-records`, the pages `/pulse/ice`, `/pulse/reefs` and `/pulse/slow-changes`, route 28 for their products and
-  route 30. The sea year by year: its sentences name whole years from the bundle. `map`: RFC-014 v0.19, RFC-022 v0.5
-  and RFC-023 v0.4.
+  route 30. The sea year by year: its sentences name whole years from the bundle. §contracts/open-points: the
+  deprecated snapshot export. `map`: RFC-014 v0.19, RFC-022 v0.5 and RFC-023 v0.4.
 - v0.88 · 2026-12-30 · ADR-029: V1 holds four craft models, Alvin the fourth; `map` ADR-029.
 - v0.87 · 2026-12-30 · §contracts/open-points: V1 detects heatwaves from 2016 and shows them from 2020. `map`:
   RFC-014 v0.18 and RFC-016 v0.14.
