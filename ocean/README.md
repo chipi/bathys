@@ -135,13 +135,57 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 .venv/bin/python -m podcast_scraper.cli datasets-export --out datasets.json            # before a site build
 ```
 
-The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `ocean-temperature`,
+The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `comparison-record`, `ocean-temperature`,
 `el-nino`, `seas`, `interactive-build` for each figure, `heatwave-detect` for both baselines,
 `marine-heatwaves`, `places-today`, `interactive-build --id pulse`, `sea-ice`, `reef-heat`, `sea-slices`,
 `sea-this-month`, `sea-under`, `slow-records`, `argo-index` and `ocean-floats`. `heatwave-detect` needs the
-thresholds that `heatwave-climatology` builds once, and the figures and `pulse` need the record that
-`comparison-record` builds once, from the files from 1982: without it they are refused. A figure's bundle that is not built, a refused claim among the
+thresholds that `heatwave-climatology` builds once. The figures and `pulse` need the record that `comparison-record`
+builds once from the files from 1982, and the products built after it hold what they take from it; `make refresh`
+runs it first, and it finds itself done on every later day. Without it they are refused, and the refusal names the
+command. A figure's bundle that is not built, a refused claim among the
 reasons, stays as it was: the steps after it run, and `make refresh` fails at its end.
+
+### The first filling
+
+A server has its numbers after one run of each command below, in this order, with the environment of "Run it locally".
+After that `make refresh`, or the same commands without the once-only ones, keeps them.
+
+**A new server.**
+
+1. `db upgrade --plane player`, then `curated-import` and `dataset-show` for the daily temperature, as above.
+2. The files from 1982 to 2020: `python3 scripts/baseline_fetch.py`. Then `heatwave-climatology`. Nothing else runs
+   beside the fetch.
+3. `days-load`, which loads from 1 January 2020, then `series-build`.
+4. `comparison-record`.
+5. `ocean-temperature`, `el-nino`, `seas`.
+6. `heatwave-detect --baseline 1982-2011`, then `--baseline 1991-2020`; `marine-heatwaves`; `places-today`.
+7. `interactive-build --id el-nino-peru`, `--id sea-surface-years`, `--id pulse`.
+8. `sea-ice`, `reef-heat`, `sea-slices`, `sea-this-month`, `sea-under`, `slow-records`, `argo-index`, `ocean-floats`.
+
+**A server that comes from 1.0.0.** It holds the files, the thresholds and the detection already.
+
+1. `db upgrade --plane player`, then `curated-import`.
+2. `days-load`, then `series-build`: its method is new (`region-mean-v2`), so this first run works every month out
+   again.
+3. Steps 4 to 8 above. The first `marine-heatwaves` works every year from 2020 out.
+
+The Globe needs no step: it reads the range NOAA declares valid as it draws, and no day file is written again.
+
+**Times, measured on one Apple-silicon Mac on 30 December 2026, under load from other work**, with files to 27 December
+2026 already on disk. A server's will differ.
+
+| Command | Time |
+|---|---|
+| `comparison-record`, first | about 18 minutes |
+| `comparison-record`, again with nothing new | 2 seconds |
+| `ocean-temperature`, first | about 2 minutes |
+| `marine-heatwaves`, first | about 4 to 5 minutes |
+| `el-nino`, `seas`, `places-today` | under half a minute each |
+| `ocean-floats` | under a minute |
+| `pulse` and both figures, with the products and the record held | under half a minute together |
+
+Not measured here: the fetch of the files, `heatwave-climatology`, `days-load`, `series-build`, `heatwave-detect` and
+the commands of step 8 other than `ocean-floats`.
 
 | Command | Does |
 |---|---|
@@ -154,7 +198,7 @@ reasons, stays as it was: the steps after it run, and `make refresh` fails at it
 | `marine-heatwaves` | From 2020, the share of the ocean in a heatwave against both baselines and the shown day's map and shares (RFC-023). Run after `heatwave-detect`; it refuses a share the detection has not published. `pulse` refuses to build without it |
 | `ocean-temperature` | From the raw files of 2020 on, each day's mean temperature of the band, the Mediterranean and the Coral Sea box and the anomaly of the band and of each named sea (RFC-023). Reads only the days whose files changed. The year chart, `el-nino`, `seas` and `pulse` refuse to build without it |
 | `el-nino`, `seas` | El Niño watch and the named seas (RFC-023), from what `ocean-temperature` holds. The El Niño figure and `pulse` refuse to build without them |
-| `comparison-record [--check]` | Builds, once, what Pulse and the year chart and El Niño figures show of 1982 to 2019, from every raw file of those years and January 2020 and the 1982-2011 thresholds (RFC-023); `--check` checks the record held and names inputs that have changed. No step of `make refresh`; the figures and `pulse` need it |
+| `comparison-record [--check]` | Builds, once, what Pulse and the year chart and El Niño figures show of 1982 to 2019, from every raw file of those years and January 2020 and the 1982-2011 thresholds (RFC-023); `--check` checks the record held and names inputs that have changed. In `make refresh`, before the products; the figures and `pulse` need it |
 
 Each command but `curated-import`, `dataset-show` and `datasets-export` writes a row of `ocean_run` for each period it
 works on and, with the pipeline URL set, one of the platform's `ingestion_runs`. `days-load`, `series-build` and
