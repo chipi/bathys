@@ -1006,7 +1006,8 @@ A current of water that goes round in a circle. In the sea,
 eddies can bring nutrients up from colder, deeper water.
 
 **Long read**
-The visible name of a feature article on the Atlas.
+The visible name of a feature article, everywhere a reader sees it; the list of them is headed
+"Long reads". Documents, keys and addresses keep "feature article".
 
 **eDNA (Environmental DNA)**
 Genetic material that living things leave behind, collected from

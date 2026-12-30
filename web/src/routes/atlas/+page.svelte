@@ -90,7 +90,9 @@
 						<h2 id="fr-follow">{words.follow}</h2>
 						<p>{words.followLine}</p>
 					</div>
-					<a href="/atlas/articles#part-follow-an-animal">{words.allAnimals(front.animals)}</a>
+					<a class="lead-on" href="/atlas/articles#part-follow-an-animal"
+						>{words.allAnimals(front.animals)}</a
+					>
 				</header>
 				<div class="fr-reads">
 					{#each front.follow as card (card.href)}{@render read(card)}{/each}
@@ -104,7 +106,7 @@
 						<h2 id="fr-dives">{words.dives}</h2>
 						<p>{words.divesLine}</p>
 					</div>
-					<a href="/atlas/articles">{words.allReads}</a>
+					<a class="lead-on" href="/atlas/articles">{words.allReads}</a>
 				</header>
 				<div class="fr-reads three">
 					{#each front.dives as card (card.href)}{@render read(card)}{/each}
@@ -182,7 +184,7 @@
 		outline-offset: 3px;
 	}
 	.fr-open a,
-	.fr-row a {
+	.fr-row a:not(.lead-on) {
 		color: var(--ink);
 		text-decoration: none;
 	}
@@ -303,13 +305,6 @@
 		margin: 6px 0 0;
 		color: var(--muted);
 		max-width: 62ch;
-	}
-	.fr-row header > a {
-		color: var(--link);
-		white-space: nowrap;
-		min-height: 44px;
-		display: inline-flex;
-		align-items: center;
 	}
 	.fr-reads {
 		display: grid;

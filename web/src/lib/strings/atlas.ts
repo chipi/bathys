@@ -1,7 +1,7 @@
 export const atlas = {
 	name: 'Atlas',
 	title: 'Atlas · Bathys',
-	line: 'Every place, species, ship or machine, expedition and organization in Bathys.',
+	line: 'Every place, species, ship, expedition and organization in Bathys, and the long reads about them.',
 	kindsLabel: 'Kinds',
 	front: {
 		longRead: 'Long read',
@@ -23,7 +23,7 @@ export const atlas = {
 		}
 	},
 	articles: {
-		title: 'Every feature article',
+		title: 'Long reads',
 		line: 'The long reads of the Atlas, each about one place: its wrecks, reefs, vent fields and the routes animals travel.',
 		subject: 'About'
 	},
@@ -110,7 +110,7 @@ export const atlas = {
 			one: 'Species',
 			noun: 'species',
 			intro:
-				'The animals, plants and seaweeds the feature articles follow, in photographs and in our own drawings.',
+				'The animals, plants and seaweeds the long reads follow, in photographs and in our own drawings.',
 			subkinds: {
 				fish: ['Fish', 'fish'],
 				shark: ['Sharks', 'shark'],
@@ -233,7 +233,7 @@ export const atlas = {
 		supportShip: 'its support ship',
 		carriedAboard: 'carried aboard',
 		read: 'Read',
-		feature: (title: string) => `Feature article: ${title} →`,
+		feature: (title: string) => `Long read: ${title} →`,
 		story: (title: string) => `Story: ${title} →`,
 		science: (title: string) => `Science: ${title} →`,
 		assets: 'Ships and machines',

@@ -513,6 +513,9 @@ value yet.
 
 Names of places, species and linked objects stand in the text face, upright; a linked name takes
 `--link` and its kind's dot, and its line under the pointer. Only a scientific name is italic, in the reading serif.
+A reader sees a feature article named a long read, and the list of them "Long reads". A link that leads
+on to a list is amber, 44px high, with no line under it until it is pointed at or focused; a link in
+running prose is underlined.
 The feature article adds a serif for reading (UXS-001). Fonts are served
 by Bathys. The fonts for Arabic, Devanagari and Chinese, Japanese and
 Korean are open.
@@ -563,7 +566,8 @@ the Cousteau accents of BA-05 §2.1.
 ## Changelog
 
 - v0.41 · 2026-12-30 · Names are upright in the text face and only scientific names italic; the catalogues of missions and
-  research assets are named Expeditions and Ships and machines.
+  research assets are named Expeditions and Ships and machines, and feature articles Long reads; one
+  style for a link that leads on.
 - v0.40 · 2026-12-29 · The map played week by week: §surface-map (UXS-017).
 - v0.39 · 2026-12-29 · A craft's dive, a second view of its model: §url-structure.
 - v0.38 · 2026-12-29 · The craft side by side (`/atlas/models`): §url-structure, §surface-map (UXS-016).

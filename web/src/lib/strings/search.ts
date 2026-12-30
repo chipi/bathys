@@ -15,7 +15,7 @@ export const search = {
 		asset: 'Ships and machines',
 		mission: 'Expeditions and events',
 		organization: 'Organizations',
-		feature: 'Feature articles',
+		feature: 'Long reads',
 		story: 'Stories',
 		science: 'Science',
 		term: 'Glossary',
