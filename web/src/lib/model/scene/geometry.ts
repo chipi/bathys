@@ -767,6 +767,13 @@ function planLoft(p: Params) {
 				.map((q): Span => [q.x, q.y])
 		])
 	);
+	// The box round each rim: a point outside it is outside the hollow, with no need to measure how far.
+	const rimBoxes = new Map(
+		[...rims].map(([r, points]) => {
+			const [zs, ys] = [0, 1].map((k) => points.map((q) => q[k]));
+			return [r, [Math.min(...zs), Math.max(...zs), Math.min(...ys), Math.max(...ys)]];
+		})
+	);
 	const [first] = rims.values();
 	const hollow = first
 		? { points: first, reach: Math.max(...first.map((q) => Math.abs(q[0]))) }
@@ -882,15 +889,18 @@ function planLoft(p: Params) {
 		const { centre } = r;
 		const d = [z - centre[0], y - centre[1]];
 		let nearest = Infinity;
-		outline.forEach((a, i) => {
+		// Plain numbers: this runs for every side of the rim at every point of the skin near it.
+		for (let i = 0; i < outline.length; i++) {
+			const a = outline[i];
 			const b = outline[(i + 1) % outline.length];
-			const e = [b[0] - a[0], b[1] - a[1]];
-			const det = d[1] * e[0] - d[0] * e[1];
-			if (!det) return;
-			const t = ((a[1] - centre[1]) * e[0] - (a[0] - centre[0]) * e[1]) / det;
+			const ez = b[0] - a[0];
+			const ey = b[1] - a[1];
+			const det = d[1] * ez - d[0] * ey;
+			if (!det) continue;
+			const t = ((a[1] - centre[1]) * ez - (a[0] - centre[0]) * ey) / det;
 			const s = ((a[1] - centre[1]) * d[0] - (a[0] - centre[0]) * d[1]) / det;
 			if (t > 0 && s >= 0 && s <= 1) nearest = Math.min(nearest, t);
-		});
+		}
 		return 1 / nearest;
 	};
 	const sink = (x: number, y: number, z: number): Span => {
@@ -905,6 +915,8 @@ function planLoft(p: Params) {
 		for (const r of recesses) {
 			if (isHollow(r)) {
 				if (!(out[0] > r.floor!)) continue;
+				const [left, right, low, high] = rimBoxes.get(r)!;
+				if (out[1] < left || out[1] > right || y < low || y > high) continue;
 				const rim = toRim(r, out[1], y);
 				// Steepest at the rim, so that the edge is crisp; level where it meets the floor.
 				const s = THREE.MathUtils.clamp((1 - rim) / (1 - r.inner), 0, 1);
@@ -948,7 +960,11 @@ function planLoft(p: Params) {
 			// Each cell is split along its shorter diagonal, so that a recess's slanting edge does not
 			// come out saw-toothed.
 			const far = (i1: number, i2: number) =>
-				Math.hypot(...[0, 1, 2].map((j) => position[i1 * 3 + j] - position[i2 * 3 + j]));
+				Math.hypot(
+					position[i1 * 3] - position[i2 * 3],
+					position[i1 * 3 + 1] - position[i2 * 3 + 1],
+					position[i1 * 3 + 2] - position[i2 * 3 + 2]
+				);
 			if (far(a + 1, b) <= far(a, b + 1)) index.push(a, a + 1, b, a + 1, b + 1, b);
 			else index.push(a, a + 1, b + 1, a, b + 1, b);
 		}
