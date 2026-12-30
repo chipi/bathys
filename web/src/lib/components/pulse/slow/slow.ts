@@ -41,6 +41,13 @@ export interface SlicesData {
 	layers: Shapes;
 }
 
+export interface EquatorPoint {
+	lon: number;
+	depth: number;
+	value: number;
+	temperature: number;
+}
+
 export interface MonthData {
 	id: string;
 	year: number;
@@ -48,6 +55,8 @@ export interface MonthData {
 	usual: [number, number];
 	levels: number[];
 	encode: { month: Scale; temperature: Scale };
+	/** The cut along the Equator, the mean across it: as "Under the surface" counts it. */
+	equator: { 'half-width': number; warm: EquatorPoint; cool: EquatorPoint };
 	layers: Shapes;
 }
 
@@ -256,4 +265,25 @@ export function placesAlong(
 		}
 	}
 	return { put, near: near.length };
+}
+
+/** The bytes along a line as `section` reads them, as the mean of the grid's rows within
+ * `half` degrees of the Equator. */
+export function acrossEquator(
+	grid: Uint8Array,
+	levels: number,
+	points: Point[],
+	half: number
+): Float32Array {
+	const rows = Array.from({ length: half * 2 }, (_, i) => -half + 0.5 + i);
+	const out = new Float32Array(levels * points.length);
+	for (const lat of rows) {
+		const one = section(
+			grid,
+			levels,
+			points.map((p) => [lat, p[1]])
+		);
+		for (let i = 0; i < out.length; i++) out[i] += one[i] / rows.length;
+	}
+	return out;
 }

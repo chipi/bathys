@@ -12,7 +12,8 @@ area stands on zero: the first year's heat, and the first year's level. -->
 	let wide = $state(0);
 	const W = $derived(Math.max(320, wide || 1440));
 	const narrow = $derived(W < 700);
-	const edge = $derived(narrow ? 16 : 58);
+	// The page's own edge is outside the picture, so that one left edge runs down the page.
+	const edge = 0;
 	const ROW = 168;
 
 	const FIRST = 1955;
@@ -82,6 +83,18 @@ area stands on zero: the first year's heat, and the first year's level. -->
 		)
 	);
 
+	// The drawing in words, with its numbers.
+	const spoken = $derived(
+		[
+			heatRow && `${c.heat}: ${c.ofAll(heatRow.count, heatRow.more.toString(), heatRow.first)}.`,
+			seaRow &&
+				`${c.sea}: ${c.rise(`+${seaRow.cm.toFixed(1)}`)}, ${c.span(seaRow.first, seaRow.last)}.`,
+			acidRow &&
+				`${c.acid}: pH ${c.ph(acidRow.first, acidRow.last)}, ${c.voyages(acidRow.voyages)}.`,
+			`${c.oxygen}: ${c.oxygenLess}, ${c.noLine}.`
+		].filter(Boolean) as string[]
+	);
+
 	const STRIPES = {
 		stops: [0, 0.25, 0.5, 0.75, 1],
 		colours: [
@@ -111,88 +124,95 @@ area stands on zero: the first year's heat, and the first year's level. -->
 		<h2 id="ps-currents">{c.title}</h2>
 		<p>{c.lead}</p>
 	</div>
-	<div bind:clientWidth={wide}>
-		<svg viewBox="0 0 {W} {tall}" height={tall} role="img" aria-label={c.alt}>
-			<defs>
-				<linearGradient id="ps-heat" x2="1">
-					<stop stop-color="#3f8fc4" stop-opacity=".25" /><stop
-						offset="1"
-						stop-color="#ffb964"
-						stop-opacity=".62"
-					/>
-				</linearGradient>
-				<linearGradient id="ps-sea" x2="1">
-					<stop stop-color="#2f7fb8" stop-opacity=".25" /><stop
-						offset="1"
-						stop-color="#8fe3ff"
-						stop-opacity=".62"
-					/>
-				</linearGradient>
-			</defs>
-			{#each years as year (year)}
-				<path class="year" d="M{x(year)} 20V{tall - 26}" />
-				<text class="small" x={x(year)} y={tall - 6} text-anchor="middle">{year}</text>
-			{/each}
-			{#snippet title(name: string, sub: string, value: string, under: string)}
-				<text class="name" x={edge} y="34">{name}</text>
-				<text class="value" x={W - edge} y="34" text-anchor="end">{value}</text>
-				{#if !narrow}
-					<text class="small" x={edge} y="55">{sub}</text>
-					<text class="small" x={W - edge} y="55" text-anchor="end">{under}</text>
+	<div class="picture">
+		<div bind:clientWidth={wide}>
+			<svg viewBox="0 0 {W} {tall}" height={tall} role="img" aria-label={c.alt(spoken)}>
+				<defs>
+					<linearGradient id="ps-heat" x2="1">
+						<stop stop-color="#3f8fc4" stop-opacity=".25" /><stop
+							offset="1"
+							stop-color="#ffb964"
+							stop-opacity=".62"
+						/>
+					</linearGradient>
+					<linearGradient id="ps-sea" x2="1">
+						<stop stop-color="#2f7fb8" stop-opacity=".25" /><stop
+							offset="1"
+							stop-color="#8fe3ff"
+							stop-opacity=".62"
+						/>
+					</linearGradient>
+				</defs>
+				{#each years as year (year)}
+					<path class="year" d="M{x(year)} 20V{tall - 26}" />
+					<text class="small" x={x(year)} y={tall - 6} text-anchor="middle">{year}</text>
+				{/each}
+				{#snippet title(name: string, sub: string, value: string, under: string)}
+					<text class="name" x={edge} y="34">{name}</text>
+					<text class="value" x={W - edge} y="34" text-anchor="end">{value}</text>
+					{#if !narrow}
+						<text class="small" x={edge} y="55">{sub}</text>
+						<text class="small" x={W - edge} y="55" text-anchor="end">{under}</text>
+					{/if}
+				{/snippet}
+				{#if heatRow}
+					<g transform="translate(0 {at('heat')})">
+						{@render title(
+							c.heat,
+							c.heatIn(heatRow.first),
+							heatRow.most === heatRow.last ? c.most(heatRow.last) : c.mostWas(heatRow.most),
+							heatRow.most === heatRow.last
+								? c.ofAll(heatRow.count, heatRow.more.toString(), heatRow.first)
+								: c.last(heatRow.more.toString(), heatRow.last, heatRow.first)
+						)}
+						<path d={heatRow.area} fill="url(#ps-heat)" />
+						<path class="zero" d="M{heatRow.start} {heatRow.zero}H{heatRow.end[0]}" />
+						<path class="line" d={heatRow.line} stroke="#ffd9a6" />
+						<circle cx={heatRow.end[0]} cy={heatRow.end[1]} r="4" />
+					</g>
 				{/if}
-			{/snippet}
-			{#if heatRow}
-				<g transform="translate(0 {at('heat')})">
-					{@render title(
-						c.heat,
-						c.heatIn(heatRow.first),
-						heatRow.most === heatRow.last ? c.most(heatRow.last) : c.mostWas(heatRow.most),
-						heatRow.most === heatRow.last
-							? c.ofAll(heatRow.count, heatRow.more.toString(), heatRow.first)
-							: c.last(heatRow.more.toString(), heatRow.last, heatRow.first)
-					)}
-					<path d={heatRow.area} fill="url(#ps-heat)" />
-					<path class="zero" d="M{heatRow.start} {heatRow.zero}H{heatRow.end[0]}" />
-					<path class="line" d={heatRow.line} stroke="#ffd9a6" />
-					<circle cx={heatRow.end[0]} cy={heatRow.end[1]} r="4" />
+				{#if seaRow}
+					<g transform="translate(0 {at('sea')})">
+						{@render title(
+							c.sea,
+							c.seaSince(seaRow.first),
+							c.rise(`+${seaRow.cm.toFixed(1)}`),
+							c.span(seaRow.first, seaRow.last)
+						)}
+						<path d={seaRow.area} fill="url(#ps-sea)" />
+						<path class="zero" d="M{seaRow.start} {seaRow.zero}H{seaRow.end[0]}" />
+						<path class="line" d={seaRow.line} stroke="#c9f1ff" />
+						<circle cx={seaRow.end[0]} cy={seaRow.end[1]} r="4" />
+					</g>
+				{/if}
+				{#if acidRow}
+					<g transform="translate(0 {at('acid')})">
+						{@render title(
+							c.acid,
+							c.acidSince(acidRow.since),
+							c.ph(acidRow.first, acidRow.last),
+							c.voyages(acidRow.voyages)
+						)}
+						{#each acidRow.dots as [cx, cy], i (i)}<circle
+								class="voyage"
+								{cx}
+								{cy}
+								r="2.1"
+							/>{/each}
+						<path class="line" d="M{acidRow.line[0]}L{acidRow.line[1]}" stroke="#eafff4" />
+						<circle cx={acidRow.line[1][0]} cy={acidRow.line[1][1]} r="4" />
+					</g>
+				{/if}
+				<g transform="translate(0 {at('oxygen')})">
+					{@render title(c.oxygen, c.oxygenSince, c.oxygenLess, c.noLine)}
+					<path class="dotted" d="M{x(1957)} 92C{x(1985)} 96 {x(1995)} 126 {x(2017)} 132" />
+					<circle cx={x(1957)} cy="92" r="4" />
+					<circle cx={x(2017)} cy="132" r="4" />
+					{#if !narrow}<text class="small" x={x(1986)} y="154" text-anchor="middle">{c.ends}</text
+						>{/if}
 				</g>
-			{/if}
-			{#if seaRow}
-				<g transform="translate(0 {at('sea')})">
-					{@render title(
-						c.sea,
-						c.seaSince(seaRow.first),
-						c.rise(`+${seaRow.cm.toFixed(1)}`),
-						c.span(seaRow.first, seaRow.last)
-					)}
-					<path d={seaRow.area} fill="url(#ps-sea)" />
-					<path class="zero" d="M{seaRow.start} {seaRow.zero}H{seaRow.end[0]}" />
-					<path class="line" d={seaRow.line} stroke="#c9f1ff" />
-					<circle cx={seaRow.end[0]} cy={seaRow.end[1]} r="4" />
-				</g>
-			{/if}
-			{#if acidRow}
-				<g transform="translate(0 {at('acid')})">
-					{@render title(
-						c.acid,
-						c.acidSince(acidRow.since),
-						c.ph(acidRow.first, acidRow.last),
-						c.voyages(acidRow.voyages)
-					)}
-					{#each acidRow.dots as [cx, cy], i (i)}<circle class="voyage" {cx} {cy} r="2.1" />{/each}
-					<path class="line" d="M{acidRow.line[0]}L{acidRow.line[1]}" stroke="#eafff4" />
-					<circle cx={acidRow.line[1][0]} cy={acidRow.line[1][1]} r="4" />
-				</g>
-			{/if}
-			<g transform="translate(0 {at('oxygen')})">
-				{@render title(c.oxygen, c.oxygenSince, c.oxygenLess, c.noLine)}
-				<path class="dotted" d="M{x(1957)} 92C{x(1985)} 96 {x(1995)} 126 {x(2017)} 132" />
-				<circle cx={x(1957)} cy="92" r="4" />
-				<circle cx={x(2017)} cy="132" r="4" />
-				{#if !narrow}<text class="small" x={x(1986)} y="154" text-anchor="middle">{c.ends}</text
-					>{/if}
-			</g>
-		</svg>
+			</svg>
+		</div>
 	</div>
 
 	<!-- On a narrow screen the lines of words stand under the picture. -->
@@ -251,12 +271,20 @@ area stands on zero: the first year's heat, and the first year's level. -->
 		margin: 0;
 		color: #cfe3ee;
 	}
+	.picture {
+		padding-inline: var(--pf-edge);
+	}
 	svg {
+		overflow: visible;
 		display: block;
 		inline-size: 100%;
 	}
+	/* Words stand clear of the lines of the years. */
 	text {
 		fill: #fff;
+		paint-order: stroke;
+		stroke: #083760;
+		stroke-width: 4px;
 	}
 	.name {
 		font-size: 19px;

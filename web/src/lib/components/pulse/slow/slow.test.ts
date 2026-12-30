@@ -1,8 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { acidOf, heatOf, riseOf } from './records.ts';
 import { extremes, paintCut, shown, type Sea } from './paint.ts';
-import { addressOf, floorAlong, placesAlong, unpack, viewOf, walk, type Point } from './slow.ts';
-import { cutSentence, nearest, type Found } from './words.ts';
+import {
+	acrossEquator,
+	addressOf,
+	floorAlong,
+	placesAlong,
+	unpack,
+	viewOf,
+	walk,
+	type Point
+} from './slow.ts';
+import { cutSentence, monthHeadline, nearest, type Found } from './words.ts';
 import { slow as words } from '#lib/strings/pulse-slow.ts';
 
 const LINES = {
@@ -285,5 +294,39 @@ describe('the slow records', () => {
 		});
 
 		expect(acid).toMatchObject({ since: 1988, first: '8.12', last: '8.05', fall: '−0.07' });
+	});
+});
+
+describe('the newest month', () => {
+	const month = 'November 2026';
+
+	it('has a headline of its own, by what the cut shows below the surface', () => {
+		expect(monthHeadline(found(), month)).toContain(
+			'In November 2026, water along this cut was far warmer'
+		);
+		const cool = found({ high: { value: 1, depth: 100, point: [0, 0] } });
+		expect(monthHeadline(cool, month)).toContain('far cooler');
+		const flat = found({
+			high: { value: 1, depth: 100, point: [0, 0] },
+			low: { value: -1, depth: 100, point: [0, 0] }
+		});
+		expect(monthHeadline(flat, month)).toBe('The sea below the surface in November 2026.');
+		expect(monthHeadline(null, month)).toBe('The sea below the surface in November 2026.');
+	});
+
+	it('along the Equator is the mean of the rows either side of it', () => {
+		const grid = new Uint8Array(64800);
+		// The rows at 1.5 S, 0.5 S, 0.5 N and 1.5 N.
+		[10, 20, 30, 40].forEach((value, i) => grid.fill(value, (88 + i) * 360, (89 + i) * 360));
+
+		expect([...acrossEquator(grid, 1, [[0, -113.5]], 2)]).toEqual([25]);
+	});
+
+	it('says a place along the Equator by its longitude alone', () => {
+		const high = { value: 13.3, depth: 120, point: [0, -113.5] as Point, where: '113.5° W' };
+
+		const said = cutSentence('month', found({ high }), false, { name: 'November', long: month });
+
+		expect(said).toContain('13.3 °C warmer than usual in November, at about 120 m near 113.5° W');
 	});
 });

@@ -113,7 +113,9 @@ layers.
 - `sea-this-month` (`sea_this_month.py`, reading with `sea_month.py`) takes the newest month of the floats' mapped
   temperature against the same month of 2004 to 2018, counted once from the provider's record of 695 MB, which is
   removed once reduced. The mapping overshoots where few floats reported: under a surface of 25 °C or more no level
-  reads warmer than the surface. A warm patch that is high from the surface down stays.
+  reads warmer than the surface. A warm patch that is high from the surface down stays. For the cut along the
+  Equator it also counts the warmest and the coolest of the mean from 2° south to 2° north, down to 400 m, the box of
+  "Under the surface", so that one month has one number.
 - `slow-records` (`slow_records.py`) publishes `sea-heat`, `sea-level` and `sea-acidity`, each with its own evidence,
   so that each is shown only where its provider's terms allow. A year of sea level counts once it holds its January
   and its December.

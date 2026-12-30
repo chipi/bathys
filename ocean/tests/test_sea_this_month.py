@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 from tests.test_sea_month import Provider
 
-from bathys_ocean import products, sea_this_month
+from bathys_ocean import products, sea_month, sea_this_month
 
 
 @pytest.mark.parametrize("today", [date(2027, 1, 1), date(2027, 1, 2), date(2027, 1, 31)])
@@ -54,3 +54,35 @@ def test_a_month_that_reads_no_sea_is_not_published():
 
     with pytest.raises(products.CheckFailed):
         sea_this_month.check(Month())
+
+
+def made_month():
+    """A month on the floats' grid with a warm patch below the eastern Equator, high only north
+    of it, so that the line on the Equator and the mean across it differ."""
+    pressure = np.array([2.5, 100.0, 120.0, 400.0, 500.0])
+    lat, lon = np.arange(-4.5, 5.0), np.arange(-179.5, 180.0)
+    usual = np.full((5, lat.size, lon.size), 15.0, "f4")
+    temperature = usual + 0.5
+    at = np.ix_([2], np.flatnonzero(np.abs(lat) < 2), np.flatnonzero(lon == -113.5))
+    temperature[at] = 15 + 13.3
+    temperature[2, np.flatnonzero(lat == 0.5)[0], np.flatnonzero(lon == -114.5)[0]] = 30.0
+    temperature[4] = 45.0
+    return sea_month.Month(2026, 11, pressure, lat, lon, temperature, usual, [], 0)
+
+
+def test_the_equator_is_the_mean_across_it_and_stops_at_400_m():
+    found = sea_this_month.equator(made_month())
+
+    assert found["warm"] == {"lon": -113.5, "depth": 120.0, "value": 13.3, "temperature": 28.3}
+
+
+def test_the_equator_agrees_with_under_the_surface():
+    """Runs where both views are on the branch: one month, one number."""
+    sea_under = pytest.importorskip("bathys_ocean.sea_under")
+    month = made_month()
+
+    said, _, _ = sea_under.cut_month(month)
+    warm = sea_this_month.equator(month)["warm"]
+
+    lon, depth, value = said["peak"]
+    assert (lon, depth, value) == (warm["lon"] % 360, warm["depth"], warm["value"])

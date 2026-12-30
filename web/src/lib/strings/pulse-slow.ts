@@ -49,11 +49,21 @@ export const slow = {
 			`The colour is ${month} against the usual, which is the average of that month from ${first} to ${last}: each ${name} of those years. Grey was not measured.`
 	},
 	opening: 'The sea cut open from the surface to the floor.',
+	openingUpper: 'The upper 500 m of the sea, cut open.',
+	equatorMean: 'Along the Equator this month is the mean from 2° south to 2° north.',
+	// The newest month has a headline of its own: an El Niño is no slow change.
+	monthHeadline: {
+		warmer: (month: string) =>
+			`In ${month}, water along this cut was far warmer than usual below the surface.`,
+		cooler: (month: string) =>
+			`In ${month}, water along this cut was far cooler than usual below the surface.`,
+		plain: (month: string) => `The sea below the surface in ${month}.`
+	},
 	path: 'The dotted path is simplified.',
 	averages: (first: number, last: number) =>
 		`An average of many years, ${first} to ${last}, not the state of today.`,
 	placesShown: (shown: number, near: number) =>
-		`${shown} of our ${near} places near this line are named.`,
+		`The picture names ${shown} of the ${near} places near this line that Bathys tells of.`,
 	legend: {
 		oxygen: ['rich in oxygen', 'less', 'almost none'],
 		degrees: (value: number) => `${value} °C`,
@@ -140,6 +150,8 @@ export const slow = {
 		there: (sentence: string, temperature: string) =>
 			`${sentence}, where the water was ${temperature} °C`
 	},
+	longitude: (lon: number) => `${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? 'E' : 'W'}`,
+	runs: (parts: string) => `The picture runs, from left to right: ${parts}.`,
 	least: 'least oxygen',
 	warmest: 'warmest against the usual',
 	map: {
@@ -204,12 +216,12 @@ export const slow = {
 		stripes: 'Heat in the upper 700 m, year by year',
 		year: 'Year',
 		heatValue: (first: number) => `Heat more than in ${first}, thousand billion billion joules`,
-		alt: 'Four lines over the years: heat in the sea, sea level, acidity and oxygen. Their values are in words beside each.'
+		alt: (lines: string[]) => `Four records over the years. ${lines.join(' ')}`
 	},
 	breathe: {
 		title: 'Where the sea can hardly breathe',
 		text: (share: string) =>
-			`Oxygen at 400 m (1,300 ft). In the dark water, ${share} of the sea at this depth, there is too little for most fish. Tuna and sharks stay above it; some squid can live in it. As the sea warms, it takes up less oxygen and stirs less down.`,
+			`Oxygen at 400 m (1,300 ft). In the dark water, ${share} of the sea at this depth, there is too little for most fish: under 60 micromoles of oxygen a kilogram. Tuna and sharks stay above it; some squid can live in it. As the sea warms, it takes up less oxygen and stirs less down.`,
 		alt: 'A world map of the oxygen at 400 m: little in the eastern tropical Pacific, the north Pacific and the north of the Indian Ocean.'
 	},
 	sources: {

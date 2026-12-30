@@ -19,6 +19,11 @@ ID = "sea-this-month"
 ENCODE = {"off": -10.0, "step": 0.1}
 #: The floats dive to 2,000 dbar and are mapped to 1,975.
 BOTTOM = 2000
+#: The cut along the Equator: the mean of this many degrees either side of it, between these
+#: degrees east, down to this depth; the box of "Under the surface" (``sea-under``).
+HALF_WIDTH = 2.0
+WEST, EAST = 130.0, 281.0
+EQUATOR_BOTTOM = 400.0
 DATASET = products.Dataset(
     provider="Scripps Institution of Oceanography",
     dataset_id="scripps-rg-argo",
@@ -52,6 +57,41 @@ def on_levels(field: np.ndarray, pressure: np.ndarray, lat: np.ndarray) -> np.nd
         t = np.clip((depth - pressure[above - 1]) / (pressure[above] - pressure[above - 1]), 0, 1)
         out[k, first : first + field.shape[1]] = field[above - 1] * (1 - t) + field[above] * t
     return out
+
+
+def equator(month: sea_month.Month) -> dict:
+    """The warmest and the coolest against usual of the cut along the Equator, each the mean of
+    ``HALF_WIDTH`` degrees either side, with the water's own temperature there."""
+    east = month.lon % 360
+    levels = np.flatnonzero(month.pressure <= EQUATOR_BOTTOM)
+    rows = np.flatnonzero(np.abs(month.lat) <= HALF_WIDTH)
+    columns = np.flatnonzero((east >= WEST) & (east <= EAST))
+    columns = columns[np.argsort(east[columns])]
+    at = np.ix_(levels, rows, columns)
+
+    def mean(field: np.ndarray) -> np.ndarray:
+        held = np.isfinite(field)
+        count = held.sum(axis=1)
+        total = np.where(held, field, 0).sum(axis=1)
+        return np.where(count, total / np.maximum(count, 1), np.nan)
+
+    difference = mean((month.temperature - month.usual)[at])
+    temperature = mean(month.temperature[at])
+
+    def point(index: int) -> dict:
+        k, i = np.unravel_index(index, difference.shape)
+        return {
+            "lon": float(month.lon[columns][i]),
+            "depth": float(month.pressure[levels][k]),
+            "value": round(float(difference[k, i]), 1),
+            "temperature": round(float(temperature[k, i]), 1),
+        }
+
+    return {
+        "half-width": HALF_WIDTH,
+        "warm": point(np.nanargmax(difference)),
+        "cool": point(np.nanargmin(difference)),
+    }
 
 
 def layers_of(month: sea_month.Month) -> dict[str, dict[str, np.ndarray]]:
@@ -91,8 +131,9 @@ def build(out: Path, month: sea_month.Month) -> built.Bundle:
         "bottom": BOTTOM,
         "encode": {"month": ENCODE, "temperature": SLICES["temperature"]},
         "trimmed": month.trimmed,
+        "equator": equator(month),
     }
-    method = f"{sea_month.METHOD_VERSION}-bundle-v2"
+    method = f"{sea_month.METHOD_VERSION}-bundle-v3"
     return products.write(out, ID, method, month.inputs, said, layers_of(month))
 
 
@@ -109,7 +150,7 @@ def publish(
     year, number = sea_month.newest_month(today, root, download)
     usual = sea_month.read_usual(root, download)
     month = sea_month.read_month(root, year, number, usual, download)
-    method = f"{sea_month.METHOD_VERSION}-bundle-v2"
+    method = f"{sea_month.METHOD_VERSION}-bundle-v3"
     if products.manifest_of(ID, method, month.inputs)[1] == products.current_rev(out, ID):
         return 0
     bundle = build(out, month)

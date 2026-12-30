@@ -18,6 +18,7 @@ colour and the depth. -->
 		type Sea
 	} from './paint.ts';
 	import {
+		acrossEquator,
 		between,
 		CUTS,
 		floorAlong,
@@ -27,6 +28,7 @@ colour and the depth. -->
 		walk,
 		type Arrays,
 		type CutName,
+		type EquatorPoint,
 		type LayerName,
 		type Loaded,
 		type MonthData,
@@ -35,7 +37,16 @@ colour and the depth. -->
 		type SlicesData,
 		type View
 	} from './slow.ts';
-	import { cutSentence, depthSaid, nearest, oxygenWord, whereSaid, type Found } from './words.ts';
+	import {
+		cutSentence,
+		depthSaid,
+		monthHeadline,
+		nearest,
+		oxygenWord,
+		whereSaid,
+		type Extreme,
+		type Found
+	} from './words.ts';
 
 	let {
 		data,
@@ -79,6 +90,12 @@ colour and the depth. -->
 		const levels = data.levels;
 		const values = grid.arrays[layer === 'month' ? 'difference' : layer];
 		const measured = grid.arrays.measured;
+		// The newest month along the Equator is the mean across it.
+		const read =
+			layer === 'month' && view.cut.name === 'equator'
+				? (bytes: Uint8Array) =>
+						acrossEquator(bytes, levels.length, walked.points, month!.equator['half-width'])
+				: (bytes: Uint8Array) => section(bytes, levels.length, walked.points);
 		const scale = layer === 'month' ? month!.encode.month : data.encode[layer];
 		return {
 			layer,
@@ -86,12 +103,12 @@ colour and the depth. -->
 			width,
 			points: walked.points,
 			km: walked.km,
-			values: section(values, levels.length, walked.points),
-			measured: measured ? section(measured, levels.length, walked.points) : null,
+			values: read(values),
+			measured: measured ? read(measured) : null,
 			water:
 				layer === 'month'
 					? {
-							values: section(grid.arrays.temperature, levels.length, walked.points),
+							values: read(grid.arrays.temperature),
 							scale: month!.encode.temperature
 						}
 					: layer === 'change'
@@ -108,9 +125,21 @@ colour and the depth. -->
 
 	const deepest = $derived(sea ? sea.floor.reduce((a, b) => Math.max(a, b), 0) : 0);
 	const bottom = $derived(view.upper ? 500 : Math.max(6000, deepest * 1.05));
+	// The fixed cut along the Equator says what "Under the surface" says of the same month.
+	const fixed = (sea: Sea): [Extreme & { x: number }, Extreme & { x: number }] => {
+		const point = ({ lon, depth, value, temperature }: EquatorPoint) => {
+			const away = sea.points.map((p) => Math.abs(((p[1] - lon + 540) % 360) - 180));
+			const x = away.indexOf(Math.min(...away));
+			const where = words.longitude(lon);
+			return { value, depth, temperature, where, x, point: [0, lon] as Point };
+		};
+		return [point(month!.equator.cool), point(month!.equator.warm)];
+	};
+
 	const found = $derived.by((): (Found & { lowX: number; highX: number }) | null => {
 		if (!sea || draft) return null;
-		const [low, high] = extremes(sea, bottom);
+		const [low, high] =
+			sea.layer === 'month' && view.cut.name === 'equator' ? fixed(sea) : extremes(sea, bottom);
 		return {
 			km: sea.km,
 			deepest,
@@ -245,7 +274,7 @@ colour and the depth. -->
 		return (all[view.cut.name] ?? []).map(([x, depth, tx, down, [title, sub]]) => ({
 			x: x * W,
 			y: y(depth),
-			tx: tx * W,
+			tx: Math.min(tx * W, W - 300),
 			ty: y(down),
 			title,
 			sub
@@ -417,7 +446,9 @@ colour and the depth. -->
 	<div class="sky">
 		<div class="say">
 			<ViewSwitch current="slow" />
-			<h1 id="ps-head">{words.headline}</h1>
+			<h1 id="ps-head">
+				{view.layer === 'month' && month ? monthHeadline(found, monthLong) : words.headline}
+			</h1>
 		</div>
 		<div class="inset">
 			<SlowMapDraw {relief} colour={mapColour} {line} probe={probe?.point ?? null} ondraw={drawn} />
@@ -432,6 +463,7 @@ colour and the depth. -->
 		<svg
 			viewBox="0 0 {W} {H}"
 			role="application"
+			aria-describedby="ps-about"
 			tabindex="0"
 			aria-label={words.picture.alt(words.cuts[view.cut.name], layerName(view.layer))}
 			onpointermove={point}
@@ -480,9 +512,10 @@ colour and the depth. -->
 					text-anchor={pointedX > W * 0.68 ? 'end' : 'start'}>{pointed.name}</text
 				>
 			{/if}
-			{#each along.put as { place, x, left } (place.id)}
+			{#each along.put as { place, x, left, long } (place.id)}
 				<a href={place.href} class="place" aria-label={place.name}>
 					<path d="M{x} 0V8" />
+					<rect x={left} y="0" width={Math.max(44, long)} height="44" />
 					<circle cx={x} cy="3" r="3.5" />
 					<text x={left} y="23">{place.name}</text>
 				</a>
@@ -510,8 +543,18 @@ colour and the depth. -->
 		{#if !sea}<p class="wait" role="status">{failed ? words.failed : words.loading}</p>{/if}
 	</div>
 
-	{#if captions.length}
+	{#if captions.length || marks.ticks.length}
 		<ul class="told">
+			{#if marks.ticks.length}
+				<li>
+					{words.runs(
+						[...marks.ticks, ...marks.names]
+							.sort((a, b) => a.x - b.x)
+							.map((m) => m.name)
+							.join(', ')
+					)}
+				</li>
+			{/if}
 			{#each captions as c (c.title)}<li><b>{c.title}</b> {c.sub}</li>{/each}
 		</ul>
 	{/if}
@@ -525,7 +568,8 @@ colour and the depth. -->
 			{/each}
 		</nav>
 		<p>
-			{words.opening}
+			{view.upper ? words.openingUpper : words.opening}
+			{view.layer === 'month' && view.cut.name === 'equator' ? words.equatorMean : ''}
 			{colourSaid}
 			{way.length ? words.path : ''}
 			{view.layer === 'change' || view.layer === 'month' || !data
@@ -560,7 +604,7 @@ colour and the depth. -->
 		</nav>
 	</div>
 	<div class="bar third">
-		<p class="sentence" aria-live="polite">{sentence}</p>
+		<p class="sentence" id="ps-about" aria-live="polite">{sentence}</p>
 		<ul class="key">
 			{#each legend as item (item.label)}
 				<li><i style:background={item.colour}></i>{item.label}</li>
@@ -578,7 +622,7 @@ colour and the depth. -->
 		display: flex;
 		justify-content: space-between;
 		gap: 28px;
-		min-block-size: 206px;
+		min-block-size: 236px;
 		padding-inline: var(--pf-edge) 28px;
 		background: linear-gradient(#0a2f50, #1f6a94 60%, #7fc0d8);
 	}
@@ -597,8 +641,11 @@ colour and the depth. -->
 		padding-block-start: 22px;
 	}
 	.how {
-		margin: 6px 0 22px;
-		color: #06263f;
+		margin: 6px 0 12px;
+		padding: 5px 9px;
+		border-radius: 6px;
+		background: rgb(6 38 70 / 0.86);
+		color: #fff;
 		font-size: 0.78rem;
 		line-height: 1.35;
 	}
@@ -637,8 +684,6 @@ colour and the depth. -->
 		font-size: 11.5px;
 	}
 	.ocean {
-		fill: #0b3d63;
-		stroke: none;
 		font-size: 15px;
 		letter-spacing: 0.02em;
 	}
@@ -677,6 +722,12 @@ colour and the depth. -->
 	.mark,
 	.end {
 		font-size: 13px;
+	}
+	.place rect {
+		fill: transparent;
+	}
+	.place:hover text {
+		fill: var(--accent);
 	}
 	.place path {
 		stroke: #fff;
@@ -763,8 +814,12 @@ colour and the depth. -->
 		flex-wrap: wrap;
 		gap: 0 24px;
 	}
+	button:hover {
+		color: var(--accent);
+	}
 	button {
 		min-block-size: 44px;
+		min-inline-size: 44px;
 		padding: 0;
 		border: 0;
 		border-block-end: 2px solid transparent;

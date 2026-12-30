@@ -74,6 +74,7 @@ Dark only, on a blue ground that pales towards the sea's surface.
 | Cut | 550px high, 420px below 900px. The depth scale is stretched near the surface. Depth lines, the Equator and the southern capes above the surface, the oceans' names, our places near the line (at most seven, with the count where more are near), the names of the two ends. |
 | Path and captions | Around the world, oxygen, to the floor: a dotted path of the deep water with three captions, and the words that it is simplified. The oceans carry two captions each. Below 900px the captions are a list under the picture. |
 | Choices | Words with an amber rule under the chosen one: the cuts, the colours, the depth. |
+| Headline | "The sea is changing too slowly to see." over the four lasting colours. Over the newest month, its own: far warmer or far cooler than usual below the surface where the cut holds 3 °C or more either way at 50 m or deeper, otherwise the month's name. The opening sentence under the picture follows the depth chosen. |
 | Sentence | What this cut holds, worked out from it, with the value where a difference is said. |
 | Four currents | One axis of years: heat and sea level filled from the level of their first year, acidity as each voyage with the line through them, oxygen as a dotted line with no fill and its sentence that there is no honest line year by year. |
 | Map at 400 m | Full width, with its key. |

@@ -128,7 +128,7 @@
 				onkeydown={(event) => key(event, i)}
 				transform="translate({mx(end[1])} {my(end[0])})"
 			>
-				<circle class="hit" r="30" />
+				<circle class="hit" r="60" />
 				<circle class="dot" r="13" />
 			</g>
 		{/each}
