@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.17  
+> **Status** · Draft v0.18  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -236,9 +236,10 @@ routes 6, 7 and 8 name events of that baseline (RFC-002).
 Both climatologies are computed from the baseline years, fetched once for this
 (D94; [RFC-003](RFC-003-observation-uncertainty.md) §4, which says what of them is
 kept). Heatwaves are
-detected from 2020, under both baselines, and the share of ocean has a record
-from 2020. Detecting them back to 1982 is V2 (D93). An event running on the
-first day held has no true start in V1. An event
+detected from 2016, under both baselines, and shown from 2020, and the share of
+ocean has a record from 2020. A heatwave already running on the first day shown
+keeps its true start where that lies in 2016 or later. Detecting them back to
+1982 is V2 (D93). An event
 record carries its method version and its baseline, so a later change of
 either is a new method version, not a silent rewrite.
 
@@ -527,7 +528,7 @@ two agree.
    how an area takes one category, the band of the share figure, and the region
    list.
 7. For V2: are heatwaves then detected back to 1982, under both baselines
-   (O97; V1 detects from 2020, D93)?
+   (O97; V1 detects from 2016 and shows from 2020)?
 8. For V2: how far back are currents, chlorophyll and the other layers loaded
    (O96; V1 loads from 2020, D93)?
 9. Do records that carry their own dates, float positions, species sightings
@@ -569,6 +570,8 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.18 · 2026-12-30 · §2 and the open questions: heatwaves are detected from 2016 and shown from 2020, as the
+  code does.
 - v0.17 · 2026-12-30 · Of the baseline years, the server keeps the raw files from 2016 and a comparison record of 1982
   to 2019 is kept, besides the thresholds (decided).
 - v0.16 · 2026-12-28 · The sources table: the Natural Earth coastline of the maps drawn by code.
