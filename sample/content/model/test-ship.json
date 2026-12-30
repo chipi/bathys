@@ -1,0 +1,478 @@
+{
+  "id": "test-ship",
+  "name": "RV Test Petrel",
+  "full_name": "The made-up RV Test Petrel",
+  "configuration": "As made up",
+  "line": "A made-up model of a ship afloat.",
+  "still": "test-ship-model",
+  "sources": [
+    {
+      "id": "s1",
+      "short": "Sample report",
+      "label": "A made-up report on RV Test Petrel. Nobody, 2001.",
+      "url": "https://example.org/ship-report",
+      "kind": "report",
+      "checked": "2026-01-02"
+    }
+  ],
+  "disclosure": {
+    "note": "A made-up reconstruction of a machine that never existed.",
+    "about_title": "About this model",
+    "counts": "Of {modelled} modelled parts, {unknown} are not documented.",
+    "about": [
+      "Where a part is not documented, its made-up shape is invented."
+    ]
+  },
+  "views": [
+    {
+      "id": "craft",
+      "title": "Meet RV Test Petrel.",
+      "line": "Drag to turn it."
+    }
+  ],
+  "colours": {},
+  "presets": [
+    {
+      "id": "afloat",
+      "label": "At sea",
+      "dir": [
+        0.6,
+        0.3,
+        0.7
+      ],
+      "tall": [
+        0.9,
+        0.3,
+        0.3
+      ],
+      "water": true
+    },
+    {
+      "id": "open",
+      "label": "Cut open",
+      "dir": [
+        0,
+        0.1,
+        -1
+      ],
+      "open": [
+        "hull",
+        "seams"
+      ]
+    },
+    {
+      "id": "hull-only",
+      "label": "Hull alone",
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "without": [
+        "rail"
+      ]
+    }
+  ],
+  "finishes": {
+    "bare-steel": {
+      "color": "#c4c1b8",
+      "roughness": 0.6,
+      "metalness": 0.2,
+      "chalk": 0.3,
+      "mottle": 0.2,
+      "streak": 0.2,
+      "rust": 0.2,
+      "chip": 0.2,
+      "under": "#6f231a",
+      "bump": 0.002,
+      "label": "Bare steel",
+      "evidence_words": "made up: invented values",
+      "physical": {}
+    }
+  },
+  "groups": [
+    {
+      "id": "test-ship",
+      "name": "RV Test Petrel",
+      "parent": null
+    }
+  ],
+  "parts": [
+    {
+      "id": "hull",
+      "finish": "bare-steel",
+      "name": "Hull",
+      "system": "Body",
+      "parent": "test-ship",
+      "does": "A made-up line about what the hull does.",
+      "does_basis": "reading",
+      "confidence": "drawn",
+      "uncertainty": {
+        "text": "made up: about 0.1 m"
+      },
+      "count": 2,
+      "modelled": true,
+      "citations": [
+        {
+          "key": "s1"
+        }
+      ],
+      "shape": "skin",
+      "params": {
+        "rows": [
+          [
+            [
+              -4,
+              2,
+              0.8
+            ],
+            [
+              -4,
+              1,
+              0.6
+            ],
+            [
+              -4,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              2,
+              1.6
+            ],
+            [
+              0,
+              1,
+              1.4
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              4,
+              2.4,
+              0.3
+            ],
+            [
+              4,
+              1,
+              0.2
+            ],
+            [
+              4,
+              0.2,
+              0
+            ]
+          ]
+        ]
+      },
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "mirror": true
+    },
+    {
+      "id": "seams",
+      "finish": "bare-steel",
+      "name": "Seams",
+      "system": "Body",
+      "parent": "test-ship",
+      "does": "A made-up line about what the seams does.",
+      "does_basis": "reading",
+      "confidence": "drawn",
+      "uncertainty": {
+        "text": "made up: about 0.1 m"
+      },
+      "count": 2,
+      "modelled": true,
+      "citations": [
+        {
+          "key": "s1"
+        }
+      ],
+      "shape": "skin",
+      "params": {
+        "rows": [
+          [
+            [
+              -4,
+              2,
+              0.8
+            ],
+            [
+              -4,
+              1,
+              0.6
+            ],
+            [
+              -4,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              2,
+              1.6
+            ],
+            [
+              0,
+              1,
+              1.4
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              4,
+              2.4,
+              0.3
+            ],
+            [
+              4,
+              1,
+              0.2
+            ],
+            [
+              4,
+              0.2,
+              0
+            ]
+          ]
+        ],
+        "ribbons": 0.02,
+        "crease": 30,
+        "centre": 1.5
+      },
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "mirror": true
+    },
+    {
+      "id": "rail",
+      "finish": "bare-steel",
+      "name": "Rail",
+      "system": "Body",
+      "parent": "test-ship",
+      "does": "A made-up line about what the rail does.",
+      "does_basis": "reading",
+      "confidence": "drawn",
+      "uncertainty": {
+        "text": "made up: about 0.1 m"
+      },
+      "count": 1,
+      "modelled": true,
+      "citations": [
+        {
+          "key": "s1"
+        }
+      ],
+      "shape": "rail",
+      "params": {
+        "path": [
+          [
+            -3.5,
+            2,
+            1
+          ],
+          [
+            0,
+            2,
+            1.5
+          ],
+          [
+            3.5,
+            2.3,
+            0.4
+          ]
+        ],
+        "height": 0.6,
+        "every": 1.0,
+        "bars": 2,
+        "diameter": 0.05
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "boat",
+      "finish": "bare-steel",
+      "name": "Boat on deck",
+      "system": "Body",
+      "parent": "test-ship",
+      "does": "A made-up line about what the boat on deck does.",
+      "does_basis": "reading",
+      "confidence": "drawn",
+      "uncertainty": {
+        "text": "made up: about 0.1 m"
+      },
+      "count": 1,
+      "modelled": true,
+      "citations": [
+        {
+          "key": "s1"
+        }
+      ],
+      "shape": "box",
+      "params": {
+        "size": [
+          1,
+          0.3,
+          0.5
+        ]
+      },
+      "position": [
+        1,
+        2.2,
+        0
+      ],
+      "aside": true
+    }
+  ],
+  "principal": [
+    "hull"
+  ],
+  "schema_version": 1,
+  "as_on": "2001-02-03",
+  "reviewed": {
+    "on": "2026-01-02",
+    "file": "test-review.md"
+  },
+  "frame": "x along the hull, stern to bow; y up; z to starboard",
+  "units": "m",
+  "floor_y": -0.05,
+  "contact_shadow": [
+    11,
+    4
+  ],
+  "overall_box": {
+    "x": [
+      -5,
+      5
+    ],
+    "y": [
+      0,
+      4
+    ],
+    "z": [
+      -2,
+      2
+    ]
+  },
+  "side": "test-ship-side",
+  "water": {
+    "level": 1.0,
+    "colour": "#2f6584",
+    "line": [
+      [
+        -4,
+        1.0
+      ],
+      [
+        0,
+        1.4
+      ],
+      [
+        4,
+        0.2
+      ]
+    ]
+  },
+  "lineup": {
+    "kind": "ship",
+    "length_m": 8.0,
+    "measure": "long",
+    "year": 2001,
+    "citations": [
+      {
+        "key": "s1"
+      }
+    ]
+  },
+  "explain": {
+    "title": "How she works.",
+    "line": "Made up.",
+    "note": "A made-up telling.",
+    "steps": [
+      {
+        "title": "Afloat",
+        "text": [
+          {
+            "text": "A made-up line about floating.",
+            "citations": [
+              {
+                "key": "s1"
+              }
+            ]
+          }
+        ],
+        "view": {
+          "dir": [
+            0.5,
+            0.3,
+            0.8
+          ]
+        },
+        "ghost": [],
+        "water": true
+      },
+      {
+        "title": "Boat away",
+        "text": [
+          {
+            "text": "A made-up line about the boat.",
+            "citations": [
+              {
+                "key": "s1"
+              }
+            ]
+          }
+        ],
+        "view": {
+          "dir": [
+            0.5,
+            0.3,
+            0.8
+          ]
+        },
+        "ghost": [],
+        "show": [
+          "boat"
+        ],
+        "hide": [
+          "rail"
+        ],
+        "shift": {
+          "parts": [
+            "boat"
+          ],
+          "by": [
+            0,
+            0.5,
+            1.5
+          ]
+        }
+      }
+    ]
+  }
+}

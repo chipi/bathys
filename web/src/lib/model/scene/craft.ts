@@ -12,7 +12,6 @@ export interface PartMesh extends THREE.Mesh<THREE.BufferGeometry, THREE.Materia
 		side: number;
 		step: number;
 		finish: string;
-		home: THREE.Vector3;
 	};
 }
 
@@ -179,7 +178,7 @@ export function buildCraft(
 			mesh.position.copy(home);
 			mesh.castShadow = true;
 			mesh.receiveShadow = true;
-			mesh.userData = { part, side, step: step ?? 0, finish: finishOf(part, home.x), home };
+			mesh.userData = { part, side, step: step ?? 0, finish: finishOf(part, home.x) };
 			group.add(mesh);
 			meshes.push(mesh);
 
@@ -285,9 +284,10 @@ export function buildCraft(
 	}
 
 	// Where a step puts a thing it moves; every other part stands where the model has it.
+	const homes = new Map(meshes.map((mesh) => [mesh, mesh.position.clone()]));
 	function shift(moved?: { parts: string[]; by: number[] }) {
 		for (const mesh of meshes) {
-			mesh.position.copy(mesh.userData.home);
+			mesh.position.copy(homes.get(mesh)!);
 			if (moved?.parts.includes(mesh.userData.part.id)) mesh.position.add(vec(moved.by));
 		}
 	}

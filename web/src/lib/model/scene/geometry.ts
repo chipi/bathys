@@ -1182,8 +1182,7 @@ function rail(p: Params): Geometry {
 		g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
 		out.push(g);
 	};
-	const post = (at: THREE.Vector3) =>
-		stick(at, at.clone().add(new THREE.Vector3(0, p.height!, 0)));
+	const post = (at: THREE.Vector3) => stick(at, at.clone().add(new THREE.Vector3(0, p.height!, 0)));
 	const lengths = path.slice(1).map((q, i) => q.distanceTo(path[i]));
 	const total = lengths.reduce((a, b) => a + b, 0);
 	const posts = Math.max(1, Math.round(total / p.every!));
