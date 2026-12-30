@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import type { Life } from '#lib/site/types.ts';
 import { claude, claudePose, claudeSkin, parrot } from './claude.ts';
-import { keyAnimals, PANE_WALL, PANES, triggerAct, triggerPart } from './key-animals.ts';
+import { keyAnimals, PANE_WALL, PANES, triggerAct, triggerPart, wallAt } from './key-animals.ts';
 import { giantMoray, layAlong, MORAY_SIZE, morayPose } from './moray.ts';
 import { sardineAt, sardineShape, schoolOf, sardines } from './sardines.ts';
 import { titanTrigger, triggerSkin } from './trigger.ts';
@@ -90,7 +90,7 @@ describe('the moray', () => {
 		const out = new Float32Array(6);
 		layAlong(straight, new Float32Array(2), out, curve, MORAY_SIZE, 0);
 		expect(out[0]).toBeCloseTo(0.5);
-		expect(out[3]).toBeCloseTo(0.5 - MORAY_SIZE);
+		expect(out[3]).toBeCloseTo(0.5 - MORAY_SIZE * 1.3);
 	});
 
 	it('keeps to its triangles, near and far', () => {
@@ -99,6 +99,17 @@ describe('the moray', () => {
 		expect(triangles(moray.near)).toBeLessThan(20_000);
 		expect(triangles(moray.far)).toBeLessThan(2_500);
 	});
+});
+
+it('finds the face of the rock round its hole', () => {
+	// One triangle standing 0.2 out from the home, facing +x.
+	const ground = {
+		position: new Float32Array([0.2, -1, -1, 0.2, 1, -1, 0.2, 0, 1]),
+		index: new Uint32Array([0, 1, 2])
+	} as unknown as Parameters<typeof wallAt>[0];
+	const wall = wallAt(ground, new THREE.Object3D(), 2);
+	expect(wall(0, 0)).toBeCloseTo(0.2);
+	expect(wall(5, 5)).toBe(0);
 });
 
 describe('the sardines', () => {
@@ -131,13 +142,19 @@ describe('the sardines', () => {
 		expect(near.length).toBeGreaterThan(fish.length * 0.3);
 	});
 
-	it('head each its own way', () => {
+	it('wheel together, each a little its own way', () => {
 		const [at, ahead] = [new THREE.Vector3(), new THREE.Vector3()];
 		const ways = schoolOf(school).map((f) => {
 			sardineAt(f, 5, school.wall, [], at, ahead);
 			return Math.atan2(-ahead.z, ahead.x);
 		});
-		expect(Math.max(...ways) - Math.min(...ways)).toBeGreaterThan(1);
+		const mean = Math.atan2(
+			ways.reduce((a, w) => a + Math.sin(w), 0),
+			ways.reduce((a, w) => a + Math.cos(w), 0)
+		);
+		const off = ways.map((w) => Math.abs(Math.atan2(Math.sin(w - mean), Math.cos(w - mean))));
+		expect(off.filter((o) => o < 0.5).length).toBeGreaterThan(ways.length * 0.75);
+		expect(Math.max(...off)).toBeGreaterThan(0.2);
 	});
 
 	it('part before one who comes through, and close again behind', () => {

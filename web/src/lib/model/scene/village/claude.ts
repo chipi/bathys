@@ -13,6 +13,7 @@ const v = (x: number, y: number, z = 0) => new THREE.Vector3(x, y, z);
 // The perch is 3 cm thick. The bird is drawn a fifth under its size and then enlarged, to about 32 cm.
 export const SCALE = 1.2;
 export const PERCH_RADIUS = 0.015 / SCALE;
+const SETTLE = 0.008;
 
 // Head, neck and body are one skin, drawn round a single line from the root of the tail to the face:
 // each row is how far along, the point of the line, the half height and the half width.
@@ -84,7 +85,7 @@ export function claudeSkin(t: number, a: number): [number, number, number, numbe
 	c = mix(c, rgb('#cdc3b0'), step(t, 0.955, 0.975));
 	// The pale ring round the eye.
 	const ring = Math.hypot(p.x - CLAUDE_EYE.x, p.y - CLAUDE_EYE.y);
-	c = mix(c, rgb('#e8e4d6'), 1 - step(ring, 0.0085, 0.0105));
+	c = mix(c, rgb('#d3d0c0'), 1 - step(ring, 0.006, 0.0075));
 	return [...c, 0];
 }
 
@@ -214,47 +215,15 @@ const FOLDED: Row[] = [
 		feathers: 9
 	}
 ];
-const OPEN: Row[] = [
-	{
-		root: [
-			[0.022, 0.12, 0.039],
-			[-0.014, 0.133, 0.11],
-			[-0.075, 0.114, 0.215]
-		],
-		edge: [
-			[0.006, 0.05, 0.042],
-			[-0.07, 0.022, 0.12],
-			[-0.15, 0.04, 0.225]
-		],
-		feathers: 6
-	},
-	{
-		root: [
-			[0.032, 0.13, 0.036],
-			[0.002, 0.145, 0.1],
-			[-0.05, 0.128, 0.17]
-		],
-		edge: [
-			[0.022, 0.078, 0.044],
-			[-0.03, 0.078, 0.11],
-			[-0.09, 0.076, 0.18]
-		],
-		feathers: 8
-	},
-	{
-		root: [
-			[0.038, 0.136, 0.03],
-			[0.016, 0.15, 0.08],
-			[-0.02, 0.14, 0.13]
-		],
-		edge: [
-			[0.036, 0.1, 0.044],
-			[0.0, 0.11, 0.088],
-			[-0.04, 0.108, 0.136]
-		],
-		feathers: 9
-	}
-];
+const OPEN: Row[] = FOLDED.map((row, k) => ({
+	root: row.root.map(([x, y, z], i): Point => [x - i * 0.004, y, z + i * 0.006]),
+	edge: row.edge.map(([x, y, z], i): Point => [
+		x - i * 0.022 * (1 - k * 0.2),
+		y - 0.012 - i * 0.008,
+		z + 0.012 + i * 0.022 * (1 - k * 0.2)
+	]),
+	feathers: row.feathers
+}));
 
 /**
  * One row of a wing, folded along the flank or stretched out, on the side `side`. Both have the same
@@ -303,7 +272,7 @@ export function wingSkin(u: number, rows: number): [number, number, number, numb
 
 function tailSkin(u: number, w: number): [number, number, number, number] {
 	let c = mix(GREEN, rgb('#2f5a2c'), step(w, 0.1, 0.45));
-	c = mix(c, rgb('#a9b84a'), step(w, 0.66, 0.8));
+	c = mix(c, rgb('#b6c255'), step(w, 0.52, 0.7));
 	if (Math.abs(u - 0.5) < 0.05) c = mix(c, DARK, 0.7);
 	return [...c, 0];
 }
@@ -314,7 +283,7 @@ function textures() {
 		wing: paintTexture(256, 384, wingSkin),
 		tail: paintTexture(64, 128, tailSkin),
 		upper: paintTexture(128, 16, (u) => [
-			...mix(rgb('#e6dac0'), rgb('#77695a'), step(u, 0.66, 0.92)),
+			...mix(rgb('#ded2b8'), rgb('#6d665a'), step(u, 0.35, 0.8)),
 			0
 		]),
 		lower: paintTexture(16, 16, () => [...rgb('#cbbd9d'), 0]),
@@ -323,7 +292,7 @@ function textures() {
 			0
 		]),
 		claw: paintTexture(2, 2, () => [...rgb('#3a3732'), 0]),
-		eye: eyeTexture(rgb('#a4481f'), rgb('#3a2416'), rgb('#e4dfd0'))
+		eye: eyeTexture(rgb('#6a2a12'), rgb('#22150d'), rgb('#bdb9a6'))
 	};
 }
 
@@ -380,20 +349,20 @@ function make(paint: ReturnType<typeof textures>, moves: Swim, fine: boolean) {
 	// The upper mandible, short and high, hooks down over the lower one close to the face.
 	onHead(
 		horn(
-			[v(0.078, 0.16), v(0.096, 0.163), v(0.109, 0.151), v(0.108, 0.136), v(0.102, 0.13)],
-			[0.0165, 0.0155, 0.0115, 0.0055, 0.0004],
+			[v(0.079, 0.157), v(0.0916, 0.1591), v(0.1007, 0.1507), v(0.1, 0.1402), v(0.0958, 0.136)],
+			[0.0107, 0.01, 0.0074, 0.0036, 0.0004],
 			n(18, 6),
 			n(16, 6),
-			0.72
+			0.66
 		),
 		materials.upper
 	);
 	const lower = horn(
-		[v(0.076, 0.14), v(0.089, 0.13), v(0.099, 0.133), v(0.101, 0.14)],
-		[0.0105, 0.0092, 0.005, 0.0008],
+		[v(0.078, 0.1435), v(0.0871, 0.1365), v(0.0941, 0.1386), v(0.0955, 0.1435)],
+		[0.0068, 0.006, 0.0032, 0.0006],
 		n(12, 4),
 		n(14, 6),
-		0.82
+		0.74
 	);
 	const jaw = onHead(lower, materials.lower);
 	const eyes = ([1, -1] as const).map((side) => {
@@ -408,8 +377,8 @@ function make(paint: ReturnType<typeof textures>, moves: Swim, fine: boolean) {
 			}
 		}
 		const out = v(0.3, 0.1, side).normalize();
-		at.addScaledVector(out, -0.0012);
-		return eyeShape(at, out, 0.0068, v(1, 0), n(18, 6), fine);
+		at.addScaledVector(out, -0.0019);
+		return eyeShape(at, out, 0.0048, v(1, 0), n(18, 6), fine);
 	});
 	onHead(joined(eyes), materials.eye);
 	// The nostrils, two dark pits in the pale skin at the bill's root.
@@ -428,12 +397,12 @@ function make(paint: ReturnType<typeof textures>, moves: Swim, fine: boolean) {
 	const wing = new THREE.Mesh(folded.clone(), materials.wing);
 	group.add(wing);
 
-	// The tail: short, its feathers side by side and ending square.
+	// The tail: a broad fan of overlapping feathers, a little past the wing tips and square at the end.
 	const tail: THREE.BufferGeometry[] = [];
 	for (let i = -2; i <= 2; i++) {
-		const from = v(-0.047, 0.05 - Math.abs(i) * 0.0008, i * 0.0065);
-		const to = v(-0.104, 0.008 - Math.abs(i) * 0.0008, i * 0.0125);
-		const half = v(-0.003, 0.0045, 0.0062 * (i < 0 ? -1 : 1));
+		const from = v(-0.047, 0.05 - Math.abs(i) * 0.0008, i * 0.006);
+		const to = v(-0.128, -0.016 - Math.abs(i) * 0.0006, i * 0.0098);
+		const half = v(-0.0085, 0.0108, 0.0062 * (i < 0 ? -1 : 1));
 		const g = sheet(
 			[from.clone().sub(half), to.clone().sub(half)],
 			[from.clone().add(half), to.clone().add(half)],
@@ -450,13 +419,13 @@ function make(paint: ReturnType<typeof textures>, moves: Swim, fine: boolean) {
 	const thighs: THREE.BufferGeometry[] = [];
 	const legs: THREE.BufferGeometry[] = [];
 	const claws: THREE.BufferGeometry[] = [];
-	const round = (a: number, z: number, r = PERCH_RADIUS + 0.0042) =>
+	const round = (a: number, z: number, r = PERCH_RADIUS + 0.003) =>
 		v(Math.sin(a) * r, Math.cos(a) * r - PERCH_RADIUS, z);
 	for (const way of [1, -1]) {
-		const z = way * 0.021;
+		const z = way * 0.016;
 		const thigh = horn(
-			[v(-0.008, 0.056, z * 0.8), v(0.0, 0.031, z), v(0.003, 0.017, z)],
-			[0.019, 0.013, 0.0065],
+			[v(-0.008, 0.05, z * 0.7), v(0.0, 0.028, z), v(0.003, 0.014, z)],
+			[0.02, 0.014, 0.0062],
 			n(8, 3),
 			n(14, 6)
 		);
@@ -468,8 +437,8 @@ function make(paint: ReturnType<typeof textures>, moves: Swim, fine: boolean) {
 		thighs.push(thigh);
 		legs.push(
 			horn(
-				[v(0.002, 0.02, z), v(0.004, 0.011, z), v(0.001, 0.004, z)],
-				[0.0066, 0.0062, 0.0064],
+				[v(0.002, 0.015, z), v(0.003, 0.008, z), v(0.001, 0.002, z)],
+				[0.005, 0.0046, 0.0048],
 				n(6, 3),
 				n(12, 5)
 			)
@@ -482,7 +451,7 @@ function make(paint: ReturnType<typeof textures>, moves: Swim, fine: boolean) {
 		]) {
 			const dz = (k: number) => z + way * turn * 0.03 * k;
 			const toe = [0, 0.33, 0.66, 1].map((k) => round(forward * far * k, dz(k)));
-			legs.push(horn(toe, [0.0058, 0.0048, 0.0042, 0.0032], n(10, 4), n(8, 5)));
+			legs.push(horn(toe, [0.0043, 0.0036, 0.0031, 0.0024], n(10, 4), n(8, 5)));
 			claws.push(
 				horn(
 					[
@@ -490,19 +459,24 @@ function make(paint: ReturnType<typeof textures>, moves: Swim, fine: boolean) {
 						round(forward * (far + 0.28), dz(1.1)),
 						round(forward * (far + 0.5), dz(1.15), PERCH_RADIUS + 0.0008)
 					],
-					[0.0028, 0.0017, 0.0002],
+					[0.0021, 0.0013, 0.0002],
 					n(8, 3),
 					n(8, 4)
 				)
 			);
 		}
 	}
-	group.add(
-		new THREE.Mesh(joined(thighs), materials.skin),
+	const feet = [
 		new THREE.Mesh(joined(legs), materials.leg),
 		new THREE.Mesh(joined(claws), materials.claw)
-	);
-	for (const mesh of group.children) mesh.frustumCulled = false;
+	];
+	for (const mesh of feet) mesh.name = 'feet';
+	group.add(new THREE.Mesh(joined(thighs), materials.skin), ...feet);
+	// All but the feet settles low over the perch.
+	for (const mesh of group.children) {
+		mesh.frustumCulled = false;
+		if (mesh.name !== 'feet') mesh.position.y = -SETTLE;
+	}
 
 	const turn = new THREE.Quaternion();
 	const open = new THREE.Quaternion();

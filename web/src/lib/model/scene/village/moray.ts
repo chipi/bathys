@@ -51,7 +51,7 @@ const JAW: Section[] = (
 ).map(([x, top, bottom, half]) => ({ x, top, bottom, half }));
 
 export const MORAY_SIZE = 0.9;
-export const MORAY_EYE = { x: 0.444, y: 0.024, r: 0.0095 };
+export const MORAY_EYE = { x: 0.444, y: 0.024, r: 0.012 };
 export const MORAY_GILL = { x: 0.245, y: -0.004 };
 const HINGE = new THREE.Vector2(0.375, -0.034);
 
@@ -109,9 +109,10 @@ export function moraySkin(x: number, y: number, h: number): [number, number, num
 	// The folds of the throat.
 	const fold = Math.abs((((y + x * 0.12) * 120 + noise(x * 30, y * 30, 8)) % 1) - 0.5) < 0.12;
 	if (fold && x > 0.24 && x < 0.43 && y < -0.02) c = mix(c, SPOT, 0.55);
-	// The gill opening, a small round hole in a black patch.
-	const gill = Math.hypot((x - MORAY_GILL.x) / 1.5, y - MORAY_GILL.y);
-	c = mix(c, rgb('#0b0a09'), (1 - step(gill, 0.007, 0.014)) * 0.94);
+	// The gill opening lies in a black patch, the species' own mark.
+	const gill = Math.hypot((x - MORAY_GILL.x) / 1.35, y - MORAY_GILL.y);
+	const ragged = gill + (noise(x * 160, y * 160, 6) - 0.5) * 0.009;
+	c = mix(c, rgb('#0b0a09'), (1 - step(ragged, 0.021, 0.031)) * 0.96);
 	// The roof of the mouth, and the lips' edge.
 	if (x > 0.385 && h < -0.8) c = mix(rgb('#8d5a63'), rgb('#4a2730'), step(-x, -0.45, -0.4));
 	return [...c, 0.14];
@@ -153,32 +154,25 @@ function parts(rings: number, around: number, near: boolean) {
 		P.setZ(i, z * k);
 	}
 	head[0].computeVertexNormals();
-	// The gill opening: a dark hole with a low lip of skin round it.
+	// The gill opening itself, a small slit in the black patch.
 	const holes: THREE.BufferGeometry[] = [];
 	for (const side of [1, -1]) {
 		const { at, out } = line.flank(MORAY_GILL.x, MORAY_GILL.y, side);
 		const turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), out);
-		const disc = new THREE.CircleGeometry(0.0085, near ? 16 : 6).scale(1.35, 0.85, 1);
+		const disc = new THREE.CircleGeometry(0.007, near ? 16 : 6).scale(1.5, 0.6, 1);
 		disc.applyQuaternion(turn).translate(at.x + out.x * 0.001, at.y, at.z + out.z * 0.001);
 		holes.push(disc);
-		const lip = new THREE.TorusGeometry(0.0092, 0.0022, near ? 6 : 3, near ? 18 : 8).scale(
-			1.35,
-			0.85,
-			1
-		);
-		lip.applyQuaternion(turn).translate(at.x, at.y, at.z);
-		const uv = lip.attributes.uv;
-		for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.5, 0.5);
-		head.push(lip);
 	}
 	const teeth: THREE.BufferGeometry[] = [];
 	const nose: THREE.BufferGeometry[] = [];
 	if (near) {
 		const jawLine = outline(JAW);
 		for (const s of [-1, 1]) {
-			for (let i = 0; i < 8; i++) {
-				const x = 0.412 + i * 0.0108;
-				const long = 0.0062 + (i % 3 === 2 ? 0.0035 : 0);
+			for (let i = 0; i < 6; i++) {
+				// Fangs, few and uneven, the longest at the front.
+				const own = noise(i * 3.7, s * 5.1, 2);
+				const x = 0.415 + i * 0.013 + (own - 0.5) * 0.006;
+				const long = 0.0035 + own * 0.003 + (i > 3 ? 0.003 : 0);
 				// A single row of fangs on each side of each jaw.
 				const up = new THREE.ConeGeometry(0.0022, long, 5).rotateX(Math.PI);
 				up.translate(x, line.bottom(x) - long * 0.35 + 0.002, s * line.half(x) * 0.62);
@@ -258,7 +252,8 @@ export function layAlong(
 			x = HINGE.x + dx * c + dy * s;
 			y = HINGE.y - dx * s + dy * c;
 		}
-		const arc = length - (0.5 - x) * scale;
+		// Behind the head the neck is drawn longer, so that its end stays in the rock however far it reaches.
+		const arc = length - (0.5 - x + Math.max(0, -x) * 0.6) * scale;
 		const k = THREE.MathUtils.clamp((arc / length) * STEPS, 0, STEPS);
 		const a = Math.min(STEPS - 1, Math.floor(k));
 		const f = k - a;
@@ -281,7 +276,7 @@ export function morayPose(clock: number, eye: THREE.Vector3 | null): MorayPose {
 	const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 	const sway = Math.sin(clock * 0.55);
 	const nod = Math.sin(clock * 0.37 + 1);
-	const neck = v(0.2 + sway * 0.012, 0.085 + nod * 0.008, 0.11 + sway * 0.015);
+	const neck = v(0.32 + sway * 0.012, 0.085 + nod * 0.008, 0.11 + sway * 0.015);
 	const rest = v(0.12, 0.09, 1).normalize();
 	const way = rest.clone().applyAxisAngle(v(0, 1, 0), Math.sin(clock * 0.31) * 0.16);
 	let back = 0;
@@ -298,12 +293,12 @@ export function morayPose(clock: number, eye: THREE.Vector3 | null): MorayPose {
 			way.applyAxisAngle(axis, turn);
 		}
 	}
-	const reach = 0.3 - back * 0.11;
+	const reach = 0.31 - back * 0.11;
 	const head = neck.clone().addScaledVector(way, reach);
 	const path = [
 		v(-0.25, -0.03, -0.05),
-		v(0.06, 0, 0),
-		neck.clone().lerp(v(0.06, 0, 0), back * 0.35),
+		v(0.09, 0, 0),
+		neck.clone().lerp(v(0.09, 0, 0), back * 0.35),
 		neck.clone().addScaledVector(way, reach * 0.5),
 		head
 	];
@@ -321,7 +316,7 @@ export function giantMoray(wetten: (material: THREE.MeshStandardMaterial) => voi
 		const dim = 1 - step(v, 0.8, 1) * 0.35;
 		return [r * dim, g * dim, b * dim, 0.1];
 	});
-	const eyeMap = eyeTexture(rgb('#b9a15c'), rgb('#4a5c66'), rgb('#6f6a4c'));
+	const eyeMap = eyeTexture(rgb('#e2d9a8'), rgb('#4a5c66'), rgb('#6f6a4c'));
 	const tooth = paintTexture(2, 2, () => [0.92, 0.9, 0.84, 0]);
 	const dark = paintTexture(2, 2, () => [0.13, 0.05, 0.07, 0]);
 	const skin = (map: THREE.Texture, rough = 0.42) =>

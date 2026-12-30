@@ -34,13 +34,13 @@ export function triggerAct(part: ReturnType<typeof triggerPart>, one: Life, cloc
 	const heading = one.heading ?? 0;
 	const at = new THREE.Vector3(...one.at);
 	if (part === 'hatch') {
-		// It waits with its snout at the water's face, then puts its head out and snaps for a scrap.
+		// It waits nose up with its eye just clear of the water, then puts its head out and snaps for a scrap.
 		const t = (clock + 3) % 11;
 		const up = step(t, 1, 2.2) * (1 - step(t, 5.2, 6.8));
-		at.y += -0.06 + up * 0.1 + Math.sin(clock * 1.3) * 0.006;
+		at.y += up * 0.07 + Math.sin(clock * 1.3) * 0.004;
 		const snap = t > 2.4 && t < 4.6 ? Math.abs(Math.sin((t - 2.4) * 5)) * 0.42 : 0;
 		// It lies a little over to one side, so that whoever stands at the hatch sees its flank.
-		return { at, heading, tilt, roll: -0.75, gape: 0.04 + snap };
+		return { at, heading, tilt, roll: -0.4, gape: 0.04 + snap };
 	}
 	if (part === 'blower') {
 		// Head down over the eggs, it blows water on them in short gusts.
@@ -100,25 +100,77 @@ function puffs() {
 	};
 }
 
-/** The dark hole the moray lives in, with a lip of rough rock round it. */
-function burrow(wetten: (material: THREE.MeshStandardMaterial) => void) {
-	const dark = new THREE.Mesh(
-		new THREE.CircleGeometry(0.15, 24).rotateY(Math.PI / 2).translate(0.03, 0, 0),
-		new THREE.MeshStandardMaterial({ color: '#050707', roughness: 1 })
-	);
-	const rim = new THREE.TorusGeometry(0.16, 0.055, 10, 40).rotateY(Math.PI / 2);
-	const P = rim.attributes.position;
-	for (let i = 0; i < P.count; i++) {
-		const [x, y, z] = [P.getX(i), P.getY(i), P.getZ(i)];
-		const k = 0.75 + noise(x * 19, y * 19, z * 19) * 0.55;
-		P.setXYZ(i, x * k, y * k, z * k);
+/**
+ * How far out of the wall's mean face the rock stands at each point of the moray's home: x as a function
+ * of (y, z) there, from the reef's own triangles. 0 where there is none.
+ */
+export function wallAt(ground: Ground, home: THREE.Object3D, within = 1.2) {
+	home.updateMatrixWorld();
+	const toHome = home.matrixWorld.clone().invert();
+	const { position, index } = ground;
+	const near: THREE.Triangle[] = [];
+	for (let i = 0; i < index.length; i += 3) {
+		const a = new THREE.Vector3().fromArray(position, index[i] * 3);
+		if (a.distanceToSquared(home.position) > within * within * 2) continue;
+		const b = new THREE.Vector3().fromArray(position, index[i + 1] * 3);
+		const c = new THREE.Vector3().fromArray(position, index[i + 2] * 3);
+		near.push(
+			new THREE.Triangle(a.applyMatrix4(toHome), b.applyMatrix4(toHome), c.applyMatrix4(toHome))
+		);
 	}
-	rim.computeVertexNormals();
-	const stone = new THREE.MeshStandardMaterial({ color: '#5d5648', roughness: 1 });
-	wetten(stone);
-	const group = new THREE.Group();
-	group.add(dark, new THREE.Mesh(rim, stone));
-	return group;
+	const ray = new THREE.Ray(new THREE.Vector3(), new THREE.Vector3(-1, 0, 0));
+	const hit = new THREE.Vector3();
+	return (y: number, z: number) => {
+		ray.origin.set(0.6, y, z);
+		let out = -Infinity;
+		for (const t of near) {
+			if (ray.intersectTriangle(t.a, t.b, t.c, false, hit)) out = Math.max(out, hit.x);
+		}
+		return out > -0.6 ? out : 0;
+	};
+}
+
+/** The crack in the rock the moray lives in: dark, uneven, taller than it is wide, lying on the rock. */
+function burrow(wall: (y: number, z: number) => number) {
+	const [round, rings] = [22, 5];
+	const edge = (i: number) => {
+		const a = ((i % round) / round) * Math.PI * 2;
+		const k = 0.55 + noise(Math.cos(a) * 2.3, Math.sin(a) * 2.3, 4) * 0.9;
+		return [Math.sin(a) * 0.19 * k + Math.cos(a) * 0.05, Math.cos(a) * 0.13 * k];
+	};
+	const position: number[] = [];
+	const colour: number[] = [];
+	const index: number[] = [];
+	for (let r = 0; r <= rings; r++) {
+		for (let i = 0; i <= round; i++) {
+			const [y, z] = edge(i).map((v) => (v * r) / rings);
+			position.push(wall(y, z) + 0.008, y, z);
+			// Black within, and its lips fading into the rock.
+			colour.push(0.02, 0.02, 0.016, Math.min(1, (1 - r / rings) * 4));
+		}
+	}
+	for (let r = 0; r < rings; r++) {
+		for (let i = 0; i < round; i++) {
+			const a = r * (round + 1) + i;
+			const b = a + round + 1;
+			index.push(a, b, a + 1, a + 1, b, b + 1);
+		}
+	}
+	const g = new THREE.BufferGeometry();
+	g.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
+	g.setAttribute('color', new THREE.Float32BufferAttribute(colour, 4));
+	g.setIndex(index);
+	g.computeVertexNormals();
+	return new THREE.Mesh(
+		g,
+		new THREE.MeshStandardMaterial({
+			vertexColors: true,
+			roughness: 1,
+			side: THREE.DoubleSide,
+			transparent: true,
+			depthWrite: false
+		})
+	);
 }
 
 interface Making {
@@ -163,7 +215,7 @@ export function keyAnimals(all: Life[], { wetten = () => {}, ground }: Making = 
 		const home = new THREE.Group();
 		home.name = 'moray';
 		home.scale.setScalar(one.size / MORAY_SIZE);
-		home.add(moray.object, burrow(wetten));
+		home.add(moray.object, burrow(ground ? wallAt(ground, home) : () => 0));
 		home.position.set(...one.at);
 		if (ground) {
 			// Out of the wall where it stands, its own x the way out of the rock.
@@ -173,7 +225,13 @@ export function keyAnimals(all: Life[], { wetten = () => {}, ground }: Making = 
 			home.quaternion.setFromRotationMatrix(
 				new THREE.Matrix4().makeBasis(out, up, out.clone().cross(up))
 			);
-			home.position.copy(found.at.addScaledVector(out, 0.04));
+			home.position.copy(found.at);
+		}
+		// Its place is moved out or in to where the rock's face in fact is.
+		const wall = ground ? wallAt(ground, home) : () => 0;
+		if (ground) {
+			home.translateX(wall(0, 0) / home.scale.x);
+			home.updateMatrixWorld();
 		}
 		group.add(home);
 		moves.push((clock, eye) => {

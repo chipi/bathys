@@ -58,12 +58,12 @@ export function triggerSkin(x: number, y: number, h: number): [number, number, n
 	let c: Rgb = mix(FLANK, BACK, step(h, 0.45, 0.95));
 	c = mix(c, rgb('#a89350'), step(-h, 0.35, 0.9));
 	// The net: every scale with its dark middle, in slanting rows.
-	const cell = 0.028;
+	const cell = 0.022;
 	const [p, q] = [(x + y * 0.8) / cell, (x - y * 0.8) / cell];
 	const [a, b] = [(((p % 1) + 1) % 1) - 0.5, (((q % 1) + 1) % 1) - 0.5];
 	// Diamonds, a little rounded, with thin bright lines between them.
 	const spot = Math.max(Math.abs(a), Math.abs(b)) * 0.6 + Math.hypot(a, b) * 0.4;
-	c = mix(c, NET, (1 - step(spot, 0.27, 0.41)) * 0.9);
+	c = mix(c, NET, (1 - step(spot, 0.22, 0.44)) * 0.66);
 	// The pale face below and ahead of the eye, finely freckled.
 	const face =
 		step(x - 0.16 - Math.max(0, y + 0.02) * 1.1, 0.05, 0.09) * (1 - step(y, 0.03, 0.055));
@@ -98,7 +98,11 @@ function largeFin(u: number, v: number): [number, number, number, number] {
 	const ray = Math.abs(((u * 25) % 1) - 0.5) * 2;
 	let c = mix(rgb('#241f24'), rgb('#c9963a'), step(v, 0.08, 0.3));
 	c = mix(c, rgb('#d8b88a'), step(v, 0.45, 0.7));
-	if (v > 0.66 && v < 0.84 && ray < 0.62) c = rgb('#14151c');
+	// Fine dashes along the margin, no two quite alike.
+	const k = u * 40 + noise(u * 31, 2, 7) * 0.8;
+	const own = noise(Math.floor(k) * 3.1, 5, 1);
+	const dash = Math.abs((k % 1) - 0.5) < 0.16 + own * 0.14;
+	if (v > 0.67 + own * 0.07 && v < 0.85 && dash) c = mix(c, rgb('#14151c'), 0.6 + own * 0.4);
 	c = mix(c, rgb('#171821'), step(v, 0.9, 0.93));
 	const line = step(ray, 0.7, 0.98) * 0.32;
 	return [c[0] * (1 - line), c[1] * (1 - line), c[2] * (1 - line), 0.1];
@@ -169,9 +173,9 @@ function make(
 		] as const) {
 			for (let i = 0; i < 8; i++) {
 				const a = ((i - 3.5) / 3.5) * 1.2;
-				const g = new THREE.ConeGeometry(0.0062, 0.017, 6);
+				const g = new THREE.ConeGeometry(0.0048, 0.012, 6);
 				if (way < 0) g.rotateX(Math.PI);
-				g.translate(0.49 + Math.cos(a) * 0.016, y + way * 0.001, Math.sin(a) * 0.024);
+				g.translate(0.484 + Math.cos(a) * 0.012, y + way * 0.001, Math.sin(a) * 0.017);
 				teeth.push(gaped(g, jaw));
 			}
 		}
@@ -190,34 +194,34 @@ function make(
 	const on = (x: number) => v(x, line.top(x) - 0.006);
 	const under = (x: number) => v(x, line.bottom(x) + 0.006);
 	const dorsal = rippling(
-		[on(0.055), on(-0.07), on(-0.18), on(-0.29)],
+		[on(0.055), on(-0.065), on(-0.17), on(-0.27)],
 		[
-			v(0.005, 0.25),
-			v(-0.055, 0.285),
-			v(-0.13, 0.268),
-			v(-0.22, 0.228),
-			v(-0.3, 0.2),
-			v(-0.325, 0.13)
+			v(0.005, 0.228),
+			v(-0.055, 0.25),
+			v(-0.125, 0.236),
+			v(-0.205, 0.202),
+			v(-0.275, 0.172),
+			v(-0.3, 0.12)
 		],
 		n(32),
 		n(7)
 	);
 	const anal = rippling(
-		[under(-0.045), under(-0.13), under(-0.22), under(-0.315)],
+		[under(-0.045), under(-0.125), under(-0.21), under(-0.295)],
 		[
-			v(-0.08, -0.232),
-			v(-0.14, -0.258),
-			v(-0.21, -0.238),
-			v(-0.29, -0.21),
-			v(-0.345, -0.165),
-			v(-0.352, -0.08)
+			v(-0.08, -0.215),
+			v(-0.14, -0.232),
+			v(-0.205, -0.214),
+			v(-0.275, -0.185),
+			v(-0.32, -0.14),
+			v(-0.33, -0.075)
 		],
 		n(30),
 		n(7)
 	);
 	const tail = rippling(
 		[v(-0.365, 0.05), v(-0.372, 0.01), v(-0.365, -0.032)],
-		[v(-0.5, 0.122), v(-0.468, 0.085), v(-0.46, 0.01), v(-0.468, -0.065), v(-0.5, -0.125)],
+		[v(-0.498, 0.11), v(-0.478, 0.06), v(-0.474, 0.008), v(-0.478, -0.05), v(-0.496, -0.097)],
 		n(20),
 		n(6)
 	);
