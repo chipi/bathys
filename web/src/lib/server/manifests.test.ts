@@ -59,8 +59,12 @@ function pictured(value: unknown, found: string[] = []): string[] {
 	return found;
 }
 
-// Each page of the site that draws from content/, with what its own view builder puts on it.
-function sitePages(): [string, unknown][] {
+// Each page of the site that draws from content/, with what its own view builder puts on it. Built
+// once and read by both tests, which change nothing in it.
+let built: [string, unknown][] | undefined;
+const sitePages = (): [string, unknown][] => (built ??= buildPages());
+
+function buildPages(): [string, unknown][] {
 	const pages: [string, unknown][] = [
 		['/', home({} as Parameters<typeof home>[0])],
 		['/atlas', journeys()],

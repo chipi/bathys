@@ -45,9 +45,11 @@ function fill(grid: Uint8Array, width: number, height: number, [a, b, c]: Point[
 	const ys = [a[1], b[1], c[1]];
 	for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y++) {
 		for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x++) {
-			const s = [side(a, b, x + 0.5, y + 0.5), side(b, c, x + 0.5, y + 0.5)];
-			s.push(side(c, a, x + 0.5, y + 0.5));
-			if (s.every((v) => v >= 0) || s.every((v) => v <= 0)) set(x, y);
+			// Three numbers, not a list of them: this runs for every cell of every triangle's box.
+			const ab = side(a, b, x + 0.5, y + 0.5);
+			const bc = side(b, c, x + 0.5, y + 0.5);
+			const ca = side(c, a, x + 0.5, y + 0.5);
+			if ((ab >= 0 && bc >= 0 && ca >= 0) || (ab <= 0 && bc <= 0 && ca <= 0)) set(x, y);
 		}
 	}
 	for (const [p, q] of [
@@ -119,8 +121,21 @@ function simpler(line: Point[], slack: number): Point[] {
 	return [...simpler(line.slice(0, at + 1), slack).slice(0, -1), ...simpler(line.slice(at), slack)];
 }
 
+// Outlines already traced. One is half a second of work and depends on nothing but what is asked for,
+// so each is traced once for a craft as it was read; a model read again is a new list of parts.
+const traced = new WeakMap<ModelFile['parts'], Map<string, string>>();
+
 /** The outline as an SVG path in metres, y downward, to be filled by the even-odd rule. */
 export function silhouette(parts: ModelFile['parts'], leaveOut: string[], turn: number): string {
+	const asked = JSON.stringify([leaveOut, turn]);
+	let made = traced.get(parts);
+	if (!made) traced.set(parts, (made = new Map()));
+	let path = made.get(asked);
+	if (path === undefined) made.set(asked, (path = drawOutline(parts, leaveOut, turn)));
+	return path;
+}
+
+function drawOutline(parts: ModelFile['parts'], leaveOut: string[], turn: number): string {
 	const found = triangles(parts, leaveOut, turn);
 	if (!found.length) return '';
 	let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
