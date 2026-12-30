@@ -690,7 +690,7 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 25 | `/day-files/{day}` | The Globe's daily layers and the value under the pointer | the day's files, `ocean_evidence`, `ocean_dataset` | when a day is written again | Run (D95) |
 | 26 | `/days` | The day controls of the Globe's daily layers and of Pulse's map | the days' files, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
 | 27 | `/days/{day}` | The evidence and state of a day's file, asked before route 25 | the day's `current.json`, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
-| 28 | `/interactive/{id}` | The series of an interactive figure drawn from daily temperature, the Pulse page's numbers (`pulse`) (RFC-022), the sea ice product (`sea-ice`) or the cut along the Equator (`sea-under`, RFC-023) | the figure's bundle, `ocean_evidence`, `ocean_dataset` | when the bundle is built again | Built |
+| 28 | `/interactive/{id}` | The series of an interactive figure drawn from daily temperature, the Pulse page's numbers (`pulse`, which also says while `sea-under` is served) (RFC-022), the sea ice product (`sea-ice`) or the cut along the Equator (`sea-under`, RFC-023) | the figure's bundle, `ocean_evidence`, `ocean_dataset` | when the bundle is built again | Built |
 | 29 | `/interactive/{id}/frames/{year}` | A year of that figure's map frames | the bundle | never under one `rev` | Built |
 
 What the served routes share (run, steps 6 and 9; route 25 as the code has it):

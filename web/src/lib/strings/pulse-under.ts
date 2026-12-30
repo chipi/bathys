@@ -1,6 +1,7 @@
 // The words of "Under the surface" in El Niño's year. under.test.ts holds each to its condition.
 export const under = {
-	lead: 'The Pacific cut open along the Equator, from Indonesia to Ecuador, down to 400 m (1,300 ft): how much warmer or cooler than usual the water is.',
+	lead: (first: number, last: number) =>
+		`The Pacific cut open along the Equator, from Indonesia to Ecuador, down to 400 m (1,300 ft): how much warmer or cooler the water is than in the same month of ${first} to ${last}.`,
 	moved: 'Through these months, water far warmer than usual has moved east below the surface.',
 	lines:
 		'The solid line is the lower edge of the warm water, the dashed one is where it usually lies.',
@@ -19,7 +20,10 @@ export const under = {
 		`The Pacific cut open along the Equator in ${month}, 0 to 400 m. ${warmest}${at ? `, at ${at}` : ''}.`,
 	places: ['160° E', '180°', '150° W', '120° W', 'Galápagos'],
 	ends: ['Indonesia', 'Ecuador'],
-	key: ['cooler by 4 °C', 'as usual', 'warmer by 4 °C', 'by 7 °C', 'by 13 °C'],
+	key: ['cooler by 4 °C', 'as usual', 'warmer by 4 °C', 'by 7 °C', 'by 10 °C'],
+	keyLines: { now: 'edge of the warm water', usual: 'where it usually lies' },
+	surface: 'surface',
+	late: (month: string) => `The newest month here is ${month}; the next one is late.`,
 	months: 'The last months, one picture each',
 	play: 'Play the months',
 	stop: 'Stop',

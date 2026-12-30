@@ -52,6 +52,14 @@ def _current(figure_id: str) -> tuple[str, list[Evidence]]:
     return pointer["rev"], [as_evidence(row)]
 
 
+def _served(figure_id: str) -> bool:
+    try:
+        _current(figure_id)
+    except HTTPException:
+        return False
+    return True
+
+
 @router.get("/interactive/{figure_id}", response_model=Bundle)
 def figure_data(request: Request, figure_id: str) -> Response:
     """The series of a figure's current revision, with the revision to ask its frames by."""
@@ -60,6 +68,9 @@ def figure_data(request: Request, figure_id: str) -> Response:
         data = json.loads((built.bundles_dir() / figure_id / rev / "data.json").read_bytes())
     except (OSError, ValueError) as exc:
         raise HTTPException(503, "the figure's data cannot be read", NO_STORE) from exc
+    # The Pulse page offers the cut along the Equator only while it is served, without asking.
+    if figure_id == "pulse" and _served(sea_under.ID):
+        data[sea_under.ID] = True
     return answer(request, Bundle(rev=rev, data=data, evidence=held))
 
 

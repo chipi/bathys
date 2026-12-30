@@ -153,3 +153,40 @@ def test_a_new_database_is_given_the_evidence_of_the_bundle_that_stands(
             .values(show="yes")
         )
     assert http.get("/api/app/ocean/interactive/sea-under").status_code == 200
+
+
+def test_the_pulse_bundle_says_the_cut_is_there_only_while_it_is_served(
+    http, tmp_path, monkeypatch, maps
+):
+    from podcast_scraper.db.engines import rw_engine
+    from synthetic import daily_evidence
+    from test_interactive_build import held
+
+    from bathys_ocean.tables import ocean_dataset
+
+    monkeypatch.setenv("OCEAN_DATA_DIR", str(tmp_path))
+    out = built.bundles_dir(tmp_path)
+    folder = out / "pulse" / ("0" * 16)
+    folder.mkdir(parents=True)
+    (folder / "data.json").write_bytes(b"{}")
+    pulse = built.Bundle("pulse", "0" * 16, folder, b"made up", held([date(2023, 1, 1)]))
+    with rw_engine().begin() as conn:
+        daily_evidence(conn, date(2023, 1, 1))
+        conn.execute(ocean_dataset.update().values(show="yes"))
+        built.point(out, pulse, built.record(conn, pulse))
+
+    def said() -> dict:
+        return http.get("/api/app/ocean/interactive/pulse").json()["data"]
+
+    def show(value: str) -> None:
+        # The module shares one database, so the row is put in the state the test speaks of.
+        with rw_engine().begin() as conn:
+            row = ocean_dataset.c.dataset_id == sea_under.DATASET_ID
+            conn.execute(ocean_dataset.update().where(row).values(show=value))
+
+    assert said() == {}
+    sea_under.publish(tmp_path, date(2026, 12, 30), None)
+    show("to_verify")
+    assert said() == {}
+    show("yes")
+    assert said() == {"sea-under": True}

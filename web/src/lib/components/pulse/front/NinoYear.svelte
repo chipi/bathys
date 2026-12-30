@@ -12,7 +12,9 @@
 	let view = $state<View>('seas');
 
 	const underWay = $derived(data['el-nino']['under-way']);
-	const views = $derived<View[]>(underWay ? ['seas', 'pacific', 'under'] : ['seas', 'pacific']);
+	const views = $derived<View[]>(
+		underWay && data['sea-under'] ? ['seas', 'pacific', 'under'] : ['seas', 'pacific']
+	);
 	const first = $derived(peruFirst(data));
 	const days = $derived(data.seas.days);
 	// The months the rows and the streams below share: January to the last day held.

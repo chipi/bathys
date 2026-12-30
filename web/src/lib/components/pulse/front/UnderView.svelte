@@ -1,14 +1,16 @@
 <!-- The Pacific cut open along the Equator: one month large, and a small picture of each. -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
+	import type { EvidenceRecord } from '#lib/api.ts';
 	import { under as words } from '#lib/strings/pulse-under.ts';
 	import {
 		across,
 		dated,
 		down,
+		late,
 		lead,
 		longitude,
-		monthOf,
+		shortMonth,
 		warmest,
 		WARM_FROM,
 		type Line,
@@ -16,11 +18,15 @@
 	} from './under.ts';
 	import { cssColour, cut } from './underPaint.ts';
 
-	let { data, frames }: { data: UnderData; frames: Uint8Array } = $props();
+	let {
+		data,
+		frames,
+		evidence
+	}: { data: UnderData; frames: Uint8Array; evidence: EvidenceRecord } = $props();
 
 	const DEPTHS = [50, 100, 200, 300];
 	const PLACES = [160, 180, 210, 240, 268];
-	const KEY = [-4, 0, 4, 7, 13];
+	const KEY = [-4, 0, 4, 7, 10];
 	const STEP_MS = 900;
 	const BIG = [1160, 400] as const;
 	const SMALL = [232, 116] as const;
@@ -29,6 +35,8 @@
 	let playing = $state(false);
 	// Known in the browser only; until then nothing offers to move.
 	let mayMove = $state(false);
+	let now = $state(0);
+	const newest = $derived(data.months.at(-1)!.month);
 
 	const shown = $derived(data.months[chosen]);
 	const peak = $derived(shown.peak);
@@ -53,6 +61,7 @@
 	};
 
 	onMount(() => {
+		now = Date.now();
 		const still = matchMedia('(prefers-reduced-motion: reduce)');
 		const read = () => {
 			mayMove = !still.matches;
@@ -82,7 +91,8 @@
 	}
 </script>
 
-<p class="lead">{lead(data.months)}</p>
+<p class="lead">{lead(data)}</p>
+{#if now > 0 && late(newest, now)}<p class="late">{words.late(dated(newest))}</p>{/if}
 
 <figure role="img" aria-label={words.alt(dated(shown.month), said, warm ? longitude(peak[0]) : '')}>
 	<div class="picture">
@@ -93,11 +103,12 @@
 			<path class="now" d={path(shown.now)} />
 			{#each PLACES as lon (lon)}<path class="tick" d="M{across(lon)} 0v2" />{/each}
 		</svg>
+		<span class="surface">{words.surface}</span>
 		{#each DEPTHS as depth (depth)}
 			<span class="depth" style:top="{down(depth)}%">{depth} m</span>
 		{/each}
 		{#each PLACES as lon, i (lon)}
-			<span class={['place', { thin: i === 1 || i === 3 }]} style:left="{across(lon)}%"
+			<span class={['place', { thin: i % 2 === 1, first: i === 0 }]} style:left="{across(lon)}%"
 				>{words.places[i]}</span
 			>
 		{/each}
@@ -119,10 +130,15 @@
 		{#each KEY as value, i (value)}
 			<span><i style:background={cssColour(value)}></i>{words.key[i]}</span>
 		{/each}
+		<span><i class="line"></i>{words.keyLines.now}</span>
+		<span><i class="line dashed"></i>{words.keyLines.usual}</span>
 	</span>
 	<span class="end">{words.ends[1]}</span>
 </div>
 
+{#if mayMove}
+	<button type="button" class="play" onclick={play}>{playing ? words.stop : words.play}</button>
+{/if}
 <div class="film" role="group" aria-label={words.months}>
 	{#each data.months as one, k (one.month)}
 		<button
@@ -135,16 +151,18 @@
 			}}
 		>
 			<canvas {@attach paint(k, SMALL)} width={SMALL[0]} height={SMALL[1]}></canvas>
-			<span>{monthOf(one.month).slice(0, 3)}</span>
+			<span>{shortMonth(data.months, k)}</span>
 		</button>
 	{/each}
 </div>
-{#if mayMove}
-	<button type="button" class="play" onclick={play}>{playing ? words.stop : words.play}</button>
-{/if}
-
 <p class="src">{words.source(...data.baseline)}</p>
+<p class="src credit">
+	<a href="https://doi.org/{evidence.dataset_doi}">{evidence.credit_text}</a>
+</p>
 <p class="src">{words.noaa} <a href={words.noaaAddress}>{words.noaaLink}</a>.</p>
+
+<!-- What a screen reader hears when a month is chosen; not while they play. -->
+<p class="vh" aria-live="polite">{playing ? '' : `${dated(shown.month)}: ${said}`}</p>
 
 <div class="vh">
 	<table>
@@ -209,6 +227,17 @@
 	}
 	.tick {
 		stroke: rgb(255 255 255 / 0.7);
+	}
+	.late {
+		margin: -8px 0 14px;
+		color: var(--muted);
+		font-size: 0.86rem;
+	}
+	.surface {
+		top: 3px;
+		left: 12px;
+		color: #d5e4ec;
+		font-size: 0.75rem;
 	}
 	.picture span,
 	.said,
@@ -283,6 +312,17 @@
 		border: 1px solid rgb(255 255 255 / 0.18);
 		border-radius: 3px;
 	}
+	.key i.line {
+		inline-size: 20px;
+		block-size: 0;
+		margin-block-end: 3px;
+		border: 0;
+		border-block-start: 2.6px solid #fff;
+		border-radius: 0;
+	}
+	.key i.dashed {
+		border-block-start: 2px dashed rgb(232 244 250 / 0.8);
+	}
 	.film {
 		display: grid;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -341,10 +381,30 @@
 		margin: 10px 0 0;
 		color: var(--muted);
 		font-size: 0.8rem;
+		overflow-wrap: anywhere;
+	}
+	/* 44px to press, the line standing where it did. */
+	.credit a {
+		display: inline-block;
+		margin-block: -13px;
+		padding-block: 13px;
+		color: inherit;
 	}
 	@media (max-width: 599px) {
 		.picture {
 			block-size: 260px;
+		}
+		/* The word for the surface has this corner. */
+		.picture .first {
+			display: none;
+		}
+		/* Below its rule, so that large text keeps clear of the names along the top. */
+		.depth {
+			transform: none;
+			line-height: 1.2;
+		}
+		.picture .place:last-of-type {
+			transform: translateX(-85%);
 		}
 		.picture .thin {
 			display: none;
@@ -357,9 +417,19 @@
 		.said.none {
 			position: static;
 			display: block;
-			margin-block-start: 8px;
+			padding-block: 8px;
 			transform: none;
 			white-space: normal;
+		}
+		/* The value names the white dot on the picture. */
+		.said:not(.none)::before {
+			content: '';
+			display: inline-block;
+			inline-size: 10px;
+			block-size: 10px;
+			margin-inline-end: 8px;
+			border-radius: 50%;
+			background: #fff;
 		}
 		.under-key .key {
 			order: 3;
@@ -369,6 +439,19 @@
 		}
 		.film {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	/* The cut stays in view while a month is chosen under it, where the screen has the height. */
+	@media (max-width: 599px) and (min-height: 600px) {
+		figure {
+			position: sticky;
+			inset-block-start: 0;
+			z-index: 2;
+			background: var(--bg);
+		}
+		.film button,
+		.play {
+			scroll-margin-block-start: 300px;
 		}
 	}
 </style>

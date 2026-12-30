@@ -20,12 +20,15 @@ const COLOURS = [
 	[126, 18, 84]
 ];
 const INK = [255, 232, 205];
-// `[degrees, how strongly the line is drawn]`
-const CONTOURS = [
-	[2, 0.35],
-	[5, 0.45],
-	[10, 0.6],
-	[-2, 0.3]
+const BRIGHT = [255, 252, 246];
+// `[degrees, how strongly the line is drawn, its half width in pixels, its colour]`, at the
+// values the key names. The highest is the boldest: without colour vision its core is as dark
+// as the water at its usual.
+export const CONTOURS: [number, number, number, number[]][] = [
+	[-4, 0.35, 1, INK],
+	[4, 0.4, 1, INK],
+	[7, 0.55, 1, INK],
+	[10, 1, 2.4, BRIGHT]
 ];
 // In cells of the grid.
 const SMOOTH_DEPTH = 0.35;
@@ -132,9 +135,9 @@ export function cut(
 			const gx = field[x < width - 1 ? i + 1 : i] - field[x ? i - 1 : i];
 			const gy = field[y < height - 1 ? i + width : i] - field[y ? i - width : i];
 			const steep = Math.hypot(gx, gy) / 2 + 1e-4;
-			for (const [at, strength] of CONTOURS) {
-				const ink = Math.min(1, Math.max(0, 1 - Math.abs(value - at) / steep)) * strength;
-				if (ink) for (let c = 0; c < 3; c++) rgb[c] += (INK[c] - rgb[c]) * ink;
+			for (const [at, strength, half, line] of CONTOURS) {
+				const ink = Math.min(1, Math.max(0, half - Math.abs(value - at) / steep)) * strength;
+				if (ink) for (let c = 0; c < 3; c++) rgb[c] += (line[c] - rgb[c]) * ink;
 			}
 			out.set([rgb[0], rgb[1], rgb[2], 255], i * 4);
 		}
