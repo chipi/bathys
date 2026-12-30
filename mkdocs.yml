@@ -33,6 +33,7 @@ nav:
       - "PRD-006 Lab": prd/PRD-006-lab.md
       - "PRD-007 Sources and credits": prd/PRD-007-sources-and-credits.md
       - "PRD-008 Figures a reader can move": prd/PRD-008-figures-a-reader-can-move.md
+      - "PRD-009 Data products": prd/PRD-009-data-products.md
   - UX (UXS):
       - uxs/index.md
       - "BA_IA UX reference": uxs/BA_IA.md
@@ -77,6 +78,7 @@ nav:
       - "RFC-020 Sharing and search": rfc/RFC-020-sharing-and-search.md
       - "RFC-021 Craft models": rfc/RFC-021-craft-models-data-loading-and-views.md
       - "RFC-022 Data for interactive figures": rfc/RFC-022-data-for-interactive-figures.md
+      - "RFC-023 Data products": rfc/RFC-023-data-products.md
       - "RFC template": rfc/RFC_TEMPLATE.md
   - Decisions (ADRs):
       - adr/index.md

@@ -82,8 +82,7 @@
 	}
 	h3 {
 		margin: 4px 0 0;
-		font-family: var(--name-font, var(--display-font));
-		font-style: italic;
+		font-family: var(--display-font);
 		font-size: 1.4rem;
 		letter-spacing: 0;
 	}

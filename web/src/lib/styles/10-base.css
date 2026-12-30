@@ -363,6 +363,35 @@ p {
 	fill: none;
 	stroke-width: 1.6;
 }
+/* Nothing is slanted but a scientific name, which the browser's own italics would also reach. */
+/* A link that leads on to a list, set apart from running prose: its line comes with the pointer. */
+.lead-on {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	white-space: nowrap;
+	color: var(--accent);
+	font-weight: 600;
+	text-decoration: none;
+}
+.lead-on:hover,
+.lead-on:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+}
+i,
+em,
+cite,
+dfn,
+address,
+var {
+	font-style: normal;
+}
+i.latin,
+.a-latin i {
+	font-family: 'Source Serif 4', Georgia, serif;
+	font-style: italic;
+}
 .chip {
 	display: inline-flex;
 	align-items: baseline;

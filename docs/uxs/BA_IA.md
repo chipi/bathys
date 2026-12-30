@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.40 · 2026-12-29  
+> **Status** · v0.43 · 2026-12-30  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -111,9 +111,9 @@ instrument panel.
 
 ### stories
 
-An index put together as an issue: a lead story, the other stories as rows led
-by their questions, the newest feature articles as picture tiles with a link to all of them (`/atlas/articles`), and
-the collections (Data stories, Life in the sea, The deep, Living under the sea), each with its story count. Cousteau's material is told as feature articles in the Atlas (D90);
+A magazine front: the number of stories as its heading, a lead story with two beside it, then a row per
+theme (Life in the sea; The deep, and living in it; The sea is changing), every story once, and a link to all the
+feature articles (`/atlas/articles`). Cousteau's material is told as feature articles in the Atlas (D90);
 whether the index keeps a Cousteau row that leads to them is open (O105),
 though the mock-up draws one. A story page is long-form, with chapters, linked
 Atlas objects and charts with citation lines. Stories in V1 are the
@@ -177,6 +177,11 @@ source table (provider, licence, cadence, freshness, a link to the
 provider) and a reuse kit for a chart (citation, image, credit line, no
 data). There is no API documentation, there are no downloads, and V1 has
 no form or link for reporting an error (D9).
+
+Proposed (PRD-009, not built): the data products at `/data/products`, with a page for each at
+`/data/products/{id}`: the question it answers, today's value, how it is made, its limits, freshness, sources,
+where it appears and how to read, cite, reuse and link it. Sources and credits leads to them from its top. They
+add no download and no address for programs.
 
 The footer pages stand beside it: **Credits** (every reused image and
 text, with author, licence and where it is used), **Colophon** (what
@@ -291,6 +296,8 @@ design flavours and is not part of the product.
 | Every science article | `/science/articles` | not in the mock-up | Built. No science section takes the id `articles` |
 | Lab | `/lab` | `lab.html` | After V1 (D44) |
 | Sources and credits | `/data` | `sources.html` | Locked |
+| Data products | `/data/products` | not in the mock-up | Proposed (PRD-009); not built |
+| One data product | `/data/products/{id}` | not in the mock-up | Proposed (PRD-009); not built |
 | Credits, Colophon, Library | `/credits`, `/colophon`, `/library` | `credits.html`, `colophon.html`, `library.html` | Proposed (RFC-007) |
 | About this project, Privacy | `/about`, `/privacy` | not in the mock-up | Built |
 | Sitemap and robots file | `/sitemap.xml`, `/robots.txt` | not in the mock-up | Built; only where the site's address is set (RFC-020) |
@@ -428,7 +435,7 @@ every row.
 | lab (after V1) | none | none in V1; its instruments are inside science | PRD-006 | UXS-008 |
 | contents | every science article, story, feature article, Atlas entry and reference page | the not-found page, search | none | UXS-010 |
 | about and privacy | the source code, credits, colophon | the footer, More on a phone, search | none | UXS-003 |
-| data | providers | the bar (More on a phone), the footer, home | PRD-007 | UXS-009 |
+| data | providers; proposed, from its data products, every surface that shows one | the bar (More on a phone), the footer, home; proposed, a number on pulse, a figure or a science article | PRD-007, PRD-009 | UXS-009; one for the data products follows |
 
 Home's visual contract is UXS-010, which also draws the Atlas index.
 UXS-003, the shell, draws the Science Lens.
@@ -506,12 +513,16 @@ value yet.
 
 | Token | Value | Purpose |
 |---|---|---|
-| `--display-font` | Figtree, weight 300, tracking -0.02em | Headings |
+| `--display-font` | Figtree, weight 300, tracking -0.02em | Headings, a feature article's title |
 | `--text-font` | Figtree | Body |
 | `--label-font` | Figtree, upper case, letter-spaced | Labels and bar items |
-| `--name-font` | Bodoni Moda italic | Names of places, species and linked objects |
 | `--mono-font` | JetBrains Mono, tabular figures | Data, depths, dates, stamps |
 
+Names of places, species and linked objects stand in the text face, upright; a linked name takes
+`--link` and its kind's dot, and its line under the pointer. Only a scientific name is italic, in the reading serif.
+A reader sees a feature article named a long read, and the list of them "Long reads". A link that leads
+on to a list is amber, 44px high, with no line under it until it is pointed at or focused; a link in
+running prose is underlined.
 The feature article adds a serif for reading (UXS-001). Fonts are served
 by Bathys. The fonts for Arabic, Devanagari and Chinese, Japanese and
 Korean are open.
@@ -561,6 +572,11 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.43 · 2026-12-30 · Data products proposed under `/data` (PRD-009): §surfaces/data, §url-structure, §surface-map.
+- v0.42 · 2026-12-30 · The front of Stories: §surfaces/stories; the collection shown as The sea is changing.
+- v0.41 · 2026-12-30 · Names are upright in the text face and only scientific names italic; the catalogues of missions and
+  research assets are named Expeditions and Ships and machines, and feature articles Long reads; one
+  style for a link that leads on.
 - v0.40 · 2026-12-29 · The map played week by week: §surface-map (UXS-017).
 - v0.39 · 2026-12-29 · A craft's dive, a second view of its model: §url-structure.
 - v0.38 · 2026-12-29 · The craft side by side (`/atlas/models`): §url-structure, §surface-map (UXS-016).

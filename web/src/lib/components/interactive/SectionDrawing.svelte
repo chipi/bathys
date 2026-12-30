@@ -395,7 +395,7 @@
 	}
 	.italic {
 		font:
-			italic 400 11px 'Source Serif 4',
+			400 11px 'Source Serif 4',
 			Georgia,
 			serif;
 	}

@@ -473,7 +473,7 @@ the play and the steps. -->
 		fill: #d9b06a;
 	}
 	.first {
-		font: italic 400 1.05rem/1.4 var(--serif);
+		font: 400 1.05rem/1.4 var(--serif);
 		text-align: center;
 		margin: 0 0 12px;
 		color: #b9d5e6;
@@ -610,7 +610,7 @@ the play and the steps. -->
 		right: 14px;
 		padding: 8px 6px;
 		text-align: center;
-		font: italic 400 15px/1.45 var(--serif);
+		font: 400 15px/1.45 var(--serif);
 		background: var(--narrow-band);
 		color: #2c4a66;
 	}

@@ -1,167 +1,148 @@
 <script lang="ts">
-	import FeatureCard from '#lib/components/feature/FeatureCard.svelte';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
-	import ShotCredit from '#lib/components/stories/ShotCredit.svelte';
+	import StoryCard from '#lib/components/stories/StoryCard.svelte';
 	import StoryRow from '#lib/components/stories/StoryRow.svelte';
-	import { imageAttrs, position } from '#lib/pictures.ts';
 	import { stories as words } from '#lib/strings/index.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-	const lead = $derived(data.lead);
 </script>
 
 <PageHead title={words.title} description={words.line} />
 
-<main class="atlas" data-reg="2">
-	<header class="ai-head">
-		<h1>{words.name}</h1>
-		<p class="ai-sub">{words.line}</p>
+<main class="front" data-reg="2">
+	<header>
+		<h1>{words.heading(data.count)}</h1>
+		<p>{words.line}</p>
+		<p class="counts">{words.counts}</p>
 	</header>
 
-	{#if lead}
-		<article class="lead" aria-labelledby="lead-h">
-			{#if lead.picture}
-				<figure>
-					<img
-						width="1600"
-						height="900"
-						{...imageAttrs(lead.picture.src, '(min-width: 1240px) 1160px, 100vw', true)}
-						src={lead.picture.src}
-						alt={lead.picture.alt}
-						style:object-position={position(lead.picture.focal)}
-					/>
-					<figcaption><ShotCredit picture={lead.picture} /></figcaption>
-				</figure>
-			{/if}
-			<p class="label">{lead.collection}</p>
-			<h2 id="lead-h">
-				<a href={lead.href}>
-					<span class="q">{lead.question}</span>
-					<span class="t">{lead.title}</span>
-				</a>
-			</h2>
-			<p class="dek">{lead.dek}</p>
-			<p class="stamp">
-				{words.minutes(lead.minutes)} · {words.chapters(lead.chapters)} · {words.sourceCount(
-					lead.sources
-				)}
-			</p>
-		</article>
-	{/if}
-
-	{#if data.more.length}
-		<section class="si-coll" aria-labelledby="more-h">
-			<h2 id="more-h">{words.more}</h2>
-			{#each data.more as story (story.id)}
-				<StoryRow {story} />
+	{#if data.lead}
+		<div class={['top', { alone: !data.beside.length, one: data.beside.length === 1 }]}>
+			<StoryCard story={data.lead} shape="lead" />
+			{#each data.beside as story (story.href)}
+				<StoryCard {story} shape="side" />
 			{/each}
-		</section>
+		</div>
 	{/if}
 
-	{#if data.features.length}
-		<section class="si-coll" aria-labelledby="features-h">
-			<h2 id="features-h">{words.features}</h2>
-			<ul class="tiles" role="list">
-				{#each data.features as card, i (i)}
-					<li><FeatureCard {card} /></li>
+	{#each data.rows as row (row.id)}
+		<section aria-labelledby="row-{row.id}">
+			<h2 id="row-{row.id}">{row.title}</h2>
+			<div class={row.shape}>
+				{#each row.stories as story (story.href)}
+					{#if row.shape === 'list'}
+						<StoryRow {story} />
+					{:else}
+						<StoryCard {story} shape={row.shape} />
+					{/if}
 				{/each}
-			</ul>
-			<p class="all"><a href="/atlas/articles">{words.allFeatures(data.total)}</a></p>
+			</div>
 		</section>
-	{/if}
+	{/each}
 
-	<section class="si-coll" aria-labelledby="coll-h">
-		<h2 id="coll-h">{words.collections}</h2>
-		<ul class="si-list si-colls">
-			{#each data.collections as collection (collection.id)}
-				<li>
-					<span class="si-t">{collection.title}</span>
-					<span class="si-m">{collection.line} · {words.storyCount(collection.count)}</span>
-				</li>
-			{/each}
-		</ul>
-	</section>
+	{#if data.total}
+		<p class="all"><a href="/atlas/articles">{words.allFeatures(data.total)}</a></p>
+	{/if}
 </main>
 
 <style>
-	.lead {
-		position: relative;
-		padding-bottom: 26px;
-		border-bottom: 1px solid var(--rule);
+	.front {
+		max-width: calc(1160px + 2 * var(--gutter));
+		margin-inline: auto;
+		padding: 0 var(--gutter) 56px;
 	}
-	.lead figure {
-		margin: 0 0 18px;
+	header {
+		padding: 38px 0 26px;
 	}
-	.lead img {
-		width: 100%;
-		height: auto;
-		aspect-ratio: 16 / 9;
-		object-fit: cover;
-		border-radius: var(--radius-img, 0);
-	}
-	.lead p {
-		margin: 0 0 8px;
-	}
-	.lead h2 {
-		margin: 0 0 12px;
-	}
-	.lead h2 a {
-		display: block;
-		color: var(--ink);
-		text-decoration: none;
-	}
-	.lead h2 a::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-	}
-	.q {
-		display: block;
-		max-width: 30ch;
-		font-size: clamp(1.8rem, 4vw, 2.8rem);
-	}
-	.t {
-		display: block;
-		margin-top: 8px;
-		font-family: var(--text-font);
-		font-size: 1.05rem;
-		letter-spacing: 0;
-		color: var(--muted);
-	}
-	.lead h2 a:hover .q {
-		color: var(--accent);
-	}
-	.lead .dek {
-		max-width: 58ch;
-		font-size: 1.1rem;
-		color: var(--muted);
-	}
-	.lead .stamp {
-		font-size: 0.75rem;
-		color: var(--muted);
-	}
-	.tiles {
-		list-style: none;
+	h1 {
 		margin: 0;
-		padding: 0;
+		font: 300 clamp(2.3rem, 5vw, 3.6rem) / 1.1 var(--display-font);
+		letter-spacing: -0.015em;
+	}
+	header p {
+		margin: 10px 0 0;
+		max-width: 64ch;
+		font-size: 1.08rem;
+		color: var(--muted);
+	}
+	header .counts {
+		margin-top: 8px;
+		font-size: 0.82rem;
+	}
+	.top {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: 32px 24px;
+		gap: 14px;
 	}
-	@media (min-width: 640px) {
-		.tiles {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
+	section h2 {
+		margin: 46px 0 16px;
+		font: 300 1.8rem/1.2 var(--display-font);
+		letter-spacing: -0.015em;
 	}
-	@media (min-width: 960px) {
-		.tiles {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
+	.tall {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+		gap: 24px 12px;
+	}
+	/* On a phone the dark cards stand in one row that is drawn sideways. */
+	.wide {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 82%;
+		align-items: stretch;
+		gap: 12px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		padding-bottom: 6px;
+	}
+	.wide > :global(*) {
+		scroll-snap-align: start;
+	}
+	.list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: 40px;
+	}
+	.all {
+		margin: 40px 0 0;
 	}
 	.all a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
+		color: var(--link);
+		text-decoration: none;
+	}
+	.all a:hover,
+	.all a:focus-visible {
+		text-decoration: underline;
+	}
+	@media (min-width: 900px) {
+		.top {
+			grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+		}
+		.top > :global(:first-child) {
+			grid-row: span 2;
+		}
+		.top.one > :global(:last-child) {
+			grid-row: span 2;
+		}
+		.top.alone {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.tall {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 28px 14px;
+		}
+		.wide {
+			grid-auto-flow: row;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			overflow: visible;
+		}
+		.list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 </style>

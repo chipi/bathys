@@ -160,7 +160,7 @@ export const data = {
 		},
 		depth: {
 			name: 'Depth ladder',
-			what: 'Research assets at their depth',
+			what: 'Ships and machines at their depth',
 			made: 'Drawn by the page from their own data'
 		},
 		maps: {
@@ -194,7 +194,7 @@ export const data = {
 		},
 		writing: {
 			name: "The pages' text",
-			what: 'Science articles, stories, feature articles, catalogue entries, captions',
+			what: 'Science articles, stories, long reads, catalogue entries, captions',
 			made: 'Drafted with a language model. An independent scientific review is the release gate; the reviewer is an AI, not a person, and did not write the piece.'
 		},
 		font: {

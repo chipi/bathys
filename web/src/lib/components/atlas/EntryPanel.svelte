@@ -242,7 +242,9 @@
 				{#each entry.tiles as [label, value], index (index)}
 					<div>
 						<dt>{label}</dt>
-						<dd>{value}</dd>
+						<dd>
+							{#if label === words.scientificName}<i class="latin">{value}</i>{:else}{value}{/if}
+						</dd>
 					</div>
 				{/each}
 			</dl>
@@ -413,7 +415,12 @@
 		<table class="cp-table">
 			<tbody>
 				{#each entry.table as [label, value], index (index)}
-					<tr><th>{label}</th><td>{value}</td></tr>
+					<tr
+						><th>{label}</th><td
+							>{#if label === words.scientificName}<i class="latin">{value}</i
+								>{:else}{value}{/if}</td
+						></tr
+					>
 				{/each}
 				{#if entry.runBy.length}
 					<tr>

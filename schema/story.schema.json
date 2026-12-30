@@ -22,6 +22,7 @@
     "interactive": { "$ref": "bathys:common#/$defs/slug" },
     "collection": { "$ref": "bathys:common#/$defs/slug" },
     "published": { "$ref": "bathys:common#/$defs/date" },
+    "beside": { "type": "integer", "minimum": 1, "maximum": 2 },
     "hero": {
       "type": "object",
       "required": ["picture", "alt", "caption"],

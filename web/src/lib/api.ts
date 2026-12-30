@@ -2,6 +2,8 @@
 const BASE = '/api/app/ocean';
 const TIME_LIMIT_MS = 8000;
 
+import type { PulseData } from './components/pulse/front/front.ts';
+
 export interface Evidence {
 	id: number;
 	credit_text: string;
@@ -547,6 +549,24 @@ export async function figureFrames(
 	});
 	if (!response.ok) throw new Error(`${path}: ${response.status}`);
 	return new Uint8Array(await response.arrayBuffer());
+}
+
+// Route 28 for the Pulse page's bundle, whose data is its own shape.
+export async function pulseBundle(
+	leave: AbortSignal
+): Promise<{ rev: string; data: PulseData; evidence: EvidenceRecord[] }> {
+	const path = '/interactive/pulse';
+	const answer = await get<{ rev: string; data: PulseData; evidence: EvidenceRecord[] }>(
+		path,
+		leave
+	);
+	const data = answer?.data;
+	const whole =
+		Number.isFinite(data?.share?.all) && Array.isArray(data.events) && data.map?.columns > 0;
+	if (!whole || !answer.evidence?.[0]?.credit_text) {
+		throw new Error(`${path}: an answer of another shape`);
+	}
+	return answer;
 }
 
 export async function figureSeries(id: string, leave: AbortSignal): Promise<FigureSeries> {

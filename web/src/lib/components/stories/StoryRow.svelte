@@ -1,25 +1,28 @@
+<!-- A story in a theme's list: a small picture, its question, its title and one quiet line. -->
 <script lang="ts">
 	import { imageAttrs, position } from '#lib/pictures.ts';
 	import { stories as words } from '#lib/strings/index.ts';
-	import ShotCredit from './ShotCredit.svelte';
+	import StoryCredit from './StoryCredit.svelte';
 	import type { Row } from './types.ts';
 
 	let { story }: { story: Row } = $props();
+	const quiet = $derived([
+		...story.tally.map((one) => words.tally(one.word, one.count)),
+		...(story.minutes ? [words.minutes(story.minutes)] : [])
+	]);
 </script>
 
-<article class="row">
-	<span class="si-depth" aria-hidden="true"></span>
+<article class={['row', { bare: !story.picture }]}>
 	{#if story.picture}
 		<figure>
 			<img
 				width="900"
 				height="599"
-				{...imageAttrs(story.picture.src, '(min-width: 720px) 220px, 100vw')}
+				{...imageAttrs(story.picture.src, '120px')}
 				src={story.picture.src}
 				alt={story.picture.alt}
 				style:object-position={position(story.picture.focal)}
 			/>
-			<figcaption><ShotCredit picture={story.picture} /></figcaption>
 		</figure>
 	{/if}
 	<div class="text">
@@ -29,10 +32,9 @@
 				<span class="t">{story.title}</span>
 			</a>
 		</h3>
-		<p class="dek">{story.dek}</p>
-		<p class="label">{story.collection}</p>
-		{#if story.tally.length}
-			<p class="stamp">{story.tally.map((one) => words.tally(one.word, one.count)).join(' · ')}</p>
+		{#if quiet.length}<p class="quiet">{quiet.join(' · ')}</p>{/if}
+		{#if story.picture}
+			<StoryCredit picture={story.picture} />
 		{/if}
 	</div>
 </article>
@@ -41,32 +43,28 @@
 	.row {
 		position: relative;
 		display: grid;
-		grid-template-columns: 10px minmax(0, 1fr);
-		column-gap: 16px;
-		align-content: start;
-		padding: 18px 0;
+		grid-template-columns: 120px minmax(0, 1fr);
+		gap: 18px;
+		align-items: start;
+		padding: 16px 0;
 		border-top: 1px solid var(--rule);
 	}
-	.si-depth {
-		grid-column: 1;
-		grid-row: 1 / span 2;
+	.row.bare {
+		grid-template-columns: minmax(0, 1fr);
 	}
 	figure {
-		grid-column: 2;
-		margin: 0 0 12px;
+		margin: 0;
 	}
 	img {
-		width: 100%;
-		height: auto;
-		aspect-ratio: 3 / 2;
+		width: 120px;
+		height: 82px;
 		object-fit: cover;
 		border-radius: var(--radius-img, 0);
 	}
-	.text {
-		grid-column: 2;
-	}
 	h3 {
 		margin: 0;
+		font: 400 1.06rem/1.3 var(--display-font);
+		letter-spacing: 0;
 	}
 	a {
 		display: block;
@@ -81,52 +79,32 @@
 	}
 	.q {
 		display: block;
-		max-width: 40ch;
-		font-size: 1.5rem;
-		line-height: 1.2;
 	}
 	.t {
 		display: block;
-		margin-top: 4px;
-		font-family: var(--text-font);
-		font-size: 0.95rem;
-		letter-spacing: 0;
+		margin-top: 5px;
+		font: 0.88rem/1.4 var(--text-font);
 		color: var(--muted);
 	}
 	a:hover .q {
 		color: var(--accent);
 	}
-	p {
-		margin: 8px 0 0;
-	}
-	.dek {
-		max-width: 68ch;
-		color: var(--muted);
-		font-size: 0.95rem;
-	}
-	.stamp {
+	.quiet {
+		margin: 4px 0 0;
 		font-size: 0.75rem;
 		color: var(--muted);
 	}
-	@media (min-width: 720px) {
+	@media (max-width: 599px) {
 		.row {
-			grid-template-columns: 10px minmax(0, 1fr) 220px;
-			column-gap: 22px;
+			grid-template-columns: 96px minmax(0, 1fr);
+			gap: 14px;
 		}
-		.si-depth {
-			grid-row: 1;
+		.row.bare {
+			grid-template-columns: minmax(0, 1fr);
 		}
-		.text {
-			grid-row: 1;
-		}
-		figure {
-			grid-column: 3;
-			grid-row: 1;
-			margin: 0;
-		}
-		/* No picture: the text takes the column the picture would have had. */
-		.row:not(:has(figure)) .text {
-			grid-column: 2 / -1;
+		img {
+			width: 96px;
+			height: 72px;
 		}
 	}
 </style>

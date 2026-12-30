@@ -37,6 +37,7 @@ def test_refresh_loads_in_order_and_then_rebuilds():
         "series",
         "interactive",
         "heatwaves",
+        "pulse",
         "argo",
         "snapshot",
         "pictures",

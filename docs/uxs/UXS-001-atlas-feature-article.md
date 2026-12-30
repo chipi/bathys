@@ -1,6 +1,6 @@
 # UXS-001 — Atlas feature article
 
-> **Status** · Draft v0.11 · 2026-12-28  
+> **Status** · Draft v0.12 · 2026-12-30  
 > **Visual fidelity** · Verified against prototype (the mock-up, `web/mockup/migration.html`)  
 > **IA anchor** · IA §surfaces/atlas · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
@@ -59,7 +59,7 @@ light or dark setting; it is the Atlas's reading mode.
 Phase colours belong to the article's data: feeding green `#3b8a6b`, calving or winter blue `#5f9fc9`, travel out
 sand `#c9a25a`, travel back orange `#e07a4a`, return or inferred leg violet `#8a7fb0`.
 
-Type: titles and pull quotes in Bodoni Moda italic; body in Source Serif 4 at 1.16rem with a 1.7 line height; labels
+Type: titles and pull quotes in the display face, upright, the title at weight 300; body in Source Serif 4 at 1.16rem with a 1.7 line height; labels
 in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names in Figtree 600.
 
 ## Layout
@@ -67,7 +67,7 @@ in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names i
 ```text
 ┌──────────────────────────────────────────────────────┐
 │ opening: full-bleed photo, dark gradient             │  up to 86vh
-│ [KICKER]  Title (italic display), in the free corner │
+│ [KICKER]  Title (display), in the free corner │
 │ dek, 40 characters wide                  photo credit│
 ├───────────────┬──────────────────────────────────────┤
 │ margin 340px  │ BATHYS ATLAS · SUBJECT   (one line)  │
@@ -100,7 +100,7 @@ in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names i
 | Locator | A pale two-tone globe (blue water, cream land) with a soft shadow, a red box on the mapped area and the word DETAIL. |
 | Calendar | Twelve month columns with hairlines. One row per phase: a coloured band over its months, a pointed end when the phase is travel, no text in the band (the legend names it). A vertical marker on the chosen month. |
 | To scale | The subject's flat silhouette (slate `#2b3440`) and a diver 1.8m tall on one ruler, with the length at the ruler's end. No other animals. |
-| Diagram | An ink and wash picture with no text in it; the page sets a mono label and one italic line above each scene, and a caption under it says what is not to scale. |
+| Diagram | An ink and wash picture with no text in it; the page sets a mono label and one line above each scene, and a caption under it says what is not to scale. |
 | Annotated photo | Labels in mono capitals with one line of text, a thin white leader and a yellow dot on the subject. |
 | Below 1000px | One column: the margin's items in their order, then the text. |
 | Opening, from 600px (a drawing from 1400px) | The picture fills the opening and the title block lies over it, in the lower corner away from the record's focal point: at the left where the point lies at or past the middle, at the right where it lies before. The block is no wider than the distance from its edge to the focal point, between 20 and 40rem, and the title's size follows the block. A photograph's credit stands in the other lower corner from 900px, and under the standfirst below that. A record with no focal point keeps the block at the left at its full width. |
@@ -161,6 +161,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.12 · 2026-12-30 · No italics but scientific names; titles, quotes and raised initials take the display face.
 - v0.11 · 2026-12-28 · A drawn opening is stacked below 1400px, the picture whole and the title under it, as every
   opening is below 600px: on a tablet and a narrow desktop window the tall crop put the title on the drawing's
   subject. A photograph keeps 600px.

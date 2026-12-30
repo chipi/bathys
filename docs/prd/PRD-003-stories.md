@@ -22,13 +22,10 @@ to end has no page that does both.
 
 ## The experience
 
-Stories opens like an issue of a magazine. One story goes first, under its picture: the question it asks, its
-title, its opening line, how long it takes to read, its number of chapters and its number of sources. Under it each
-other story offers itself by its own question, the newest first, with a count of what its chapters found to hold and
-what stays open. Then come feature articles, the long reads about one place or animal, each led by its picture, with a
-way to all of them in the Atlas. Last are the collections, each with a line on what is inside and how many stories it
-holds: Data stories, on the measured record; Life in the sea; The deep, on vents, trenches and the midnight zone; and
-Living under the sea, on the underwater habitats. V1 needs twelve stories across them. Cousteau's material is not a
+The front opens like a magazine: one story large and two beside it, each led by its question under the theme it
+belongs to. Below, each theme has a row of its own shape, and every story stands there once: The sea is changing, on
+the measured record; Life in the sea; and The deep, and living in it, on vents, trenches and the underwater habitats.
+A way to all the feature articles, the long reads about one place or animal, closes the page. V1 needs twelve stories across them. Cousteau's material is not a
 shelf of stories: it is told as feature articles in the Atlas. Whether a Cousteau row that leads to them stands beside
 the collections is open (O105).
 

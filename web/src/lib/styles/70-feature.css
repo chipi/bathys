@@ -56,9 +56,8 @@
 	color: #14110a;
 }
 .ft-open h1 {
-	font-family: 'Bodoni Moda', Georgia, serif;
-	font-style: italic;
-	font-weight: 500;
+	font-family: var(--display-font);
+	font-weight: 300;
 	font-size: clamp(2.8rem, 8vw, 6rem);
 	line-height: 0.95;
 	letter-spacing: -0.01em;
@@ -256,10 +255,7 @@
 }
 .ft-byline + p::first-letter {
 	float: left;
-	font:
-		italic 500 4.6rem/0.82 'Bodoni Moda',
-		Georgia,
-		serif;
+	font: 300 4.6rem/0.82 var(--display-font);
 	padding: 6px 10px 0 0;
 	color: var(--hl-ink);
 }
@@ -272,9 +268,8 @@
 	padding-bottom: 14px;
 }
 .ft-body h2 {
-	font-family: 'Bodoni Moda', Georgia, serif;
-	font-style: italic;
-	font-weight: 500;
+	font-family: var(--display-font);
+	font-weight: 400;
 	font-size: 1.9rem;
 	margin-top: 14px;
 	color: var(--ink-p);
@@ -308,7 +303,7 @@
 }
 .ft-quote {
 	font:
-		italic 400 1.5rem/1.35 'Source Serif 4',
+		400 1.5rem/1.35 'Source Serif 4',
 		Georgia,
 		serif;
 }
@@ -394,7 +389,7 @@
 }
 .sk text {
 	font:
-		italic 15px 'Source Serif 4',
+		15px 'Source Serif 4',
 		Georgia,
 		serif;
 	fill: var(--sk-ink);
@@ -454,7 +449,6 @@
 }
 .ft-season p {
 	margin: 0;
-	font-style: italic;
 	min-height: 1.7em;
 }
 
@@ -610,10 +604,7 @@
 	object-fit: cover;
 }
 .ft-more b {
-	font:
-		italic 500 1.2rem 'Bodoni Moda',
-		Georgia,
-		serif;
+	font: 500 1.2rem var(--display-font);
 }
 .ft-more small {
 	font-size: 0.68rem;
@@ -652,7 +643,6 @@
 .ft-map .ml {
 	fill: rgba(255, 255, 255, 0.72);
 	font-family: 'Source Serif 4', Georgia, serif;
-	font-style: italic;
 	text-transform: uppercase;
 	paint-order: normal;
 	stroke: none;
@@ -779,7 +769,7 @@
 .ft-mtext {
 	margin: 0;
 	font:
-		italic 1rem 'Source Serif 4',
+		1rem 'Source Serif 4',
 		Georgia,
 		serif;
 }
@@ -819,10 +809,7 @@
 .ft-quote p {
 	margin: 0 auto;
 	max-width: 22ch;
-	font:
-		italic 500 clamp(1.8rem, 4vw, 3rem)/1.15 'Bodoni Moda',
-		Georgia,
-		serif;
+	font: 300 clamp(1.8rem, 4vw, 3rem)/1.15 var(--display-font);
 }
 .ft-quote cite {
 	margin-top: 14px;
@@ -844,7 +831,7 @@
 }
 .ft-scale .sc-n {
 	font:
-		italic 600 15px 'Source Serif 4',
+		600 15px 'Source Serif 4',
 		Georgia,
 		serif;
 	fill: var(--ink-p);
@@ -981,7 +968,7 @@
 }
 .ft-loc-n {
 	font:
-		italic 0.78rem 'Source Serif 4',
+		0.78rem 'Source Serif 4',
 		Georgia,
 		serif;
 	color: var(--ink-p);
@@ -1343,10 +1330,7 @@
 	text-transform: uppercase;
 }
 .ft-plate i {
-	font:
-		italic 1.3rem 'Bodoni Moda',
-		Georgia,
-		serif;
+	font: 500 1.3rem var(--display-font);
 }
 .ft-plate .pl-look {
 	max-width: 46ch;
@@ -1371,10 +1355,7 @@
 }
 .ft-mapfig + p::first-letter {
 	float: left;
-	font:
-		italic 500 5.4rem/0.8 'Bodoni Moda',
-		Georgia,
-		serif;
+	font: 300 5.4rem/0.8 var(--display-font);
 	padding: 8px 12px 0 0;
 	color: var(--hl-ink);
 }
@@ -1519,10 +1500,7 @@
 /* A raised initial, not a dropped one: a floated letter cannot sit beside the margin column's floats. */
 .ft-mapfig + p::first-letter {
 	float: none;
-	font:
-		italic 500 4.4rem/0.7 'Bodoni Moda',
-		Georgia,
-		serif;
+	font: 300 4.4rem/0.7 var(--display-font);
 	padding: 0 6px 0 0;
 	color: var(--hl-ink);
 }
@@ -1555,10 +1533,7 @@
 	}
 }
 .ft-first::first-letter {
-	font:
-		italic 500 4.4rem/0.7 'Bodoni Moda',
-		Georgia,
-		serif;
+	font: 300 4.4rem/0.7 var(--display-font);
 	padding: 0 6px 0 0;
 	color: var(--hl-ink);
 }
@@ -1595,10 +1570,7 @@
 }
 .ft-body p.ft-first::first-letter {
 	float: none;
-	font:
-		italic 500 4.4rem/0.7 'Bodoni Moda',
-		Georgia,
-		serif;
+	font: 300 4.4rem/0.7 var(--display-font);
 	padding: 0 6px 0 0;
 	color: var(--hl-ink);
 }
@@ -1621,7 +1593,6 @@
 		0.95rem/1.35 'Source Serif 4',
 		Georgia,
 		serif;
-	font-style: italic;
 	color: var(--ink-p);
 }
 .gs-l b {

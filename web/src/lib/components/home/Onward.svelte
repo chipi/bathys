@@ -14,7 +14,7 @@
 				<a href={pageHref(piece.path.split('/').slice(0, 2).join('/'), false) && piece.path}>
 					<span class="r-kind label">{piece.label}</span>
 					<span class="r-title">
-						{piece.title}{#if piece.latin}, <i>{piece.latin}</i>{/if}
+						{piece.title}{#if piece.latin}, <i class="latin">{piece.latin}</i>{/if}
 					</span>
 					<span class="r-meta">{piece.meta}</span>
 				</a>

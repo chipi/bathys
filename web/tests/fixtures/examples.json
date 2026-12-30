@@ -644,6 +644,20 @@
 		"schema": "order",
 		"example": {
 			"sections": ["light"],
+			"atlas": {
+				"lead": "test-range",
+				"line": "Nothing here happened.",
+				"follow": ["test-range"],
+				"dives": ["test-reef"],
+				"pictures": {
+					"place": "a",
+					"species": "b",
+					"asset": "c",
+					"mission": "d",
+					"organization": "e",
+					"articles": "f"
+				}
+			},
 			"lead_story": "murres",
 			"collections": [
 				{
