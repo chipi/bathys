@@ -431,6 +431,10 @@ def map_faults(entry, record):
         yield "may mark a point, and the place has no_position (region_only)"
 
 
+def sources_of(document: dict) -> set[str]:
+    return {source["id"] for source in document["sources"]}
+
+
 class Check:
     def __init__(self, content, strict, research):
         self.content, self.strict, self.research = content, strict, research
@@ -854,6 +858,12 @@ class Check:
         if "stops" in document.get("scene", {}):
             sources = {source["id"] for source in document["sources"]}
             self.own_stops(where, document["scene"]["stops"], sources)
+        seen = document.get("scene", {}).get("bottom", {}).get("stops", {})
+        for stop, shown in seen.items():
+            for citation in shown["seen"]["citations"]:
+                if citation["key"] not in sources_of(document):
+                    message = f"what '{stop}' shows cites '{citation['key']}', no source of the model"
+                    self.fault(where, message, "source")
         for source in document["sources"]:
             for text in (source["short"], source["label"]):
                 if OWN_FILE.search(text):
@@ -884,9 +894,21 @@ class Check:
             if stop not in stops:
                 message = f"the scene marks '{stop}', no stop of its figure or day"
                 self.fault(where, message, "relation")
+        self.bottom(where, scene.get("bottom"), stops)
         deeper = [feet for feet, _, _ in scene["water"]]
         if deeper != sorted(deeper):
             self.fault(where, "the scene's water is not listed from the surface down", "relation")
+
+    def bottom(self, where, bottom, stops):
+        """A drawn bottom names stops of the day, and has the one chimney that is broken."""
+        if bottom is None:
+            return
+        named = [*bottom["stops"], bottom["broken_from"]]
+        named += [thing[end] for thing in bottom["things"] for end in ("from", "until")]
+        for stop in sorted(set(named) - stops):
+            self.fault(where, f"the bottom names '{stop}', no stop of the day", "relation")
+        if sum(chimney["breaks"] for chimney in bottom["chimneys"]) != 1:
+            self.fault(where, "the bottom has not the one chimney that breaks", "relation")
 
     def own_stops(self, where, stops, sources):
         """A scene's own day: each stop cites the model's sources, and times are all or none."""

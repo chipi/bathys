@@ -29,6 +29,8 @@
 		<DiveStage name={data.fullName} dive={data.dive} dataHref={data.dataHref} still={data.still} />
 	{/key}
 
+	{#if data.ours}<p class="mv-line">{data.ours}</p>{/if}
+
 	<!-- The day in words: the whole scene, for a reader who does not see or run it. -->
 	<section aria-labelledby="stops-heading">
 		<h2 id="stops-heading">{words.dive.stops}</h2>
@@ -47,6 +49,7 @@
 						{/if}
 					</p>
 					<p>{stop.text}</p>
+					{#if data.dive.seen[stop.id]}<p>{data.dive.seen[stop.id]}</p>{/if}
 					{#if stop.quote}
 						<blockquote>
 							<p>“{stop.quote.text}”</p>

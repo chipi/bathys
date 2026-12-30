@@ -29,6 +29,8 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			craft: string | null;
 			// The scene's own day: depths exact, metres first and the feet in brackets.
 			own: boolean;
+			// What each stop shows on a bottom that is drawn, by the stop's id.
+			seen: Record<string, string>;
 		};
 	}
 
@@ -48,6 +50,14 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	const stop = $derived(dive.stops[at]);
 	const full = $derived(Math.max(...dive.timeline.map(([, feet]) => feet)));
 	const feet = $derived(feetAt(dive.timeline, minute));
+	const seen = $derived(dive.seen[stop.id]);
+	// Between two stops the scene goes from the one to the other with the time.
+	const ahead = $derived(dive.stops[at + 1] ?? stop);
+	const along = $derived(
+		ahead.minute > stop.minute
+			? Math.min(1, Math.max(0, (minute - stop.minute) / (ahead.minute - stop.minute)))
+			: 0
+	);
 	// A day no source gives times shows no clock, and is stepped through, not played.
 	const timed = $derived(dive.stops[0].clock !== '');
 	const clock = $derived(
@@ -190,6 +200,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			diver = scene.createDiver(host!, data, {
 				reducedMotion: less,
 				small: matchMedia('(pointer: coarse), (max-width: 599px), (max-height: 599px)').matches,
+				stops: dive.stops.map((one) => ({ id: one.id, feet: one.feet ?? 0 })),
 				onReady: () => (phase = 'ready'),
 				onFail: fail,
 				onLabels: (next) => (labels = next)
@@ -215,7 +226,10 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			full,
 			particles: moment?.particles ?? 'none',
 			glimmer: moment?.glimmer ?? false,
-			rings: moment?.rings ?? false
+			rings: moment?.rings ?? false,
+			stop: stop.id,
+			next: ahead.id,
+			k: along
 		});
 	});
 	$effect(() => {
@@ -299,16 +313,18 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 		</div>
 		<div class="mv-foot">
 			{#if sideNote}<p class="mv-side">{sideNote}</p>{/if}
+			{#if world?.bottom}<p class="mv-side">{world.bottom.ours}</p>{/if}
 			<div class="mv-caption">
 				<p>{line}</p>
 				<!-- The whole of the stop, one step away: nothing said of it is left off the page. -->
-				{#if line !== stop.text || stop.quote}
+				{#if line !== stop.text || stop.quote || seen}
 					<button type="button" aria-expanded={more} onclick={() => (more = !more)}>
 						{more ? words.dive.less : words.dive.more}
 					</button>
 					{#if more}
 						<div class="mv-full">
 							<p>{stop.text}</p>
+							{#if seen}<p>{seen}</p>{/if}
 							{#if stop.quote}
 								<blockquote>
 									<p>“{stop.quote.text}”</p>
