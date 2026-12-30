@@ -602,10 +602,10 @@ These need the platform's next release. It has no date; the platform names its t
 ## Open questions
 
 1. **Who finds a provider's change to a final file**, and how often.
-2. **What the Globe shows for a value outside the declared range.** It draws the day file, which holds it: on
-   9 February 2026 the 21 cells off eastern North America are painted in the darkest blue of the difference layer, the
-   colour of −5 °C or less, as the cold water round them is, and the value read at the pointer is as low as −16.1 °C.
-   The routes, the figures and the means leave them out. Left as it is for now.
+2. **The Globe and the values outside the range: settled** (owner, 30 December 2026). The Globe leaves them empty, as
+   it leaves a missing value, and pointing at one says "no valid value". The browser applies the range as it reads a
+   day file (`web/src/lib/dayfile/valid.ts`), and a test holds it equal to `dayfile.VALID`. The day files hold what
+   they held, so no stored day is written or painted again.
 3. **The range of usual of a sea**: which years, over how many days around the date, and which percentiles.
 
 ### Decided on 30 December 2026
@@ -654,6 +654,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.5 · 2026-12-30 · The Globe leaves values outside the declared range empty.
 - v0.5 · 2026-12-30 · Step 8 built for the builders: Pulse and the two figures read the products and the record.
 - v0.5 · 2026-12-30 · Reef heat answers What we watch.
 - v0.5 · 2026-12-30 · One module for every product, all of them in the method guard.

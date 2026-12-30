@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from pathlib import Path
 
@@ -56,3 +57,15 @@ def test_the_global_mean_is_the_figures_own(tmp_path: Path) -> None:
         held = band & np.isfinite(field)
         # The very number, before any rounding: one reading, not two close ones.
         assert figures[name].mean == float(np.average(field[held], weights=weights[held])), name
+
+
+def test_the_browser_reads_a_day_by_the_same_range() -> None:
+    web = Path(__file__).parents[2] / "web/src/lib/dayfile/valid.ts"
+    said = re.search(r"export const VALID = \{(.*?)\} as const;", web.read_text(), re.S).group(1)
+
+    found = {
+        name: (int(low), int(high))
+        for name, low, high in re.findall(r"(\w+): \[(-?\d+), (-?\d+)\]", said)
+    }
+
+    assert found == dayfile.VALID
