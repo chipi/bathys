@@ -1,4 +1,4 @@
-<!-- Six seas through the year: white the ice that was there, orange what was missing to the usual
+<!-- Six seas through the year: white the ice that was there, violet what was missing to the usual
 for that day. -->
 <script lang="ts">
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
@@ -7,6 +7,7 @@ for that day. -->
 	import { late, longDay, month, shortDay } from '../front/front.ts';
 	import type { EvidenceRecord } from '#lib/api.ts';
 	import { linePath } from './draw.ts';
+	import { EDGE, MISSING } from './missing.ts';
 	import { anyMissing, POLES, shareOfUsual, type IceData, type SeaYear } from './ice.ts';
 
 	let {
@@ -70,7 +71,12 @@ for that day. -->
 	}
 </script>
 
-<section class="pi-wrap" aria-labelledby="pi-where-h">
+<section
+	class="pi-wrap"
+	aria-labelledby="pi-where-h"
+	style:--ice-missing={MISSING.hex}
+	style:--ice-edge={EDGE}
+>
 	<h2 id="pi-where-h">{anyMissing(data) ? words.where.title : words.where.titlePlain}</h2>
 	<p class="lead">{words.where.lead(longDay(data.shown), shortDay(data.shown))}</p>
 	<Reader
@@ -177,11 +183,12 @@ for that day. -->
 		stroke: rgb(207 230 239 / 0.08);
 	}
 	.missing {
-		fill: rgb(240 138 52 / 0.82);
+		fill: var(--ice-missing);
+		fill-opacity: 0.82;
 	}
 	.usual {
 		fill: none;
-		stroke: #ffcf94;
+		stroke: var(--ice-edge);
 		stroke-width: 1.1;
 	}
 	.floor {

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import type { Snapshot } from './$types';
 	import { keptPlace } from '#lib/components/pulse/keep.svelte.ts';
 	import { afterNavigate } from '$app/navigation';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
@@ -28,10 +29,10 @@
 
 	// Back from another page: the same place in this one, once its body stands.
 	const kept = keptPlace(
-		'pulse-ice',
 		() => null,
 		() => {}
 	);
+	export const snapshot: Snapshot = kept.snapshot;
 	$effect(() => void kept.arrive(!!bundle));
 
 	onMount(() => {

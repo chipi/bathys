@@ -1,5 +1,8 @@
+import { MISSING } from '../components/pulse/ice/missing.ts';
 // The words of the Ice view of Pulse. Every number, day and year in them comes from the data.
 import { dataLate } from './pulse-shared.ts';
+
+const gone = MISSING.name;
 
 export const ice = {
 	switcher: {
@@ -90,7 +93,7 @@ export const ice = {
 		ice: 'sea ice',
 		missing: 'usually ice on this day, now open water',
 		alt: (pole: string, day: string, extent: string, usual: string) =>
-			`A map of the ${pole} seen from above the pole: the sea ice of ${day}, ${extent} million km² against a usual of ${usual}, and in orange where there is usually ice on this day and now open water.`
+			`A map of the ${pole} seen from above the pole: the sea ice of ${day}, ${extent} million km² against a usual of ${usual}, and in ${gone} where there is usually ice on this day and now open water.`
 	},
 	views: { name: 'What the display shows', season: 'Season', ring: 'Both poles' },
 	season: {
@@ -118,7 +121,7 @@ export const ice = {
 		record: 'On record means since 1979.',
 		counted: 'Ice is counted where at least 15% of a 25 km square is frozen.',
 		beyond: (pole: string, value: string) =>
-			`The orange counts only what is missing: the ${pole} also has ${value} million km² of ice where there usually is none.`
+			`The ${gone} counts only what is missing: the ${pole} also has ${value} million km² of ice where there usually is none.`
 	},
 	years: {
 		falling: 'Less ice, decade by decade',
@@ -141,7 +144,7 @@ export const ice = {
 		title: 'Where the ice is missing',
 		titlePlain: 'Six seas through the year',
 		lead: (to: string, day: string) =>
-			`Six seas over the twelve months to ${to}. White is the ice that was there, orange what was missing to the usual for that day. At the right, the ice of ${day} as a share of its usual.`,
+			`Six seas over the twelve months to ${to}. White is the ice that was there, ${gone} what was missing to the usual for that day. At the right, the ice of ${day} as a share of its usual.`,
 		noUsual: 'none usual',
 		day: 'Day',
 		now: 'Ice, million km²',

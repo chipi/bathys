@@ -2,6 +2,7 @@
 	import Onward from '#lib/components/pulse/Onward.svelte';
 	import type { Onward as Link } from '#lib/server/onward.ts';
 	import { onMount } from 'svelte';
+	import type { Snapshot } from './$types';
 	import { keptPlace } from '#lib/components/pulse/keep.svelte.ts';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import ReefHero from '#lib/components/pulse/reefs/ReefHero.svelte';
@@ -43,10 +44,10 @@
 	let all = $state(false);
 	let opened = $state<string | null>(null);
 	const kept = keptPlace(
-		'pulse-reefs',
 		() => ({ all, opened }),
 		(was) => ({ all, opened } = was)
 	);
+	export const snapshot: Snapshot = kept.snapshot;
 	$effect(() => void kept.arrive(!!bundle));
 
 	const three = $derived(bundle ? figures(bundle, shortDay(bundle.shown)) : []);
