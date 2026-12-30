@@ -47,3 +47,13 @@ export function julesAt(
 		effort
 	};
 }
+
+// Seconds: the first yawn after the scene comes alive, then one every so often.
+export const YAWN = { every: 31, first: 8, lasts: 2, gape: 0.4 };
+
+// How far his jaw is dropped by a yawn, in radians. "Jules was yawning" (Cousteau, 1964).
+export function yawnAt(clock: number) {
+	const since = (clock - YAWN.first) % YAWN.every;
+	if (clock < YAWN.first || since > YAWN.lasts) return 0;
+	return YAWN.gape * Math.sin((Math.PI * since) / YAWN.lasts) ** 2;
+}
