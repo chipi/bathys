@@ -239,7 +239,7 @@ export function jet(light: Light, count: number) {
         vA = thick * 0.85 * smoothstep(0.2, 0.7, -mv.z) * (1.0 - smoothstep(0.85, 1.0, age));
         float shine = dot(lit(p + vec3(a.y - 0.5, 0.2, a.z - 0.5) * radius, vec3(0.0)), vec3(0.2, 0.55, 0.25));
         // Black where it has just broken out; grey-brown as it rolls and mixes.
-        vC = mix(vec3(0.001, 0.0009, 0.0008), vec3(0.1, 0.077, 0.055), smoothstep(0.35, 1.8, h) * (0.45 + 0.55 * b.y)) * shine;
+        vC = mix(vec3(0.001, 0.0009, 0.0008), vec3(0.06, 0.046, 0.033), smoothstep(0.35, 1.8, h) * (0.45 + 0.55 * b.y)) * shine;
         vH = h;
         gl_Position = projectionMatrix * mv;
       }`,

@@ -363,6 +363,8 @@ function worked(
 export function bone() {
 	const random = seeded(71);
 	const list: THREE.BufferGeometry[] = [];
+	// The broad face of the vertebra that lies on it, and the way out of that face.
+	const seat = { at: new THREE.Vector3(), normal: new THREE.Vector3(0, 1, 0) };
 	// One end from the middle out to its rim, finely stepped so that its pits show.
 	const face: [number, number][] = Array.from({ length: 11 }, (_, i) => [
 		0.001 + i * 0.012,
@@ -386,7 +388,8 @@ export function bone() {
 				? 0.55
 				: 0.95 + 0.1 * noise(x * 9, y * 9, z * 9)
 		);
-		body.rotateZ((k ? Math.PI / 2 : 0.3) + lean);
+		const tip = (k ? Math.PI / 2 : 0.3) + lean;
+		body.rotateZ(tip);
 		const parts = [body];
 		// Broken off short and ragged.
 		for (const [dy, dz, long] of [
@@ -397,6 +400,8 @@ export function bone() {
 			const stub = new THREE.CylinderGeometry(0.022, 0.045, long, 9, 4).scale(1.3, 1, 0.55);
 			const out = worked(stub, '#6f6651', 0.016, (x, y) => (y > long / 2 - 0.006 ? 0.55 : 1));
 			out.rotateX(Math.atan2(dz, dy)).translate(0, dy * 0.9, dz * 0.9);
+			// The processes of the one on its face lie round it, not up out of it.
+			if (!k) out.rotateZ(tip - Math.PI / 2);
 			parts.push(out);
 		}
 		const one = mergeGeometries(parts);
@@ -413,13 +418,30 @@ export function bone() {
 			}
 			one.computeVertexNormals();
 		}
-		one
-			.rotateY(turn)
-			.translate((k - 1) * 0.24 + random() * 0.04, 0.11 + random() * 0.02, random() * 0.14 - 0.07);
+		const to = new THREE.Vector3(
+			(k - 1) * 0.24 + random() * 0.04,
+			0.11 + random() * 0.02,
+			random() * 0.14 - 0.07
+		);
+		one.rotateY(turn).translate(to.x, to.y, to.z);
+		if (!k) {
+			const up = new THREE.Vector3(0, 1, 0);
+			seat.normal
+				.set(0, 1, 0)
+				.applyAxisAngle(new THREE.Vector3(0, 0, 1), tip)
+				.applyAxisAngle(up, turn);
+			// The middle of its face, 4.6 cm out from the middle of the bone.
+			seat.at
+				.copy(seat.normal)
+				.multiplyScalar(0.046 * size)
+				.add(to);
+		}
 		stain(one);
 		list.push(one);
 	}
-	return merged(list);
+	const whole = merged(list);
+	whole.userData.seat = seat;
+	return whole;
 }
 
 /** Old bone is not clean: brown-grey stains, and a dusting of mud on its lower half. */

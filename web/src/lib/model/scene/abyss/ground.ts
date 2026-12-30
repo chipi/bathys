@@ -20,6 +20,9 @@ export type Chimney = Bottom['chimneys'][number] & {
 // Flat ground under a craft that sits on it: full within the first, gone past the second.
 const PAD: [number, number] = [3.3, 7];
 
+// Metres between the points of the drawn floor.
+export const GRID = 0.5;
+
 export function createGround(bottom: Bottom, order: Placed[]) {
 	const { cliff, rises, datum_m } = bottom;
 	// The floor's height under each stop, where the craft stands on it or just over it.
@@ -95,9 +98,30 @@ export function createGround(bottom: Bottom, order: Placed[]) {
 		return free + (flat - free) * most;
 	}
 
-	/** The floor with the pillows that lie on it. */
+	const corners = new Map<string, number>();
+	const corner = (i: number, j: number) => {
+		const key = `${i} ${j}`;
+		let y = corners.get(key);
+		if (y === undefined) corners.set(key, (y = height(i * GRID, -j * GRID)));
+		return y;
+	};
+	/** The floor as it is drawn: flat triangles between points half a metre apart, which is what
+	 * anything lying on it has to meet. */
+	function drawn(e: number, n: number) {
+		const [x, z] = [e / GRID, -n / GRID];
+		const [i, j] = [Math.floor(x), Math.floor(z)];
+		const [u, v] = [x - i, z - j];
+		if (u + v <= 1) {
+			const a = corner(i, j);
+			return a + (corner(i + 1, j) - a) * u + (corner(i, j + 1) - a) * v;
+		}
+		const c = corner(i + 1, j + 1);
+		return c + (corner(i, j + 1) - c) * (1 - u) + (corner(i + 1, j) - c) * (1 - v);
+	}
+
+	/** The drawn floor with the pillows that lie on it. */
 	function surface(e: number, n: number) {
-		const floor = height(e, n);
+		const floor = drawn(e, n);
 		let top = floor;
 		const [a, b] = bottom.field.at;
 		if (Math.hypot(e - a, n - b) > bottom.field.radius + 1.5) return floor;
@@ -148,7 +172,7 @@ export function createGround(bottom: Bottom, order: Placed[]) {
 		};
 	}
 
-	return { height, surface, chimneys, bottom, block, knolls, knoll, pillows };
+	return { height, drawn, surface, chimneys, bottom, block, knolls, knoll, pillows };
 }
 
 export const CELL = 0.8;

@@ -251,6 +251,82 @@ function onFloor(
 	});
 }
 
+/** The way an animal's head, back and right side point, from what it sits on and its turn. */
+export function frameOf(normal: [number, number, number], turn: number, dip: number | null = null) {
+	const out = new THREE.Vector3(...normal);
+	const forward = new THREE.Vector3(0, 1, 0).addScaledVector(out, -out.y);
+	if (forward.lengthSq() < 0.1) forward.set(1, 0, 0).addScaledVector(out, -out.x);
+	forward.normalize().applyAxisAngle(out, turn);
+	if (dip !== null) forward.y = dip;
+	const side = new THREE.Vector3().crossVectors(forward, out).normalize();
+	forward.crossVectors(out, side);
+	return { forward, out, side };
+}
+
+// Where a squat lobster's walking feet are, in its own frame: ahead, up and to the right.
+export const FEET: [number, number, number][] = [-1, 1].flatMap((s) =>
+	[0.006, -0.012, -0.03].map((ahead): [number, number, number] => [ahead, -0.022, 0.044 * s])
+);
+
+/** Where its feet come down, standing so. */
+export function feetOf({ at, normal, turn }: Animal) {
+	const { forward, out, side } = frameOf(normal, turn);
+	return FEET.map(([x, y, z]) =>
+		new THREE.Vector3(...at)
+			.addScaledVector(forward, x)
+			.addScaledVector(out, y)
+			.addScaledVector(side, z)
+	);
+}
+
+/** The broad face of the vertebra that lies on it, in the site's frame. */
+function faceOfBone(ground: Ground, thing: Bottom['things'][number]) {
+	const geometry = bone();
+	const seat = geometry.userData.seat as { at: THREE.Vector3; normal: THREE.Vector3 };
+	geometry.dispose();
+	const [e, n] = thing.at;
+	const up = new THREE.Vector3(0, 1, 0);
+	const turn = THREE.MathUtils.degToRad(-thing.turn);
+	const at = seat.at
+		.clone()
+		.applyAxisAngle(up, turn)
+		.add(new THREE.Vector3(e, ground.surface(e, n), -n));
+	return { at, normal: seat.normal.clone().applyAxisAngle(up, turn) };
+}
+
+/** A squat lobster on the floor near a spot, where it can stand with every foot on it. */
+function onItsFeet(ground: Ground, spot: [number, number], turn: number, seed: number): Animal {
+	let best: Animal | null = null;
+	let worst = Infinity;
+	for (let i = 0; i < 160 && worst > 0.012; i++) {
+		const away = Math.sqrt(i) * 0.05;
+		const e = spot[0] + Math.cos(i * 2.4) * away;
+		const n = spot[1] + Math.sin(i * 2.4) * away;
+		const d = 0.04;
+		// The floor's own slope here; z runs south.
+		const dx = (ground.drawn(e + d, n) - ground.drawn(e - d, n)) / (2 * d);
+		const dz = (ground.drawn(e, n - d) - ground.drawn(e, n + d)) / (2 * d);
+		const normal = new THREE.Vector3(-dx, 1, -dz).normalize();
+		const at = new THREE.Vector3(e, ground.surface(e, n), -n).addScaledVector(normal, 0.022);
+		const one: Animal = {
+			at: at.toArray(),
+			normal: normal.toArray(),
+			turn: turn + i,
+			size: 1,
+			seed
+		};
+		const off = Math.max(
+			...feetOf(one).map((foot) =>
+				depthInRock(ground, foot.x, foot.y + 0.012, foot.z, false) > 0
+					? 1
+					: Math.abs(foot.y - ground.surface(foot.x, -foot.z))
+			)
+		);
+		if (off < worst) [best, worst] = [one, off];
+	}
+	return best!;
+}
+
 /** The highest point of the whale bone near a spot of its own frame, in the site's frame. */
 export function onBone(
 	ground: Ground,
@@ -426,16 +502,15 @@ export function placesOf(ground: Ground, small: boolean): Record<Kind, Animal[]>
 	}
 	const lobster: Animal[] = bottom.lobsters.map((at, i) => {
 		const thing = found(at);
-		// The first vertebra lies on its face: the broad seat of the bone.
-		const [x, y, z] = thing
-			? onBone(ground, thing, -0.24, 0)
-			: [at[0], ground.surface(at[0], at[1]), -at[1]];
+		const [turn, seed] = [noise(i, 3, 7) * Math.PI * 2, noise(i, 5, 1)];
+		if (!thing) return onItsFeet(ground, at, turn, seed);
+		const face = faceOfBone(ground, thing);
 		return {
-			at: [x, y + 0.021, z],
-			normal: [0, 1, 0],
-			turn: noise(i, 3, 7) * Math.PI * 2,
+			at: face.at.addScaledVector(face.normal, 0.022).toArray(),
+			normal: face.normal.toArray(),
+			turn,
 			size: 1,
-			seed: noise(i, 5, 1)
+			seed
 		};
 	});
 	const [e, n] = bottom.rattail;

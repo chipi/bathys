@@ -313,15 +313,13 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			<Gauge {feet} {full} craft={dive.craft} metres={words.dive.metres(metres)} small={under} />
 		</div>
 		<div class="mv-foot">
-			{#if sideNote}<p class="mv-side">{sideNote}</p>{/if}
-			{#if world?.bottom}
-				<p class="mv-side">{world.bottom.ours}</p>
-				{#if view === 'out'}<p class="mv-side mv-wide">{world.bottom.outside}</p>{/if}
-			{/if}
+			<!-- One line about the picture: what the view from inside is, or what of a drawn bottom is ours. -->
+			{#if sideNote}<p class="mv-side">{sideNote}</p>
+			{:else if world?.bottom}<p class="mv-side">{world.bottom.ours}</p>{/if}
 			<div class="mv-caption">
 				<p>{line}</p>
 				<!-- The whole of the stop, one step away: nothing said of it is left off the page. -->
-				{#if line !== stop.text || stop.quote || seen}
+				{#if line !== stop.text || stop.quote || seen || world?.bottom}
 					<button type="button" aria-expanded={more} onclick={() => (more = !more)}>
 						{more ? words.dive.less : words.dive.more}
 					</button>
@@ -329,6 +327,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 						<div class="mv-full">
 							<p>{stop.text}</p>
 							{#if seen}<p><Latin text={seen} /></p>{/if}
+							{#if world?.bottom}<p>{world.bottom.outside}</p>{/if}
 							{#if stop.quote}
 								<blockquote>
 									<p>“{stop.quote.text}”</p>
@@ -565,13 +564,9 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			padding-inline: 9px;
 			font-size: 0.72rem;
 		}
-		/* A phone has room for one line about the picture: the other stands in the page's note. */
-		.mv-wide {
-			display: none;
-		}
 		.mv-side {
-			margin-inline: 2px;
-			font-size: 0.62rem;
+			margin-inline: 6px;
+			font-size: 0.68rem;
 		}
 		.mv-gauge {
 			inset-inline-end: 12px;

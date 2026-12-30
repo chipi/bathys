@@ -68,3 +68,6 @@ numbers before it is committed (BA-04 §10.3).
 - [RFC-141 review, 2026-12-23](2026-12-23-rfc-141-review.md): Bathys's review of the platform RFC on non-text content types; accept with changes, 14 change requests.
 - [Design language study, 2026-12-23](2026-12-23-design-language-study.md): reference traits from data-dense pro tools, sci-fi interfaces, ocean conservation and research-vessel sites, and three fresh directions for Bathys. The screenshots stay private (they belong to other sites).
 - [The Globe's still picture and base map, 2026-12-27](2026-12-27-globe-still-and-providers-terms.md): what each provider's terms allow for renders of the Globe, the credits they require, and the wording changes that follow.
+- [Shinkai 6500's dive scene: review of the words, 2026-12-30](2026-12-30-shinkai-dive-scene-review.md): the dive page's sentences against the cruise report and studies of the field, and what was changed.
+- [Shinkai 6500's dive scene: review of the living things, 2026-12-30](2026-12-30-shinkai-life-review.md): which animals are drawn, where they sit and how they move.
+- [Shinkai 6500's dive scene: review of water and physics, 2026-12-30](2026-12-30-shinkai-water-review.md): the light, the particles, the hot water, the smoke and the window.

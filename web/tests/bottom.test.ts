@@ -12,8 +12,8 @@ import {
 	FOOT
 } from '../src/lib/model/scene/abyss/ground.ts';
 import { createLight } from '../src/lib/model/scene/abyss/light.ts';
-import { placesOf, positionAt, type Kind } from '../src/lib/model/scene/abyss/places.ts';
-import { onTop, wood } from '../src/lib/model/scene/abyss/shapes.ts';
+import { feetOf, placesOf, positionAt, type Kind } from '../src/lib/model/scene/abyss/places.ts';
+import { bone, onTop, wood } from '../src/lib/model/scene/abyss/shapes.ts';
 import type { ModelFile } from '../src/lib/model/types.ts';
 
 const folder = join(contentDir(), 'model');
@@ -81,15 +81,35 @@ describe.skipIf(!models.length).each(models)('the bottom under $id', (model) => 
 		expect(places.swim.length).toBeGreaterThan(200);
 	});
 
-	it('seats each squat lobster on its feet: on the floor, or on the bone', () => {
-		placesOf(ground, false).lobster.forEach(({ at }, i) => {
+	it('seats each squat lobster with every foot within 2 cm of the floor or the bone', () => {
+		placesOf(ground, false).lobster.forEach((animal, i) => {
 			const [e, n] = bottom.lobsters[i];
-			const bone = bottom.things.find(
-				(thing) => thing.kind === 'bone' && Math.hypot(thing.at[0] - e, thing.at[1] - n) < 0.4
+			const thing = bottom.things.find(
+				(one) => one.kind === 'bone' && Math.hypot(one.at[0] - e, one.at[1] - n) < 0.4
 			);
-			const above = at[1] - ground.surface(at[0], -at[2]);
-			if (!bone) expect(above).toBeCloseTo(0.021, 2);
-			else expect(above).toBeGreaterThan(0.1);
+			for (const foot of feetOf(animal)) {
+				if (!thing) {
+					expect(Math.abs(foot.y - ground.surface(foot.x, -foot.z))).toBeLessThan(0.02);
+					continue;
+				}
+				// Into the bone's own frame, and the nearest point of its surface.
+				const [x, z] = thing.at;
+				const local = foot
+					.clone()
+					.sub(new THREE.Vector3(x, ground.surface(x, z), -z))
+					.applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(thing.turn));
+				const p = bone().attributes.position;
+				const triangle = new THREE.Triangle();
+				const near = new THREE.Vector3();
+				let best = Infinity;
+				for (let k = 0; k < p.count; k += 3) {
+					triangle.a.fromBufferAttribute(p, k);
+					triangle.b.fromBufferAttribute(p, k + 1);
+					triangle.c.fromBufferAttribute(p, k + 2);
+					best = Math.min(best, triangle.closestPointToPoint(local, near).distanceTo(local));
+				}
+				expect(best).toBeLessThan(0.02);
+			}
 		});
 	});
 

@@ -8,6 +8,7 @@ import {
 	CELL,
 	createGround,
 	FOOT,
+	GRID,
 	onWall,
 	topOf,
 	wallOf,
@@ -16,7 +17,15 @@ import {
 } from './ground.ts';
 import { createLight, LAMP } from './light.ts';
 import { noise, seeded, step } from './noise.ts';
-import { CRACKS, crackAt, placesOf, positionAt, type Animal, type Kind } from './places.ts';
+import {
+	CRACKS,
+	crackAt,
+	frameOf,
+	placesOf,
+	positionAt,
+	type Animal,
+	type Kind
+} from './places.ts';
 import * as shapes from './shapes.ts';
 import { createShimmer, jet, silt, snow, sparks, wisps } from './water.ts';
 
@@ -228,7 +237,8 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 
 	// --- the floor round her ------------------------------------------------------------------------
 	const HALF = 24;
-	const STEP = small ? 0.6 : 0.5;
+	// The same on every screen: what lies on the floor is placed on these triangles.
+	const STEP = GRID;
 	const cells = Math.round((HALF * 2) / STEP);
 	const floor = new THREE.PlaneGeometry(cells * STEP, cells * STEP, cells, cells).rotateX(
 		-Math.PI / 2
@@ -479,14 +489,11 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 
 	// An animal's heading and back, from what it sits on.
 	function stand(kind: Kind, animal: Animal, turn: number, time: number) {
-		out.set(...animal.normal);
-		forward.set(0, 1, 0).addScaledVector(out, -out.y);
-		if (forward.lengthSq() < 0.1) forward.set(1, 0, 0).addScaledVector(out, -out.x);
 		if (kind === 'near' || kind === 'far') turn += Math.sin(time * 0.8 + animal.seed * 30) * 0.2;
-		forward.normalize().applyAxisAngle(out, turn);
-		if (kind === 'rattail') forward.y = -0.22;
-		side.crossVectors(forward, out).normalize();
-		forward.crossVectors(out, side);
+		const frame = frameOf(animal.normal, turn, kind === 'rattail' ? -0.22 : null);
+		out.copy(frame.out);
+		forward.copy(frame.forward);
+		side.copy(frame.side);
 		basis.makeBasis(forward, out, side);
 		if (kind === 'anemone' || kind === 'peach') {
 			basis.multiply(matrix.makeRotationX(Math.sin(time * 0.6 + animal.seed * 20) * 0.08));
