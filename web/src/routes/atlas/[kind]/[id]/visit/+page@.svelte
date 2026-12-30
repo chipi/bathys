@@ -21,6 +21,9 @@
 		<p class="mv-line">{data.line}</p>
 	</header>
 
+	<!-- A link to a stop lands on the stage, which opens there. -->
+	{#each data.stops as stop (stop.id)}<span id={stop.id}></span>{/each}
+
 	{#key data.id}
 		<VisitStage
 			name={data.fullName}
@@ -37,7 +40,7 @@
 		<h2 id="stops-heading">{words.stops}</h2>
 		<ol>
 			{#each data.stops as stop (stop.id)}
-				<li id={stop.id}>
+				<li>
 					<h3>{stop.title}</h3>
 					<p>{stop.text}</p>
 					<p class="stamp">

@@ -18,7 +18,7 @@
 
 <main class="mv-bp">
 	<header>
-		<p class="stamp mv-back"><a href={data.model}>← {words.views.craft}</a></p>
+		<p class="stamp mv-back"><a href={data.model}>← {data.views[0]?.label ?? words.views.craft}</a></p>
 		<h1>{data.title}</h1>
 		<ViewLinks links={data.views} />
 		<p class="mv-note">{data.fullName}. {data.line} {data.note}</p>
