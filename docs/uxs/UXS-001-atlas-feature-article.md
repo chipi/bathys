@@ -4,7 +4,7 @@
 > **Visual fidelity** · Verified against prototype (the mock-up, `web/mockup/migration.html`)  
 > **IA anchor** · IA §surfaces/atlas · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
-> **Related ADRs** · ADR-002  
+> **Related ADRs** · ADR-002, ADR-031  
 > **Related RFC** · RFC-010 (places of interest and tracks), RFC-007 (credits and image variants)
 
 ## Why this UXS exists

@@ -36,7 +36,7 @@ its Atlas page. A claim carries a small marker that opens the evidence: the clai
 A margin note says what a sentence alone would mislead about: a school is not a hunt. A chart sits where the text
 needs it, with the region, the average it is measured against and the product named under it. The story is read, at
 the reader's own pace, and nothing plays it for her. The page carries no label about how its words were made; the
-Colophon says once that Bathys is made with AI.
+Colophon says once that Bathys is made with AI (ADR-031).
 
 A dive or an expedition also carries a story inside its Atlas entry, told in dated beats (see
 [PRD-004](PRD-004-atlas.md)). With the Science Lens on, a word that Science explains is marked, and a note says what

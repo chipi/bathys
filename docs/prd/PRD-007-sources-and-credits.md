@@ -2,7 +2,7 @@
 
 > **Status** · Draft v0.10 · 2026-12-31  
 > **Sources** · BA-02 §2, §9; BA-06; the mock-up (`web/mockup/sources.html`, `credits.html`, `colophon.html`,
-> `library.html`); the owner's decisions D9, D11, D12, D13, D16, D19, D42, D47 to D51, D202; RFC-007; ADR-002, ADR-008  
+> `library.html`); the owner's decisions D9, D11, D12, D13, D16, D19, D42, D47 to D51, D202; RFC-007; ADR-002, ADR-008, ADR-031  
 > **Audiences** · developer-data-user, student-researcher, curious-non-specialist, diver (PA §audiences)  
 > **Promises** · evidence-on-every-claim, open-data-with-terms, science-you-can-check, drafting-is-disclosed
 > (PA §promises)  
@@ -57,7 +57,7 @@ under each, profiles and charts, diagrams, illustrations, writing, fonts and cod
 that the illustrations are generated from written briefs and checked against references, said once for that section
 and without naming a product (ADR-008). No brief is printed, and the record the site serves for a drawing does not
 name the image model either. It is
-also the one page that says that Bathys is made with AI (ADR-002).
+also the one page that says that Bathys is made with AI (ADR-031).
 
 **About this project and Privacy.** Two pages beside these in the footer. About says what Bathys is, who makes it
 and under which licences. Privacy says what a visit leaves behind, as the site is built: it is where the site says

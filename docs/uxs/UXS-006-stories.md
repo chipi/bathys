@@ -5,7 +5,7 @@
 > story was verified against the mock-up: `web/mockup/stories.html`, `mockup.js`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/stories · IA §url-structure · IA §shell-regions · IA §shared-tokens  
 > **Related PRD** · PRD-003  
-> **Related ADRs** · ADR-002, ADR-011, ADR-017, ADR-018  
+> **Related ADRs** · ADR-002, ADR-011, ADR-017, ADR-018, ADR-031  
 > **Related RFC** · RFC-007 (credits), RFC-015 (the web application)
 
 ## Why this UXS exists

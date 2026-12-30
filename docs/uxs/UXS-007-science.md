@@ -8,7 +8,7 @@
 > `science-article-data.js`, `base.css`, `flavors.css`, all read as code).  
 > **IA anchor** · IA §surfaces/science · IA §url-structure · IA §navigation · IA §shared-tokens  
 > **Related PRD** · PRD-005, PRD-006 (the light and pressure instruments)  
-> **Related ADRs** · ADR-002, ADR-008 (the two illustration styles), ADR-011  
+> **Related ADRs** · ADR-002, ADR-008 (the two illustration styles), ADR-011, ADR-031  
 > **Related RFC** · RFC-004 (the files), RFC-012 (search lands on a term), RFC-015 (the web application), RFC-018 (the
 > instruments' figures)
 

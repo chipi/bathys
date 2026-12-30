@@ -156,7 +156,7 @@ ADR-023). (BA-02 §1, §11; owner,
 page carries a line about how its text was drafted or reviewed. Drafted prose
 passes an independent scientific review before it ships, as an internal check,
 and every such text records how it was made and with what. Claims and numbers about the ocean are never taken
-from a model. (ADR-002, ADR-018.)
+from a model. (ADR-002, ADR-018, ADR-031.)
 
 ### in-your-language
 
