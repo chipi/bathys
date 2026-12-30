@@ -73,7 +73,7 @@ const stepsOf = ([low, high]: [number, number], step: number, text: (v: number) 
 const labels = (days: string[], range: Range) =>
 	axis(days, range).map(({ t, day }) => ({
 		t,
-		text: range === 'all' ? day.slice(0, 4) : month(Number(day.slice(5, 7)))
+		text: range === 'all' ? day.slice(0, 4) : month(Number(day.slice(5, 7)) - 1)
 	}));
 
 // A mark the product states, under its label; one it does not state is not shown.
@@ -239,7 +239,7 @@ export function yearsView(all_: History, measure: Measure, key = 'sst', name = '
 		band: null,
 		axis: calendar
 			.filter((d) => d.endsWith('-01'))
-			.map((d) => ({ t: calendarOf(d), text: month(Number(d.slice(5, 7))) })),
+			.map((d) => ({ t: calendarOf(d), text: month(Number(d.slice(5, 7)) - 1) })),
 		newest: calendarOf(day),
 		read: (t) => {
 			const md = calendar
@@ -431,7 +431,7 @@ export function besideView(all: History): View | null {
 		band: null,
 		axis: calendar
 			.filter((d) => d.endsWith('-01'))
-			.map((d) => ({ t: calendarOf(d), text: month(Number(d.slice(5, 7))) })),
+			.map((d) => ({ t: calendarOf(d), text: month(Number(d.slice(5, 7)) - 1) })),
 		newest: calendarOf(day),
 		read: (t) => {
 			const md = calendar

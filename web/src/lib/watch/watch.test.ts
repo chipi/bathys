@@ -161,6 +161,44 @@ describe('the charts of ocean temperature', () => {
 	});
 });
 
+describe('the months under a chart', () => {
+	it('name the month of the day they stand on: 1 January reads Jan', () => {
+		const days = Array<number>(70).fill(1);
+		const calendar = Array<number>(365).fill(1);
+		const history: History = {
+			series: [{ ...series('peru', 'anomaly', days), first: '2030-12-20' }],
+			preliminary: [],
+			marks: []
+		};
+
+		expect(anomalyView(history, 'peru', '90', 'T', 'f.png').axis.map((one) => one.text)).toEqual([
+			'Jan',
+			'Feb'
+		]);
+		const year: History = {
+			series: [{ ...series('sst', 'temperature', calendar), first: '2031-01-01' }],
+			preliminary: [],
+			marks: []
+		};
+		const months = yearsView(year, 'value').axis.map((one) => one.text);
+		expect([months[0], months.at(-1)]).toEqual(['Jan', 'Dec']);
+	});
+
+	it('are named alike where 1997 is laid under the year', () => {
+		const calendar = Array<number>(366).fill(1);
+		const history: History = {
+			series: [
+				{ ...series('peru', 'anomaly', calendar), first: '2031-01-01' },
+				{ ...series('peru-1997', 'compare', calendar), first: '1997-01-01' }
+			],
+			preliminary: [],
+			marks: []
+		};
+
+		expect(besideView(history)!.axis[0].text).toBe('Jan');
+	});
+});
+
 describe('marine heatwaves', () => {
 	const today: Today = {
 		...temperature({ moderate: 6, strong: 3, severe: 2, extreme: 1, 'strong-areas': 4 }),
