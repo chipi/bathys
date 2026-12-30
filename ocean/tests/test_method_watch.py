@@ -33,12 +33,12 @@ FIRST, LAST = date(2019, 11, 2), date(2021, 3, 1)
 MEAN = np.where(LAND, np.nan, 18.0).astype("f4")
 
 RECORDED = {
-    "ocean-temperature": "d1a5c2873d476fa7e687a4d30b38a6139dab6bbcb4d0f063d74da75aa1d0fc29",
-    "marine-heatwaves": "fffdb8260f4adbe78c7ae9dbaa5e828764d0b3656245e4b163247bc9ca264439",
-    "el-nino": "3709376010606cb737035a68a72713e9564e324647a971c3eb99e6c9e55092b4",
-    "seas": "effe579e62d0af9dfc44d450c4ee8e2e9115d4671887a6174d17efaf6ff78fb7",
-    "places-today": "f3259b7d9834953e9b9ca238676476886fb3ca75c44eebd1e086274d46f00308",
-    "ocean-floats": "a58bb70ef77a676639e30255bc40100ed4c33a00c3c84b786b5a811644b896dd",
+    "ocean-temperature": "74795c5ab86dfab8e82ac2c18d57f9d1fbabb772fc0a8a50cf3b299467c20995",
+    "marine-heatwaves": "d5733bd0e1994694f38be9428017ec6bf11511159b1b00e4ac0220dcf1d03917",
+    "el-nino": "c6ca0d9835e101199371d3407e988d0224ce9d9405e4dd164cfcecb07adc3f61",
+    "seas": "e7df71726b8d7735bfd977a4546b04180df2dc2e4bb113226820127e91894a78",
+    "places-today": "e0d1c8f4c1406ecb052a4f29690067be21995710786dcf46fdb1d9a5e1d36a5d",
+    "ocean-floats": "fb498f65451bdf83b6a37d08304c94f97d71fab64708b0ff8880fc0adc038ef3",
     "comparison": "afa703d71cabc8724d3fea8b0025fe244c80ca5db42d90818cc1dba8c8bf9a96",
 }
 

@@ -280,8 +280,9 @@ name}]}`. `points` are places drawn on the map, each with its class, 0 for none;
 none. Columns run eastwards from
 `west`; rows from `north` to `south`. A cell is 0 for nothing to colour, a `code` of `classes`, or 255 for land.
 
-**Citation.** `{text, credit_line, provider_url, licence, retrieved_at}`. `text` holds `{address}` where the page
-puts its own address. `credit_line`, for a saved picture, names Bathys, the method's version and the data.
+**Citation.** `{text, credit_line, provider_url, licence, retrieved_at}`. `text` gives the value and its day, and holds
+`{read}` where the page puts the day it is read and `{address}` where it puts its own address. A heatwave number names
+the temperature maps' source and Hobday and others (2016, 2018), the definition and the strengths. `credit_line`, for a saved picture, names Bathys, the method's version and the data.
 
 **Method.** `{version, history_from, sources: [{name, url, says}], changes: [{date, from_version, to_version,
 what}]}`. `sources` are the method's own papers and the provider's description of its data, not the dataset's address alone.
@@ -298,8 +299,8 @@ its `source` says so, and it is absent where the server holds no record it can r
 | `el-nino` | The anomaly off Peru | `equator` (the Niño 3.4 box), `under-way` (1 or 0), `since` (the day it began), `mean-13-weeks`, `first-warm-peru`, `first-warm-nino34` (days), `same-week-1997` (R) | `peru` (`anomaly`), `nino34` (`anomaly`), `peru-1997` (`compare`, 1997 and 1998 day by day) (R) | `highest` |
 | `seas` | The named sea, the Caribbean or the Mediterranean, furthest from its usual | `peru`, `med`, `carib`, `nino34`, `ocean`: each sea's anomaly | The same five keys (`anomaly`) | `highest` of each |
 | `reef-heat` | Reefs at 8 heat weeks or more, `of` all our reefs | `reef-at-eight`, one a reef at 8 or more (`subject` the reef's id), `share-tropics` | By year from 1986: `at-four`, `at-eight` (`all`, counts of reefs) and one a reef (`reef`, keyed by its id, named by its short name, in `weeks`) | none |
-| `places-today` | Places in a marine heatwave, `of` those with a state | `not-worked-out` (places with a position and no state) | `in-heatwave` (`count`, by day) | `highest`, `year-before` |
-| `ocean-floats` | Floats with a profile in the 30 days to `day` | `without-position` | `floats` (`count`, by day) | `highest`, `year-before` |
+| `places-today` | Places in a marine heatwave on the settled day, `of` those with a state | `not-worked-out` (places with a position and no state), `newest-day-unsettled` (the count of the newest day, under its own day) | `in-heatwave` (`count`, by day) | `highest`, `year-before` |
+| `ocean-floats` | Floats with a profile in the 30 days to `day` | `without-position` (no position in the window), `older-position` (drawn at an older position, as the newest report has none) | `floats` (`count`, by day) | `highest`, `year-before` |
 
 The map of the places has a point a place (classes 1 in a heatwave, 2 not; 0 not worked out). The floats' map has a
 point each float with a position, named by its number; in the drawing of the overview the points are left out and the
@@ -519,13 +520,18 @@ The command `places-today` (`places_today.py`) counts, day by day from 2020, the
 day grids of the detection's published run. It refuses a newest day that differs from the states the detection wrote
 for the places.
 
+A heatwave is five days, so the newest days undercount. What the product shows (its number, map and chart) ends seven
+days before the newest detected day, the day the heatwaves' and Pulse's share is of, by the one constant
+`SHOWN_BACK`; the newest day's count stands beside it as `newest-day-unsettled`. A place on the edge of a cell, as
+three of them are, takes the cell the site's one rule gives it, the north-eastern, which the detection writes too.
+
 The command `ocean-floats` (`ocean_floats.py`) counts, day by day from 2020, the floats with a dated profile in the 30
 days to the day, from the newest index `argo-index` kept, with that command's reading and window; the newest day is
 refused where it is not that command's number. A past day's number rises as late profiles arrive. Its map holds the
 counted floats that have a position. Route 10 also serves positions from one day further back, which is why it lists a
 few floats more.
 
-On the files held: 48 of 94 places in a heatwave on 25 December 2026, and 4,410 floats to 27 December, 4,390 of them
+On the files held: 50 of 94 places in a heatwave on 18 December 2026, the settled day of files to the 25th, and 4,410 floats to 27 December, 4,390 of them
 with a position.
 
 #### Reef heat in the answer's form

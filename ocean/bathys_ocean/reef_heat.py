@@ -291,6 +291,7 @@ def _page(day: date, reefs: list[dict], share: float, grid, fetched: datetime) -
             METHOD_VERSION,
             day,
             fetched,
+            f"{len(hot)} of {len(reefs)} reefs at 8 heat weeks or more",
             source=CREDIT,
             credited=f"{SHORT_NAME}, version {VERSION}.",
             url=LANDING_URL,

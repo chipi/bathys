@@ -32,7 +32,7 @@ ARGO = watch.Source(name="The Argo programme", url="https://argo.ucsd.edu", says
 
 
 def method() -> dict:
-    return {"version": METHOD_VERSION, "window-days": argo.WINDOW_DAYS, "page": 1}
+    return {"version": METHOD_VERSION, "window-days": argo.WINDOW_DAYS, "page": 2}
 
 
 def counts(days: dict[str, set[date]], first: date, last: date) -> list[int]:
@@ -110,6 +110,8 @@ def _page(
 ) -> watch.Stored:
     """What "What we watch" says of the product (``watch``)."""
     day = index.count.last
+    # A dot is the last position known: these floats' newest report gave none.
+    older = sum(index.latest[name] > at.profiled_at for name, at in placed.items())
     sentence = f"Where each float that reported in the 30 days to {watch.long_day(day)} surfaced."
     classes = ("where a float last surfaced",)
     points = [
@@ -139,7 +141,8 @@ def _page(
                     value=index.count.without_position,
                     unit="count",
                     day=day,
-                )
+                ),
+                watch.Fact(key="older-position", value=older, unit="count", day=day),
             ],
             method_version=METHOD_VERSION,
             published_at=watch.now(),
@@ -167,6 +170,7 @@ def _page(
             METHOD_VERSION,
             day,
             retrieved_at,
+            f"{held[day]:,} floats",
             source=argo.CREDIT,
             credited=f"Argo (2000), SEANOE, https://doi.org/{argo.DOI}",
             url=argo.LANDING_URL,

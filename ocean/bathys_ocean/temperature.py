@@ -50,9 +50,9 @@ CHANGES = (
         from_version="region-mean-v1",
         to_version="region-mean-v2",
         what=(
-            "Values outside the range NOAA's file declares valid are left out of every mean, as on "
-            "9 February 2026, when 21 cells off eastern North America held an anomaly of -12 to "
-            "-16 degrees."
+            "Values outside the range NOAA's file declares valid are left out of every mean. On "
+            "9 February 2026, 21 squares off eastern North America read 12 to 16 °C below usual, "
+            "which NOAA's own file marks as impossible."
         ),
     ),
 )
@@ -97,7 +97,7 @@ def sampled_days(held: Sequence[date], first: date) -> list[date]:
 
 def method() -> dict:
     return {
-        "page": 2,
+        "page": 3,
         "zonal": 1,
         "version": series.METHOD_VERSION,
         "sums": built.METHOD_VERSION,
@@ -275,7 +275,9 @@ def _page(
             marks=marks,
         ),
         map=None,
-        citation=watch.citation("Ocean temperature", "60° S to 60° N", version, day, fetched),
+        citation=watch.citation(
+            "Ocean temperature", "60° S to 60° N", version, day, fetched, f"{sst[day]:.2f} °C"
+        ),
         method=watch.method(version, FIRST, (watch.NCEI, watch.ATBD), CHANGES),
         drawing=watch.LineDrawing(
             lines=[

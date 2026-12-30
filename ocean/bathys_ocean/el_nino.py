@@ -182,7 +182,7 @@ def method(thr: cells.Thresholds) -> dict:
     box = built.FIGURES[FIGURE].map
     return {
         "version": built.METHOD_VERSION,
-        "page": 2,
+        "page": 3,
         "baseline": BASELINE,
         "thresholds": thr.evidence_name,
         "threshold-of-el-nino": [NINO_FROM, NINO_DAYS],
@@ -387,7 +387,12 @@ def _page(
         ),
         map=None,
         citation=watch.citation(
-            "El Niño watch", "the sea off Peru, 5° S to 15° S", version, day, fetched
+            "El Niño watch",
+            "the sea off Peru, 5° S to 15° S and 82° W to 76° W",
+            version,
+            day,
+            fetched,
+            watch.beside_usual(peru[day]),
         ),
         method=watch.method(version, FIRST, (watch.CPC, watch.NCEI, watch.ATBD)),
         drawing=watch.LineDrawing(lines=lines),

@@ -189,7 +189,7 @@ def small_grid(state: np.ndarray, sea: np.ndarray) -> np.ndarray:
 
 def method(thr: cells.Thresholds, other: cells.Thresholds) -> dict:
     return {
-        "page": 2,
+        "page": 3,
         "thresholds-1991-2020": other.evidence_name,
         "version": climatology.METHOD_VERSION,
         "sums": built.METHOD_VERSION,
@@ -382,6 +382,8 @@ def _page(
             version,
             shown,
             fetched,
+            f"{of_shown['share']['all']:.1f}% of the ocean",
+            source=watch.HEATWAVE_SOURCE,
         ),
         method=watch.method(version, FIRST, (watch.HOBDAY_2016, watch.HOBDAY_2018, watch.NCEI)),
         drawing=watch.MapDrawing(info=of_map),

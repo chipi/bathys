@@ -44,7 +44,7 @@ class Known:
 def method() -> dict:
     return {
         "version": METHOD_VERSION,
-        "page": 2,
+        "page": 3,
         "areas": named_areas.definitions(tuple(SEAS)),
     }
 
@@ -120,7 +120,14 @@ def _page(span: list[built.Input], series: dict[str, dict[date, float]]) -> watc
             marks=[watch.extreme("highest", name, series[name]) for name in SEAS],
         ),
         map=None,
-        citation=watch.citation("The seas", SEAS[furthest], METHOD_VERSION, day, fetched),
+        citation=watch.citation(
+            "The seas",
+            SEAS[furthest],
+            METHOD_VERSION,
+            day,
+            fetched,
+            watch.beside_usual(series[furthest][day]),
+        ),
         method=watch.method(METHOD_VERSION, FIRST, (watch.NCEI, watch.ATBD)),
         drawing=watch.LineDrawing(
             lines=[

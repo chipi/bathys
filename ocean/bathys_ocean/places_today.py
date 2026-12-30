@@ -1,8 +1,12 @@
 """The product ``places-today`` (RFC-023) and its command: how many of our places are in a marine
-heatwave, day by day from 2020, and which on the newest detected day. "What we watch" reads it.
+heatwave, day by day from 2020, and which on the settled day. "What we watch" reads it.
 
 It works no heatwave out. A place's cell is the one the detection gives it, and each day's state at
-that cell is read from the day grids of the detection's published run, against 1982 to 2011. The
+that cell is read from the day grids of the detection's published run, against 1982 to 2011.
+
+A heatwave is five days, so the newest days undercount: what the product shows ends ``SHOWN_BACK``
+days before the newest detected day, the day Pulse's heatwaves are shown of, and the newest day's
+count stands beside it as ``newest-day-unsettled``. The
 command refuses a newest day whose states are not those the detection wrote for the places.
 """
 
@@ -14,17 +18,18 @@ import hashlib
 import json
 import logging
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable
 
 import numpy as np
 
 from . import cells, climatology, interactive_build as built, products, watch
+from .marine_heatwaves import SHOWN_BACK
 from .products import CheckFailed
 
 ID = "places-today"
-METHOD_VERSION = "places-today-v1"
+METHOD_VERSION = "places-today-v2"
 BASELINE = "1982-2011"
 #: The first day of the product's history.
 FIRST = date(2020, 1, 1)
@@ -124,28 +129,40 @@ def build(
         differ = sorted(k for k in {*written, *now} if written.get(k) != now.get(k))
         raise CheckFailed(f"the states of {differ} are not those the detection wrote")
 
+    shown = last - timedelta(days=SHOWN_BACK)
+    if shown < FIRST:
+        raise CheckFailed(f"no day from {FIRST} is settled yet")
+    then = detected.state(shown).ravel()[at] > 0
+    of_shown = {p.id: bool(flag) for p, flag in zip(with_cell, then)}
+
     data = {
         "first": days[0].isoformat(),
         "last": last.isoformat(),
+        "shown": shown.isoformat(),
         "dates": [d.isoformat() for d in days],
         "counts": counts,
         "grids": [detected.days[d] for d in days],
     }
     grid = watch.small_grid(np.zeros(sea.shape, np.uint8), sea)
-    data["watch"] = watch.stored(_page(span, dict(zip(days, counts)), places, now, grid))
+    data["watch"] = watch.stored(
+        _page(span, shown, dict(zip(days, counts)), places, of_shown, grid)
+    )
     files = {watch.MAP_FILE: gzip.compress(grid.tobytes(), compresslevel=9, mtime=0)}
     return products.write_days(out, ID, method(), span, data, files, extra)
 
 
 def _page(
     span: list[built.Input],
-    counts: dict[date, int],
+    day: date,
+    every_count: dict[date, int],
     places: list[Place],
     now: dict[str, bool],
     grid: np.ndarray,
 ) -> watch.Stored:
-    """What "What we watch" says of the product (``watch``)."""
-    day = max(counts)
+    """What "What we watch" says of the product (``watch``), of the settled ``day``; ``now`` is
+    each place's state on it."""
+    last = max(every_count)
+    counts = {d: v for d, v in every_count.items() if d <= day}
     points = [
         watch.Point(
             lon=p.lon,
@@ -179,14 +196,17 @@ def _page(
             unit="count",
             subject="our places",
             day=day,
-            newest_input_day=day,
+            newest_input_day=last,
             last_loaded=fetched.date(),
-            lag_days=0,
-            preliminary=span[-1].state != "final",
+            lag_days=SHOWN_BACK,
+            preliminary=any(i.state != "final" for i in span if i.day >= day),
             facts=[
                 watch.Fact(
                     key="not-worked-out", value=len(places) - len(now), unit="count", day=day
-                )
+                ),
+                watch.Fact(
+                    key="newest-day-unsettled", value=every_count[last], unit="count", day=last
+                ),
             ],
             method_version=METHOD_VERSION,
             published_at=watch.now(),
@@ -202,7 +222,7 @@ def _page(
                     values=[counts[d] for d in days],
                 )
             ],
-            preliminary=[i.day for i in span if i.state != "final"],
+            preliminary=[i.day for i in span if i.day <= day and i.state != "final"],
             marks=marks,
         ),
         map=of_map,
@@ -212,6 +232,8 @@ def _page(
             METHOD_VERSION,
             day,
             fetched,
+            f"{counts[day]} of {len(now)} places in a marine heatwave",
+            source=watch.HEATWAVE_SOURCE,
         ),
         method=watch.method(
             METHOD_VERSION, FIRST, (watch.HOBDAY_2016, watch.HOBDAY_2018, watch.NCEI)
