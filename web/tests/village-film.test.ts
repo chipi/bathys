@@ -91,7 +91,7 @@ describe('the clock of a film', () => {
 });
 
 // Every triangle of the buildings, by the layer a shot may take off.
-function walls(site: SiteFile) {
+function walls(site: SiteFile, taken: string[] = []) {
 	return site.parts
 		.filter((part) => part.finish !== 'water')
 		.map((part) => {
@@ -106,16 +106,21 @@ function walls(site: SiteFile) {
 					box.expandByPoint(triangle.a).expandByPoint(triangle.b).expandByPoint(triangle.c);
 				}
 			}
-			return { id: part.id, layer: part.layer, triangles, box };
+			const moved = taken.includes(`${part.group}|${part.finish}`);
+			return { id: part.id, layer: part.layer, triangles, box, moved };
 		});
 }
 
 const STEP = 0.2;
 
+// The first fault of each kind, so that a list stays readable.
+const heads = (faults: string[]) =>
+	[...new Map(faults.map((one) => [one.split(' at ')[0], one])).values()].slice(0, 10);
+
 describe.skipIf(!films.length).each(films)('%s, the film %s', (_, __, site, film) => {
 	const surface = ground(site.reef, false);
 	const buried = depthInRock(surface);
-	const built = walls(site);
+	const built = walls(site, film.without);
 
 	it.each([false, true])(
 		'keeps the eye out of walls and rock, and under the water (held upright: %s)',
@@ -143,7 +148,65 @@ describe.skipIf(!films.length).each(films)('%s, the film %s', (_, __, site, film
 		60_000
 	);
 
-	it('keeps its people out of the rock, and no swimmer faster than a diver', () => {
+	// The craft's room, round her own upright axis: [out to this radius, from this height, to this height],
+	// a little more than her model measures without its aerial and mast.
+	const ROOM = [
+		[1.0, 0, 1.69],
+		[1.5, 0, 1.49],
+		[1.775, 0.75, 1.1]
+	];
+
+	it.each(film.things.filter((thing) => thing.kind === 'craft').map((thing) => [thing.id, thing]))(
+		'%s never cuts into a building, a rim, a leg or the rock',
+		(_, craft) => {
+			const faults: string[] = [];
+			const point = new THREE.Vector3();
+			for (let t = craft.from; t <= craft.to; t += STEP) {
+				const { at } = stateAt(craft, t);
+				const near = new THREE.Box3().setFromCenterAndSize(
+					new THREE.Vector3(at[0], at[1] + 0.85, at[2]),
+					new THREE.Vector3(3.6, 1.7, 3.6)
+				);
+				for (const [dx, dy, dz] of [
+					[0, 0, 0],
+					[1.5, 0.1, 0],
+					[-1.5, 0.1, 0],
+					[0, 0.1, 1.5],
+					[0, 0.1, -1.5]
+				]) {
+					point.set(at[0] + dx, at[1] + dy, at[2] + dz);
+					if (buried(point) > 0.02) faults.push(`in the rock at ${t.toFixed(1)} s`);
+				}
+				for (const part of built) {
+					if (!near.intersectsBox(part.box)) continue;
+					const inside = part.triangles.some(({ a, b, c }) =>
+						// Its corners, the middles of its sides and its own middle.
+						[
+							[1, 0, 0],
+							[0, 1, 0],
+							[0, 0, 1],
+							[1, 1, 0],
+							[1, 0, 1],
+							[0, 1, 1],
+							[1, 1, 1]
+						].some(([i, j, k]) => {
+							point.set(0, 0, 0).addScaledVector(a, i).addScaledVector(b, j).addScaledVector(c, k);
+							point.divideScalar(i + j + k);
+							const r = Math.hypot(point.x - at[0], point.z - at[2]);
+							const y = point.y - at[1];
+							return ROOM.some(([out, from, to]) => r < out && y > from && y < to);
+						})
+					);
+					// What the film draws for itself, moving, is not a wall.
+					if (inside && !part.moved) faults.push(`cuts ${part.id} at ${t.toFixed(1)} s`);
+				}
+			}
+			expect(heads(faults)).toEqual([]);
+		},
+		60_000
+	);
+
+	it('keeps its people out of the rock, and no swimmer or craft faster than it could go', () => {
 		const faults: string[] = [];
 		for (const thing of film.things) {
 			for (let t = thing.from; t <= thing.to; t += STEP) {
@@ -151,7 +214,9 @@ describe.skipIf(!films.length).each(films)('%s, the film %s', (_, __, site, film
 				const at = new THREE.Vector3(...state.at);
 				if (buried(at) > 0.05) faults.push(`${thing.id}: in the rock at ${t.toFixed(1)} s`);
 				// US Navy divers were measured at up to 0.625 m a second.
-				if (state.pose === 'swim' && state.speed > 0.62) {
+				// The saucer made 0.6 to 1 knot (Busby), 0.31 to 0.51 m a second.
+				const most = thing.kind === 'craft' ? 0.55 : state.pose === 'swim' ? 0.62 : Infinity;
+				if (state.speed > most) {
 					faults.push(`${thing.id}: ${state.speed.toFixed(2)} m/s at ${t.toFixed(1)} s`);
 				}
 			}

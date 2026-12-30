@@ -11,6 +11,7 @@ import { animals } from './fauna.ts';
 import type { Director, Stage } from './film/director.ts';
 import type { Kit } from './film/kit.ts';
 import { bubbles } from './life.ts';
+import { partedCraft } from './parted.ts';
 import { createPeople } from './people.ts';
 import { corals, ground as groundOf, reefMesh, underwater } from './reef.ts';
 import { shapesOf } from './shapes.ts';
@@ -608,6 +609,13 @@ export function createVisit(
 					built,
 					people,
 					maker,
+					craft: craft
+						? (sets, leave) =>
+								partedCraft(craft, sets, leave, renderer, small, (material) =>
+									underwater(material, data.lights)
+								)
+						: undefined,
+					standing: craftMade?.group,
 					lamps: points.map((light, i) => ({ light, glow: glows[i] })),
 					water: { fog: water.fog, time: water.time },
 					animals: alive?.group,

@@ -22,6 +22,7 @@ export const film = {
 	soundOn: 'Sound on',
 	soundOff: 'Sound off',
 	soundNote: 'Sounds we made. Not recordings from 1963.',
+	depth: (metres: number) => `Depth ${metres} m (${Math.round(metres * 3.281)} ft)`,
 	status: { told: 'As told', likely: 'Likely', ours: 'Our own' },
 	words: 'in words and pictures'
 };

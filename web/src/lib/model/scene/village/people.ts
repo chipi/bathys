@@ -120,6 +120,20 @@ function angles(pose: Pose, gone: number, t: number, speed: number, torch: boole
 			elbow: [38 - 12 * busy, 46 + 12 * busy]
 		};
 	}
+	if (pose === 'lie') {
+		// On the front on a mattress, chin up, forearms under it, facing a little window.
+		return {
+			...still,
+			rise: 0,
+			pitch: -90,
+			lean: 8,
+			hip: [0, 3],
+			knee: [-14, -6],
+			ankle: 20,
+			shoulder: [118, 122],
+			elbow: [96, 92]
+		};
+	}
 	// In the water: a kick from the hip with the knees following, about one a second.
 	const beat = t * (speed > 0.03 ? 5.6 : 3);
 	const big = speed > 0.03 ? 1 : 0.45;

@@ -275,7 +275,9 @@
           "pose": {
             "enum": ["sit", "stand", "swim"]
           },
-          "beanie": { "type": "boolean" },
+          "beanie": {
+            "type": "boolean"
+          },
           "suit": {
             "enum": ["plain", "silver", "black"]
           },
@@ -861,14 +863,14 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id", "kind", "suit", "from", "to", "keys"],
+              "required": ["id", "kind", "from", "to", "keys"],
               "additionalProperties": false,
               "properties": {
                 "id": {
                   "$ref": "bathys:common#/$defs/slug"
                 },
                 "kind": {
-                  "enum": ["person"]
+                  "enum": ["person", "craft"]
                 },
                 "suit": {
                   "enum": ["plain", "silver", "black"]
@@ -920,10 +922,14 @@
                           "climb",
                           "swim",
                           "hover",
-                          "work"
+                          "work",
+                          "lie"
                         ]
                       },
                       "heading": {
+                        "type": "number"
+                      },
+                      "pitch": {
                         "type": "number"
                       }
                     }
@@ -943,7 +949,50 @@
                       "maxItems": 2
                     }
                   }
+                },
+                "model": {
+                  "$ref": "bathys:common#/$defs/slug"
+                },
+                "sets": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "bathys:common#/$defs/slug"
+                    }
+                  }
+                },
+                "leave": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "bathys:common#/$defs/slug"
+                  }
+                },
+                "dry": {
+                  "type": "boolean"
                 }
+              }
+            }
+          },
+          "gauge": {
+            "$ref": "bathys:common#/$defs/slug"
+          },
+          "without": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "card": {
+            "type": "object",
+            "required": ["text", "citations"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "$ref": "bathys:common#/$defs/text"
+              },
+              "citations": {
+                "$ref": "bathys:model#/$defs/citations"
               }
             }
           }

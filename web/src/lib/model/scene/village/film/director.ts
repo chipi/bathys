@@ -14,7 +14,9 @@ import {
 	createShaft,
 	createSkin
 } from './fx.ts';
+import type { Parted } from '../parted.ts';
 import type { Kit } from './kit.ts';
+import { createSaucer } from './saucer.ts';
 import {
 	cameraAt,
 	inAir,
@@ -37,6 +39,9 @@ export interface Stage {
 	built: THREE.Mesh[];
 	people: Map<string, THREE.Group>;
 	maker: People;
+	// A craft drawn with its moving parts apart; and the one that stands in the site, which makes way for it.
+	craft?(sets: Record<string, string[]>, leave: string[]): Parted;
+	standing?: THREE.Group;
 	lamps: { light: THREE.PointLight; glow: THREE.Sprite }[];
 	water: { fog: THREE.FogExp2; time: { value: number } };
 	// What lives here and the standing bubbles, once they are built.
@@ -55,6 +60,8 @@ export interface FilmState {
 	// The reader has turned the view by hand.
 	held: boolean;
 	ended: boolean;
+	// Metres down of the craft the film follows.
+	depth?: number;
 }
 
 export interface FilmSound {
@@ -107,9 +114,30 @@ export function createDirector(
 		added.push(one);
 		return one;
 	};
-	const cast = film.things.map((thing, i) => {
+	const people = film.things.filter((thing) => thing.kind === 'person');
+	const crafts = film.things.flatMap((thing) => {
+		if (thing.kind !== 'craft' || !stage.craft) return [];
+		const made = stage.craft(thing.sets ?? {}, thing.leave ?? []);
+		return [{ thing, ...createSaucer(kit, thing, made, add) }];
+	});
+	const followed = crafts.find(({ thing }) => thing.id === film.gauge);
+	// What the site draws at rest that this film draws in motion, such as the winch's slack cable.
+	const taken = stage.built.filter((mesh) =>
+		film.without?.includes(`${mesh.userData.group}|${mesh.userData.finish}`)
+	);
+	for (const mesh of taken) mesh.visible = false;
+	// The cable from the winch to her lifting eyes, where a film has one.
+	const cable = film.tracks?.cable
+		? add(
+				new kit.Mesh(
+					new kit.CylinderGeometry(0.018, 0.018, 1, 6).translate(0, -0.5, 0),
+					new kit.MeshStandardMaterial({ color: '#1b2024', roughness: 0.8 })
+				)
+			)
+		: null;
+	const cast = people.map((thing, i) => {
 		const figure = stage.maker.make(
-			{ suit: thing.suit, gear: thing.gear, beanie: thing.beanie, who: thing.who ?? i },
+			{ suit: thing.suit ?? 'plain', gear: thing.gear, beanie: thing.beanie, who: thing.who ?? i },
 			{ wetten: stage.wetten },
 			thing.torch
 		);
@@ -120,7 +148,7 @@ export function createDirector(
 	});
 	const breath = createBreath(
 		kit,
-		film.things.filter((thing) => thing.bubbles),
+		people.filter((thing) => thing.bubbles),
 		air,
 		film.props?.filter((one) => one.kind === 'stream')
 	);
@@ -197,6 +225,7 @@ export function createDirector(
 	const narrow = () => camera.aspect < 1;
 	const report = () => {
 		const state: FilmState = {
+			depth: followed && Math.round(followed.depth(t)),
 			t,
 			shot: shotAt(film, t).index,
 			playing,
@@ -215,7 +244,7 @@ export function createDirector(
 			figure.group.visible = shown;
 			if (!shown) continue;
 			const state = stateAt(thing, t);
-			const wet = !inAir(air, mouthOf(state));
+			const wet = !thing.dry && !inAir(air, mouthOf(state));
 			figure.group.position.set(...state.at);
 			figure.group.rotation.y = -state.heading;
 			figure.set(state, t, wet);
@@ -223,6 +252,16 @@ export function createDirector(
 			if (beam) beam.visible = wet;
 		}
 		breath.set(t);
+		for (const craft of crafts) craft.set(t);
+		if (cable && followed) {
+			const length = track(film.tracks?.cable, t, 0);
+			cable.visible = length > 0;
+			// From the winch's drum down to her lifting eyes.
+			const top: Point = [0.95, -6.5, -10];
+			const eyes = stateAt(followed.thing, t).at;
+			cable.position.set(...top);
+			cable.scale.y = Math.max(0.01, top[1] - (eyes[1] + 1.68));
+		}
 		const level = track(film.lamps?.level, t, 1);
 		for (const lamp of lamps) {
 			lamp.light.intensity = lamp.bright * level;
@@ -312,6 +351,9 @@ export function createDirector(
 			fog.density = dry ? 0.004 : data.water.fog;
 			if (dry) fog.color.set('#1d180f');
 			breath.scale.value = stage.height() * 0.9;
+			for (const craft of crafts) craft.scale.value = stage.height() * 0.9;
+			// Called last before the picture is drawn, so that the site's own craft stays away.
+			if (crafts.length && stage.standing) stage.standing.visible = false;
 			sound?.set(shotAt(film, t).shot.sound ?? [], t, dry ? 1 : 0, playing);
 		},
 		take() {
@@ -359,6 +401,8 @@ export function createDirector(
 				});
 			}
 			for (const { figure } of cast) figure.dispose();
+			for (const craft of crafts) craft.dispose();
+			for (const mesh of taken) mesh.visible = true;
 			breath.dispose();
 			for (const group of stood) group.visible = true;
 			if (standing && before) {

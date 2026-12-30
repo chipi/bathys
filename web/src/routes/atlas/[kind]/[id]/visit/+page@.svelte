@@ -72,6 +72,16 @@
 					</li>
 				{/each}
 			</ol>
+			{#if one.card}
+				<p>
+					{one.card.text}
+					<span class="stamp">
+						{#each one.card.sources as source, at (source.id)}
+							{at ? '; ' : ''}<a href="#src-{source.id}">{source.text}</a>
+						{/each}
+					</span>
+				</p>
+			{/if}
 		</section>
 	{/each}
 

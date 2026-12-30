@@ -110,12 +110,15 @@ the line that says whose it is. The film's run is fetched when it is first start
 		{#if loading || failed}<p role="status">{loading ? words.loading : words.failed}</p>{/if}
 	</div>
 {:else if film && shot}
+	{#if now.depth !== undefined}<p class="mv-depth">{words.depth(now.depth)}</p>{/if}
 	<div class="mv-film">
 		<p class="mv-mark">
 			{film.mark}
 			{#if sounding}<span>{words.soundNote}</span>{/if}
 		</p>
-		<p class="mv-sentence" aria-live="polite">{shot.text}</p>
+		<p class="mv-sentence" aria-live="polite">
+			{now.ended && film.card ? film.card.text : shot.text}
+		</p>
 		<div class="mv-bar">
 			<button
 				type="button"
@@ -218,6 +221,18 @@ the line that says whose it is. The film's run is fetched when it is first start
 		margin: 0;
 		text-align: end;
 		text-shadow: 0 1px 8px #000;
+	}
+	.mv-depth {
+		position: absolute;
+		inset-block-start: 68px;
+		inset-inline-start: 16px;
+		margin: 0;
+		padding: 2px 8px;
+		border-radius: var(--radius-ctl, 4px);
+		background: rgb(2 6 12 / 0.7);
+		font: 0.85rem var(--text-font);
+		font-variant-numeric: tabular-nums;
+		pointer-events: none;
 	}
 	.mv-film {
 		position: absolute;

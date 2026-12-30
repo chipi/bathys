@@ -67,6 +67,11 @@ and whether it is told, likely or ours. Beside the shots stand things with a pat
 of their own, and lights and growths that appear for some seconds. Everything on the screen is a function of the
 film's second, so that pausing, seeking and going on are exact.
 
+A thing is a person of the village's one family of figures, or a craft of the content drawn from its own model with
+named sets of parts apart, so that weights fall, mercury moves, nozzles throw water and the skin can be seen
+through. A film may follow one craft's depth, take off what the site draws at rest, and end on a card with its
+source. A test holds that no eye goes into a wall or the rock and that no craft cuts a rim, a leg or a cage.
+
 **Taking hold.** A drag, a pinch or an arrow key stops the clock and gives the reader the view from where the eye
 is; "Go on" flies back in two seconds. A bar holds one tick for each shot. The line that says whose the film is
 stays on the screen all through. Off screen or in a hidden tab it stands still, and at its end it rests.

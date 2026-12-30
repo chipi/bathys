@@ -34,7 +34,16 @@ export function createSound(
 	const muffle = context.createBiquadFilter();
 	muffle.type = 'lowpass';
 	muffle.frequency.value = 900;
-	muffle.connect(master).connect(into);
+	// Nothing may jump out, where two knocks and a splash fall together.
+	const limit = context.createDynamicsCompressor();
+	limit.threshold.value = -20;
+	limit.knee.value = 6;
+	limit.ratio.value = 12;
+	limit.attack.value = 0.002;
+	// The compressor raises what it has pressed; this gives it back.
+	const trim = context.createGain();
+	trim.gain.value = 0.5;
+	muffle.connect(master).connect(limit).connect(trim).connect(into);
 
 	const loop = (type: BiquadFilterType, frequency: number, q = 0.7) => {
 		const source = context.createBufferSource();
@@ -88,17 +97,17 @@ export function createSound(
 	}
 	const play: Record<Cue[1], (at: number) => void> = {
 		clank: (at) => {
-			blip(at, 620, 590, 0.35, 0.3);
-			blip(at, 1470, 1440, 0.14, 0.18);
+			blip(at, 620, 590, 0.13, 0.3);
+			blip(at, 1470, 1440, 0.05, 0.18);
 		},
 		clunk: (at) => {
-			blip(at, 190, 110, 0.6, 0.35);
-			blip(at + 0.02, 430, 400, 0.18, 0.2);
+			blip(at, 190, 110, 0.22, 0.35);
+			blip(at + 0.02, 430, 400, 0.07, 0.2);
 		},
 		ping: (at) => blip(at, 2100, 2090, 0.05, 0.12),
 		splash: (at) => {
 			for (let i = 0; i < 14; i++) {
-				blip(at + hash(i) * 0.5, 500 + hash(i + 3) * 900, 1800, 0.09, 0.07);
+				blip(at + hash(i) * 0.5, 500 + hash(i + 3) * 900, 1800, 0.04, 0.07);
 			}
 		}
 	};
@@ -125,7 +134,7 @@ export function createSound(
 			ease(beds.room.gain.gain, has('room') ? 0.09 : 0);
 			ease(beds.air.gain.gain, has('dome') ? 0.12 : 0);
 			hum.forEach((one, i) => ease(one.gain.gain, has('dome') ? 0.035 / (i + 1) : 0));
-			ease(beds.motor.gain.gain, has('winch') ? 0.5 * (0.7 + 0.3 * Math.sin(t * 24)) : 0);
+			ease(beds.motor.gain.gain, has('winch') ? 0.13 * (0.7 + 0.3 * Math.sin(t * 24)) : 0);
 			ease(beds.rush.gain.gain, has('rush') ? 0.18 : 0);
 			ease(pump.gain.gain, has('pump') ? 0.09 : 0);
 			// The pump's note rises where one jet takes more than the other, in a turn.

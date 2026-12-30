@@ -86,6 +86,7 @@ export interface State {
 	// Metres gone over the ground and seconds gone by: what the legs keep time with.
 	gone: number;
 	speed: number;
+	pitch: number;
 }
 
 const BLEND = 0.8;
@@ -140,7 +141,8 @@ export function stateAt(thing: Thing, t: number): State {
 		was: first ? poseOf(first - 1) : pose,
 		mix: smooth(blend),
 		gone: gone + (b ? apart(a.at, at) : 0),
-		speed
+		speed,
+		pitch: (a.pitch ?? 0) + ((b?.pitch ?? a.pitch ?? 0) - (a.pitch ?? 0)) * k
 	};
 }
 
