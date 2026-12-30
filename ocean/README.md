@@ -137,7 +137,8 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 
 The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `ocean-temperature`,
 `el-nino`, `seas`, `interactive-build` for each figure,
-`heatwave-detect` for both baselines, `marine-heatwaves`, `interactive-build --id pulse` and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once. A
+`heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`, `interactive-build --id pulse`,
+`argo-index` and `ocean-floats`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once. A
 figure's bundle that is not built, a refused claim among the reasons, stays as it was: the steps after it run, and
 `make refresh` fails at its end.
 
@@ -148,6 +149,7 @@ figure's bundle that is not built, a refused claim among the reasons, stays as i
 | `heatwave-climatology [--baseline B] [--check]` | Builds the heatwave thresholds of the baselines from the raw files of their years; `--check` checks what is built |
 | `heatwave-detect --baseline B [--full] [--check]` | Detects the heatwaves of one baseline through the newest listed day and publishes them: the daily share, the strong areas and each place's state; goes on from the stored state unless `--full` is given; `--check` checks what is published |
 | `oisst-fetch --date DAY`, `day-file --day DAY` | One day's rows, and one day's map file |
+| `places-today`, `ocean-floats` | How many of our places are in a heatwave, and how many Argo floats reported in 30 days, day by day from 2020 (RFC-023). After `heatwave-detect` and `argo-index` |
 | `marine-heatwaves` | From 2020, the share of the ocean in a heatwave against both baselines and the shown day's map and shares (RFC-023). Run after `heatwave-detect`; it refuses a share the detection has not published. `pulse` refuses to build without it |
 | `ocean-temperature` | From the raw files of 2020 on, each day's mean temperature of the band, the Mediterranean and the Coral Sea box and the anomaly of the band and of each named sea (RFC-023). Reads only the days whose files changed. The year chart, `el-nino`, `seas` and `pulse` refuse to build without it |
 | `el-nino`, `seas` | El Niño watch and the named seas (RFC-023), from what `ocean-temperature` holds. The El Niño figure and `pulse` refuse to build without them |

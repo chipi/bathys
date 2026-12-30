@@ -53,6 +53,8 @@ def _cli() -> dict:
         marine_heatwaves,
         measure,
         obs,
+        ocean_floats,
+        places_today,
         seas,
         series,
         temperature,
@@ -79,6 +81,8 @@ def _cli() -> dict:
         "marine-heatwaves": CliCommand(parse=marine_heatwaves.parse, run=marine_heatwaves.run_cli),
         "el-nino": CliCommand(parse=el_nino.parse, run=el_nino.run_cli),
         "seas": CliCommand(parse=seas.parse, run=seas.run_cli),
+        "places-today": CliCommand(parse=places_today.parse, run=places_today.run_cli),
+        "ocean-floats": CliCommand(parse=ocean_floats.parse, run=ocean_floats.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
     return obs.observed(commands)

@@ -123,6 +123,8 @@ def run(
     log: logging.Logger,
     build: Callable[[Path, date], built.Bundle],
     baseline: str | None = None,
+    record: Callable | None = None,
+    dataset_id: str = oisst.DATASET_ID,
 ) -> int:
     """One run of a product's command under its lock: built from the data directory through the
     day of the run, recorded and named as current."""
@@ -134,13 +136,16 @@ def run(
     def work(day: date) -> int:
         made = build(root, day)
         with rw_engine().begin() as conn:
-            evidence_id = built.record(conn, made, baseline)
+            if record is None:
+                evidence_id = built.record(conn, made, baseline)
+            else:
+                evidence_id = record(conn, made)
         built.point(out, made, evidence_id)
         built.prune(out / made.id, made.rev)
         log.info("%s: %s, %d days", command, made.rev, len(made.held))
         return len(made.held)
 
-    once = runs.Job(name=command, dataset_id=oisst.DATASET_ID, work=work, max_attempts=1)
+    once = runs.Job(name=command, dataset_id=dataset_id, work=work, max_attempts=1)
     try:
         ran = runs.run(once, [datetime.now(timezone.utc).date()])
     except (LookupError, ValueError, OSError) as exc:

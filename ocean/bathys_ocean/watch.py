@@ -11,6 +11,7 @@ import json
 from datetime import date, datetime, timezone
 from typing import Literal, Sequence
 
+import numpy as np
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
@@ -262,17 +263,63 @@ def now() -> datetime:
     return datetime.now(timezone.utc).replace(microsecond=0)
 
 
-def citation(title: str, area: str, version: str, day: date, retrieved_at: datetime) -> Citation:
-    source = dayfile.CREDIT.removeprefix("Sea surface temperature: ")
+def citation(
+    title: str,
+    area: str,
+    version: str,
+    day: date,
+    retrieved_at: datetime,
+    *,
+    source: str = dayfile.CREDIT.removeprefix("Sea surface temperature: "),
+    credited: str = CREDITED,
+    url: str = NCEI.url,
+    licence: str = dayfile.LICENCE,
+) -> Citation:
+    """How to quote a product's value; the data is the sea surface's where none other is named."""
     return Citation(
         text=(
             f"Bathys. {title}, {area}, method {version}: value for {long_day(day)}. {ADDRESS}. "
             f"From {source}"
         ),
-        credit_line=f"Bathys, method {version}. {CREDITED}",
-        provider_url=NCEI.url,
-        licence=dayfile.LICENCE,
+        credit_line=f"Bathys, method {version}. {credited}",
+        provider_url=url,
+        licence=licence,
         retrieved_at=retrieved_at,
+    )
+
+
+#: The small map's edges: from 20 E round the globe, 78 N to 78 S, in quarter degrees.
+MAP_WEST, MAP_NORTH = 20.0, 78.0
+#: The byte of a land cell in a small map.
+LAND = 255
+
+
+def small_grid(codes: np.ndarray, sea: np.ndarray) -> np.ndarray:
+    """A grid of the daily files' cells (rows from the south, columns from 0) as a small map's:
+    rows from the north, columns from ``MAP_WEST``, land marked."""
+    out = np.where(sea, codes, LAND).astype(np.uint8)
+    latitude = -89.875 + 0.25 * np.arange(out.shape[0])
+    rows = np.abs(latitude) < MAP_NORTH
+    return np.roll(out[rows][::-1], -int(MAP_WEST * 4), axis=1)
+
+
+def small_map(
+    grid: np.ndarray,
+    day: date,
+    classes: Sequence[str],
+    sentence: str,
+    points: Sequence[Point] = (),
+) -> SmallMap:
+    return SmallMap(
+        columns=grid.shape[1],
+        rows=grid.shape[0],
+        west=MAP_WEST,
+        north=MAP_NORTH,
+        south=-MAP_NORTH,
+        day=day,
+        classes=[MapClass(code=code, word=word) for code, word in enumerate(classes, 1)],
+        sentence=sentence,
+        points=list(points),
     )
 
 

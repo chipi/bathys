@@ -93,6 +93,8 @@ mode_of() {
     ocean-temperature) echo "from stored state: only the days whose daily file changed are read" ;;
     el-nino) echo "from stored state: only the frames of weeks whose file changed are drawn again" ;;
     seas) echo "from what ocean-temperature holds" ;;
+    places-today) echo "from stored state: only the days the detection changed are counted again" ;;
+    ocean-floats) echo "full: the newest index is counted through" ;;
     argo-index) echo "full: the whole index is downloaded and replaces the floats held" ;;
     *)
       "$python" -c '
@@ -294,13 +296,17 @@ print("heatwave-detect" in EXTENSION.cli_commands)') || fail "the extension cann
       for baseline in 1982-2011 1991-2020; do job heatwave-detect --baseline "$baseline"; done
       # The product of the detected day, which the Pulse page reads.
       job marine-heatwaves
+      job places-today
     else
       say "heatwave-detect SKIPPED: not a command of this checkout; heatwave events are not updated"
     fi
     ;;
   # After the detection: the bundle is written only where it agrees with the day it published.
   pulse) job interactive-build --id pulse ;;
-  argo) job argo-index ;;
+  argo)
+    job argo-index
+    job ocean-floats
+    ;;
   stop)
     if pid=$(server_pid); then
       kill "$pid"
