@@ -14,6 +14,8 @@ export interface PulseEvent {
 }
 
 export interface PulseData {
+	// There while the cut along the Equator is served.
+	'sea-under'?: boolean;
 	last: string;
 	shown: string;
 	preliminary: string[];

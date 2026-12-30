@@ -88,7 +88,7 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 | Sea ice of both poles, NSIDC Sea Ice Index version 4 (G02135) | The provider's HTTPS tree of daily tables, regional tables and daily GeoTIFF maps | Daily | `sea-ice` | Files and a published bundle | 28, 29 | Show: yes, with the citation the provider asks (read and decided 30 December 2026, below) | Yes |
 | Ocean climatology, NOAA World Ocean Atlas 2023 | NCEI's data server, one field at a time | With a new edition | `sea-slices` | Files and a published bundle | 28, 30 | "Openly available to the public", acknowledgement asked (below) | Built |
 | Relief for the cuts, NOAA ETOPO1 | An ERDDAP server of NOAA | Once | `sea-slices` | The same | 28, 30 | Public domain | Built |
-| Argo mapped by Roemmich and Gilson | The files of the Scripps site | Monthly | `sea-this-month` | Files and a published bundle | 28, 30 | Argo data free without restriction, acknowledgement asked (below) | Built; shown only where `dataset-show` says yes |
+| Argo mapped by Roemmich and Gilson | The files of the Scripps site | Monthly | `sea-this-month`, `sea-under` | Files and a published bundle | 28, 30 | Argo data free without restriction, acknowledgement asked (below) | Built; shown only where `dataset-show` says yes |
 | Ocean heat content, NOAA NCEI | The basin series files | Quarterly and yearly | `slow-records` | Files and a published bundle | 28 | No licence named. To verify | Built; shown only where `dataset-show` says yes |
 | Global mean sea level, University of Colorado | The newest release's file named on its home page | A few times a year | `slow-records` | The same | 28 | No licence named. To verify | The same |
 | Surface carbon at station ALOHA, Hawaii Ocean Time-series | The data product file | Yearly | `slow-records` | The same | 28 | No licence named, citation asked. To verify | The same |
@@ -655,7 +655,7 @@ events a day at several minimum areas and the measured size of the grids.
 
 - v0.19 · 2026-12-30 · Sea ice: the source, its terms as read, and the job `sea-ice`. Reef heat: the files read, the job
   `reef-heat` in place of `crw.daily` for our reefs, the terms read. Slow changes: their sources, the terms as read, and
-  what the view's words rest on.
+  what the view's words rest on. The job `sea-under` reads the mapped floats too.
 - v0.18 · 2026-12-30 · §2 and the open questions: heatwaves are detected from 2016 and shown from 2020, as the
   code does.
 - v0.17 · 2026-12-30 · Of the baseline years, the server keeps the raw files from 2016 and a comparison record of 1982

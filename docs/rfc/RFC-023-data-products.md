@@ -62,6 +62,7 @@ table says they exist.
 | Sea slices | What is the sea like from the surface to the floor along any line? | World Ocean Atlas 2023; ETOPO1 sea floor | `sea-slices`, a head of its own | `sea-slices-v1` | with a new edition | `/data/products/sea-slices` |
 | Sea this month | How does the sea below the surface differ from usual? | Argo floats mapped by Roemmich and Gilson | `sea-this-month`, a head of its own | `sea-month-v1` | monthly | `/data/products/sea-this-month` |
 | Slow records | How have the heat, level and acidity of the sea changed? | NOAA NCEI, University of Colorado, Hawaii Ocean Time-series | `slow-records`, a head of its own | `slow-records-v1` | as each provider adds | `/data/products/slow-records` |
+| The cut along the Equator | How much warmer or cooler than usual is the water under the Equator? | Argo floats mapped by Roemmich and Gilson | `sea-under`, on `sea_month`'s reading | `sea-under-v2` | monthly | `/data/products/sea-under` |
 | Ocean floats | Where are the floats that reported lately? | Argo profile index | `argo.index`, a head of its own | new | daily | `/data/products/ocean-floats` |
 
 | Product | Surfaces | State today | Missing |
@@ -188,6 +189,16 @@ layers.
   so that each is shown only where its provider's terms allow. A year of sea level counts once it holds its January
   and its December. The finer records, heat by quarter and every measurement of the sea level, are a layer of their
   bundle named `detail`, holding JSON, fetched only when a reader opens the chart.
+
+### The cut along the Equator
+
+The command `sea-under` (`sea_under.py`) reads the mapped floats and the usual of each month through `sea_month.py`
+and publishes the twelve newest months of the cut from 130° E to 79° W, 2° S to 2° N, down to 400 m, served by routes
+28 and 29 under `sea-under`. Its warmest and coolest points are those `sea_this_month.py` counts, so that one month has one number in both
+views, and it shares that product's dataset row and its showing. It publishes only where all twelve months are held, each holds a value in nine tenths of
+the surface of the cut and no cell is 20 °C or more from its usual, and where the newest month does not go back. Its
+revision is the digest of every input's SHA-256. Measured on 30 December 2026 with the usual already counted and one
+month held: 6 s, 11 months of about 6.7 MB each fetched, a bundle of 27 KB of figures and 21 KB of frames.
 
 ### The contract every product keeps
 
@@ -429,9 +440,9 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
-- v0.4 · 2026-12-30 · The first products built, sea ice, reef heat and those of the slow changes: the catalogue and a
-  section for each, with the check of the reef thresholds and of a reef's value against the provider's pages and
-  station series.
+- v0.4 · 2026-12-30 · The first products built, sea ice, reef heat, those of the slow changes and the cut along the
+  Equator, `sea-under`: the catalogue and a section for each, with the check of the reef thresholds and of a reef's
+  value against the provider's pages and station series.
 - v0.3 · 2026-12-30 · Decided: the comparison record is kept, and the server keeps the raw files from 2016.
 - v0.2 · 2026-12-30 · Decided: no downloads; the box off Peru; histories from 2020, with earlier years in a comparison
   record (new section and step 2a); Coral Reef Watch's measure for reef heat. New: what the server holds.

@@ -74,7 +74,7 @@ a layer (BA-04 §1.1, §13.2).
 | Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of fifteen revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Eighteen built |
 | Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Thirteen served |
 | Jobs | Fetch, aggregate, write the day's map file (D95), compute the climatology and detect, per source. `oisst.daily` is the one job registered as a job kind and `argo.index` the one data job; `day-file` records its run as `dayfile.write`, `series-build` as `oisst.aggregate` and `heatwave-climatology` as `heatwave.climatology` and `argo-index` as `argo.index`, and no scheduled job writes day files; the others are named by RFC-014 | `job_kinds` (`extensions.py:219`), `data_jobs` (`extensions.py:261`) | Two registered; nothing is scheduled (D80) |
-| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `heatwave-detect` (the heatwaves of one baseline: the daily share, the strong areas and each place's state), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `sea-ice` (the sea ice product, RFC-023), `reef-heat` (the reef heat product, RFC-023), `sea-slices`, `sea-this-month` and `slow-records` (the products of the view of slow changes, RFC-023), `argo-index` (the Argo floats' latest positions), `interactive-build` (the bundles of the figures drawn from daily temperature and of the Pulse page, `pulse`, routes 28 and 29, steps of `make refresh`; a figure keeps its current revision and seven before it), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
+| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `heatwave-detect` (the heatwaves of one baseline: the daily share, the strong areas and each place's state), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `sea-ice` (the sea ice product, RFC-023), `reef-heat` (the reef heat product, RFC-023), `sea-slices`, `sea-this-month` and `slow-records` (the products of the view of slow changes, RFC-023), `sea-under` (the cut along the Equator, RFC-023), `argo-index` (the Argo floats' latest positions), `interactive-build` (the bundles of the figures drawn from daily temperature and of the Pulse page, `pulse`, routes 28 and 29, steps of `make refresh`; a figure keeps its current revision and seven before it), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
 | Credits export | Writes `datasets.json` for the site build (§contracts/dataset-snapshot); the Sources page reads it when a build has one, and none is committed | `cli_commands` | Built |
 
 The jobs are the platform's own job definitions and write its run records
@@ -692,7 +692,7 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 25 | `/day-files/{day}` | The Globe's daily layers and the value under the pointer | the day's files, `ocean_evidence`, `ocean_dataset` | when a day is written again | Run (D95) |
 | 26 | `/days` | The day controls of the Globe's daily layers and of Pulse's map | the days' files, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
 | 27 | `/days/{day}` | The evidence and state of a day's file, asked before route 25 | the day's `current.json`, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
-| 28 | `/interactive/{id}` | The series of an interactive figure drawn from daily temperature, the Pulse page's numbers (`pulse`) (RFC-022) or a data product of RFC-023 (`sea-ice`, `reef-heat`, `sea-slices`, `sea-this-month`, `sea-heat`, `sea-level`, `sea-acidity`) | the figure's bundle, `ocean_evidence`, `ocean_dataset` | when the bundle is built again | Built |
+| 28 | `/interactive/{id}` | The series of an interactive figure drawn from daily temperature, the Pulse page's numbers (`pulse`, which also says while `sea-under` is served) (RFC-022) or a data product of RFC-023 (`sea-ice`, `reef-heat`, `sea-under`, `sea-slices`, `sea-this-month`, `sea-heat`, `sea-level`, `sea-acidity`) | the figure's bundle, `ocean_evidence`, `ocean_dataset` | when the bundle is built again | Built |
 | 29 | `/interactive/{id}/frames/{year}` | A year of that figure's map frames | the bundle | never under one `rev` | Built |
 | 30 | `/interactive/{id}/layers/{name}` | A layer of a product's slices or maps | the bundle | never under one `rev` | Built |
 
@@ -2165,9 +2165,10 @@ RFC row here.
 
 ## Changelog
 
-- v0.89 · 2026-12-30 · The commands `sea-ice`, `reef-heat`, `sea-slices`, `sea-this-month` and `slow-records`,
-  the pages `/pulse/ice`, `/pulse/reefs` and `/pulse/slow-changes`, route 28 for their products and route 30. The sea
-  year by year: its sentences name whole years from the bundle. `map`: RFC-014 v0.19, RFC-022 v0.5 and RFC-023 v0.4.
+- v0.89 · 2026-12-30 · The commands `sea-ice`, `reef-heat`, `sea-slices`, `sea-this-month`, `sea-under` and
+  `slow-records`, the pages `/pulse/ice`, `/pulse/reefs` and `/pulse/slow-changes`, route 28 for their products and
+  route 30. The sea year by year: its sentences name whole years from the bundle. `map`: RFC-014 v0.19, RFC-022 v0.5
+  and RFC-023 v0.4.
 - v0.88 · 2026-12-30 · ADR-029: V1 holds four craft models, Alvin the fourth; `map` ADR-029.
 - v0.87 · 2026-12-30 · §contracts/open-points: V1 detects heatwaves from 2016 and shows them from 2020. `map`:
   RFC-014 v0.18 and RFC-016 v0.14.

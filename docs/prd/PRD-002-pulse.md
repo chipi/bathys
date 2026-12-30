@@ -28,7 +28,7 @@ Pulse is one calm page. It shows the ocean now, set beside every year since 1982
 At the top is a map of the day's marine heatwaves over the sea floor, each in its own shape and strength, under a
 headline made from the day's numbers. A display beside it answers one question at a time: how strong, in which season,
 at which latitude, in which ocean, and how El Niño stands. Below, every year since 1982 is a line of its own with this
-year's marked, and then come El Niño's year sea by sea, the day's strong heatwaves as they grew, where they are, and
+year's marked, and then come El Niño's year sea by sea and under the surface, the day's strong heatwaves as they grew, where they are, and
 one chart to look closer with. The two figures at the heart of the page are the global mean anomaly and the share of
 the ocean in a marine heatwave. A figure stands only when its source is real and its terms are read; until then it is
 absent, with no empty box and no sample number. Each carries its own "as of" date, so a figure that is a day older
@@ -151,7 +151,7 @@ the threat that matters most.
 ## Changelog
 
 - v0.8 · 2026-12-30 · Three views beside the heat, sea ice, reefs and slow changes, with a switch and an address for
-  each.
+  each. El Niño's year also shows what is under the surface along the Equator.
 - v0.7 · 2026-12-30 · Pulse as redrawn: the map of the day's heatwaves, the display, every year since 1982. Events
   still start in 2020.
 - v0.6 · 2026-12-25 · Pulse looks back to 2020 (D93); heatwaves stay, detected from 2020 against the two baselines, and

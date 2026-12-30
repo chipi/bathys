@@ -42,6 +42,7 @@ def test_refresh_loads_in_order_and_then_rebuilds():
         "reefs",
         "sea-slices",
         "sea-this-month",
+        "sea-under",
         "slow-records",
         "argo",
         "snapshot",
