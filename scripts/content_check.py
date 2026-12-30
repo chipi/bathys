@@ -866,9 +866,11 @@ class Check:
         if then:
             self.picture(where, then["then"], drawings=False)
             self.picture(where, then["now"], drawings=False)
-        for kind, ident in [("mission", document["mission"]), ("place", document["place"])] + [
-            ("asset", one) for one in document["assets"]
-        ] + [("species", one) for one in document["species"]]:
+        for kind, ident in (
+            [("mission", document["mission"]), ("place", document["place"])]
+            + [("asset", one) for one in document["assets"]]
+            + [("species", one) for one in document["species"]]
+        ):
             self.links += 1
             self.need(where, kind, ident)
 
