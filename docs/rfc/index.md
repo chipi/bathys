@@ -38,7 +38,7 @@ RFC-005 is not used.
 | [RFC-018](RFC-018-lab-engines.md) | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 |
 | [RFC-019](RFC-019-the-content-store.md) | The content store: where content, media and masters live, and how a build gets them | Closed v0.9, into ADR-020 |
 | [RFC-020](RFC-020-sharing-and-search.md) | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 |
-| [RFC-021](RFC-021-craft-models-data-loading-and-views.md) | Craft models: how they are stored, loaded and drawn | Draft v0.9 |
+| [RFC-021](RFC-021-craft-models-data-loading-and-views.md) | Craft models: how they are stored, loaded and drawn | Draft v0.10 |
 | [RFC-022](RFC-022-data-for-interactive-figures.md) | Data for interactive figures: how it is built, served and refreshed | Draft v0.4 |
 | [RFC-023](RFC-023-data-products.md) | Data products: one place for each number, one daily job, published with its inputs | Draft v0.4 |
 
