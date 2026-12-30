@@ -85,7 +85,7 @@ function field(all: Point[], box: THREE.Box3, step: number) {
 		.ceil();
 	const [w, h, d] = [size.x, size.y, size.z];
 	const data = new Uint8Array(w * h * d * 4);
-	const reach = [0.26, 0.2, 0.4];
+	const reach = [0.17, 0.17, 0.4];
 	for (const { at, channel } of all) {
 		if (!box.containsPoint(at)) continue;
 		const r = Math.ceil(reach[channel] / step);
@@ -164,63 +164,66 @@ const PAINT = `
   vec3 was = diffuseColor.rgb;
   vec3 col = was;
   float grey = dot(col, vec3(0.3, 0.55, 0.15));
-  if (uKind < 0.5) {
-    // Dull and uneven under a film, olive where the light is weak; no plate quite like the next.
-    col = mix(col, grey * vec3(1.0, 0.98, 0.55), 0.12 + 0.16 * smoothstep(0.35, 0.75, wNoise(p * 0.55)));
-    col *= mix(vec3(1.0), vec3(0.8, 0.85, 0.6), clamp(smoothstep(0.5, 0.9, n1 * 0.6 + n2 * 0.4) * 0.55 + shade * 0.5, 0.0, 1.0));
-    col *= 0.93 + 0.14 * wNoise(floor(p * 1.15) + 0.5);
-  } else if (uKind < 1.5) {
-    col = mix(col, vec3(0.045, 0.042, 0.038), 0.55);
-  } else if (uKind < 2.5) {
-    col = mix(col, vec3(0.3, 0.31, 0.3), smoothstep(0.45, 0.8, n2) * 0.5);
+  bool paint = uKind < 0.5, steel = uKind > 0.5 && uKind < 1.5, lead = uKind > 1.5 && uKind < 2.5;
+  bool frame = uKind > 2.5 && uKind < 3.5, pane = uKind > 3.5;
+  if (paint) {
+    // A shade duller and uneven under a thin film; no plate quite like the next.
+    col = mix(col, grey * vec3(1.05, 0.98, 0.55), 0.08 + 0.1 * smoothstep(0.35, 0.75, wNoise(p * 0.55)));
+    col *= mix(vec3(1.0), vec3(0.87, 0.87, 0.72), clamp(smoothstep(0.55, 0.95, n1 * 0.6 + n2 * 0.4) * 0.3 + shade * 0.3, 0.0, 1.0));
+    col *= 0.95 + 0.1 * wNoise(floor(p * 1.15) + 0.5);
+  } else if (steel) {
+    col = mix(col, vec3(0.06, 0.062, 0.06), 0.35);
+  } else if (lead) {
+    // Dull grey with a pale bloom.
+    col = mix(col, vec3(0.2, 0.22, 0.22), 0.4);
+    col = mix(col, vec3(0.42, 0.45, 0.43), smoothstep(0.45, 0.78, n2 * 0.6 + n3 * 0.4) * 0.7);
+  } else if (frame) {
+    col = mix(col, vec3(0.075, 0.07, 0.05), 0.7);
   }
-  // Small chips and blisters at edges and bolts, primer round them, dark steel within.
-  float knock = hold * 0.6 + contact * 0.5 + wNoise(p * 24.0) * 0.7 + n2 * 0.3 - 1.28;
-  wChip = uKind < 0.5 ? smoothstep(0.0, 0.04, knock) : 0.0;
+  // Small chips at edges and bolts, primer round them, dark steel within.
+  float knock = hold * 0.6 + contact * 0.5 + wNoise(p * 24.0) * 0.7 + n2 * 0.3 - 1.3;
+  wChip = paint ? smoothstep(0.0, 0.04, knock) : 0.0;
   float bare = smoothstep(0.07, 0.12, knock);
-  col = mix(col, mix(vec3(0.19, 0.06, 0.028), vec3(0.04, 0.03, 0.025), bare), wChip);
-  // Rust: points at bolts and leg feet, darkest at the source, short soft runs under them.
-  float source = smoothstep(0.62, 1.0, f.g + (n3 - 0.5) * 0.7) * smoothstep(0.42, 0.7, wNoise(p * 9.0 + 19.0));
+  col = mix(col, mix(vec3(0.2, 0.08, 0.03), vec3(0.06, 0.04, 0.028), bare), wChip);
+  // Rust: at bolts, joints and leg feet, darkest at the source, short soft runs under them.
+  float source = smoothstep(0.62, 1.0, f.g + (n3 - 0.5) * 0.7) * smoothstep(0.45, 0.72, wNoise(p * 9.0 + 19.0));
   float runs = run * smoothstep(0.6, 0.84, streak) * (1.0 - up);
-  wRust = clamp(source * 0.8 + runs * 0.85, 0.0, 1.0) * (uKind > 1.5 ? 0.15 : 1.0);
-  col = mix(col, mix(vec3(0.34, 0.14, 0.022), vec3(0.11, 0.038, 0.01), source * n4 + wChip * 0.5), wRust * 0.8);
+  wRust = clamp(source * 0.75 + runs * 0.8, 0.0, 1.0) * (paint ? 1.0 : steel ? 0.6 : 0.0);
+  col = mix(col, mix(vec3(0.36, 0.18, 0.025), vec3(0.14, 0.06, 0.012), source * n4 + wChip * 0.5), wRust * 0.75);
   // Silt, a pale dusting on tops and ledges, none beneath; wiped where divers hold.
-  wSilt = up * (1.0 - smoothstep(0.1, 0.55, contact)) * (0.25 + 0.5 * n2) * (uKind > 3.5 ? 0.0 : 1.0);
-  // Life takes seams, rivet lines, chips' rims and shaded corners first: round spots that run together.
-  float want = hold * 0.55 + wChip * 0.15 + shade * 0.2 + foot * 0.34 + up * 0.14
-    + (n1 - 0.5) * 0.7 + (n2 - 0.5) * 0.6 + (n3 - 0.5) * 0.34 - contact * 0.5;
-  float living = uKind > 3.5 ? 0.0 : 1.0;
-  wLive = smoothstep(0.36, 0.64, want + (n4 - 0.5) * 0.2) * living;
-  vec3 turf = mix(vec3(0.085, 0.085, 0.018), vec3(0.13, 0.08, 0.025), smoothstep(0.35, 0.7, wNoise(p * 2.6 + 31.0)));
-  turf = mix(turf, vec3(0.09, 0.12, 0.05), smoothstep(0.55, 0.8, wNoise(p * 3.7 + 61.0)));
-  turf *= 0.6 + 0.6 * n4 + 0.4 * n5;
-  col = mix(col, turf, wLive * (0.42 + 0.35 * n3));
-  // The film round it, thinning out over the open plate.
-  col = mix(col, col * vec3(0.76, 0.82, 0.52), smoothstep(0.05, 0.45, want) * (1.0 - wLive) * 0.4);
+  wSilt = up * (1.0 - smoothstep(0.1, 0.55, contact)) * (0.2 + 0.45 * n2) * (pane ? 0.0 : frame ? 0.3 : 1.0);
+  // Life takes seams, rivet lines, chips' rims and shaded corners first; little of it on the open plate.
+  float want = hold * 0.62 + wChip * 0.15 + shade * 0.18 + foot * 0.2 + up * 0.14
+    + (n1 - 0.5) * 0.38 + (n2 - 0.5) * 0.4 + (n3 - 0.5) * 0.3 - contact * 0.5;
+  float living = pane ? 0.0 : frame ? 0.2 : paint ? 1.0 : 0.6;
+  wLive = smoothstep(0.42, 0.72, want + (n4 - 0.5) * 0.2) * living;
+  vec3 turf = mix(vec3(0.11, 0.105, 0.028), vec3(0.15, 0.095, 0.032), smoothstep(0.35, 0.7, wNoise(p * 2.6 + 31.0)));
+  turf *= 0.65 + 0.55 * n4 + 0.35 * n5;
+  col = mix(col, turf, wLive * (0.38 + 0.3 * n3));
+  // The film round it, thinning out.
+  col = mix(col, col * vec3(0.82, 0.85, 0.62), smoothstep(0.15, 0.55, want) * (1.0 - wLive) * 0.35 * living);
   col = mix(col, vec3(0.36, 0.31, 0.2), wSilt * (0.7 + 0.3 * n5));
-  // Pink crusts: thin spots with ragged rims, along the lines first, a narrow darker seam round each.
-  float spot = wNoise(p * 15.0 + 13.0) + (n5 - 0.5) * 0.1 + (n4 - 0.5) * 0.14;
-  float gate = smoothstep(0.28, 0.55, want) * living * (1.0 - up * 0.6);
-  float rim = smoothstep(0.74, 0.76, spot) * gate;
-  float pink = smoothstep(0.77, 0.79, spot) * gate;
-  col = mix(col, col * 0.5, rim - pink);
-  col = mix(col, mix(vec3(0.34, 0.13, 0.16), vec3(0.24, 0.11, 0.17), n3) * (0.8 + 0.4 * n5), pink);
-  // Lace and thin sponge crusts where it is shaded.
-  float lace = smoothstep(0.68, 0.7, wNoise(p * 11.0 + 47.0) + (n4 - 0.5) * 0.12) * max(shade, foot * 0.7) * living;
+  // Dusty rose crusts: spots of a few centimetres with thin ragged edges, gathered at seams and rims; from
+  // far off their colour is lost in the wall's.
+  float spot = wNoise(p * 27.0 + 13.0) + (n5 - 0.5) * 0.22 + (n4 - 0.5) * 0.16;
+  float at = smoothstep(0.12, 0.45, hold) * smoothstep(0.2, 0.5, want) * living * (1.0 - up * 0.6);
+  float near = 1.0 - smoothstep(4.0, 11.0, distance(cameraPosition, p));
+  float pink = smoothstep(0.69, 0.73, spot) * at * (lead ? 0.3 : 1.0);
+  col = mix(col, vec3(0.42, 0.25, 0.24) * (0.8 + 0.4 * n5), pink * (0.3 + 0.45 * near));
+  // Lace and thin sponge crusts, small and dull, where it is shaded.
+  float lace = smoothstep(0.73, 0.76, wNoise(p * 19.0 + 47.0) + (n4 - 0.5) * 0.16) * max(shade, hold * foot) * living;
   float holes = smoothstep(0.3, 0.55, wNoise(p * 90.0 + 2.0));
-  vec3 crust = mix(vec3(0.45, 0.13, 0.015), vec3(0.36, 0.26, 0.16), step(0.5, wNoise(p * 2.0 + 9.0)));
-  crust = mix(crust, vec3(0.4, 0.03, 0.015), step(0.62, wNoise(p * 2.9 + 27.0)));
-  col = mix(col, crust, lace * (0.35 + 0.6 * holes));
-  // Tube worms: chalk white scribbles of a few millimetres' width, more in shade.
+  vec3 crust = mix(vec3(0.34, 0.15, 0.035), vec3(0.34, 0.3, 0.2), step(0.5, wNoise(p * 2.0 + 9.0)));
+  col = mix(col, crust, lace * (0.25 + 0.4 * holes) * (0.4 + 0.6 * near));
+  // Tube worms: chalk white scribbles, more in shade.
   float curl = wNoise(p * 30.0 + vec3(wNoise(p * 14.0) * 2.0));
-  float where = smoothstep(0.66, 0.78, wNoise(p * 6.0 + 83.0)) * smoothstep(0.15, 0.45, want + shade * 0.2) * living * (1.0 - up * 0.7);
+  float where = smoothstep(0.66, 0.78, wNoise(p * 6.0 + 83.0)) * smoothstep(0.2, 0.5, want + shade * 0.2) * living * (1.0 - up * 0.7);
   float worm = (1.0 - smoothstep(0.012, 0.035, abs(curl - 0.5))) * where;
-  col = mix(col, vec3(0.6, 0.58, 0.48), worm * 0.75);
-  // White and rose specks.
-  float speck = step(0.86, wNoise(p * 48.0 + 5.0)) * smoothstep(0.1, 0.45, want) * living;
-  col = mix(col, mix(vec3(0.6, 0.58, 0.47), vec3(0.45, 0.2, 0.22), step(0.5, n2)), speck * 0.7);
-  if (uKind > 3.5) col = mix(was, vec3(0.3, 0.34, 0.24), smoothstep(0.4, 0.95, hold + (n3 - 0.5) * 0.5) * 0.65);
-  if (uKind > 2.5 && uKind < 3.5) col = mix(was, col, 0.6);
+  col = mix(col, vec3(0.6, 0.58, 0.48), worm * 0.7);
+  // Pale specks.
+  float speck = step(0.87, wNoise(p * 48.0 + 5.0)) * smoothstep(0.2, 0.5, want) * living;
+  col = mix(col, vec3(0.55, 0.52, 0.42), speck * 0.6 * near);
+  if (pane) col = mix(was, vec3(0.3, 0.34, 0.24), smoothstep(0.4, 0.95, hold + (n3 - 0.5) * 0.5) * 0.45);
   diffuseColor.rgb = col;
   wSkin = 1.0;
   wTouch = contact;
