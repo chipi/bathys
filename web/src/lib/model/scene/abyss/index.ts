@@ -43,11 +43,11 @@ const UP = new THREE.Vector3(0, 1, 0);
 
 /** Pieces of the floor's colour: dark sulphide mud, rust and black, paler mud far from the vents. */
 function floorColour(e: number, n: number, near: number, out: THREE.Color) {
-	const rust = step(0.56, 0.72, noise(e * 0.7, 2.3, n * 0.7)) * near;
-	const black = step(0.55, 0.72, noise(e * 1.1, 8.9, n * 1.1)) * near;
+	const rust = step(0.42, 0.86, noise(e * 0.7, 2.3, n * 0.7)) * near;
+	const black = step(0.4, 0.86, noise(e * 1.1, 8.9, n * 1.1)) * near;
 	out.set('#575146').lerp(FLOOR.dark, near);
 	out.lerp(FLOOR.rust, rust * 0.85).lerp(FLOOR.black, black * 0.8);
-	return out.multiplyScalar(0.8 + 0.4 * noise(e * 6.1, 4.4, n * 6.1));
+	return out.multiplyScalar(0.9 + 0.2 * noise(e * 2.1, 4.4, n * 2.1));
 }
 const FLOOR = {
 	dark: new THREE.Color('#4a4036'),
