@@ -6,7 +6,7 @@ import type * as THREE from 'three';
 import type { Pose } from '#lib/site/film.ts';
 import type { Figure } from '#lib/site/types.ts';
 import type { Kit } from './film/kit.ts';
-import { HAIRS, RED, SHIRTS, SKINS, SUITS } from './person.ts';
+import { HAIRS, RED, SKINS, SUITS, TRUNKS } from './person.ts';
 
 export interface Look {
 	suit: 'plain' | 'silver' | 'black';
@@ -107,17 +107,17 @@ function angles(pose: Pose, gone: number, t: number, speed: number, torch: boole
 		};
 	}
 	if (pose === 'work') {
-		// Squatting on the heels, both feet flat.
+		// Kneeling on both knees, the shins along the floor: the weight is plainly on it.
 		const busy = Math.sin(t * 1.9);
 		return {
 			...still,
-			rise: 0.36,
-			lean: -22,
-			hip: [98, 92],
-			knee: [-143, -136],
-			ankle: 96,
-			shoulder: [56 + 6 * busy, 48 - 8 * busy],
-			elbow: [38 - 12 * busy, 46 + 12 * busy]
+			rise: 0.47,
+			lean: -24,
+			hip: [12, 4],
+			knee: [-103, -95],
+			ankle: 20,
+			shoulder: [50 + 6 * busy, 42 - 8 * busy],
+			elbow: [42 - 12 * busy, 50 + 12 * busy]
 		};
 	}
 	if (pose === 'lie') {
@@ -218,13 +218,21 @@ export function createPeople(kit: Kit) {
 		const skin = SKINS[look.who % SKINS.length];
 		const hair = HAIRS[(look.who * 3 + 1) % HAIRS.length];
 		const suit = SUITS[look.suit];
-		// Indoors some wear a light overall, as the photographs of the house show, the others a shirt and
-		// shorts.
-		const overall = look.suit === 'plain' && look.who % 3 === 1;
-		const shirt = suit.body || (overall ? '#d8d3c2' : SHIRTS[look.who % SHIRTS.length]);
-		const trousers = overall ? shirt : suit.legs;
-		const shin = overall ? shirt : look.suit === 'plain' ? skin : suit.limbs;
-		const forearm = look.suit === 'plain' ? (overall ? shirt : skin) : suit.limbs;
+		// Indoors, at 27 °C, as the photographs of 1963 show them: trunks and bare feet, the chest bare for
+		// most, a white T-shirt or an open shirt for some.
+		const indoors = look.suit === 'plain';
+		const wear = !indoors
+			? 'suit'
+			: look.who % 5 === 4
+				? 'open'
+				: look.who % 3 === 1
+					? 'tee'
+					: 'bare';
+		const shirt = suit.body || (wear === 'tee' ? '#ece8dc' : wear === 'open' ? '#6f8c5c' : skin);
+		const trunks = indoors ? TRUNKS[look.who % TRUNKS.length] : suit.legs;
+		const thigh = indoors ? skin : suit.legs;
+		const shin = indoors ? skin : suit.limbs;
+		const forearm = indoors ? skin : suit.limbs;
 		const height = 0.95 + ((look.who * 7) % 9) * 0.011;
 		const broad = 0.93 + ((look.who * 5) % 7) * 0.025;
 
@@ -291,7 +299,7 @@ export function createPeople(kit: Kit) {
 				[-0.07, 0.127],
 				[-0.04, 0.112]
 			]).scale(0.78, 1, 1.3 * broad),
-			turned(look.suit === 'plain' && !overall ? suit.legs : trousers, [
+			turned(trunks, [
 				[-0.06, 0.111],
 				[0.03, 0.125],
 				[0.075, 0.11],
@@ -302,21 +310,9 @@ export function createPeople(kit: Kit) {
 				[-0.5, 0.05]
 			])
 		]);
-		if (near && look.suit === 'plain') {
-			flesh(
-				spine,
-				[
-					turned('#3a332c', [
-						[-0.055, 0.113],
-						[-0.03, 0.115]
-					]).scale(0.79, 1, 1.3 * broad),
-					turned(overall ? '#c2bcaa' : '#e4ded0', [
-						[-0.545, 0.05],
-						[-0.515, 0.068]
-					])
-				],
-				false
-			);
+		if (near && wear === 'open') {
+			// Open down the front.
+			flesh(spine, [box(skin, [0.02, 0.34, 0.075], 0.108, 0.3, 0)], false);
 		}
 		// The head is round and a little large, as a drawn one is.
 		const head = joint(spine, 0.01, 0.705, 0);
@@ -363,6 +359,19 @@ export function createPeople(kit: Kit) {
 				box('#20242a', [0.045, 0.035, 0.05], 0.11, -0.052, 0)
 			];
 			flesh(head, kitted, false);
+			// The two hoses of the lung, from the mouth back to its valve.
+			flesh(
+				head,
+				[-1, 1].flatMap((s) =>
+					[
+						[0.085, -0.075, 0.075],
+						[0.03, -0.1, 0.115],
+						[-0.05, -0.1, 0.11],
+						[-0.11, -0.095, 0.065]
+					].map(([x, y, z]) => ball('#1a1f24', 0.026, x, y, z * s, 1, 1.4))
+				),
+				false
+			);
 			const tanks = [-0.085, 0.085].flatMap((z) => [
 				painted(
 					new kit.CylinderGeometry(0.072, 0.072, 0.44, near ? 10 : 5).translate(-0.18, 0.28, z),
@@ -375,7 +384,17 @@ export function createPeople(kit: Kit) {
 		const legs = [-1, 1].map((s) => {
 			const hip = joint(body, 0, 0, 0.088 * s);
 			flesh(hip, [
-				turned(trousers, [
+				// Trunks reach a third of the way to the knee.
+				...(indoors
+					? [
+							turned(trunks, [
+								[-0.03, 0.058],
+								[0.04, 0.087],
+								[0.15, 0.08]
+							])
+						]
+					: []),
+				turned(thigh, [
 					[-0.03, 0.055],
 					[0.04, 0.083],
 					[0.2, 0.072],
