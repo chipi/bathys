@@ -1,7 +1,15 @@
 <!-- The year in five seas on one scale, and across the Pacific at the Equator. -->
 <script lang="ts">
 	import { front as words } from '#lib/strings/pulse-front.ts';
-	import { dayOfYear, month, peruFirst, shortDay, signed, type PulseData } from './front.ts';
+	import {
+		dayBeside,
+		daysBetween,
+		month,
+		monthsFrom,
+		peruFirst,
+		signed,
+		type PulseData
+	} from './front.ts';
 	import { across } from './paint.ts';
 
 	let { data }: { data: PulseData } = $props();
@@ -13,9 +21,14 @@
 	const underWay = $derived(data['el-nino']['under-way']);
 	const first = $derived(peruFirst(data));
 	const days = $derived(data.seas.days);
-	// The months the rows and the streams below share: January to the last day held.
-	const span = $derived(dayOfYear(days.at(-1)!) - 1);
-	const x = $derived((day: string) => ((dayOfYear(day) - 1) / span) * 1000);
+	// The twelve months the rows and the streams below share, to the last day held.
+	const span = $derived(daysBetween(days[0], days.at(-1)!));
+	const x = $derived((day: string) => (daysBetween(days[0], day) / span) * 1000);
+	const dated = $derived((day: string) => dayBeside(day, data.last));
+	// The year of a showing off Peru that was not the newest day's.
+	const then = $derived(
+		first && first.peru.slice(0, 4) !== data.last.slice(0, 4) ? first.peru.slice(0, 4) : null
+	);
 	const top = $derived(Math.max(6.3, ...SEAS.flatMap((s) => data.seas[s] as number[])));
 	const y = $derived((v: number) => 70 - (v / top) * 66);
 	const rows = $derived(
@@ -27,9 +40,9 @@
 			const [name, note] = words.nino.seas[sea];
 			const since =
 				first && sea === 'peru'
-					? `+2 °C: ${shortDay(first.peru)}`
+					? `+2 °C: ${dated(first.peru)}`
 					: first && sea === 'nino34'
-						? `${note}, +2 °C: ${shortDay(first.equator)}`
+						? `${note}, +2 °C: ${dated(first.equator)}`
 						: underWay || sea !== 'nino34'
 							? note
 							: words.nino.seas.nino34[1];
@@ -37,10 +50,7 @@
 		})
 	);
 	const months = $derived(
-		Array.from({ length: 12 }, (_, m) => {
-			const day = `${days[0].slice(0, 4)}-${String(m + 1).padStart(2, '0')}-01`;
-			return { m, at: x(day) };
-		}).filter((one) => one.at <= 1000)
+		monthsFrom(days[0], days.at(-1)!).map((one) => ({ ...one, at: x(one.day) }))
 	);
 
 	let canvas = $state<HTMLCanvasElement>();
@@ -94,7 +104,13 @@
 		{#if view === 'seas'}
 			<p class="lead">
 				{words.nino.lead}
-				{first ? words.nino.first(shortDay(first.peru), shortDay(first.equator)) : ''}
+				{first
+					? words.nino.first(
+							dayBeside(first.peru, then ? first.peru : data.last),
+							dayBeside(first.equator, then ? first.peru : data.last),
+							then
+						)
+					: ''}
 				{words.nino.below}
 			</p>
 			<div class="rows">
@@ -119,7 +135,7 @@
 									<stop offset="1" stop-color="#dd9a55" stop-opacity=".25" />
 								</linearGradient>
 							</defs>
-							{#each months as one (one.m)}<path class="month" d="M{one.at} 0V80" />{/each}
+							{#each months as one (one.day)}<path class="month" d="M{one.at} 0V80" />{/each}
 							<path class="base" d="M0 {y(0)}H1000" />
 							<path
 								fill="url(#pf-heat-{row.sea})"
@@ -130,8 +146,11 @@
 					</div>
 				{/each}
 				<p class="months" aria-hidden="true">
-					{#each months as one (one.m)}
-						<span class={{ odd: one.m % 2 === 1 }} style:left="{one.at / 10}%">{month(one.m)}</span>
+					{#each months as one (one.day)}
+						<span class={{ thin: one.thin, end: one.at > 950 }} style:left="{one.at / 10}%">
+							{month(one.m)}
+							{#if one.year}<small>{one.year}</small>{/if}
+						</span>
 					{/each}
 				</p>
 			</div>
@@ -148,7 +167,7 @@
 						{#each days as day, k (day)}
 							{#if k % 7 === 0 || k === days.length - 1}
 								<tr>
-									<th scope="row">{shortDay(day)}</th>
+									<th scope="row">{dated(day)}</th>
 									{#each rows as row (row.sea)}<td>{signed(row.values[k])} °C</td>{/each}
 								</tr>
 							{/if}
@@ -162,23 +181,17 @@
 				class="across"
 				role="img"
 				aria-label={words.nino.pacificAlt(
-					shortDay(data.pacific.days[0]),
-					shortDay(data.pacific.days.at(-1)!),
+					dated(data.pacific.days[0]),
+					dated(data.pacific.days.at(-1)!),
 					warmest
 				)}
 			>
 				<canvas bind:this={canvas} width={W} height={HIGH}></canvas>
-				{#each months as one (one.m)}
-					{#if one.m % 2 === 0}
-						<span
-							style:top="{((dayOfYear(
-								`${days[0].slice(0, 4)}-${String(one.m + 1).padStart(2, '0')}-01`
-							) -
-								1) /
-								span) *
-								100}%">{month(one.m, 'long')}</span
-						>
-					{/if}
+				{#each months.filter((one) => !one.thin) as one (one.day)}
+					<span class={{ end: one.at > 950 }} style:top="{one.at / 10}%">
+						{month(one.m, 'long')}
+						{one.year ?? ''}
+					</span>
 				{/each}
 			</div>
 			<div class="places" aria-hidden="true">
@@ -252,16 +265,25 @@
 	}
 	.months {
 		position: relative;
-		block-size: 1.6em;
+		block-size: 2.8em;
 		margin: 4px 0 0;
 		color: var(--muted);
 		font-size: 0.75rem;
 	}
 	.months span {
 		position: absolute;
+		line-height: 1.3;
+	}
+	.months small {
+		display: block;
+		font-size: inherit;
+	}
+	.months .end {
+		transform: translateX(-100%);
+		text-align: end;
 	}
 	@media (max-width: 599px) {
-		.months .odd {
+		.months .thin {
 			display: none;
 		}
 	}
@@ -280,6 +302,9 @@
 		font-size: 0.75rem;
 		color: #e3edf1;
 		text-shadow: 0 0 4px #06131f;
+	}
+	.across .end {
+		transform: translateY(-100%);
 	}
 	.places {
 		position: relative;

@@ -17,6 +17,7 @@ import hashlib
 import json
 from dataclasses import dataclass
 from datetime import date, timedelta
+from functools import cache
 from pathlib import Path
 from typing import Callable, Sequence
 
@@ -35,6 +36,11 @@ SPELL_BACK = 60
 #: NOAA's threshold of an El Niño, asked of the mean of the last thirteen weeks in its own box.
 NINO_FROM = 0.5
 NINO_DAYS = 91
+#: The days a year must hold before its stripe and its share so far are drawn.
+ENOUGH_DAYS = 30
+#: A day of the grid that the five seas and the Pacific take one day in four of: fixed, so that the
+#: samples do not move as the twelve months do.
+SAMPLED = date(2026, 1, 1)
 #: The map's box, from this longitude round the globe.
 MAP_WEST, MAP_NORTH, MAP_SOUTH = 75.0, 60.0, -60.0
 #: The byte of a land cell in the map's grid.
@@ -241,11 +247,36 @@ def _thinned(days: Sequence[date], step: int) -> list[date]:
     return sorted(set(days[::step]) | {days[-1]}) if days else []
 
 
-def _event(event: dict, year: int) -> dict:
+def months_back(last: date) -> date:
+    """The first day of the twelve months that end on ``last``."""
+    after = last + timedelta(days=1)
+    try:
+        return after.replace(year=after.year - 1)
+    except ValueError:
+        return date(after.year - 1, 3, 1)
+
+
+def nino_began(held: Sequence[date], last: date, mean_of: Callable[[date], float]) -> date | None:
+    """The first day of the El Niño under way on ``last``, ``None`` where none is: the earliest
+    end, going back week by week, of an unbroken run of thirteen-week means at the threshold."""
+
+    def under_way(end: date) -> bool:
+        weeks = [d for d in held if 0 <= (end - d).days < NINO_DAYS][::4]
+        return bool(weeks) and float(np.mean([mean_of(d) for d in weeks])) >= NINO_FROM
+
+    if not under_way(last):
+        return None
+    first = last
+    while under_way(first - timedelta(days=7)):
+        first -= timedelta(days=7)
+    return first
+
+
+def _event(event: dict, first: date) -> dict:
     series = [
         (d["day"], round(d["area_km2"]))
         for d in event["days"]
-        if d["day"][:4] == str(year) and d["area_km2"]
+        if d["day"] >= first.isoformat() and d["area_km2"]
     ]
     return {
         "id": event["id"],
@@ -343,18 +374,30 @@ def facts(
         band[r : r + 8] = True
         zonal.append([float(LAT[r] + 0.875), _mean(anom, band)])
 
-    # The five seas through the year, one day in four and the last.
-    this_year = [d for d in sorted(by_day) if d.year == year]
-    sea_days = _thinned(this_year, 4)
+    # The five seas through the twelve months to the newest day, one day in four and the last.
+    first_day = months_back(last)
+    window = [d for d in sorted(by_day) if d >= first_day]
+    sea_days = sorted({d for d in window if (d - SAMPLED).days % 4 == 0} | {window[0], window[-1]})
     seas: dict[str, list[float]] = {name: [] for name in SEAS}
     for day in sea_days:
         field = read(by_day[day], "anom")
         for name in SEAS:
             seas[name].append(_mean(field, taken[name]))
 
-    # The first day of the year each of two seas passed two degrees above usual, of every day.
+    # Whether an El Niño is under way, in its own box, and since when.
+    @cache
+    def nino_mean(day: date) -> float:
+        return _mean(read(by_day[day], "anom"), taken["nino34"])
+
+    recent = [d for d in sorted(by_day) if (last - d).days < NINO_DAYS][::4]
+    mean_now = float(np.mean([nino_mean(d) for d in recent]))
+    began = nino_began(sorted(by_day), last, nino_mean)
+    # An El Niño keeps the year in which it began; without one, last year stands beside this one.
+    since = began.year if began else last.year - 1
+
+    # The first day, from that year on, that each of two seas passed two degrees above usual.
     first_warm: dict[str, str | None] = {"peru": None, "nino34": None}
-    for day in this_year:
+    for day in (d for d in sorted(by_day) if d.year >= since):
         if all(first_warm.values()):
             break
         field = read(by_day[day], "anom")
@@ -362,13 +405,9 @@ def facts(
             if found is None and _mean(field, taken[name]) >= 2:
                 first_warm[name] = day.isoformat()
 
-    # Whether an El Niño is under way, in its own box.
-    recent = [by_day[d] for d in sorted(by_day) if (last - d).days < NINO_DAYS][::4]
-    nino_mean = float(np.mean([_mean(read(i, "anom"), taken["nino34"]) for i in recent]))
-
     # Off Peru, week by week: the El Niño of 1997 beside this one.
     pairs = []
-    for first in (1997, year):
+    for first in (1997, since):
         chosen = [d for d in sorted(by_day) if first <= d.year <= first + 1]
         if not chosen:
             continue
@@ -387,15 +426,19 @@ def facts(
     lines_of_years: dict[str, list] = {}
     on_day: list[list] = []
     stripes: list[list] = []
-    upto = last.timetuple().tm_yday
-    for y in sorted({d.year for d in by_day}):
+    years = sorted({d.year for d in by_day})
+    # A new year has no stripe until it holds enough days; until then each is its whole year's.
+    young = len(years) > 1 and sum(d.year == year for d in by_day) < ENOUGH_DAYS
+    upto = 366 if young else last.timetuple().tm_yday
+    for y in years:
         of_year = [d for d in sorted(by_day) if d.year == y]
         lines_of_years[str(y)] = [
             [d.timetuple().tm_yday, round(daily_sst[d.isoformat()], 3)]
             for d in _thinned(of_year, 4)
         ]
         early = [daily_sst[d.isoformat()] for d in of_year if d.timetuple().tm_yday <= upto]
-        stripes.append([y, round(float(np.mean(early)), 3)])
+        if not (young and y == year):
+            stripes.append([y, round(float(np.mean(early)), 3)])
         same = date(y, last.month, min(last.day, 28) if last.month == 2 else last.day)
         if same in by_day:
             on_day.append([y, round(daily_sst[same.isoformat()], 3)])
@@ -404,6 +447,8 @@ def facts(
     for day, value in daily_share.items():
         if day <= shown.isoformat():
             per_year.setdefault(int(day[:4]), []).append(value)
+    if len(per_year) > 1 and len(per_year[max(per_year)]) < ENOUGH_DAYS:
+        del per_year[max(per_year)]
     seasons = {}
     for y in range(max(2020, min(per_year, default=2020)), year + 1):
         of_year = sorted(d for d in daily_share if d[:4] == str(y) and d <= shown.isoformat())
@@ -418,9 +463,9 @@ def facts(
         "last": last.isoformat(),
         "shown": shown.isoformat(),
         "preliminary": [
-            i.day.isoformat() for i in held if i.state != "final" and i.day.year == year
+            i.day.isoformat() for i in held if i.state != "final" and i.day >= first_day
         ],
-        "el-nino": {"under-way": nino_mean >= NINO_FROM, "mean": round(nino_mean, 2)},
+        "el-nino": {"under-way": began is not None, "mean": round(mean_now, 2)},
         "first-warm": first_warm,
         "share": {"all": round(total, 4), **{k: round(v, 2) for k, v in cats.items()}},
         "yearly": [[y, round(float(np.mean(v)), 2), len(v)] for y, v in sorted(per_year.items())],
@@ -437,7 +482,7 @@ def facts(
             "anom": _mean(anom, taken["ocean"]),
             "same-day": sorted(on_day, key=lambda p: -p[1])[:4],
         },
-        "events": [_event(e, year) for e in events],
+        "events": [_event(e, first_day) for e in events],
     }
     grid = map_grid(state, sea)
     data["map"] = {

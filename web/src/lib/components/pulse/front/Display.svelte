@@ -1,7 +1,7 @@
 <!-- The display on the map: one of five views of the day, over the line of each year's share. -->
 <script lang="ts">
 	import { front as words } from '#lib/strings/pulse-front.ts';
-	import { longDay, month, opening, signed, type PulseData } from './front.ts';
+	import { leading, longDay, month, opening, signed, type PulseData } from './front.ts';
 
 	let { data }: { data: PulseData } = $props();
 
@@ -44,11 +44,13 @@
 	});
 	const share = $derived(`${data.share.all.toFixed(1)}%`);
 
-	// The seasons: a ring a year, the newest in amber.
+	// The seasons: a ring a year, the newest in amber; the one before it too while the newest is
+	// short.
 	const radius = (v: number) => 34 + v * 2.05;
 	const rings = $derived(
 		Object.entries(data.seasons).map(([year, points]) => ({
 			year,
+			reached: points.at(-1)![0],
 			points: points.map(([day, v]): [number, number] => {
 				const q = (day / 365.25) * 2 * Math.PI;
 				return [radius(v) * Math.sin(q), -radius(v) * Math.cos(q)];
@@ -56,6 +58,8 @@
 		}))
 	);
 	const newest = $derived(rings.at(-1));
+	const lead = $derived(newest && leading(rings, (ring) => ring.reached));
+	const older = $derived(rings.slice(0, lead === newest ? -1 : -2));
 
 	// The latitudes, from the south at the foot.
 	const zy = (lat: number) => 110 - (lat / 60) * 104;
@@ -83,6 +87,11 @@
 	);
 	const before = $derived(peru[0]);
 	const current = $derived(peru.at(-1)!);
+	// An El Niño keeps the year in which it began; both years are named once it runs into a second.
+	const currentName = $derived.by(() => {
+		const { first, points } = data.peru.at(-1)!;
+		return Number(points.at(-1)![0].slice(0, 4)) > first ? `${first}–${first + 1}` : `${first}`;
+	});
 
 	const quarters = [0, 3, 6, 9].map((m) => {
 		const q = ((m + 0.5) / 12) * 2 * Math.PI;
@@ -111,12 +120,15 @@
 	const yearly = $derived(data.yearly.map(([, v], k): [number, number] => [yx(k), yy(v)]));
 	const firstYear = $derived(data.yearly[0]);
 	const lastYear = $derived(data.yearly.at(-1)!);
+	// The last year drawn is still running while the shown day lies in it.
+	const running = $derived(lastYear[0] === Number(data.shown.slice(0, 4)));
 
 	const caption = $derived(
 		view === 'strength'
 			? words.captions.strength(longDay(data.shown))
 			: view === 'seasons'
-				? words.captions.seasons(rings[0]?.year ?? '', newest?.year ?? '')
+				? words.captions.seasons(rings[0]?.year ?? '', lead?.year ?? '') +
+					(newest && lead !== newest ? words.captions.newYear(newest.year) : '')
 				: view === 'nino' && !data['el-nino']['under-way']
 					? words.captions.ninoNot
 					: words.captions[view === 'nino' ? 'nino' : view]
@@ -167,14 +179,15 @@
 					{#each quarters as one (one.name)}
 						<text class="tk mid" x={one.x} y={one.y}>{one.name}</text>
 					{/each}
-					{#each rings.slice(0, -1) as ring, k (ring.year)}
+					{#each older as ring, k (ring.year)}
 						<path
 							class="ring"
 							d={path(ring.points)}
 							style:opacity={0.35 + (0.6 * k) / rings.length}
 						/>
 					{/each}
-					{#if newest}
+					{#if newest && lead}
+						{#if lead !== newest}<path class="now" d={path(lead.points)} />{/if}
 						<path class="now" d={path(newest.points)} />
 						<circle class="dot" cx={newest.points.at(-1)![0]} cy={newest.points.at(-1)![1]} r="5" />
 					{/if}
@@ -239,7 +252,9 @@
 					<path class="now" d={path(current.points)} />
 					<circle class="dot" cx={current.points.at(-1)![0]} cy={current.points.at(-1)![1]} r="4" />
 					<text class="ca cool" x="232" y={ny(3.5)}>{before.first}–{before.first + 1}</text>
-					<text class="ca warm mid" x="110" y={ny(5.4)}>{current.first}</text>
+					<text class="ca warm mid" x={currentName.length > 4 ? 90 : 110} y={ny(5.4)}
+						>{currentName}</text
+					>
 					{#each [0, 181, 365, 546] as d, i (d)}
 						<text class="tk" x={40 + (d / 730) * 278} y="230">{month(i % 2 ? 6 : 0)}</text>
 					{/each}
@@ -256,7 +271,8 @@
 			firstYear[0],
 			percent(firstYear[1]),
 			lastYear[0],
-			percent(lastYear[1])
+			percent(lastYear[1]),
+			running
 		)}
 	>
 		<defs>
@@ -273,7 +289,9 @@
 		<path fill="url(#pf-yearly-area)" d="{path(yearly)}L318 88H2Z" />
 		<path fill="none" stroke="url(#pf-yearly-line)" stroke-width="2.2" d={path(yearly)} />
 		<circle class="dot" cx="318" cy={yy(lastYear[1])} r="4" />
-		<text class="ca end" x="310" y="12">{words.yearSoFar(lastYear[0], percent(lastYear[1]))}</text>
+		<text class="ca end" x="310" y="12"
+			>{words.yearShare(lastYear[0], percent(lastYear[1]), running)}</text
+		>
 		<text class="ca" x="2" y={yy(firstYear[1]) - 12}>{percent(firstYear[1])}</text>
 		<text class="tk" x="2" y="104">{firstYear[0]}</text>
 		<text class="tk end" x="320" y="104">{lastYear[0]}</text>

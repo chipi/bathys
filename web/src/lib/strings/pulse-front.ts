@@ -46,16 +46,18 @@ export const front = {
 		oceans:
 			'Share of each ocean in a heatwave; inner petal, strong or worse. The Caribbean is counted apart from the Atlantic.',
 		nino: 'The sea off Peru against its 1971 to 2000 average: this El Niño beside that of 1997',
+		newYear: (year: string) => `; the dot is ${year}`,
 		ninoNot: 'The sea off Peru against its 1971 to 2000 average: this year and last beside 1997'
 	},
 	yearly: 'Each year’s average share',
-	yearlyAlt: (first: number, from: string, last: number, to: string) =>
-		`From ${from} of the ocean in ${first} to ${to} in ${last} so far.`,
+	yearlyAlt: (first: number, from: string, last: number, to: string, running: boolean) =>
+		`From ${from} of the ocean in ${first} to ${to} in ${last}${running ? ' so far' : ''}.`,
 	ofTheOcean: 'of the ocean',
 	baseline: '1971–2000',
 	baselineAcross: '1982–2011',
 	mapKey: 'Strength of heatwave',
-	yearSoFar: (year: number, share: string) => `${year} so far, ${share}`,
+	yearShare: (year: number, share: string, running: boolean) =>
+		`${year}${running ? ' so far' : ''}, ${share}`,
 	now: 'now',
 	usual: 'usual',
 	oceans: {
@@ -89,6 +91,7 @@ export const front = {
 	},
 	stripes: {
 		line: 'Each year’s average up to this day of the year',
+		whole: 'Each year’s average over the whole year',
 		alt: 'Each year’s average',
 		year: 'Year',
 		value: 'Average, °C'
@@ -98,8 +101,8 @@ export const front = {
 		titleNot: 'The year in five seas',
 		views: { name: 'How the year is shown', seas: 'Sea by sea', pacific: 'Across the Pacific' },
 		lead: 'How much warmer than the 1971 to 2000 average five seas were, on one scale.',
-		first: (peru: string, equator: string) =>
-			`This year it showed off Peru first: 2 °C above usual there on ${peru}, at the Equator on ${equator}.`,
+		first: (peru: string, equator: string, year: string | null) =>
+			`${year ? `In ${year}` : 'This year'} it showed off Peru first: 2 °C above usual there on ${peru}, at the Equator on ${equator}.`,
 		below: 'Below, on the same months, today’s strong heatwaves.',
 		seas: {
 			peru: ['Off Peru', ''],

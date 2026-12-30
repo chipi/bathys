@@ -158,3 +158,126 @@ def test_older_revisions_are_removed_and_the_caches_stay(tmp_path: Path) -> None
     assert left == sorted(
         [revs[0], *revs[5:], "current.json", "shares.json", "sst.json", "not-a-revision"]
     )
+
+
+# The turn of a year. The sea is warm from 1 June 2026, and was from June 2023 to April 2024 for an
+# event that has ended.
+def turn(item: built.Input, variable: str) -> np.ndarray:
+    warm = date(2023, 6, 1) <= item.day < date(2024, 5, 1) or item.day >= date(2026, 6, 1)
+    base = 20.0 if variable == "sst" else 0.0
+    return np.where(SEA, base + (3.0 if warm else 0.2), np.nan).astype("f4")
+
+
+def quiet(item: built.Input, variable: str) -> np.ndarray:
+    return np.where(SEA, 20.0 if variable == "sst" else 0.1, np.nan).astype("f4")
+
+
+def facts_on(monkeypatch, tmp_path: Path, last: date, read=turn) -> dict:
+    held = inputs(date(1997, 1, 1), date(1998, 12, 31)) + inputs(date(2022, 1, 1), last)
+    held = [built.Input(i.day, i.path, i.sha256, "preliminary", "") for i in held]
+    flagged = np.zeros(int(SEA.sum()), bool)
+    flagged[: flagged.size // 2] = True
+    monkeypatch.setattr(cells, "flags", lambda inp, thr: np.tile(flagged, (len(inp.days), 1)))
+    daily = {i.day.isoformat(): 40.0 for i in held}
+    days = ("2025-01-01", "2026-06-10", "2026-12-20")
+    event = {
+        "id": "mhw-test",
+        "region_name": "Test Sea",
+        "lon": 0.0,
+        "lat": 0.0,
+        "severity_level": 2,
+        "day_count": 200,
+        "since": "2026-06-10",
+        "area_km2": 5.0,
+        "days": [{"day": day, "area_km2": 4.0} for day in days],
+    }
+    return pulse.facts(held, [event], daily, daily, Thresholds(), tmp_path, read)[0]
+
+
+@pytest.mark.parametrize(
+    "last, first, share_of",
+    [
+        (date(2027, 1, 1), "2026-01-02", 2026),
+        (date(2027, 1, 2), "2026-01-03", 2026),
+        (date(2027, 1, 31), "2026-02-01", 2026),
+        (date(2027, 3, 1), "2026-03-02", 2027),
+    ],
+)
+def test_the_page_at_the_turn_of_a_year(
+    monkeypatch, tmp_path: Path, last: date, first: str, share_of: int
+) -> None:
+    data = facts_on(monkeypatch, tmp_path, last)
+    # Twelve months to the newest day, whatever the year.
+    assert data["seas"]["days"][0] == first and data["seas"]["days"][-1] == last.isoformat()
+    assert len(data["seas"]["days"]) > 90
+    assert data["pacific"]["days"] == data["seas"]["days"]
+    assert [day for day, _ in data["events"][0]["series"]] == ["2026-06-10", "2026-12-20"]
+    assert first in data["preliminary"] and "2026-12-20" in data["preliminary"]
+    # The El Niño keeps the year in which it began.
+    assert data["el-nino"]["under-way"] is True
+    assert [pair["first"] for pair in data["peru"]] == [1997, 2026]
+    assert data["peru"][-1]["points"][0][0] == "2026-01-01"
+    assert data["peru"][-1]["points"][-1][0] == last.isoformat()
+    assert data["first-warm"] == {"peru": "2026-06-01", "nino34": "2026-06-01"}
+    # A year's share so far waits for thirty days of it.
+    assert data["yearly"][-1][0] == share_of
+
+
+@pytest.mark.parametrize(
+    "last, newest",
+    [
+        (date(2027, 1, 1), 2026),
+        (date(2027, 1, 2), 2026),
+        (date(2027, 1, 29), 2026),
+        (date(2027, 1, 30), 2027),
+        (date(2027, 3, 1), 2027),
+    ],
+)
+def test_a_year_has_no_stripe_before_thirty_days_of_it(
+    monkeypatch, tmp_path: Path, last: date, newest: int
+) -> None:
+    data = facts_on(monkeypatch, tmp_path, last)
+    assert data["stripes"][-1][0] == newest
+    # Each year's line is there, the new one's among them.
+    assert list(data["years"])[-1] == "2027"
+
+
+def test_an_el_nino_that_has_ended_is_compared_over_two_years(monkeypatch, tmp_path: Path) -> None:
+    data = facts_on(monkeypatch, tmp_path, date(2027, 1, 2), quiet)
+    assert data["el-nino"]["under-way"] is False
+    assert [pair["first"] for pair in data["peru"]] == [1997, 2026]
+    assert data["peru"][-1]["points"][0][0] == "2026-01-01"
+
+
+def test_a_day_in_summer(monkeypatch, tmp_path: Path) -> None:
+    data = facts_on(monkeypatch, tmp_path, date(2026, 7, 15))
+    assert [pair["first"] for pair in data["peru"]] == [1997, 2026]
+    assert data["peru"][-1]["points"][0][0] == "2026-01-01"
+    assert data["first-warm"] == {"peru": "2026-06-01", "nino34": "2026-06-01"}
+    assert data["yearly"][-1][0] == 2026 and data["stripes"][-1][0] == 2026
+    assert data["seas"]["days"][0] == "2025-07-16"
+
+
+def test_the_sampled_days_stay_as_the_twelve_months_move(monkeypatch, tmp_path: Path) -> None:
+    one, two = (
+        facts_on(monkeypatch, tmp_path, last)["seas"]["days"]
+        for last in (date(2027, 1, 2), date(2027, 1, 3))
+    )
+    assert set(one[1:-1]) - {two[0]} <= set(two)
+    # The days the released page took of 2026.
+    assert "2026-01-05" in one and "2026-01-09" in one
+
+
+def test_the_frames_are_of_the_shown_days_year(monkeypatch, tmp_path: Path) -> None:
+    day = date(2026, 12, 26)
+    data = {"last": "2027-01-02", "shown": "2026-12-26", "share": {"all": 47.8}, "events": []}
+    monkeypatch.setattr(
+        cells, "thresholds", lambda root, baseline: SimpleNamespace(evidence_name="")
+    )
+    monkeypatch.setattr(pulse, "shares", lambda *a, **k: {})
+    monkeypatch.setattr(
+        pulse, "facts", lambda *a, **k: (dict(data, map={}), np.zeros((2, 2), "u1"))
+    )
+    held = inputs(date(2026, 12, 1), date(2027, 1, 2))
+    pulse.build(held, tmp_path, tmp_path, [], pulse.Published(day, day, 47.8))
+    assert list((tmp_path / "pulse").glob("*/frames-2026.bin.gz"))

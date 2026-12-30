@@ -1,8 +1,8 @@
 <!-- Every year's temperature through the year, the newest in amber, with the four warmest on this
-day of the year. -->
+day of the year. While the newest holds few days, the year before stays in amber beside it. -->
 <script lang="ts">
 	import { front as words } from '#lib/strings/pulse-front.ts';
-	import { longDay, month, type PulseData } from './front.ts';
+	import { leading, longDay, month, type PulseData } from './front.ts';
 
 	let { data }: { data: PulseData } = $props();
 
@@ -11,6 +11,9 @@ day of the year. -->
 
 	const years = $derived(Object.entries(data.years));
 	const newest = $derived(years.at(-1)!);
+	const lead = $derived(leading(years, ([, points]) => points.at(-1)![0]));
+	const young = $derived(lead !== newest);
+	const older = $derived(years.slice(0, young ? -2 : -1));
 	const span = $derived.by(() => {
 		const all = years.flatMap(([, points]) => points.map(([, v]) => v));
 		return [Math.min(...all) - 0.05, Math.max(...all) + 0.12];
@@ -29,13 +32,13 @@ day of the year. -->
 			: [Math.ceil(span[0] * 2) / 2, Math.floor(span[1] * 2) / 2];
 	});
 	const end = $derived(newest[1].at(-1)!);
-	const middle = $derived(newest[1][Math.floor(newest[1].length * 0.47)]);
+	const middle = $derived(lead[1][Math.floor(lead[1].length * 0.47)]);
 </script>
 
 <section class="pf-years" aria-labelledby="pf-years-h">
 	<div class="chart" bind:clientWidth={width}>
 		<svg {width} height={H} role="img" aria-label={words.years.alt(years[0][0], newest[0])}>
-			{#each years.slice(0, -1) as [year, points], k (year)}
+			{#each older as [year, points], k (year)}
 				<path
 					d={path(points)}
 					style:stroke="hsl({205 - k * 0.5} 60% {24 + k * 0.72}%)"
@@ -46,9 +49,11 @@ day of the year. -->
 				<path class="degree" d="M{width - 34} {y(v)}H{width}" />
 				<text class="tk end" x={width - 4} y={y(v) - 5}>{v} °C</text>
 			{/each}
-			<path class="now" d={path(newest[1])} />
+			<path class="now" d={path(lead[1])} />
+			{#if young}<path class="now" d={path(newest[1])} />{/if}
 			<circle cx={x(end[0])} cy={y(end[1])} r="6" />
-			<text class="name" x={x(middle[0])} y={y(middle[1]) - 16}>{newest[0]}</text>
+			<text class="name" x={x(middle[0])} y={y(middle[1]) - 16}>{lead[0]}</text>
+			{#if young}<text class="name new" x={x(end[0]) + 10} y={y(end[1]) + 6}>{newest[0]}</text>{/if}
 			{#each [0, 2, 4, 6, 8, 10] as m (m)}
 				<text class="tk" x={x(m * 30.5 + 1)} y={H - 10}>{month(m)}</text>
 			{/each}
@@ -59,7 +64,7 @@ day of the year. -->
 		<p class="sub">{words.years.line(years[0][0])}</p>
 		<p class="shade">
 			<span class="vh">{words.years.shade}: </span>
-			<span>{years[0][0]}</span><i></i><span>{years.at(-2)?.[0]}</span>
+			<span>{years[0][0]}</span><i></i><span>{older.at(-1)?.[0]}</span>
 		</p>
 		<p class="today">
 			<b>{data.today.sst.toFixed(2)} °C</b><span>{words.years.on(longDay(data.last))}</span>
@@ -104,6 +109,12 @@ day of the year. -->
 	}
 	.name {
 		font-size: 18px;
+	}
+	/* The new year's name stands among the other years' lines. */
+	.new {
+		paint-order: stroke;
+		stroke: rgb(5 11 20 / 0.8);
+		stroke-width: 4px;
 	}
 	.tk {
 		fill: #b9ced8;
