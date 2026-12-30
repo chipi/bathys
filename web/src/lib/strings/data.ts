@@ -102,6 +102,7 @@ export const data = {
 		original: 'We send you to the original wherever we can.',
 		from: 'From',
 		unsorted: 'Unsorted',
+		others: 'Other people’s books and films about the sea are on two pages of Science.',
 		names: {
 			agency: 'Agencies',
 			book: 'Books and textbooks',

@@ -16,7 +16,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content_store  # noqa: E402
 import roots  # noqa: E402
 
-SINGLE_FILES = ("glossary", "pictures", "graphics", "order", "lens", "data-views", "science")
+SINGLE_FILES = (
+    "glossary",
+    "pictures",
+    "graphics",
+    "order",
+    "lens",
+    "data-views",
+    "science",
+    "lists",
+)
 RESERVED = "all-rights-reserved"
 INLINE_LINK = re.compile(r"\[[^\]]+\]\(([^)]*)\)")
 MARKER = re.compile(r"\{ev:([^}]*)\}")
@@ -1226,6 +1235,21 @@ class Check:
             self.release(where, [("piece", "no source is listed")])
 
     def science(self, where, document):
+        self.reviewed_file(where, document)
+        self.release(where, review_faults(document))
+
+    def lists(self, where, document):
+        for name in ("reading", "watching"):
+            self.repeated(where, f"{name} section id", [s["id"] for s in document[name]])
+            entries = [entry for section in document[name] for entry in section["entries"]]
+            self.repeated(where, f"{name} entry id", [entry["id"] for entry in entries])
+            for section in document[name]:
+                if "figure" in section:
+                    self.picture(where, section["figure"]["picture"], drawings=True)
+            for entry in entries:
+                self.repeated(where, "source id", [s["id"] for s in entry["sources"]])
+                for ref in entry.get("goes", []):
+                    self.ref(where, ref)
         self.reviewed_file(where, document)
         self.release(where, review_faults(document))
 

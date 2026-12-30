@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:lists",
+  "title": "The reading list and the watch list of Science",
+  "type": "object",
+  "required": ["reviewed", "reading", "watching"],
+  "additionalProperties": false,
+  "properties": {
+    "reviewed": { "$ref": "bathys:common#/$defs/reviewed" },
+    "reading": { "$ref": "#/$defs/list" },
+    "watching": { "$ref": "#/$defs/list" }
+  },
+  "$defs": {
+    "list": {
+      "description": "Sections from where a reader starts to where a reader goes furthest.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "line", "entries"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "bathys:common#/$defs/slug" },
+          "title": { "$ref": "bathys:common#/$defs/text" },
+          "line": { "$ref": "bathys:common#/$defs/text" },
+          "figure": {
+            "type": "object",
+            "required": ["picture", "alt"],
+            "additionalProperties": false,
+            "properties": {
+              "picture": { "$ref": "bathys:common#/$defs/slug" },
+              "alt": { "$ref": "bathys:common#/$defs/text" }
+            }
+          },
+          "entries": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/entry" } }
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": ["id", "title", "by", "about", "url", "link", "sources"],
+      "additionalProperties": false,
+      "oneOf": [{ "required": ["level"] }, { "required": ["ages"] }],
+      "properties": {
+        "id": { "$ref": "bathys:common#/$defs/slug" },
+        "title": { "$ref": "bathys:common#/$defs/text" },
+        "by": { "description": "Its maker.", "$ref": "bathys:common#/$defs/text" },
+        "year": { "description": "The year it first appeared, in its own language.", "type": "integer" },
+        "since": { "description": "The year is a start: the work is still being made.", "const": true },
+        "level": { "enum": ["all", "some", "study"] },
+        "ages": {
+          "description": "For a children's work: the youngest and oldest age its source names.",
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "language": { "description": "Named where it is not English.", "$ref": "bathys:common#/$defs/text" },
+        "translation": {
+          "description": "The English translation of a work written in another language.",
+          "type": "object",
+          "required": ["language", "title", "year", "by"],
+          "additionalProperties": false,
+          "properties": {
+            "language": { "$ref": "bathys:common#/$defs/text" },
+            "title": { "$ref": "bathys:common#/$defs/text" },
+            "year": { "type": "integer" },
+            "by": { "$ref": "bathys:common#/$defs/text" }
+          }
+        },
+        "about": { "$ref": "bathys:common#/$defs/text" },
+        "url": { "type": "string", "pattern": "^https://" },
+        "link": { "description": "Whose page the url is.", "$ref": "bathys:common#/$defs/text" },
+        "goes": { "description": "Our own pages that go with it.", "$ref": "bathys:common#/$defs/refs" },
+        "sources": { "$ref": "bathys:common#/$defs/sources", "minItems": 1 }
+      }
+    }
+  }
+}

@@ -18,6 +18,7 @@ import { articleView as science, sectionView } from '../../routes/science/views.
 import { index, page } from '../../routes/stories/views.server';
 import { getEntry, listEntries } from './catalogue';
 import { featureArticles, scienceArticle, scienceSections, stories } from './editorial';
+import { listView } from './lists';
 import { manifests, type Manifests } from './manifests';
 import { load as dive } from '../../routes/atlas/[kind]/[id]/model/dive/+page.server';
 
@@ -71,7 +72,9 @@ function buildPages(): [string, unknown][] {
 		['/atlas/articles', featureList({} as Parameters<typeof featureList>[0])],
 		['/atlas/models', lineUpPage({} as Parameters<typeof lineUpPage>[0])],
 		['/stories', index()],
-		['/science', figureCards()]
+		['/science', figureCards()],
+		['/science/reading-list', listView('reading')],
+		['/science/watch-list', listView('watching')]
 	];
 	for (const model of publishedModels()) {
 		pages.push([`/atlas/asset/${model.id}/model`, modelView(model)]);
