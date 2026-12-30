@@ -1,3 +1,4 @@
+import { onwardTo } from '#lib/server/onward.ts';
 import { listEntries } from '#lib/server/catalogue.ts';
 import { scienceArticle } from '#lib/server/editorial.ts';
 import { catalogueCards } from '../../atlas/views.server.ts';
@@ -27,5 +28,5 @@ export const load: PageServerLoad = () => {
 		acid: article('chemistry', 'carbon-and-acidity'),
 		oxygen: article('chemistry', 'oxygen-in-the-sea')
 	};
-	return { places, articles };
+	return { places, articles, onward: onwardTo('oxygen-in-the-sea', 'line-that-hurts') };
 };

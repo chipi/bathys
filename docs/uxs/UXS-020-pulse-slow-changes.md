@@ -116,6 +116,9 @@ The chart that is read (`LineChart`) and the sums of a series (`series.ts`) are 
 - Escape puts a reading away, and a second closes the opened chart.
 - A newest month that is past its time says so.
 
+The key of the cut's colours stands directly under the cut. Under the three figures the line all views share says
+the newest month, that it is preliminary and what usual means. The last row leads to a science article and a story.
+
 ## Accessibility
 
 - The cut, the map's ends and every choice work by keyboard; arrow keys read the water at a place, said aloud.
