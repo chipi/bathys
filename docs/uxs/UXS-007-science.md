@@ -204,10 +204,16 @@ section names as links on one wrapping line between two hairlines.
 A section may open with a drawing of ours that fits it, shown whole at the page's width, never cropped, with its
 credit stamp. Below a hairline, the section's name (display family, weight 300) and its line stand beside the entries
 from 960px, held in view while they scroll, and above them on a narrower screen. An entry is not a card: the title,
-which is the link to its maker's, publisher's, broadcaster's or catalogue page, in the display family at 1.55rem; the
-maker; two or three sentences; one mono line with the year, the language where it is not English, who it is for and
-whose page the link is; and "Goes with", our own pages. No cover, poster, still or logo of anyone else's, no italics,
-no pills. The order of sections and entries runs from where a reader starts to where a reader goes furthest.
+in the display family at 1.55rem and the loudest thing in the entry; the maker; two or three sentences; one mono line
+with the year, the language where it is not English and who it is for; one link named for what it offers ("Read it
+free", "Listen", "Watch on Netflix", "Live when a ship dives", otherwise "About the book" or "About the film"), with
+what a visitor needs where the page says so; and "Goes with", our own pages. No italics, no pills. The order of
+sections and entries runs from where a reader starts to where a reader goes furthest.
+
+To the left of each entry stands a small picture of the work, 72px wide on a phone and 96px from 600px: a book cover,
+a poster or a channel's or podcast's own picture, whole and never cropped, only to recognise it. Where none can be had
+properly, an outlined rectangle with a drawn wave stands there. The head of the page says that the covers only
+identify the works and leads to Credits, where they stand apart under no free licence.
 
 The pages are reached from "Also here" on the Science landing, from the Library and from search.
 

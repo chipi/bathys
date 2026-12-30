@@ -48,6 +48,9 @@ picture whose licence forbids derivatives is shown like any other; trimming it t
 The photographer's own photographs carry no open licence: all rights are reserved by the photographer, and Bathys
 shows them with the photographer's permission, which is for Bathys only. They stand apart from what is openly
 licensed, and every credit line says so.
+The small covers and posters of the reading list and the watch list stand apart too: other people's work, shown only
+so that a reader can recognise it, under no free licence, with all rights left to their holders, who can reach the
+maker from the Colophon.
 
 **Colophon.** What Bathys makes itself, section by section: the renders of globe and seafloor with the data
 under each, profiles and charts, diagrams, illustrations, writing, fonts and code. This is where a reader learns
@@ -131,7 +134,7 @@ so.
 
 ## Changelog
 
-- v0.9 · 2026-12-30 · The owner has decided for a reading list and a watch list, which v0.8 left out of scope: they
+- v0.9 · 2026-12-30 · Small covers on the two lists, shown to identify a work and credited as such. The owner has decided for a reading list and a watch list, which v0.8 left out of scope: they
   are pages of Science from version 1.1. The Library is unchanged, the sources of our pages.
 - v0.8 · 2026-12-30 · Links PRD-009, the data products under the same surface.
 - v0.7 · 2026-12-26 · The photographer's own photographs are all rights reserved, shown with the photographer's
