@@ -33,6 +33,7 @@ from . import (
     products,
     reef_heat_data as data,
     roots,
+    watch,
 )
 
 ID = "reef-heat"
@@ -52,6 +53,7 @@ TITLE = "Daily Global 5km Satellite Coral Bleaching Heat Stress Products, Versio
 SHORT_NAME = "NOAA Coral Reef Watch"
 LANDING_URL = "https://coralreefwatch.noaa.gov/product/5km/index.php"
 LICENCE = "Public domain; may be distributed freely, with credit"
+METHOD_URL = "https://coralreefwatch.noaa.gov/product/5km/methodology.php"
 LICENCE_URL = "https://coralreefwatch.noaa.gov/satellite/docs/recommendations_crw_citation.php"
 CREDIT = (
     "NOAA Coral Reef Watch. 2018, updated daily. NOAA Coral Reef Watch Version 3.1 Daily Global "
@@ -228,6 +230,88 @@ def _required(found: Read | None, url: str) -> Read:
     return found
 
 
+def _page(day: date, reefs: list[dict], share: float, grid, fetched: datetime) -> watch.Stored:
+    """What "What we watch" says of the product (``watch``)."""
+    hot = sorted((r for r in reefs if r["now"] >= data.DYING), key=lambda r: (-r["now"], r["id"]))
+    facts = [
+        watch.Fact(key="reef-at-eight", value=r["now"], unit="weeks", day=day, subject=r["id"])
+        for r in hot
+    ]
+    facts.append(watch.Fact(key="share-tropics", value=share, unit="%", day=day))
+    first = date(data.FIRST_YEAR, 1, 1)
+
+    def series(key: str, name: str, choice: str, unit: str, values: list) -> watch.Series:
+        return watch.Series(
+            key=key, name=name, choice=choice, unit=unit, step="year", first=first, values=values
+        )
+
+    def counted(level: float) -> list[int]:
+        return [sum(year >= level for year in of) for of in zip(*(r["years"] for r in reefs))]
+
+    history = [
+        series("at-four", "Reefs at 4 heat weeks or more", "all", "count", counted(data.BLEACHING)),
+        series("at-eight", "Reefs at 8 heat weeks or more", "all", "count", counted(data.DYING)),
+        *(series(r["id"], r["short"], "reef", "weeks", r["years"]) for r in reefs),
+    ]
+    points = [
+        watch.Point(lon=r["lon"], lat=r["lat"], name=r["short"], code=data.class_of(r["now"]))
+        for r in reefs
+    ]
+    of_map = watch.small_map(
+        grid,
+        day,
+        ("4 heat weeks or more", "8 or more", "12 or more"),
+        f"The heat of {watch.long_day(day)} in heat weeks, with our reefs.",
+        points,
+    )
+    return watch.Stored(
+        today=watch.Said(
+            id=ID,
+            question="How long have our reefs been too warm?",
+            value=len(hot),
+            of=len(reefs),
+            unit="count",
+            subject="our reefs",
+            day=day,
+            newest_input_day=day,
+            last_loaded=fetched.date(),
+            lag_days=0,
+            preliminary=True,
+            facts=facts,
+            method_version=METHOD_VERSION,
+            published_at=watch.now(),
+            provider=SHORT_NAME,
+            provider_delay_days=1,
+        ),
+        history=watch.History(series=history, preliminary=[], marks=[]),
+        map=of_map,
+        citation=watch.citation(
+            "Reef heat",
+            "our reefs, degree heating weeks",
+            METHOD_VERSION,
+            day,
+            fetched,
+            source=CREDIT,
+            credited=f"{SHORT_NAME}, version {VERSION}.",
+            url=LANDING_URL,
+            licence=LICENCE,
+        ),
+        method=watch.method(
+            METHOD_VERSION,
+            first,
+            (
+                watch.Source(name=TITLE, url=LANDING_URL, says=LICENCE),
+                watch.Source(
+                    name="Coral Reef Watch, how the heat stress is worked out",
+                    url=METHOD_URL,
+                    says="",
+                ),
+            ),
+        ),
+        drawing=watch.MapDrawing(info=of_map),
+    )
+
+
 def build(
     root: Path, out: Path, fetch: Fetch, reefs: Sequence[data.Reef], today: date
 ) -> tuple[built.Bundle, str]:
@@ -325,9 +409,15 @@ def build(
     }
     body = gzip.compress(grid.tobytes(), compresslevel=9, mtime=0)
     text = json.dumps(said, separators=(",", ":"), ensure_ascii=False)
-    made = products.publish_files(
-        out, ID, manifest, text.encode("utf-8"), {f"frames-{day.year}.bin.gz": body}
-    )
+    small = data.classes_of(newest["dhw"])
+    fetched = datetime.fromisoformat(max(f.retrieved_at for f in held))
+    page = _page(day, said_reefs, share, small, fetched)
+    files = {
+        f"frames-{day.year}.bin.gz": body,
+        watch.MAP_FILE: gzip.compress(small.tobytes(), compresslevel=9, mtime=0),
+        watch.PAGE_FILE: json.dumps(watch.stored(page), separators=(",", ":")).encode("utf-8"),
+    }
+    made = products.publish_files(out, ID, manifest, text.encode("utf-8"), files)
     # Older days' files are not needed again: their digests stand in the manifests.
     for old in (root / "raw" / "crw").iterdir():
         if old not in newest.values():

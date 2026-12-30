@@ -32,6 +32,8 @@ ORDER = (
     "reef-heat",
     "ocean-floats",
 )
+#: Where a product whose ``data.json`` another page reads keeps what it says to this one.
+PAGE_FILE = "watch.json"
 #: The name of the file of a small map in a bundle.
 MAP_FILE = "watch-map.bin.gz"
 #: What a citation holds where the page puts its own address.
@@ -375,12 +377,18 @@ def _current(product: str) -> tuple[Page, LineDrawing | MapDrawing | None, str] 
     folder = built.bundles_dir() / product
     try:
         pointer = json.loads((folder / "current.json").read_bytes())
-        data = json.loads((folder / pointer["rev"] / "data.json").read_bytes())
+        own = folder / pointer["rev"] / PAGE_FILE
+        if own.is_file():
+            said = json.loads(own.read_bytes())
+        else:
+            said = json.loads((folder / pointer["rev"] / "data.json").read_bytes()).get("watch")
     except FileNotFoundError:
         return None
     except (OSError, ValueError) as exc:
         raise HTTPException(503, "the product's data cannot be read", NO_STORE) from exc
-    held = Stored.model_validate(data["watch"])
+    if said is None:
+        return None
+    held = Stored.model_validate(said)
 
     def query(conn):
         stmt = (

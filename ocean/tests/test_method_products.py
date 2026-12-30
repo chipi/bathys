@@ -27,6 +27,7 @@ from bathys_ocean import (
     sea_this_month,
     sea_under,
     slow_records,
+    watch,
 )
 
 RECORDED = {
@@ -41,7 +42,8 @@ RECORDED = {
 
 def digest(folder: Path) -> str:
     out = hashlib.sha256((folder / "data.json").read_bytes())
-    for path in sorted(folder.glob("*.bin.gz")):
+    # The answer for "What we watch" beside a view's own files is another page's, held below.
+    for path in sorted(p for p in folder.glob("*.bin.gz") if p.name != watch.MAP_FILE):
         out.update(path.name.encode() + gzip.decompress(path.read_bytes()))
     return out.hexdigest()
 

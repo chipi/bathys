@@ -303,7 +303,7 @@ its `source` says so, and it is absent where the server holds no record it can r
 
 The map of the places has a point a place (classes 1 in a heatwave, 2 not; 0 not worked out). The floats' map has a
 point each float with a position, named by its number; in the drawing of the overview the points are left out and the
-grid holds the dots. Reef heat's map has a point a reef; it is built after its branch has joined. A range of usual for the seas is not decided, so `usual` is null there. The `usual` of the temperature is each day's
+grid holds the dots. Reef heat's map has a point a reef. A range of usual for the seas is not decided, so `usual` is null there. The `usual` of the temperature is each day's
 mean less its mean anomaly.
 
 ### The comparison record
@@ -528,6 +528,13 @@ few floats more.
 On the files held: 48 of 94 places in a heatwave on 25 December 2026, and 4,410 floats to 27 December, 4,390 of them
 with a position.
 
+#### Reef heat in the answer's form
+
+The `reef-heat` run writes its answer for "What we watch" beside the view's own files, as `watch.json` and a small map,
+from the values and the day's file it already reads: the view's `data.json`, its frames and its revision are as they
+were. A reef's marks on the small map are 4, 8 and 12 heat weeks. Its provider's usual delay is taken as one day, from
+the one run measured; it is not a figure the provider states.
+
 #### One module for the products
 
 Every product is written, recorded, named as current, run and read through `products.py`; none keeps a copy of those
@@ -627,6 +634,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.5 · 2026-12-30 · Reef heat answers What we watch.
 - v0.5 · 2026-12-30 · One module for every product, all of them in the method guard.
 - v0.5 · 2026-12-30 · Step 7 built: our places today and ocean floats.
 - v0.5 · 2026-12-30 · Steps 5 and 6 built: El Niño watch and the seas; two facts read from the comparison record.
