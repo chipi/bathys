@@ -72,7 +72,7 @@
 		}
 	}
 	handle @ocean {
-		reverse_proxy host.docker.internal:18770 {
+		reverse_proxy {$BATHYS_API_UPSTREAM:host.docker.internal:18770} {
 			# The platform allows some local origins; nothing cross-origin leaves the edge.
 			header_down -Access-Control-*
 		}

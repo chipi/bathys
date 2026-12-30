@@ -141,9 +141,9 @@ piece still to be reviewed does not turn CI red.
 [ADR-019](../adr/ADR-019-content-is-files-in-two-families.md)). While the site
 is built, pages show unsourced entries and nothing is at a public address; a
 release build fails on any unsourced fact (D99). `make release-build` runs the
-check and then the build with `BATHYS_RELEASE=1`, and refuses to start from the
-sample or from a content clone with work that is not committed or not pushed
-(RFC-019). Neither is part of `ci-fast` or `ci`. The real-content workflow runs
+check, brings the pictures into the web app and builds with `BATHYS_RELEASE=1`;
+it refuses to start from the sample, or from a content clone with uncommitted
+work or with commits that are not on the content repository's main (RFC-019). Neither is part of `ci-fast` or `ci`. The real-content workflow runs
 `release-check` on every pushed branch; no workflow runs `release-build`.
 
 The platform and the player give the pattern. The platform has `format-check`,

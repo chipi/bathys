@@ -6,6 +6,8 @@ cross-origin header leaves, text and JSON are compressed (the build's `.br` and 
 any), every static file says how long it may be kept, an unknown address gets the not-found page, and every
 address under `/atlas/event/` is answered with the one event shell.
 
+A server elsewhere is named to the web server by `BATHYS_API_UPSTREAM` (host and port); unset, it is the host at 18770.
+
 ## Fault reports and visit counts
 
 Three more addresses take a write or serve the counter (ADR-023): `POST /e/`, `GET /s/script.js` and
