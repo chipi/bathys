@@ -59,6 +59,9 @@ export const data = {
 		noDerivatives: 'no derivatives',
 		illustration: 'Bathys illustration',
 		illustrationLicence: 'CC BY 4.0',
+		covers: 'Covers, posters, stills and marks',
+		coversNote:
+			'Covers, posters, stills and marks of other people’s books, films, podcasts and channels, shown small and only so that a reader can recognise the work. They are not ours and not under a free licence; all rights stay with their holders. A rights holder who wants one gone can reach the maker of Bathys from the Colophon.',
 		illustrationLicenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
 		checkedAgainst: 'checked against',
 		drawingFor: (title: string) => `Drawing for ${title}`,
@@ -102,6 +105,7 @@ export const data = {
 		original: 'We send you to the original wherever we can.',
 		from: 'From',
 		unsorted: 'Unsorted',
+		others: 'Other people’s books and films about the sea are on two pages of Science.',
 		names: {
 			agency: 'Agencies',
 			book: 'Books and textbooks',

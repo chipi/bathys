@@ -15,6 +15,7 @@ import {
 	modelSourcesAddress,
 	lineUpAddress,
 	figureAddress,
+	listAddress,
 	sectionAddress,
 	storyAddress,
 	termAddress
@@ -29,6 +30,7 @@ import { atlas } from '#lib/strings/atlas.ts';
 import { data } from '#lib/strings/data.ts';
 import { globe } from '#lib/strings/globe.ts';
 import { home } from '#lib/strings/home.ts';
+import { lists as listWords } from '#lib/strings/lists.ts';
 import { model } from '#lib/strings/model.ts';
 import { pulse } from '#lib/strings/pulse.ts';
 import { ice as iceWords } from '#lib/strings/pulse-ice.ts';
@@ -55,6 +57,7 @@ import {
 } from './editorial';
 import { files } from './files';
 import { glossary } from './glossary';
+import { LIST_IDS, listSections } from './lists';
 import {
 	apartModels,
 	blueprintModels,
@@ -314,6 +317,22 @@ function termDocuments(): Document[] {
 	});
 }
 
+function listDocuments(): Document[] {
+	return LIST_IDS.map((id) => ({
+		g: 'page',
+		t: listWords[id].name,
+		l: 'Page',
+		h: listAddress(id),
+		passages: text(
+			listWords[id].line,
+			...listSections(id).flatMap((section) => [
+				`${section.title}. ${section.line}`,
+				...section.entries.map((entry) => `${entry.title}, ${entry.by}. ${entry.about}`)
+			])
+		)
+	}));
+}
+
 const written = (sections: readonly { name: string; paragraphs: readonly string[] }[]) =>
 	sections.flatMap((section) => [section.name, ...section.paragraphs]);
 
@@ -472,6 +491,7 @@ export function documents(): Document[] {
 		...articleDocuments(),
 		...figureDocuments(),
 		...termDocuments(),
+		...listDocuments(),
 		...pageDocuments()
 	];
 }

@@ -52,6 +52,7 @@ some on one end only, and the content check proves that a link resolves, not tha
 | Story | Collection | `collection`, and the collection's `stories` in `{content}/order.json` | The stories index | Written twice |
 | Lens pattern | Term, and `target` | `{content}/lens.json` | A note on any page whose words match | **No** |
 | Term | Term | `see` | A line of names, not links, under the term | **No**: write it in both |
+| Entry of the reading or watch list | Any record | `goes` in `{content}/lists.json` | "Goes with" under the entry | **No** |
 
 The vocabulary and the kinds each relation joins are in `schema/relations.json`; the content check refuses
 a pair it does not list. The code is `linksOf` in `web/src/lib/server/catalogue.ts`, and `resolveRef` and

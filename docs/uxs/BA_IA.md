@@ -165,7 +165,8 @@ its science articles and the sections before and after. A science article: one p
 "See it now", the Atlas entries, the words used, the way on and its sources (UXS-007). V1 holds eleven science sections,
 Coral reefs among them, and some sixty science articles (D61, D173, D177). It explains how things work, life included; the animals themselves and groups of
 animals are in the Atlas (D62). Science articles and the data views link both ways (D63). The six pillars of BA-02
-come after V1 (D5). One page lists every science article under its section.
+come after V1 (D5). One page lists every science article under its section. From version 1.1 a reading list and a
+watch list, other people's work about the sea, stand beside them (PRD-005, UXS-007).
 An **interactive figure** is a page of its own under Science that a reader moves (PRD-008, UXS-012): the landing
 lists the figures, and a science article, a mission or a story that uses one shows a still, a line and a link. A dive planner and the simulator are not on Science; a dive that happened may be told as an interactive figure (ADR-027).
 
@@ -303,6 +304,7 @@ design flavours and is not part of the product.
 | A science article | `/science/{section}/{article}` | `science-article.html?id=heatwaves` | Proposed (the V1 scope note) |
 | An interactive figure | `/science/figures/{id}` | not in the mock-up | Built for the depth column (ADR-027). No science section takes the id `figures` |
 | Every science article | `/science/articles` | not in the mock-up | Built. No science section takes the id `articles` |
+| Reading list and watch list | `/science/reading-list`, `/science/watch-list` | not in the mock-up | Built for 1.1. No science section takes these ids |
 | Lab | `/lab` | `lab.html` | After V1 (D44) |
 | Sources and credits | `/data` | `sources.html` | Locked |
 | What we watch | `/data/watch` | not in the mock-up | Built (PRD-009, UXS-021) |
@@ -440,7 +442,7 @@ every row.
 | pulse | atlas (events, places), globe | the bar, home, science, globe | PRD-002 | UXS-005, UXS-018, UXS-019, UXS-020 |
 | stories | atlas (places, species, feature articles, the list of every feature article) | the bar, home | PRD-003 | UXS-006 |
 | atlas | globe, pulse, atlas (linked entries, articles, the list of every feature article, an asset's Model view, and from it the model's sources; the craft side by side) | every surface, and search | PRD-004 | UXS-001, UXS-002, UXS-010, UXS-011 |
-| science | atlas, globe, pulse, interactive figures | the bar (More on a phone), home, data views, atlas entries, the Lens on any page | PRD-005, PRD-008 | UXS-007, UXS-012, UXS-013 |
+| science | atlas, globe, pulse, interactive figures; from its two lists, other sites | the bar (More on a phone), home, data views, atlas entries, the Lens on any page | PRD-005, PRD-008 | UXS-007, UXS-012, UXS-013 |
 | lab (after V1) | none | none in V1; its instruments are inside science | PRD-006 | UXS-008 |
 | contents | every science article, story, feature article, Atlas entry and reference page | the not-found page, search | none | UXS-010 |
 | about and privacy | the source code, credits, colophon | the footer, More on a phone, search | none | UXS-003 |
@@ -582,7 +584,8 @@ the Cousteau accents of BA-05 §2.1.
 ## Changelog
 
 - v0.45 · 2026-12-30 · The catalogue of data products is "What we watch", at `/data/watch` (PRD-009),
-  built with UXS-021 and UXS-022: §surfaces/data, §url-structure, §surface-map.
+  built with UXS-021 and UXS-022: §surfaces/data, §url-structure, §surface-map. The reading list and the watch
+  list of Science: §surfaces/science, §url-structure, §surface-map (UXS-007).
 - v0.44 · 2026-12-30 · Pulse shows four views, Heat, Ice, Reefs and Slow changes: §surfaces/pulse, §url-structure,
   §surface-map (UXS-018, UXS-019, UXS-020).
 - v0.43 · 2026-12-30 · Data products proposed under `/data` (PRD-009): §surfaces/data, §url-structure, §surface-map.

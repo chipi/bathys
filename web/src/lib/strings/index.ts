@@ -10,6 +10,7 @@ export { heatwave } from './heatwave.ts';
 export { home } from './home.ts';
 export { interactive } from './interactive.ts';
 export { lens } from './lens.ts';
+export { lists } from './lists.ts';
 export { model } from './model.ts';
 export { search } from './search.ts';
 export { science } from './science.ts';

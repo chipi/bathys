@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.28 · 2026-12-29  
+> **Status** · Draft v0.29 · 2026-12-30  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -33,7 +33,7 @@ work (D61, D64, D177).
 In scope · the landing (head, ocean in section, "Also here"); the tree of Science; the glossary's page; a science
 section (101 with its instrument, rows of science articles, neighbours); a science article in its one shape, with its
 figures, side column and sources; the "short piece" and "planned" states; the page as it looks on arrival at a term or
-zone.  
+zone; the reading list and the watch list.  
 Non-goals · the top bar, bottom bar, footer and the Science Lens (UXS-003); an instrument's own appearance (UXS-008);
 the writing of a 101, a science article or a term; how a picture is made (the
 [science article recipe](../recipes/science-article.md)).  
@@ -194,6 +194,34 @@ One page at `/science/articles`: a crumb, the title "Every science article" and 
 
 The page is reached by the link "Every science article": at the foot of the tree, under "Also here" on the landing, and at the foot of every science article after its neighbours. On the landing and the article it is a 44px line in weight 600.
 
+### The reading list and the watch list
+
+Two pages, `/science/reading-list` and `/science/watch-list`, in one shape, with no tree and no drawings. At most
+1200px wide, one left edge for the crumb, the title, the shelves and the foot. A crumb, the title and two lines of
+introduction.
+
+**The shelf.** Each section is a shelf: its name and line, then the works standing on a thin line with much air, 200px
+high (160px below 1024px), each with its title before the colon and its first maker under it. Two sections of one or two
+works that follow each other share a line where there is room. A book keeps its own proportions; on the watch list a
+film stands 2 by 3, a still cut to the same form round its subject and named "Still", a podcast, channel or camera picture square. Where there is no cover, a
+plain cloth binding in one of six calm colours carries the title and the maker in our type; two bindings side by side
+never share a colour.
+
+**The chosen work.** Choosing a work raises it 10px and opens its text: the title, the maker and year and, where there
+is something to say, who it is for; two or three sentences; the link named for what it offers, a free edition as a
+second link, what a visitor needs; and "Goes with". Where 400px are free beside the shelf it stands there, in the
+shelf's height, and nothing below moves; otherwise under the shelf. Nothing is open at first. One stands open on the
+page, under its own address (`#shark-drunk`); Escape or a second press closes it and focus stays. Without script every
+text stands under its shelf.
+
+Below 1024px a shelf scrolls sideways within itself, the next work cut as the hint, snapping, and the arrow keys walk
+it. With reduced motion nothing rises.
+
+**The foot.** Where the facts come from, with the Library; that the small pictures only identify each work, with the
+way to Credits; the other list; and the review stamp.
+
+The pages are reached from "Also here" on the Science landing, from the Library and from search.
+
 ### Figures
 
 | Kind | Rule |
@@ -345,6 +373,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.29 · 2026-12-30 · The reading list and the watch list, as shelves.
 - v0.28 · 2026-12-29 · A third figure: a chart or a map of ours, linked at full size; at most two generated
   explainers.
 - v0.27 · 2026-12-29 · §Figures: the card of an interactive figure; the landing lists the figures (ADR-027).

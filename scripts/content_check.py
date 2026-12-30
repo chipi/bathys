@@ -16,8 +16,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content_store  # noqa: E402
 import roots  # noqa: E402
 
-SINGLE_FILES = ("glossary", "pictures", "graphics", "order", "lens", "data-views", "science")
+SINGLE_FILES = (
+    "glossary",
+    "pictures",
+    "graphics",
+    "order",
+    "lens",
+    "data-views",
+    "science",
+    "lists",
+)
 RESERVED = "all-rights-reserved"
+IDENTIFICATION = "identification-thumbnail"
 INLINE_LINK = re.compile(r"\[[^\]]+\]\(([^)]*)\)")
 MARKER = re.compile(r"\{ev:([^}]*)\}")
 # The counts a craft model's disclosure may ask the build to fill in.
@@ -1252,6 +1262,29 @@ class Check:
     def science(self, where, document):
         self.reviewed_file(where, document)
         self.release(where, review_faults(document))
+
+    def lists(self, where, document):
+        for name in ("reading", "watching"):
+            self.repeated(where, f"{name} section id", [s["id"] for s in document[name]])
+            entries = [entry for section in document[name] for entry in section["entries"]]
+            self.repeated(where, f"{name} entry id", [entry["id"] for entry in entries])
+            for entry in entries:
+                self.repeated(where, "source id", [s["id"] for s in entry["sources"]])
+                if "cover" in entry:
+                    self.cover(where, entry["cover"])
+                for ref in entry.get("goes", []):
+                    self.ref(where, ref)
+        self.reviewed_file(where, document)
+        self.release(where, review_faults(document))
+
+    def cover(self, where, ident):
+        self.picture(where, ident, drawings=False)
+        record = (self.singles.get("pictures") or {}).get(ident)
+        if record is None:
+            return
+        if record["licence_id"] != IDENTIFICATION or "taken" not in record:
+            message = f"cover '{ident}' is recorded as {IDENTIFICATION}, with the day it was taken"
+            self.fault(where, message, "licence")
 
     def pictures(self, where, document):
         for ident, record in document.items():

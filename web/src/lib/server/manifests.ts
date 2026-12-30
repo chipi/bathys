@@ -8,6 +8,7 @@ import {
 	lineUpAddress,
 	modelDiveAddress,
 	figureAddress,
+	listAddress,
 	sectionAddress,
 	storyAddress
 } from '#lib/address.ts';
@@ -18,6 +19,7 @@ import { isDrawn } from '#lib/components/science/types.ts';
 import { atlas } from '#lib/strings/atlas.ts';
 import { shell } from '#lib/strings/shell.ts';
 import { science } from '#lib/strings/science.ts';
+import { lists as listWords } from '#lib/strings/lists.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
 import { model as modelWords } from '#lib/strings/model.ts';
 import { content, type Entry, type EntryKind, type Source } from './content';
@@ -32,6 +34,7 @@ import { told } from '../../routes/stories/views.server';
 import { files, inOneRead, single } from './files';
 import { publishedModels } from './models';
 import { figureOf, publishedFigures } from './interactive';
+import { LIST_IDS, listSections, type ListId } from './lists';
 import { graphicOf, pictureOf, STILL, type Graphic, type Picture } from './media';
 import { release } from './release';
 
@@ -236,6 +239,16 @@ function atlasUses(u: Uses) {
 	}
 }
 
+const listPage = (id: ListId): Page => page(listWords[id].name, listAddress(id));
+
+function listUses(u: Uses) {
+	for (const id of LIST_IDS) {
+		for (const { entries } of listSections(id)) {
+			for (const { cover } of entries) u.use(cover, listPage(id));
+		}
+	}
+}
+
 // A release has no page for a piece with no recorded review, so it uses nothing and cites nothing.
 const features = () => featureArticles().filter((a) => !release || a.reviewed);
 
@@ -413,6 +426,13 @@ function citing(): { page: Page; sources: Source[] }[] {
 	for (const model of publishedModels()) {
 		add(page(model.full_name, modelAddress(model.id)), model.sources);
 	}
+	for (const id of LIST_IDS) {
+		const listed = listSections(id).flatMap((section) => section.entries);
+		add(
+			listPage(id),
+			listed.flatMap((entry) => entry.sources)
+		);
+	}
 	add(
 		page(PAGE_NAMES.glossary, '/science/glossary'),
 		single<{ sources: Source[] }>('glossary')?.sources
@@ -462,6 +482,7 @@ function gathered(): Manifests {
 	storyUses(u);
 	modelUses(u);
 	figureUses(u);
+	listUses(u);
 	const shown = [...u.found.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'));
 	const videos = [...u.videos].sort((a, b) => a.title.localeCompare(b.title, 'en'));
 	return { shown, videos, sources: cited(), ownWork: shown.filter((one) => one.own) };

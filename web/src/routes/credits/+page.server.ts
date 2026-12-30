@@ -157,6 +157,7 @@ const page = () => {
 			name,
 			items,
 			...(id === 'our-photographs' && { note: words.ownPhotographs }),
+			...(id === 'covers' && { note: text.coversNote }),
 			licences: text.perFile([...licences].sort((a, b) => a.localeCompare(b, 'en')).join(', ')),
 			host: host && { name: host, url: `https://${host}` }
 		}));

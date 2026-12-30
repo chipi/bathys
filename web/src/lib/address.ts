@@ -56,6 +56,10 @@ export function figureAddress(id: string): string {
 	return `/science/figures/${id}`;
 }
 
+export function listAddress(list: 'reading' | 'watching'): string {
+	return list === 'reading' ? '/science/reading-list' : '/science/watch-list';
+}
+
 export function storyAddress(id: string): string {
 	return `/stories/${id}`;
 }
