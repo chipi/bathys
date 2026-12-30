@@ -22,7 +22,7 @@ number, its day, its chart, its way onward, its making and its limits stand.
 
 ## Scope
 
-In scope · `/data/watch/{id}` on desktop and phone. Built for ocean temperature and marine heatwaves.  
+In scope · `/data/watch/{id}` on desktop and phone. Built for ocean temperature, marine heatwaves, El Niño watch and the seas.  
 Non-goals · the list (UXS-021); the large maps (UXS-004, UXS-005); the bars and footer (UXS-003); the other
 questions, which take this form when their product answers.  
 Boundary note · Behaviour rules belong in an RFC, not here. Freshness, lateness and how values are made belong to
@@ -67,6 +67,17 @@ heat alone offers "Since 1986", the provider's own record.
 
 The saved picture holds the chart as drawn, its title, range and unit above and the credit line below.
 
+What differs by question:
+
+| Question | Second set of tabs | Ranges beyond the three | Said on the page |
+|---|---|---|---|
+| Ocean temperature | Temperature, above usual | Year over year | |
+| Marine heatwaves | the two baselines | | |
+| El Niño watch | off Peru, along the Equator | Beside 1997, off Peru, where the line of 1997 is held | "Off Peru" is a box; the strip along the coast in a science article is another measure |
+| The seas | the five waters | Year over year | |
+
+A sentence with a number is said only where the product gives its fact.
+
 ## Component states
 
 Static appearance per state. No timing and no transitions.
@@ -102,8 +113,8 @@ Static appearance per state. No timing and no transitions.
 
 ## As verified
 
-The prototype and then the built page are compared at 1440 and 390px: temperature and heatwaves with the products'
-answers. Reef heat is drawn in the prototype and held by tests; it has no page until its product answers. Loading,
+The prototype and then the built page are compared at 1440 and 390px: temperature, heatwaves, El Niño and the seas with the
+products' answers. Reef heat is drawn in the prototype and held by tests; it has no page until its product answers. Loading,
 empty and error are held by tests of the markup. The chart is the one of Pulse's Slow changes, moved by the arrows,
 Home and End; its page keys step ten years and do not serve a daily series. Not tried: a finger on a real phone, a
 saved picture on the built page, other widths, text at 200 per cent, a screen reader.

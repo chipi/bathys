@@ -75,9 +75,9 @@ Question         One or two sentences.           [300 x 130 ]
 | Row | Columns 230px, the rest, 300px, 32px apart, 16px above and below, a hairline above. About 185px high: three rows show whole at 1440 by 900 and the seven fit two screens. |
 | Name | 1.25rem, a link, 44px high. The question under it in `--muted`. |
 | Answer | Value at 1.75rem, unit in `--muted`, the sentence at most 36em, then "To {day}" with "preliminary" or "a week behind the newest day" where true. |
-| Drawing | 300px wide, every one 130px high before its key, its top with the figures of the number. Temperature: the monthly line since 2020. Heatwaves: map by strength. The other questions draw their own when their product answers. |
+| Drawing | 300px wide, its top with the figures of the number, the one the product gives. Temperature: each month since 2020 with the usual dashed. Heatwaves: map by strength. El Niño: the sea off Peru by month, this year and 1997 dashed. Seas: five lines, one a row, each named with its number of the day. Places and floats: points on a map, when their product answers. |
 | Key | Under a drawing, 0.75rem, every colour and mark drawn, on one row from 900px. |
-| Below 900px | Name and question, then the value with the drawing beside it (46 per cent of the width), then the sentence and day. Under 340px the drawing stands below the value. A key may take two rows there. |
+| Below 900px | Name and question, then the value with the drawing beside it (46 per cent of the width), then the sentence and day. Under 340px the drawing stands below the value. A key may take two rows there. The five seas stand below the answer at full width. |
 | `/data` block | Under the tabs: the heading "What we watch", seven lines of name and value in two columns (one on a phone), 48px high, and a link to `/data/watch`. |
 
 A question whose product is not built, or whose source is not cleared, has no row and no line.
