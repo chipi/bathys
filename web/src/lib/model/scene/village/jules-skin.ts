@@ -11,8 +11,13 @@ type Rgb = [number, number, number];
 
 const rgb = (hex: string): Rgb =>
 	[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as Rgb;
-const mix = (a: Rgb, b: Rgb, t: number): Rgb =>
-	[0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * t) as Rgb;
+// Spelt out, not mapped: these run for every point of every picture.
+const mix = (a: Rgb, b: Rgb, t: number): Rgb => [
+	a[0] + (b[0] - a[0]) * t,
+	a[1] + (b[1] - a[1]) * t,
+	a[2] + (b[2] - a[2]) * t
+];
+const lit = (c: Rgb, by: number): Rgb => [c[0] * by, c[1] * by, c[2] * by];
 const { clamp, smoothstep } = THREE.MathUtils;
 const speck = (x: number, y: number) => noise(x, y, 0.37);
 const soft = (d: number, edge: number) => 1 - smoothstep(d, -edge, edge);
@@ -62,14 +67,24 @@ function toLine(x: number, y: number, line: [number, number][]) {
 	return best;
 }
 
+// The outline at x, worked out once for each column of the picture.
+const columns = new Map<number, number[]>();
+function column(x: number) {
+	let found = columns.get(x);
+	if (!found) {
+		found = [body.top(x), body.bottom(x), body.n(x), body.under(x), lineAt(x)];
+		columns.set(x, found);
+	}
+	return found;
+}
+
 // The body's picture at (u, v) of the lofted shape.
 // v runs from the back (0) to the belly (1) of one flank; `side` says which.
 export function bodyColour(u: number, v: number, side = 0): Paint {
 	const x = u - 0.5;
-	const top = body.top(x);
-	const bottom = body.bottom(x);
+	const [top, bottom, n, under, line] = column(x);
 	const turn = Math.cos(v * Math.PI);
-	const power = turn < 0 ? body.under(x) : body.n(x);
+	const power = turn < 0 ? under : n;
 	const y =
 		(top + bottom) / 2 + ((top - bottom) / 2) * Math.sign(turn) * Math.abs(turn) ** (2 / power);
 	// Seen as the side view sees it, but for the rounding of the back, which v carries better.
@@ -77,7 +92,6 @@ export function bodyColour(u: number, v: number, side = 0): Paint {
 	let [colour, mirror] = shade(t + (noise(x * 40, y * 60, 3.1) - 0.5) * 0.09);
 	const gill = gillAt(y);
 	const head = x > gill;
-	const line = lineAt(x);
 
 	if (!head) {
 		// Scales, small and close: a lattice aslant, each a little lighter or darker than its neighbours.
@@ -86,7 +100,7 @@ export function bodyColour(u: number, v: number, side = 0): Paint {
 		const each = noise(Math.floor(a) * 7.3, Math.floor(b) * 5.9, 1.7) - 0.5;
 		const rim = Math.min(a - Math.floor(a), b - Math.floor(b));
 		const light = 1 + each * 0.1 - 0.028 * (1 - smoothstep(rim, 0.05, 0.4));
-		colour = colour.map((c) => c * light) as Rgb;
+		colour = lit(colour, light);
 		mirror *= 1 + each * 0.5;
 
 		// The bars, aslant, only above the lateral line, broader at the back than at the line.
@@ -107,23 +121,26 @@ export function bodyColour(u: number, v: number, side = 0): Paint {
 		}
 
 		// The blotches: ragged, inky, a few small ones about them.
-		const px = x + (noise(x * 130, y * 130, 4.4) - 0.5) * 0.011;
-		const py = y + (noise(x * 130, y * 130, 9.2) - 0.5) * 0.011;
-		for (const [bx, by, rx, ry] of BLOTCHES[side]) {
-			const d = Math.hypot((px - bx) / rx, (py - by) / ry);
-			if (d > 2) continue;
-			const ragged = d + (noise(x * 300, y * 300, bx * 31) - 0.5) * 0.75;
-			const ink = soft(ragged - 1, 0.55);
-			colour = mix(colour, rgb('#1d2a31'), ink * 0.86);
-			mirror *= 1 - ink * 0.95;
-		}
+		// All of them lie low behind.
+		if (x < -0.02 && y < line + 0.012) {
+			const px = x + (noise(x * 130, y * 130, 4.4) - 0.5) * 0.011;
+			const py = y + (noise(x * 130, y * 130, 9.2) - 0.5) * 0.011;
+			for (const [bx, by, rx, ry] of BLOTCHES[side]) {
+				const d = Math.hypot((px - bx) / rx, (py - by) / ry);
+				if (d > 2) continue;
+				const ragged = d + (noise(x * 300, y * 300, bx * 31) - 0.5) * 0.75;
+				const ink = soft(ragged - 1, 0.55);
+				colour = mix(colour, rgb('#1d2a31'), ink * 0.86);
+				mirror *= 1 - ink * 0.95;
+			}
 
-		const smudge =
-			smoothstep(noise(x * 75, y * 90, side * 5 + 2.7), 0.68, 0.84) *
-			smoothstep(line - y, 0.004, 0.012) *
-			smoothstep(-x, 0.03, 0.14) *
-			smoothstep(y - bottom, 0.012, 0.03);
-		colour = mix(colour, rgb('#3c5059'), smudge * 0.5);
+			const smudge =
+				smoothstep(noise(x * 75, y * 90, side * 5 + 2.7), 0.68, 0.84) *
+				smoothstep(line - y, 0.004, 0.012) *
+				smoothstep(-x, 0.03, 0.14) *
+				smoothstep(y - bottom, 0.012, 0.03);
+			colour = mix(colour, rgb('#3c5059'), smudge * 0.5);
+		}
 
 		const stern = smoothstep(-x + (noise(x * 120, y * 120, 6.1) - 0.5) * 0.02, 0.37, 0.41);
 		colour = mix(colour, rgb('#4f646d'), stern * 0.85);
@@ -139,11 +156,11 @@ export function bodyColour(u: number, v: number, side = 0): Paint {
 		const cheek = x < 0.33 && y > -0.03 && y < 0.035;
 		const grain =
 			noise(x * 170, y * 170, 5.3) * 0.6 + noise((x + y) * 290, (y - x) * 290, 2.1) * 0.4 - 0.5;
-		colour = colour.map((c) => c * (1 + grain * (cheek ? 0.12 : 0.05))) as Rgb;
+		colour = lit(colour, 1 + grain * (cheek ? 0.12 : 0.05));
 		// Fine ridges fan back over the gill cover.
 		if (x < 0.29) {
 			const ray = Math.atan2(y - 0.01, x - 0.3) * 34;
-			colour = colour.map((c) => c * (1 + Math.sin(ray) * 0.035)) as Rgb;
+			colour = lit(colour, 1 + Math.sin(ray) * 0.035);
 		}
 		// The skull's flat top stays dark down to the eye.
 		colour = mix(colour, rgb('#1d3a43'), smoothstep(y, top - 0.02, top - 0.004) * 0.8);
@@ -204,7 +221,7 @@ export function jawColour(u: number, v: number): Paint {
 	const x = u - 0.5;
 	let [colour, mirror] = shade(0.34 - smoothstep(v, 0.45, 0.9) * 0.32);
 	const grain = noise(x * 420, v * 60, 7.7) - 0.5;
-	colour = colour.map((c) => c * (1 + grain * 0.08)) as Rgb;
+	colour = lit(colour, 1 + grain * 0.08);
 	// Its hind end takes the head's own colour there, so that no edge shows.
 	const rear = 1 - smoothstep(x, 0.33, 0.39);
 	const [r, g, b, m] = bodyColour(u, 0.8);
@@ -269,7 +286,7 @@ export function finColour(fin: Fin): (u: number, v: number) => Paint {
 			colour = mix(rgb('#7f969e'), rgb('#c6d4d6'), v);
 			cover = 0.4 + ray * 0.34;
 		}
-		colour = colour.map((c) => c * (1 + mottle * 0.18 - ray * 0.12)) as Rgb;
+		colour = lit(colour, 1 + mottle * 0.18 - ray * 0.12);
 		return [...colour, cover * there];
 	};
 }
@@ -295,7 +312,7 @@ export function skins(small: boolean) {
 	) as Record<Fin, THREE.DataTexture>;
 	return {
 		// Each flank has its half: from the back at v = 0.5 down to the belly at 0 and at 1.
-		body: paintTexture(small ? 1024 : 2048, small ? 320 : 640, (u, v) =>
+		body: paintTexture(small ? 1024 : 1536, small ? 256 : 384, (u, v) =>
 			bodyColour(u, Math.abs(1 - 2 * v), v < 0.5 ? 0 : 1)
 		),
 		jaw: paintTexture(512, 96, jawColour),
