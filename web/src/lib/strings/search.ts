@@ -4,7 +4,7 @@ const results = (n: number) => `${n} ${n === 1 ? 'result' : 'results'}`;
 
 export const search = {
 	name: 'Search Bathys',
-	placeholder: 'A place, a species, a ship, a mission, a source',
+	placeholder: 'A place, a species, a ship, an expedition, a source',
 	escape: 'Esc',
 	close: 'Close search',
 	results: 'Results',
@@ -12,8 +12,8 @@ export const search = {
 		place: 'Places',
 		journey: 'Journeys',
 		species: 'Species',
-		asset: 'Research assets',
-		mission: 'Missions and events',
+		asset: 'Ships and machines',
+		mission: 'Expeditions and events',
 		organization: 'Organizations',
 		feature: 'Feature articles',
 		story: 'Stories',

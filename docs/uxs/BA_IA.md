@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.40 · 2026-12-29  
+> **Status** · v0.41 · 2026-12-30  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -506,12 +506,13 @@ value yet.
 
 | Token | Value | Purpose |
 |---|---|---|
-| `--display-font` | Figtree, weight 300, tracking -0.02em | Headings |
+| `--display-font` | Figtree, weight 300, tracking -0.02em | Headings, a feature article's title |
 | `--text-font` | Figtree | Body |
 | `--label-font` | Figtree, upper case, letter-spaced | Labels and bar items |
-| `--name-font` | Bodoni Moda italic | Names of places, species and linked objects |
 | `--mono-font` | JetBrains Mono, tabular figures | Data, depths, dates, stamps |
 
+Names of places, species and linked objects stand in the text face, upright; a linked name takes
+`--link` and its kind's dot, and its line under the pointer. Only a scientific name is italic, in the reading serif.
 The feature article adds a serif for reading (UXS-001). Fonts are served
 by Bathys. The fonts for Arabic, Devanagari and Chinese, Japanese and
 Korean are open.
@@ -561,6 +562,8 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.41 · 2026-12-30 · Names are upright in the text face and only scientific names italic; the catalogues of missions and
+  research assets are named Expeditions and Ships and machines.
 - v0.40 · 2026-12-29 · The map played week by week: §surface-map (UXS-017).
 - v0.39 · 2026-12-29 · A craft's dive, a second view of its model: §url-structure.
 - v0.38 · 2026-12-29 · The craft side by side (`/atlas/models`): §url-structure, §surface-map (UXS-016).

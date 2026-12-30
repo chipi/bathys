@@ -1066,6 +1066,9 @@ The interface element that opens a claim to its evidence:
 observation references with dataset, version, date and area, or a
 cited source for curated content. See BA-05 §8.
 
+**Expeditions**
+The visible name of the catalogue of missions.
+
 **Explainer**
 A generated diagram inside a science article that shows how something
 works, with numbered marks and a key set by the page and no text in the
@@ -1586,7 +1589,7 @@ Dived to the Titanic, Bismarck, under Arctic ice. Mother ship:
 Akademik Mstislav Keldysh.
 
 **Mission**
-An Atlas kind: what instruments were sent to do. An expedition, a
+An Atlas kind, shown to a reader as Expeditions (route `mission`): what instruments were sent to do. An expedition, a
 cruise, a single dive that is notable on its own, or a programme
 (Argo, GO-SHIP, ocean drilling, the UN Ocean Decade) whose parts are
 child missions. Each links to its research assets and to who ran
@@ -1976,7 +1979,7 @@ same lines again and again over the years. It shows changes in the
 deep ocean, much of it below the reach of most drifting floats.
 
 **Research asset**
-An Atlas kind (route `asset`): a thing that carries instruments into
+An Atlas kind (route `asset`), shown to a reader as Ships and machines: a thing that carries instruments into
 or onto the ocean, whether it moves or not: a ship, a crewed
 submersible, a remotely operated or autonomous vehicle, a float, a
 satellite, an observatory, an underwater habitat. A habitat is a
@@ -2127,6 +2130,9 @@ seen.
 **Shinkai 6500**
 JAMSTEC's primary manned deep-sea submersible. Depth rating
 6,500m. Operational since 1989. Over 1,500 dives.
+
+**Ships and machines**
+The visible name of the catalogue of research assets.
 
 **Shipworm**
 A kind of clam, not a worm, that bores into wood in the sea. It can
@@ -2536,6 +2542,8 @@ coral uses, and they give many corals their colour.
 
 ## Changelog
 
+- v0.19 · 2026-12-30 · Glossary: added Expeditions and Ships and machines, the names a reader sees for missions and
+  research assets.
 - v0.18 · 2026-12-29 · Glossary: added Biodiversity, Sea ice, Sponge, Submarine canyon, Caldera,
   Black coral, Coralligenous, Brine pool, Coelacanth, Volcano and Seafloor, as
   `content/glossary.json`; Volcano and Seafloor await independent review.

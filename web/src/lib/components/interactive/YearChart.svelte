@@ -504,7 +504,7 @@ still and the sentences stand. -->
 	.line-label {
 		margin: 0;
 		text-align: right;
-		font: italic 400 0.8rem var(--serif);
+		font: 400 0.8rem var(--serif);
 	}
 	.years-row {
 		position: relative;

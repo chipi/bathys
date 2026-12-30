@@ -22,7 +22,7 @@
 	/>
 	<figcaption>
 		<span class="pl-name">{plate.name}</span>
-		{#if plate.sci}<i>{plate.sci}</i>{/if}
+		{#if plate.sci}<i class="latin">{plate.sci}</i>{/if}
 		{#if plate.look}<span class="pl-look">{plate.look}</span>{/if}
 		<span class="stamp">
 			{feature.checkedAgainst(plate.reference)}

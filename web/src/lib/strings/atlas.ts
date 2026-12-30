@@ -1,7 +1,7 @@
 export const atlas = {
 	name: 'Atlas',
 	title: 'Atlas · Bathys',
-	line: 'Every place, species, research asset, mission and organization in Bathys.',
+	line: 'Every place, species, ship or machine, expedition and organization in Bathys.',
 	kindsLabel: 'Kinds',
 	journeys: 'Journeys',
 	articles: {
@@ -32,7 +32,7 @@ export const atlas = {
 	depthFigure: 'Places placed at their depth, from the surface to the trenches',
 	depthStamp: 'Places in order of depth, band by band; the spacing is not to scale',
 	assetDepthFigure:
-		'Research assets placed at their working depth, from the surface to the deepest trench',
+		'Ships and machines placed at their working depth, from the surface to the deepest trench',
 	assetDepthStamp:
 		'Grouped by depth band, shallowest first. Rated depths, or the depth reached on one famous dive.',
 	depthRange: (from: string, to: string) => `${from} to ${to}`,
@@ -108,9 +108,9 @@ export const atlas = {
 			}
 		},
 		asset: {
-			name: 'Research assets',
-			one: 'Research asset',
-			noun: 'research assets',
+			name: 'Ships and machines',
+			one: 'Ship or machine',
+			noun: 'ships and machines',
 			intro:
 				'The machines that carry instruments into the ocean, from ships at the surface to submersibles in the deepest trench.',
 			subkinds: {
@@ -123,9 +123,9 @@ export const atlas = {
 			}
 		},
 		mission: {
-			name: 'Missions',
-			one: 'Mission',
-			noun: 'missions',
+			name: 'Expeditions',
+			one: 'Expedition',
+			noun: 'expeditions',
 			intro:
 				'What the machines were sent to do: expeditions and dives, research cruises, and the long programmes that keep instruments in the water for decades.',
 			subkinds: {
@@ -184,7 +184,7 @@ export const atlas = {
 			overview: 'Overview',
 			model: 'Model',
 			story: 'Story',
-			missions: 'Missions',
+			missions: 'Expeditions',
 			timeline: 'Timeline',
 			pictures: 'Pictures',
 			data: 'Data',
@@ -218,14 +218,14 @@ export const atlas = {
 		feature: (title: string) => `Feature article: ${title} →`,
 		story: (title: string) => `Story: ${title} →`,
 		science: (title: string) => `Science: ${title} →`,
-		assets: 'Assets',
+		assets: 'Ships and machines',
 		runs: 'Runs',
 		aboard: 'Aboard',
 		carries: 'Carries',
 		linked: 'Linked',
 		original_sources: 'Go to the original',
 		checked: (date: string) => `Last checked ${date}`,
-		fromEntries: 'Lines on missions and research assets come from their Atlas entries.',
+		fromEntries: 'Lines on expeditions, ships and machines come from their Atlas entries.',
 		links: 'Every link we point to',
 		credits: 'Credits'
 	}

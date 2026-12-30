@@ -30,7 +30,7 @@
 							/>
 						</span>
 						<b>{card.name}</b>
-						{#if card.latin}<i>{card.latin}</i>{/if}
+						{#if card.latin}<i class="latin">{card.latin}</i>{/if}
 						{#if card.standing}
 							<span
 								class={['fact', card.standing[1].startsWith('Critically Endangered') && 'iucn']}
@@ -102,7 +102,7 @@
 		font: 500 1.15rem/1.2 var(--display-font);
 	}
 	i {
-		font-family: var(--name-font, var(--display-font));
+		font-family: var(--display-font);
 		color: var(--muted);
 	}
 	.fact {

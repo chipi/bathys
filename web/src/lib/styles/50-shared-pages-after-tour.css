@@ -71,8 +71,7 @@
 	color: var(--muted);
 }
 .aj-row b {
-	font-family: 'Bodoni Moda', Georgia, serif;
-	font-style: italic;
+	font-family: var(--display-font);
 	font-weight: 500;
 	font-size: 1.15rem;
 }

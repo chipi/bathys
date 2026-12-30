@@ -363,6 +363,20 @@ p {
 	fill: none;
 	stroke-width: 1.6;
 }
+/* Nothing is slanted but a scientific name, which the browser's own italics would also reach. */
+i,
+em,
+cite,
+dfn,
+address,
+var {
+	font-style: normal;
+}
+i.latin,
+.a-latin i {
+	font-family: 'Source Serif 4', Georgia, serif;
+	font-style: italic;
+}
 .chip {
 	display: inline-flex;
 	align-items: baseline;

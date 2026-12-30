@@ -160,7 +160,7 @@ export const data = {
 		},
 		depth: {
 			name: 'Depth ladder',
-			what: 'Research assets at their depth',
+			what: 'Ships and machines at their depth',
 			made: 'Drawn by the page from their own data'
 		},
 		maps: {

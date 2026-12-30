@@ -19,7 +19,7 @@ export const shell = {
 	search: {
 		button: 'Search',
 		name: 'Search Bathys',
-		placeholder: 'A place, a species, a ship, a mission, a source',
+		placeholder: 'A place, a species, a ship, an expedition, a source',
 		escape: 'Esc',
 		close: 'Close search'
 	},
