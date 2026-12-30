@@ -574,10 +574,14 @@
           },
           "reach": {
             "type": "number"
+          },
+          "halo": {
+            "type": "number",
+            "exclusiveMinimum": 0
           }
         }
       },
-      "maxItems": 10
+      "maxItems": 12
     },
     "water": {
       "type": "object",

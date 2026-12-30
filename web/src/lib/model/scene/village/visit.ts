@@ -234,7 +234,7 @@ export function createVisit(
 
 	// A soft glow where a lamp or a lit window shows through the water.
 	const halo = glowTexture();
-	for (const { at, colour, reach } of data.lights) {
+	for (const { at, colour, reach, halo: wide } of data.lights) {
 		const glow = new THREE.Sprite(
 			new THREE.SpriteMaterial({
 				map: halo,
@@ -246,7 +246,13 @@ export function createVisit(
 			})
 		);
 		glow.position.set(...at);
-		glow.scale.setScalar(Math.min(1.2, reach * 0.12));
+		// A lamp's glass glows small; the lamps that mark the house, the hangar and the cabin glow wider,
+		// so that they carry over the distance.
+		glow.scale.setScalar(wide ?? Math.min(1.2, reach * 0.12));
+		glow.material.opacity = wide ? 0.75 : 0.18;
+		// The wide glow is what the eye has of a lit place far off: the haze does not take it.
+		glow.material.fog = !wide;
+		if (wide) glow.material.color.set('#ff9d3f');
 		glow.renderOrder = 4;
 		scene.add(glow);
 	}

@@ -195,7 +195,7 @@ export function underwater(
           float lamp = 0.0, way = 0.0;
           for (int i = 0; i < ${count}; i++) {
             float d = distance(vWet, uLamps[i].xyz);
-            float close = 1.0 - smoothstep(0.0, uLamps[i].w * 0.85, d);
+            float close = 1.0 - smoothstep(uLamps[i].w * 0.3, uLamps[i].w * 0.8, d);
             if (close > lamp) { lamp = close; way = d; }
           }
           // The way to the eye counts for half: the water is drawn about twice as clear as it is.

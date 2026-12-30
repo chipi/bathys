@@ -347,7 +347,7 @@ const WAYS: Record<Life['kind'], { drift: number; pace: number; beat: number; st
 	barracuda: { drift: 0.7, pace: 0.07, beat: 2.5 },
 	grouper: { drift: 0.15, pace: 0.09, beat: 2 },
 	lionfish: { drift: 0.12, pace: 0.08, beat: 1.5 },
-	shark: { drift: 2.6, pace: 0.16, beat: 3 },
+	shark: { drift: 1.3, pace: 0.16, beat: 3 },
 	moray: { drift: 0, pace: 0, beat: 0, still: true },
 	basketstar: { drift: 0, pace: 0, beat: 0, still: true },
 	parrot: { drift: 0, pace: 0, beat: 0, still: true },

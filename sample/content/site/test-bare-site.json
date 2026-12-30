@@ -926,6 +926,17 @@
       ],
       "colour": "#ffcf87",
       "intensity": 6,
+      "reach": 6,
+      "halo": 2
+    },
+    {
+      "at": [
+        2,
+        -10,
+        0
+      ],
+      "colour": "#ffcf87",
+      "intensity": 6,
       "reach": 6
     }
   ],

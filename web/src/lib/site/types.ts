@@ -117,7 +117,7 @@ export interface SiteData {
 	reef: Reef;
 	life: Life[];
 	bubbles: { at: Point; count: number; spread: number }[];
-	lights: { at: Point; colour: string; intensity: number; reach: number }[];
+	lights: { at: Point; colour: string; intensity: number; reach: number; halo?: number }[];
 	water: Water;
 	ships: Ship[];
 	// `leave` names parts of the model that are not drawn here.
