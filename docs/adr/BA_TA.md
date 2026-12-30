@@ -1812,7 +1812,7 @@ of the owner's decisions; the others are not in that register.
 | Whether counts of Bathys's own runs and events need evidence (`events_open`, `changes[].count`) | not listed |
 | What the condition is for a source whose `show` is `conditional`; the served routes leave it out | not listed |
 | Whether the pins of curated places, depth zones and dive sites come from files or routes (D8 names data layers) | not listed |
-| SvelteKit 3 deprecates a route's `export const snapshot`, which keeps the place on Reefs and Slow changes (`web/src/lib/components/pulse/keep.svelte.ts`). The build warns. The `snapshot` helper of `$app/navigation` replaces it | not listed |
+| SvelteKit 3 deprecates a route's `export const snapshot`, which keeps the place on Reefs and Slow changes (`web/src/lib/components/pulse/keep.svelte.ts`). A development server warns in the browser console; the build says nothing. The `snapshot` helper of `$app/navigation` replaces it | not listed |
 
 ## constraints
 
