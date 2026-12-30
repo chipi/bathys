@@ -35,7 +35,10 @@ export function outline(sections: Section[]) {
 		flank(x: number, y: number, side: number) {
 			const at = (px: number, py: number) => {
 				const mid = (top(px) + bottom(px)) / 2;
-				const h = Math.min(0.985, Math.abs((py - mid) / Math.max(1e-6, (top(px) - bottom(px)) / 2)));
+				const h = Math.min(
+					0.985,
+					Math.abs((py - mid) / Math.max(1e-6, (top(px) - bottom(px)) / 2))
+				);
 				return half(px) * (1 - h ** power(px)) ** (1 / power(px));
 			};
 			const e = 0.006;
@@ -155,7 +158,12 @@ export function rippling(
 	along: number,
 	rows: number
 ) {
-	const g = sheet(root, edge, along, rows);
+	// Through more points on a curve, so that a rounded fin stays rounded.
+	const curved = (points: THREE.Vector3[]) =>
+		points.length < 3
+			? points
+			: new THREE.CatmullRomCurve3(points, false, 'centripetal').getPoints(32);
+	const g = sheet(curved(root), curved(edge), along, rows);
 	const still = Float32Array.from(g.attributes.position.array);
 	return {
 		geometry: g,

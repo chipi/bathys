@@ -10,18 +10,19 @@ export const SARDINE_BODY: Section[] = (
 		[-0.37, 0.027, -0.029, 0.01],
 		[-0.33, 0.026, -0.028, 0.01],
 		[-0.25, 0.042, -0.047, 0.019],
-		[-0.12, 0.072, -0.084, 0.034],
-		[0.02, 0.095, -0.11, 0.045],
-		[0.16, 0.098, -0.113, 0.049],
-		[0.28, 0.085, -0.096, 0.047],
-		[0.38, 0.063, -0.062, 0.036],
-		[0.45, 0.037, -0.035, 0.023],
-		[0.5, 0.006, -0.009, 0.004],
-		[0.503, -0.001, -0.002, 0.0003]
+		[-0.12, 0.069, -0.092, 0.034],
+		[0.02, 0.09, -0.122, 0.045],
+		[0.16, 0.093, -0.127, 0.049],
+		[0.28, 0.081, -0.106, 0.047],
+		[0.38, 0.063, -0.072, 0.038],
+		[0.45, 0.044, -0.046, 0.029],
+		[0.487, 0.027, -0.028, 0.019],
+		[0.501, 0.012, -0.012, 0.009],
+		[0.504, 0.001, -0.001, 0.0003]
 	] as const
 ).map(([x, top, bottom, half]) => ({ x, top, bottom, half, n: 1.8 }));
 
-export const SARDINE_EYE = { x: 0.42, y: 0.006, r: 0.023 };
+export const SARDINE_EYE = { x: 0.408, y: 0.009, r: 0.031 };
 
 // One picture holds the whole fish, so that a level is one draw call: the body, the fins, the eye.
 const ATLAS = { body: [0, 0.75], fin: [0.76, 0.87], eye: [0.88, 1] } as const;
@@ -35,10 +36,16 @@ export function sardineSkin(x: number, y: number, h: number): [number, number, n
 	const scale = noise(x * 70, y * 110, 5) - 0.5;
 	c = mix(c, scale > 0 ? [1, 1, 1] : [0.2, 0.3, 0.34], Math.abs(scale) * 0.22);
 	// The gill cover's edge, the mouth, the dark spot where the back fin begins.
-	const gill = Math.abs(x - (0.27 + (y * y) / 0.11)) < 0.006 && h < 0.6;
-	if (gill) c = mix(c, rgb('#41575f'), 0.55);
-	if (x > 0.44 && Math.abs(y - (-0.006 - (0.5 - x) * 0.45)) < 0.004) c = rgb('#33424a');
-	c = mix(c, rgb('#1c2a30'), (1 - step(Math.hypot(x - 0.085, (h - 0.92) * 0.06), 0.007, 0.014)) * 0.7);
+	const gill = x - (0.265 + (y * y) / 0.11);
+	if (h < 0.68 && Math.abs(gill) < 0.008) c = mix(c, rgb('#334a54'), 0.75);
+	if (h < 0.68 && Math.abs(gill - 0.014) < 0.007) c = mix(c, [1, 1, 1], 0.45);
+	// The mouth opens upwards: the lower jaw closes up to the tip of the snout.
+	if (x > 0.425 && Math.abs(y - (0.008 - (0.5 - x) * 0.62)) < 0.0035) c = rgb('#2b3a42');
+	c = mix(
+		c,
+		rgb('#1c2a30'),
+		(1 - step(Math.hypot(x - 0.085, (h - 0.92) * 0.06), 0.007, 0.014)) * 0.7
+	);
 	// The eye, for those seen from too far for one of its own.
 	const eye = Math.hypot(x - SARDINE_EYE.x, y - SARDINE_EYE.y);
 	if (eye < SARDINE_EYE.r * 1.15) c = eye < SARDINE_EYE.r * 0.55 ? rgb('#0c1014') : rgb('#d9d6b4');
@@ -61,7 +68,7 @@ function atlas() {
 		if (v >= ATLAS.fin[0] - 0.005) {
 			const t = (v - ATLAS.fin[0]) / (ATLAS.fin[1] - ATLAS.fin[0]);
 			const ray = Math.abs(((u * 16) % 1) - 0.5) < 0.12 ? 0.8 : 1;
-			const c = mix(rgb('#aebcbc'), rgb('#4b5a5c'), step(t, 0.55, 0.95));
+			const c = mix(rgb('#c6d0d0'), rgb('#7d8c8e'), step(t, 0.65, 0.98));
 			return [c[0] * ray, c[1] * ray, c[2] * ray, 0.3];
 		}
 		const x = u - 0.5;
@@ -93,18 +100,22 @@ export function sardineShape(level: 0 | 1 | 2) {
 	const fin = (root: THREE.Vector3[], edge: THREE.Vector3[], n: number) =>
 		parts.push(into(sheet(root, edge, level ? 1 : n, 1), ATLAS.fin));
 	// The forked tail: two lobes.
-	fin([v(-0.34, 0.026), v(-0.375, 0)], [v(-0.5, 0.11), v(-0.445, 0.035)], 3);
-	fin([v(-0.34, -0.028), v(-0.375, 0)], [v(-0.5, -0.112), v(-0.445, -0.035)], 3);
+	fin([v(-0.34, 0.026), v(-0.375, 0)], [v(-0.5, 0.104), v(-0.452, 0.028)], 3);
+	fin([v(-0.34, -0.028), v(-0.375, 0)], [v(-0.5, -0.106), v(-0.452, -0.028)], 3);
 	if (level < 2) {
 		const top = (x: number) => v(x, line.top(x) - 0.004);
 		const low = (x: number) => v(x, line.bottom(x) + 0.004);
-		fin([top(0.085), top(-0.045)], [v(0.035, line.top(0.035) + 0.058), v(-0.075, line.top(-0.075) + 0.022)], 4);
-		fin([low(-0.17), low(-0.28)], [v(-0.215, -0.108), v(-0.31, -0.058)], 3);
+		fin(
+			[top(0.085), top(-0.045)],
+			[v(0.038, line.top(0.038) + 0.048), v(-0.062, line.top(-0.062) + 0.014)],
+			4
+		);
+		fin([low(-0.17), low(-0.28)], [v(-0.21, -0.099), v(-0.305, -0.055)], 3);
 		for (const s of [1, -1]) {
 			const at = line.flank(0.255, -0.06, s).at;
 			fin(
 				[at.clone(), v(at.x - 0.01, at.y - 0.022, at.z * 0.93)],
-				[v(0.13, -0.09, s * 0.085), v(0.15, -0.105, s * 0.075)],
+				[v(0.15, -0.084, s * 0.07), v(0.168, -0.098, s * 0.062)],
 				2
 			);
 			if (level === 0) {
@@ -120,9 +131,7 @@ export function sardineShape(level: 0 | 1 | 2) {
 		for (const s of [1, -1]) {
 			const { at, out } = line.flank(SARDINE_EYE.x, SARDINE_EYE.y, s);
 			at.addScaledVector(out, -0.004);
-			parts.push(
-				into(eyeShape(at, out, SARDINE_EYE.r, v(1, 0), 9, false), ATLAS.eye, 0.85)
-			);
+			parts.push(into(eyeShape(at, out, SARDINE_EYE.r, v(1, 0), 9, false), ATLAS.eye, 0.85));
 		}
 	}
 	return joined(parts);
@@ -239,10 +248,10 @@ export function sardines(
 	const material = hide({
 		map: atlas(),
 		swim: moves,
-		mirror: 0.95,
-		rough: 0.24,
-		metal: 0.45,
-		glow: 0.09
+		mirror: 0.8,
+		rough: 0.28,
+		metal: 0.35,
+		glow: 0.03
 	});
 	wetten(material);
 	const fish = schoolOf(school);

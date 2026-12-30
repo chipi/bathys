@@ -29,25 +29,26 @@ export const TRIGGER_BODY: Section[] = (
 		[-0.141, 0.136, -0.143, 0.064],
 		[-0.067, 0.175, -0.174, 0.078],
 		[0.027, 0.202, -0.191, 0.084],
-		[0.12, 0.196, -0.189, 0.084],
-		[0.213, 0.173, -0.178, 0.08],
-		[0.288, 0.142, -0.166, 0.07],
-		[0.353, 0.096, -0.156, 0.058],
-		[0.446, 0.012, -0.128, 0.036],
-		[0.488, -0.03, -0.108, 0.02],
-		[0.5, -0.056, -0.09, 0.006],
-		[0.503, -0.07, -0.076, 0.0004]
+		[0.12, 0.196, -0.189, 0.085],
+		[0.213, 0.174, -0.18, 0.083],
+		[0.288, 0.145, -0.172, 0.078],
+		[0.353, 0.106, -0.166, 0.069],
+		[0.42, 0.055, -0.152, 0.054],
+		[0.466, 0.012, -0.134, 0.042],
+		[0.49, -0.022, -0.118, 0.031],
+		[0.5, -0.046, -0.1, 0.018],
+		[0.503, -0.068, -0.08, 0.0004]
 	] as const
 ).map(([x, top, bottom, half]) => ({ x, top, bottom, half, n: 2.25 }));
 
-export const TRIGGER_EYE = { x: 0.3, y: 0.07, r: 0.021 };
-const HINGE = new THREE.Vector2(0.415, -0.095);
+export const TRIGGER_EYE = { x: 0.262, y: 0.09, r: 0.021 };
+const HINGE = new THREE.Vector2(0.41, -0.1);
 
 const NET = rgb('#20201a');
 const FLANK = rgb('#8d7a2c');
 const BACK = rgb('#4a4426');
-const CHEEK = rgb('#d9b487');
-const CHIN = rgb('#d9c3bd');
+const CHEEK = rgb('#b39a55');
+const CHIN = rgb('#c4ad8a');
 const MASK = rgb('#1d1a1c');
 const WAIST = rgb('#e3d6ad');
 
@@ -64,14 +65,15 @@ export function triggerSkin(x: number, y: number, h: number): [number, number, n
 	const spot = Math.max(Math.abs(a), Math.abs(b)) * 0.6 + Math.hypot(a, b) * 0.4;
 	c = mix(c, NET, (1 - step(spot, 0.27, 0.41)) * 0.9);
 	// The pale face below and ahead of the eye, finely freckled.
-	const face = step(x - 0.16 - Math.max(0, y + 0.02) * 1.1, 0.05, 0.09) * (1 - step(y, 0.03, 0.055));
+	const face =
+		step(x - 0.16 - Math.max(0, y + 0.02) * 1.1, 0.05, 0.09) * (1 - step(y, 0.03, 0.055));
 	const freckle = noise(x * 140, y * 140, 3) > 0.68 ? 0.28 : 0;
 	c = mix(c, mix(mix(CHEEK, CHIN, step(-y, 0.09, 0.12)), NET, freckle), face);
 	// The forehead dark and speckled.
 	const brow = step(x, 0.25, 0.3) * step(y, 0.02 + (x - 0.3) * -0.3, 0.06 + (x - 0.3) * -0.3);
-	c = mix(c, mix(rgb('#3c3a30'), rgb('#8a7646'), noise(x * 120, y * 120, 1) > 0.62 ? 1 : 0), brow);
+	c = mix(c, mix(rgb('#3c3a30'), rgb('#76683a'), noise(x * 120, y * 120, 1) > 0.62 ? 1 : 0), brow);
 	// The mask: from the back down through the eye to the root of the side fin.
-	const way = x - (0.21 + (y - 0.02) * 0.55);
+	const way = x - (0.19 + (y - 0.02) * 0.55);
 	const mask = (1 - step(Math.abs(way), 0.035, 0.07)) * step(y, -0.11, -0.05);
 	c = mix(c, MASK, mask * 0.92);
 	// The line above the upper lip that gives it its other name, and the lips.
@@ -124,6 +126,8 @@ function textures(width: number) {
 	};
 }
 
+let painted: ReturnType<typeof textures> | null = null;
+
 /**
  * The fish's parts. `rings` and `around` set how finely the body is drawn: fine for the one a reader
  * stands before, coarse for one far off.
@@ -146,27 +150,28 @@ function make(
 		gaped(
 			loft(
 				[
-					{ x: 0.425, top: y + high * 0.3, bottom: y - high * 0.3, half: 0.02 },
-					{ x: 0.47, top: y + high, bottom: y - high, half: 0.026 },
-					{ x: 0.503, top: y + high * 0.4, bottom: y - high * 0.4, half: 0.009 },
-					{ x: 0.507, top: y, bottom: y, half: 0.0004 }
+					{ x: 0.42, top: y + high * 0.5, bottom: y - high * 0.5, half: 0.03 },
+					{ x: 0.466, top: y + high, bottom: y - high, half: 0.042 },
+					{ x: 0.497, top: y + high, bottom: y - high, half: 0.03 },
+					{ x: 0.512, top: y + high * 0.5, bottom: y - high * 0.5, half: 0.016 },
+					{ x: 0.516, top: y, bottom: y, half: 0.0004 }
 				],
-				{ along: near ? 10 : 3, around: near ? 20 : 8 }
+				{ along: near ? 14 : 3, around: near ? 24 : 8 }
 			),
 			jaw
 		);
-	body.push(lip(-0.067, 0.012, 0), lip(-0.092, 0.011, 1));
+	body.push(lip(-0.062, 0.017, 0), lip(-0.103, 0.015, 1));
 	if (near) {
 		// Strong teeth like a parrot's, eight to a jaw, seen when the mouth opens.
 		for (const [y, way, jaw] of [
-			[-0.077, -1, 0],
-			[-0.082, 1, 1]
+			[-0.076, -1, 0],
+			[-0.088, 1, 1]
 		] as const) {
 			for (let i = 0; i < 8; i++) {
 				const a = ((i - 3.5) / 3.5) * 1.2;
-				const g = new THREE.ConeGeometry(0.0045, 0.012, 6);
+				const g = new THREE.ConeGeometry(0.0062, 0.017, 6);
 				if (way < 0) g.rotateX(Math.PI);
-				g.translate(0.482 + Math.cos(a) * 0.012, y + way * 0.002, Math.sin(a) * 0.017);
+				g.translate(0.49 + Math.cos(a) * 0.016, y + way * 0.001, Math.sin(a) * 0.024);
 				teeth.push(gaped(g, jaw));
 			}
 		}
@@ -185,21 +190,35 @@ function make(
 	const on = (x: number) => v(x, line.top(x) - 0.006);
 	const under = (x: number) => v(x, line.bottom(x) + 0.006);
 	const dorsal = rippling(
-		[on(0.02), on(-0.08), on(-0.17), on(-0.265)],
-		[v(-0.035, 0.265), v(-0.115, 0.3), v(-0.215, 0.235), v(-0.3, 0.16)],
-		n(28),
+		[on(0.055), on(-0.07), on(-0.18), on(-0.29)],
+		[
+			v(0.005, 0.262),
+			v(-0.055, 0.303),
+			v(-0.13, 0.288),
+			v(-0.22, 0.245),
+			v(-0.3, 0.2),
+			v(-0.325, 0.13)
+		],
+		n(32),
 		n(7)
 	);
 	const anal = rippling(
-		[under(-0.075), under(-0.15), under(-0.22), under(-0.3)],
-		[v(-0.12, -0.245), v(-0.185, -0.262), v(-0.27, -0.2), v(-0.33, -0.105)],
-		n(26),
+		[under(-0.045), under(-0.13), under(-0.22), under(-0.315)],
+		[
+			v(-0.08, -0.245),
+			v(-0.14, -0.278),
+			v(-0.21, -0.255),
+			v(-0.29, -0.21),
+			v(-0.345, -0.165),
+			v(-0.352, -0.08)
+		],
+		n(30),
 		n(7)
 	);
 	const tail = rippling(
 		[v(-0.365, 0.05), v(-0.372, 0.01), v(-0.365, -0.032)],
-		[v(-0.435, 0.122), v(-0.49, 0.075), v(-0.5, 0.012), v(-0.49, -0.055), v(-0.432, -0.103)],
-		n(18),
+		[v(-0.5, 0.145), v(-0.468, 0.085), v(-0.46, 0.01), v(-0.468, -0.065), v(-0.5, -0.125)],
+		n(20),
 		n(6)
 	);
 	const large = new THREE.Mesh(joined([dorsal.geometry, anal.geometry]), skin(paint.large));
@@ -208,21 +227,27 @@ function make(
 	const copy = () => {
 		const P = large.geometry.attributes.position.array as Float32Array;
 		P.set(dorsal.geometry.attributes.position.array);
-		P.set(anal.geometry.attributes.position.array, dorsal.geometry.attributes.position.array.length);
+		P.set(
+			anal.geometry.attributes.position.array,
+			dorsal.geometry.attributes.position.array.length
+		);
 		large.geometry.attributes.position.needsUpdate = true;
 		large.geometry.computeVertexNormals();
 	};
 	group.add(large, rear);
 	const sides = [1, -1].map((side) => {
-		const { at } = line.flank(0.165, -0.07, side);
+		const { at } = line.flank(0.17, -0.07, side);
+		const out = (dx: number, dy: number, dz: number) => v(at.x + dx, at.y + dy, at.z + side * dz);
 		const fin = rippling(
-			[v(at.x, at.y + 0.028, at.z - side * 0.006), v(at.x, at.y - 0.026, at.z - side * 0.008)],
+			[out(0, 0.035, -0.006), out(0.004, -0.035, -0.009)],
 			[
-				v(at.x - 0.045, at.y + 0.04, at.z + side * 0.026),
-				v(at.x - 0.09, at.y + 0.004, at.z + side * 0.04),
-				v(at.x - 0.055, at.y - 0.038, at.z + side * 0.022)
+				out(-0.04, 0.072, 0.022),
+				out(-0.095, 0.058, 0.04),
+				out(-0.122, 0.008, 0.047),
+				out(-0.095, -0.042, 0.038),
+				out(-0.04, -0.062, 0.02)
 			],
-			n(10),
+			n(16),
 			n(4)
 		);
 		group.add(new THREE.Mesh(fin.geometry, skin(paint.side)));
@@ -239,6 +264,16 @@ function make(
 		n(3)
 	);
 	group.add(new THREE.Mesh(joined([spine, web.geometry]), skin(paint.spine)));
+	// The flap of skin along the keel of the belly, with the spine that stands in it.
+	const flap = rippling(
+		[under(0.07), under(-0.04)],
+		[v(0.05, line.bottom(0.05) - 0.012), v(0.0, line.bottom(0.0) - 0.05), v(-0.04, -0.185)],
+		n(8),
+		n(3)
+	);
+	const stub = new THREE.ConeGeometry(0.008, 0.055, near ? 6 : 3);
+	stub.rotateZ(Math.PI + -0.5).translate(0.02, line.bottom(0.02) - 0.014, 0);
+	group.add(new THREE.Mesh(joined([stub, flap.geometry]), skin(paint.spine)));
 	for (const mesh of group.children) mesh.frustumCulled = false;
 	return {
 		group,
@@ -262,7 +297,8 @@ export function titanTrigger(
 	moves.uAmp.value = 0.018;
 	moves.uRate.value = 2.1;
 	moves.uFrom.value = -0.1;
-	const fine = textures(1024);
+	// One painting serves every one of them.
+	const fine = (painted ??= textures(768));
 	const near = make(fine, moves, 112, 72, true);
 	const distant = make(fine, moves, 24, 16, false);
 	const object = levels(near.group, distant.group, far);

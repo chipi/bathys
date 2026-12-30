@@ -10,6 +10,7 @@ import { createMaterials } from '../materials.ts';
 import { finishesOf, piecesOf } from './built-from.ts';
 import { animals } from './fauna.ts';
 import type { Kit } from './film/kit.ts';
+import { KEY_KINDS, keyAnimals } from './key-animals.ts';
 import { bubbles } from './life.ts';
 import { createPeople } from './people.ts';
 import { corals, ground as groundOf, reefMesh, underwater } from './reef.ts';
@@ -291,6 +292,8 @@ export function createVisit(
 	}
 
 	let alive: ReturnType<typeof animals> | undefined;
+
+	let keyed: ReturnType<typeof keyAnimals> | null = null;
 	let air: ReturnType<typeof bubbles> | undefined;
 	let stop: SiteStop = data.stops[0];
 	let moving = !reducedMotion;
@@ -450,6 +453,7 @@ export function createVisit(
 		water.time.value = clock;
 		if (air) air.time.value = clock;
 		if (moving) alive?.move(clock);
+		keyed?.move(clock, camera.position);
 		if (craftMade) {
 			// It stands inside the hangar: from far off none of it is seen.
 			const away = camera.position.distanceTo(craftMade.group.position);
@@ -499,8 +503,10 @@ export function createVisit(
 	function populate() {
 		if (dead) return;
 		scene.add(corals(data.reef, data.lights, surface, small, bed.geometry));
-		alive = animals(data.life, small, surface, wetten);
-		scene.add(alive.group);
+		const others = data.life.filter((one) => !KEY_KINDS.includes(one.kind));
+		alive = animals(others, small, surface, wetten);
+		keyed = keyAnimals(data.life, { wetten, ground: surface });
+		scene.add(alive.group, keyed.group);
 		air = bubbles(data.bubbles);
 		scene.add(air.points);
 		// Every triangle of the scene, so that no view a reader turns to can pass the limit.

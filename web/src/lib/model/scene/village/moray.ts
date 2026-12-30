@@ -24,11 +24,11 @@ const HEAD: Section[] = (
 		[-0.25, 0.076, -0.064, 0.04],
 		[0.0, 0.081, -0.069, 0.043],
 		[0.15, 0.088, -0.074, 0.046],
-		[0.25, 0.097, -0.079, 0.048],
-		[0.3, 0.099, -0.082, 0.049],
-		[0.34, 0.083, -0.08, 0.047],
-		[0.37, 0.07, -0.072, 0.044],
-		[0.39, 0.065, -0.036, 0.04],
+		[0.24, 0.096, -0.079, 0.049],
+		[0.3, 0.11, -0.082, 0.053],
+		[0.345, 0.112, -0.08, 0.053],
+		[0.375, 0.099, -0.072, 0.049],
+		[0.395, 0.078, -0.036, 0.042],
 		[0.415, 0.059, -0.017, 0.036],
 		[0.444, 0.049, -0.011, 0.031],
 		[0.47, 0.036, -0.009, 0.025],
@@ -40,34 +40,50 @@ const HEAD: Section[] = (
 
 const JAW: Section[] = (
 	[
-		[0.335, -0.028, -0.07, 0.03],
-		[0.37, -0.022, -0.074, 0.038],
-		[0.4, -0.02, -0.064, 0.035],
-		[0.44, -0.016, -0.048, 0.027],
-		[0.475, -0.015, -0.04, 0.02],
-		[0.496, -0.018, -0.031, 0.008],
-		[0.501, -0.023, -0.026, 0.0003]
+		[0.345, -0.03, -0.068, 0.026],
+		[0.375, -0.022, -0.069, 0.032],
+		[0.4, -0.019, -0.055, 0.029],
+		[0.44, -0.015, -0.041, 0.022],
+		[0.475, -0.014, -0.034, 0.016],
+		[0.496, -0.017, -0.028, 0.007],
+		[0.501, -0.022, -0.024, 0.0003]
 	] as const
 ).map(([x, top, bottom, half]) => ({ x, top, bottom, half }));
 
 export const MORAY_SIZE = 0.9;
 export const MORAY_EYE = { x: 0.444, y: 0.024, r: 0.0095 };
-export const MORAY_GILL = { x: 0.255, y: -0.006 };
+export const MORAY_GILL = { x: 0.245, y: -0.004 };
 const HINGE = new THREE.Vector2(0.375, -0.034);
 
 export const MORAY_BODY = HEAD;
 
 /** Distance to the nearest of one jittered point in each square: what makes leopard spots. */
+const jitter = new Map<number, [number, number]>();
+
+function pointIn(a: number, b: number): [number, number] {
+	const key = a * 8192 + b;
+	let found = jitter.get(key);
+	if (!found) {
+		found = [
+			a + noise(a * 7.3, b * 3.1, 0.5) * 1.4 - 0.2,
+			b + noise(a * 2.9, b * 8.7, 4.5) * 1.4 - 0.2
+		];
+		jitter.set(key, found);
+	}
+	return found;
+}
+
 function cells(x: number, y: number) {
 	const [i, j] = [Math.floor(x), Math.floor(y)];
 	let best = 9;
 	for (let a = i - 1; a <= i + 1; a++) {
 		for (let b = j - 1; b <= j + 1; b++) {
-			const px = a + 0.15 + noise(a * 7.3, b * 3.1, 0.5) * 1.4 - 0.35;
-			const py = b + 0.15 + noise(a * 2.9, b * 8.7, 4.5) * 1.4 - 0.35;
-			best = Math.min(best, Math.hypot(x - px, y - py));
+			const [px, py] = pointIn(a, b);
+			const d = (x - px) ** 2 + (y - py) ** 2;
+			if (d < best) best = d;
 		}
 	}
+	best = Math.sqrt(best);
 	return best;
 }
 
@@ -91,8 +107,8 @@ export function moraySkin(x: number, y: number, h: number): [number, number, num
 	const worn = 1 - step(-h, 0.55, 0.95) * 0.75;
 	c = mix(c, SPOT, (fine * (1 - behind) + Math.max(large, fine * 0.35) * behind) * worn);
 	// The folds of the throat.
-	const fold = Math.abs((((y + x * 0.12) * 150 + noise(x * 30, y * 30, 8)) % 1) - 0.5) < 0.1;
-	if (fold && x > 0.24 && x < 0.43 && y < -0.02) c = mix(c, SPOT, 0.35);
+	const fold = Math.abs((((y + x * 0.12) * 120 + noise(x * 30, y * 30, 8)) % 1) - 0.5) < 0.12;
+	if (fold && x > 0.24 && x < 0.43 && y < -0.02) c = mix(c, SPOT, 0.55);
 	// The gill opening, a small round hole in a black patch.
 	const gill = Math.hypot((x - MORAY_GILL.x) / 1.5, y - MORAY_GILL.y);
 	c = mix(c, rgb('#0b0a09'), (1 - step(gill, 0.007, 0.014)) * 0.94);
@@ -127,6 +143,34 @@ function parts(rings: number, around: number, near: boolean) {
 		)
 	];
 	const gullet = jaw.pop()!;
+	// The folds of the throat are in the shape too, seen where the light grazes them.
+	const P = head[0].attributes.position;
+	for (let i = 0; i < P.count; i++) {
+		const [x, y, z] = [P.getX(i), P.getY(i), P.getZ(i)];
+		if (x < 0.22 || x > 0.385 || y > -0.012) continue;
+		const deep = step(-y, 0.012, 0.035) * step(x, 0.22, 0.27);
+		const k = 1 - deep * 0.075 * (0.5 + 0.5 * Math.cos((y + x * 0.12) * 120 * Math.PI * 2));
+		P.setZ(i, z * k);
+	}
+	head[0].computeVertexNormals();
+	// The gill opening: a dark hole with a low lip of skin round it.
+	const holes: THREE.BufferGeometry[] = [];
+	for (const side of [1, -1]) {
+		const { at, out } = line.flank(MORAY_GILL.x, MORAY_GILL.y, side);
+		const turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), out);
+		const disc = new THREE.CircleGeometry(0.0085, near ? 16 : 6).scale(1.35, 0.85, 1);
+		disc.applyQuaternion(turn).translate(at.x + out.x * 0.001, at.y, at.z + out.z * 0.001);
+		holes.push(disc);
+		const lip = new THREE.TorusGeometry(0.0092, 0.0022, near ? 6 : 3, near ? 18 : 8).scale(
+			1.35,
+			0.85,
+			1
+		);
+		lip.applyQuaternion(turn).translate(at.x, at.y, at.z);
+		const uv = lip.attributes.uv;
+		for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.5, 0.5);
+		head.push(lip);
+	}
 	const teeth: THREE.BufferGeometry[] = [];
 	const nose: THREE.BufferGeometry[] = [];
 	if (near) {
@@ -160,15 +204,15 @@ function parts(rings: number, around: number, near: boolean) {
 		HEAD.map((s) => s.x),
 		HEAD.map((s) => s.top)
 	);
-	const high = (x: number) => 0.034 * step(-x, -0.31, -0.2);
-	const xs = [-0.5, -0.25, 0, 0.14, 0.22, 0.28, 0.31];
+	const high = (x: number) => 0.03 * step(-x, -0.35, -0.27);
+	const xs = [-0.5, -0.25, 0, 0.14, 0.24, 0.31, 0.35];
 	const fin = sheet(
 		xs.map((x) => new THREE.Vector3(x, top(x) - 0.008, 0)),
 		xs.map((x) => new THREE.Vector3(x - 0.012, top(x) + high(x), 0)),
 		near ? 90 : 14,
 		near ? 4 : 1
 	);
-	return { head, jaw: [...jaw, ...nose.map((g) => gaped(g, 0))], gullet, teeth, eyes, fin };
+	return { head, jaw: [...jaw, ...nose.map((g) => gaped(g, 0))], gullet, holes, teeth, eyes, fin };
 }
 
 export interface MorayPose {
@@ -264,13 +308,13 @@ export function morayPose(clock: number, eye: THREE.Vector3 | null): MorayPose {
 		head
 	];
 	// It breathes through its mouth: open and shut, about once in two seconds.
-	const gape = 0.12 + 0.2 * (0.5 + 0.5 * Math.sin(clock * 3.1)) + back * 0.12;
+	const gape = 0.03 + 0.17 * (0.5 + 0.5 * Math.sin(clock * 3.1)) + back * 0.14;
 	return { path, gape };
 }
 
 export function giantMoray(wetten: (material: THREE.MeshStandardMaterial) => void = () => {}) {
 	const moves = swim();
-	const body = skinOf(HEAD, 1024, 512, moraySkin);
+	const body = skinOf(HEAD, 768, 384, moraySkin);
 	const jawMap = skinOf(JAW, 256, 256, jawSkin);
 	const finMap = paintTexture(1024, 32, (u, v) => {
 		const [r, g, b] = moraySkin(u * 0.82 - 0.5, 0.09 + v * 0.03, 0.95 - v * 0.55);
@@ -303,6 +347,7 @@ export function giantMoray(wetten: (material: THREE.MeshStandardMaterial) => voi
 		add(made.head, materials.body);
 		add(made.jaw, materials.jaw);
 		add([made.gullet], materials.dark);
+		add(made.holes, materials.dark);
 		add(made.teeth, materials.tooth);
 		add(made.eyes, materials.eye);
 		add([made.fin], materials.fin);
