@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { DASH, julesAt } from './jules-way.ts';
+import { DASH, julesAt, YAWN, yawnAt } from './jules-way.ts';
 
 const home: [number, number, number] = [1, -3, 2];
 const from = (clock: number) =>
@@ -23,4 +23,11 @@ it('never jumps', () => {
 
 it('stands still with reduced motion', () => {
 	expect(julesAt(home, 1.25, 20, true)).toEqual({ at: home, pitch: 0.06, effort: 0 });
+});
+
+it('yawns soon, then now and then, and wide', () => {
+	expect(yawnAt(0)).toBe(0);
+	expect(yawnAt(YAWN.first + YAWN.lasts / 2)).toBeCloseTo(0.4);
+	expect(yawnAt(YAWN.first + YAWN.lasts + 5)).toBe(0);
+	expect(yawnAt(YAWN.first + YAWN.every + YAWN.lasts / 2)).toBeCloseTo(0.4);
 });

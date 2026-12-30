@@ -7,7 +7,7 @@ import { hide, levels, loft, paintTexture, sheet, swim, type Swim } from './beas
 import { seeded } from './noise.ts';
 import { BODY, CORNER, EYE, FINS, gillAt, HINGE, JAW, outline, type Point } from './jules-shape.ts';
 import { skins, type Fin } from './jules-skin.ts';
-import { julesAt } from './jules-way.ts';
+import { julesAt, yawnAt } from './jules-way.ts';
 
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const upper = outline(BODY);
@@ -126,15 +126,15 @@ function teeth(sides: number) {
 	const below: THREE.BufferGeometry[] = [];
 	for (const s of [-1, 1]) {
 		// Uneven: mostly small, here and there a long one, with gaps between.
-		for (let x = 0.466; x > CORNER[0] + 0.022; x -= 0.0105 + random() * 0.009) {
-			const size = random() < 0.25 ? 0.0085 + random() * 0.003 : 0.0035 + random() * 0.003;
+		for (let x = 0.458; x > CORNER[0] + 0.022; x -= 0.012 + random() * 0.015) {
+			const size = random() < 0.3 ? 0.0085 + random() * 0.0035 : 0.0025 + random() * 0.0025;
 			const a = upper.bottom(x);
 			above.push(tooth(x, a + 0.0022, upper.half(x) * 0.74 * s, size + 0.001, -1, sides));
 			const xl = x + 0.005;
 			below.push(tooth(xl, lower.top(xl) - 0.002, lower.half(xl) * 0.7 * s, size, 1, sides));
 		}
-		above.push(tooth(0.462, upper.bottom(0.462) + 0.002, 0.0045 * s, 0.0105, -1, sides));
-		below.push(tooth(0.477, lower.top(0.477) - 0.002, 0.0036 * s, 0.0105, 1, sides));
+		above.push(tooth(0.466, upper.bottom(0.466) + 0.002, 0.0036 * s, 0.0145, -1, sides));
+		below.push(tooth(0.479, lower.top(0.479) - 0.002, 0.0028 * s, 0.014, 1, sides));
 	}
 	below.forEach(gaping);
 	above.forEach((g) =>
@@ -146,8 +146,8 @@ function teeth(sides: number) {
 	return mergeGeometries([...above, ...below]);
 }
 
-// The dark inside of the mouth: a skin on each side from the upper lip to the lower, which stretches
-// as the jaw drops, so that nothing is seen through him.
+// The inside of the mouth: a skin on each side from the upper lip to the lower, which stretches as
+// the jaw drops. It stops half way out, so that a yawn opens as a wedge.
 function gullet(along: number) {
 	const walls = [-1, 1].map((s) => {
 		const from = CORNER[0] - 0.022;
@@ -156,7 +156,7 @@ function gullet(along: number) {
 		const uv: number[] = [];
 		const index: number[] = [];
 		for (let i = 0; i <= along; i++) {
-			const x = from + ((0.482 - from) * i) / along;
+			const x = from + ((0.44 - from) * i) / along;
 			const z = Math.min(upper.half(x), lower.half(x)) * 0.62 * s;
 			const up = Math.max(upper.bottom(x), lower.top(x)) + 0.0025;
 			position.push(x, up, z, x, lower.top(x) - 0.0025, z);
@@ -246,15 +246,15 @@ function model(
 	add(
 		'pelvic',
 		mergeGeometries([
-			fin('pelvic', along / 2, rows, 0.016, 0.6),
-			fin('pelvic', along / 2, rows, -0.016, -0.6)
+			fin('pelvic', along / 2, rows, 0.014, 0.2),
+			fin('pelvic', along / 2, rows, -0.014, -0.2)
 		]),
 		look.pelvic
 	);
 	const pectorals = [-1, 1].map((s) => {
 		// Built about its own root, so that it can beat.
 		const root = v(FINS.pectoral.root[0][0], FINS.pectoral.root[0][1], 0.0475 * s);
-		const g = fin('pectoral', along / 2, rows, 0.0475 * s, 0.3 * s).translate(
+		const g = fin('pectoral', along / 2, rows, 0.0475 * s, 0.1 * s).translate(
 			-root.x,
 			-root.y,
 			-root.z
@@ -330,13 +330,15 @@ export function jules(
 	const look = {
 		body: material(paint?.body ?? none, {
 			mirror: 0.8,
-			glint: 1,
+			glint: 0.9,
+			glintTo: 0.72,
+			belly: 0.3,
 			scales: [230, 62],
 			rough: 0.28,
 			metal: 0.28
 		}),
 		jaw: material(paint?.jaw ?? none, { mirror: 0.7, rough: 0.28, metal: 0.24 }),
-		mouth: material(flat('#3b2428'), { rough: 0.8, metal: 0, glow: 0.02 }),
+		mouth: material(flat('#8a5257'), { rough: 0.8, metal: 0, glow: 0.1 }),
 		eye: material(paint?.eye ?? none, { rough: 0.08, metal: 0, glow: 0.14 }),
 		tooth: material(flat('#d9d5c4'), { rough: 0.4, metal: 0, glow: 0.07 }),
 		first: sheetOf('first'),
@@ -376,7 +378,8 @@ export function jules(
 		moves.uPhase.value += dt * (2.2 + now.effort * 17);
 		moves.uAmp.value = clock === 0 ? 0 : 0.009 + now.effort * 0.05;
 		// He breathes: the mouth never quite shuts.
-		moves.uGape.value = 0.018 + (clock === 0 ? 0 : 0.036 * Math.sin(clock * 1.9) ** 4);
+		moves.uGape.value =
+			0.032 + (clock === 0 ? 0 : 0.036 * Math.sin(clock * 1.9) ** 4 + yawnAt(clock));
 		let turn = 0;
 		let round = 0;
 		if (watched && clock > 0) {
@@ -397,8 +400,9 @@ export function jules(
 		group.rotation.y = heading - turned;
 		for (const level of [near, far]) {
 			for (const flap of level.pectorals) {
-				const beat = clock === 0 ? 0 : Math.sin(clock * 3.1 + flap.userData.side) * 0.22;
-				flap.rotation.y = flap.userData.side * (beat * (1 - now.effort) - now.effort * 0.2);
+				// Outwards from the flank and back against it, never into it.
+				const beat = clock === 0 ? 0 : (1 + Math.sin(clock * 3.1 + flap.userData.side)) * 0.07;
+				flap.rotation.y = flap.userData.side * beat * (1 - now.effort);
 			}
 		}
 	}

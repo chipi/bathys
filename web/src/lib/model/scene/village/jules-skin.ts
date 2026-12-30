@@ -24,8 +24,8 @@ const soft = (d: number, edge: number) => 1 - smoothstep(d, -edge, edge);
 
 // From the belly (0) to the middle of the back (1): colour and how much it mirrors.
 const SHADES: [number, Rgb, number][] = [
-	[0, rgb('#e9ecea'), 0.3],
-	[0.16, rgb('#e2e7e6'), 0.5],
+	[0, rgb('#f6f6f2'), 0.25],
+	[0.16, rgb('#f2f4f2'), 0.35],
 	[0.36, rgb('#c6d6da'), 0.9],
 	[0.56, rgb('#9fbbc4'), 0.88],
 	[0.7, rgb('#56808e'), 0.55],
@@ -110,10 +110,14 @@ export function bodyColour(u: number, v: number, side = 0): Paint {
 		if (k >= 0 && k < BARS.count && y > line) {
 			const mid = BARS.from - k * gap + (noise(k * 3.7, 0.4, 0.9) - 0.5) * 0.017;
 			const high = clamp((y - line) / Math.max(0.01, top - line), 0, 1);
-			const wide = 0.0042 + high * 0.0045 + (noise(k * 1.9, 2.2, 0.2) - 0.5) * 0.0055;
+			const wide = 0.0042 + high * 0.0045 + (noise(k * 1.9, 2.2, 0.2) - 0.5) * 0.007;
 			const dark =
 				soft(Math.abs(slid - mid) - wide, 0.0046) *
-				smoothstep(y - line, 0.001, 0.008) *
+				smoothstep(y - line - noise(k * 2.3, 7.1, 0.5) * 0.016, 0.001, 0.01) *
+				// Weaker on the shoulder, and here and there broken.
+				(1 - 0.55 * smoothstep(x, 0.04, 0.2)) *
+				(1 - 0.45 * smoothstep(noise(x * 70, y * 95, k * 0.7), 0.64, 0.8)) *
+				0.8 *
 				(0.3 + noise(k * 5.1, 1.1, 2.3) * 0.62) *
 				(0.55 + 0.45 * high);
 			colour = mix(colour, rgb('#13272f'), dark);
@@ -165,7 +169,7 @@ export function bodyColour(u: number, v: number, side = 0): Paint {
 		// The skull's flat top stays dark down to the eye.
 		colour = mix(colour, rgb('#1d3a43'), smoothstep(y, top - 0.02, top - 0.004) * 0.8);
 		const fold = soft(toLine(x, y, PREGILL) - 0.0009, 0.0009);
-		colour = mix(colour, rgb('#5c7680'), fold * 0.4 * smoothstep(y, -0.04, 0.0));
+		colour = mix(colour, rgb('#5c7680'), fold * 0.22 * smoothstep(y, -0.04, 0.0));
 		// The bone over the mouth: a lighter blade with a dark upper seam.
 		const blade = soft(toLine(x, y, MAXILLA) - 0.0055, 0.0015);
 		colour = mix(colour, rgb('#cbd8da'), blade * 0.75);
@@ -208,7 +212,7 @@ export function bodyColour(u: number, v: number, side = 0): Paint {
 	const from = x - gill;
 	const slit = soft(Math.abs(from + 0.0025) - 0.0022, 0.0015) * smoothstep(top - y, 0.004, 0.016);
 	// The gill's line is dark high up and only a fold under the throat.
-	const deep = 0.3 + 0.6 * smoothstep(y, -0.045, -0.005);
+	const deep = 0.22 + 0.42 * smoothstep(y, -0.045, -0.005);
 	colour = mix(colour, rgb('#0d171b'), slit * deep);
 	const rim = soft(Math.abs(from - 0.0026) - 0.0018, 0.0012) * smoothstep(top - y, 0.01, 0.025);
 	colour = mix(colour, rgb('#cdd9da'), rim * 0.5);
@@ -252,7 +256,9 @@ export function finColour(fin: Fin): (u: number, v: number) => Paint {
 	return (u, v) => {
 		const at = u * (rays - 1);
 		const ray = soft(Math.abs(at - Math.round(at)) - 0.09 - (1 - v) * 0.06, 0.06);
-		const fray = noise(u * rays * 2.3, 0.3, rays) * 0.07 + noise(u * rays * 9, 4.2, 1.3) * 0.05;
+		const torn = fin === 'tail' ? 0.35 : 1;
+		const fray =
+			(noise(u * rays * 2.3, 0.3, rays) * 0.07 + noise(u * rays * 9, 4.2, 1.3) * 0.05) * torn;
 		// The web tears back between the rays; the rays stand a little further.
 		const reach = 1 - fray - (1 - ray) * (fin === 'first' ? 0.14 : 0.035);
 		const there = soft(v - reach, 0.012);
@@ -283,8 +289,8 @@ export function finColour(fin: Fin): (u: number, v: number) => Paint {
 			colour = mix(rgb('#36505a'), rgb('#14222a'), v);
 			cover = 0.62 + ray * 0.33;
 		} else {
-			colour = mix(rgb('#7f969e'), rgb('#c6d4d6'), v);
-			cover = 0.4 + ray * 0.34;
+			colour = mix(rgb('#566a72'), rgb('#8da0a6'), v);
+			cover = 0.66 + ray * 0.3;
 		}
 		colour = lit(colour, 1 + mottle * 0.18 - ray * 0.12);
 		return [...colour, cover * there];
@@ -298,9 +304,9 @@ export function eyeColour(u: number, v: number): Paint {
 	const round = u * Math.PI * 2;
 	const way = [-Math.cos(round) * Math.sin(off), -Math.sin(round) * Math.sin(off), Math.cos(off)];
 	const glint = Math.acos(clamp(way[0] * 0.3 + way[1] * 0.34 + way[2] * 0.89, -1, 1));
-	let colour = mix(rgb('#dcd8b4'), rgb('#b4ae7e'), noise(u * 60, v * 30, 2.6));
-	colour = mix(colour, rgb('#c9d3d0'), smoothstep(off, 0.76, 0.88));
-	colour = mix(rgb('#04070a'), colour, smoothstep(off, 0.55, 0.61));
+	let colour = mix(rgb('#b9c4c4'), rgb('#8d9999'), noise(u * 60, v * 30, 2.6));
+	colour = mix(colour, rgb('#cdd8da'), smoothstep(off, 0.82, 0.9));
+	colour = mix(rgb('#04070a'), colour, smoothstep(off, 0.62, 0.68));
 	colour = mix(colour, rgb('#2a3c44'), smoothstep(off, 0.93, 1.02));
 	colour = mix(colour, rgb('#ffffff'), 1 - smoothstep(glint, 0.1, 0.17));
 	return [...colour, glint < 0.15 ? 1 : 0.15];

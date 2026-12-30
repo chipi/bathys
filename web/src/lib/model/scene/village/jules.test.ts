@@ -39,7 +39,7 @@ describe('the measures', () => {
 		};
 		const [above, below] = [lightness(lineAt(0.03) + 0.02), lightness(lineAt(0.03) - 0.02)];
 		expect(below).toBeGreaterThan(0.45);
-		expect(below - above).toBeGreaterThan(0.15);
+		expect(below - above).toBeGreaterThan(0.08);
 	});
 
 	it('gives the tail pale tips and dark lobes', () => {
@@ -84,7 +84,7 @@ describe('Jules', () => {
 		expect(u.uTurn.value).toBe(0);
 		made.move(1);
 		expect(u.uAmp.value).toBeGreaterThan(0);
-		expect(u.uGape.value).toBeGreaterThan(0.018);
-		expect(u.uGape.value).toBeLessThan(0.06);
+		expect(u.uGape.value).toBeGreaterThan(0.032);
+		expect(u.uGape.value).toBeLessThan(0.07);
 	});
 });
