@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Onward from '#lib/components/pulse/Onward.svelte';
+	import type { Onward as Link } from '#lib/server/onward.ts';
 	import { onMount } from 'svelte';
 	import { keptPlace } from '#lib/components/pulse/keep.svelte.ts';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
@@ -13,7 +15,7 @@
 	import { reefs as words } from '#lib/strings/pulse-reefs.ts';
 
 	type Pictures = { relief: string | null; sea: string | null };
-	let { data }: { data?: { pictures: Pictures; pages: string[] } } = $props();
+	let { data }: { data?: { pictures: Pictures; pages: string[]; onward?: Link[] } } = $props();
 
 	let bundle = $state.raw<ReefData | null>(null);
 	let grid = $state.raw<Uint8Array | null>(null);
@@ -68,9 +70,10 @@
 				{/each}
 			</ul>
 			<p class="pr-observed">
-				{words.source.state(longDay(bundle.shown))}
-				{#if now > 0 && late(bundle.shown, now)}<b>{words.source.late(longDay(bundle.shown))}</b
-					>{/if}
+				{words.source.state(
+					longDay(bundle.shown),
+					now > 0 && late(bundle.shown, now) ? words.source.late(longDay(bundle.shown)) : ''
+				)}
 				{words.source.observed}
 				{words.read.hint}
 			</p>
@@ -78,6 +81,7 @@
 			<ReefStripes data={bundle} />
 			<ReefList data={bundle} {evidence} pages={data?.pages ?? []} bind:all bind:opened />
 		{/if}
+		<Onward links={data?.onward ?? []} />
 	</div>
 </main>
 

@@ -1,3 +1,4 @@
+import { averageOf, dataLate, stateLine } from './pulse-shared.ts';
 // The words of the Pulse page above its figures. Every number and name in them comes from the data.
 export const front = {
 	without: 'The ocean’s heat today',
@@ -74,12 +75,17 @@ export const front = {
 		`${strength} · ${days} days · peak ${peak}`,
 	million: (value: string) => `${value} million km²`,
 	strip: {
-		share: (day: string) => `of the ocean in a heatwave, ${day}`,
-		anom: 'above the 1971 to 2000 average',
+		share: (day: string, soFar: string) =>
+			`of the ocean in a heatwave, ${day}${soFar ? `; the year so far averages ${soFar}` : ''}`,
+		anom: 'above usual',
 		peru: 'off Peru'
 	},
-	stateLine: (temperatures: string, heatwaves: string, late: boolean) =>
-		`Temperatures to ${temperatures}, heatwaves to ${heatwaves}; the newest weeks are preliminary.${late ? ' The data is late.' : ''}`,
+	stateLine: (temperatures: string, heatwaves: string, late: boolean, day: string) =>
+		stateLine(
+			`Temperatures to ${temperatures}, heatwaves to ${heatwaves}`,
+			averageOf(1971, 2000),
+			late ? dataLate(day) : ''
+		),
 	years: {
 		title: 'Warmer, decade by decade',
 		line: (first: string) => `Every line is one year since ${first}`,
@@ -149,6 +155,7 @@ export const front = {
 		preliminary: 'preliminary',
 		slider: 'Day read from the chart',
 		none: 'There are no values for this choice.',
+		failed: 'The daily values are not here just now.',
 		to: (day: string) => `To ${day}.`,
 		table: 'First, last, lowest and highest day'
 	},

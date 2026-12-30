@@ -114,9 +114,9 @@ export const ice = {
 		around: (usual: string) => `million km² against the usual of ${usual} around Antarctica`,
 		larger: (country: string) => `: an area larger than ${country}`,
 		basis: (day: string, date: string, first: number, last: number) =>
-			`The ice of ${day} alone, beside the average of ${date} alone in ${first} to ${last}. The seas, on the map and below, are five-day averages. The newest days are preliminary.`,
-		record:
-			'On record means since 1979. Ice is counted where at least 15% of a 25 km square is frozen.',
+			`The ice of ${day} alone is set beside the average of ${date} alone in ${first} to ${last}. The seas, on the map and below, are five-day averages.`,
+		record: 'On record means since 1979.',
+		counted: 'Ice is counted where at least 15% of a 25 km square is frozen.',
 		beyond: (pole: string, value: string) =>
 			`The orange counts only what is missing: the ${pole} also has ${value} million km² of ice where there usually is none.`
 	},

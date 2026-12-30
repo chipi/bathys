@@ -1,6 +1,6 @@
 // The words of the Reefs view of Pulse. Every number, day, name and year in them comes from the
 // data. What the thresholds mean is NOAA Coral Reef Watch's, as its method page words it.
-import { dataLate } from './pulse-shared.ts';
+import { dataLate, stateLine } from './pulse-shared.ts';
 
 export const reefs = {
 	title: 'Reefs',
@@ -87,11 +87,11 @@ export const reefs = {
 	strip: {
 		of: (count: number, all: number) => `${count} of ${all}`,
 		now: (count: number, day: string) =>
-			`of our reefs ${count === 1 ? 'is' : 'are'} at eight heat weeks or more, where sensitive corals are likely to die, ${day}. A heat week is one week at 1 °C (1.8 °F) above the warmest usual month, added up over the last twelve weeks.`,
+			`of our reefs ${count === 1 ? 'is' : 'are'} at eight heat weeks or more, where sensitive corals are likely to die, ${day}`,
 		most: (count: number, year: number, since: number) =>
-			`${count === 1 ? 'was' : 'were'} there at some time in ${year}, more than in any other year since ${since}`,
+			`${count === 1 ? 'was' : 'were'} at eight heat weeks or more at some time in ${year}, more than in any other year since ${since}`,
 		tied: (count: number, year: number, since: number) =>
-			`${count === 1 ? 'was' : 'were'} there at some time in ${year}, as many as in any year since ${since}`,
+			`${count === 1 ? 'was' : 'were'} at eight heat weeks or more at some time in ${year}, as many as in any year since ${since}`,
 		never: (since: number) => `were there in any year since ${since}`,
 		share: (percent: number) => (percent < 1 ? 'under 1%' : `${percent}%`),
 		none: 'none',
@@ -151,7 +151,8 @@ export const reefs = {
 		thresholds: 'What four and eight heat weeks mean, in Coral Reef Watch’s words',
 		higher: 'What twelve and twenty mean',
 		events: 'The four global bleaching events, as Coral Reef Watch lists them',
-		state: (day: string) => `Heat to ${day}; the newest days are preliminary.`,
+		state: (day: string, late: string) =>
+			stateLine(`Heat to ${day}`, 'the warmest month as it was around 1985 to 1993', late),
 		late: dataLate
 	},
 	// What a finger, the pointer or the arrow keys read from the drawings.

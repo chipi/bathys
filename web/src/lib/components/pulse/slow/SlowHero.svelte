@@ -2,7 +2,6 @@
 the picture with the deep water's way, its captions and our places, and what chooses the cut, the
 colour and the depth. -->
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import ViewSwitch from '../ViewSwitch.svelte';
 	import { slow as words } from '#lib/strings/pulse-slow.ts';
 	import { month as monthName } from '../front/front.ts';
@@ -42,7 +41,6 @@ colour and the depth. -->
 	} from './slow.ts';
 	import {
 		cutSentence,
-		isLate,
 		depthSaid,
 		monthHeadline,
 		nearest,
@@ -98,10 +96,6 @@ colour and the depth. -->
 				(loaded.layer !== view.layer ||
 					JSON.stringify(loaded.cut.line) !== JSON.stringify(view.cut.line)))
 	);
-	let now = $state(0);
-	onMount(() => {
-		now = Date.now();
-	});
 	const width = $derived(Math.round(Math.min(1440, wide || 1440) * (draft ? 0.5 : 1)));
 	const height = $derived(Math.round((tall || 550) * (draft ? 0.5 : 1)));
 	// The newest month is always named with its year: in January it is the year before's.
@@ -601,6 +595,13 @@ colour and the depth. -->
 		</div>
 	</div>
 
+	<div class="legend">
+		<ul class="key">
+			{#each legend as item (item.label)}
+				<li><i style:background={item.colour}></i>{item.label}</li>
+			{/each}
+		</ul>
+	</div>
 	<div class="choices">
 		<div class="bar">
 			<span class="row-name" aria-hidden="true">{words.rows.cut}</span>
@@ -654,13 +655,7 @@ colour and the depth. -->
 			<p class="sentence" id="ps-about" aria-live="polite">
 				{sentence}
 				{shown.cut.moved ? words.about.moved[shown.cut.moved] : ''}
-				{month && now && isLate(month.year, month.month, now) ? words.late(monthLong) : ''}
 			</p>
-			<ul class="key">
-				{#each legend as item (item.label)}
-					<li><i style:background={item.colour}></i>{item.label}</li>
-				{/each}
-			</ul>
 		</div>
 	</div>
 	{#if captions.length || marks.ticks.length}
@@ -871,6 +866,11 @@ colour and the depth. -->
 		color: #fff;
 		pointer-events: auto;
 	}
+	.legend {
+		padding: 10px var(--pf-edge) 4px;
+		background: #071d35;
+		color: #cfe3ee;
+	}
 	.choices {
 		display: flex;
 		flex-direction: column;
@@ -984,8 +984,7 @@ colour and the depth. -->
 		}
 		.row-name,
 		.choices nav,
-		.choices p,
-		.key {
+		.choices p {
 			margin-inline: var(--pf-edge);
 		}
 		.row-name {
@@ -1006,9 +1005,6 @@ colour and the depth. -->
 		}
 		.sentence {
 			order: 4;
-		}
-		.key {
-			order: 5;
 		}
 		.bar:first-child p {
 			order: 6;

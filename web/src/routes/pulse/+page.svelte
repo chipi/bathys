@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Onward from '#lib/components/pulse/Onward.svelte';
+	import type { Onward as Link } from '#lib/server/onward.ts';
 	import { onMount } from 'svelte';
 	import { keptPlace } from '#lib/components/pulse/keep.svelte.ts';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
@@ -44,6 +46,7 @@
 	}: {
 		data?: {
 			baselines: string | null;
+			onward?: Link[];
 			relief?: string | null;
 			still?: { src: string; alt: string } | null;
 		};
@@ -112,6 +115,11 @@
 		}))
 	);
 	const peru = $derived(bundle ? (bundle.seas.peru as number[]).at(-1)! : 0);
+	// The share of the shown day's year so far, where the bundle holds that year.
+	const soFar = $derived.by(() => {
+		const last = bundle?.yearly.at(-1);
+		return last && String(last[0]) === bundle!.shown.slice(0, 4) ? `${Math.round(last[1])}%` : '';
+	});
 </script>
 
 <PageHead title={`${shell.nav.pulse} · Bathys`} description={words.line} />
@@ -131,7 +139,7 @@
 			<ul class="pf-three">
 				<li>
 					<b>{bundle.share.all.toFixed(1)}%</b>
-					<span>{front.strip.share(shortDay(bundle.shown))}</span>
+					<span>{front.strip.share(shortDay(bundle.shown), soFar)}</span>
 				</li>
 				<li><b>{signed(bundle.today.anom, 2)} °C</b><span>{front.strip.anom}</span></li>
 				<li><b>{signed(peru)} °C</b><span>{front.strip.peru}</span></li>
@@ -140,7 +148,8 @@
 				{front.stateLine(
 					dayBeside(bundle.last, bundle.shown),
 					longDay(bundle.shown),
-					now > 0 && late(bundle.last, now)
+					now > 0 && late(bundle.last, now),
+					longDay(bundle.last)
 				)}
 				{front.read.hint}
 			</p>
@@ -212,6 +221,7 @@
 			</section>
 		</Foot>
 	</div>
+	<Onward links={data?.onward ?? []} />
 </main>
 
 <style>

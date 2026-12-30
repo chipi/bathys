@@ -94,6 +94,13 @@ the ring, with the new one marked beside it.
 | Error | The relief, and "The day's data could not be loaded." under it. |
 | Late | The last published day under its own date, with "The data is late" once it is more than three days old. |
 
+## Reading the drawings
+
+A finger, the pointer or the arrow keys set one upright line on a drawing and say what stands there, aloud too; at
+rest nothing is added. A finger moving up or down scrolls the page, and lifting it puts the reading away. Escape does
+the same. Read so: the season at a day, the smallest day of each summer, every year at a day, and the six seas
+together at one day.
+
 ## Accessibility
 
 - The map and each drawing have a text alternative; the stripes and the seas have tables for a screen reader.

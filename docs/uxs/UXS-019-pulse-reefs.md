@@ -94,6 +94,13 @@ Pulse, reefs, 900px and up
 | Empty | With no reef at four heat weeks the headline says so and the map names none. |
 | Error | The relief stands, and "The day's data could not be loaded." under it. |
 
+## Reading the drawings
+
+A finger, the pointer or the arrow keys set one upright line on a drawing and say what stands there, aloud too; at
+rest nothing is added. A finger moving up or down scrolls the page, and lifting it puts the reading away. Escape does
+the same. Read so: the count of reefs by year, one year down every thread with the strongest reefs named, the
+year's stripes, and a reef opened from the list to its own years.
+
 ## Accessibility
 
 - The map and each drawing have a text alternative; the threads and the stripes have tables for a screen reader.

@@ -140,6 +140,8 @@ for that day. -->
 	{/if}
 	<p class="source">
 		{words.where.foot(...data.baseline)}
+		{words.strip.basis(longDay(data.shown), shortDay(data.shown), ...data.baseline)}
+		{words.strip.counted}
 		{#if now > 0 && late(data.shown, now)}{words.where.late(longDay(data.shown))}{/if}
 	</p>
 	{#if evidence}

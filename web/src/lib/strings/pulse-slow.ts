@@ -298,6 +298,8 @@ export const slow = {
 	},
 	breathe: {
 		title: 'Where the sea can hardly breathe',
+		drawing: 'The map is being drawn.',
+		failed: 'The map could not be loaded.',
 		text: (share: string) =>
 			`Oxygen at 400 m (1,300 ft). In the dark water, ${share} of the sea at this depth, there is too little for most fish: under 60 micromoles of oxygen a kilogram. Tuna and many sharks are kept above it; some squid can live in it. As the sea warms, it takes up less oxygen and stirs less down.`,
 		alt: 'A world map of the oxygen at 400 m: little in the eastern tropical Pacific, the north Pacific and the north of the Indian Ocean.'

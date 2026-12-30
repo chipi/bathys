@@ -207,7 +207,11 @@ heatwave, over thirty days, a year or since 2020. -->
 		</div>
 	</div>
 
-	<div class="room" style:min-height="{height}px" bind:clientWidth={width}>
+	<div
+		class="room"
+		style:min-height={points.length || !(failed || answered?.key === key) ? `${height}px` : null}
+		bind:clientWidth={width}
+	>
 		{#if points.length && read}
 			<svg
 				{width}
@@ -257,9 +261,9 @@ heatwave, over thirty days, a year or since 2020. -->
 			<p class="read" aria-live="polite"><b>{value(read)}</b> <span>{shortDay(read.day)}</span></p>
 		{:else if initial || answered?.key === key}
 			<!-- Answered, with nothing in it: that is said, not waited for. -->
-			<p class="stamp">{words.none}</p>
+			<p class="ground">{words.none}</p>
 		{:else if failed}
-			<p class="stamp">{live.failed}</p>
+			<p class="ground">{words.failed}</p>
 			<button type="button" class="retry" onclick={() => attempt++}>{live.retry}</button>
 		{:else}
 			<p class="stamp" aria-busy="true">{live.loading}</p>
@@ -302,6 +306,13 @@ heatwave, over thirty days, a year or since 2020. -->
 </section>
 
 <style>
+	.ground {
+		margin: 0 0 8px;
+		padding: 28px 20px;
+		border: 1px solid rgb(170 215 235 / 0.16);
+		border-radius: 14px;
+		background: rgb(170 215 235 / 0.05);
+	}
 	h2 {
 		margin: 0 0 8px;
 		font-size: 2rem;

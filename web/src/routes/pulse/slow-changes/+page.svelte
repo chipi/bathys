@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Onward from '#lib/components/pulse/Onward.svelte';
+	import type { Onward as Link } from '#lib/server/onward.ts';
 	import { onMount } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
 	import { afterNavigate, goto } from '$app/navigation';
@@ -33,10 +35,12 @@
 	import { month as monthName } from '#lib/components/pulse/front/front.ts';
 	import { productBundle, productLayer, type EvidenceRecord } from '#lib/api.ts';
 	import { shell } from '#lib/strings/index.ts';
+	import { isLate } from '#lib/components/pulse/slow/words.ts';
+	import { stateLine } from '#lib/strings/pulse-shared.ts';
 	import { slow as words } from '#lib/strings/pulse-slow.ts';
 
 	type Articles = Partial<Record<'heat' | 'sea' | 'acid' | 'oxygen', string>>;
-	let { data }: { data?: { places: Placed[]; articles: Articles } } = $props();
+	let { data }: { data?: { places: Placed[]; articles: Articles; onward?: Link[] } } = $props();
 
 	const WORLD: Point[] = [
 		[66, -29],
@@ -55,6 +59,7 @@
 	let loaded = $state.raw<Loaded | null>(null);
 	let inset = $state.raw<Arrays | null>(null);
 	let relief = $state.raw<Arrays | null>(null);
+	let reliefFailed = $state(false);
 	let failed = $state(false);
 	// Each record's citation, as its evidence gives it.
 	let cited = $state.raw<Record<string, { text: string; href: string }>>({});
@@ -135,6 +140,7 @@
 	}
 
 	onMount(() => {
+		now = Date.now();
 		const signal = leave!.signal;
 		load = async () => {
 			const [cut, newest] = await Promise.all([
@@ -218,6 +224,18 @@
 		return out;
 	});
 
+	let now = $state(0);
+	const reaches = $derived.by(() => {
+		if (!month) return '';
+		const { year, month: number, usual } = month.data;
+		const name = `${monthName(number - 1, 'long')} ${year}`;
+		return stateLine(
+			`To ${name}`,
+			`the average of that month from ${usual[0]} to ${usual[1]}`,
+			now && isLate(year, number, now) ? words.late(name) : ''
+		);
+	});
+
 	const said = (day: string) =>
 		`${monthName(Number(day.slice(5, 7)) - 1, 'long')} ${day.slice(0, 4)}`;
 	const sources = $derived.by(() => {
@@ -264,6 +282,7 @@
 				<li><b>{figure.value}</b><span>{figure.label}</span></li>
 			{/each}
 		</ul>
+		{#if reaches}<p class="ps-state">{reaches}</p>{/if}
 		<SlowCurrents
 			{heat}
 			sea={level}
@@ -278,10 +297,11 @@
 			<SlowBreathe
 				data={slices.data}
 				{relief}
+				failed={reliefFailed}
 				onnear={() =>
 					layer('relief').then(
 						(a) => (relief = a),
-						() => {}
+						() => (reliefFailed = true)
 					)}
 			/>
 		{/if}
@@ -296,6 +316,7 @@
 				</ul>
 			</div>
 		{/if}
+		<Onward links={data?.onward ?? []} />
 	</div>
 </main>
 
@@ -339,6 +360,13 @@
 	.ps-three span {
 		color: #cfe3ee;
 		font-size: 0.86rem;
+	}
+	.ps-state {
+		margin: 10px 0;
+		padding-inline: var(--pf-edge);
+		color: #cfe3ee;
+		font-family: var(--text-font);
+		font-size: 0.8rem;
 	}
 	.ps-sources {
 		max-width: 110ch;
