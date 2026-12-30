@@ -82,6 +82,8 @@ picture shows the moment, the page says what it is worked out from, and no title
   pixel to place serves.
 - Where two pictures disagree, ask what else decides: the reach of a crane settles where a load can stand.
 - What no picture shows is left plain or left out, and the card says so. What is not seen is not added.
+- A part is "seen" only where a named picture of her state shows the thing. The card's sources name that picture. A
+  thing we add, and a mark of wear we draw, is "not documented", with what is invented named.
 
 ## The fields of a ship's model
 
