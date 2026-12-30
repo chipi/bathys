@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { listAddress } from '#lib/address.ts';
 import { manifests } from '#lib/server/manifests.ts';
 import { searchIndex } from '#lib/server/search-index.ts';
-import type { Lists } from '#lib/server/lists.ts';
+import { listView, type Lists } from '#lib/server/lists.ts';
 import { data as site, lists as words, science } from '#lib/strings/index.ts';
 import { read } from '../../../tests/body';
 import Landing from '#lib/components/science/Landing.svelte';
@@ -38,26 +38,33 @@ describe.each(PAGES)('the %s list', (name, other, page, load) => {
 
 	it('links every entry to the page it names, in the order of the file', () => {
 		const out = hrefs(html).filter((href) => href.startsWith('https://'));
+		const named = entries.flatMap((entry) => [entry.url, ...(entry.also ? [entry.also.url] : [])]);
 
-		expect(out).toEqual(entries.map((entry) => entry.url.replace(/&/g, '&amp;')));
+		expect(out).toEqual(named.map((url) => url.replace(/&/g, '&amp;')));
 	});
 
 	it('leads to the other list and to the Library', () => {
 		expect(hrefs(html)).toEqual(expect.arrayContaining([listAddress(other), '/library']));
 	});
 
-	it('gives every entry a small cover or the calm placeholder', () => {
-		const list = html.slice(html.indexOf('<ul'));
-		const covers = list.match(/<img[^>]*alt=""|data-cover="none"/g) ?? [];
+	it('stands every work on a shelf, with a cover or a plain binding, and its text under an address', () => {
+		for (const entry of entries) {
+			expect(html).toContain(`href="#${entry.id}"`);
+			expect(html).toContain(`id="${entry.id}-text"`);
+		}
+		const stands = html.match(/<img[^>]*alt=""|data-binding="\d"/g) ?? [];
 
-		expect(covers).toHaveLength(entries.length);
-		expect(list).not.toMatch(/<img[^>]*src="https?:/);
+		expect(stands).toHaveLength(entries.length);
+		expect(html).not.toMatch(/<img[^>]*src="https?:/);
 	});
 
-	it('says of every entry who it is for', () => {
-		const readers = html.match(/For all|Some background|For study|Ages \d+ to \d+/g) ?? [];
-
-		expect(readers.length).toBeGreaterThanOrEqual(entries.length);
+	it('gives no two bindings side by side the same colour', () => {
+		for (const section of listView(name).sections) {
+			section.entries.forEach((entry, k) => {
+				const next = section.entries[k + 1];
+				if (entry.cloth !== null && next) expect(next.cloth).not.toBe(entry.cloth);
+			});
+		}
 	});
 
 	it('says whether the list has been reviewed', () => {

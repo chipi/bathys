@@ -59,9 +59,9 @@ export const data = {
 		noDerivatives: 'no derivatives',
 		illustration: 'Bathys illustration',
 		illustrationLicence: 'CC BY 4.0',
-		covers: 'Covers and posters',
+		covers: 'Covers, posters, stills and marks',
 		coversNote:
-			'Small pictures of other people’s books, films, podcasts and channels, shown only so that a reader can recognise the work. They are not ours and not under a free licence; all rights stay with their holders. A rights holder who wants one gone can reach the maker of Bathys from the Colophon.',
+			'Covers, posters, stills and marks of other people’s books, films, podcasts and channels, shown small and only so that a reader can recognise the work. They are not ours and not under a free licence; all rights stay with their holders. A rights holder who wants one gone can reach the maker of Bathys from the Colophon.',
 		illustrationLicenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
 		checkedAgainst: 'checked against',
 		drawingFor: (title: string) => `Drawing for ${title}`,

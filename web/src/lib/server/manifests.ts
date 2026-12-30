@@ -243,8 +243,7 @@ const listPage = (id: ListId): Page => page(listWords[id].name, listAddress(id))
 
 function listUses(u: Uses) {
 	for (const id of LIST_IDS) {
-		for (const { figure, entries } of listSections(id)) {
-			u.use(figure?.picture, listPage(id), 'graphics');
+		for (const { entries } of listSections(id)) {
 			for (const { cover } of entries) u.use(cover, listPage(id));
 		}
 	}

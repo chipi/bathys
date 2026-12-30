@@ -1,5 +1,8 @@
 {
-  "reviewed": { "on": "2026-01-02", "file": "test-review.md" },
+  "reviewed": {
+    "on": "2026-01-02",
+    "file": "test-review.md"
+  },
   "reading": [
     {
       "id": "first-books",
@@ -41,7 +44,12 @@
           "about": "An invented travel book that was first written in another language.",
           "url": "https://example.org/lists/translated",
           "link": "Library catalogue",
-          "goes": [{ "kind": "place", "id": "test-reef" }],
+          "goes": [
+            {
+              "kind": "place",
+              "id": "test-reef"
+            }
+          ],
           "sources": [
             {
               "id": "s1",
@@ -50,7 +58,11 @@
               "kind": "book",
               "checked": "2026-01-02"
             }
-          ]
+          ],
+          "also": {
+            "url": "https://example.org/lists/translated-free",
+            "link": "Read the made-up edition free"
+          }
         }
       ]
     },
@@ -58,10 +70,6 @@
       "id": "study",
       "title": "For study, made up",
       "line": "An invented shelf with a drawing.",
-      "figure": {
-        "picture": "story-test-open",
-        "alt": "A placeholder drawing of the sample."
-      },
       "entries": [
         {
           "id": "test-magazine",
@@ -74,7 +82,11 @@
           "url": "https://example.org/lists/magazine",
           "link": "Magazine",
           "goes": [
-            { "kind": "place", "id": "test-reef", "text": "The made-up reef" }
+            {
+              "kind": "place",
+              "id": "test-reef",
+              "text": "The made-up reef"
+            }
           ],
           "sources": [
             {
@@ -98,7 +110,7 @@
           "id": "test-film",
           "title": "A Film That Was Not Made",
           "by": "An invented director",
-          "level": "some",
+          "level": "small",
           "language": "French",
           "about": "An invented film with no year recorded.",
           "url": "https://example.org/lists/film",
@@ -110,7 +122,46 @@
               "url": "https://example.org/lists/film",
               "kind": "operator"
             }
-          ]
+          ],
+          "form": "poster"
+        },
+        {
+          "id": "test-still-film",
+          "title": "A Still That Never Moved",
+          "by": "An invented director",
+          "language": "French",
+          "about": "An invented film with no year recorded.",
+          "url": "https://example.org/lists/test-still-film",
+          "link": "Studio",
+          "sources": [
+            {
+              "id": "s1",
+              "label": "A made-up studio",
+              "url": "https://example.org/lists/film",
+              "kind": "operator"
+            }
+          ],
+          "form": "still",
+          "level": "grown"
+        },
+        {
+          "id": "test-talk",
+          "title": "Talks Nobody Gave",
+          "by": "An invented director",
+          "language": "French",
+          "about": "An invented film with no year recorded.",
+          "url": "https://example.org/lists/test-talk",
+          "link": "Studio",
+          "sources": [
+            {
+              "id": "s1",
+              "label": "A made-up studio",
+              "url": "https://example.org/lists/film",
+              "kind": "operator"
+            }
+          ],
+          "form": "square",
+          "level": "some"
         }
       ]
     }

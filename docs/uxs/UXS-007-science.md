@@ -196,24 +196,29 @@ The page is reached by the link "Every science article": at the foot of the tree
 
 ### The reading list and the watch list
 
-Two pages, `/science/reading-list` and `/science/watch-list`, in one shape, with no tree. At most 1120px wide, with one
-left edge for the crumb, the title, the text, the drawings and the sections. A crumb, the title, one line, a sentence
-that says none of the works is ours and none is reviewed by us, and links to the other list and the Library. Then the
-section names as links on one wrapping line between two hairlines.
+Two pages, `/science/reading-list` and `/science/watch-list`, in one shape, with no tree and no drawings. At most
+1200px wide, one left edge for the crumb, the title, the shelves and the foot. A crumb, the title and two lines of
+introduction.
 
-A section may open with a drawing of ours that fits it, shown whole at the page's width, never cropped, with its
-credit stamp. Below a hairline, the section's name (display family, weight 300) and its line stand beside the entries
-from 960px, held in view while they scroll, and above them on a narrower screen. An entry is not a card: the title,
-in the display family at 1.55rem and the loudest thing in the entry; the maker; two or three sentences; one mono line
-with the year, the language where it is not English and who it is for; one link named for what it offers ("Read it
-free", "Listen", "Watch on Netflix", "Live when a ship dives", otherwise "About the book" or "About the film"), with
-what a visitor needs where the page says so; and "Goes with", our own pages. No italics, no pills. The order of
-sections and entries runs from where a reader starts to where a reader goes furthest.
+**The shelf.** Each section is a shelf: its name and line, then the works standing on a thin line with much air, 200px
+high (160px below 1024px), each with its title before the colon and its first maker under it. Two sections of one or two
+works that follow each other share a line where there is room. A book keeps its own proportions; on the watch list a
+poster stands 2 by 3, a still 16 by 9 and named "Still", a podcast or channel picture square. Where there is no cover, a
+plain cloth binding in one of six calm colours carries the title and the maker in our type; two bindings side by side
+never share a colour.
 
-To the left of each entry stands a small picture of the work, 72px wide on a phone and 96px from 600px: a book cover,
-a poster or a channel's or podcast's own picture, whole and never cropped, only to recognise it. Where none can be had
-properly, an outlined rectangle with a drawn wave stands there. The head of the page says that the covers only
-identify the works and leads to Credits, where they stand apart under no free licence.
+**The chosen work.** Choosing a work raises it 10px and opens its text: the title, the maker and year and, where there
+is something to say, who it is for; two or three sentences; the link named for what it offers, a free edition as a
+second link, what a visitor needs; and "Goes with". Where 400px are free beside the shelf it stands there, in the
+shelf's height, and nothing below moves; otherwise under the shelf. Nothing is open at first. One stands open on the
+page, under its own address (`#shark-drunk`); Escape or a second press closes it and focus stays. Without script every
+text stands under its shelf.
+
+Below 1024px a shelf scrolls sideways within itself, the next work cut as the hint, snapping, and the arrow keys walk
+it. With reduced motion nothing rises.
+
+**The foot.** Where the facts come from, with the Library; that the small pictures only identify each work, with the
+way to Credits; the other list; and the review stamp.
 
 The pages are reached from "Also here" on the Science landing, from the Library and from search.
 
@@ -368,7 +373,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
-- v0.29 · 2026-12-30 · The reading list and the watch list.
+- v0.29 · 2026-12-30 · The reading list and the watch list, as shelves.
 - v0.28 · 2026-12-29 · A third figure: a chart or a map of ours, linked at full size; at most two generated
   explainers.
 - v0.27 · 2026-12-29 · §Figures: the card of an interactive figure; the landing lists the figures (ADR-027).

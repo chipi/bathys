@@ -1244,9 +1244,6 @@ class Check:
             self.repeated(where, f"{name} section id", [s["id"] for s in document[name]])
             entries = [entry for section in document[name] for entry in section["entries"]]
             self.repeated(where, f"{name} entry id", [entry["id"] for entry in entries])
-            for section in document[name]:
-                if "figure" in section:
-                    self.picture(where, section["figure"]["picture"], drawings=True)
             for entry in entries:
                 self.repeated(where, "source id", [s["id"] for s in entry["sources"]])
                 if "cover" in entry:

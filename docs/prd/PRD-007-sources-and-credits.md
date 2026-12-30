@@ -48,7 +48,7 @@ picture whose licence forbids derivatives is shown like any other; trimming it t
 The photographer's own photographs carry no open licence: all rights are reserved by the photographer, and Bathys
 shows them with the photographer's permission, which is for Bathys only. They stand apart from what is openly
 licensed, and every credit line says so.
-The small covers and posters of the reading list and the watch list stand apart too: other people's work, shown only
+The small covers, posters, stills and marks on the reading list and the watch list stand apart too: other work, shown only
 so that a reader can recognise it, under no free licence, with all rights left to their holders, who can reach the
 maker from the Colophon.
 
