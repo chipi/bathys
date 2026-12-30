@@ -29,6 +29,7 @@ const reef: Reef = {
 		whip: 20
 	},
 	grottoes: [[9, -11, 6]],
+	close: [[-7, -24, 0]],
 	trigger: [4, -11, -4]
 };
 

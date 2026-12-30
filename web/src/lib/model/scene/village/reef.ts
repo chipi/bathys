@@ -280,7 +280,13 @@ function branch(a: THREE.Vector3, b: THREE.Vector3, thick: number, end = 0.6, si
 	return g.translate(a.x, a.y, a.z);
 }
 
-function shapes(): Record<CoralKind, THREE.BufferGeometry> {
+// How finely a coral is made: coarse for those no reader comes near, fine for those a stop looks at
+// from close by.
+type Make = 'far' | 'middle' | 'close';
+
+function shapes(make: Make): Record<CoralKind, THREE.BufferGeometry> {
+	const far = make === 'far';
+	const close = make === 'close';
 	const random = seeded(77);
 	const off = (spread: number) => (random() - 0.5) * spread;
 	const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -290,7 +296,7 @@ function shapes(): Record<CoralKind, THREE.BufferGeometry> {
 	const table = [
 		shaded(branch(v(0, -0.05, 0), v(0.03, 0.29, 0), 0.1, 0.8, 7), 0.55),
 		shaded(plate.translate(0, 0.3, 0), 0.8),
-		...Array.from({ length: 30 }, () => {
+		...Array.from({ length: far ? 6 : 30 }, () => {
 			const a = random() * Math.PI * 2;
 			const r = Math.sqrt(random()) * 0.56;
 			const from = v(Math.cos(a) * r, 0.31, Math.sin(a) * r);
@@ -300,8 +306,9 @@ function shapes(): Record<CoralKind, THREE.BufferGeometry> {
 	];
 	// A stand of antlers: branches that fork, pale at the tips.
 	const branching: THREE.BufferGeometry[] = [];
-	for (let i = 0; i < 9; i++) {
-		const a = (i / 9) * Math.PI * 2 + random();
+	const stems = far ? 5 : 9;
+	for (let i = 0; i < stems; i++) {
+		const a = (i / stems) * Math.PI * 2 + random();
 		const reach = 0.08 + random() * 0.16;
 		const mid = v(Math.cos(a) * reach, 0.16 + random() * 0.1, Math.sin(a) * reach);
 		branching.push(shaded(branch(v(0, -0.03, 0), mid, 0.055, 0.7, 4), 0.7));
@@ -312,19 +319,30 @@ function shapes(): Record<CoralKind, THREE.BufferGeometry> {
 	}
 	// A soft coral: a thick trunk, a few arms and many small clusters.
 	const soft = [shaded(branch(v(0, -0.04, 0), v(0, 0.2, 0), 0.11, 0.6, 7), 1.35)];
-	for (let i = 0; i < 6; i++) {
-		const a = (i / 6) * Math.PI * 2 + random();
-		const out = 0.1 + random() * 0.14;
-		const tip = v(Math.cos(a) * out, 0.24 + random() * 0.24, Math.sin(a) * out);
+	const arms = far ? 4 : 6;
+	for (let i = 0; i < arms; i++) {
+		const a = (i / arms) * Math.PI * 2 + random();
+		const out = 0.06 + random() * 0.09;
+		const tip = v(Math.cos(a) * out, 0.17 + random() * 0.17, Math.sin(a) * out);
 		soft.push(shaded(branch(v(0, 0.13 + random() * 0.07, 0), tip, 0.05, 0.7, 4), 1.2));
-		for (let k = 0; k < 4; k++) {
-			const bud = new THREE.OctahedronGeometry(0.055 + random() * 0.05, 0);
-			bud.translate(tip.x + off(0.06), tip.y + off(0.05), tip.z + off(0.06));
+		for (let k = 0; k < (far ? 2 : close ? 9 : 4); k++) {
+			const bud = close
+				? new THREE.IcosahedronGeometry(0.038 + random() * 0.026, 0)
+				: new THREE.OctahedronGeometry(0.065 + random() * 0.05, 0);
+			bud.translate(tip.x + off(0.06), tip.y + off(0.07), tip.z + off(0.06));
 			soft.push(shaded(bud, 0.85 + random() * 0.3));
 		}
 	}
 	// A brain coral: a smooth dome, its winding grooves darker.
-	const sphere = new THREE.SphereGeometry(0.34, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.58);
+	const sphere = new THREE.SphereGeometry(
+		0.34,
+		far ? 9 : 14,
+		far ? 5 : 8,
+		0,
+		Math.PI * 2,
+		0,
+		Math.PI * 0.58
+	);
 	const dome = lumpy(sphere, 0.22, 6).toNonIndexed();
 	dome.deleteAttribute('uv');
 	const P = dome.attributes.position;
@@ -344,7 +362,7 @@ function shapes(): Record<CoralKind, THREE.BufferGeometry> {
 			twig(to, angle + s * (0.45 + random() * 0.2), length * 0.74, depth - 1);
 		}
 	};
-	twig(v(0, -0.02, 0), 0, 0.23, 3);
+	twig(v(0, -0.02, 0), 0, 0.23, far ? 2 : 3);
 	// Fire coral: upright blades with rounded, pale crests.
 	const fire = Array.from({ length: 6 }, (_, i) => {
 		const blade = lumpy(new THREE.SphereGeometry(0.16, 8, 7), 0.5, 11).scale(1, 1.25, 0.16);
@@ -366,11 +384,19 @@ function shapes(): Record<CoralKind, THREE.BufferGeometry> {
 			limb(to, next, length * 0.72, depth - 1);
 		}
 	};
-	limb(v(0, -0.02, 0), v(0, 1, 0), 0.34, 3);
+	limb(v(0, -0.02, 0), v(0, 1, 0), 0.34, far ? 2 : 3);
 	// The fine growth that covers bare rock: a low crust, a cluster of small tube sponges, sea whips.
-	const skin = new THREE.SphereGeometry(0.24, 7, 2, 0, Math.PI * 2, 0, Math.PI / 2);
+	const skin = new THREE.SphereGeometry(
+		0.24,
+		close ? 16 : 7,
+		close ? 5 : 2,
+		0,
+		Math.PI * 2,
+		0,
+		Math.PI / 2
+	);
 	const crust = shaded(lumpy(skin, 0.7, 9).scale(1, 0.22, 1), 1);
-	const sponge = Array.from({ length: 5 }, () => {
+	const sponge = Array.from({ length: far ? 3 : 5 }, () => {
 		const foot = v(off(0.14), -0.02, off(0.14));
 		const tip = foot.clone().add(v(off(0.08), 0.1 + random() * 0.16, off(0.08)));
 		return shaded(branch(foot, tip, 0.028, 1.25, 6), 0.9 + random() * 0.3);
@@ -414,7 +440,7 @@ const COLOURS: Record<CoralKind, string[]> = {
 	fan: ['#c95a4c', '#b25c87', '#d4824c'],
 	fire: ['#cfa255', '#b99043', '#dcb366'],
 	black: ['#3d443a', '#525640'],
-	crust: ['#8a5f68', '#7d6a4c', '#6f7a58', '#8a7f6a', '#7a5a78', '#9a6c4a'],
+	crust: ['#7d626a', '#736650', '#667058', '#7d7566', '#6c5a70', '#7f6450'],
 	sponge: ['#a8704e', '#8d6a86', '#b09a5c', '#9a5a50'],
 	whip: ['#b0643f', '#c0a25c', '#8f5a70']
 };
@@ -584,6 +610,26 @@ export function seats(reef: Reef, surface: Ground, small: boolean): Seat[] {
 		choose(kind, HOME[kind], Math.round(reef.corals[kind] * (small ? 0.6 : 1)));
 	}
 	choose('rock', STONE, small ? 90 : 160);
+	// Where a stop looks at the wall from close by, its small growth stands thicker, and thickest
+	// under the overhangs.
+	for (const spot of reef.close) {
+		const at = new THREE.Vector3(...spot);
+		const by = triangles.filter((t) => Math.hypot(t.x - at.x, t.y - at.y, t.z - at.z) < 7.5);
+		for (const [kind, count] of [
+			['crust', 260],
+			['sponge', 90],
+			['soft', 60],
+			['whip', 30]
+		] as const) {
+			const fits = by.filter((t) => t.up <= (kind === 'soft' ? 0.1 : 0.7));
+			for (let k = 0; fits.length && k < (small ? count * 0.5 : count); k++) {
+				const under = fits.filter((t) => t.up < -0.1);
+				const from = under.length && random() < 0.5 ? under : fits;
+				const [least] = HOME[kind].size;
+				set(kind, from[Math.floor(random() * from.length)].i, least * (0.6 + random() * 0.8));
+			}
+		}
+	}
 	// Rocks heaped where the parrotfish sleep, each on the ground's nearest point.
 	for (const [x, , z] of reef.grottoes) {
 		for (let k = 0; k < 7; k++) {
@@ -655,7 +701,14 @@ export function corals(
 ) {
 	const random = seeded(reef.seed + 1);
 	const group = new THREE.Group();
-	const geometries = shapes();
+	const made = { far: shapes('far'), middle: shapes('middle'), close: shapes('close') };
+	// Far along the reef or far down it, a coral is a few points of colour.
+	const tier = ({ at }: Seat): Make =>
+		reef.close.some((spot) => at.distanceTo(new THREE.Vector3(...spot)) < 8)
+			? 'close'
+			: Math.abs(at.z) > 17 || at.y < -34
+				? 'far'
+				: 'middle';
 	const material = new THREE.MeshStandardMaterial({
 		roughness: 0.92,
 		metalness: 0,
@@ -670,11 +723,15 @@ export function corals(
 	const UP = new THREE.Vector3(0, 1, 0);
 	const all = seats(reef, surface, small);
 	if (under) shade(under, all);
-	for (const kind of [...(Object.keys(reef.corals) as CoralKind[]), 'rock' as const]) {
-		const found = all.filter((seat) => seat.kind === kind);
+	const distantRock = lumpy(new THREE.SphereGeometry(1, 7, 5), 0.75, 1.9);
+	const sets = [...(Object.keys(reef.corals) as CoralKind[]), 'rock' as const].flatMap((kind) =>
+		(['far', 'middle', 'close'] as const).map((how) => ({ kind, how }))
+	);
+	for (const { kind, how } of sets) {
+		const found = all.filter((seat) => seat.kind === kind && tier(seat) === how);
 		if (!found.length) continue;
 		const mesh = new THREE.InstancedMesh(
-			kind === 'rock' ? rock : geometries[kind],
+			kind === 'rock' ? (how === 'far' ? distantRock : rock) : made[how][kind],
 			kind === 'rock' ? stone : material,
 			found.length
 		);

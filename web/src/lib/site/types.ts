@@ -26,6 +26,8 @@ export interface Reef {
 	clear: [number, number, number, number][];
 	corals: Record<CoralKind, number>;
 	grottoes: Point[];
+	// Where a stop looks at the reef from close by: its coral there is finer and thicker.
+	close: Point[];
 	trigger: Point;
 }
 

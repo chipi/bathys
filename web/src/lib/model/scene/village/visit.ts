@@ -1,5 +1,5 @@
-// A site walked round: its buildings, its reef and the sea about them, and the diving saucer from its own
-// model. It is reached by a dynamic import from the viewer, so no craft's page carries it.
+// A site walked round: its buildings, its reef and the sea about them, and a craft that stands in it drawn
+// from the craft's own model. It is reached by a dynamic import from the viewer, so no craft's page carries it.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';

@@ -356,9 +356,12 @@ function siteUses(u: Uses) {
 		for (const id of [found.still, found.then_now?.then, found.then_now?.now]) {
 			if (id) u.use(id, on);
 		}
-		const at = u.key(found.still);
-		const shown = at && u.found.get(at);
-		if (shown) shown.still = true;
+		// Both are renders of ours, credited apart from the generated illustrations.
+		for (const id of [found.still, found.then_now?.then]) {
+			const at = id && u.key(id);
+			const shown = at && u.found.get(at);
+			if (shown) shown.still = true;
+		}
 	}
 }
 
@@ -427,6 +430,9 @@ function citing(): { page: Page; sources: Source[] }[] {
 	}
 	for (const model of publishedModels()) {
 		add(page(model.full_name, modelAddress(model.id)), model.sources);
+	}
+	for (const found of publishedSites()) {
+		add(page(found.full_name, visitAddress(found.mission)), found.sources);
 	}
 	add(
 		page(PAGE_NAMES.glossary, '/science/glossary'),

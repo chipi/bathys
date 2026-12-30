@@ -317,7 +317,8 @@
         "clear",
         "corals",
         "grottoes",
-        "trigger"
+        "trigger",
+        "close"
       ],
       "additionalProperties": false,
       "properties": {
@@ -411,6 +412,12 @@
         },
         "trigger": {
           "$ref": "bathys:model#/$defs/point"
+        },
+        "close": {
+          "type": "array",
+          "items": {
+            "$ref": "bathys:model#/$defs/point"
+          }
         }
       }
     },
