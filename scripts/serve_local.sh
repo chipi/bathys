@@ -93,6 +93,8 @@ mode_of() {
     ocean-temperature) echo "from stored state: only the days whose daily file changed are read" ;;
     el-nino) echo "from stored state: only the frames of weeks whose file changed are drawn again" ;;
     seas) echo "from what ocean-temperature holds" ;;
+    places-today) echo "from stored state: only the days the detection changed are counted again" ;;
+    ocean-floats) echo "full: the newest index is counted through" ;;
     argo-index) echo "full: the whole index is downloaded and replaces the floats held" ;;
     sea-ice) echo "the tables and two maps fetched; a day's usual counted once and kept" ;;
     reef-heat) echo "only the days, months and years not yet read at our reefs are fetched" ;;
@@ -300,6 +302,7 @@ print("heatwave-detect" in EXTENSION.cli_commands)') || fail "the extension cann
       for baseline in 1982-2011 1991-2020; do job heatwave-detect --baseline "$baseline"; done
       # The product of the detected day, which the Pulse page reads.
       job marine-heatwaves
+      job places-today
     else
       say "heatwave-detect SKIPPED: not a command of this checkout; heatwave events are not updated"
     fi
@@ -312,7 +315,10 @@ print("heatwave-detect" in EXTENSION.cli_commands)') || fail "the extension cann
   sea-this-month) job sea-this-month ;;
   sea-under) job sea-under ;;
   slow-records) job slow-records ;;
-  argo) job argo-index ;;
+  argo)
+    job argo-index
+    job ocean-floats
+    ;;
   stop)
     if pid=$(server_pid); then
       kill "$pid"

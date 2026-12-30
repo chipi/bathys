@@ -53,6 +53,8 @@ def _cli() -> dict:
         marine_heatwaves,
         measure,
         obs,
+        ocean_floats,
+        places_today,
         reef_heat,
         sea_ice,
         sea_slices,
@@ -91,6 +93,8 @@ def _cli() -> dict:
         "sea-this-month": CliCommand(parse=sea_this_month.parse, run=sea_this_month.run_cli),
         "sea-under": CliCommand(parse=sea_under.parse, run=sea_under.run_cli),
         "slow-records": CliCommand(parse=slow_records.parse, run=slow_records.run_cli),
+        "places-today": CliCommand(parse=places_today.parse, run=places_today.run_cli),
+        "ocean-floats": CliCommand(parse=ocean_floats.parse, run=ocean_floats.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
     return obs.observed(commands)

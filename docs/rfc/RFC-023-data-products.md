@@ -298,9 +298,12 @@ its `source` says so, and it is absent where the server holds no record it can r
 | `el-nino` | The anomaly off Peru | `equator` (the Niño 3.4 box), `under-way` (1 or 0), `since` (the day it began), `mean-13-weeks`, `first-warm-peru`, `first-warm-nino34` (days), `same-week-1997` (R) | `peru` (`anomaly`), `nino34` (`anomaly`), `peru-1997` (`compare`, 1997 and 1998 day by day) (R) | `highest` |
 | `seas` | The named sea, the Caribbean or the Mediterranean, furthest from its usual | `peru`, `med`, `carib`, `nino34`, `ocean`: each sea's anomaly | The same five keys (`anomaly`) | `highest` of each |
 | `reef-heat` | Reefs at 8 heat weeks or more, `of` all our reefs | `reef-at-eight`, one a reef at 8 or more (`subject` the reef's id), `share-tropics` | By year from 1986: `at-four`, `at-eight` (`all`, counts of reefs) and one a reef (`reef`, keyed by its id, named by its short name, in `weeks`) | none |
+| `places-today` | Places in a marine heatwave, `of` those with a state | `not-worked-out` (places with a position and no state) | `in-heatwave` (`count`, by day) | `highest`, `year-before` |
+| `ocean-floats` | Floats with a profile in the 30 days to `day` | `without-position` | `floats` (`count`, by day) | `highest`, `year-before` |
 
-Reef heat's map has a point a reef. `places-today` and `ocean-floats` take the same form, with their points, when they
-are built; reef heat after its branch has joined. A range of usual for the seas is not decided, so `usual` is null there. The `usual` of the temperature is each day's
+The map of the places has a point a place (classes 1 in a heatwave, 2 not; 0 not worked out). The floats' map has a
+point each float with a position, named by its number; in the drawing of the overview the points are left out and the
+grid holds the dots. Reef heat's map has a point a reef; it is built after its branch has joined. A range of usual for the seas is not decided, so `usual` is null there. The `usual` of the temperature is each day's
 mean less its mean anomaly.
 
 ### The comparison record
@@ -509,6 +512,22 @@ The command `seas` (`seas.py`) publishes each named sea's anomaly from 2020, tak
 sea's definition, and Pulse reads it. No number changes. Which range is "usual" for a sea is not decided, so it holds
 none. Pulse's mean anomaly by latitude is in no product yet.
 
+#### Step 7, built
+
+The command `places-today` (`places_today.py`) counts, day by day from 2020, the places in a marine heatwave against
+1982 to 2011. It works no heatwave out: a place's cell is the detection's, and each day's state at it is read from the
+day grids of the detection's published run. It refuses a newest day that differs from the states the detection wrote
+for the places.
+
+The command `ocean-floats` (`ocean_floats.py`) counts, day by day from 2020, the floats with a dated profile in the 30
+days to the day, from the newest index `argo-index` kept, with that command's reading and window; the newest day is
+refused where it is not that command's number. A past day's number rises as late profiles arrive. Its map holds the
+counted floats that have a position. Route 10 also serves positions from one day further back, which is why it lists a
+few floats more.
+
+On the files held: 48 of 94 places in a heatwave on 25 December 2026, and 4,410 floats to 27 December, 4,390 of them
+with a position.
+
 These need the platform's next release. It has no date; the platform names its tag.
 
 | Step | What lands |
@@ -598,6 +617,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.5 · 2026-12-30 · Step 7 built: our places today and ocean floats.
 - v0.5 · 2026-12-30 · Steps 5 and 6 built: El Niño watch and the seas; two facts read from the comparison record.
 - v0.5 · 2026-12-30 · The answer's form, changed once for the pages: `drawing`, `provider`, points on a map, the line of 1997, reef
   heat's series and facts, what `rev`, `error` and `credit_line` are, and the method's sources.
