@@ -97,7 +97,9 @@ headline, the largest two named where they are, and the display. -->
 	</div>
 	<div class="frame" bind:clientWidth={width}>
 		<div class="layers">
-			{#if data && grid}
+			<!-- The still is a picture of an older day: under the words of a known day stands the ground
+			     alone until that day's map is there. -->
+			{#if data}
 				{#if relief}<img
 						class="relief"
 						{...imageAttrs(relief, '(max-width: 899px) 200vw, (max-width: 1439px) 1440px, 100vw')}
@@ -105,48 +107,50 @@ headline, the largest two named where they are, and the display. -->
 						alt=""
 						fetchpriority="high"
 					/>{/if}
-				<canvas
-					bind:this={canvas}
-					width={data.map.columns * 2}
-					height={data.map.rows * 2}
-					style:top="{((NORTH - data.map.north) / (NORTH - SOUTH)) * 100}%"
-					style:height="{((data.map.north - data.map.south) / (NORTH - SOUTH)) * 100}%"
-				></canvas>
-				<svg
-					viewBox="0 0 {W} {H}"
-					preserveAspectRatio="none"
-					role="img"
-					aria-label={words.map(shareWords(data.share.all), longDay(data.shown))}
-				>
-					{#each [60, 30, 0, -30, -60] as lat (lat)}
-						<path class={['line', { equator: !lat }]} d="M0 {y(lat)}H{W}" />
-						<text x={cut + 12} y={y(lat) - 5}
-							>{lat ? `${Math.abs(lat)}° ${lat > 0 ? 'N' : 'S'}` : words.equator}</text
-						>
-					{/each}
-					{#each [90, 120, 150, 180, 210, 240, 270, 300, 330, 0, 30, 60] as lon (lon)}
-						<path class="line faint" d="M{x(lon)} 0V{H}" />
-						<path class="tick" d="M{x(lon)} {H - 8}v8" />
-						<!-- A degree that the cut would halve is left out. -->
-						{#if !narrowed || (x(lon) >= cut && x(lon) + 45 <= cut + width)}
-							<text x={x(lon) + 5} y={H - 6}>{degrees(lon)}</text>
-						{/if}
-					{/each}
-					{#each callouts as { event, x0, y0, bx, by } (event.id)}
-						<g class="callout">
-							<path d="M{x0} {y0}L{bx + 200} {by - 6}H{bx}" />
-							<circle cx={x0} cy={y0} r="3.4" />
-							<text class="ca" x={bx} y={by - 13}>{areaName(event.name ?? '')}</text>
-							<text class="cb" x={bx} y={by + 11}
-								>{words.callout(
-									words.strength[event.severity - 1] ?? '',
-									event.days,
-									million(event.area)
-								)}</text
+				{#if grid}
+					<canvas
+						bind:this={canvas}
+						width={data.map.columns * 2}
+						height={data.map.rows * 2}
+						style:top="{((NORTH - data.map.north) / (NORTH - SOUTH)) * 100}%"
+						style:height="{((data.map.north - data.map.south) / (NORTH - SOUTH)) * 100}%"
+					></canvas>
+					<svg
+						viewBox="0 0 {W} {H}"
+						preserveAspectRatio="none"
+						role="img"
+						aria-label={words.map(shareWords(data.share.all), longDay(data.shown))}
+					>
+						{#each [60, 30, 0, -30, -60] as lat (lat)}
+							<path class={['line', { equator: !lat }]} d="M0 {y(lat)}H{W}" />
+							<text x={cut + 12} y={y(lat) - 5}
+								>{lat ? `${Math.abs(lat)}° ${lat > 0 ? 'N' : 'S'}` : words.equator}</text
 							>
-						</g>
-					{/each}
-				</svg>
+						{/each}
+						{#each [90, 120, 150, 180, 210, 240, 270, 300, 330, 0, 30, 60] as lon (lon)}
+							<path class="line faint" d="M{x(lon)} 0V{H}" />
+							<path class="tick" d="M{x(lon)} {H - 8}v8" />
+							<!-- A degree that the cut would halve is left out. -->
+							{#if !narrowed || (x(lon) >= cut && x(lon) + 45 <= cut + width)}
+								<text x={x(lon) + 5} y={H - 6}>{degrees(lon)}</text>
+							{/if}
+						{/each}
+						{#each callouts as { event, x0, y0, bx, by } (event.id)}
+							<g class="callout">
+								<path d="M{x0} {y0}L{bx + 200} {by - 6}H{bx}" />
+								<circle cx={x0} cy={y0} r="3.4" />
+								<text class="ca" x={bx} y={by - 13}>{areaName(event.name ?? '')}</text>
+								<text class="cb" x={bx} y={by + 11}
+									>{words.callout(
+										words.strength[event.severity - 1] ?? '',
+										event.days,
+										million(event.area)
+									)}</text
+								>
+							</g>
+						{/each}
+					</svg>
+				{/if}
 			{:else if still}
 				<img class="still" {...imageAttrs(still.src, '100vw')} src={still.src} alt={still.alt} />
 			{/if}

@@ -131,9 +131,9 @@ Static appearance per state. No timing and no transitions.
 | Active | The chosen picker word is light with an amber rule under it. |
 | Focus | A 2px outline in `--accent` on links, pickers, summaries, the chart and each stream and circle. |
 | Disabled | No control is drawn disabled. |
-| Loading | The stored still of the map with its sentence; the room of the day is held, so that nothing below jumps. |
+| Loading | The stored still of the map with its sentence until the day is known, then the sea floor alone until that day's map is there; the room of the day is held, so that nothing below jumps. |
 | Empty | "No strong heatwave area on" the day. Corrections reads "None for this event. Corrections stay visible on the record." |
-| Error | "The day's data could not be loaded." under the still; each block below says so for itself, with "Try again". |
+| Error | "The day's data could not be loaded." under the still, or under the sea floor alone where the day is known and its map is not; each block below says so for itself, with "Try again". |
 
 ## Accessibility
 
@@ -195,7 +195,8 @@ Pulse reads one bundle a day (RFC-022) for everything down to the river and circ
 
 - v0.10 · 2026-12-30 · Across a new year: twelve months to the newest day in El Niño's year and the river, the El Niño's
   year of beginning, the year before beside a new one with few days, stripes and shares from 30 days. From 900px to
-  1,439px the map is cut at the sides and no longer widens the page.
+  1,439px the map is cut at the sides and no longer widens the page. The still never stands under the words of
+  another day.
 - v0.9 · 2026-12-30 · Pulse drawn anew: the map and its display, the years, El Niño's year, the heatwaves as a river
   and circles, the list, one chart to look closer and three closing columns. The anomaly globe, the month's strip and
   the method block of the mock-up are gone from it.
