@@ -903,14 +903,6 @@ class Check:
             if document["reviewed"] and not model["reviewed"]:
                 message = f"a reviewed site draws '{building['model']}', which is not reviewed"
                 self.fault(where, message, "relation")
-        if "today" in document:
-            later = document["today"]
-            groups = {part["group"] for part in parts}
-            groups |= {one["group"] for one in document["buildings"]} | {"saucer", "ships"}
-            known("a later time's `gone`", later["gone"], groups)
-            known("a later part's finish", {p["finish"] for p in later["parts"]}, finishes)
-            for stop in later["stops"]:
-                cited(f"the later stop '{stop['id']}'", stop["citations"])
         known(
             "a thing's stop",
             [t["stop"] for t in document["things"] if "stop" in t],
