@@ -5,6 +5,7 @@ for that day. -->
 	import { late, longDay, month, shortDay } from '../front/front.ts';
 	import type { EvidenceRecord } from '#lib/api.ts';
 	import { linePath } from './draw.ts';
+	import { EDGE, MISSING } from './missing.ts';
 	import { anyMissing, POLES, shareOfUsual, type IceData, type SeaYear } from './ice.ts';
 
 	let {
@@ -75,9 +76,9 @@ for that day. -->
 				{/if}
 			{/each}
 			{#each rows as { key, sea, drawn } (key)}
-				<path class="missing" d={drawn.either} />
+				<path class="missing" d={drawn.either} style:fill={MISSING.hex} />
 				<path d={drawn.held} fill="url(#pi-ice)" />
-				<path class="usual" d={drawn.usual} />
+				<path class="usual" d={drawn.usual} style:stroke={EDGE} />
 				<path class="floor" d="M0 {drawn.floor}H{width}" />
 				<text class="name" x="0" y={drawn.floor - (narrow ? 92 : 76)}>
 					{words.seas[key].name}{#if !narrow}<tspan class="tk" dx="10"
@@ -152,11 +153,10 @@ for that day. -->
 		stroke: rgb(207 230 239 / 0.08);
 	}
 	.missing {
-		fill: rgb(240 138 52 / 0.82);
+		fill-opacity: 0.82;
 	}
 	.usual {
 		fill: none;
-		stroke: #ffcf94;
 		stroke-width: 1.1;
 	}
 	.floor {
