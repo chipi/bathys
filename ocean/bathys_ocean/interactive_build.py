@@ -307,6 +307,54 @@ class Bundle:
     held: list[Input]
 
 
+def series_of(
+    held: list[Input],
+    variable: str,
+    names: Sequence[str],
+    read: Callable[[Path, str], np.ndarray],
+    box: Map | None = None,
+) -> tuple[dict[str, list], dict[int, list[np.ndarray]], dict[int, list[str]]]:
+    """``(series, frames, drawn)``: each named area's mean of ``variable`` on each day of ``held``
+    and, with a ``box``, the frames of the days of its editions by year, with those days."""
+    # The sea's mask is the same on every day; the newest gives it.
+    sea = np.isfinite(read(held[-1].path, variable))
+    taken = areas(sea, names)
+    series: dict[str, list] = {name: [] for name in names}
+    frames: dict[int, list[np.ndarray]] = {}
+    drawn: dict[int, list[str]] = {}
+    for item in held:
+        field = read(item.path, variable)
+        for name, area in taken.items():
+            series[name].append(mean_over(field, area))
+        year = item.day.year
+        if box and any(a <= year <= b for a, b in box.editions):
+            frames.setdefault(year, []).append(classes(field, box))
+            drawn.setdefault(year, []).append(item.day.isoformat())
+    return series, frames, drawn
+
+
+def map_of(box: Map, frames: dict[int, list[np.ndarray]], drawn: dict[int, list[str]]) -> dict:
+    """What a bundle's ``data.json`` says of its frames."""
+    rows, cols = next(iter(frames.values()))[0].shape if frames else (0, 0)
+    return {
+        "west": box.west,
+        "south": box.south,
+        "east": box.east,
+        "north": box.north,
+        "columns": cols,
+        "rows": rows,
+        "cool-edges": list(COOL_EDGES),
+        "warm-edges": list(WARM_EDGES),
+        "frames": {str(year): days for year, days in drawn.items()},
+    }
+
+
+def write_frames(folder: Path, frames: dict[int, list[np.ndarray]]) -> None:
+    for year, stack in frames.items():
+        body = gzip.compress(np.stack(stack).tobytes(), compresslevel=9, mtime=0)
+        dayfile._publish(folder, f"frames-{year}.bin.gz", body)
+
+
 def build(
     figure_id: str,
     held: list[Input],
@@ -320,20 +368,7 @@ def build(
     figure = FIGURES[figure_id]
     if not held:
         raise LookupError("no day file is held")
-    # The sea's mask is the same on every day; the newest gives it.
-    sea = np.isfinite(read(held[-1].path, figure.variable))
-    taken = areas(sea, figure.series)
-    series: dict[str, list] = {name: [] for name in figure.series}
-    frames: dict[int, list[np.ndarray]] = {}
-    drawn: dict[int, list[str]] = {}
-    for item in held:
-        field = read(item.path, figure.variable)
-        for name, area in taken.items():
-            series[name].append(mean_over(field, area))
-        year = item.day.year
-        if figure.map and any(a <= year <= b for a, b in figure.map.editions):
-            frames.setdefault(year, []).append(classes(field, figure.map))
-            drawn.setdefault(year, []).append(item.day.isoformat())
+    series, frames, drawn = series_of(held, figure.variable, figure.series, read, figure.map)
     dates = [item.day for item in held]
     named = name_claims(claims, dates, series)
     check_claims(claims, dates, series, named)
@@ -384,21 +419,8 @@ def build(
     folder = out / figure_id / rev
     folder.mkdir(parents=True, exist_ok=True)
     if figure.map:
-        rows, cols = next(iter(frames.values()))[0].shape if frames else (0, 0)
-        data["map"] = {
-            "west": figure.map.west,
-            "south": figure.map.south,
-            "east": figure.map.east,
-            "north": figure.map.north,
-            "columns": cols,
-            "rows": rows,
-            "cool-edges": list(COOL_EDGES),
-            "warm-edges": list(WARM_EDGES),
-            "frames": {str(year): days for year, days in drawn.items()},
-        }
-    for year, stack in frames.items():
-        body = gzip.compress(np.stack(stack).tobytes(), compresslevel=9, mtime=0)
-        dayfile._publish(folder, f"frames-{year}.bin.gz", body)
+        data["map"] = map_of(figure.map, frames, drawn)
+    write_frames(folder, frames)
     dayfile._publish(folder, "data.json", json.dumps(data, separators=(",", ":")).encode("utf-8"))
     dayfile._publish(folder, "manifest.json", manifest)
     return Bundle(figure_id, rev, folder, manifest, held)
@@ -430,7 +452,12 @@ def record(conn: Connection, bundle: Bundle) -> int:
             period_end=bundle.held[-1].day,
             bbox="-180,-90,180,90",
             method_version=METHOD_VERSION,
-            climatology="1971-2000" if FIGURES[bundle.id].variable == "anom" else None,
+            # The comparison record holds the anomaly off Peru among its values.
+            climatology=(
+                None
+                if bundle.id in FIGURES and FIGURES[bundle.id].variable != "anom"
+                else "1971-2000"
+            ),
         )
         .on_conflict_do_nothing(constraint="ocean_evidence_file_sha")
     )

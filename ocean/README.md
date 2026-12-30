@@ -147,6 +147,7 @@ figure's bundle that is not built, a refused claim among the reasons, stays as i
 | `heatwave-climatology [--baseline B] [--check]` | Builds the heatwave thresholds of the baselines from the raw files of their years; `--check` checks what is built |
 | `heatwave-detect --baseline B [--full] [--check]` | Detects the heatwaves of one baseline through the newest listed day and publishes them: the daily share, the strong areas and each place's state; goes on from the stored state unless `--full` is given; `--check` checks what is published |
 | `oisst-fetch --date DAY`, `day-file --day DAY` | One day's rows, and one day's map file |
+| `comparison-record [--check]` | Builds, once, what Pulse and the year chart and El Niño figures show of 1982 to 2019, from every raw file of those years and January 2020 and the 1982-2011 thresholds (RFC-023); `--check` checks the record held and names inputs that have changed. No step of `make refresh` |
 
 Each command but `curated-import`, `dataset-show` and `datasets-export` writes a row of `ocean_run` for each period it
 works on and, with the pipeline URL set, one of the platform's `ingestion_runs`. `days-load`, `series-build` and

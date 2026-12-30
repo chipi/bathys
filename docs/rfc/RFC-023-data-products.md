@@ -121,6 +121,22 @@ the current year or from 2020.
 - It is derived from provider data and lives in the data directory, never in a repository.
 - It is kept, beside the thresholds, as one of the things made from the baseline years (RFC-003 §4).
 
+The command `comparison-record` builds it (`comparison.py`), with the functions the figures and the Pulse builder work
+their values out with.
+
+- It takes every day from 1 January 1982 to 30 January 2020, the last of them for the shares of late 2019, and writes
+  `comparison/{rev}/` under the data directory. A day that is missing or preliminary, a file that is not what its
+  manifest records, a band without the expected sea cells and a value outside its range each stop the run; nothing is
+  then written.
+- The manifest names each input file with its SHA-256, the method versions of the figures and of the heatwave
+  detection, the threshold set, the areas and how a frame is drawn. The revision is its digest; a run that would build
+  the same one stops there. The evidence record is the manifest, and `current.json` names the revision last.
+- A reader takes it through `comparison.load`, which refuses a record of another method or a file that is not the one
+  written. `comparison-record --check` does the same and names the days whose listed files are no longer the inputs.
+  Both need the manifests of the raw files and the thresholds, not the files of 1982 to 2015.
+
+Nothing reads it yet: step 8 does.
+
 ### What the server holds
 
 Read from `load.py`, `series.py`, `detect.py`, `resume.py`, `cells.py`, `climatology.py` and the Pulse builder; not
@@ -237,6 +253,14 @@ two things under one name, both outside this step:
   Mediterranean whose temperature Pulse and the year chart draw;
 - the science article's words do not yet name the coast of central Peru as a measure of its own (step 5).
 
+#### Step 2a, built
+
+The command and its checks are as "The comparison record" says. Built from the files held, on a development laptop
+on 30 December 2026: 13,879 days of values in about 18 minutes, with another heavy job beside it, and 3.5 MB kept
+(0.66 MB of values, 0.39 MB of frames, a 2.5 MB manifest). A run with nothing new takes 2 seconds. Every value of
+1982 to 2019 that the year chart, the El Niño figure and the Pulse bundle hold, built from the same files by the code
+before these steps, is the same in the record, and the frames of 1997 and 1998 are the same bytes.
+
 #### Step 2, built
 
 The three gaps of the revisions are closed, as "Whether the revisions in the code are enough" sets out. Every figure's
@@ -326,7 +350,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
-- v0.4 · 2026-12-30 · Steps 1 and 2 built: one file of named areas; input revisions.
+- v0.4 · 2026-12-30 · Steps 1, 2 and 2a built: one file of named areas, input revisions, the comparison record.
 - v0.3 · 2026-12-30 · Decided: the comparison record is kept, and the server keeps the raw files from 2016.
 - v0.2 · 2026-12-30 · Decided: no downloads; the box off Peru; histories from 2020, with earlier years in a comparison
   record (new section and step 2a); Coral Reef Watch's measure for reef heat. New: what the server holds.

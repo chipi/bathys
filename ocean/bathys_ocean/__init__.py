@@ -41,6 +41,7 @@ def _cli() -> dict:
     from . import (
         argo,
         climatology,
+        comparison,
         curated,
         datasets,
         dayfile,
@@ -61,6 +62,7 @@ def _cli() -> dict:
         "oisst-fetch": CliCommand(parse=jobs.parse, run=jobs.run_cli),
         "jobs-run": CliCommand(parse=worker.parse, run=worker.run_cli),
         "curated-import": CliCommand(parse=curated.parse, run=curated.run_cli),
+        "comparison-record": CliCommand(parse=comparison.parse, run=comparison.run_cli),
         "days-load": CliCommand(parse=load.parse, run=load.run_cli),
         "heatwave-climatology": CliCommand(parse=climatology.parse, run=climatology.run_cli),
         "series-build": CliCommand(parse=series.parse, run=series.run_cli),
