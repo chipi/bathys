@@ -244,8 +244,8 @@ RFC-008).
 The Model view of a research asset (ADR-024): a craft reconstructed from its sources, at
 `/atlas/asset/{id}/model`. The page is prerendered with a still and the account of the model; its sources are a prerendered page of their own,
 `/atlas/asset/{id}/model/sources`; its
-geometry data is a second prerendered file, `/model/{id}.json`. V1 holds three craft models, the Trieste, the JIM
-suit and DEEPSEA CHALLENGER, each with all six views; others come after V1. The viewer, `web/src/lib/model/scene/`, draws it
+geometry data is a second prerendered file, `/model/{id}.json`. V1 holds four craft models, the Trieste, the JIM
+suit, DEEPSEA CHALLENGER and Alvin, each with all six views; others come after V1. The viewer, `web/src/lib/model/scene/`, draws it
 with Three.js, is reached by a dynamic import from the stage alone and reads data only: no craft's name or part is
 in the code. A part is met by choosing it on the craft, by pointer or by the arrow keys on the stage, and its card
 says what it is. Without WebGL 2 or with scripts off the still and the text stand. A list of every part and
@@ -2089,7 +2089,7 @@ used.
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
-| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.8 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
+| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.9 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 | RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.4 | ADR (pending) | The time map's gate | none |
 | RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.3 | ADR (pending) | The first chain on a running worker | none |
 
@@ -2139,6 +2139,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-026 | A map is its own field of an entry and is shown whole | Accepted |
 | ADR-027 | V1 holds the map plates, four interactive figures and three craft models | Accepted |
 | ADR-028 | A map may hold a narrow file for phones | Accepted |
+| ADR-029 | Alvin is the fourth craft model of V1 | Accepted |
 
 ### External dependencies
 
@@ -2157,6 +2158,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.87 · 2026-12-30 · ADR-029: V1 holds four craft models, Alvin the fourth; `map` ADR-029.
 - v0.86 · 2026-12-30 · The Pulse bundle: §components commands and route 28; old revisions of a bundle are removed
   (RFC-022).
 - v0.85 · 2026-12-30 · The server keeps the raw files from 2016: §contracts/data-dictionary, §contracts/scheduled-jobs,

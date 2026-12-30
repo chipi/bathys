@@ -46,3 +46,4 @@ own words and cites the number only as a label.
 | [ADR-026](ADR-026-a-map-is-its-own-field-and-is-shown-whole.md) | A map is its own field of an entry and is shown whole | Accepted, 2026-12-29 |
 | [ADR-027](ADR-027-v1-holds-map-plates-interactive-figures-and-craft-models.md) | V1 holds the map plates, four interactive figures and three craft models | Accepted, 2026-12-29 |
 | [ADR-028](ADR-028-a-map-may-hold-a-narrow-file-for-phones.md) | A map may hold a narrow file for phones | Accepted, 2026-12-29 |
+| [ADR-029](ADR-029-alvin-is-the-fourth-craft-model.md) | Alvin is the fourth craft model of V1 | Accepted, 2026-12-30 |
