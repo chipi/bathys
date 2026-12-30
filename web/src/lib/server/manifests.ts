@@ -325,8 +325,10 @@ function modelUses(u: Uses) {
 			const dive = page(model.full_name, modelDiveAddress(model.id));
 			u.use(model.scene.still, dive);
 			// The side view beside the depth is the figure's drawing of the craft.
-			const figure = figureOf(model.scene.figure);
+			const figure = model.scene.figure ? figureOf(model.scene.figure) : undefined;
 			if (figure?.type === 'section') u.use(figure.craft.graphic, dive, 'graphics');
+			// A scene with its own stops shows the model's side view there.
+			else if (!figure && model.side) u.use(model.side, dive);
 		}
 		for (const id of [model.still, model.side, model.scene?.still]) {
 			const at = id && u.key(id);
@@ -358,8 +360,12 @@ function figureUses(u: Uses) {
 		];
 		u.use(figure.still, [landing, ...cards], 'graphics');
 		// A chart of the years shows its still on its own page too, until the values are in.
-		if (figure.type === 'years') {
+		if (figure.type === 'years' || figure.type === 'map') {
 			u.use(figure.still, on, 'graphics');
+			if (figure.type === 'map') {
+				u.use(figure.under, on);
+				u.use(figure.over, on);
+			}
 			continue;
 		}
 		if (figure.type === 'section') {

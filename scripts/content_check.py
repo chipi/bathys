@@ -851,6 +851,9 @@ class Check:
         for text in strings(shipped):
             if OWN_FILE.search(text):
                 self.fault(where, f"a string names a file of ours: {text}", "schema")
+        if "stops" in document.get("scene", {}):
+            sources = {source["id"] for source in document["sources"]}
+            self.own_stops(where, document["scene"]["stops"], sources)
         for source in document["sources"]:
             for text in (source["short"], source["label"]):
                 if OWN_FILE.search(text):
@@ -863,10 +866,12 @@ class Check:
         self.release(where, review_faults(scene))
         for mission in scene["missions"]:
             self.need(where, "mission", mission)
-        figure = self.entries.get(("interactive", scene["figure"]))
-        if figure is None or figure.get("type") != "section":
-            message = f"the scene follows '{scene['figure']}', no figure of a section"
-            self.fault(where, message, "relation")
+        figure = None
+        if "figure" in scene:
+            figure = self.entries.get(("interactive", scene["figure"]))
+            if figure is None or figure.get("type") != "section":
+                message = f"the scene follows '{scene['figure']}', no figure of a section"
+                self.fault(where, message, "relation")
         cabin = scene.get("cabin", {})
         named = [label["part"] for label in cabin.get("labels", [])] + cabin.get("parts", [])
         if "window" in scene:
@@ -874,13 +879,34 @@ class Check:
         for name in named:
             if name not in parts:
                 self.fault(where, f"the scene names '{name}', which is not there", "relation")
-        stops = {stop["id"] for stop in (figure or {}).get("stops", [])}
+        stops = {stop["id"] for stop in scene.get("stops", (figure or {}).get("stops", []))}
         for stop in scene.get("moments", {}):
             if stop not in stops:
-                self.fault(where, f"the scene marks '{stop}', no stop of its figure", "relation")
+                message = f"the scene marks '{stop}', no stop of its figure or day"
+                self.fault(where, message, "relation")
         deeper = [feet for feet, _, _ in scene["water"]]
         if deeper != sorted(deeper):
             self.fault(where, "the scene's water is not listed from the surface down", "relation")
+
+    def own_stops(self, where, stops, sources):
+        """A scene's own day: each stop cites the model's sources, and times are all or none."""
+        ids = [stop["id"] for stop in stops]
+        if len(ids) != len(set(ids)):
+            self.fault(where, "two stops of the scene share an id", "relation")
+        for stop in stops:
+            cited = [citation["key"] for citation in stop["citations"]]
+            if "quote" in stop:
+                cited.append(stop["quote"]["source"])
+            for key in cited or [None]:
+                if key not in sources:
+                    message = f"stop '{stop['id']}' cites no source of the model ({key})"
+                    self.fault(where, message, "relation")
+        timed = [key in stop for stop in stops for key in ("minute", "clock")]
+        if any(timed) and not all(timed):
+            self.fault(where, "the scene's stops give a time for some and not all", "relation")
+        minutes = [stop.get("minute", 0) for stop in stops]
+        if all(timed) and minutes != sorted(set(minutes)):
+            self.fault(where, "the scene's stops are not in the order of their times", "relation")
 
     def interactive(self, where, document, listed):
         """Every figure on an interactive figure stands in the piece or source it comes from."""
@@ -942,6 +968,24 @@ class Check:
                     self.fault(where, message, "figure")
                 for value in sorted(figures(DATED.sub(" ", said["text"]))):
                     self.fault(where, f"{what}: {value:g} is said and no claim holds it", "figure")
+
+    def figure_map(self, where, document, listed):
+        """A map played week by week: a sentence says no figure but a year, a date or the one its
+        claim holds, which the bundle's build proves."""
+        editions = document["editions"]
+        self.repeated(where, "edition", [edition["id"] for edition in editions])
+        for edition in editions:
+            what = f"the edition '{edition['id']}'"
+            if edition["first"] > edition["last"]:
+                self.fault(where, f"{what}: its years are the wrong way round", "figure")
+            for said in edition["says"]:
+                if "source" in said:
+                    self.listed_sources(where, what, [said["source"]], listed)
+                held = {said.get("claim", {}).get("value")}
+                for value in sorted(figures(DATED.sub(" ", said["text"])) - held):
+                    self.fault(where, f"{what}: {value:g} is said and no claim holds it", "figure")
+        for side in ("under", "over"):
+            self.picture(where, document[side], drawings=True)
 
     def figure_section(self, where, document, listed):
         """A dive on a section: each stop, level and note is held to a piece or a source."""

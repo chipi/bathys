@@ -10,11 +10,14 @@ export interface Lamp {
 	direction: THREE.Vector3;
 	intensity: number;
 	cone: [number, number];
+	// Where its glass is seen: one place, or each brick of a bank.
+	glass: THREE.Vector3[];
 }
 
 const vector = (p: Point | number[]) => new THREE.Vector3(p[0], p[1], p[2]);
 
-/** The lamps a craft carries: at the end of each lamp part, facing as the part says. */
+/** The lamps a craft carries: one for each lamp part, facing as the part says. A part that stands in
+ * many places, as a tall bank of lamps does, throws one light from their middle. */
 export function lampsOf(data: SceneData): Lamp[] {
 	return data.parts.flatMap((part) => {
 		if (!part.lamp || !part.position) return [];
@@ -22,12 +25,19 @@ export function lampsOf(data: SceneData): Lamp[] {
 			.normalize()
 			.multiplyScalar(part.lamp.facing);
 		const places = part.at?.length ? part.at : [part.position];
-		return places.map((at) => ({
-			position: vector(at).addScaledVector(axis, (part.params?.length ?? 0) / 2),
-			direction: part.lamp!.direction ? vector(part.lamp!.direction).normalize() : axis.clone(),
-			intensity: part.lamp!.intensity ?? 60,
-			cone: part.lamp!.cone ?? [5, 0.36]
-		}));
+		const glass = places.map((at) =>
+			vector(at).addScaledVector(axis, (part.params?.length ?? 0) / 2)
+		);
+		const middle = glass.reduce((sum, at) => sum.add(at), new THREE.Vector3());
+		return [
+			{
+				position: middle.divideScalar(glass.length),
+				direction: part.lamp!.direction ? vector(part.lamp!.direction).normalize() : axis.clone(),
+				intensity: part.lamp!.intensity ?? 60,
+				cone: part.lamp!.cone ?? [5, 0.36],
+				glass
+			}
+		];
 	});
 }
 
@@ -283,6 +293,74 @@ function glimmers(eye: THREE.Vector3, axis: THREE.Vector3) {
 	return group;
 }
 
+// Bamboo coral as an account tells it: tall stalks coiled like whiskers, dark brown and white, with
+// rings of blue light that run along them. Drawn from words alone, and simply.
+function bamboo({ height, at }: NonNullable<ShippedScene['coral']>) {
+	const random = seeded(57);
+	const group = new THREE.Group();
+	const brown = new THREE.Color('#5a3b28');
+	const white = new THREE.Color('#e4ddcc');
+	const skin = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 });
+	const halo = (opacity: number) =>
+		new THREE.MeshBasicMaterial({
+			color: '#49a8ff',
+			transparent: true,
+			opacity,
+			depthWrite: false,
+			blending: THREE.AdditiveBlending,
+			fog: false,
+			toneMapped: false
+		});
+	const core = new THREE.TorusGeometry(0.038, 0.009, 6, 20);
+	const glow = new THREE.TorusGeometry(0.045, 0.028, 8, 20);
+	const coreLight = halo(0.9);
+	const glowLight = halo(0.22);
+	const rings: { ring: THREE.Group; curve: THREE.CatmullRomCurve3; phase: number }[] = [];
+	for (const [x, z] of at) {
+		const tall = height * (0.82 + random() * 0.27);
+		const turns = 1.2 + random() * 1.4;
+		const wide = 0.1 + random() * 0.14;
+		const from = random() * Math.PI * 2;
+		const curve = new THREE.CatmullRomCurve3(
+			Array.from({ length: 24 }, (_, i) => {
+				const up = i / 23;
+				const a = from + up * turns * Math.PI * 2;
+				const r = wide * up ** 0.7;
+				return new THREE.Vector3(x + Math.cos(a) * r, up * tall, z + Math.sin(a) * r);
+			})
+		);
+		const geometry = new THREE.TubeGeometry(curve, 96, 0.022, 7);
+		// Joints of white between lengths of brown, as bamboo has.
+		const count = geometry.attributes.position.count;
+		const colours = new Float32Array(count * 3);
+		for (let i = 0; i < count; i++) {
+			const along = Math.floor(i / 8) / 96;
+			((along * 11) % 1 < 0.2 ? white : brown).toArray(colours, i * 3);
+		}
+		geometry.setAttribute('color', new THREE.BufferAttribute(colours, 3));
+		group.add(new THREE.Mesh(geometry, skin));
+		const phase = random();
+		for (let k = 0; k < 4; k++) {
+			const ring = new THREE.Group();
+			ring.add(new THREE.Mesh(core, coreLight), new THREE.Mesh(glow, glowLight));
+			group.add(ring);
+			rings.push({ ring, curve, phase: phase + k / 4 });
+		}
+	}
+	const across = new THREE.Vector3(0, 0, 1);
+	return {
+		group,
+		set(lit: boolean, clock: number) {
+			for (const { ring, curve, phase } of rings) {
+				ring.visible = lit;
+				const up = 0.04 + ((phase + clock * 0.09) % 1) * 0.94;
+				ring.position.copy(curve.getPointAt(up));
+				ring.quaternion.setFromUnitVectors(across, curve.getTangentAt(up));
+			}
+		}
+	};
+}
+
 const DRIFTING: Record<Particles, { amount: number; size: number; tint: string }> = {
 	none: { amount: 0, size: 1, tint: '#aebfc8' },
 	snow: { amount: 0.45, size: 1, tint: '#aebfc8' },
@@ -293,7 +371,18 @@ const DRIFTING: Record<Particles, { amount: number; size: number; tint: string }
 /** Everything in the water, as one group, and what moves it on. */
 export function createSea(data: SceneData, world: ShippedScene, small: boolean) {
 	const group = new THREE.Group();
-	const lamps = lampsOf(data);
+	const lamps = [
+		...lampsOf(data),
+		...(world.lamps ?? []).map((lamp) => ({
+			position: vector(lamp.position),
+			direction: vector(lamp.direction).normalize(),
+			intensity: lamp.intensity ?? 60,
+			cone: [6, 0.36] as [number, number],
+			// No glass of the craft's: it stands out of the picture.
+			glass: []
+		}))
+	];
+	const coral = world.coral && bamboo(world.coral);
 	const beams = beamUniforms(lamps);
 	const depth = world.floor.y;
 
@@ -316,6 +405,7 @@ export function createSea(data: SceneData, world: ShippedScene, small: boolean) 
 	eye?.at.addScaledVector(eye.axis, (port!.params?.length ?? 0) / 2 + 0.06);
 	const trails = eye && glimmers(eye.at, eye.axis);
 	if (trails) group.add(trails);
+	if (coral) group.add(coral.group);
 
 	const texture = glowTexture();
 	const lights = lamps.map((lamp) => {
@@ -328,18 +418,22 @@ export function createSea(data: SceneData, world: ShippedScene, small: boolean) 
 		const cone = beam(lamp.cone, depth);
 		cone.position.copy(lamp.position);
 		cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), lamp.direction);
-		const glow = new THREE.Sprite(
-			new THREE.SpriteMaterial({
-				map: texture,
-				blending: THREE.AdditiveBlending,
-				depthWrite: false,
-				transparent: true
-			})
-		);
-		glow.position.copy(lamp.position).addScaledVector(lamp.direction, 0.12);
-		glow.scale.setScalar(0.9);
-		group.add(light, light.target, spill, cone, glow);
-		return { light, spill, cone, glow, power: light.intensity };
+		const glows = lamp.glass.map((at) => {
+			const glow = new THREE.Sprite(
+				new THREE.SpriteMaterial({
+					map: texture,
+					blending: THREE.AdditiveBlending,
+					depthWrite: false,
+					transparent: true
+				})
+			);
+			glow.position.copy(at).addScaledVector(lamp.direction, 0.12);
+			// The glasses of a bank stand close: each glows less, or they run into one white patch.
+			glow.scale.setScalar(lamp.glass.length > 4 ? 0.36 : 0.9);
+			return glow;
+		});
+		group.add(light, light.target, spill, cone, ...glows);
+		return { light, spill, cone, glows, power: light.intensity };
 	});
 
 	return {
@@ -354,6 +448,7 @@ export function createSea(data: SceneData, world: ShippedScene, small: boolean) 
 			grown: number;
 			particles: Particles;
 			glimmer: boolean;
+			rings: boolean;
 			// Seen from close to, through the window.
 			near: boolean;
 			clock: number;
@@ -375,6 +470,11 @@ export function createSea(data: SceneData, world: ShippedScene, small: boolean) 
 			}
 			const floorY = depth - height;
 			ground.position.y = floorY;
+			if (coral) {
+				coral.group.position.y = floorY;
+				coral.group.visible = height < 60;
+				coral.set(now.rings, now.clock);
+			}
 			ground.visible = height < 60;
 			cloud.position.y = -height;
 			(cloud.material as THREE.ShaderMaterial).uniforms.floorY.value = floorY;
@@ -382,10 +482,11 @@ export function createSea(data: SceneData, world: ShippedScene, small: boolean) 
 			cloud.visible = grown > 0.01 && height < 60;
 			(flakes.material as THREE.ShaderMaterial).uniforms.day.value = day;
 			beams.lampsOn.value = lit ? 1 : 0;
-			for (const { light, spill, cone, glow, power } of lights) {
+			for (const { light, spill, cone, glows, power } of lights) {
 				light.intensity = lit ? power : 0;
 				spill.intensity = lit ? 2.4 : 0;
-				cone.visible = glow.visible = lit;
+				cone.visible = lit;
+				for (const glow of glows) glow.visible = lit;
 				(cone.material as THREE.ShaderMaterial).uniforms.floorY.value = floorY;
 			}
 		},

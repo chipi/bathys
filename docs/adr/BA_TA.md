@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.80 · 2026-12-29  
+> **Status** · v0.82 · 2026-12-30  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -132,7 +132,7 @@ serves, every page prerendered:
 | `/atlas/place/{id}/story` | A feature article: plate, sketch, scale figure, month strip and route map on a plain ground |
 | `/atlas/event/` | One shell for every event, which reads the id from the address and calls route 5 |
 | `/science`, `/science/{section}`, `/science/{section}/{article}` | The landing with the glossary, eleven section pages with the light, pressure and echo instruments, and each full science article. A title still to be written is named without a link |
-| `/science/figures/{id}` | One page per interactive figure (ADR-027, PRD-008, UXS-012): heading, the figure, source notes, sources and the review line, whole without scripts. Built today: the depth column (UXS-013), whose labels are placed at build (`web/src/lib/components/interactive/layout.ts`), and a dive on a section (UXS-014), drawn at build at two widths. A release builds a page, a card, a search record and a credit only for a figure with a recorded review. The figures' own code stays within 120 KB gzipped beyond shared chunks, is fetched only on these pages, and the data of each page, drawings included, within 3 MB (a figure that fetches data counts it per edition, RFC-022); `web/scripts/figure-budget.mjs` holds both after every build |
+| `/science/figures/{id}` | One page per interactive figure (ADR-027, PRD-008, UXS-012): heading, the figure, source notes, sources and the review line, whole without scripts. Built today: the depth column (UXS-013), whose labels are placed at build (`web/src/lib/components/interactive/layout.ts`), a dive on a section (UXS-014), drawn at build at two widths, the sea year by year (UXS-015) and a map played week by week (UXS-017). A release builds a page, a card, a search record and a credit only for a figure with a recorded review. The figures' own code stays within 120 KB gzipped beyond shared chunks, is fetched only on these pages, and the data of each page, drawings included, within 3 MB (a figure that fetches data counts it per edition, RFC-022); `web/scripts/figure-budget.mjs` holds both after every build |
 | `/stories`, `/stories/{id}` | The index and the written stories: verdicts, charts as SVG, a scorecard built from the verdicts, an evidence note behind each marked claim |
 | `/data` | The Sources page: a table of datasets filled from route 21 in the browser, with licence, cadence and the provider's page from a dataset snapshot when the build has one, and under it each listed dataset's citation, the snapshot's `credit_text`, at `#cite` (§contracts/dataset-snapshot; D236). It is prerendered with the headings and a line saying the list is not available yet |
 | `/credits`, `/colophon`, `/library` | Generated from the content at build (`web/src/lib/server/manifests.ts`): every picture and drawing a page shows, what Bathys makes itself, and every cited source once |
@@ -251,7 +251,7 @@ in the code. A part is met by choosing it on the craft, by pointer or by the arr
 says what it is. Without WebGL 2 or with scripts off the still and the text stand. A list of every part and
 the colouring by confidence are a writer's tools, built only with `BATHYS_MODEL_PARTS=1` and never into a release. A
 model with a `scene` has a second view, its dive (`/atlas/asset/{id}/model/dive`), which follows the stops of the
-figure it names and is played on the shared player (`components/player/`). The content is
+figure it names, or its own, and is stepped through or played on the shared player (`components/player/`). The content is
 §contracts/curated-files; how it is stored, loaded and drawn is RFC-021, draft; how it looks is UXS-011.
 
 ### science-lens
@@ -1204,7 +1204,7 @@ A map's record may hold `narrow` (ADR-028), a second file of the same map for a 
 The record of a stored chart, which is no map, has `chart: true` and `own: true`; the pages link it at full size as
 they do a map, and Credits lists it under Bathys charts.
 
-**Interactive figures** (ADR-027). A figure is written content: `type` (`column`, `section` or `years`), `title`,
+**Interactive figures** (ADR-027). A figure is written content: `type` (`column`, `section`, `years` or `map`), `title`,
 `line`, `still` (a picture or graphic id), `alt` and perhaps `still-alt` for the still alone, its words, `sources`
 and `reviewed`. A part of a science article, a mission or a story may name one in `interactive`, and then shows its
 still, its line and a link. A depth column lists `items`, each with the piece it links to (`ref`), its `depth-m`, its `line`, the words it
@@ -1230,6 +1230,13 @@ does (ADR-018). Nor does a rule read whether the quoted words support the senten
 that a sentence says no figure but a year or a date. A sentence writes `{to}` where it runs to the last day held,
 which the page fills from the values, and from the file's `to`, the day of the still, without them. The values come from route 28 when the page is open; the page
 without them shows the still and the sentences. The web build's data limit does not count them.
+
+**A map played week by week** (`map`) names its `under` and `over` pictures, its `place-names`, the `boxed` stretch
+of coast and its `editions`, each a run of years with its `tab`, `heading` and `says`. A sentence may carry a `claim`
+that `interactive-build` proves from the series, or the `source` it rests on; the content check holds that the source is
+listed, the two pictures exist and a sentence says no figure but a year, a date or its claim's `value`. The frames come
+from routes 28 and 29: one day in seven, a byte a cell for its class of difference from the usual, drawn at two cells to
+a cell of the quarter-degree source so that the edges run smooth, which the page says.
 
 **A dive on a section** lists its `stops` once, in order, each with its `minute` from `start`, a `title`, a `text`,
 perhaps a `clock`, a depth in `feet` and one `quote`, and what it is `held` to; with the `timeline` of depth over
@@ -1460,8 +1467,11 @@ come from a route, never from the file; which route is open.
 
 #### Craft models
 
-A model's `scene` is `{figure, reviewed, still, missions, note, water, floor, silt, snow, view, moments?, window?,
-cabin?, hatch?}`: `figure` an interactive figure of a section, `water` `[feet, colour, daylight]` from the surface down,
+A model's `scene` is `{figure | stops, reviewed, still, missions, note, water, floor, silt, snow, view, moments?, window?,
+cabin?, hatch?, lamps?, coral?}` (`lamps` light that is not the craft's, `coral` stalks on the floor whose rings of
+light run where a moment says `rings`): `figure` an interactive figure of a section; or `stops`, the scene's own day, each
+`{id, title, text, feet, lamps, citations, minute?, clock?, bar?, signs?, quote?}` with `citations` the model's sources
+and times given for every stop or for none (with none the dive shows no clock and is not played); `water` `[feet, colour, daylight]` from the surface down,
 `moments` by stop id. The content check asks that the figure, the still, each mission, each part and each stop named
 exist and that the water is listed downward; a release asks for the scene's own review.
 
@@ -2079,7 +2089,7 @@ used.
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
 | RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.8 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
-| RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.2 | ADR (pending) | The time map's gate | none |
+| RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.3 | ADR (pending) | The time map's gate | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -2145,6 +2155,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.82 · 2026-12-30 · §contracts/curated-files: a scene may carry its own stops.
+- v0.81 · 2026-12-29 · §contracts/curated-files: the `map` figure.
 - v0.80 · 2026-12-29 · §components/craft-model and §contracts/curated-files: a model's `scene` and its dive. `map`:
   RFC-021 v0.8.
 - v0.79 · 2026-12-29 · §contracts/curated-files: a dive's metres beside the account's feet.

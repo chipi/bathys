@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { metresOf } from '#lib/components/interactive/section.ts';
+	import { FOOT, metresOf } from '#lib/components/interactive/section.ts';
 	import DiveStage from '#lib/components/model/DiveStage.svelte';
 	import ViewLinks from '#lib/components/model/ViewLinks.svelte';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
@@ -37,9 +37,14 @@
 				<li>
 					<h3>{stop.title}</h3>
 					<p class="stamp">
-						{stop.feet === undefined
-							? stop.clock
-							: words.dive.at(stop.clock, words.dive.metres(number.format(metresOf(stop.feet))))}
+						{#if data.dive.own}
+							{words.dive.metres(number.format(Math.round(stop.feet! * FOOT)))}
+							({words.dive.feet(number.format(stop.feet!))}){stop.clock ? `, ${stop.clock}` : ''}
+						{:else}
+							{stop.feet === undefined
+								? stop.clock
+								: words.dive.at(stop.clock, words.dive.metres(number.format(metresOf(stop.feet))))}
+						{/if}
 					</p>
 					<p>{stop.text}</p>
 					{#if stop.quote}
@@ -47,6 +52,14 @@
 							<p>“{stop.quote.text}”</p>
 							<cite>{stop.quote.by}</cite>
 						</blockquote>
+					{/if}
+					{#if data.dive.own}
+						<p class="stamp">
+							{words.dive.told}:
+							{#each stop.told as source, at (at)}
+								{at ? '; ' : ''}<a href={source.href}>{source.label}</a>
+							{/each}
+						</p>
 					{/if}
 				</li>
 			{/each}

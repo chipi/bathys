@@ -1222,7 +1222,120 @@
 		}
 	],
 	"scene": {
-		"figure": "test-dive",
+		"stops": [
+			{
+				"id": "leave",
+				"title": "Under way",
+				"text": "The made-up hatch closes.",
+				"lamps": "off",
+				"minute": 0,
+				"bar": 1,
+				"feet": 0,
+				"clock": "08:00",
+				"citations": [
+					{
+						"key": "s1"
+					}
+				],
+				"quote": {
+					"text": "we began at 8:00 a.m.",
+					"by": "A made-up pilot, 1900",
+					"source": "s1"
+				}
+			},
+			{
+				"id": "dark",
+				"title": "Dark water",
+				"text": "The made-up water is dark here.",
+				"lamps": "blink",
+				"minute": 30,
+				"bar": 305,
+				"feet": 9800,
+				"clock": "08:30",
+				"citations": [
+					{
+						"key": "s1"
+					}
+				],
+				"quote": {
+					"text": "the made-up water was dark at 9,800 feet",
+					"by": "A made-up pilot, 1900",
+					"source": "s1"
+				}
+			},
+			{
+				"id": "lamps",
+				"title": "The lamps tried",
+				"text": "A made-up test of the lamps.",
+				"lamps": "blink",
+				"minute": 40,
+				"bar": 510,
+				"feet": 19000,
+				"clock": "08:40",
+				"citations": [
+					{
+						"key": "s1"
+					}
+				]
+			},
+			{
+				"id": "floor",
+				"title": "The floor",
+				"text": "They settle on the made-up floor.",
+				"lamps": "on",
+				"minute": 60,
+				"bar": 930,
+				"feet": 29528,
+				"clock": "09:00",
+				"citations": [
+					{
+						"key": "s1"
+					}
+				],
+				"signs": [
+					"silt"
+				],
+				"quote": {
+					"text": "we settled on the made-up floor",
+					"by": "A made-up pilot, 1900",
+					"source": "s1"
+				}
+			},
+			{
+				"id": "leaving",
+				"title": "Leaving",
+				"text": "The made-up ballast falls away.",
+				"lamps": "on",
+				"minute": 80,
+				"bar": 930,
+				"feet": 29528,
+				"clock": "09:20",
+				"citations": [
+					{
+						"key": "s1"
+					}
+				],
+				"signs": [
+					"shot",
+					"silt"
+				]
+			},
+			{
+				"id": "surface",
+				"title": "Up again",
+				"text": "Back on top of the made-up sea.",
+				"lamps": "off",
+				"minute": 120,
+				"bar": 1,
+				"feet": 0,
+				"clock": "10:00",
+				"citations": [
+					{
+						"key": "s1"
+					}
+				]
+			}
+		],
 		"reviewed": {
 			"on": "2026-01-02",
 			"file": "test-review.md"

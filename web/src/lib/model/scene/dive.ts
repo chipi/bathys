@@ -17,6 +17,8 @@ export interface Moment {
 	full: number;
 	particles: Particles;
 	glimmer: boolean;
+	// Rings of light run along the coral.
+	rings: boolean;
 }
 
 export type View = 'out' | 'window' | 'cabin';
@@ -83,7 +85,8 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		silt: false,
 		full: 1,
 		particles: 'none',
-		glimmer: false
+		glimmer: false,
+		rings: false
 	};
 	let view: View = 'out';
 	const gaze = { yaw: 0, pitch: 0 };
@@ -108,6 +111,8 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	let playing = false;
 	let grown = 0;
 	let clock = 0;
+	// The coral's rings run on for a while after a stop is reached, then rest where they are.
+	let running = 0;
 	let frame = 0;
 	let previous = 0;
 	let frames = 0;
@@ -135,6 +140,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 			grown,
 			particles: moment.particles,
 			glimmer: moment.glimmer,
+			rings: moment.rings,
 			near: view === 'window',
 			clock
 		});
@@ -223,10 +229,17 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		if (!width || !height) return;
 		const narrow = width < 700;
 		const box = craft.box();
-		if (!narrow) box.expandByPoint(new THREE.Vector3(...world.view.include));
+		// Where coral stands by the craft, a phone steps back too: the coral is what its stop shows.
+		const beside = !narrow || !!world.coral;
+		if (beside) box.expandByPoint(new THREE.Vector3(...world.view.include));
 		const reserved = narrow ? height * 0.34 : height * 0.2;
-		camera.setViewOffset(width, height, 0, reserved / 2, width, height);
-		stage.fly(stage.fit(box, world.view.dir, narrow ? 1.08 : 1.3), 0);
+		// An upright craft fills a phone from top to bottom: it stands lower and to the left, clear of
+		// the depth, which takes the head's right corner.
+		const upright = narrow && !world.coral && box.max.y - box.min.y > 1.5 * (box.max.x - box.min.x);
+		const aside = upright ? width * 0.14 : 0;
+		const lower = upright ? height * 0.1 : 0;
+		camera.setViewOffset(width, height, aside, reserved / 2 - lower, width, height);
+		stage.fly(stage.fit(box, world.view.dir, upright ? 1.4 : narrow ? 1.08 : 1.3), 0);
 	}
 
 	function sync() {
@@ -248,17 +261,17 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
 		previous = now;
 		if (sync() && (!moved || view !== 'out')) place();
-		if (playing && !options.reducedMotion) {
-			clock += dt;
-			sea.drift(dt * 0.35 * sinking);
-		}
+		const rings = moment.rings && running > 0 && !options.reducedMotion;
+		if (rings) running -= dt || 1 / 60;
+		if ((playing || rings) && !options.reducedMotion) clock += dt;
+		if (playing && !options.reducedMotion) sea.drift(dt * 0.35 * sinking);
 		const moving = view === 'out' && stage.step(dt || 1 / 60);
 		apply(dt);
 		renderer.render(scene, camera);
 		container.dataset.frames = String(++frames);
 		labels();
 		if (frames === 1) options.onReady();
-		if (playing || moving) return invalidate();
+		if (playing || moving || (rings && running > 0)) return invalidate();
 		previous = 0;
 		container.dataset.rest = String(!frame);
 	}
@@ -302,6 +315,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		},
 		show(next) {
 			if (next.feet !== moment.feet) sinking = next.feet > moment.feet ? 1 : -1;
+			if (next.rings) running = 8;
 			moment = next;
 			invalidate();
 		},

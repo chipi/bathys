@@ -16,7 +16,10 @@
 	let { figure, state = 'ready', children }: Props = $props();
 </script>
 
-<article class={['ifig-frame', { broad: !!(figure.section || figure.years) }]} data-state={state}>
+<article
+	class={['ifig-frame', { broad: !!(figure.section || figure.years || figure.map) }]}
+	data-state={state}
+>
 	<header>
 		<p class="crumb"><a href="/science">{science.name}</a> / {figure.title}</p>
 		<h1>{figure.title}</h1>

@@ -745,6 +745,7 @@ def test_the_schemas_hold_the_limits_of_a_map(content: Path, name: str, change) 
 
 MODEL = "model/test-sub.json"
 DIVING = "model/test-habitat.json"
+OWN_DAY = "model/test-auv.json"
 
 
 def named(document: dict, part: str) -> dict:
@@ -805,6 +806,10 @@ MODEL_FAULTS = [
     (DIVING, lambda d: d["scene"]["window"].update(part="keel"), "the scene names 'keel'"),
     (DIVING, lambda d: d["scene"]["cabin"]["parts"].append("keel"), "the scene names 'keel'"),
     (DIVING, lambda d: d["scene"]["moments"].update(nowhere={}), "no stop of its figure"),
+    (OWN_DAY, lambda d: d["scene"]["stops"][0]["citations"][0].update(key="s9"), "cites no source"),
+    (OWN_DAY, lambda d: d["scene"]["stops"][1].update(id="leave"), "share an id"),
+    (OWN_DAY, lambda d: d["scene"]["stops"][0].update(minute=1), "for some and not all"),
+    (OWN_DAY, lambda d: d["scene"].update(figure="test-dive"), "schema"),
     (MODEL, lambda d: d["presets"][0].update(studio={"background": "#d3d3d3"}), "schema"),
 ]
 
@@ -1134,6 +1139,34 @@ YEARS_FAULTS = [
 @pytest.mark.parametrize("change,message", YEARS_FAULTS)
 def test_a_chart_of_the_years_holds_to_its_rules(content: Path, change, message: str) -> None:
     edit(content, YEARS, change)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
+MAP = "interactive/test-map.json"
+
+
+def first_edition(document: dict) -> dict:
+    return document["editions"][0]
+
+
+# One planted fault for each rule of a map played week by week.
+MAP_FAULTS = [
+    (lambda d: d["editions"].append(dict(first_edition(d))), "edition 'later' repeats"),
+    (lambda d: first_edition(d).update(first=1985), "its years are the wrong way round"),
+    (lambda d: first_edition(d)["says"][0].update(text="It is 3 degrees warmer."), "3 is said and"),
+    (lambda d: d["editions"][1]["says"][0].update(source="s9"), "s9"),
+    (lambda d: d.update(under="no-such-picture"), "no-such-picture"),
+    (lambda d: d.update(over="no-such-picture"), "no-such-picture"),
+    (lambda d: d.pop("to"), "schema: (root): 'to'"),
+    (lambda d: d.pop("boxed"), "schema: (root): 'boxed'"),
+    (lambda d: d.update(pressure={}), "test-map.json: schema"),
+]
+
+
+@pytest.mark.parametrize("change,message", MAP_FAULTS)
+def test_a_map_played_week_by_week_holds_to_its_rules(content: Path, change, message: str) -> None:
+    edit(content, MAP, change)
     done = run(content, "--no-source-check")
     assert done.returncode == 1 and message in done.stdout, done.stdout
 

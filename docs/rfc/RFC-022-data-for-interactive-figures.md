@@ -1,6 +1,6 @@
 # RFC-022 — Data for interactive figures
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §contracts/route-table · TA §constraints/every-number-has-evidence ·
 > TA §constraints/no-provider-data-in-repo · TA §constraints/hermetic-build  
 > **Related** · PRD-008, ADR-027, RFC-002, RFC-014  
@@ -59,7 +59,7 @@ home of the areas, the classes of a frame and the claims a figure may make.
   the build.
 
 A first run on the held files, 1982 to 25 December 2026, without the database record: the time map's bundle of 2,348
-days took under half a minute and its six years of frames are 0.43 MB gzipped; the year chart's, of 16,430 days, took a
+days took under half a minute and its six years of frames, drawn at two cells to a source cell, are under 1 MB gzipped, the larger edition about 0.6 MB; the year chart's, of 16,430 days, took a
 little over three minutes and its series are 0.55 MB before compression. Both are within the 3 MB of a figure.
 
 ## Alternatives considered

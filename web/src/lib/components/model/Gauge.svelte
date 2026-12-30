@@ -50,6 +50,11 @@ and a slender scale down the edge with the light's zones and one mark for Everes
 	}
 	img {
 		inline-size: 128px;
+		/* An upright craft is taller than it is wide: its marker keeps to the head of the scale. */
+		block-size: auto;
+		max-block-size: 112px;
+		object-fit: contain;
+		object-position: right;
 		margin-inline-start: auto;
 		display: block;
 		filter: brightness(0) invert(1) opacity(0.7);

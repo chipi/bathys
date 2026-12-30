@@ -1,4 +1,5 @@
-// A craft's dive: the scene, and the same day in words. The stops are the figure's, and no copy of them.
+// A craft's dive: the scene, and the same day in words. The stops are the figure's, and no copy of them,
+// or the scene's own where no figure tells the day.
 import { error } from '@sveltejs/kit';
 import { modelAddress, modelDataAddress } from '#lib/address.ts';
 import { divingModels, modelView, stillOf, viewLinks } from '#lib/server/models.ts';
@@ -18,7 +19,7 @@ export const load: PageServerLoad = ({ params }) => {
 	if (!found) error(404, 'No dive of this craft');
 	const { model, dive } = found;
 	const view = modelView(model);
-	const { stops, timeline, length, start, rest, craft } = dive;
+	const { stops, timeline, length, start, rest, craft, own } = dive;
 	return {
 		id: view.id,
 		fullName: view.fullName,
@@ -32,7 +33,7 @@ export const load: PageServerLoad = ({ params }) => {
 		still: stillOf(model, model.scene!.still),
 		model: modelAddress(view.id),
 		dataHref: modelDataAddress(view.id),
-		dive: { stops, timeline, length, start, rest, craft: craft.src },
+		dive: { stops, timeline, length, start, rest, craft: craft.src, own },
 		share: shareImage(view.fullName, model.scene!.still)
 	};
 };

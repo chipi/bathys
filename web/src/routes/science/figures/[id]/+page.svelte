@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Column from '#lib/components/interactive/Column.svelte';
 	import YearChart from '#lib/components/interactive/YearChart.svelte';
+	import TimeMap from '#lib/components/interactive/TimeMap.svelte';
 	import Section from '#lib/components/interactive/Section.svelte';
 	import Frame from '#lib/components/interactive/Frame.svelte';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
@@ -37,6 +38,8 @@ would move when the real one arrived. -->
 				<Section section={data.figure.section} />
 			{:else if data.figure.years}
 				<YearChart id={data.figure.id} years={data.figure.years} />
+			{:else if data.figure.map}
+				<TimeMap id={data.figure.id} map={data.figure.map} />
 			{/if}
 		{/key}
 	</Frame>
