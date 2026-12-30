@@ -177,7 +177,7 @@ describe('the figures', () => {
 			{
 				value: '1 of 2',
 				label:
-					'of our reefs is at eight heat weeks or more, where sensitive corals are likely to die, 29 December. A heat week is one week at 1 °C (1.8 °F) above the warmest usual month, added up over the last twelve weeks.'
+					'of our reefs is at eight heat weeks or more, where sensitive corals are likely to die, 29 December'
 			},
 			{
 				value: '2 of 2',
