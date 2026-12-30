@@ -137,7 +137,7 @@ export interface FeatureArticle extends Piece {
 }
 
 export interface Ordering {
-	atlas?: {
+	atlas: {
 		lead: string;
 		line: string;
 		follow: string[];

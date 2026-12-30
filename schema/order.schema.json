@@ -3,7 +3,7 @@
   "$id": "bathys:order",
   "title": "Reading order",
   "type": "object",
-  "required": ["sections", "lead_story", "collections"],
+  "required": ["sections", "lead_story", "collections", "atlas"],
   "additionalProperties": false,
   "properties": {
     "sections": { "type": "array", "items": {"$ref": "bathys:common#/$defs/slug"}, "uniqueItems": true },
@@ -20,6 +20,7 @@
         "dives": { "type": "array", "items": {"$ref": "bathys:common#/$defs/slug"}, "uniqueItems": true, "maxItems": 3 },
         "pictures": {
           "type": "object",
+          "required": ["place", "species", "asset", "mission", "organization", "articles"],
           "additionalProperties": false,
           "properties": {
             "place": { "$ref": "bathys:common#/$defs/slug" },
