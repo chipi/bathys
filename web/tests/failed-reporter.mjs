@@ -4,9 +4,14 @@
 import { writeFileSync } from 'node:fs';
 import { relative } from 'node:path';
 
+/** @type {Record<string, string>} */
 const HOW = { AssertionError: 'assertion', TestTimeoutError: 'timeout' };
 
 export default class {
+	/**
+	 * @param {ReadonlyArray<import('vitest/node').TestModule>} modules
+	 * @param {ReadonlyArray<unknown>} unhandled
+	 */
 	onTestRunEnd(modules, unhandled) {
 		const to = process.env.BATHYS_FAILED_TESTS;
 		if (!to) return;
@@ -16,7 +21,7 @@ export default class {
 			let found = 0;
 			for (const test of module.children.allTests('failed')) {
 				found += 1;
-				const how = HOW[test.result().errors?.[0]?.name] ?? 'other';
+				const how = HOW[test.result().errors?.[0]?.name ?? ''] ?? 'other';
 				const took = Math.round(test.diagnostic()?.duration ?? 0);
 				lines.push(`${file}:${test.location?.line ?? 0} ${how} ${took} ms`);
 			}
