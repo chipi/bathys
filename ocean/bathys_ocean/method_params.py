@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 
-from . import climatology
+from . import climatology, named_areas
 
 
 @dataclass(frozen=True)
@@ -40,7 +40,7 @@ CURRENT = Params(
     lead_in_days=30,
     area_category="median",
     min_gap_degc=0.1,
-    share_south=-60.0,
-    share_north=60.0,
+    share_south=float(named_areas.BAND.south),
+    share_north=float(named_areas.BAND.north),
     final_lag_days=7,
 )

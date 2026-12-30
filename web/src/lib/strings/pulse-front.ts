@@ -1,3 +1,4 @@
+import { averageOf, dataLate, stateLine } from './pulse-shared.ts';
 // The words of the Pulse page above its figures. Every number and name in them comes from the data.
 export const front = {
 	without: 'The ocean’s heat today',
@@ -74,12 +75,17 @@ export const front = {
 		`${strength} · ${days} days · peak ${peak}`,
 	million: (value: string) => `${value} million km²`,
 	strip: {
-		share: (day: string) => `of the ocean in a heatwave, ${day}`,
-		anom: 'above the 1971 to 2000 average',
+		share: (day: string, soFar: string) =>
+			`of the ocean in a heatwave, ${day}${soFar ? `; the year so far averages ${soFar}` : ''}`,
+		anom: 'above usual',
 		peru: 'off Peru'
 	},
-	stateLine: (temperatures: string, heatwaves: string, late: boolean) =>
-		`Temperatures to ${temperatures}, heatwaves to ${heatwaves}; the newest weeks are preliminary.${late ? ' The data is late.' : ''}`,
+	stateLine: (temperatures: string, heatwaves: string, late: boolean, day: string) =>
+		stateLine(
+			`Temperatures to ${temperatures}, heatwaves to ${heatwaves}`,
+			averageOf(1971, 2000),
+			late ? dataLate(day) : ''
+		),
 	years: {
 		title: 'Warmer, decade by decade',
 		line: (first: string) => `Every line is one year since ${first}`,
@@ -143,11 +149,14 @@ export const front = {
 		kinds: { anomaly: 'Warmer than average', sst: 'Temperature', share: 'Share in a heatwave' },
 		move: 'Move along the line to read any day.',
 		less: 'Against the warmer years 1991 to 2020, less of the ocean counts.',
+		lessInstead: 'Chosen instead, 1991 to 2020 is warmer, and less of the ocean counts.',
 		anomaly: 'Against the 1971 to 2000 average, 60°S to 60°N.',
 		sst: 'The mean of the ocean from 60°S to 60°N.',
 		highest: (value: string, day: string) => `highest: ${value}, ${day}`,
 		preliminary: 'preliminary',
 		slider: 'Day read from the chart',
+		none: 'There are no values for this choice.',
+		failed: 'The daily values are not here just now.',
 		to: (day: string) => `To ${day}.`,
 		table: 'First, last, lowest and highest day'
 	},
@@ -171,5 +180,23 @@ export const front = {
 		take: 'To take along',
 		tables: 'Every figure as a table, with its source and citation'
 	},
-	failed: 'The day’s data could not be loaded.'
+	failed: 'The day’s data could not be loaded.',
+	// What a finger, the pointer or the arrow keys read from the drawings.
+	read: {
+		hint: 'Touch or point at a chart to read it; the arrow keys do the same.',
+		nino: 'Off Peru, two showings side by side: arrow keys read one day',
+		seasons: 'The share of the ocean in a heatwave, through each year: arrow keys read one day',
+		yearly: 'The share of each year: arrow keys read one year',
+		years: 'Every year’s temperature: arrow keys read one day',
+		seas: 'Five seas over twelve months: arrow keys read one day in all five',
+		degrees: (name: string | number, value: string) => `${name}: ${value} °C`,
+		share: (year: string | number, value: string) => `${year}: ${value}% of the ocean`,
+		none: (name: string | number) => `${name}: no value for this day`,
+		coldest: (year: string, value: string) => `coldest, ${year}: ${value} °C`,
+		warmest: (year: string, value: string) => `warmest, ${year}: ${value} °C`,
+		least: (year: string, value: string) => `least, ${year}: ${value}%`,
+		most: (year: string, value: string) => `most, ${year}: ${value}%`,
+		compare: 'Compare with',
+		no: 'no year'
+	}
 } as const;

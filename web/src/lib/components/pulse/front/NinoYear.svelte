@@ -11,6 +11,8 @@
 		type PulseData
 	} from './front.ts';
 	import { across } from './paint.ts';
+	import Reader from '../chart/Reader.svelte';
+	import { nearestIndex } from '../chart/read.ts';
 	import Under from './Under.svelte';
 
 	let { data }: { data: PulseData } = $props();
@@ -56,6 +58,16 @@
 	const months = $derived(
 		monthsFrom(days[0], days.at(-1)!).map((one) => ({ ...one, at: x(one.day) }))
 	);
+
+	// One day, read in all five.
+	const across5 = $derived(days.map((day) => daysBetween(days[0], day) / span));
+	const said = (k: number) => [
+		dated(days[k]),
+		...rows.map((row) => words.read.degrees(row.name, signed(row.values[k])))
+	];
+
+	// The day a finger reads: each sea's figure says that day's value.
+	let held = $state<number | null>(null);
 
 	let canvas = $state<HTMLCanvasElement>();
 	// Twice the size it is shown at on a wide screen.
@@ -120,47 +132,60 @@
 					: ''}
 				{words.nino.below}
 			</p>
-			<div class="rows">
-				{#each rows as row (row.sea)}
-					<div class="row">
-						<p>
-							<span>{row.name}</span><small>{row.note}</small><b>{signed(row.last)} °C</b>
-						</p>
-						<svg viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
-							<defs>
-								<linearGradient
-									id="pf-heat-{row.sea}"
-									gradientUnits="userSpaceOnUse"
-									x1="0"
-									x2="0"
-									y1={y(top)}
-									y2={y(0)}
+			<Reader
+				label={words.read.seas}
+				count={days.length}
+				place={(i) => ({ x: across5[i] })}
+				find={(f) => nearestIndex(across5, f)}
+				say={said}
+				shown={(k) => [dated(days[k])]}
+				rows={1}
+				bind:at={held}
+			>
+				<div class="rows">
+					{#each rows as row (row.sea)}
+						<div class="row">
+							<p>
+								<span>{row.name}</span><small>{row.note}</small><b
+									>{signed(held === null ? row.last : (row.values[held] ?? row.last))} °C</b
 								>
-									<stop stop-color="#a02a4a" />
-									<stop offset=".45" stop-color="#d2553f" />
-									<stop offset=".8" stop-color="#dd9a55" stop-opacity=".8" />
-									<stop offset="1" stop-color="#dd9a55" stop-opacity=".25" />
-								</linearGradient>
-							</defs>
-							{#each months as one (one.day)}<path class="month" d="M{one.at} 0V80" />{/each}
-							<path class="base" d="M0 {y(0)}H1000" />
-							<path
-								fill="url(#pf-heat-{row.sea})"
-								d="M0 {y(0)}{row.line.replace('M', 'L')}L1000 {y(0)}Z"
-							/>
-							<path class="line" d={row.line} />
-						</svg>
-					</div>
-				{/each}
-				<p class="months" aria-hidden="true">
-					{#each months as one (one.day)}
-						<span class={{ thin: one.thin, end: one.at > 950 }} style:left="{one.at / 10}%">
-							{month(one.m)}
-							{#if one.year}<small>{one.year}</small>{/if}
-						</span>
+							</p>
+							<svg viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
+								<defs>
+									<linearGradient
+										id="pf-heat-{row.sea}"
+										gradientUnits="userSpaceOnUse"
+										x1="0"
+										x2="0"
+										y1={y(top)}
+										y2={y(0)}
+									>
+										<stop stop-color="#a02a4a" />
+										<stop offset=".45" stop-color="#d2553f" />
+										<stop offset=".8" stop-color="#dd9a55" stop-opacity=".8" />
+										<stop offset="1" stop-color="#dd9a55" stop-opacity=".25" />
+									</linearGradient>
+								</defs>
+								{#each months as one (one.day)}<path class="month" d="M{one.at} 0V80" />{/each}
+								<path class="base" d="M0 {y(0)}H1000" />
+								<path
+									fill="url(#pf-heat-{row.sea})"
+									d="M0 {y(0)}{row.line.replace('M', 'L')}L1000 {y(0)}Z"
+								/>
+								<path class="line" d={row.line} />
+							</svg>
+						</div>
 					{/each}
-				</p>
-			</div>
+					<p class="months" aria-hidden="true">
+						{#each months as one (one.day)}
+							<span class={{ thin: one.thin, end: one.at > 950 }} style:left="{one.at / 10}%">
+								{month(one.m)}
+								{#if one.year}<small>{one.year}</small>{/if}
+							</span>
+						{/each}
+					</p>
+				</div>
+			</Reader>
 			<div class="vh">
 				<table>
 					<caption>{words.nino.lead}</caption>

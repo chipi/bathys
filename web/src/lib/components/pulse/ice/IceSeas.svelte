@@ -2,6 +2,8 @@
 for that day. -->
 <script lang="ts">
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
+	import Reader from '../chart/Reader.svelte';
+	import { nearestIndex } from '../chart/read.ts';
 	import { late, longDay, month, shortDay } from '../front/front.ts';
 	import type { EvidenceRecord } from '#lib/api.ts';
 	import { linePath } from './draw.ts';
@@ -55,6 +57,18 @@ for that day. -->
 		return share === null ? words.where.noUsual : `${Math.round(share * 100)}%`;
 	};
 	const height = $derived(seas.length * RH + 28);
+
+	// One day, read in all six.
+	function said(i: number): string[] {
+		const [, first] = seas[0];
+		const day = new Date(Date.parse(first.first) + first.days[i] * 86_400_000);
+		return [
+			`${longDay(day.toISOString().slice(0, 10))}, ${words.read.seasUnit}`,
+			...seas.map(([key, sea]) =>
+				words.read.sea(words.seas[key].name, sea.now[i].toFixed(2), sea.usual[i].toFixed(2))
+			)
+		];
+	}
 </script>
 
 <section
@@ -65,38 +79,48 @@ for that day. -->
 >
 	<h2 id="pi-where-h">{anyMissing(data) ? words.where.title : words.where.titlePlain}</h2>
 	<p class="lead">{words.where.lead(longDay(data.shown), shortDay(data.shown))}</p>
-	<div bind:clientWidth={width}>
-		<svg {width} {height} aria-hidden="true">
-			<defs>
-				<linearGradient id="pi-ice" x2="0" y2="1">
-					<stop stop-color="#eef7fb" />
-					<stop offset="1" stop-color="#a9c9d9" />
-				</linearGradient>
-			</defs>
-			{#each months as one, i (one.of)}
-				<path class="month" d="M{x(one.day)} 0V{height - 24}" />
-				<!-- A name with no room before the edge is left out. -->
-				{#if (width > 600 || i % 3 === 0) && x(one.day) < width - 28}
-					<text class="tk" x={x(one.day) + 2} y={height - 4}>{month(one.of)}</text>
-				{/if}
-			{/each}
-			{#each rows as { key, sea, drawn } (key)}
-				<path class="missing" d={drawn.either} />
-				<path d={drawn.held} fill="url(#pi-ice)" />
-				<path class="usual" d={drawn.usual} />
-				<path class="floor" d="M0 {drawn.floor}H{width}" />
-				<text class="name" x="0" y={drawn.floor - (narrow ? 92 : 76)}>
-					{words.seas[key].name}{#if !narrow}<tspan class="tk" dx="10"
-							>{words.seas[key].where}</tspan
-						>{/if}
-				</text>
-				{#if narrow && words.seas[key].where}
-					<text class="tk" x="0" y={drawn.floor - 76}>{words.seas[key].where}</text>
-				{/if}
-				<text class="share" x={width} y={drawn.floor - (narrow ? 92 : 76)}>{percent(sea)}</text>
-			{/each}
-		</svg>
-	</div>
+	<Reader
+		label={words.read.seas}
+		count={seas[0][1].days.length}
+		page={6}
+		place={(i) => ({ x: seas[0][1].days[i] / 364 })}
+		find={(f) => nearestIndex(seas[0][1].days, f * 364)}
+		say={said}
+		stand="free"
+	>
+		<div bind:clientWidth={width}>
+			<svg {width} {height} aria-hidden="true">
+				<defs>
+					<linearGradient id="pi-ice" x2="0" y2="1">
+						<stop stop-color="#eef7fb" />
+						<stop offset="1" stop-color="#a9c9d9" />
+					</linearGradient>
+				</defs>
+				{#each months as one, i (one.of)}
+					<path class="month" d="M{x(one.day)} 0V{height - 24}" />
+					<!-- A name with no room before the edge is left out. -->
+					{#if (width > 600 || i % 3 === 0) && x(one.day) < width - 28}
+						<text class="tk" x={x(one.day) + 2} y={height - 4}>{month(one.of)}</text>
+					{/if}
+				{/each}
+				{#each rows as { key, sea, drawn } (key)}
+					<path class="missing" d={drawn.either} />
+					<path d={drawn.held} fill="url(#pi-ice)" />
+					<path class="usual" d={drawn.usual} />
+					<path class="floor" d="M0 {drawn.floor}H{width}" />
+					<text class="name" x="0" y={drawn.floor - (narrow ? 92 : 76)}>
+						{words.seas[key].name}{#if !narrow}<tspan class="tk" dx="10"
+								>{words.seas[key].where}</tspan
+							>{/if}
+					</text>
+					{#if narrow && words.seas[key].where}
+						<text class="tk" x="0" y={drawn.floor - 76}>{words.seas[key].where}</text>
+					{/if}
+					<text class="share" x={width} y={drawn.floor - (narrow ? 92 : 76)}>{percent(sea)}</text>
+				{/each}
+			</svg>
+		</div>
+	</Reader>
 	<div class="vh">
 		<table>
 			<caption>{words.where.lead(longDay(data.shown), shortDay(data.shown))}</caption>
@@ -123,6 +147,8 @@ for that day. -->
 	{/if}
 	<p class="source">
 		{words.where.foot(...data.baseline)}
+		{words.strip.basis(longDay(data.shown), shortDay(data.shown), ...data.baseline)}
+		{words.strip.counted}
 		{#if now > 0 && late(data.shown, now)}{words.where.late(longDay(data.shown))}{/if}
 	</p>
 	{#if evidence}

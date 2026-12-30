@@ -6,6 +6,7 @@ import type { UnderData } from './components/pulse/front/under.ts';
 import type { PulseData } from './components/pulse/front/front.ts';
 import type { IceData } from './components/pulse/ice/ice.ts';
 import type { ReefData } from './components/pulse/reefs/reefs.ts';
+import type { Answer as WatchAnswer, Listed as WatchListed } from './watch/types.ts';
 
 export interface Evidence {
 	id: number;
@@ -674,4 +675,63 @@ export async function figureSeries(id: string, leave: AbortSignal): Promise<Figu
 		throw new Error(`${path}: an answer of another shape`);
 	}
 	return answer;
+}
+
+// The answers of the data products (RFC-023). A 200 of another shape is a failed request.
+const watchTodayShape = shape({
+	id: text,
+	question: text,
+	value: number,
+	unit: text,
+	subject: text,
+	day,
+	newest_input_day: day,
+	lag_days: number,
+	state: oneOf('current', 'late'),
+	provider: text,
+	provider_delay_days: number,
+	last_loaded: day,
+	facts: listOf(shape({ key: text, unit: orNull(text), day: orNull(day), subject: orNull(text) })),
+	revision: text,
+	method_version: text,
+	evidence: listOf(record)
+});
+const watchListShape = shape({ answers: listOf(watchTodayShape) });
+const watchAnswerShape = shape({
+	today: watchTodayShape,
+	history: shape({
+		series: listOf(shape({ key: text, choice: text, first: day, values: listOf(orNull(number)) })),
+		preliminary: listOf(day),
+		marks: listOf(shape({ key: text, series: text, value: number, day }))
+	}),
+	map: orNull(
+		shape({
+			columns: number,
+			rows: number,
+			west: number,
+			north: number,
+			day,
+			sentence: text,
+			classes: listOf(shape({ code: number, word: text }))
+		})
+	),
+	citation: shape({ text, credit_line: text, provider_url: text }),
+	method: shape({ version: text, history_from: day })
+});
+
+export function watchList(leave: AbortSignal): Promise<{ answers: WatchListed[] }> {
+	return getShaped('/watch', watchListShape, leave);
+}
+
+export function watchAnswer(id: string, leave: AbortSignal): Promise<WatchAnswer> {
+	return getShaped(`/watch/${encodeURIComponent(id)}`, watchAnswerShape, leave);
+}
+
+export async function watchGrid(id: string, rev: string, leave: AbortSignal): Promise<Uint8Array> {
+	const path = `/watch/${encodeURIComponent(id)}/map?rev=${encodeURIComponent(rev)}`;
+	const response = await fetch(BASE + path, {
+		signal: AbortSignal.any([leave, AbortSignal.timeout(FILE_TIME_LIMIT_MS)])
+	});
+	if (!response.ok) throw new Error(`${path}: ${response.status}`);
+	return new Uint8Array(await response.arrayBuffer());
 }

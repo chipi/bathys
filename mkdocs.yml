@@ -58,6 +58,8 @@ nav:
       - "UXS-018 Pulse, sea ice": uxs/UXS-018-pulse-ice.md
       - "UXS-019 Pulse, reefs": uxs/UXS-019-pulse-reefs.md
       - "UXS-020 Pulse, slow changes": uxs/UXS-020-pulse-slow-changes.md
+      - "UXS-021 What we watch": uxs/UXS-021-what-we-watch.md
+      - "UXS-022 A watch page": uxs/UXS-022-a-watch-page.md
   - Open questions (RFCs):
       - rfc/index.md
       - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md
@@ -82,6 +84,7 @@ nav:
       - "RFC-021 Craft models": rfc/RFC-021-craft-models-data-loading-and-views.md
       - "RFC-022 Data for interactive figures": rfc/RFC-022-data-for-interactive-figures.md
       - "RFC-023 Data products": rfc/RFC-023-data-products.md
+      - "RFC-025 Ship models": rfc/RFC-025-ship-models.md
       - "RFC template": rfc/RFC_TEMPLATE.md
   - Decisions (ADRs):
       - adr/index.md
@@ -127,6 +130,7 @@ nav:
       - "Map plates": recipes/map-plates.md
       - "Plate charts": recipes/plate-charts.md
       - "Catalogue entry": recipes/catalogue-entry.md
+      - "Ship model": recipes/ship-model.md
       - "Picking pictures": recipes/picking-pictures.md
       - "Glossary term": recipes/glossary-term.md
       - "Connecting content": recipes/connecting-content.md
@@ -134,6 +138,7 @@ nav:
   - Prototypes: prototypes.md
   - Research:
       - research/README.md
+      - "What we watch: an independent review": research/2026-12-30-what-we-watch-review.md
       - "Shinkai 6500's dive scene: the words": research/2026-12-30-shinkai-dive-scene-review.md
       - "Shinkai 6500's dive scene: the living things": research/2026-12-30-shinkai-life-review.md
       - "Shinkai 6500's dive scene: water and physics": research/2026-12-30-shinkai-water-review.md

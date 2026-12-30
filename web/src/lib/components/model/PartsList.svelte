@@ -29,7 +29,9 @@
 							{part.count > 1 ? words.parts.counted(part.name, part.count) : part.name}
 						</h3>
 						<p class="mv-meta">
-							<span class="mv-conf c-{part.confidence}">{words.confidence[part.confidence]}</span>
+							<span class="mv-conf c-{part.confidence}"
+								>{part.how ?? words.confidence[part.confidence]}</span
+							>
 							<span>{part.size}</span>
 							{#if !part.modelled}<span>{words.parts.notDrawn}</span>{/if}
 						</p>

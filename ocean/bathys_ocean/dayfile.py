@@ -23,7 +23,7 @@ import logging
 import os
 import struct
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 from typing import Sequence
@@ -43,6 +43,11 @@ ROWS, COLS = 720, 1440
 SCALE = 100
 MISSING = -32768
 LAND = 255
+#: The range NOAA's daily files declare valid (``valid_min``, ``valid_max``), in hundredths. A day
+#: file holds every value of its source; a value outside its range is read as missing, as the
+#: readers of the raw files read it (RFC-023). On 9 February 2026, 21 cells off eastern North
+#: America hold an anomaly of -12 to -16 degrees.
+VALID = {"sst": (-300, 4500), "anom": (-1200, 1200), "err": (0, 1000)}
 
 # BA-03 §1.3, read and cleared there; only the operator command sets ``show`` (RFC-014).
 PROVIDER = "NOAA NCEI"
@@ -164,6 +169,17 @@ def decode(content: bytes) -> Day:
         for i in range(3)
     ]
     return Day(date(stamp // 10000, stamp // 100 % 100, stamp % 100), *planes, mask)
+
+
+def read_valid(content: bytes) -> Day:
+    """A day file as every number is worked out from it: ``decode``, with each value outside the
+    provider's declared range (``VALID``) read as missing."""
+    held = decode(content)
+    planes = {}
+    for name, (low, high) in VALID.items():
+        plane = getattr(held, name)
+        planes[name] = np.where((plane < low) | (plane > high), MISSING, plane)
+    return replace(held, **planes)
 
 
 def _publish(folder: Path, name: str, content: bytes) -> None:

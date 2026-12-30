@@ -235,7 +235,7 @@ furthest from their usual named where they are, and the display. -->
 	.foot {
 		position: absolute;
 		z-index: 2;
-		inset-block-start: 610px;
+		inset-block-start: 626px;
 		inset-inline-end: var(--pf-edge);
 		display: flex;
 		flex-wrap: wrap;

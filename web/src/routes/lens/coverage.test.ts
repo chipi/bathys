@@ -179,6 +179,13 @@ const ROUTES: Route[] = [
 		address: () => '/atlas/articles'
 	},
 	{ page: 'data/+page.svelte', address: () => '/data' },
+	{ page: 'data/watch/+page.svelte', address: () => '/data/watch' },
+	{
+		page: 'data/watch/[id]/+page.svelte',
+		load: 'data/watch/[id]/+page.server.ts',
+		entries: 'data/watch/[id]/+page.server.ts',
+		address: (p) => `/data/watch/${p.id}`
+	},
 	{ page: 'credits/+page.svelte', load: 'credits/+page.server.ts', address: () => '/credits' },
 	{ page: 'colophon/+page.svelte', load: 'colophon/+page.server.ts', address: () => '/colophon' },
 	{ page: 'library/+page.svelte', load: 'library/+page.server.ts', address: () => '/library' },

@@ -4,6 +4,7 @@
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import LiveFigure from '#lib/components/ui/LiveFigure.svelte';
 	import { articleAddress } from '#lib/address.ts';
+	import { watch as watchWords } from '#lib/strings/watch.ts';
 	import { heatwave, home as words, live } from '#lib/strings/index.ts';
 
 	const ORDER: GlobalFigureKey[] = ['sst_anomaly', 'sst', 'heatwave_area_share'];
@@ -64,6 +65,7 @@
 			</li>
 		{/each}
 	</ul>
+	<p class="stamp"><a href="/data/watch">{watchWords.onward.list}</a></p>
 	{#if !loaded && (asked.phase === 'before' || asked.phase === 'answered')}
 		<p class="stamp">{words.todayMissing}</p>
 	{/if}

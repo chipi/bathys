@@ -1,6 +1,6 @@
 # UXS-020 — Pulse, slow changes
 
-> **Status** · Draft v0.1 · 2026-12-30  
+> **Status** · Draft v0.2 · 2026-12-30  
 > **Visual fidelity** · Verified against prototype (the owner's drawings of the page and the working cut, compared with
 > the built page at 1440 and 390 px)  
 > **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shared-tokens  
@@ -115,6 +115,10 @@ The chart that is read (`LineChart`) and the sums of a series (`series.ts`) are 
 - The open chart, the years chosen and the reader's line are there again on the way back from another page.
 - Escape puts a reading away, and a second closes the opened chart.
 - A newest month that is past its time says so.
+
+The key of the cut's colours stands directly under the cut. Under the three figures the line all views share says
+the newest month, that it is preliminary and what usual means. Above the last row one quiet line leads to the page of the floats under What we watch (UXS-022). The last row leads
+to a science article and a story.
 
 ## Accessibility
 

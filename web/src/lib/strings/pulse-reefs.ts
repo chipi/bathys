@@ -1,6 +1,6 @@
 // The words of the Reefs view of Pulse. Every number, day, name and year in them comes from the
 // data. What the thresholds mean is NOAA Coral Reef Watch's, as its method page words it.
-import { dataLate } from './pulse-shared.ts';
+import { dataLate, stateLine } from './pulse-shared.ts';
 
 export const reefs = {
 	title: 'Reefs',
@@ -87,11 +87,11 @@ export const reefs = {
 	strip: {
 		of: (count: number, all: number) => `${count} of ${all}`,
 		now: (count: number, day: string) =>
-			`of our reefs ${count === 1 ? 'is' : 'are'} at eight heat weeks or more, where sensitive corals are likely to die, ${day}. A heat week is one week at 1 °C (1.8 °F) above the warmest usual month, added up over the last twelve weeks.`,
+			`of our reefs ${count === 1 ? 'is' : 'are'} at eight heat weeks or more, where sensitive corals are likely to die, ${day}`,
 		most: (count: number, year: number, since: number) =>
-			`${count === 1 ? 'was' : 'were'} there at some time in ${year}, more than in any other year since ${since}`,
+			`${count === 1 ? 'was' : 'were'} at eight heat weeks or more at some time in ${year}, more than in any other year since ${since}`,
 		tied: (count: number, year: number, since: number) =>
-			`${count === 1 ? 'was' : 'were'} there at some time in ${year}, as many as in any year since ${since}`,
+			`${count === 1 ? 'was' : 'were'} at eight heat weeks or more at some time in ${year}, as many as in any year since ${since}`,
 		never: (since: number) => `were there in any year since ${since}`,
 		share: (percent: number) => (percent < 1 ? 'under 1%' : `${percent}%`),
 		none: 'none',
@@ -128,7 +128,7 @@ export const reefs = {
 	list: {
 		title: 'How they are today',
 		lead: (day: string, since: number) =>
-			`Heat weeks on ${day}, and the most each reef has known since ${since}. A heat week is one week at 1 °C (1.8 °F) above the warmest usual month. Heat weeks are added up over the last twelve weeks; only days at least 1 °C (1.8 °F) above count, and half a week at 2 °C (3.6 °F) makes one heat week too. The warmest usual month is as it was around 1985 to 1993. From four, corals are at risk of bleaching; from eight, the sensitive ones are likely to begin to die. From twelve, many kinds of coral are likely to die; from twenty, nearly all.`,
+			`Heat weeks on ${day}, and the most each reef has known since ${since}. A heat week is one week at 1 °C (1.8 °F) above the warmest usual month. Heat weeks are added up over the last twelve weeks; only days at least 1 °C (1.8 °F) above count, and half a week at 2 °C (3.6 °F) makes one heat week too. The warmest usual month is as it was in 1985 to 1990 and 1993. From four, corals are at risk of bleaching; from eight, the sensitive ones are likely to begin to die. From twelve, many kinds of coral are likely to die; from twenty, nearly all.`,
 		rest: (shown: string, others: string, most: string) =>
 			`Shown: the ${shown} with the most heat today. The other ${others} ${others === 'one' ? 'has' : 'have'} ${most} heat weeks or less.`,
 		dying: 'at the level where sensitive corals are likely to die',
@@ -151,8 +151,26 @@ export const reefs = {
 		thresholds: 'What four and eight heat weeks mean, in Coral Reef Watch’s words',
 		higher: 'What twelve and twenty mean',
 		events: 'The four global bleaching events, as Coral Reef Watch lists them',
-		state: (day: string) => `Heat to ${day}; the newest days are preliminary.`,
+		state: (day: string, late: string) =>
+			stateLine(`Heat to ${day}`, 'the warmest month as it was in 1985 to 1990 and 1993', late),
 		late: dataLate
+	},
+	// What a finger, the pointer or the arrow keys read from the drawings.
+	read: {
+		hint: 'Touch or point at a chart to read it; the arrow keys do the same.',
+		curve: 'Reefs at eight heat weeks or more, year by year: arrow keys read one year',
+		stripes: 'The heat of all our reefs, year by year: arrow keys read one year',
+		threads: 'Every reef’s thread: arrow keys read one year down all of them',
+		count: (year: string, count: number) =>
+			`${year}: ${count} ${count === 1 ? 'reef' : 'reefs'} at eight heat weeks or more`,
+		mean: (year: string, value: string) => `${year}: ${value} heat weeks, the average of our reefs`,
+		strongest: (name: string, value: string) => `${name}: ${value} heat weeks`,
+		open: 'Its years',
+		close: 'Close',
+		openName: (name: string) => `The years of ${name}`,
+		closeName: (name: string) => `Close the years of ${name}`,
+		reef: (name: string) => `${name}, the most of each year: arrow keys read one year`,
+		year: (year: string, value: string) => `${year}: ${value} heat weeks`
 	},
 	failed: 'The day’s data could not be loaded.'
 } as const;

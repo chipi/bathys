@@ -81,7 +81,8 @@ const PARTS_OF_A_SCENE = [
 	'lamp',
 	'count',
 	'explode',
-	'cut'
+	'cut',
+	'aside'
 ] as const;
 
 function apartOf({ apart, parts }: ModelFile): Apart | undefined {
@@ -99,12 +100,18 @@ function apartOf({ apart, parts }: ModelFile): Apart | undefined {
 // The drawing takes where each step looks and what it shows; its words stay on the page.
 function howOf({ how, explain }: ModelFile) {
 	if (explain) {
-		const steps = explain.steps.map(({ view, ghost, highlight }) => ({
-			view,
-			show: [],
-			ghost,
-			highlight
-		}));
+		const steps = explain.steps.map(
+			({ view, ghost, highlight, show, hide, shift, water, ring }) => ({
+				view,
+				show: show ?? [],
+				ghost,
+				highlight,
+				hide,
+				shift,
+				ring,
+				water
+			})
+		);
 		return { steps };
 	}
 	if (!how) return undefined;
@@ -215,8 +222,9 @@ export function viewLinks(found: ModelFile, open: ViewName) {
 		],
 		['size', !!found.size && modelSizeAddress(found.id)]
 	];
+	const whole = found.lineup?.kind === 'ship' ? words.views.ship : words.views.craft;
 	const links = views.flatMap(([name, href]) =>
-		href ? [{ label: words.views[name], href, open: name === open }] : []
+		href ? [{ label: name === 'craft' ? whole : words.views[name], href, open: name === open }] : []
 	);
 	return links.length > 1 ? links : [];
 }
@@ -237,12 +245,13 @@ export function sceneData(model: ModelFile): SceneData {
 			return [name, drawn];
 		})
 	);
-	const parts = model.parts.map(
-		(part) =>
-			Object.fromEntries(
-				PARTS_OF_A_SCENE.filter((key) => part[key] !== undefined).map((key) => [key, part[key]])
-			) as unknown as SceneData['parts'][number]
-	);
+	const drawnPart = (part: ModelFile['parts'][number]) =>
+		Object.fromEntries(
+			PARTS_OF_A_SCENE.filter((key) => part[key] !== undefined).map((key) => [key, part[key]])
+		) as unknown as SceneData['parts'][number];
+	const parts = model.parts.map(drawnPart);
+	// The pieces a step alone shows stand apart from the craft's own parts.
+	const step_parts = model.step_parts?.map((part) => drawnPart({ ...part, aside: true }));
 	return {
 		overall_box,
 		floor_y,
@@ -255,6 +264,8 @@ export function sceneData(model: ModelFile): SceneData {
 		paint_schemes,
 		decals,
 		parts,
+		step_parts,
+		water: model.water,
 		apart: apartOf(model),
 		how: howOf(model),
 		blueprint: blueprintOf(model),
@@ -350,6 +361,7 @@ function partViews(model: ModelFile): { system: string; view: PartView }[] {
 			count: part.count,
 			modelled: part.modelled,
 			confidence: part.confidence,
+			...(part.confidence === 'drawn' && model.drawn_words && { how: model.drawn_words }),
 			size: sizeWords(part),
 			does: part.does,
 			reading: part.does_basis === 'reading',

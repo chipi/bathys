@@ -1,6 +1,6 @@
 # UXS-019 — Pulse, reefs
 
-> **Status** · Draft v0.2 · 2026-12-30  
+> **Status** · Draft v0.3 · 2026-12-30  
 > **Visual fidelity** · Verified against prototype (the owner's drawing of the whole page, compared with the built page
 > at 1440 px; the drawing has no phone page, so 390 px is as built)  
 > **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shared-tokens  
@@ -93,6 +93,16 @@ Pulse, reefs, 900px and up
 | Loading | The switch, the headline "The heat at our reefs today" and the relief, the room below held. |
 | Empty | With no reef at four heat weeks the headline says so and the map names none. |
 | Error | The relief stands, and "The day's data could not be loaded." under it. |
+
+## Reading the drawings
+
+A finger, the pointer or the arrow keys set one upright line on a drawing and say what stands there, aloud too; at
+rest nothing is added. A finger moving up or down scrolls the page, and lifting it puts the reading away. Escape does
+the same. Read so: the count of reefs by year, one year down every thread with the strongest reefs named, the
+year's stripes, and a reef opened from the list to its own years.
+
+What is read never covers words. A small drawing keeps a line of its own above it; on a large one the box stands
+beside the upright line where there are no words. The upright line breaks off where it would cross one.
 
 ## Accessibility
 

@@ -1,3 +1,4 @@
+import { monthLate } from './pulse-shared.ts';
 // The words of "Under the surface" in El Niño's year. under.test.ts holds each to its condition.
 export const under = {
 	lead: (first: number, last: number) =>
@@ -25,7 +26,7 @@ export const under = {
 	key: ['cooler by 4 °C', 'as usual', 'warmer by 4 °C', 'by 7 °C', 'by 10 °C'],
 	keyLines: { now: 'edge of the warm water', usual: 'where it usually lies' },
 	surface: 'surface',
-	late: (month: string) => `The newest month here is ${month}; the next one is late.`,
+	late: monthLate,
 	months: 'The last months, one picture each',
 	play: 'Play the months',
 	stop: 'Stop',

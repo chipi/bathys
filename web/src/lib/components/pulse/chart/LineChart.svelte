@@ -1,6 +1,7 @@
 <!-- One series over the years, read by finger, pointer or arrow keys. The moment read is shared:
 whoever holds it draws the same upright line through every chart of the same years. -->
 <script lang="ts">
+	import { reading } from './read.ts';
 	import { keyTime, type Point } from './series.ts';
 
 	let {
@@ -22,6 +23,7 @@ whoever holds it draws the same upright line through every chart of the same yea
 		stroke = colour,
 		more = [],
 		band = null,
+		inset = 0,
 		onread
 	}: {
 		points: Point[];
@@ -50,6 +52,8 @@ whoever holds it draws the same upright line through every chart of the same yea
 		more?: { points: Point[]; colour: string; width?: number; dash?: string }[];
 		// A filled room between two lines, as an error estimate is.
 		band?: { top: Point[]; foot: Point[]; colour: string } | null;
+		// Room at the start for the numbers of the ticks, which otherwise stand on the line.
+		inset?: number;
 		onread: (t: number | null) => void;
 	} = $props();
 
@@ -57,7 +61,7 @@ whoever holds it draws the same upright line through every chart of the same yea
 	let width = $state(1160);
 	const PAD = 6;
 	const x = $derived(
-		(t: number) => PAD + ((t - span[0]) / (span[1] - span[0])) * (width - 2 * PAD)
+		(t: number) => inset + PAD + ((t - span[0]) / (span[1] - span[0])) * (width - 2 * PAD - inset)
 	);
 	const y = $derived(
 		(v: number) => 8 + ((domain[1] - v) / (domain[1] - domain[0] || 1)) * (height - 16)
@@ -75,25 +79,20 @@ whoever holds it draws the same upright line through every chart of the same yea
 			: `${path}L${x(points.at(-1)![0]).toFixed(1)} ${y(zero)}L${x(points[0][0]).toFixed(1)} ${y(zero)}Z`
 	);
 
-	function point(event: PointerEvent) {
-		const box = (event.currentTarget as Element).getBoundingClientRect();
-		const q = (event.clientX - box.left - PAD) / (box.width - 2 * PAD);
-		onread(span[0] + Math.max(0, Math.min(1, q)) * (span[1] - span[0]));
-	}
-	// A finger that is lifted gives the newest values back; a mouse does when it leaves.
-	const lift = (event: PointerEvent) => event.pointerType !== 'mouse' && onread(null);
-
-	function key(event: KeyboardEvent) {
-		if (event.key === 'Escape') {
-			// The first press puts the reading away; only the next one is anyone else's.
-			if (at !== null) event.stopPropagation();
-			return onread(null);
-		}
-		const to = keyTime(points, at ?? points.at(-1)?.[0] ?? span[1], event.key);
-		if (to === null) return;
-		event.preventDefault();
-		onread(to);
-	}
+	const behaviour = reading({
+		at: (x) => {
+			// The plot stands `PAD` inside the element on both sides, after the `inset`.
+			const q = (x * width - PAD - inset) / (width - 2 * PAD - inset);
+			onread(span[0] + Math.max(0, Math.min(1, q)) * (span[1] - span[0]));
+		},
+		key: (key) => {
+			const to = keyTime(points, at ?? points.at(-1)?.[0] ?? span[1], key);
+			if (to !== null) onread(to);
+			return to !== null;
+		},
+		away: () => onread(null),
+		held: () => at !== null
+	});
 </script>
 
 <div class="room" bind:clientWidth={width}>
@@ -107,13 +106,7 @@ whoever holds it draws the same upright line through every chart of the same yea
 		aria-valuemax={Math.ceil(span[1])}
 		aria-valuenow={Math.floor(at ?? span[1])}
 		aria-valuetext={valuetext}
-		onpointerdown={point}
-		onpointermove={point}
-		onpointerup={lift}
-		onpointercancel={lift}
-		onpointerleave={() => onread(null)}
-		onkeydown={key}
-		onblur={() => onread(null)}
+		{@attach behaviour}
 	>
 		{#if zero !== null}
 			<linearGradient id="{uid}-fill" x2="1">
