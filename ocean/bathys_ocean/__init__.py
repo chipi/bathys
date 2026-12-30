@@ -49,6 +49,7 @@ def _cli() -> dict:
         interactive_build,
         jobs,
         load,
+        marine_heatwaves,
         measure,
         obs,
         series,
@@ -73,6 +74,7 @@ def _cli() -> dict:
             parse=interactive_build.parse, run=interactive_build.run_cli
         ),
         "ocean-temperature": CliCommand(parse=temperature.parse, run=temperature.run_cli),
+        "marine-heatwaves": CliCommand(parse=marine_heatwaves.parse, run=marine_heatwaves.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
     return obs.observed(commands)

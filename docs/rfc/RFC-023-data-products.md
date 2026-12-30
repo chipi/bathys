@@ -158,7 +158,8 @@ are absent until step 8.
 | `seas` | The named sea, the Caribbean or the Mediterranean, furthest from its usual | `peru`, `med`, `carib`, `nino34`, `ocean`: each sea's anomaly | The same five keys (`anomaly`) | `highest` of each |
 
 `places-today`, `reef-heat` and `ocean-floats` take the same form when they are built; reef heat after its branch has
-joined. A range of usual for the seas is not decided, so `usual` is null there.
+joined. A range of usual for the seas is not decided, so `usual` is null there. The `usual` of the temperature is each day's
+mean less its mean anomaly.
 
 ### The comparison record
 
@@ -351,6 +352,18 @@ Route 1 and route 2 still read the global band of `series-build`, so the global 
 
 Which of the two readings is the product's is open: either one changes a number a reader sees.
 
+#### Step 4, built
+
+The command `marine-heatwaves` (`marine_heatwaves.py`) publishes, from 2020, the share of the ocean in a heatwave day
+by day against each baseline and, of the shown day, its categories, its shares by strength and ocean, a small map and
+the number of strong areas. It finds a year's shares again only when its files change, and refuses a shown day or a
+share that the detection has not published, or a map whose share is not its year's. The Pulse page takes the shares
+from 2020 and the shown day from it and names its revision; the yearly shares before 2020 stay the builder's until
+step 8. No number changes. `make refresh` runs it after the detection.
+
+Routes 30 to 32 serve the answers of "The answer a product publishes" (`watch.py`), for ocean temperature and marine
+heatwaves so far.
+
 These need the platform's next release. It has no date; the platform names its tag.
 
 | Step | What lands |
@@ -439,6 +452,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 - v0.4 · 2026-12-30 · Steps 1, 2, 2a and, but for one home of the global mean, 3 built: one file of named areas,
   input revisions, the comparison record, ocean temperature. Rule 4: no new revision where no input differs. New:
   the answer a product publishes; the pages at `/data/watch`.
+- v0.4 · 2026-12-30 · Step 4 built: marine heatwaves, and the routes of the answer.
 - v0.3 · 2026-12-30 · Decided: the comparison record is kept, and the server keeps the raw files from 2016.
 - v0.2 · 2026-12-30 · Decided: no downloads; the box off Peru; histories from 2020, with earlier years in a comparison
   record (new section and step 2a); Coral Reef Watch's measure for reef heat. New: what the server holds.

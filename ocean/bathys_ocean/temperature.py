@@ -12,13 +12,13 @@ from __future__ import annotations
 import argparse
 import logging
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable
 
 import numpy as np
 
-from . import bundles, cells, interactive_build as built, named_areas, series
+from . import bundles, cells, interactive_build as built, named_areas, series, watch
 from .bundles import CheckFailed
 
 ID = "ocean-temperature"
@@ -30,6 +30,7 @@ ANOMALIES = ("ocean", "peru", "med", "nino34", "carib")
 #: Each series and the range it must lie in, in degrees.
 RANGES = {
     "ocean": (10, 30),
+    "ocean-error": (0, 5),
     "med": (10, 32),
     "coral": (15, 35),
     "ocean-anomaly": (-5, 5),
@@ -53,6 +54,7 @@ class Known:
 
 def method() -> dict:
     return {
+        "page": 1,
         "version": series.METHOD_VERSION,
         "sums": built.METHOD_VERSION,
         "areas": named_areas.definitions(sorted({*AREAS, *ANOMALIES})),
@@ -67,8 +69,10 @@ def _held_values(found: bundles.Published) -> dict[str, dict[date, float]]:
 def _values(todo: list[built.Input], read: Read) -> dict[str, dict[date, float]]:
     sst, _, _ = built.series_of(todo, "sst", AREAS, read)
     anom, _, _ = built.series_of(todo, "anom", ANOMALIES, read)
+    err, _, _ = built.series_of(todo, "err", ("ocean",), read)
     days = [i.day for i in todo]
     named = {**sst, **{f"{name}-anomaly": values for name, values in anom.items()}}
+    named["ocean-error"] = err["ocean"]
     return {name: dict(zip(days, values)) for name, values in named.items()}
 
 
@@ -115,7 +119,85 @@ def build(held: list[built.Input], out: Path, *, read: Read | None = None) -> bu
         "series": values,
         "preliminary": [i.day.isoformat() for i in span if i.state != "final"],
     }
+    by_name = {name: dict(zip(days, values[name])) for name in RANGES}
+    data["watch"] = watch.stored(_page(span, by_name))
     return bundles.write(out, ID, method(), span, data)
+
+
+def _page(span: list[built.Input], held: dict[str, dict[date, float]]) -> watch.Stored:
+    """What "What we watch" says of the product (``watch``)."""
+    sst, anomaly, error = held["ocean"], held["ocean-anomaly"], held["ocean-error"]
+    days = sorted(sst)
+    day = days[-1]
+    version = series.METHOD_VERSION
+    usual = {d: round(sst[d] - anomaly[d], 3) for d in days}
+    same = {d: sst[d] for d in days if (d.month, d.day) == (day.month, day.day)}
+    facts = [
+        watch.Fact(key="anomaly", value=anomaly[day], unit="degC", day=day),
+        watch.Fact(key="usual", value=usual[day], unit="degC", day=day),
+        watch.Fact(key="error", value=error[day], unit="degC", day=day),
+    ]
+    if day - timedelta(days=7) in sst:
+        change = round(sst[day] - sst[day - timedelta(days=7)], 3)
+        facts.append(watch.Fact(key="change-week", value=change, unit="degC", day=day))
+    warmer = sum(value > sst[day] for value in same.values())
+    facts.append(watch.Fact(key="rank-since-2020", value=1 + warmer, day=day))
+    facts.append(watch.Fact(key="rank-of", value=len(same), unit="count", day=day))
+    marks = [
+        watch.extreme("highest", "sst", sst),
+        watch.extreme("furthest-above-usual", "anomaly", anomaly),
+    ]
+    before = watch.a_year_before(day)
+    if before in sst:
+        marks.append(watch.Mark(key="year-before", series="sst", value=sst[before], day=before))
+    others = {d: v for d, v in same.items() if d != day}
+    if others:
+        marks.append(watch.extreme("next-warmest-same-day", "sst", others))
+    fetched = watch.loaded(span)
+    return watch.Stored(
+        today=watch.Said(
+            id=ID,
+            question="How warm is the sea today?",
+            value=sst[day],
+            unit="degC",
+            subject="the ocean from 60° S to 60° N",
+            day=day,
+            newest_input_day=day,
+            last_loaded=fetched.date(),
+            lag_days=0,
+            preliminary=span[-1].state != "final",
+            facts=facts,
+            method_version=version,
+            published_at=watch.now(),
+        ),
+        history=watch.History(
+            series=[
+                watch.Series(
+                    key="sst",
+                    name="Sea surface temperature",
+                    choice="temperature",
+                    unit="degC",
+                    first=days[0],
+                    values=[sst[d] for d in days],
+                    usual=[usual[d] for d in days],
+                    error=[error[d] for d in days],
+                ),
+                watch.Series(
+                    key="anomaly",
+                    name="Above or below usual",
+                    choice="anomaly",
+                    unit="degC",
+                    first=days[0],
+                    values=[anomaly[d] for d in days],
+                ),
+            ],
+            preliminary=[i.day for i in span if i.state != "final"],
+            marks=marks,
+        ),
+        map=None,
+        citation=watch.citation("Ocean temperature", "60° S to 60° N", version, day, fetched),
+        method=watch.method(version, FIRST),
+    )
 
 
 def values(out: Path, held: list[built.Input]) -> Known:

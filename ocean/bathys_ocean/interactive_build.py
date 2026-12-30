@@ -540,7 +540,7 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     today = datetime.now(timezone.utc).date()
 
     def work(day: date) -> int:
-        from . import temperature
+        from . import marine_heatwaves, temperature
 
         held = inputs(root, day, FIGURES[args.id].step)
         out = bundles_dir(root)
@@ -548,9 +548,12 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
             from . import pulse_build
 
             known = temperature.values(out, held)
+            heat = marine_heatwaves.values(out, root, held)
             with rw_engine().connect() as conn:
                 events, published = pulse_build.open_events(conn)
-            bundle = pulse_build.build(held, out, root, events, published, temperature=known)
+            bundle = pulse_build.build(
+                held, out, root, events, published, temperature=known, heatwaves=heat
+            )
         else:
             known = temperature.values(out, held) if args.id == "sea-surface-years" else None
             bundle = build(args.id, held, out, claims, stated_to=stated_to, known=known)

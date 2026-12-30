@@ -46,6 +46,12 @@ def current(out: Path, product: str) -> Published | None:
     )
 
 
+def files_key(held: dict[date, built.Input], days: Sequence[date]) -> str:
+    """The digest of the daily files of ``days``."""
+    lines = "".join(f"{day.isoformat()} {held[day].sha256}\n" for day in days)
+    return hashlib.sha256(lines.encode("utf-8")).hexdigest()
+
+
 def method_of(method: dict) -> dict:
     """A method record as a manifest holds it."""
     return json.loads(json.dumps(method))
