@@ -2,6 +2,7 @@
 	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { setContext } from 'svelte';
+	import { carryLens } from '#lib/lens-address.ts';
 	import { privacy } from '#lib/strings/about.ts';
 	import { LENS, type LensSwitch } from '#lib/components/shell/lens.ts';
 	import { SEARCH, type SearchSwitch } from '#lib/components/shell/search.ts';
@@ -37,7 +38,9 @@
 
 	function setLens(on: boolean) {
 		lensOn = on;
-		goto(withLens(location.href), { replace: true, shallow: true, state: page.state });
+		carryLens(page.route.id, withLens(location.href), (to) =>
+			goto(to, { replace: true, shallow: true, state: page.state })
+		);
 	}
 
 	setContext<LensSwitch>(LENS, {

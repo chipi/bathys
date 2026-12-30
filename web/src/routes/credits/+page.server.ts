@@ -19,12 +19,18 @@ interface Item {
 	original?: string;
 	checkedAgainst?: { name: string; url: string };
 	modifications?: string;
+	// The words the provider of a chart's data asks for, as its own page gives them.
+	acknowledgement?: string;
 	thumb: string | null;
 	focal?: [number, number];
 	usedOn: Shown['usedOn'];
 }
 
-type Recorded = Picture & { non_commercial?: boolean; no_derivatives?: boolean };
+type Recorded = Picture & {
+	non_commercial?: boolean;
+	no_derivatives?: boolean;
+	acknowledgement?: string;
+};
 
 // A licence whose name does not say what it forbids gets the words after it.
 function licenceOf(
@@ -81,9 +87,15 @@ function item(shown: Shown): Item {
 		licence: licenceOf(record),
 		licenceUrl: record.licence_url || undefined,
 		original: record.source_page_url || undefined,
+		acknowledgement: record.acknowledgement,
 		focal: record.focal
 	};
 }
+
+// A video site's own licence name carries no address: its page about that licence is the link.
+const VIDEO_LICENCES: Record<string, string> = {
+	'Creative Commons Attribution': 'https://support.google.com/youtube/answer/2797468'
+};
 
 // The videos entries link to: listed like a picture, so that all under one licence can be found.
 function videos(): { id: string; name: string; items: Item[] } {
@@ -93,6 +105,7 @@ function videos(): { id: string; name: string; items: Item[] } {
 		author: video.credit,
 		licence: licenceOf({ ...video, licence_id: video.licence_id ?? '' }),
 		original: video.source,
+		licenceUrl: VIDEO_LICENCES[video.licence],
 		thumb: null,
 		usedOn: video.usedOn
 	}));

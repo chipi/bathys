@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.86 · 2026-12-30  
+> **Status** · v0.88 · 2026-12-30  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1799,7 +1799,7 @@ of the owner's decisions; the others are not in that register.
 | A platform change that lets an extension's routes pass the files guard, or the setting for good (§contracts/public-posture) | not listed |
 | The Python code has no type check; format and lint are in place (D88; RFC-016) | not listed |
 | The heatwave method's remaining numbers, its category scale and its region set (RFC-014) | not listed |
-| For V2: whether heatwaves are detected back to 1982. V1 detects from 2020 (D93; RFC-014) | O97 |
+| For V2: whether heatwaves are detected back to 1982. V1 detects from 2016 and shows from 2020 (RFC-014) | O97 |
 | For V2: how far back currents, chlorophyll and the other layers are loaded. V1 loads from 2020 (D93; RFC-014) | O96 |
 | A mission's places: relation `visited` (RFC-004) or a `places[]` field (findings on RFC-002 and RFC-017) | not listed |
 | Whether counts of Bathys's own runs and events need evidence (`events_open`, `changes[].count`) | not listed |
@@ -2082,9 +2082,9 @@ used.
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.10 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.11 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
-| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.17 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
+| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.18 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-016 | Development and operations | Draft v0.13 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-016 | Development and operations | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
@@ -2158,7 +2158,9 @@ RFC row here.
 
 ## Changelog
 
-- v0.87 · 2026-12-30 · ADR-029: V1 holds four craft models, Alvin the fourth; `map` ADR-029.
+- v0.88 · 2026-12-30 · ADR-029: V1 holds four craft models, Alvin the fourth; `map` ADR-029.
+- v0.87 · 2026-12-30 · §contracts/open-points: V1 detects heatwaves from 2016 and shows them from 2020. `map`:
+  RFC-014 v0.18 and RFC-016 v0.14.
 - v0.86 · 2026-12-30 · The Pulse bundle: §components commands and route 28; old revisions of a bundle are removed
   (RFC-022).
 - v0.85 · 2026-12-30 · The server keeps the raw files from 2016: §contracts/data-dictionary, §contracts/scheduled-jobs,

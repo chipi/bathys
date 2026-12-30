@@ -121,7 +121,13 @@
 	</ul>
 {/snippet}
 
-<div class="areas-block">
+<!-- The room held while the list is asked for goes once there is no list to come. -->
+<div
+	class={[
+		'areas-block',
+		{ settled: asked.phase === 'failed' || (asked.phase === 'answered' && !shown) }
+	]}
+>
 	<h2 {id}>{front.where.title}</h2>
 
 	{#if asked.phase === 'before'}
@@ -166,9 +172,15 @@
 		.areas-block {
 			min-block-size: 1180px;
 		}
+		.areas-block.settled {
+			min-block-size: 0;
+		}
 		@media (min-width: 900px) {
 			.areas-block {
 				min-block-size: 720px;
+			}
+			.areas-block.settled {
+				min-block-size: 0;
 			}
 		}
 	}
@@ -193,6 +205,7 @@
 		}
 	}
 	li {
+		container-type: inline-size;
 		break-inside: avoid;
 		border-top: 1px solid var(--rule);
 	}
@@ -206,6 +219,16 @@
 		color: var(--ink);
 		text-decoration: none;
 		overflow-wrap: anywhere;
+	}
+	/* With large text on a narrow screen the figures go under the name, which keeps its width. */
+	@container (max-width: 17em) {
+		li a {
+			grid-template-columns: 52px minmax(0, 1fr);
+		}
+		.number {
+			grid-column: 2;
+			text-align: start;
+		}
 	}
 	li a:hover .where {
 		text-decoration: underline;

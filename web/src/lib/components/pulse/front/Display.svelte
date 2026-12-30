@@ -223,7 +223,7 @@
 					{#each [0, 2, 4, 6] as v (v)}
 						<path class={v ? 'grid' : 'zero'} d="M40 {ny(v)}H322" />
 						<text class="tk" x="0" y={ny(v) + 4}>{v ? `+${v} °C` : '0 °C'}</text>
-						{#if !v}<text class="tk end" x="322" y={ny(0) + 14}>{words.baseline}</text>{/if}
+						{#if !v}<text class="tk end" x="322" y={ny(0) + 31}>{words.baseline}</text>{/if}
 					{/each}
 					<defs>
 						<linearGradient id="pf-nino-area" x2="0" y2="1">
@@ -290,6 +290,7 @@
 	}
 	.tabs {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		margin-block-end: 8px;
 	}

@@ -173,6 +173,16 @@ export const data = {
 			what: 'Charts of measured records, shown as pictures',
 			made: 'Drawn by code from the data each chart names.'
 		},
+		models: {
+			name: '3D models',
+			what: 'Craft of the Atlas rebuilt from their sources, to turn, take apart and follow',
+			made: 'Built in code from published measurements and photographs, and drawn with Three.js'
+		},
+		figures: {
+			name: 'Interactive figures',
+			what: 'Figures a reader can move through, each value held to its source',
+			made: 'Drawn by the page in code from the values and sources each figure names'
+		},
 		modelRenders: {
 			name: 'Still pictures of the craft models',
 			what: 'A machine of the Atlas rebuilt from its sources, part by part',

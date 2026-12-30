@@ -124,20 +124,21 @@ heatwave, over thirty days, a year or since 2020. -->
 			return first ? [k] : [];
 		});
 		const every = range === '1y' && width < 700 ? 3 : range === 'all' && width < 500 ? 2 : 1;
-		return starts
-			.filter((_, k) => k % every === 0)
-			.map((k) => {
-				const day = shortDay(points[k].day);
-				return {
-					k,
-					text:
-						range === 'all'
-							? points[k].day.slice(0, 4)
-							: range === '1y'
-								? day.split(' ')[1]
-								: day.replace(/ \d{4}$/, '')
-				};
-			});
+		const shown = starts.filter((_, k) => k % every === 0);
+		// A window that opens late in a month would set its name against the next: that one is left out.
+		if (shown.length > 1 && x(shown[1]) - x(shown[0]) < 34) shown.shift();
+		return shown.map((k) => {
+			const day = shortDay(points[k].day);
+			return {
+				k,
+				text:
+					range === 'all'
+						? points[k].day.slice(0, 4)
+						: range === '1y'
+							? day.split(' ')[1]
+							: day.replace(/ \d{4}$/, '')
+			};
+		});
 	});
 
 	function point(event: PointerEvent) {

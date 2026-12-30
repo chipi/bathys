@@ -1690,7 +1690,8 @@
 }
 .cat-tiles {
 	display: grid;
-	grid-template-columns: repeat(6, minmax(0, 1fr));
+	/* So many to a row, and fewer where large text needs a tile wider than that leaves. */
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.5rem, (100% - 50px) / 6)), 1fr));
 	gap: 10px;
 	margin: 24px 0 18px;
 }
@@ -1747,6 +1748,7 @@
 }
 .ct-n {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px;
 	font: 0.8rem var(--mono-font);
@@ -2188,12 +2190,18 @@ body.cat-open {
 }
 @media (max-width: 999px) {
 	.cat-tiles {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(
+			auto-fill,
+			minmax(min(100%, max(8.5rem, (100% - 20px) / 3)), 1fr)
+		);
 	}
 }
 @media (max-width: 599px) {
 	.cat-tiles {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(
+			auto-fill,
+			minmax(min(100%, max(8.5rem, (100% - 10px) / 2)), 1fr)
+		);
 	}
 	.cat-panel {
 		width: 100vw;

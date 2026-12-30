@@ -278,7 +278,8 @@
 	}
 	main.pf :global(.pf-tabs) {
 		display: flex;
-		gap: 26px;
+		flex-wrap: wrap;
+		gap: 0 26px;
 		margin-block-end: 8px;
 	}
 	main.pf :global(.pf-tabs button) {

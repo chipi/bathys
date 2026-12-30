@@ -1,6 +1,6 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.13  
+> **Status** · Draft v0.14  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-013, ADR-015  
 > **Closes into** · ADR (pending)  
@@ -141,9 +141,10 @@ piece still to be reviewed does not turn CI red.
 [ADR-019](../adr/ADR-019-content-is-files-in-two-families.md)). While the site
 is built, pages show unsourced entries and nothing is at a public address; a
 release build fails on any unsourced fact (D99). `make release-build` runs the
-check and then the build with `BATHYS_RELEASE=1`. Neither is part of `ci-fast`
-or `ci`, and no workflow runs them, since a release is expected to fail while a
-feature article records no review.
+check, brings the pictures into the web app and builds with `BATHYS_RELEASE=1`;
+it refuses to start from the sample, or from a content clone with uncommitted
+work or with commits that are not on the content repository's main (RFC-019). Neither is part of `ci-fast` or `ci`. The real-content workflow runs
+`release-check` on every pushed branch; no workflow runs `release-build`.
 
 The platform and the player give the pattern. The platform has `format-check`,
 `lint`, `test-db-up`, `ci-fast` and `ci` (`Makefile:315`, `:319`, `:1553`,
@@ -283,7 +284,7 @@ A part that is done is not released on its own: there is one V1 release.
 | TA and the code agree, and a settled RFC is closed | In part: TA §contracts/open-points lists where they differ. ADR-019 records the content layout and release |
 | A page it adds matches the mock-up on a phone and a desktop | Not yet. No comparison is recorded, and the commits list differences (the UXS documents, "As built") |
 | Every picture, number and text shown has its source, or is absent | In part: the release check finds no unsourced fact; a source that names a fact is checked by review, not by a command. Our drawings are shown as CC BY 4.0 from the footer's statement, which their records do not hold |
-| The release build passes (D99) | Not yet: `make release-check` reports 7 faults, seven feature articles with no recorded review |
+| The release build passes (D99) | Not on that day: seven feature articles had no recorded review. On 30 December 2026 `make release-check` reports no fault and `make release-build` builds the site |
 
 The Science Lens, the last surface of Part 1, is built (commit `102ef95`), and D43 is not met: 32 pages have no
 note and 21 entry pages have one only behind the panel.
@@ -362,6 +363,7 @@ that need the platform are shown green on real code at part 2.
 
 ## Changelog
 
+- v0.14 · 2026-12-30 · §3 and §7: what the release check and the release build do today.
 - v0.13 · 2026-12-29 · §3: one workflow on every branch, its jobs side by side; this machine runs what a change
   touches (owner).
 - v0.12 · 2026-12-26 · §1: the schemas move from `content/_schema/` to `schema/` (RFC-019, slice 2).
