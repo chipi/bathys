@@ -845,7 +845,9 @@ def test_an_unreviewed_model_is_refused_by_a_release(content: Path) -> None:
 
 
 def test_a_bottom_that_names_no_stop_of_the_day_is_refused(content: Path) -> None:
-    edit(content, "model/test-sub.json", lambda d: d["scene"]["bottom"].update(broken_from="nowhere"))
+    edit(
+        content, "model/test-sub.json", lambda d: d["scene"]["bottom"].update(broken_from="nowhere")
+    )
     done = run(content)
     assert done.returncode == 1
     assert "the bottom names 'nowhere', no stop of the day" in done.stdout

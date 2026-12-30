@@ -13,12 +13,24 @@ export const DARK = '#01040a';
 export const REACH: [number, number] = [10, 15];
 
 export function createLight(lamps: Lamp[]) {
+	// A shader has no array of none: a craft without lamps keeps one place, and it gives no light.
+	const places = Math.max(1, lamps.length);
 	const shared = {
-		lampAt: { value: lamps.map((lamp) => lamp.position.clone()) },
-		lampDir: { value: lamps.map((lamp) => lamp.direction.clone()) },
+		lampAt: {
+			value: Array.from(
+				{ length: places },
+				(_, i) => lamps[i]?.position.clone() ?? new THREE.Vector3()
+			)
+		},
+		lampDir: {
+			value: Array.from(
+				{ length: places },
+				(_, i) => lamps[i]?.direction.clone() ?? new THREE.Vector3(0, -1, 0)
+			)
+		},
 		lampOn: { value: 0 },
 		lampColour: { value: new THREE.Color(LAMP) },
-		power: { value: 11 / Math.max(1, lamps.length) },
+		power: { value: lamps.length ? 11 / lamps.length : 0 },
 		loss: { value: new THREE.Vector3(...LOSS) },
 		reach: { value: new THREE.Vector2(...REACH) },
 		// 1 at the window: the way back to the eye is the true one.
@@ -31,7 +43,7 @@ export function createLight(lamps: Lamp[]) {
 	};
 	// Light arriving at a point, per unit of what the point gives back; `n` of zero length takes it from
 	// every side, as a speck does.
-	const glsl = `uniform vec3 lampAt[${lamps.length}], lampDir[${lamps.length}], lampColour, loss, fill;
+	const glsl = `uniform vec3 lampAt[${places}], lampDir[${places}], lampColour, loss, fill;
     uniform float lampOn, power, trueEye; uniform vec2 reach;
     vec3 lit(vec3 p, vec3 n) {
       float back = distance(cameraPosition, p);

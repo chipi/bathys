@@ -10,6 +10,7 @@ import {
 	wallOf,
 	FOOT
 } from '../src/lib/model/scene/abyss/ground.ts';
+import { createLight } from '../src/lib/model/scene/abyss/light.ts';
 import { placesOf, positionAt, type Kind } from '../src/lib/model/scene/abyss/places.ts';
 import type { ModelFile } from '../src/lib/model/types.ts';
 
@@ -86,5 +87,14 @@ describe.skipIf(!models.length).each(models)('the bottom under $id', (model) => 
 			}
 			expect(topOf(chimney, true)).toBeLessThanOrEqual(topOf(chimney, false));
 		}
+	});
+});
+
+describe('the light of a bottom', () => {
+	it('compiles for a craft that carries no lamp: no array of none', () => {
+		const material = createLight([]).surface('rock');
+
+		expect(material.fragmentShader).not.toContain('[0]');
+		expect(material.uniforms.lampAt.value).toHaveLength(1);
 	});
 });

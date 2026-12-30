@@ -862,7 +862,9 @@ class Check:
         for stop, shown in seen.items():
             for citation in shown["seen"]["citations"]:
                 if citation["key"] not in sources_of(document):
-                    message = f"what '{stop}' shows cites '{citation['key']}', no source of the model"
+                    message = (
+                        f"what '{stop}' shows cites '{citation['key']}', no source of the model"
+                    )
                     self.fault(where, message, "source")
         for source in document["sources"]:
             for text in (source["short"], source["label"]):
