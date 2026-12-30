@@ -32,7 +32,7 @@ export const watch = {
 	line: 'Questions about the sea, each with today’s answer and a page that says how it is made and how far to trust it.',
 	sources: 'Sources and credits',
 	tabs: 'Data',
-	lede: 'Each question has today’s answer, and a page that says how it is made and how far to trust it.',
+	lede: 'From the ocean’s temperature to marine heatwaves: each question has today’s answer, and a page that says how it is made and how far to trust it.',
 	block: 'What Bathys makes of these sources.',
 	blockAll: 'All of them, with their drawings',
 	states: {
