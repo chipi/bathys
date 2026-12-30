@@ -4,6 +4,7 @@ const TIME_LIMIT_MS = 8000;
 
 import type { PulseData } from './components/pulse/front/front.ts';
 import type { IceData } from './components/pulse/ice/ice.ts';
+import type { ReefData } from './components/pulse/reefs/reefs.ts';
 
 export interface Evidence {
 	id: number;
@@ -583,6 +584,26 @@ export async function iceBundle(
 		const one = data?.poles?.[pole as 'N' | 'S'];
 		return Number.isFinite(one?.extent) && Number.isFinite(one?.usual) && data.map?.[pole as 'N'];
 	});
+	if (!whole || !answer.evidence?.[0]?.credit_text) {
+		throw new Error(`${path}: an answer of another shape`);
+	}
+	return answer;
+}
+
+// Route 28 for the reef heat product's bundle (RFC-023), whose data is its own shape.
+export async function reefBundle(
+	leave: AbortSignal
+): Promise<{ rev: string; data: ReefData; evidence: EvidenceRecord[] }> {
+	const path = '/interactive/reef-heat';
+	const answer = await get<{ rev: string; data: ReefData; evidence: EvidenceRecord[] }>(
+		path,
+		leave
+	);
+	const data = answer?.data;
+	const whole =
+		!!data?.reefs?.length &&
+		!!data.map &&
+		data.reefs.every((reef) => Number.isFinite(reef.now) && reef.years?.every(Number.isFinite));
 	if (!whole || !answer.evidence?.[0]?.credit_text) {
 		throw new Error(`${path}: an answer of another shape`);
 	}

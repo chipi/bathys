@@ -74,7 +74,7 @@ a layer (BA-04 §1.1, §13.2).
 | Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of fifteen revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Eighteen built |
 | Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Thirteen served |
 | Jobs | Fetch, aggregate, write the day's map file (D95), compute the climatology and detect, per source. `oisst.daily` is the one job registered as a job kind and `argo.index` the one data job; `day-file` records its run as `dayfile.write`, `series-build` as `oisst.aggregate` and `heatwave-climatology` as `heatwave.climatology` and `argo-index` as `argo.index`, and no scheduled job writes day files; the others are named by RFC-014 | `job_kinds` (`extensions.py:219`), `data_jobs` (`extensions.py:261`) | Two registered; nothing is scheduled (D80) |
-| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `heatwave-detect` (the heatwaves of one baseline: the daily share, the strong areas and each place's state), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `sea-ice` (the sea ice product, RFC-023), `argo-index` (the Argo floats' latest positions), `interactive-build` (the bundles of the figures drawn from daily temperature and of the Pulse page, `pulse`, routes 28 and 29, steps of `make refresh`; a figure keeps its current revision and seven before it), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
+| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `heatwave-detect` (the heatwaves of one baseline: the daily share, the strong areas and each place's state), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `sea-ice` (the sea ice product, RFC-023), `reef-heat` (the reef heat product, RFC-023), `argo-index` (the Argo floats' latest positions), `interactive-build` (the bundles of the figures drawn from daily temperature and of the Pulse page, `pulse`, routes 28 and 29, steps of `make refresh`; a figure keeps its current revision and seven before it), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
 | Credits export | Writes `datasets.json` for the site build (§contracts/dataset-snapshot); the Sources page reads it when a build has one, and none is committed | `cli_commands` | Built |
 
 The jobs are the platform's own job definitions and write its run records
@@ -128,6 +128,7 @@ serves, every page prerendered:
 | `/globe` | The Globe (UXS-004): prerendered toolbar and places; the engine, the day layers and the entry panel over it are the browser's |
 | `/pulse` | Two figures from route 1 and one series chart from route 2 with its range and series choices; under them the share of the ocean in a marine heatwave (route 1's figure and route 2's `heatwave_area_share`) and the list of strong heatwave areas (route 4). A switch chooses the heatwave baseline, 1982-2011 or 1991-2020, for the share, its chart and the list together, kept in the address as `baseline` |
 | `/pulse/ice` | The sea ice product from routes 28 and 29 under `sea-ice`, painted in the browser over two stored relief pictures of the poles; `pole=antarctic` in the address shows the other pole (UXS-018) |
+| `/pulse/reefs` | The reef heat product from routes 28 and 29 under `reef-heat`, painted in the browser over a stored relief picture; each reef with a page is linked to it (UXS-019) |
 | `/atlas`, `/atlas/{kind}` | The index and the five catalogues. An entry reached directly fetches its catalogue's cards from `/index/{kind}.json`. Missions and research assets are searched and filtered in the browser, over those cards; the choices and the view are in the address (IA §url-structure) |
 | `/atlas/{kind}/{id}` | One page per catalogue file, shown as the panel: facts, relations, pictures, sources; a place page also calls route 8, and route 7 where the place has a position |
 | `/atlas/place/{id}/story` | A feature article: plate, sketch, scale figure, month strip and route map on a plain ground |
@@ -690,7 +691,7 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 25 | `/day-files/{day}` | The Globe's daily layers and the value under the pointer | the day's files, `ocean_evidence`, `ocean_dataset` | when a day is written again | Run (D95) |
 | 26 | `/days` | The day controls of the Globe's daily layers and of Pulse's map | the days' files, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
 | 27 | `/days/{day}` | The evidence and state of a day's file, asked before route 25 | the day's `current.json`, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
-| 28 | `/interactive/{id}` | The series of an interactive figure drawn from daily temperature, the Pulse page's numbers (`pulse`) (RFC-022) or the sea ice product (`sea-ice`, RFC-023) | the figure's bundle, `ocean_evidence`, `ocean_dataset` | when the bundle is built again | Built |
+| 28 | `/interactive/{id}` | The series of an interactive figure drawn from daily temperature, the Pulse page's numbers (`pulse`) (RFC-022) or a data product (`sea-ice`, `reef-heat`; RFC-023) | the figure's bundle, `ocean_evidence`, `ocean_dataset` | when the bundle is built again | Built |
 | 29 | `/interactive/{id}/frames/{year}` | A year of that figure's map frames | the bundle | never under one `rev` | Built |
 
 What the served routes share (run, steps 6 and 9; route 25 as the code has it):
@@ -2162,8 +2163,9 @@ RFC row here.
 
 ## Changelog
 
-- v0.89 · 2026-12-30 · The command `sea-ice`, the page `/pulse/ice` and route 28 for `sea-ice`. The sea year by year:
-  its sentences name whole years from the bundle. `map`: RFC-014 v0.19, RFC-022 v0.5 and RFC-023 v0.4.
+- v0.89 · 2026-12-30 · The commands `sea-ice` and `reef-heat`, the pages `/pulse/ice` and `/pulse/reefs`, and route 28 for
+  both products. The sea year by year: its sentences name whole years from the bundle. `map`: RFC-014 v0.19, RFC-022
+  v0.5 and RFC-023 v0.4.
 - v0.88 · 2026-12-30 · ADR-029: V1 holds four craft models, Alvin the fourth; `map` ADR-029.
 - v0.87 · 2026-12-30 · §contracts/open-points: V1 detects heatwaves from 2016 and shows them from 2020. `map`:
   RFC-014 v0.18 and RFC-016 v0.14.

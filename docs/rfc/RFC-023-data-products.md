@@ -68,7 +68,7 @@ table says they exist.
 | El Niño watch | Pulse, the map played week by week | Built twice: the figure's bundle and the Pulse builder. A third box in "See it now" | One product; the choice of box; page |
 | The seas | Pulse, the year chart | Begun: daily anomaly of five areas in the Pulse builder, temperature of two seas and the band in the year chart. No range of usual is worked out | A definition of each sea and of its usual range; page |
 | Places today | A place's panel and its timeline (routes 7 and 8) | Built, worked out when asked from the newest day file and the stored heatwave state | A published revision that names its inputs; page |
-| Reef heat | None | Not built. `crw.daily` is named in RFC-014 and not written | The check of the method against the literature and of the choice of reef pixels; page |
+| Reef heat | Pulse, reefs | Built as a command run by hand (below) | The data job and its schedule; a reef's own page |
 | Sea ice | Pulse, sea ice | Built as a command run by hand, the first product (below) | The data job, its schedule and its page |
 | Ocean floats | The count in "See it now" (route 1); route 10 serves positions | Built as a data job: latest positions, the whole index each time | History of the count; a page that draws the positions; page |
 
@@ -101,6 +101,65 @@ Measured on 30 December 2026, for 29 December: the first run took 62 s and fetch
 the 60 maps of the usual; it keeps 10 MB of the provider's files and 40 KB of the counted usual. A later run takes
 about 8 s and fetches about 11 MB. Every day of the year, counted as each comes, is about 22,000 maps and 14 GB
 fetched over the first year, and some 15 MB kept. That is arithmetic, not a measurement.
+
+### Reef heat
+
+The command `reef-heat` (`reef_heat.py`, with its sums in `reef_heat_data.py`) keeps the contract below, without the
+platform's schedule.
+
+- The reefs are the content's places of kind `reef` that carry a position, but for those whose record says
+  `warm_water_corals: false`. A place whose position is withheld carries none. A record may give a `short_name`.
+- One run reads the annual maxima of degree heating weeks since 1986, the monthly maxima of the current year, each
+  day of the current month, and the newest day's degree heating weeks and bleaching alert. A file is fetched once,
+  read at the reefs and removed; its digest and values are kept, so a run takes up where it stopped. A new reef has
+  the old files fetched again. A year or a month without its own file yet is read from its months or days.
+- It publishes only where every reef has sea about it in every file, each day's file is of the day its name says, no
+  reef's day is above its year and the newest day does not go backwards. Its revision is the digest of every input
+  and of the reefs.
+- The global bleaching events are written in the job with the provider's page they come from. A new one is added by
+  hand.
+
+**What the thresholds say.** From the provider's
+[method page](https://coralreefwatch.noaa.gov/product/5km/methodology.php), read on 30 December 2026: a degree
+heating week adds up, over 12 weeks, a seventh of every day's HotSpot of 1 °C or more above the warmest usual month;
+that month is of a climatology of 1985 to 1990 and 1993. "DHWs over 4 °C-weeks have been shown to cause significant
+coral bleaching; values over 8 °C-weeks have caused severe bleaching and significant mortality", and by 8
+"reef-wide coral bleaching with mortality of heat-sensitive corals can be expected". These are correlations with
+field observations, not observations of our reefs. The alert levels of the same page call 4 to 8 heat weeks a "Risk
+of Reef-Wide Bleaching", so the page says risk and not expectation; from 12 and from 20 it takes the words of the
+[degree heating week page](https://coralreefwatch.noaa.gov/product/5km/index_5km_dhw.php). Whether the water is still
+warm enough to add heat is read from the alert of the day: under Bleaching Warning, no day of the last seven reached
+1 °C above the warmest usual month.
+
+**A reef's value** is the 90th percentile of the sea within five cells (about 25 km) of its published point, on the
+day, and for a year or month the same percentile of each cell's highest. It is not how the provider works out its
+[Regional Virtual Stations](https://coralreefwatch.noaa.gov/product/vs/description.php): a station takes the 90th
+percentile HotSpot of the reef pixels of a whole jurisdiction, with a 20 km buffer, and adds that series up. Doing
+the same for 40 years needs every day's HotSpot, far more than the job may fetch, and our points carry no reef mask.
+Beside the station series of five places, 1986 to 2025, yearly highest:
+
+| Reef | Ours less the station's, mean, heat weeks | Years at 8 or more, ours / station | Years on the same side of 8 |
+|---|---|---|---|
+| Bermuda | -0.1 | 8 / 9 | 39 of 40 |
+| Johnston Atoll | 0.0 | 0 / 0 | 40 of 40 |
+| Rock Islands, Palau | -0.4 | 2 / 5 | 37 of 40 |
+| Chagos | -1.2 | 1 / 3 | 38 of 40 |
+| Phoenix Islands | -1.4 | 10 / 14 | 36 of 40 |
+
+The stations of Chagos and the Phoenix Islands cover whole archipelagos; ours is the water round one atoll. In all
+five our value is on average at or under the station's. The page names the value as our summary.
+
+The percentile is a choice, and a high one: half of the water can be well below it. With the middle value instead, the
+science review of 30 December 2026 counts 1 reef at 8 or more on 29 December (2 as built), 13 in 2024 (19), and 2, 4,
+12 and 52 for the four decades (5, 5, 25 and 79). The 90th percentile stands until decided otherwise.
+
+A year is the calendar year, so a warm season that runs over New Year, as in the southern hemisphere, is divided
+between two years. A past year's most comes from the provider's annual file, the current year's from the months and
+days, which can be a little lower.
+
+Measured on 30 December 2026, for 29 December: the first run took 120 s and fetched about 660 MB in 82 files, all but
+5 MB removed once read; it keeps the newest day's two files, about 5 MB, and the values read. A run with nothing new
+takes about 1 s. The bundle is 12 KB of numbers and 120 KB of map.
 
 ### The contract every product keeps
 
@@ -255,8 +314,8 @@ Each lands alone. Steps 1 to 9 need nothing from the platform and run by hand, a
 | 8 | Pulse, the year chart and the comparison with 1997 read the products from 2020 and the comparison record before; the `pulse` bundle is removed; a test that no page or builder outside a product works a number out |
 | 9 | The pages under `/data/products`, after their UXS and its prototype |
 
-Reef heat shows Coral Reef Watch's own measure for our reefs. Its method and the choice of reef pixels are checked
-against the literature first; neither is checked yet. Its own steps need no platform release either.
+Reef heat shows Coral Reef Watch's own measure for our reefs; how a reef's value is taken from it is set out in
+"Reef heat" above. Its own steps need no platform release either.
 
 These need the platform's next release. It has no date; the platform names its tag.
 

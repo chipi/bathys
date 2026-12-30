@@ -8,11 +8,12 @@
 <script lang="ts">
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
 
-	let { current }: { current: 'heat' | 'ice' } = $props();
+	let { current }: { current: 'heat' | 'ice' | 'reefs' } = $props();
 
 	const VIEWS = [
 		{ key: 'heat', href: '/pulse' },
-		{ key: 'ice', href: '/pulse/ice' }
+		{ key: 'ice', href: '/pulse/ice' },
+		{ key: 'reefs', href: '/pulse/reefs' }
 	] as const;
 
 	function arrive(link: HTMLAnchorElement, key: string) {

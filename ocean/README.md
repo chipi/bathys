@@ -136,7 +136,7 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 ```
 
 The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `interactive-build` for each figure,
-`heatwave-detect` for both baselines, `interactive-build --id pulse`, `sea-ice` and `argo-index`. `heatwave-detect` needs the
+`heatwave-detect` for both baselines, `interactive-build --id pulse`, `sea-ice`, `reef-heat` and `argo-index`. `heatwave-detect` needs the
 thresholds that `heatwave-climatology` builds once. A figure's bundle that is not built, a refused claim among the
 reasons, stays as it was: the steps after it run, and `make refresh` fails at its end.
 
@@ -233,6 +233,21 @@ ice terms").
 
 The two relief pictures under its map are drawn once from NOAA ETOPO1 by `scripts/paint_polar_relief.py` and kept
 with the site's pictures.
+
+## Reef heat
+
+`reef-heat` reads NOAA Coral Reef Watch's degree heating weeks at the content's warm-water reefs and publishes the
+bundle of `/pulse/reefs`. The first run fetches about 660 MB and keeps only the values at the reefs, in
+`$OCEAN_DATA_DIR/crw/values/`, and the newest day's two files in `$OCEAN_DATA_DIR/raw/crw/`. Nothing is served until
+`dataset-show` says the dataset may be (RFC-014, "The reef heat terms").
+
+```bash
+.venv/bin/python -m podcast_scraper.cli reef-heat
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset noaa-crw-5km-v3.1 --show yes --basis "RFC-014"
+```
+
+The relief picture under its map is drawn once from NOAA ETOPO1 by `scripts/paint_reef_relief.py` and kept with the
+site's pictures.
 
 ## Argo floats
 

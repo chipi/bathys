@@ -17,6 +17,11 @@ function firstSentence(text: string): string {
 	return text.match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? text;
 }
 
+function inReefHeat(entry: object): boolean {
+	const record = entry as { kind?: string; position?: unknown; warm_water_corals?: boolean };
+	return record.kind === 'reef' && !!record.position && record.warm_water_corals !== false;
+}
+
 export const load: PageServerLoad = ({ params }) => {
 	const { kinds } = content();
 	const kind = kindOf(params.kind);
@@ -50,6 +55,8 @@ export const load: PageServerLoad = ({ params }) => {
 		placeId: params.kind === 'place' ? entry.id : null,
 		// A place with no position has nothing measured at it.
 		measured: params.kind === 'place' && 'position' in entry,
+		// A reef the reef heat product reads (its rule: ocean/bathys_ocean/reef_heat_data.py).
+		reefHeat: params.kind === 'place' && inReefHeat(entry),
 		authored,
 		share: shareImage(
 			entry.name,
