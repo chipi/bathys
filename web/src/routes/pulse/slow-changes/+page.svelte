@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
 	import { afterNavigate, goto } from '$app/navigation';
-	import type { Snapshot } from './$types';
 	import { keptPlace } from '#lib/components/pulse/keep.svelte.ts';
 	import { newest } from '#lib/components/pulse/slow/loader.ts';
 	import type { RangeName } from '#lib/components/pulse/chart/series.ts';
@@ -72,10 +71,10 @@
 	let own = $state.raw<Point[] | null>(null);
 	// Back from an article: the chart that was open, the years, and the reader's own line.
 	const kept = keptPlace(
+		'pulse-slow',
 		() => ({ range, open, own }),
 		(was) => ({ range, open, own } = was)
 	);
-	export const snapshot: Snapshot = kept.snapshot;
 	$effect(() => void kept.arrive(!!slices));
 	let ready = false;
 
