@@ -137,8 +137,7 @@ def stripes(daily: dict[date, float]) -> list:
         early = [
             daily[d] for d in sorted(daily) if d.year == year and d.timetuple().tm_yday <= upto
         ]
-        if early:
-            out.append([year, round(float(np.mean(early)), 3)])
+        out.append([year, round(float(np.mean(early)), 3)])
     return out
 
 
@@ -165,7 +164,8 @@ def of_years(record: comparison.Record, own: dict[str, dict[date, float]]) -> di
         for name in comparison.TEMPERATURES
     }
     return {
-        "stripes": stripes(whole["ocean"]),
+        # A year with no day up to the newest one's has no mean; only a gap in the days makes one.
+        "stripes": [[y, v] for y, v in stripes(whole["ocean"]) if np.isfinite(v)],
         "same-day": same_day(whole["ocean"]),
         "means": {name: year_means(values) for name, values in whole.items()},
     }

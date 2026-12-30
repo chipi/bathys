@@ -29,7 +29,10 @@ def test_the_pulse_builder_averages_adds_and_ranks_nothing() -> None:
 def test_the_year_chart_is_given_each_years_mean() -> None:
     calls = []
     for path in (REPO / "web/src").rglob("*.svelte"):
-        calls += re.findall(r"yearsOf\(([^()]*)\)", path.read_text())
+        text = path.read_text()
+        # Another view's own helper of the same name is not the year chart's.
+        if re.search(r"import \{[^}]*\byearsOf\b[^}]*\} from '[^']*years\.ts'", text):
+            calls += re.findall(r"yearsOf\(([^()]*)\)", text)
 
     assert calls and all("means" in call for call in calls), calls
 

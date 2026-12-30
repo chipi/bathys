@@ -193,7 +193,11 @@ def test_the_page_says_what_it_said_when_it_worked_them_out(world, monkeypatch) 
     )
 
     for key in ("peru", "years", "stripes", "today", "zonal", "yearly", "seas", "first-warm"):
-        assert after[key] == before[key], key
+        was = before[key]
+        if key == "stripes":
+            # The made-up gap leaves 2019 no day up to 1 March; real days have no gap.
+            was = [pair for pair in was if np.isfinite(pair[1])]
+        assert after[key] == was, key
 
 
 BAND = built.areas(np.ones(LAND.shape, bool), ["ocean"])["ocean"]
