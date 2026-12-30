@@ -27,7 +27,7 @@
 	{#each VIEWS as view (view.key)}
 		<a
 			href={view.href}
-			data-sveltekit-keepfocus
+			data-sveltekit-reset="false"
 			aria-current={view.key === current ? 'page' : undefined}
 			onclick={() => (pressed = view.key)}
 			{@attach (link) => arrive(link, view.key)}><span>{words.switcher[view.key]}</span></a

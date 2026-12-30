@@ -8,5 +8,5 @@ it('links every built view and says which one is shown', () => {
 	expect(links.map((tag) => /href="([^"]*)"/.exec(tag)![1])).toEqual(['/pulse', '/pulse/ice']);
 	expect(links.map((tag) => tag.includes('aria-current="page"'))).toEqual([false, true]);
 	// The focus stays on the switch across a change of view.
-	expect(links.every((tag) => tag.includes('data-sveltekit-keepfocus'))).toBe(true);
+	expect(links.every((tag) => tag.includes('data-sveltekit-reset="false"'))).toBe(true);
 });
