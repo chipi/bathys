@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { pulseBundle, pulseGrid } from "../../web/tests/fixtures/pulse-bundle.mjs";
 import { contentDir } from "../../web/scripts/roots.mjs";
 
 const all = (folder) =>
@@ -836,6 +837,172 @@ for (const figure of maps) {
     });
   });
 }
+
+// The Pulse page's day comes from the server, so both its routes are answered with a made-up one;
+// the other routes are left unanswered.
+test.describe("pulse", () => {
+  const answer = (underWay) => ({
+    rev: "0123456789abcdef",
+    data: pulseBundle(underWay),
+    evidence: [
+      {
+        id: 1,
+        credit_text: "A made-up credit",
+        licence: "CC0",
+        source_url: "https://example.org/",
+      },
+    ],
+  });
+  const series = {
+    series_id: "sst_anomaly_global",
+    variable: "anom",
+    unit: "degC",
+    climatology: "1971-2000",
+    step: "day",
+    state: "current",
+    points: Array.from({ length: 40 }, (_, k) => ({
+      day: new Date(Date.UTC(1984, 0, 1 + k)).toISOString().slice(0, 10),
+      value: 0.5 + k / 100,
+      err: null,
+      product_state: "final",
+      evidence_id: 1,
+    })),
+    evidence: [
+      {
+        id: 1,
+        dataset_id: "noaa-oisst-v2.1-avhrr",
+        credit_text: "A made-up credit",
+        licence: "CC0",
+        source_url: "https://example.org/",
+        dataset_version: "v2.1",
+        variables: ["anom"],
+        file_name: "made-up.nc",
+        product_state: "final",
+      },
+    ],
+  };
+  const open = async (page, underWay = true) => {
+    await page.route("**/api/app/**", () => {});
+    await page.route(
+      "**/api/app/ocean/series/sst_anomaly_global**",
+      (request) => request.fulfill({ json: series }),
+    );
+    await page.route("**/api/app/ocean/interactive/pulse", (request) =>
+      request.fulfill({ json: answer(underWay) }),
+    );
+    await page.route("**/api/app/ocean/interactive/pulse/frames/*", (request) =>
+      request.fulfill({
+        body: Buffer.from(pulseGrid()),
+        contentType: "application/octet-stream",
+      }),
+    );
+    await page.goto("/pulse");
+  };
+
+  for (const [width, height] of [
+    [1440, 900],
+    [760, 900],
+    [390, 844],
+    [320, 700],
+  ]) {
+    test(`stands whole and unmoving at ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.addInitScript(() => {
+        window.__shift = 0;
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries())
+            if (!entry.hadRecentInput) window.__shift += entry.value;
+        }).observe({ type: "layout-shift", buffered: true });
+      });
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await open(page);
+      await expect(page.locator(".pf-hero canvas")).toBeVisible();
+      await expect(page.locator(".pf-strong svg")).toBeVisible();
+      await page.waitForTimeout(500);
+      expect(await sideways(page)).toBe(false);
+      expect(await page.evaluate(() => window.__shift)).toBeLessThan(0.1);
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test("changes its views and reads its days by the keyboard", async ({
+    page,
+  }) => {
+    await open(page);
+    for (const [list, first] of [
+      ["What the display shows", "El Niño"],
+      ["How the year is shown", "Sea by sea"],
+      ["How they are shown", "As they grew"],
+    ]) {
+      const tabs = page.getByRole("tablist", { name: list }).getByRole("tab");
+      const chosen = tabs.filter({ hasText: first });
+      await expect(chosen).toHaveAttribute("aria-selected", "true");
+      await chosen.focus();
+      await page.keyboard.press("Home");
+      await expect(tabs.first()).toBeFocused();
+      await page.keyboard.press("ArrowRight");
+      await expect(tabs.nth(1)).toBeFocused();
+      await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+    }
+    const day = page.getByRole("slider", { name: "Day read from the chart" });
+    await day.focus();
+    await page.keyboard.press("Home");
+    await expect(day).toHaveAttribute("aria-valuetext", /^1 Jan 1984/);
+    await page.keyboard.press("ArrowRight");
+    await expect(day).toHaveAttribute("aria-valuetext", /^2 Jan 1984/);
+  });
+
+  test("opens on the strength, and says nothing of Peru first, with no El Niño under way", async ({
+    page,
+  }) => {
+    await open(page, false);
+    await expect(page.getByRole("tab", { name: "Strength" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(
+      page.getByRole("heading", { name: "The year in five seas" }),
+    ).toBeVisible();
+    await expect(page.getByText("showed off Peru first")).toHaveCount(0);
+  });
+
+  test("says so when the day cannot be had, and keeps what stands below", async ({
+    page,
+  }) => {
+    await page.route("**/api/app/**", (request) =>
+      request.fulfill({ status: 503, body: "" }),
+    );
+    await page.goto("/pulse");
+    await expect(page.locator('.pf-hero [role="status"]')).toContainText(
+      "could not be loaded",
+    );
+    await expect(
+      page.getByRole("heading", { name: "Where they are" }),
+    ).toBeVisible();
+  });
+
+  test.describe("without scripts", () => {
+    test.use({
+      javaScriptEnabled: false,
+      viewport: { width: 390, height: 844 },
+    });
+
+    test("says its sentence and holds the foot, with no control of the day", async ({
+      page,
+    }) => {
+      await page.goto("/pulse");
+      await expect(page.getByRole("heading", { level: 1 })).toContainText(
+        "ocean",
+      );
+      await expect(
+        page.getByRole("heading", { name: "The method" }),
+      ).toBeVisible();
+      await expect(page.getByRole("tab")).toHaveCount(0);
+      expect(await sideways(page)).toBe(false);
+    });
+  });
+});
 
 test("no other page fetches the code of a figure", async ({ page }) => {
   const scripts = [];

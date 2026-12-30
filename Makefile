@@ -275,6 +275,7 @@ refresh: body ocean-venv $(WEB_DEPS)
 	@$(SERVE) series
 	@$(SERVE) interactive
 	@$(SERVE) heatwaves
+	@$(SERVE) pulse
 	@$(SERVE) argo
 	@$(SERVE) snapshot
 	@$(SERVE) pictures
