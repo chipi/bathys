@@ -111,23 +111,6 @@
       },
       "minItems": 1
     },
-    "today": {
-      "description": "The same place at a later time: what it keeps of 1963 and what stands there now. Fetched only when a reader asks for it.",
-      "type": "object",
-      "required": ["label", "stops", "gone", "parts", "figures", "life", "bubbles", "lights", "reef"],
-      "additionalProperties": false,
-      "properties": {
-        "label": { "$ref": "bathys:common#/$defs/text" },
-        "stops": { "$ref": "bathys:site#/properties/stops" },
-        "gone": { "$ref": "bathys:model#/$defs/ids" },
-        "parts": { "$ref": "bathys:site#/properties/parts" },
-        "figures": { "$ref": "bathys:site#/properties/figures" },
-        "life": { "$ref": "bathys:site#/properties/life" },
-        "bubbles": { "$ref": "bathys:site#/properties/bubbles" },
-        "lights": { "$ref": "bathys:site#/properties/lights" },
-        "reef": { "$ref": "bathys:site#/properties/reef" }
-      }
-    },
     "stops": {
       "type": "array",
       "items": {

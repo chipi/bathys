@@ -15,18 +15,9 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 		craftHref: string | null;
 		still?: { src: string; alt: string };
 		stops: { id: string; title: string; text: string; ours?: string }[];
-		// The place at a later time, with its own stops; its data is fetched when first asked for.
-		today?: {
-			label: string;
-			craft: boolean;
-			dataHref: string;
-			stops: { id: string; title: string; text: string; ours?: string }[];
-		};
 	}
 
-	let { name, dataHref, craftHref, still, stops: then, today }: Props = $props();
-	let later = $state(false);
-	const stops = $derived(later && today ? today.stops : then);
+	let { name, dataHref, craftHref, still, stops }: Props = $props();
 
 	let phase = $state<'still' | 'loading' | 'ready' | 'failed'>('still');
 	let trouble = $state('');
@@ -60,8 +51,8 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 				return response.json() as Promise<T>;
 			};
 			const [data, craft, scene] = await Promise.all([
-				read<SiteData>(later && today ? today.dataHref : dataHref),
-				craftHref && !(later && !today?.craft) ? read<SceneData>(craftHref) : null,
+				read<SiteData>(dataHref),
+				craftHref ? read<SceneData>(craftHref) : null,
 				import('#lib/model/scene/index.ts')
 			]);
 			await new Promise(requestAnimationFrame);
@@ -112,17 +103,6 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 		visit?.move(moving);
 	});
 
-	// The other time is another village: the one drawn is put away and the asked one made.
-	function turnTo(next: boolean) {
-		if (next === later) return;
-		visit?.destroy();
-		visit = undefined;
-		later = next;
-		at = 0;
-		more = false;
-		if (!waiting) start();
-	}
-
 	function step(by: number) {
 		at = (at + by + stops.length) % stops.length;
 		more = false;
@@ -147,13 +127,6 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 </script>
 
 <div class="mv-stage mv-visit" data-state={phase} role="group" aria-label={words.sceneLabel(name)}>
-	{#if today}
-		<div class="mv-time" role="group" aria-label={words.time}>
-			<button type="button" aria-pressed={!later} onclick={() => turnTo(false)}>{words.then}</button
-			>
-			<button type="button" aria-pressed={later} onclick={() => turnTo(true)}>{today.label}</button>
-		</div>
-	{/if}
 	{#if still && phase !== 'ready'}<img class="mv-still" src={still.src} alt={still.alt} />{/if}
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 	<div
@@ -231,21 +204,6 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 </div>
 
 <style>
-	.mv-time {
-		position: absolute;
-		z-index: 2;
-		inset-block-start: 62px;
-		inset-inline-end: 12px;
-		display: flex;
-		gap: 4px;
-	}
-	.mv-time button {
-		min-block-size: 44px;
-		padding-inline: 14px;
-	}
-	.mv-time button[aria-pressed='true'] {
-		border-color: var(--accent);
-	}
 	.mv-visit {
 		position: relative;
 		block-size: clamp(34rem, 100vh - 9rem, 56rem);

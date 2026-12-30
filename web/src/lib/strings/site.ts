@@ -1,9 +1,6 @@
 // The words of a visit's page that are no record's.
 export const site = {
 	visit: 'Visit the village',
-	// The switch between the time of the village and a later one.
-	time: 'Time',
-	then: '1963',
 	pageTitle: (name: string) => `${name}, a visit in 3D`,
 	back: 'Back to the mission',
 	sceneLabel: (name: string) => `${name}, a 3D scene`,
