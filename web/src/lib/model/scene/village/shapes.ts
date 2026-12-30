@@ -129,8 +129,15 @@ export function shapesOf(part: SitePart): THREE.BufferGeometry[] {
 		return [triangles(points, faces)];
 	}
 	if (part.shape === 'torus') {
-		// Coarser than a craft's: a village has many rings, none seen close.
-		const ring = new THREE.TorusGeometry((p.diameter as number) / 2, (p.tube as number) / 2, 6, 32);
+		// Coarser than a craft's, as a village has many rings; a wide one is seen close, as the rim of
+		// the hangar from below, and is given the sides to stay round.
+		const wide = (p.diameter as number) > 2;
+		const ring = new THREE.TorusGeometry(
+			(p.diameter as number) / 2,
+			(p.tube as number) / 2,
+			wide ? 12 : 6,
+			wide ? 96 : 32
+		);
 		ring.applyQuaternion(
 			new THREE.Quaternion().setFromUnitVectors(
 				new THREE.Vector3(0, 0, 1),
