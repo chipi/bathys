@@ -136,7 +136,7 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 ```
 
 The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `interactive-build` for each figure,
-`heatwave-detect` for both baselines, `interactive-build --id pulse`, `sea-ice` and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once.
+`heatwave-detect` for both baselines, `interactive-build --id pulse`, `sea-ice`, `sea-under` and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once.
 
 | Command | Does |
 |---|---|
@@ -231,6 +231,18 @@ ice terms").
 
 The two relief pictures under its map are drawn once from NOAA ETOPO1 by `scripts/paint_polar_relief.py` and kept
 with the site's pictures.
+
+## Under the surface
+
+`sea-under` fetches the monthly maps of the Argo floats that it does not hold into `$OCEAN_DATA_DIR/raw/argo-rg/`
+and publishes the cut along the Equator drawn on `/pulse`. The first run of any view of these maps also fetches the
+record of 2004 to 2018, about 695 MB, keeps what it counts from it in `$OCEAN_DATA_DIR/argo-rg/` and removes it.
+Nothing is served until the dataset is cleared (RFC-014, "The mapped floats' terms").
+
+```bash
+.venv/bin/python -m podcast_scraper.cli sea-under
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset argo-rg-2019 --show yes --basis "why"
+```
 
 ## Argo floats
 

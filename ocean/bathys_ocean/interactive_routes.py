@@ -11,7 +11,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel
 from sqlalchemy import select
 
-from . import interactive_build as built, sea_ice
+from . import interactive_build as built, sea_ice, sea_under
 from .common import answer, as_evidence, Evidence, NO_STORE, read
 from .maps import IMMUTABLE
 from .tables import ocean_dataset as dataset, ocean_evidence as evidence
@@ -30,8 +30,8 @@ class Bundle(BaseModel):
 def _current(figure_id: str) -> tuple[str, list[Evidence]]:
     """The revision that stands and its evidence; a figure whose dataset is not cleared has none."""
     gone = HTTPException(404, f"no data for {figure_id}", NO_STORE)
-    # The sea ice product is carried as a figure's bundle is (RFC-023).
-    if figure_id not in built.FIGURES and figure_id != sea_ice.ID:
+    # The products of RFC-023 are carried as a figure's bundle is.
+    if figure_id not in built.FIGURES and figure_id not in (sea_ice.ID, sea_under.ID):
         raise gone
     try:
         pointer = json.loads((built.bundles_dir() / figure_id / "current.json").read_bytes())

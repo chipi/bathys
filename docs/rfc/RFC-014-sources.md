@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.19  
+> **Status** · Draft v0.20  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -87,6 +87,7 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 | Tropical cyclones, NOAA IBTrACS | NCEI files; access to verify | To verify; the mock-up says weekly | `ibtracs.update` | `ocean_event` | 4, 5 | To verify (terms unclear) | Absent until the terms are read (D19) |
 | Sea ice of both poles, NSIDC Sea Ice Index version 4 (G02135) | The provider's HTTPS tree of daily tables, regional tables and daily GeoTIFF maps | Daily | `sea-ice` | Files and a published bundle | 28, 29 | Show: yes, with the citation the provider asks (read and decided 30 December 2026, below) | Yes |
 | Named seas, Marine Regions IHO sea areas | One load of the provider's file | Rarely | `regions.load` | `ocean_region` | 4, 5, 6 (names) | Derived values with credit; the shapes are not offered | Yes |
+| Temperature below the surface, Roemmich-Gilson Argo Climatology 2019 and its monthly extensions | NetCDF files from Scripps | Monthly | `sea-under` | Files and a published bundle | 28, 29 | Terms read 30 December 2026: acknowledgement asked, no licence named (below). To verify | Built; shown only where `dataset-show` says yes |
 | Argo float positions | Global profile index, Ifremer GDAC | Daily | `argo.index` | `ocean_float` | 10 | Show: yes, CC BY 4.0, with the programme's sentence and the DOI (below) | Yes; on the Globe a layer off by default (D105) |
 | Species occurrences, OBIS | OBIS API v3 | Weekly in the mock-up; "on demand" in BA-03 | `obis.occurrences` | `ocean_sighting`, `ocean_place_record` | 9, 11 | Conditional, per dataset. Non-commercial records are shown with the licence named (D16; BA-04 OQ-47) | Yes, licence stored per dataset |
 | Species names, WoRMS | WoRMS REST, when a card is written | On edit | None in V1 | None; names live in the species files | None | Names: yes with credit. Images: non-commercial, share-alike | Yes, as a cited source |
@@ -128,6 +129,19 @@ asks: Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & St
 The provider's help page shows scripted download with `wget` and tells it to set `robots=off`, while the file server's
 `robots.txt` disallows all crawling. The job is no crawler: it asks by name for eight files a day, and once for each
 day's maps of the baseline, with a pause between requests.
+
+### The mapped floats' terms
+
+Read on 30 December 2026.
+
+| Page | What it says |
+|---|---|
+| [RG Climatology](https://sio-argo.ucsd.edu/RG_Climatology.html) | How to acknowledge use: cite Roemmich and Gilson, 2009, and acknowledge the Argo data with the programme's sentence and DOI |
+| [Acknowledging Argo](https://argo.ucsd.edu/data/acknowledging-argo/) | "Argo data are freely available without restriction"; an acknowledgement is asked where they are used in a publication or product |
+
+The first speaks of the floats' data and of publications; neither page names a licence for the maps or speaks of
+showing figures worked out from them. The dataset's row starts as `to_verify`, and the page shows nothing until
+`dataset-show --dataset argo-rg-2019 --show yes` says otherwise.
 
 ### The Argo credit
 
@@ -593,6 +607,7 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.20 · 2026-12-30 · The mapped floats: the source, its terms as read, and the job `sea-under`.
 - v0.19 · 2026-12-30 · Sea ice: the source, its terms as read, and the job `sea-ice`.
 - v0.18 · 2026-12-30 · §2 and the open questions: heatwaves are detected from 2016 and shown from 2020, as the
   code does.

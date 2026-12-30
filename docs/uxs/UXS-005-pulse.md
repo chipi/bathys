@@ -168,8 +168,8 @@ Pulse reads one bundle a day (RFC-022) for everything down to the river and circ
   off Peru passed +2 °C before the Equator did.
 
 - Under the surface asks for its months only when the view is first opened, and nothing moves until the reader presses
-  to play. It reads the bundle `sea-under`, whose product no job makes yet: until one does, the view says that the
-  months could not be loaded. Its words are worked out from the newest month. The slope of the 20 °C line is its mean
+  to play. It reads the bundle `sea-under` (RFC-023), which is served only once its dataset is cleared: until then
+  the view says that the months could not be loaded. Its words are worked out from the newest month. The slope of the 20 °C line is its mean
   depth from 140° E to 180° less that from 130° W to 90° W, taken as a share of the usual slope: within a quarter of
   level it has "nearly gone" where an earlier month held three quarters, and else lies "nearly level"; further the
   other way it "slopes the other way"; under three quarters "less than usual", up to five quarters "much as usual",

@@ -1,6 +1,6 @@
 # RFC-023 — Data products
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/route-table ·
 > TA §constraints/every-number-has-evidence · TA §constraints/idempotent-jobs · TA §constraints/rights-never-inferred  
 > **Related** · PRD-009, PRD-002, PRD-007, RFC-001, RFC-002, RFC-014, RFC-022, ADR-014  
@@ -59,6 +59,7 @@ table says they exist.
 | Places today | What is the sea doing at our places? | OISST, heatwave state, curated places | `places-today`, after heatwaves | new | daily | `/data/products/places` |
 | Reef heat | How long have our reefs been too warm? | Coral Reef Watch's daily files, our reef places | `reef-heat`, a head of its own | Coral Reef Watch's measure | daily | `/data/products/reef-heat` |
 | Sea ice | How much sea ice is there, and where is less than usual? | NSIDC Sea Ice Index: daily and regional extent, daily concentration maps | `sea-ice`, a head of its own | `sea-ice-v1` | daily | `/data/products/sea-ice` |
+| The cut along the Equator | How much warmer or cooler than usual is the water under the Equator? | Argo floats mapped by Roemmich and Gilson | `sea-under`, on `sea_month`'s reading | `sea-under-v1` | monthly | `/data/products/sea-under` |
 | Ocean floats | Where are the floats that reported lately? | Argo profile index | `argo.index`, a head of its own | new | daily | `/data/products/ocean-floats` |
 
 | Product | Surfaces | State today | Missing |
@@ -101,6 +102,15 @@ Measured on 30 December 2026, for 29 December: the first run took 62 s and fetch
 the 60 maps of the usual; it keeps 10 MB of the provider's files and 40 KB of the counted usual. A later run takes
 about 8 s and fetches about 11 MB. Every day of the year, counted as each comes, is about 22,000 maps and 14 GB
 fetched over the first year, and some 15 MB kept. That is arithmetic, not a measurement.
+
+### The cut along the Equator
+
+The command `sea-under` (`sea_under.py`) reads the mapped floats and the usual of each month through `sea_month.py`
+and publishes the twelve newest months of the cut from 130° E to 79° W, 2° S to 2° N, down to 400 m, served by routes
+28 and 29 under `sea-under`. It publishes only where all twelve months are held, each holds a value in nine tenths of
+the surface of the cut and no cell is 20 °C or more from its usual, and where the newest month does not go back. Its
+revision is the digest of every input's SHA-256. Measured on 30 December 2026 with the usual already counted and one
+month held: 6 s, 11 months of about 6.7 MB each fetched, a bundle of 27 KB of figures and 21 KB of frames.
 
 ### The contract every product keeps
 
@@ -342,6 +352,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.5 · 2026-12-30 · The cut along the Equator, `sea-under`.
 - v0.4 · 2026-12-30 · Sea ice, the first product built: the catalogue and its own section.
 - v0.3 · 2026-12-30 · Decided: the comparison record is kept, and the server keeps the raw files from 2016.
 - v0.2 · 2026-12-30 · Decided: no downloads; the box off Peru; histories from 2020, with earlier years in a comparison
