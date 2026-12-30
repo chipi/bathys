@@ -11,7 +11,12 @@ it('links every built view and says which one is shown', () => {
 		'/pulse/reefs',
 		'/pulse/slow-changes'
 	]);
-	expect(links.map((tag) => tag.includes('aria-current="page"'))).toEqual([false, true, false, false]);
+	expect(links.map((tag) => tag.includes('aria-current="page"'))).toEqual([
+		false,
+		true,
+		false,
+		false
+	]);
 	// The focus stays on the switch across a change of view.
 	expect(links.every((tag) => tag.includes('data-sveltekit-reset="false"'))).toBe(true);
 });
