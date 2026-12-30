@@ -16,7 +16,9 @@ const APART = 10;
 /** Untimed stops carry an empty clock: the page then shows none, and offers steps alone. */
 export function ownDay(
 	stops: OwnStop[],
-	sources: { id: string; label: string; url: string }[]
+	sources: { id: string; label: string; url: string }[],
+	// The stop the page opens on; without it, the deepest.
+	opens?: string
 ): Day {
 	const told = new Map(sources.map(({ id, label, url }) => [id, { label, href: url }]));
 	const made: Stop[] = stops.map((stop, at) => ({
@@ -43,6 +45,7 @@ export function ownDay(
 		timeline: made.map((stop) => [stop.minute, stop.feet!]),
 		length: made.at(-1)!.minute,
 		start: first.clock ? hours * 60 + minutes - first.minute : 0,
-		rest: made.find((stop) => stop.feet === deepest)!.minute
+		rest: (made.find((stop) => stop.id === opens) ?? made.find((stop) => stop.feet === deepest)!)
+			.minute
 	};
 }

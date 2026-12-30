@@ -129,6 +129,7 @@
 		]
 	},
 	"scene": {
+		"opens": "leave",
 		"stops": [
 			{
 				"id": "leave",

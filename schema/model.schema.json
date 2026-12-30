@@ -264,6 +264,7 @@
       "additionalProperties": false,
       "properties": {
         "figure": { "$ref": "bathys:common#/$defs/slug" },
+        "opens": { "$ref": "bathys:common#/$defs/slug" },
         "stops": {
           "type": "array",
           "minItems": 2,
