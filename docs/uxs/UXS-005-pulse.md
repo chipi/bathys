@@ -136,6 +136,20 @@ Static appearance per state. No timing and no transitions.
 | Empty | "No strong heatwave area on" the day. Corrections reads "None for this event. Corrections stay visible on the record." |
 | Error | "The day's data could not be loaded." under the still, or under the sea floor alone where the day is known and its map is not; each block below says so for itself, with "Try again". |
 
+## Reading the drawings
+
+A finger, the pointer or the arrow keys set one upright line on a drawing and say what stands there, aloud too; at
+rest nothing is added. A finger moving up or down scrolls the page, and lifting it puts the reading away. Escape does
+the same. Read so: off Peru, the ring of the seasons (by the angle, with a dot), each year's share, the lines of
+every year (with a year of the reader's choosing set against them), the five seas at one day, and Look closer.
+
+Under the figures one line says how far the data reaches, that the newest values are preliminary, what usual means and
+whether the data is late. The last row leads to a science article and a story.
+
+What is read never covers words. A small drawing keeps a line of its own above it; on a large one the box stands
+beside the upright line where there are no words. The upright line breaks off where it would cross one. On
+the five seas each sea's own figure shows the day that is read.
+
 ## Accessibility
 
 - `--ink`, `--muted` and the label text are above 6:1 on the page ground.

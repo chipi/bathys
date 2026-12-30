@@ -61,6 +61,29 @@ headline, the largest two named where they are, and the display. -->
 		paint.putImageData(new ImageData(heat(grid, columns, rows, 2), columns * 2, rows * 2), 0, 0);
 	});
 
+	// Whether the line from `a` to `b` passes through a box.
+	const crosses = (a: number[], b: number[], box: number[]) =>
+		Array.from({ length: 41 }, (_, i) => i / 40).some((t) => {
+			const [px, py] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+			return px > box[0] && px < box[2] && py > box[1] && py < box[3];
+		});
+	// The line from a heatwave to its name, never through either line of the name's words: under
+	// the name where that is clear, otherwise past the words to the end of an outer rule.
+	function leader(x0: number, y0: number, bx: number, by: number): string {
+		const through = (to: number[]) =>
+			[
+				[bx, by - 27, bx + 165, by - 9],
+				[bx, by - 1, bx + NAME, by + 15]
+			].some((box) => crosses([x0, y0], to, box));
+		if (!through([bx + 200, by - 6])) return `M${x0} ${y0}L${bx + 200} ${by - 6}H${bx}`;
+		const rule = y0 > by ? by + 19 : by - 31;
+		const near = x0 > bx + NAME / 2 ? bx + NAME : bx;
+		const far = near === bx ? bx + NAME : bx;
+		return `M${x0} ${y0}L${near} ${rule}H${far}`;
+	}
+	// Where the headline stands over a map that is cut, from the top of the frame.
+	const HEADLINE_FOOT = 260;
+
 	// The two to name: the largest, and the largest whose centre stands well away from it.
 	const callouts = $derived.by(() => {
 		if (!data) return [];
@@ -123,9 +146,12 @@ headline, the largest two named where they are, and the display. -->
 					>
 						{#each [60, 30, 0, -30, -60] as lat (lat)}
 							<path class={['line', { equator: !lat }]} d="M0 {y(lat)}H{W}" />
-							<text x={cut + 12} y={y(lat) - 5}
-								>{lat ? `${Math.abs(lat)}° ${lat > 0 ? 'N' : 'S'}` : words.equator}</text
-							>
+							<!-- On a narrower desktop the headline stands where the upper degrees would. -->
+							{#if !narrowed || width < 900 || y(lat) > HEADLINE_FOOT}
+								<text x={cut + 12} y={y(lat) - 5}
+									>{lat ? `${Math.abs(lat)}° ${lat > 0 ? 'N' : 'S'}` : words.equator}</text
+								>
+							{/if}
 						{/each}
 						{#each [90, 120, 150, 180, 210, 240, 270, 300, 330, 0, 30, 60] as lon (lon)}
 							<path class="line faint" d="M{x(lon)} 0V{H}" />
@@ -137,7 +163,7 @@ headline, the largest two named where they are, and the display. -->
 						{/each}
 						{#each callouts as { event, x0, y0, bx, by } (event.id)}
 							<g class="callout">
-								<path d="M{x0} {y0}L{bx + 200} {by - 6}H{bx}" />
+								<path d={leader(x0, y0, bx, by)} />
 								<circle cx={x0} cy={y0} r="3.4" />
 								<text class="ca" x={bx} y={by - 13}>{areaName(event.name ?? '')}</text>
 								<text class="cb" x={bx} y={by + 11}

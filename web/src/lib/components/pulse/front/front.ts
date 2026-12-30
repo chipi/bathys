@@ -57,6 +57,9 @@ export const longDay = (day: string) =>
 export const shortDay = (day: string) => format({ day: 'numeric', month: 'long' }).format(at(day));
 export const month = (m: number, style: 'short' | 'long' = 'short') =>
 	format({ month: style }).format(new Date(Date.UTC(2001, m, 1)));
+// The name of a day of the year, 1 to 366, in no year in particular.
+export const dayOfAnyYear = (day: number) =>
+	shortDay(new Date(Date.UTC(2001, 0, day)).toISOString().slice(0, 10));
 export const dayOfYear = (day: string) =>
 	Math.round((at(day).getTime() - Date.UTC(at(day).getUTCFullYear(), 0, 1)) / 86_400_000) + 1;
 export const daysBetween = (from: string, to: string) =>

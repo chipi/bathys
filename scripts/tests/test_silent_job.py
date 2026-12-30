@@ -59,3 +59,25 @@ def test_every_step_that_runs_after_the_content_arrives_is_silent() -> None:
     assert runs
     for line in runs:
         assert "scripts/silent_run.py --label" in line, line
+
+
+def test_a_failed_test_is_shown_by_its_place_and_by_nothing_else(tmp_path) -> None:
+    listed = tmp_path / "failed"
+    real = "web/tests/silhouette.test.ts:9 timeout 5012 ms"
+    listed.write_text(
+        f"{real}\n"
+        f"{real} A TITLE\n"
+        "web/tests/A-TITLE.test.ts:1 other 0 ms\n"
+        "web/../A TITLE.test.ts:1 other 0 ms\n"
+        "A TITLE\n"
+    )
+
+    done = subprocess.run(
+        [sys.executable, str(SILENT), "--label", "a step", "--places", str(listed), "--"]
+        + [sys.executable, "-c", "raise SystemExit(2)"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert done.stdout == f"a step: FAIL, exit 2 (0 lines kept back)\na step: failed at {real}\n"

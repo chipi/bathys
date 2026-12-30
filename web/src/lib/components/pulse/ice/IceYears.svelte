@@ -2,7 +2,9 @@
 least ice on this day. -->
 <script lang="ts">
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
-	import { longDay, month } from '../front/front.ts';
+	import Reader from '../chart/Reader.svelte';
+	import { nearestIndex } from '../chart/read.ts';
+	import { dayOfAnyYear, longDay, month } from '../front/front.ts';
 	import { linePath } from './draw.ts';
 	import { keepsYearBefore, yearsTitle, type IceData, type Pole } from './ice.ts';
 
@@ -39,6 +41,33 @@ least ice on this day. -->
 		const k = (Number(year) - first) / Math.max(1, Number(newest) - 1 - first);
 		return `hsl(${200 + k * 8} ${28 + k * 44}% ${86 - k * 46}%)`;
 	});
+	// What stands at one day: the newest year, the year before while it is drawn, and the extremes
+	// of every year.
+	function said(i: number): string[] {
+		const day = shown.years.days[i];
+		const of = (year: string) =>
+			year === newest && day > end[0] ? null : shown.years.lines[year][i];
+		const line = (year: string) => {
+			const v = of(year);
+			return v === null || v === undefined
+				? words.read.none(year)
+				: words.read.year(year, v.toFixed(2));
+		};
+		const held = years
+			.map((year): [string, number | null | undefined] => [year, of(year)])
+			.filter((one): one is [string, number] => typeof one[1] === 'number');
+		const out = [dayOfAnyYear(day), line(newest)];
+		if (before) out.push(line(before));
+		if (held.length) {
+			const least = held.reduce((a, b) => (b[1] < a[1] ? b : a));
+			const most = held.reduce((a, b) => (b[1] > a[1] ? b : a));
+			out.push(
+				words.read.least(least[0], least[1].toFixed(2)),
+				words.read.most(most[0], most[1].toFixed(2))
+			);
+		}
+		return out;
+	}
 	// A year's name under its line, well into what is drawn of it.
 	const under = $derived((year: string) => {
 		const i = Math.floor((shown.years.lines[year].length - 1) * 0.72);
@@ -48,41 +77,52 @@ least ice on this day. -->
 </script>
 
 <section class="pi-years" aria-labelledby="pi-years-h">
-	<div class="chart" bind:clientWidth={width}>
-		<svg
-			{width}
-			height={H}
-			role="img"
-			aria-label="{words.years.alt(words.poles[pole], years[0], newest)} {words.shows(
-				words.poles[pole],
-				longDay(data.shown),
-				shown.extent.toFixed(2),
-				shown.usual.toFixed(2)
-			)}"
-		>
-			{#each years.filter((year) => year !== newest && year !== before) as year (year)}
-				<path class="year" d={linePath(points(year))} style:stroke={shade(year)} />
-			{/each}
-			{#each [5, 10, 15].filter((v) => v > span[0] && v < span[1]) as v (v)}
-				<path class="level" d="M{width - 62} {y(v)}H{width}" />
-				<text class="tk end halo" x={width - 8} y={y(v) - 6}>{words.years.extent(String(v))}</text>
-			{/each}
-			{#if before}
-				<path class="before" d={linePath(points(before))} />
-				<text class="name was" x={under(before).x} y={under(before).y}>{before}</text>
-			{/if}
-			<path class="now" d={linePath(points(newest))} />
-			<circle cx={x(end[0]) - (early ? 0 : 4)} cy={y(end[1])} r="6" />
-			{#if early}
-				<text class="name new" x={x(end[0]) + 10} y={y(end[1]) - 10}>{newest}</text>
-			{:else}
-				<text class="name" x={under(newest).x} y={under(newest).y}>{newest}</text>
-			{/if}
-			{#each [0, 2, 4, 6, 8, 10] as m (m)}
-				<text class="tk" x={x(m * 30.5 + 2) + 10} y={H - 12}>{month(m)}</text>
-			{/each}
-		</svg>
-	</div>
+	<Reader
+		label={words.read.years(words.poles[pole])}
+		count={shown.years.days.length}
+		page={6}
+		place={(i) => ({ x: shown.years.days[i] / 366 })}
+		find={(f) => nearestIndex(shown.years.days, f * 366)}
+		say={said}
+		stand="free"
+	>
+		<div class="chart" bind:clientWidth={width}>
+			<svg
+				{width}
+				height={H}
+				role="img"
+				aria-label="{words.years.alt(words.poles[pole], years[0], newest)} {words.shows(
+					words.poles[pole],
+					longDay(data.shown),
+					shown.extent.toFixed(2),
+					shown.usual.toFixed(2)
+				)}"
+			>
+				{#each years.filter((year) => year !== newest && year !== before) as year (year)}
+					<path class="year" d={linePath(points(year))} style:stroke={shade(year)} />
+				{/each}
+				{#each [5, 10, 15].filter((v) => v > span[0] && v < span[1]) as v (v)}
+					<path class="level" d="M{width - 62} {y(v)}H{width}" />
+					<text class="tk end halo" x={width - 8} y={y(v) - 6}>{words.years.extent(String(v))}</text
+					>
+				{/each}
+				{#if before}
+					<path class="before" d={linePath(points(before))} />
+					<text class="name was" x={under(before).x} y={under(before).y}>{before}</text>
+				{/if}
+				<path class="now" d={linePath(points(newest))} />
+				<circle cx={x(end[0]) - (early ? 0 : 4)} cy={y(end[1])} r="6" />
+				{#if early}
+					<text class="name new" x={x(end[0]) + 10} y={y(end[1]) - 10}>{newest}</text>
+				{:else}
+					<text class="name" x={under(newest).x} y={under(newest).y}>{newest}</text>
+				{/if}
+				{#each [0, 2, 4, 6, 8, 10] as m (m)}
+					<text class="tk" x={x(m * 30.5 + 2) + 10} y={H - 12}>{month(m)}</text>
+				{/each}
+			</svg>
+		</div>
+	</Reader>
 	<aside>
 		<h2 id="pi-years-h">{yearsTitle(pole, shown)}</h2>
 		<p class="sub">{words.years.line(years[0])}</p>

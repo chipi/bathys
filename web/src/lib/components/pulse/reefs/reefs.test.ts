@@ -177,11 +177,12 @@ describe('the figures', () => {
 			{
 				value: '1 of 2',
 				label:
-					'of our reefs is at eight heat weeks or more, where sensitive corals are likely to die, 29 December. A heat week is one week at 1 °C (1.8 °F) above the warmest usual month, added up over the last twelve weeks.'
+					'of our reefs is at eight heat weeks or more, where sensitive corals are likely to die, 29 December'
 			},
 			{
 				value: '2 of 2',
-				label: 'were there at some time in 2024, more than in any other year since 1986'
+				label:
+					'were at eight heat weeks or more at some time in 2024, more than in any other year since 1986'
 			},
 			{
 				value: '22%',
@@ -193,7 +194,7 @@ describe('the figures', () => {
 	it('says as many where another year matched, and none where no reef was ever there', () => {
 		const tied = [reef('a', { years: years({ 1998: 9, 2024: 9 }) })];
 		expect(figures(data(tied), '')[1].label).toBe(
-			'was there at some time in 2024, as many as in any year since 1986'
+			'was at eight heat weeks or more at some time in 2024, as many as in any year since 1986'
 		);
 		expect(figures(data([reef('a')], 0.2), '').slice(1)).toEqual([
 			{ value: 'None', label: 'were there in any year since 1986' },

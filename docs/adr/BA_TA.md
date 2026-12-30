@@ -1402,7 +1402,8 @@ sample. The CI workflows of this repository run on the sample. The real content 
 checked by the Real content workflow (`.github/workflows/real-content.yml`,
 RFC-019, D223): it brings the content and the pictures with read-only keys, runs
 the content check, the release check and the web app's checks, tests and build in
-parts side by side, and prints only pass or fail, since its log is public. It runs
+parts side by side, and prints only pass or fail, since its log is public; a failed step of the web tests also
+prints the file, line, kind and time of each failed test, and nothing of what it said. It runs
 on a push to any branch of this repository, nightly and by hand, never on a pull
 request, and a newer run of a branch cancels the one under way.
 
@@ -2113,6 +2114,7 @@ used.
 | RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.10 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 | RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.6 | ADR (pending) | The time map's gate | none |
 | RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.5 | ADR (pending) | The first chain on a running worker | none |
+| RFC-025 | Ship models | Draft v0.1 | ADR (pending) | The review and publication of the first ship | Where ships stand; levels of detail |
 
 ### Questions closed by a part of the build or a test
 
@@ -2188,8 +2190,9 @@ RFC row here.
 - v0.89 · 2026-12-30 · The commands `sea-ice`, `reef-heat`, `sea-slices`, `sea-this-month`, `sea-under` and
   `slow-records`, the pages `/pulse/ice`, `/pulse/reefs` and `/pulse/slow-changes`, route 28 for their products and
   route 30. The sea year by year: its sentences name whole years from the bundle. §contracts/open-points: the
-  deprecated snapshot export. ADR-030: version 1.1 adds a fifth craft model, Shinkai 6500.
-  `map`: ADR-030, RFC-014 v0.19, RFC-021 v0.10, RFC-022 v0.5 and RFC-023 v0.4.
+  deprecated snapshot export. §contracts/curated-files: the job on the real content names a failed test's place. ADR-030: version 1.1
+  adds a fifth craft model, Shinkai 6500.
+  `map`: ADR-030, RFC-025 (ship models), RFC-014 v0.19, RFC-021 v0.10, RFC-022 v0.5 and RFC-023 v0.4.
 - v0.88 · 2026-12-30 · ADR-029: V1 holds four craft models, Alvin the fourth; `map` ADR-029.
 - v0.87 · 2026-12-30 · §contracts/open-points: V1 detects heatwaves from 2016 and shows them from 2020. `map`:
   RFC-014 v0.18 and RFC-016 v0.14.
