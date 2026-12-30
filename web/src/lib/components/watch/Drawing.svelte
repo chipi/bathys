@@ -55,17 +55,27 @@ other, or a small map. -->
 		padding: 0;
 		list-style: none;
 	}
+	/* A line wraps rather than clips where the text is large. */
 	li {
-		display: grid;
-		grid-template-columns: 8.2em minmax(0, 1fr) 4.2em;
+		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 6px;
-		block-size: 26px;
-		overflow: hidden;
+		gap: 0 6px;
+		min-block-size: 26px;
 		color: var(--muted);
 		font-size: 0.75rem;
 	}
+	li > span {
+		flex: 0 0 8.2em;
+	}
+	li > :global(svg) {
+		flex: 1 1 60px;
+		min-inline-size: 0;
+		block-size: 26px;
+	}
 	b {
+		flex: 0 0 4.2em;
+		margin-inline-start: auto;
 		color: var(--ink);
 		font-weight: 400;
 		text-align: end;

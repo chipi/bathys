@@ -417,13 +417,13 @@ describe('reef heat', () => {
 	it('names a reef from its id and speaks of the year before while January holds little', () => {
 		expect(sentences(today)).toEqual([
 			'1 of our 2 reefs is at eight heat weeks or more, where sensitive corals are likely to die, on 5 January.',
-			'Made Up Bank (9.0 heat weeks).'
+			'It is Made Up Bank (9.0 heat weeks).'
 		]);
 		expect(reefName('cabo-pulmo')).toBe('Cabo Pulmo');
 		const view = reefView(history, today, 'all', '');
 		expect(view.marks.map((m) => [m.label, m.value])).toContainEqual([
 			'Highest at one reef in 2030',
-			'13.0'
+			'13.0 heat weeks'
 		]);
 	});
 

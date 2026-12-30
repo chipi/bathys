@@ -59,7 +59,7 @@ The class colours are data scales and always carry their words.
 What we watch
 One sentence.
 [What we watch] [Sources and credits]
-One quiet line for each provider that is late, and none where nothing is.
+One quiet line that names each provider that is late with its newest day, and no line where nothing is.
 ──────────────────────────────────────────────────────────────
 Name (link)      Value  unit                     [drawing   ]
 Question         One or two sentences.           [300 x 130 ]
@@ -109,7 +109,7 @@ Static appearance per state. No timing and no transitions.
 
 - [ ] At 1440 by 900 at least three rows show whole; all seven fit two screens.
 - [ ] Every value has its day; every number comes from a product and none is typed.
-- [ ] Late is said once, with the newest day and why.
+- [ ] Late is said once, in one line, naming only what is late with its newest day; why stands on the pages.
 - [ ] No large picture, no card, no bar chart, no italic but a Latin name.
 - [ ] Each drawing has its key or caption.
 - [ ] Loading, empty and error hold the room of each row.

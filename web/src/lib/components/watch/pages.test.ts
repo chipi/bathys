@@ -111,7 +111,21 @@ describe('the list of what we watch', () => {
 		expect(text(body)).toContain('20.00 °C');
 		expect(text(body)).toContain('To 2 March');
 		expect(text(body).match(/Late:/g)).toHaveLength(1);
-		expect(text(body)).toContain('NOAA’s files come about two days after their day');
+		expect(text(body)).toContain('Late: NOAA’s newest day is 2 March.');
+	});
+
+	it('names in that one line only the providers that are late, each with its newest day', () => {
+		const late = { state: 'late' as const };
+		const body = list({
+			phase: 'answered',
+			answer: [
+				listed('ocean-temperature', late),
+				listed('reef-heat'),
+				listed('ocean-floats', { ...late, provider: 'Argo', newest_input_day: '2031-03-04' })
+			]
+		});
+
+		expect(text(body)).toContain('Late: NOAA to 2 March, Argo to 4 March.');
 	});
 
 	it('draws the seas one under the other, each with its own number of the day', () => {

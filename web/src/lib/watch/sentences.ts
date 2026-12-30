@@ -80,19 +80,22 @@ export const reefName = (id: string) =>
 		.join(' ');
 
 // As the Reefs view of Pulse says it: the count, the level and the day; then each reef at it.
+// As the Reefs view of Pulse says it: the count, the level and the day; then each reef at it.
 export function reefSentences(a: Today): string[] {
 	const hot = a.facts
 		.filter((one) => one.key === 'reef-at-eight')
-		.map(
-			(one) =>
-				`${reefWords.named[one.subject!] ?? reefName(one.subject!)} (${Number(one.value).toFixed(1)} heat weeks)`
-		);
+		.map((one, i) => ({
+			name: reefWords.named[one.subject!] ?? reefName(one.subject!),
+			// The unit is said with the first; the others are the same.
+			weeks: `${Number(one.value).toFixed(1)}${i ? '' : ' heat weeks'}`
+		}))
+		.map((one) => `${one.name} (${one.weeks})`);
 	const out = [
 		`${a.value} of our ${a.of} reefs ${a.value === 1 ? 'is' : 'are'} at eight heat weeks or more, where sensitive corals are likely to die, on ${shortDay(a.day)}.`
 	];
 	if (hot.length) {
 		const list = hot.length > 1 ? `${hot.slice(0, -1).join(', ')} and ${hot.at(-1)}` : hot[0];
-		out.push(`${list.charAt(0).toUpperCase()}${list.slice(1)}.`);
+		out.push(`${hot.length > 1 ? 'They are' : 'It is'} ${list}.`);
 	}
 	return out;
 }

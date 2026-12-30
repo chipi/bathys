@@ -192,8 +192,8 @@ fails; calling it again finishes the rest, if the job stores nothing for a perio
 
 ## Values typed by hand
 
-Numbers that no job reads, with the line that holds each and its date. They are read again once a year, and
-whenever the provider says something new.
+Numbers that no job reads, with the line that holds each and its date. The El Niño index is new each month: it
+is read then, with the science article that states it.
 
 | Value | Where | Read at |
 |---|---|---|

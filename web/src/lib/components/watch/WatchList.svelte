@@ -2,7 +2,7 @@
 request answers the list; a map's grid is asked after it. -->
 <script lang="ts">
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
-	import { longDay, shortDay, countWords } from '#lib/components/pulse/front/front.ts';
+	import { shortDay } from '#lib/components/pulse/front/front.ts';
 	import { watch as words, watched } from '#lib/strings/watch.ts';
 	import { askGrid, askList } from '#lib/watch/ask.ts';
 	import { headline, sentences } from '#lib/watch/sentences.ts';
@@ -58,24 +58,25 @@ request answers the list; a map's grid is asked after it. -->
 			.filter(Boolean)
 			.join(', ');
 	// Said once, over the list.
-	// One line a provider, of its newest late day.
-	const late = $derived(
-		rows
-			.flatMap((row) => (row.listed?.state === 'late' ? [row.listed] : []))
-			.filter((a, i, all) => all.findIndex((one) => one.provider === a.provider) === i)
-	);
+	// Said once, in one line: each provider that is late, with the newest day held of it.
+	const late = $derived.by(() => {
+		const newest: Record<string, string> = {};
+		for (const { listed } of rows) {
+			if (listed?.state !== 'late') continue;
+			const held = newest[listed.provider];
+			if (!held || listed.newest_input_day > held) {
+				newest[listed.provider] = listed.newest_input_day;
+			}
+		}
+		return Object.entries(newest).map(([provider, day]) => ({ provider, day: shortDay(day) }));
+	});
 </script>
 
-{#each late as one (one.provider)}
+{#if late.length}
 	<p class="late">
-		{words.late(longDay(one.newest_input_day))}
-		{words.arrives(
-			one.provider,
-			countWords(one.provider_delay_days),
-			one.last_loaded ? shortDay(one.last_loaded) : null
-		)}
+		{late.length === 1 ? words.lateOne(late[0].provider, late[0].day) : words.lateMany(late)}
 	</p>
-{/each}
+{/if}
 {#if asked.phase === 'answered' && !rows.length}
 	<p class="late">{words.states.empty}</p>
 {/if}

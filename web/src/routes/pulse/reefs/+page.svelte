@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Onward from '#lib/components/pulse/Onward.svelte';
+	import FromPulse from '#lib/components/watch/FromPulse.svelte';
 	import type { Onward as Link } from '#lib/server/onward.ts';
 	import { onMount } from 'svelte';
 	import type { Snapshot } from './$types';
@@ -82,6 +83,7 @@
 			<ReefStripes data={bundle} />
 			<ReefList data={bundle} {evidence} pages={data?.pages ?? []} bind:all bind:opened />
 		{/if}
+		<FromPulse ids={['reef-heat']} />
 		<Onward links={data?.onward ?? []} />
 	</div>
 </main>

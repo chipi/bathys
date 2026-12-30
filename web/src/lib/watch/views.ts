@@ -604,14 +604,14 @@ export function reefView(history: History, today: Today, from: ReefFrom, reefId:
 				? [
 						{
 							label: words.marks.highestNow,
-							value: Number(hottest.value).toFixed(1),
+							value: words.reading.heatWeeks(Number(hottest.value).toFixed(1)),
 							note: words.marks.at(named(hottest.subject!), shown)
 						}
 					]
 				: []),
 			{
 				label: words.marks.highestYear(spoken),
-				value: heatOf(peak).toFixed(1),
+				value: words.reading.heatWeeks(heatOf(peak).toFixed(1)),
 				note: peak.name
 			},
 			...(tropics === null

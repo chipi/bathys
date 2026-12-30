@@ -54,6 +54,10 @@ export const watch = {
 	preliminary: 'preliminary',
 	behind: 'a week behind the newest day',
 	late: (day: string) => `Late: the newest day is ${day}.`,
+	// Over the list, in one line, only what is late.
+	lateOne: (provider: string, day: string) => `Late: ${provider}’s newest day is ${day}.`,
+	lateMany: (items: { provider: string; day: string }[]) =>
+		`Late: ${items.map((one) => `${one.provider} to ${one.day}`).join(', ')}.`,
 	newest: (day: string) => `Newest day ${day}.`,
 	shownBehind: (day: string, newest: string) =>
 		`Shown to ${day}, a week behind the newest day, ${newest}.`,
@@ -139,6 +143,7 @@ export const watch = {
 		at4: (n: number) => `${n} at 4 or more`,
 		weeks: (when: string) => `heat weeks, the most in ${when}`,
 		soFar: (year: number, day: string) => `${year}, to ${day}`,
+		heatWeeks: (value: string) => `${value} heat weeks`,
 		thresholds: ['4: risk of bleaching', '8: sensitive corals likely to die']
 	},
 	marks: {
@@ -168,7 +173,7 @@ export const watch = {
 		notWorkedOut: 'not worked out',
 		places: 'Map of our places and whether each was in a marine heatwave',
 		floats: 'Map of where the floats last surfaced',
-		onGlobe: 'See them on the Globe',
+		onGlobe: 'See our places on the Globe',
 		reefs: ['4', '8', '12 heat weeks']
 	},
 	use: {
@@ -182,9 +187,11 @@ export const watch = {
 		linkLine: 'This page keeps its address.',
 		numbers: 'Want the numbers?',
 		numbersLine:
-			'Bathys gives out no files and has no address for programs. The people who made the measurements do.',
+			'Bathys offers no download and no interface for programs. The people who made the measurements do.',
 		waiting: 'The citation names the day of the value and stands once a day is loaded.'
 	},
+	fromPulse: (many: boolean) =>
+		`How ${many ? 'these numbers are' : 'this is'} made and how far to trust ${many ? 'them' : 'it'}, under What we watch:`,
 	onward: {
 		list: 'How these numbers are made and how far to trust them: What we watch',
 		one: (name: string) => `How this is made and how far to trust it: ${name}, under What we watch`
@@ -478,7 +485,7 @@ export const watched: Record<WatchId, Words> = {
 			{
 				href: '/atlas/place',
 				label: 'Atlas, the places',
-				line: 'Each place’s page has the sea there today.'
+				line: 'Each place’s page has the sea there for the newest day, which can differ from this count.'
 			},
 			{ href: '/globe', label: 'Globe', line: 'Our places on the globe.' },
 			{ href: '/pulse', label: 'Pulse, Heat', line: 'The marine heatwaves of the whole ocean.' }
@@ -652,8 +659,12 @@ export const watched: Record<WatchId, Words> = {
 			},
 			{ head: 'The newest days are preliminary', line: 'They can change.' },
 			{
-				head: 'Never beside the temperature scale',
-				line: 'Heat weeks are measured against a different usual from the one of ocean temperature.'
+				head: 'Only the surface',
+				line: 'Corals live below it, at depths this does not read.'
+			},
+			{
+				head: 'Not a temperature',
+				line: 'Heat weeks count time spent too warm, against another usual than ocean temperature’s.'
 			}
 		],
 		method: {
