@@ -141,6 +141,8 @@ case "${1:-}" in
     # Never recreated and never removed: its volume holds the load.
     logged database "${docker_cmd[@]}" compose -f ocean/compose.yml up -d --wait --no-recreate
     say "database up and healthy (bathys-dev-postgres, port 55433)"
+    # A database migrated by another platform than PLATFORM_REF's makes a dump no release restores.
+    "$python" scripts/platform_pin.py database || fail "the database is ahead of the pinned platform"
     ;;
   tables)
     logged upgrade ocean db upgrade --plane player
