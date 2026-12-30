@@ -7,6 +7,7 @@ import {
 	modelAddress,
 	lineUpAddress,
 	modelDiveAddress,
+	visitAddress,
 	figureAddress,
 	sectionAddress,
 	storyAddress
@@ -31,6 +32,7 @@ import {
 import { told } from '../../routes/stories/views.server';
 import { files, inOneRead, single } from './files';
 import { publishedModels } from './models';
+import { publishedSites } from './sites';
 import { figureOf, publishedFigures } from './interactive';
 import { graphicOf, pictureOf, STILL, type Graphic, type Picture } from './media';
 import { release } from './release';
@@ -347,6 +349,19 @@ function modelUses(u: Uses) {
 	}
 }
 
+// A visit's pictures stand on its page.
+function siteUses(u: Uses) {
+	for (const found of publishedSites()) {
+		const on = page(found.full_name, visitAddress(found.mission));
+		for (const id of [found.still, found.then_now?.then, found.then_now?.now]) {
+			if (id) u.use(id, on);
+		}
+		const at = u.key(found.still);
+		const shown = at && u.found.get(at);
+		if (shown) shown.still = true;
+	}
+}
+
 // A figure's still stands on the landing of Science and on each piece that shows its card; its
 // drawings on its own page.
 function figureUses(u: Uses) {
@@ -461,6 +476,7 @@ function gathered(): Manifests {
 	scienceUses(u);
 	storyUses(u);
 	modelUses(u);
+	siteUses(u);
 	figureUses(u);
 	const shown = [...u.found.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'));
 	const videos = [...u.videos].sort((a, b) => a.title.localeCompare(b.title, 'en'));

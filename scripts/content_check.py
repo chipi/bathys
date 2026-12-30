@@ -859,6 +859,46 @@ class Check:
                 if OWN_FILE.search(text):
                     self.fault(where, f"a string names a file of ours: {text}", "schema")
 
+    def site(self, where, document, listed):
+        """A site and what it shows name each other, and every name inside it resolves."""
+        self.picture(where, document["still"], drawings=False)
+        then = document.get("then_now")
+        if then:
+            self.picture(where, then["then"], drawings=False)
+            self.picture(where, then["now"], drawings=False)
+        for kind, ident in [("mission", document["mission"]), ("place", document["place"])] + [
+            ("asset", one) for one in document["assets"]
+        ] + [("species", one) for one in document["species"]]:
+            self.links += 1
+            self.need(where, kind, ident)
+
+        def known(what, names, found):
+            for name in names:
+                if name not in found:
+                    self.fault(where, f"{what} names '{name}', which is not there", "relation")
+
+        def cited(what, citations):
+            self.listed_sources(where, what, [c["key"] for c in citations], listed)
+
+        parts, stops = document["parts"], document["stops"]
+        self.repeated(where, "part id", [part["id"] for part in parts])
+        self.repeated(where, "stop id", [stop["id"] for stop in stops])
+        finishes = document["finishes"]
+        known("a part's finish", {part["finish"] for part in parts}, finishes)
+        known("glow", document["glow"], finishes)
+        layers = {part["layer"] for part in parts if "layer" in part}
+        for stop in stops:
+            cited(f"stop '{stop['id']}'", stop["citations"])
+            known(f"stop '{stop['id']}'", stop.get("hide", []), layers)
+        for thing in document["things"]:
+            cited(f"'{thing['name']}'", thing["citations"])
+            if "asset" in thing:
+                known("a thing", [thing["asset"]], document["assets"])
+        if then:
+            cited("then and now", then["citations"])
+        for name, finish in finishes.items():
+            cited(f"finish '{name}'", finish.get("citations", []))
+
     def scene(self, where, scene, parts):
         """A craft's dive follows the stops of a figure that draws a section."""
         self.picture(where, scene["still"], drawings=False)

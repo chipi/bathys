@@ -1,0 +1,336 @@
+<!-- The stage of a visit: the village fills it, one caption and the way from stop to stop lie over its
+foot. Until it runs, and where it cannot, the still stands there and the page's words tell the visit. -->
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import type { Label, Visit } from '#lib/model/scene/village/visit.ts';
+	import { firstSentence } from '#lib/model/sentence.ts';
+	import type { SceneData } from '#lib/model/types.ts';
+	import type { SiteData } from '#lib/site/types.ts';
+	import { site as words } from '#lib/strings/site.ts';
+
+	interface Props {
+		name: string;
+		dataHref: string;
+		craftHref: string | null;
+		still?: { src: string; alt: string };
+		stops: { id: string; title: string; text: string }[];
+	}
+
+	let { name, dataHref, craftHref, still, stops }: Props = $props();
+
+	let phase = $state<'still' | 'loading' | 'ready' | 'failed'>('still');
+	let trouble = $state('');
+	let waiting = $state(false);
+	let at = $state(0);
+	let more = $state(false);
+	let moving = $state(true);
+	let less = $state(false);
+	let host = $state<HTMLElement>();
+	let visit = $state.raw<Visit>();
+	let labels = $state.raw<Label[]>([]);
+	const stop = $derived(stops[at]);
+	const line = $derived(firstSentence(stop.text));
+
+	let gone = false;
+
+	function fail() {
+		visit?.destroy();
+		visit = undefined;
+		phase = 'failed';
+		trouble = words.failed;
+	}
+
+	async function start() {
+		waiting = false;
+		phase = 'loading';
+		try {
+			const read = async <T,>(href: string) => {
+				const response = await fetch(href);
+				if (!response.ok) throw new Error(`${href}: ${response.status}`);
+				return response.json() as Promise<T>;
+			};
+			const [data, craft, scene] = await Promise.all([
+				read<SiteData>(dataHref),
+				craftHref ? read<SceneData>(craftHref) : null,
+				import('#lib/model/scene/index.ts').then((viewer) => viewer.loadVisit())
+			]);
+			await new Promise(requestAnimationFrame);
+			if (gone) return;
+			visit = scene.createVisit(host!, data, craft, {
+				reducedMotion: less,
+				small: matchMedia('(pointer: coarse), (max-width: 599px), (max-height: 599px)').matches,
+				onReady: () => (phase = 'ready'),
+				onFail: fail,
+				onLabels: (next) => (labels = next)
+			});
+		} catch (error) {
+			if (gone) return;
+			console.warn(error);
+			fail();
+		}
+	}
+
+	onMount(() => {
+		less = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		moving = !less;
+		const probe = document.createElement('canvas').getContext('webgl2');
+		if (!probe) trouble = words.noWebgl;
+		else {
+			probe.getExtension('WEBGL_lose_context')?.loseContext();
+			if (less) waiting = true;
+			else start();
+		}
+		return () => {
+			gone = true;
+			visit?.destroy();
+		};
+	});
+
+	$effect(() => {
+		visit?.go(stop.id);
+	});
+	$effect(() => {
+		visit?.move(moving);
+	});
+
+	function step(by: number) {
+		at = (at + by + stops.length) % stops.length;
+		more = false;
+	}
+
+	function keys(event: KeyboardEvent) {
+		const by = (
+			{
+				ArrowLeft: [0.14, 0, 1],
+				ArrowRight: [-0.14, 0, 1],
+				ArrowUp: [0, -0.1, 1],
+				ArrowDown: [0, 0.1, 1],
+				'+': [0, 0, 0.85],
+				'=': [0, 0, 0.85],
+				'-': [0, 0, 1.18]
+			} as Record<string, [number, number, number]>
+		)[event.key];
+		if (!by) return;
+		event.preventDefault();
+		visit?.nudge(...by);
+	}
+</script>
+
+<div class="mv-stage mv-visit" data-state={phase} role="group" aria-label={words.sceneLabel(name)}>
+	{#if still && phase !== 'ready'}<img class="mv-still" src={still.src} alt={still.alt} />{/if}
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+	<div
+		class="mv-host"
+		bind:this={host}
+		role="application"
+		tabindex={phase === 'ready' ? 0 : -1}
+		aria-label={words.look}
+		onkeydown={keys}
+	></div>
+
+	{#if phase === 'ready'}
+		{#each labels as label (label.text)}
+			<span class="mv-label" style:left="{label.x * 100}%" style:top="{label.y * 100}%"
+				>{label.text}</span
+			>
+		{/each}
+		<div class="mv-tools">
+			<button type="button" aria-label={words.left} onclick={() => visit?.nudge(0.35, 0, 1)}>
+				↺
+			</button>
+			<button type="button" aria-label={words.right} onclick={() => visit?.nudge(-0.35, 0, 1)}>
+				↻
+			</button>
+			<button type="button" aria-label={words.nearer} onclick={() => visit?.nudge(0, 0, 0.75)}>
+				+
+			</button>
+			<button type="button" aria-label={words.further} onclick={() => visit?.nudge(0, 0, 1.33)}>
+				−
+			</button>
+			{#if !less}
+				<button
+					type="button"
+					aria-label={moving ? words.pause : words.play}
+					onclick={() => (moving = !moving)}
+				>
+					{moving ? '❚❚' : '▶'}
+				</button>
+			{/if}
+		</div>
+		<div class="mv-foot">
+			<div class="mv-caption" aria-live="polite">
+				<h2>{stop.title}</h2>
+				<p>{more ? stop.text : line}</p>
+				{#if line !== stop.text}
+					<button type="button" aria-expanded={more} onclick={() => (more = !more)}>
+						{more ? 'Less' : 'More'}
+					</button>
+				{/if}
+			</div>
+			<div class="mv-way">
+				<button type="button" aria-label={words.previous} onclick={() => step(-1)}>←</button>
+				<span>{words.count(at + 1, stops.length)}</span>
+				<button type="button" aria-label={words.next} onclick={() => step(1)}>→</button>
+			</div>
+		</div>
+	{:else}
+		<p class="mv-state" role="status">
+			{#if waiting}
+				{words.stillByChoice}
+				<button type="button" onclick={start}>{words.open}</button>
+			{:else}
+				{phase === 'loading' ? words.loading : trouble}
+			{/if}
+		</p>
+	{/if}
+</div>
+
+<style>
+	.mv-visit {
+		position: relative;
+		block-size: clamp(34rem, 100vh - 9rem, 56rem);
+		margin-block: 16px 32px;
+		border-radius: var(--radius-img);
+		overflow: hidden;
+		background: #04101c;
+	}
+	.mv-still,
+	.mv-host {
+		position: absolute;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
+	}
+	.mv-still {
+		object-fit: cover;
+	}
+	.mv-host:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: -3px;
+	}
+	.mv-host :global(canvas) {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		cursor: grab;
+	}
+	.mv-label {
+		position: absolute;
+		translate: -50% -50%;
+		padding: 2px 7px;
+		border-radius: 4px;
+		background: rgb(2 6 12 / 0.75);
+		font-size: 0.72rem;
+		white-space: nowrap;
+		pointer-events: none;
+	}
+	.mv-tools {
+		position: absolute;
+		inset-block-start: 12px;
+		inset-inline-end: 12px;
+		display: flex;
+		gap: 6px;
+	}
+	button {
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		border: 1px solid rgb(230 244 247 / 0.26);
+		border-radius: 999px;
+		background: rgb(2 6 12 / 0.82);
+		color: var(--ink);
+		font: 1rem var(--text-font);
+		cursor: pointer;
+	}
+	button:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	.mv-foot {
+		position: absolute;
+		inset-inline: 0;
+		inset-block-end: 0;
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 56px 28px 18px;
+		background: linear-gradient(transparent, rgb(2 6 12 / 0.84));
+		pointer-events: none;
+	}
+	.mv-caption,
+	.mv-way {
+		pointer-events: auto;
+		text-shadow: 0 1px 8px #000;
+	}
+	.mv-caption {
+		max-inline-size: 60ch;
+		max-block-size: 45vh;
+		overflow-y: auto;
+	}
+	.mv-caption h2 {
+		margin: 0 0 4px;
+		font-size: 1.25rem;
+	}
+	.mv-caption p {
+		display: inline;
+		margin: 0;
+		font-family: 'Source Serif 4', serif;
+		font-size: 1.05rem;
+		line-height: 1.45;
+	}
+	.mv-caption button {
+		min-inline-size: 0;
+		margin-block: -10px;
+		padding-inline: 8px;
+		border: 0;
+		background: transparent;
+		color: var(--accent);
+		font: 600 0.8rem var(--text-font);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.mv-way {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 0.8rem;
+		white-space: nowrap;
+	}
+	.mv-state {
+		position: absolute;
+		inset-block-end: 12px;
+		inset-inline: 16px;
+		margin: 0;
+		padding: 8px 12px;
+		border-radius: 8px;
+		background: rgb(2 6 12 / 0.78);
+		color: var(--ink);
+		width: fit-content;
+	}
+	.mv-state button {
+		margin-inline-start: 8px;
+		padding-inline: 14px;
+	}
+	@media (min-width: 700px) {
+		.mv-visit {
+			block-size: clamp(32rem, 100vh - 16rem, 56rem);
+		}
+	}
+	@media (max-width: 699px) {
+		.mv-foot {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 8px;
+			padding: 40px 12px 10px;
+		}
+		.mv-way {
+			justify-content: space-between;
+		}
+		.mv-caption {
+			max-block-size: 34vh;
+		}
+		.mv-caption p {
+			font-size: 0.95rem;
+		}
+	}
+</style>

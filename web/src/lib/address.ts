@@ -44,6 +44,15 @@ export function modelDataAddress(assetId: string): string {
 	return `/model/${assetId}.json`;
 }
 
+// The place a mission built, walked round, and the geometry its stage fetches.
+export function visitAddress(mission: string): string {
+	return `${entryAddress('mission', mission)}/visit`;
+}
+
+export function siteDataAddress(id: string): string {
+	return `/site/${id}.json`;
+}
+
 export function sectionAddress(id: string): string {
 	return `/science/${id}`;
 }
