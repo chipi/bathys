@@ -764,6 +764,8 @@ class Check:
         self.picture(where, document["still"], drawings=False)
         if "side" in document:
             self.picture(where, document["side"], drawings=False)
+        if "scene" in document:
+            self.scene(where, document["scene"], {part["id"] for part in document["parts"]})
         parts, groups = document["parts"], document["groups"]
         lineup = document.get("lineup")
         ids = {part["id"] for part in parts}
@@ -842,15 +844,43 @@ class Check:
             if "colour" in part:
                 known(what, [part["colour"]], colours)
         # A source's address is not ours, and the review's file name reaches no page.
-        for text in strings(
-            {k: v for k, v in document.items() if k not in ("sources", "reviewed")}
-        ):
+        shipped = {k: v for k, v in document.items() if k not in ("sources", "reviewed")}
+        if "scene" in shipped:
+            # As the model's own review record, the scene's does not reach the data file.
+            shipped["scene"] = {k: v for k, v in shipped["scene"].items() if k != "reviewed"}
+        for text in strings(shipped):
             if OWN_FILE.search(text):
                 self.fault(where, f"a string names a file of ours: {text}", "schema")
         for source in document["sources"]:
             for text in (source["short"], source["label"]):
                 if OWN_FILE.search(text):
                     self.fault(where, f"a string names a file of ours: {text}", "schema")
+
+    def scene(self, where, scene, parts):
+        """A craft's dive follows the stops of a figure that draws a section."""
+        self.picture(where, scene["still"], drawings=False)
+        self.reviewed_file(where, scene)
+        self.release(where, review_faults(scene))
+        for mission in scene["missions"]:
+            self.need(where, "mission", mission)
+        figure = self.entries.get(("interactive", scene["figure"]))
+        if figure is None or figure.get("type") != "section":
+            message = f"the scene follows '{scene['figure']}', no figure of a section"
+            self.fault(where, message, "relation")
+        cabin = scene.get("cabin", {})
+        named = [label["part"] for label in cabin.get("labels", [])] + cabin.get("parts", [])
+        if "window" in scene:
+            named.append(scene["window"]["part"])
+        for name in named:
+            if name not in parts:
+                self.fault(where, f"the scene names '{name}', which is not there", "relation")
+        stops = {stop["id"] for stop in (figure or {}).get("stops", [])}
+        for stop in scene.get("moments", {}):
+            if stop not in stops:
+                self.fault(where, f"the scene marks '{stop}', no stop of its figure", "relation")
+        deeper = [feet for feet, _, _ in scene["water"]]
+        if deeper != sorted(deeper):
+            self.fault(where, "the scene's water is not listed from the surface down", "relation")
 
     def interactive(self, where, document, listed):
         """Every figure on an interactive figure stands in the piece or source it comes from."""

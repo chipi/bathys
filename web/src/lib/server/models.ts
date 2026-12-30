@@ -1,8 +1,11 @@
 // The craft models of the content, and what their pages, panel tabs and data files take from them.
+import type { SectionView } from '#lib/components/interactive/types.ts';
+import { figureView } from './interactive';
 import {
 	modelAddress,
 	modelApartAddress,
 	modelBlueprintAddress,
+	modelDiveAddress,
 	modelHowAddress,
 	modelSizeAddress
 } from '#lib/address.ts';
@@ -48,6 +51,9 @@ export function panelModel(assetId: string) {
 	const still = stillOf(found);
 	return {
 		href: modelAddress(found.id),
+		...(divingModels().some(({ model }) => model.id === found.id) && {
+			dive: modelDiveAddress(found.id)
+		}),
 		...(still && { still }),
 		line: found.line,
 		note: found.disclosure.note
@@ -194,7 +200,7 @@ export const apartModels = () => publishedModels().filter((found) => found.apart
 /** The models with a drawing of how big they are. */
 export const sizeModels = () => publishedModels().filter((found) => found.size);
 
-export type ViewName = 'craft' | 'apart' | 'blueprint' | 'how' | 'size';
+export type ViewName = 'craft' | 'apart' | 'blueprint' | 'how' | 'dive' | 'size';
 
 /** The line of views under a model's title: none where the craft is all there is. */
 export function viewLinks(found: ModelFile, open: ViewName) {
@@ -203,6 +209,10 @@ export function viewLinks(found: ModelFile, open: ViewName) {
 		['apart', !!found.apart && modelApartAddress(found.id)],
 		['blueprint', !!found.blueprint && modelBlueprintAddress(found.id)],
 		['how', !!(found.how || found.explain) && modelHowAddress(found.id)],
+		[
+			'dive',
+			divingModels().some(({ model }) => model.id === found.id) && modelDiveAddress(found.id)
+		],
 		['size', !!found.size && modelSizeAddress(found.id)]
 	];
 	const links = views.flatMap(([name, href]) =>
@@ -214,6 +224,12 @@ export function viewLinks(found: ModelFile, open: ViewName) {
 export function sceneData(model: ModelFile): SceneData {
 	const { overall_box, floor_y, contact_shadow, colours, presets, shells, halves } = model;
 	const { paint_schemes, decals } = model;
+	// Neither review record ships: each names a research file.
+	const scene =
+		model.scene &&
+		(Object.fromEntries(
+			Object.entries(model.scene).filter(([key]) => key !== 'reviewed')
+		) as SceneData['scene']);
 	const finishes = Object.fromEntries(
 		Object.entries(model.finishes).map(([name, finish]) => {
 			const drawn = { ...finish };
@@ -241,8 +257,24 @@ export function sceneData(model: ModelFile): SceneData {
 		parts,
 		apart: apartOf(model),
 		how: howOf(model),
-		blueprint: blueprintOf(model)
+		blueprint: blueprintOf(model),
+		scene
 	};
+}
+
+/** The models whose water is described and whose figure of the dive has a page. */
+export function divingModels(): { model: ModelFile; dive: SectionView }[] {
+	return publishedModels().flatMap((model) => {
+		const shown = model.scene && (!release || model.scene.reviewed);
+		const dive = shown && figureView(model.scene!.figure)?.section;
+		return dive ? [{ model, dive }] : [];
+	});
+}
+
+/** The page of the dive a mission's day is shown by, where there is one. */
+export function diveOfMission(mission: string): string | undefined {
+	const found = divingModels().find(({ model }) => model.scene!.missions.includes(mission));
+	return found && modelDiveAddress(found.model.id);
 }
 
 export interface ModelView {

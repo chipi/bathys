@@ -1,6 +1,6 @@
 # UXS-011 — The Model view
 
-> **Status** · Draft v0.11 · 2026-12-29  
+> **Status** · Draft v0.12 · 2026-12-29  
 > **Visual fidelity** · Verified against prototype (the built page, screenshots at 1440 and 390 wide, drawn by a
 > software renderer; no phone)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -147,6 +147,28 @@ sources, and only where a source gives the figure. "Cutaway" opens the side on t
 | A part | a press marks it in the accent and opens its card |
 | Under the drawing | the craft's name block; the figures in words and the sources of the numbers, both folded |
 
+## The dive
+
+A craft whose model describes its water has a second view, "The dive", at `/atlas/asset/{id}/model/dive`, reached
+from the line of views under the title, from the asset's Model tab and from its mission.
+
+| Region | Rule |
+|---|---|
+| Head | the way back to the craft, the heading, the craft's name and what of the scene is invented |
+| Stage | the sea fills it: on a wide screen seen whole under the head (the viewport less 18rem, at least 32rem); on a phone the viewport less 9rem, between 34rem and 56rem |
+| Water | blue where the day still reaches, darkening with depth, the colours the model's own. The craft is readable at every stop: a faint edge of light, illustration, finds it in the dark |
+| At the floor | warm pools where the lamps point, and the raised silt lit from below |
+| Depth | top right, clear of what the lamps light: the craft's side view, the depth in large tabular figures, under it the feet and, at a stop, the stop's recorded pressure; down the edge a slender scale with the zones of light and one small mark for Everest |
+| Caption | over the foot of the stage: the stop's first sentence, and "More" for the whole stop with its quotation |
+| Player | the shared one (`sea` skin): previous, play and next as small drawn buttons in 44px targets, the time, and the line of the dive as the range, its stops on it and the stop's name above the thumb |
+| From the sphere | a switch at the top left, "From outside / From the sphere", and inside it "Window / Cabin". The window is one round port in the dark wall, with drifting matter and, where a stop tells of it, trails of living light; a stop seen through the hatch shows its drawing there; the cabin names its instruments on the picture. Each says what it is, above the caption. Drag or the arrow keys look about |
+| Below | every stop in words: title, time and depth, the whole text and its quotation; then what the views from the sphere are, each also said over the stage while its view is open |
+
+While it plays, the buttons and the line stand back after three seconds and return on a movement, a key or a touch;
+the time and the stop's name stay. With reduced motion there is no play and nothing drifts: the steps and the range
+move the day. Without WebGL 2 or with scripts off the still of the scene and the stops in words stand. On a phone the
+player is one row.
+
 ## Component states
 
 | State | Appearance |
@@ -198,6 +220,7 @@ not drawn says so and why. The close button is 44px square at the top corner.
 
 ## Changelog
 
+- v0.12 · 2026-12-29 · The dive: a second view of a craft, its water, player and depth.
 - v0.11 · 2026-12-29 · The drawing, on a page of its own.
 - v0.10 · 2026-12-29 · Under the views of a craft, a link to the craft side by side (UXS-016).
 - v0.9 · 2026-12-29 · The view of how a craft works, on a page of its own.

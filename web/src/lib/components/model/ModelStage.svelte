@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs, STILL_SIZES } from '#lib/pictures.ts';
 	// Replaced when the site is built (src/globals.d.ts).
 	/* global __BATHYS_MODEL_PARTS__ */
 	import { onMount, type Snippet } from 'svelte';
@@ -163,7 +164,12 @@
 			onkeydown={onkeys}
 		>
 			{#if still}
-				<img class="mv-still" src={still.src} alt={still.alt} />
+				<img
+					class="mv-still"
+					{...imageAttrs(still.src, STILL_SIZES, true)}
+					src={still.src}
+					alt={still.alt}
+				/>
 			{/if}
 			<div class="mv-host" bind:this={host}></div>
 			<!-- Read out as the stage's description; seen only by a reader who came by keyboard. -->

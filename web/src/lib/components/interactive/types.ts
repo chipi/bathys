@@ -107,6 +107,7 @@ export interface Stop {
 	feet?: number;
 	workedDepth: boolean;
 	lamps: 'off' | 'blink' | 'on';
+	bar: number;
 	signs: ('shot' | 'silt')[];
 	quote?: { text: string; by: string };
 	// Who it is told from: a source of the figure, or a page of the site.

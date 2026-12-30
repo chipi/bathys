@@ -1,6 +1,6 @@
 # UXS-010 — Home and the Atlas index
 
-> **Status** · Draft v0.16 · 2026-12-29  
+> **Status** · Draft v0.17 · 2026-12-29  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/index.html`, `atlas.html`, `mockup.js`,
 > `base.css`, `flavors.css`; `/atlas/articles` is not in it and is drafted from textual descriptions)  
 > **IA anchor** · IA §surfaces/home · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -62,7 +62,7 @@ one at the lower left.
 | label text | `#7fa2b2` | Upper-case labels over figures |
 | zone washes | amber 16%, blue 12%, green 7%, violet 7%, each fading to the right | Over the four Home zones |
 | depth bands | `#0d4a66` through `#0b3550`, `#08213a`, `#040f1f`, `#020812` to `#000` | The five bands of the view by depth |
-| depth line | amber, 60% fading to 5%, 1px | The line the places hang on |
+| depth line | amber, 45%, 1px | The line beside the places of a band |
 | pill ground | `rgba(230, 244, 247, 0.04)` | A kind that is not current |
 | pill current | amber radial wash, 28% to 8% | The current kind |
 
@@ -125,7 +125,7 @@ Home, 640px and below          Atlas index
 | Journeys | Heading 1.6rem. Cards at least 170px wide filling the row, 14px apart: a photograph at 4:3, radius 8px; the region in mono capitals 0.66rem `--muted`; the title in the name family, weight 500, 1.15rem. |
 | Filters | Two groups of small pills, 36px high, 0.8rem, hairline border, `--muted`: All oceans, Atlantic, Pacific, Indian, Southern, Arctic; and Any depth, Sunlit, Twilight, Midnight, Abyss. |
 | View switch | "By depth" and "Table", the same pills, 44px high below 960px. |
-| By depth | A block 720px high with 18px corners in five bands, sized 12, 18, 32, 16 and 22%: Sunlit, Twilight, Midnight, Abyss, Trenches, each named at its top left in mono 12px. Places hang on the depth line at their depth, 42% from the left: an amber dot, the linked name in the name family, the depth in `--muted` mono. A stamp says that the scale is stretched near the surface. At 640px and below the places run down one column instead, in order of depth and not to scale: one place to a row, its band's ground behind it, each band named once in an 84px column at the left beside the depth line. The stamp there says that the spacing is not to scale. |
+| By depth | A block with 18px corners holding the places in order of depth, not to scale. Each of the bands Sunlit, Twilight, Midnight, Abyss and Trenches is a section on its own ground, its name and range in mono 12px at the left (200px; 84px at 640px and below) and a 1px amber line beside its places. A place stands in the band of the first depth its entry gives: a chip with its one dot, the linked name, the depth in `--muted` mono. Within a section the places run down columns of at least 380px, two where the width holds them. One stamp says that the spacing is not to scale. |
 | Table | Columns Place, Kind, Ocean, Depth, Records: capital headings over a stronger rule, rows 0.9rem over hairlines, figures in mono. A table wider than a phone scrolls inside itself and fades at its right edge. |
 | Under both views | A stamp saying what "Records" counts. |
 | Expeditions over time | Heading 1.4rem, a chart 120px high across the page, years in mono 12px. Absent until it has a source (D19). |
@@ -209,6 +209,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.17 · 2026-12-29 · The view by depth is one section for each band at every width, where v0.16 kept a scale on a
+  wide screen on which crowded places stood in the wrong band.
 - v0.16 · 2026-12-29 · On a phone the view by depth is a column in order of depth, not a scale, where v0.15 had a
   taller scale on which long names and their depths covered each other.
 - v0.15 · 2026-12-28 · On a phone the view by depth is taller and its line further right, so that names, depths and

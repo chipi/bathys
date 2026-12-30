@@ -1,5 +1,5 @@
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { modelView, publishedModels } from './models';
+import { modelView, divingModels, publishedModels } from './models';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -19,6 +19,7 @@ import { index, page } from '../../routes/stories/views.server';
 import { getEntry, listEntries } from './catalogue';
 import { featureArticles, scienceArticle, scienceSections, stories } from './editorial';
 import { manifests, type Manifests } from './manifests';
+import { load as dive } from '../../routes/atlas/[kind]/[id]/model/dive/+page.server';
 
 const CONTENT = contentDir();
 
@@ -70,6 +71,13 @@ function sitePages(): [string, unknown][] {
 	];
 	for (const model of publishedModels()) {
 		pages.push([`/atlas/asset/${model.id}/model`, modelView(model)]);
+	}
+	for (const { model } of divingModels()) {
+		const params = { kind: 'asset', id: model.id };
+		pages.push([
+			`/atlas/asset/${model.id}/model/dive`,
+			dive({ params } as Parameters<typeof dive>[0])
+		]);
 	}
 	for (const { id } of publishedFigures()) pages.push([`/science/figures/${id}`, figureView(id)]);
 	for (const { url, folder } of KINDS) {

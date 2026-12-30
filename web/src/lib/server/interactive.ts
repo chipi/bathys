@@ -88,6 +88,7 @@ export interface SectionFile {
 		feet?: number;
 		worked?: ('clock' | 'depth')[];
 		lamps: 'off' | 'blink' | 'on';
+		bar: number;
 		signs?: ('shot' | 'silt')[];
 		quote?: { text: string; by: string; source: string };
 		held: Held[];
@@ -308,6 +309,7 @@ function sectionView(figure: SectionFile): SectionView {
 			...(stop.feet !== undefined && { feet: stop.feet }),
 			workedDepth: !!stop.worked?.includes('depth'),
 			lamps: stop.lamps,
+			bar: stop.bar,
 			signs: stop.signs ?? [],
 			...(stop.quote && { quote: { text: stop.quote.text, by: stop.quote.by } }),
 			told: [...told.values()]

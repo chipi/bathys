@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { HALF_PHONE } from '#lib/pictures.ts';
 	import { byKind } from './groups.ts';
 	import Shot from './Shot.svelte';
 	import type { CardData } from './types.ts';
@@ -24,7 +25,7 @@
 								frame={card.plate ?? card.frame}
 								class="sp-img"
 								colour={card.colour}
-								sizes="(max-width: 599px) 44vw, 290px"
+								sizes="{HALF_PHONE}, 290px"
 								silent
 							/>
 						</span>

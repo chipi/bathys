@@ -559,7 +559,7 @@ the play and the steps. -->
 	.thing a::after {
 		content: '';
 		position: absolute;
-		inset: -4px;
+		inset: -6px;
 	}
 	.thing a:hover {
 		text-decoration: underline;

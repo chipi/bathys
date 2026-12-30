@@ -195,7 +195,7 @@ export interface ScenePart {
 	features?: Features;
 	paint_targets?: string[];
 	finish_zones?: { finish: string; x_below?: number; x_above?: number }[];
-	lamp?: { facing: 1 | -1 };
+	lamp?: { facing: 1 | -1; intensity?: number; cone?: Span; direction?: Point };
 	count: number;
 }
 
@@ -472,6 +472,42 @@ export interface Apart extends Omit<ApartPlan, 'rows' | 'inner'> {
 	unguided: string[];
 }
 
+/** The water a craft's dive is shown in. The stops and the times are the figure's, named here. */
+export interface SceneWorld extends ShippedScene {
+	// The scene is reviewed apart from its model; a release draws none that is not.
+	reviewed: false | { on: string; file: string };
+}
+
+/** A scene as the data file carries it: everything but its review record. */
+export interface ShippedScene {
+	figure: string;
+	// The scene's own picture, and the missions whose day it shows.
+	still: string;
+	missions: string[];
+	note: string;
+	// [feet, colour, share of daylight], from the surface down.
+	water: [number, string, number][];
+	floor: { colour: string; y: number };
+	silt: { centre: Point; spread: Point; count: number; colour: string };
+	snow: Point;
+	view: { dir: Point; include: Point };
+	// What a stop shows that its words in the figure do not carry, by the stop's id.
+	moments?: Record<string, { particles?: Particles; glimmer?: boolean; view?: 'hatch' }>;
+	// The views from inside: through a window, round the cabin, and a drawing through the hatch.
+	window?: { part: string; half_angle: number; look: number; note: string };
+	cabin?: {
+		note: string;
+		eye: Point;
+		look: Point;
+		light: Point;
+		parts: string[];
+		labels: { part: string; text: string }[];
+	};
+	hatch?: { note: string; view_box: string; svg: string };
+}
+
+export type Particles = 'none' | 'snow' | 'plankton' | 'mud';
+
 /** What `/model/{id}.json` holds: the geometry and the surfaces, and none of the page's text. */
 export interface SceneData {
 	overall_box: { x: Span; y: Span; z: Span };
@@ -488,15 +524,17 @@ export interface SceneData {
 	apart?: Apart;
 	how?: { steps: HowStep[]; diagram?: Diagram; full_depth_ft?: number };
 	blueprint?: BlueprintScene;
+	scene?: ShippedScene;
 }
 
-export interface ModelFile extends Omit<SceneData, 'apart' | 'how' | 'blueprint'> {
+export interface ModelFile extends Omit<SceneData, 'apart' | 'how' | 'blueprint' | 'scene'> {
 	blueprint?: BlueprintPlan;
 	how?: HowPlan;
 	explain?: ExplainPlan;
 	apart?: ApartPlan;
 	size?: Size;
 	lineup?: Lineup;
+	scene?: SceneWorld;
 	id: string;
 	name: string;
 	full_name: string;

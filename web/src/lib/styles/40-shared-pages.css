@@ -793,99 +793,80 @@
 .absorb span {
 	background: var(--c);
 }
-/* Atlas: the descent view */
+/* Atlas: the view by depth. Each band of depth is a section, its places in order inside it. */
 .views {
 	margin: 4px 0 18px;
 }
 .descent {
-	position: relative;
 	margin: 0 0 12px;
-	height: 720px;
+	border-radius: 18px;
 }
-.dz-bands li:first-child {
+.dz-band {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	padding: 12px 18px;
+}
+.dz-band:first-of-type {
 	border-radius: 18px 18px 0 0;
 }
-.dz-bands li:last-child {
+.dz-band:last-of-type {
 	border-radius: 0 0 18px 18px;
 }
-.dz-bands {
-	list-style: none;
-	margin: 0;
-	padding: 0;
-	position: absolute;
-	inset: 0;
-	display: flex;
-	flex-direction: column;
-}
-.dz-bands li {
-	height: var(--h);
-	position: relative;
-	border-top: 1px solid rgba(230, 244, 247, 0.08);
-}
-.dz-bands li:nth-child(1) {
+.dz-b0 {
 	background: linear-gradient(#0d4a66, #0b3550);
 }
-.dz-bands li:nth-child(2) {
+.dz-b1 {
 	background: linear-gradient(#0b3550, #08213a);
 }
-.dz-bands li:nth-child(3) {
+.dz-b2 {
 	background: linear-gradient(#08213a, #040f1f);
 }
-.dz-bands li:nth-child(4) {
+.dz-b3 {
 	background: linear-gradient(#040f1f, #020812);
 }
-.dz-bands li:nth-child(5) {
+.dz-b4 {
 	background: linear-gradient(#020812, #000);
 }
-.dz-bands span {
-	position: absolute;
-	left: 18px;
-	top: 10px;
+.dz-scale {
+	margin: 0;
+	padding: 10px 12px 0 0;
 	font: 12px var(--mono-font);
-	color: #9db3bf;
-}
-.dz-bands li:nth-child(1) span {
 	color: #d3e7ee;
 }
 .dz-places {
 	list-style: none;
 	margin: 0;
-	padding: 0;
-	position: absolute;
-	inset: 0 0 0 42%;
+	padding: 0 0 0 24px;
+	border-left: 1px solid rgba(242, 184, 75, 0.45);
+	columns: 2 380px;
+	column-gap: 32px;
 }
 .dz-p {
-	position: absolute;
-	top: var(--y);
-	left: 0;
+	break-inside: avoid;
 	display: flex;
-	gap: 14px;
+	flex-wrap: wrap;
+	gap: 2px 14px;
 	align-items: baseline;
-	transform: translateY(-50%);
-}
-.dz-p::before {
-	content: '';
-	position: absolute;
-	left: -26px;
-	top: 50%;
-	width: 12px;
-	height: 12px;
-	translate: 0 -50%;
-	border-radius: 50%;
-	background: radial-gradient(circle, #fff 0 20%, var(--c-place) 45%, transparent 75%);
+	padding: 10px 0;
 }
 .dz-p .mono {
 	color: var(--muted);
 	font-size: 0.85rem;
 }
-.descent::after {
-	content: '';
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	left: calc(42% - 21px);
-	width: 1px;
-	background: linear-gradient(rgba(242, 184, 75, 0.6), rgba(242, 184, 75, 0.05));
+.dz-b0 .mono {
+	color: #d3e7ee;
+}
+@media (max-width: 640px) {
+	.dz-band {
+		grid-template-columns: 84px minmax(0, 1fr);
+		padding: 8px 10px;
+	}
+	.dz-scale {
+		font-size: 11px;
+	}
+	.dz-places {
+		padding-left: 16px;
+	}
 }
 [data-f='lumen'] .kinds a[aria-current] {
 	background: radial-gradient(

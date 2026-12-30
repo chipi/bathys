@@ -355,7 +355,17 @@
 			],
 			"colour": "steel",
 			"lamp": {
-				"facing": 1
+				"facing": 1,
+				"intensity": 80,
+				"cone": [
+					4,
+					0.36
+				],
+				"direction": [
+					1,
+					-0.4,
+					0
+				]
 			}
 		},
 		{
@@ -879,6 +889,127 @@
 			]
 		}
 	],
+	"scene": {
+		"figure": "test-dive",
+		"reviewed": {
+			"on": "2026-01-02",
+			"file": "test-review.md"
+		},
+		"still": "test-habitat-dive",
+		"missions": [
+			"test-expedition"
+		],
+		"note": "A made-up scene: everything in it is invented.",
+		"water": [
+			[
+				0,
+				"#2f80ad",
+				1
+			],
+			[
+				1000,
+				"#08203a",
+				0.1
+			],
+			[
+				2000,
+				"#02070f",
+				0
+			]
+		],
+		"floor": {
+			"colour": "#d8d3c0",
+			"y": -2
+		},
+		"silt": {
+			"centre": [
+				0,
+				-2,
+				0
+			],
+			"spread": [
+				6,
+				3,
+				4
+			],
+			"count": 120,
+			"colour": "#cfc9b4"
+		},
+		"moments": {
+			"dark": {
+				"particles": "plankton",
+				"glimmer": true
+			},
+			"lamps": {
+				"particles": "snow",
+				"glimmer": false
+			},
+			"floor": {
+				"view": "hatch"
+			},
+			"leaving": {
+				"particles": "mud"
+			},
+			"surface": {
+				"particles": "none"
+			}
+		},
+		"window": {
+			"part": "lamp",
+			"half_angle": 34,
+			"look": 20,
+			"note": "From inside: made up."
+		},
+		"cabin": {
+			"note": "The made-up cabin.",
+			"eye": [
+				-0.5,
+				0,
+				0
+			],
+			"look": [
+				1,
+				-0.2,
+				0
+			],
+			"light": [
+				0,
+				0.5,
+				0
+			],
+			"parts": [
+				"house"
+			],
+			"labels": [
+				{
+					"part": "house",
+					"text": "Made-up wall"
+				}
+			]
+		},
+		"hatch": {
+			"note": "Through the made-up hatch.",
+			"view_box": "0 0 10 10",
+			"svg": "<circle cx=\"5\" cy=\"5\" r=\"4\" fill=\"#456\"/>"
+		},
+		"snow": [
+			30,
+			18,
+			30
+		],
+		"view": {
+			"dir": [
+				0.62,
+				0.14,
+				1
+			],
+			"include": [
+				1,
+				-2.3,
+				0
+			]
+		}
+	},
 	"principal": [
 		"house",
 		"legs",

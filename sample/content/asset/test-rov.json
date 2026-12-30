@@ -1,5 +1,6 @@
 {
 	"id": "test-rov",
+	"model": "test-rov",
 	"name": "ROV Test Claw",
 	"kind": "rov",
 	"curio": "A made-up curiosity about ROV Test Claw.",

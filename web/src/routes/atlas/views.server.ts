@@ -1,11 +1,5 @@
 import { entryAddress, featureAddress } from '#lib/address.ts';
-import {
-	BAND_HEIGHTS,
-	bandOf,
-	bandPosition,
-	metresOf,
-	spread
-} from '#lib/components/atlas/depth.ts';
+import { bandOf, firstDepth } from '#lib/components/atlas/depth.ts';
 import { filtered } from '#lib/components/atlas/filter.ts';
 import { plateId } from '#lib/components/atlas/groups.ts';
 import { kindOf, subkind, type CatalogueKind } from '#lib/components/atlas/kinds.ts';
@@ -36,7 +30,7 @@ import { featureArticles } from '#lib/server/editorial.ts';
 import { nearestView } from '#lib/globe/labels.ts';
 import { figureCard } from '#lib/server/interactive.ts';
 import { graphic, picture, sourceOf, type Graphic, type Picture } from '#lib/server/media.ts';
-import { panelModel } from '#lib/server/models.ts';
+import { diveOfMission, panelModel } from '#lib/server/models.ts';
 import { release } from '#lib/server/release.ts';
 import { NO_ENTRY } from '#lib/strings/todo.ts';
 import { atlas, data, feature } from '#lib/strings/index.ts';
@@ -604,6 +598,7 @@ function viewOf(
 				note: entry.story.note
 			},
 			...(kind === 'asset' && panelModel(id) && { model: panelModel(id) }),
+			...(kind === 'mission' && diveOfMission(id) && { dive: diveOfMission(id) }),
 			missions: rows,
 			looseMissions: [...new Set(loose)],
 			...(entry.videos?.length && { video: videoOf(entry, shots[0]) }),
@@ -677,16 +672,15 @@ export interface Placed {
 	href: string;
 	type: string;
 	depth: string;
-	at: number;
 	band: number;
 }
 
-export function placesByDepth(): { places: Placed[]; bands: number[] } {
+export function placesByDepth(): { places: Placed[] } {
 	const found = (listEntries('place') as FullEntry[])
 		.flatMap((place) => {
 			const fact = place.facts.find((f) => f.key === 'depth');
-			const metres = place.depth_m ?? (fact ? metresOf(fact.value) : null);
-			if (metres === null) return [];
+			const metres = (fact && firstDepth(fact.value)) ?? place.depth_m;
+			if (metres === undefined) return [];
 			return {
 				id: place.id,
 				name: place.name,
@@ -697,23 +691,14 @@ export function placesByDepth(): { places: Placed[]; bands: number[] } {
 			};
 		})
 		.sort((a, b) => a.metres - b.metres);
-	// The lowest name stays clear of the figure's lower edge on a phone.
-	const at = spread(
-		found.map((place) => bandPosition(place.metres)),
-		4,
-		2,
-		96
-	);
 	return {
-		places: found.map(({ id, name, href, type, depth, metres }, i) => ({
+		places: found.map(({ id, name, href, type, depth, metres }) => ({
 			id,
 			name,
 			href,
 			type,
 			depth,
-			at: at[i],
 			band: bandOf(metres)
-		})),
-		bands: BAND_HEIGHTS
+		}))
 	};
 }

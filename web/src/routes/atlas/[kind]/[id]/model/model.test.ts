@@ -11,6 +11,8 @@ import type { ModelFile } from '#lib/model/types.ts';
 import { entryView } from '../../../views.server.ts';
 import { entries, load } from './+page.server';
 import Page from './+page@.svelte';
+import * as dive from './dive/+page.server';
+import Dive from './dive/+page@.svelte';
 import * as sources from './sources/+page.server';
 import Sources from './sources/+page@.svelte';
 
@@ -125,6 +127,102 @@ describe('the sources page', () => {
 	});
 });
 
+describe('the dive page', () => {
+	const diving = models.filter((model) => model.scene);
+	const page = async (id: string) =>
+		(await dive.load({ params: { kind: 'asset', id } } as Parameters<
+			typeof dive.load
+		>[0])) as Exclude<Awaited<ReturnType<typeof dive.load>>, void>;
+
+	it('is generated for a model with a scene and for no other', async () => {
+		expect(diving.length).toBeGreaterThan(0);
+		expect((await dive.entries()).map(({ id }) => id)).toEqual(diving.map((m) => m.id));
+		await expect(async () => page('no-such-asset')).rejects.toMatchObject({ status: 404 });
+	});
+
+	it('tells the whole day in words without a script: every stop, its text and its quotation', async () => {
+		for (const model of diving) {
+			const figure = JSON.parse(
+				readFileSync(join(SAMPLE, 'interactive', `${model.scene!.figure}.json`), 'utf8')
+			);
+			const html = render(Dive, { props: { data: await page(model.id) } as never }).body;
+
+			expect(html).toContain('data-state="still"');
+			expect(html).toContain(text(model.scene!.note));
+			expect(html).toContain(`href="/atlas/asset/${model.id}/model"`);
+			for (const stop of figure.stops) {
+				expect(html).toContain(text(stop.title));
+				expect(html).toContain(text(stop.text));
+				if (stop.quote) expect(html).toContain(text(stop.quote.text));
+			}
+		}
+	});
+
+	it('is led to from the model page, the Model tab and the mission', () => {
+		for (const model of diving) {
+			const to = `href="/atlas/asset/${model.id}/model/dive"`;
+
+			expect(panel(model.id)).toContain(to);
+			for (const mission of model.scene!.missions) {
+				const { entry, links, pictures } = entryView('mission', mission);
+				expect(
+					render(EntryPanel, { props: { entry, links, pictures, closeHref: '/atlas' } }).body
+				).toContain(to);
+			}
+		}
+	});
+
+	it('is absent from a model with no scene: no page and no link', async () => {
+		const copy = mkdtempSync(join(tmpdir(), 'bathys-dive-'));
+		cpSync(SAMPLE, copy, { recursive: true });
+		const [held] = diving;
+		writeFileSync(
+			join(copy, 'model', `${held.id}.json`),
+			JSON.stringify({ ...held, scene: undefined })
+		);
+		vi.stubEnv('BATHYS_CONTENT_DIR', copy);
+		vi.resetModules();
+		try {
+			const route = await import('./dive/+page.server');
+			const server = await import('#lib/server/models.ts');
+
+			expect((await route.entries()).map(({ id }) => id)).not.toContain(held.id);
+			expect(server.panelModel(held.id)).not.toHaveProperty('dive');
+		} finally {
+			rmSync(copy, { recursive: true, force: true });
+			vi.stubEnv('BATHYS_CONTENT_DIR', SAMPLE);
+			vi.resetModules();
+		}
+	});
+});
+
+describe('a release and a scene with no review', () => {
+	it('has no page of the dive and no link to it', async () => {
+		const copy = mkdtempSync(join(tmpdir(), 'bathys-scene-'));
+		cpSync(SAMPLE, copy, { recursive: true });
+		const [held] = models.filter((model) => model.scene?.reviewed);
+		writeFileSync(
+			join(copy, 'model', `${held.id}.json`),
+			JSON.stringify({ ...held, scene: { ...held.scene, reviewed: false } })
+		);
+		vi.stubEnv('BATHYS_CONTENT_DIR', copy);
+		vi.stubEnv('BATHYS_RELEASE', '1');
+		vi.resetModules();
+		try {
+			const route = await import('./dive/+page.server');
+			const server = await import('#lib/server/models.ts');
+
+			expect((await route.entries()).map(({ id }) => id)).not.toContain(held.id);
+			expect(server.panelModel(held.id)).not.toHaveProperty('dive');
+		} finally {
+			rmSync(copy, { recursive: true, force: true });
+			vi.stubEnv('BATHYS_RELEASE', '');
+			vi.stubEnv('BATHYS_CONTENT_DIR', SAMPLE);
+			vi.resetModules();
+		}
+	});
+});
+
 describe('the data file', () => {
 	it('carries the geometry and none of the page’s text', async () => {
 		const { GET } = await import('../../../../model/[id].json/+server');
@@ -135,6 +233,10 @@ describe('the data file', () => {
 			expect(JSON.parse(body).parts).toHaveLength(model.parts.length);
 			for (const part of model.parts) expect(body).not.toContain(part.does);
 			for (const source of model.sources) expect(body).not.toContain(source.url);
+			// A review record names a research file, the model's and the scene's alike.
+			for (const record of [model.reviewed, model.scene?.reviewed]) {
+				if (record) expect(body).not.toContain(record.file);
+			}
 		}
 	});
 });

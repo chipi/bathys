@@ -1221,6 +1221,68 @@
 			"colour": "dark"
 		}
 	],
+	"scene": {
+		"figure": "test-dive",
+		"reviewed": {
+			"on": "2026-01-02",
+			"file": "test-review.md"
+		},
+		"still": "test-sub-dive",
+		"missions": [],
+		"note": "A made-up scene with no view from inside.",
+		"water": [
+			[
+				0,
+				"#2f80ad",
+				1
+			],
+			[
+				1000,
+				"#08203a",
+				0.1
+			],
+			[
+				2000,
+				"#02070f",
+				0
+			]
+		],
+		"floor": {
+			"colour": "#d8d3c0",
+			"y": -2
+		},
+		"silt": {
+			"centre": [
+				0,
+				-2,
+				0
+			],
+			"spread": [
+				6,
+				3,
+				4
+			],
+			"count": 120,
+			"colour": "#cfc9b4"
+		},
+		"snow": [
+			30,
+			18,
+			30
+		],
+		"view": {
+			"dir": [
+				0.62,
+				0.14,
+				1
+			],
+			"include": [
+				1,
+				-2.3,
+				0
+			]
+		}
+	},
 	"principal": [
 		"hull",
 		"turret",

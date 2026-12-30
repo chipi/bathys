@@ -30,8 +30,7 @@ export const atlas = {
 	register: { short: 'Short name', type: 'Type', facts: 'Facts' },
 	list: 'List',
 	depthFigure: 'Places placed at their depth, from the surface to the trenches',
-	depthStamp: 'Depth scale stretched near the surface so shallow places stay readable',
-	depthStampOrder: 'Places in order of depth, one to a row; the spacing is not to scale',
+	depthStamp: 'Places in order of depth, band by band; the spacing is not to scale',
 	assetDepthFigure:
 		'Research assets placed at their working depth, from the surface to the deepest trench',
 	assetDepthStamp:

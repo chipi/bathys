@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { HALF_PHONE } from '#lib/pictures.ts';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import Shot from '#lib/components/atlas/Shot.svelte';
 	import DrawnTag from '#lib/components/atlas/DrawnTag.svelte';
@@ -9,6 +10,11 @@
 	let { data }: { data: PageData } = $props();
 
 	let view = $state<'depth' | 'table'>('depth');
+	const bands = $derived(
+		atlas.bands
+			.map((name, band) => ({ name, band, places: data.places.filter((p) => p.band === band) }))
+			.filter((one) => one.places.length)
+	);
 	const chips = {
 		place: 'k-place',
 		species: 'k-species',
@@ -52,7 +58,7 @@
 						<a href={journey.href}>
 							{#if journey.frame?.type === 'picture'}<Shot
 									frame={journey.frame}
-									sizes="(max-width: 599px) 100vw, 360px"
+									sizes="{HALF_PHONE}, 360px"
 									silent
 								/>{/if}
 							<DrawnTag frame={journey.frame} />
@@ -75,27 +81,22 @@
 			</div>
 
 			<figure class="descent" aria-label={atlas.depthFigure} hidden={view !== 'depth'}>
-				<ol class="dz-bands" aria-hidden="true">
-					{#each atlas.bands as band, index (band)}
-						<li style:--h="{data.bands[index]}%"><span>{band}</span></li>
-					{/each}
-				</ol>
-				<ol class="dz-places">
-					{#each data.places as place, index (place.id)}
-						<li class="dz-p dz-b{place.band}" style:--y="{place.at}%">
-							{#if place.band !== data.places[index - 1]?.band}
-								<span class="dz-scale" aria-hidden="true">{atlas.bands[place.band]}</span>
-							{/if}
-							<a class="chip k-place" href={place.href}>{place.name}</a>
-							<span class="mono">{place.depth}</span>
-						</li>
-					{/each}
-				</ol>
+				{#each bands as { name, band, places } (band)}
+					<section class="dz-band dz-b{band}" aria-labelledby="dz-{band}">
+						<!-- Not a heading: the Lens reads no heading, and a band's name has a note. -->
+						<p class="dz-scale" id="dz-{band}">{name}</p>
+						<ol class="dz-places">
+							{#each places as place (place.id)}
+								<li class="dz-p">
+									<a class="chip k-place" href={place.href}>{place.name}</a>
+									<span class="mono">{place.depth}</span>
+								</li>
+							{/each}
+						</ol>
+					</section>
+				{/each}
 			</figure>
-			{#if view === 'depth'}
-				<p class="stamp dz-wide">{atlas.depthStamp}</p>
-				<p class="stamp dz-narrow">{atlas.depthStampOrder}</p>
-			{/if}
+			{#if view === 'depth'}<p class="stamp">{atlas.depthStamp}</p>{/if}
 
 			<div class="table-scroll" hidden={view !== 'table'}>
 				<table class="data ai-table">
@@ -137,87 +138,5 @@
 	.every a:focus-visible {
 		outline: 2px solid var(--accent);
 		outline-offset: 3px;
-	}
-	.dz-places .chip {
-		white-space: nowrap;
-	}
-	.dz-scale,
-	.dz-narrow {
-		display: none;
-	}
-	/* One column in order of depth, the bands of the scale named at its left. */
-	@media (max-width: 640px) {
-		.descent {
-			height: auto;
-		}
-		.descent::after {
-			left: 108px;
-		}
-		.dz-bands,
-		.dz-wide {
-			display: none;
-		}
-		.dz-narrow {
-			display: block;
-		}
-		.dz-places {
-			position: static;
-		}
-		.dz-p {
-			position: relative;
-			top: auto;
-			transform: none;
-			display: grid;
-			grid-template-columns: 84px minmax(0, 1fr);
-			align-content: start;
-			gap: 2px 28px;
-			padding: 12px 10px;
-		}
-		.dz-p:first-child {
-			border-radius: 18px 18px 0 0;
-		}
-		.dz-p:last-child {
-			border-radius: 0 0 18px 18px;
-		}
-		.dz-b0 {
-			background: #0d4a66;
-		}
-		.dz-b1 {
-			background: #0b3550;
-		}
-		.dz-b2 {
-			background: #08213a;
-		}
-		.dz-b3 {
-			background: #040f1f;
-		}
-		.dz-b4 {
-			background: #020812;
-		}
-		.dz-scale {
-			display: block;
-			grid-area: 1 / 1 / span 2;
-			font: 11px var(--mono-font);
-			color: #d3e7ee;
-		}
-		.dz-p::before {
-			left: 102px;
-			top: 25px;
-		}
-		.dz-places .chip,
-		.dz-p .mono {
-			grid-column: 2;
-			justify-self: start;
-		}
-		.dz-places .chip {
-			white-space: normal;
-		}
-		/* The dot on the line is the place's one dot. */
-		.dz-places .chip::before {
-			display: none;
-		}
-		.dz-b0 .mono {
-			color: #d3e7ee;
-		}
 	}
 </style>

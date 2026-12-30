@@ -230,6 +230,13 @@
 		aria-labelledby="tab-overview"
 		hidden={hidden('overview')}
 	>
+		{#if entry.dive}
+			<p>
+				<a class="btn primary" href={entry.dive} data-sveltekit-replacestate="false">
+					{model.dive.open}
+				</a>
+			</p>
+		{/if}
 		{#if entry.tiles.length}
 			<dl class="cp-specs">
 				{#each entry.tiles as [label, value], index (index)}
@@ -288,6 +295,11 @@
 				<a class="btn primary" href={entry.model.href} data-sveltekit-replacestate="false">
 					{model.open}
 				</a>
+				{#if entry.model.dive}
+					<a class="btn" href={entry.model.dive} data-sveltekit-replacestate="false">
+						{model.dive.open}
+					</a>
+				{/if}
 			</p>
 		</section>
 	{/if}

@@ -1,5 +1,6 @@
 <!-- The drawing: the canvas with its lines, the dimensions written over it, and a row of views. -->
 <script lang="ts">
+	import { imageAttrs, STILL_SIZES } from '#lib/pictures.ts';
 	import { onMount } from 'svelte';
 	import PartCard from '#lib/components/model/PartCard.svelte';
 	import type { Blueprint } from '#lib/model/scene/blueprint.ts';
@@ -151,7 +152,12 @@
 	bind:clientWidth={width}
 	style:aspect-ratio={phase === 'ready' ? `1 / ${ratio}` : '2 / 1'}
 >
-	{#if still && phase !== 'ready'}<img class="mv-still" src={still.src} alt={still.alt} />{/if}
+	{#if still && phase !== 'ready'}<img
+			class="mv-still"
+			{...imageAttrs(still.src, STILL_SIZES, true)}
+			src={still.src}
+			alt={still.alt}
+		/>{/if}
 	<div class="mv-host" bind:this={host}></div>
 	{#if drawn}
 		<svg viewBox="0 0 {drawn.width} {drawn.height}" aria-hidden="true">
