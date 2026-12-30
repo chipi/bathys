@@ -358,8 +358,12 @@ function figureUses(u: Uses) {
 		];
 		u.use(figure.still, [landing, ...cards], 'graphics');
 		// A chart of the years shows its still on its own page too, until the values are in.
-		if (figure.type === 'years') {
+		if (figure.type === 'years' || figure.type === 'map') {
 			u.use(figure.still, on, 'graphics');
+			if (figure.type === 'map') {
+				u.use(figure.under, on);
+				u.use(figure.over, on);
+			}
 			continue;
 		}
 		if (figure.type === 'section') {

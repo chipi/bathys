@@ -37,6 +37,7 @@ realigned when the mock-up arrives.
 | [UXS-014](UXS-014-the-dive-on-a-section.md) | science: a dive on a section | Verified against prototype |
 | [UXS-015](UXS-015-the-sea-year-by-year.md) | science: the sea year by year | Verified against prototype |
 | [UXS-016](UXS-016-the-craft-side-by-side.md) | atlas: the craft side by side | Drafted from textual descriptions |
+| [UXS-017](UXS-017-the-sea-week-by-week.md) | science: the sea week by week | Verified against prototype |
 
 Every surface has its contract. Each was read from the mock-up's code and none was checked in a browser by its writer,
 except UXS-004, which is rewritten from the built page.

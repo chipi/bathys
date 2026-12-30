@@ -1138,6 +1138,34 @@ def test_a_chart_of_the_years_holds_to_its_rules(content: Path, change, message:
     assert done.returncode == 1 and message in done.stdout, done.stdout
 
 
+MAP = "interactive/test-map.json"
+
+
+def first_edition(document: dict) -> dict:
+    return document["editions"][0]
+
+
+# One planted fault for each rule of a map played week by week.
+MAP_FAULTS = [
+    (lambda d: d["editions"].append(dict(first_edition(d))), "edition 'later' repeats"),
+    (lambda d: first_edition(d).update(first=1985), "its years are the wrong way round"),
+    (lambda d: first_edition(d)["says"][0].update(text="It is 3 degrees warmer."), "3 is said and"),
+    (lambda d: d["editions"][1]["says"][0].update(source="s9"), "s9"),
+    (lambda d: d.update(under="no-such-picture"), "no-such-picture"),
+    (lambda d: d.update(over="no-such-picture"), "no-such-picture"),
+    (lambda d: d.pop("to"), "schema: (root): 'to'"),
+    (lambda d: d.pop("boxed"), "schema: (root): 'boxed'"),
+    (lambda d: d.update(pressure={}), "test-map.json: schema"),
+]
+
+
+@pytest.mark.parametrize("change,message", MAP_FAULTS)
+def test_a_map_played_week_by_week_holds_to_its_rules(content: Path, change, message: str) -> None:
+    edit(content, MAP, change)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
 # Metres first: a metric figure stands beside the account's own, in brackets.
 METRIC = [
     ("Dark at about 2,990 m (9,800 ft).", None),

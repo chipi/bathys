@@ -78,8 +78,9 @@ def test_a_frame_is_classed_and_drawn_from_the_north() -> None:
     assert box is not None
     frame = built.classes(day, box)
 
-    assert frame.shape == (136, 288)
-    assert (frame[0, 100], frame[-1, 100], frame[60, 100]) == (6, 2, 0)
+    # Two cells of a frame across each cell of the source.
+    assert frame.shape == (272, 576)
+    assert (frame[0, 200], frame[-1, 200], frame[120, 200]) == (6, 2, 0)
 
 
 def test_a_bundle_holds_the_series_the_frames_and_the_evidence_of_its_inputs(
@@ -122,7 +123,10 @@ def test_a_claim_that_the_series_do_not_bear_out_is_refused() -> None:
         series,
     )
 
+    peak = {"kind": "highest-to-date", "series": "ocean", "date": "2025-01-01"}
+    built.check_claims([{**peak, "value": 2.0}], dates, series)
     for claim in (
+        {**peak, "value": 2.1},
         {"kind": "warmest-two-level", "series": "ocean", "years": [2024, 2025], "within": 0.05},
         {"kind": "highest-to-date", "series": "ocean", "date": "2025-01-02"},
         {"kind": "warmest-years-are-last", "series": "med", "count": 1},
@@ -139,7 +143,9 @@ def test_claims_are_read_from_a_list_or_from_a_figures_content_file() -> None:
 
     assert built.claims_of([claim]) == [claim]
     assert built.claims_of({"seas": [{"says": [{"text": "x", "claim": claim}]}]}) == [claim]
-    assert built.claims_of({"type": "map"}) == []
+    assert built.claims_of({"type": "column"}) == []
+    editions = {"editions": [{"says": [{"text": "x"}, {"text": "y", "claim": claim}]}]}
+    assert built.claims_of(editions) == [claim]
 
 
 def test_no_bundle_is_made_of_nothing(tmp_path: Path) -> None:

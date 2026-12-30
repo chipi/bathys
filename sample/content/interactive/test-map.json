@@ -1,0 +1,91 @@
+{
+	"id": "test-map",
+	"type": "map",
+	"title": "A test map",
+	"line": "Every test week over a test box of sea.",
+	"intro": [
+		"Each frame is one made-up week."
+	],
+	"still": "science-test-open",
+	"alt": "A map of made-up water warmer or cooler than usual, week by week.",
+	"to": "1984-01-02",
+	"under": "science-test-open",
+	"over": "science-test-open",
+	"place-names": [
+		{
+			"text": "TEST SEA",
+			"lon": -104,
+			"lat": -14,
+			"kind": "sea"
+		},
+		{
+			"text": "Test island",
+			"lon": -91,
+			"lat": 1.9,
+			"kind": "place"
+		},
+		{
+			"text": "TEST LAND",
+			"lon": -73,
+			"lat": -9,
+			"kind": "land"
+		}
+	],
+	"boxed": {
+		"west": -82,
+		"east": -76,
+		"south": -15,
+		"north": -5
+	},
+	"editions": [
+		{
+			"id": "later",
+			"first": 1983,
+			"last": 1984,
+			"tab": "The later years",
+			"heading": "The later test years",
+			"says": [
+				{
+					"text": "The 2 January 1984 value of +3.5 °C is the highest so far.",
+					"claim": {
+						"kind": "highest-to-date",
+						"series": "peru",
+						"date": "1984-01-02",
+						"value": 3.5
+					}
+				}
+			]
+		},
+		{
+			"id": "first",
+			"first": 1982,
+			"last": 1982,
+			"tab": "The first year",
+			"heading": "The first test year",
+			"says": [
+				{
+					"text": "In 1982 the test water lay along the test line.",
+					"source": "s1"
+				}
+			]
+		}
+	],
+	"notes": [
+		{
+			"h": "Every week is counted",
+			"text": "Made-up weeks, each counted."
+		}
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	}
+}

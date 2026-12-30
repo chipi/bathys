@@ -520,8 +520,33 @@ export interface FigureSeries {
 		dates: string[];
 		series: Record<string, (number | null)[]>;
 		preliminary: string[];
+		// A figure with a map: its box, its grid and each year's frames by their days.
+		map?: {
+			west: number;
+			south: number;
+			east: number;
+			north: number;
+			columns: number;
+			rows: number;
+			frames: Record<string, string[]>;
+		};
 	};
 	evidence: EvidenceRecord[];
+}
+
+// Route 29: a year's frames, one byte a cell. The browser has already undone the gzip.
+export async function figureFrames(
+	id: string,
+	year: string,
+	rev: string,
+	leave: AbortSignal
+): Promise<Uint8Array> {
+	const path = `/interactive/${encodeURIComponent(id)}/frames/${year}?rev=${encodeURIComponent(rev)}`;
+	const response = await fetch(BASE + path, {
+		signal: AbortSignal.any([leave, AbortSignal.timeout(FILE_TIME_LIMIT_MS)])
+	});
+	if (!response.ok) throw new Error(`${path}: ${response.status}`);
+	return new Uint8Array(await response.arrayBuffer());
 }
 
 export async function figureSeries(id: string, leave: AbortSignal): Promise<FigureSeries> {
