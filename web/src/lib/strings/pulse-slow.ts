@@ -25,7 +25,7 @@ export const slow = {
 		atlantic: ['Greenland', 'Antarctica'],
 		pacific: ['Alaska', 'Antarctica'],
 		indian: ['Pakistan', 'Antarctica'],
-		equator: ['Indonesia', 'Ecuador']
+		equator: ['Indonesia and New Guinea', 'Ecuador']
 	},
 	marks: {
 		equator: 'Equator',

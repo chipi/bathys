@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import type { Snapshot } from './$types';
 	import { keptPlace } from '#lib/components/pulse/keep.svelte.ts';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import ReefHero from '#lib/components/pulse/reefs/ReefHero.svelte';
@@ -40,10 +41,10 @@
 	// Back from a reef's page: the whole list as it was left, and the same place in it.
 	let all = $state(false);
 	const kept = keptPlace(
-		'pulse-reefs',
 		() => all,
 		(open) => (all = open)
 	);
+	export const snapshot: Snapshot = kept.snapshot;
 	$effect(() => void kept.arrive(!!bundle));
 
 	const three = $derived(bundle ? figures(bundle, shortDay(bundle.shown)) : []);
