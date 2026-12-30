@@ -74,7 +74,7 @@ On a phone, Pulse is the second button of the bottom bar. With the Science Lens 
 are marked, and a note says what each means and leads to the science article that explains it.
 
 Heat is one thing the sea tells by the day, and ice is another. A switch at the top of the page turns Pulse to the
-sea ice of the Arctic and of Antarctica: the ice of the newest day in white over the sea floor, and in orange the
+sea ice of the Arctic and of Antarctica: the ice of the newest day in white over the sea floor, and in soft violet the
 water where there is usually ice on that date and now there is none. Under it stand the day's extent against its
 usual, every year since 1979 as a line, the smallest ice of each summer, and six seas through the year. The page says
 "less than on any 29 December on record" on the days when that is so, and something else on the others. Antarctica's

@@ -1,6 +1,6 @@
 # UXS-018 — Pulse, sea ice
 
-> **Status** · Draft v0.1 · 2026-12-30  
+> **Status** · Draft v0.2 · 2026-12-30  
 > **Visual fidelity** · Verified against prototype (the owner's drawings of the whole page, both poles, compared with
 > the built page at 1440 and 390 px)  
 > **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shared-tokens  
@@ -15,7 +15,8 @@ what is there, and which sentence it says of it.
 
 ## Principles
 
-- White is ice. Orange is where there is usually ice on this day and now open water.
+- White is ice. Soft violet is where there is usually ice on this day and now open water.
+- A colour means one thing across Pulse: orange is heat on the Heat view, so it is not used here.
 - One map, one pole. The other pole stands one press away and in the figures.
 - Every sentence is worked out from the day's numbers, or not said.
 - The same calm panel and type as the rest of Pulse (UXS-005).
@@ -38,11 +39,16 @@ Dark only, on Pulse's ground (UXS-005).
 
 ### Defined here
 
+The missing ice is soft violet because orange means heat on the Heat view. Worked out from the colour values, against
+typical tones of the ice, the open sea and the land, it holds a contrast of 3.06 to 3.83 in normal vision,
+deuteranopia, protanopia and grey. Without red and green it reads blue and in grey it is a mid tone, where the usual
+edge and the key say what it is.
+
 | Token | Value | Purpose |
 |---|---|---|
 | ice | `#ddecf4`, brighter where the ice is denser, with a fine grain where it is thin | Sea ice on the map |
-| missing | `#ec8836` | Usually ice on this day, now open water |
-| usual edge | `#ffce8c`, one pixel | Where ice lies in half of the years |
+| missing | `#a183de`, soft violet, on the map and the seas at 0.82 | Usually ice on this day, now open water |
+| usual edge | `#d5c7f0`, one pixel | Where ice lies in half of the years |
 | this year | `#f2b84b` | The newest year's line |
 | years | from pale blue to deep blue, older paler | A line a year |
 | summers | from deep to pale blue, darker for less ice | A stripe a summer |
@@ -146,8 +152,14 @@ the one below.
 | "Where the ice is missing" | Some sea was at least 0.02 million km² under its usual on a day of the year; else "Six seas through the year" |
 | "The data is late" | More than three days have passed since the bundle's day |
 | "The thin blue line is 2012, the year with the smallest summer ice." | Under the season: the year drawn has the smallest summer of all; where the newest year's summer is over and smaller, it ends "before 2027" |
-| "The orange counts only what is missing: ... also has 0.74 million km² of ice where there usually is none." | Under the figures, for the pole shown, from 0.005 million km² |
+| "The violet counts only what is missing: ... also has 0.74 million km² of ice where there usually is none." | Under the figures, for the pole shown, from 0.005 million km² |
 | "lines: 2026, and 2027 so far" | Under the ring, in January until the new year has thirty days; else the one year |
 
 A sea is named on the map only where its usual on the day is at least 0.15 million km². Its values are the provider's,
 each the mean of the five days to its day.
+
+## Changelog
+
+- v0.2 · 2026-12-30 · The missing ice and the usual edge are soft violet, not orange, which means heat on the Heat
+  view.
+- v0.1 · 2026-12-30 · Created.

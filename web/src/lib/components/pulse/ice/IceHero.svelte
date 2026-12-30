@@ -15,6 +15,7 @@ furthest from their usual named where they are, and the display. -->
 		type IceData,
 		type Pole
 	} from './ice.ts';
+	import { MISSING } from './missing.ts';
 	import { labelWidth, placeLabels, type Box } from './labels.ts';
 	import { FRAME, paintIce, place } from './paint.ts';
 
@@ -154,7 +155,7 @@ furthest from their usual named where they are, and the display. -->
 			{/each}
 		</nav>
 		<span><i class="white"></i>{words.map.ice}</span>
-		<span><i class="orange"></i>{words.map.missing}</span>
+		<span><i style:background={MISSING.hex}></i>{words.map.missing}</span>
 	</div>
 	<p class="state" role="status">{failed ? words.failed : ''}</p>
 	<div class={['hud', { waiting: !data && !failed }]} bind:this={hud} bind:offsetHeight={sizes.hud}>
@@ -281,9 +282,6 @@ furthest from their usual named where they are, and the display. -->
 	}
 	.white {
 		background: #e3f0f6;
-	}
-	.orange {
-		background: #f08a34;
 	}
 	.state {
 		margin: 0;
