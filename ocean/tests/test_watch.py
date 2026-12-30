@@ -161,7 +161,18 @@ def test_the_routes_answer_what_is_built_and_cleared(
     ]
 
     page = http.get("/api/app/ocean/watch/marine-heatwaves").json()
+    drawing = heatwaves_now.pop("drawing")
     assert page["today"] == heatwaves_now
+    assert drawing == {"kind": "map", "info": page["map"]} and page["map"]["points"] == []
+    line = temperature_now["drawing"]["lines"][0]
+    assert temperature_now["drawing"]["kind"] == "line" and line["first"] == "2020-01"
+    assert len(line["values"]) == 15
+    assert (heatwaves_now["provider"], heatwaves_now["provider_delay_days"]) == ("NOAA", 2)
+    assert page["citation"]["credit_line"].startswith("Bathys, method hobday2016-v1-draft. ")
+    assert [s["name"].split(",")[0] for s in page["method"]["sources"]][:2] == [
+        "Hobday and others (2016)",
+        "Hobday and others (2018)",
+    ]
     assert set(page) == {"today", "history", "map", "citation", "method"}
     rev = made["marine-heatwaves"].rev
     grid = http.get(f"/api/app/ocean/watch/marine-heatwaves/map?rev={rev}")

@@ -211,7 +211,9 @@ their values out with.
   written. `comparison-record --check` does the same and names the days whose listed files are no longer the inputs.
   Both need the manifests of the raw files and the thresholds, not the files of 1982 to 2015.
 
-Nothing reads it yet: step 8 does.
+A reader that can do without it asks `comparison.reading`, which answers nothing where the record is not held or not
+one `load` takes. The temperature's rank since 1982 and El Niño's same week of 1997 are read so, and name the
+record's revision among their inputs. The rest of its readers come with step 8.
 
 ### What the server holds
 
@@ -364,6 +366,19 @@ band is worked out in single precision, as the files scale their values, so that
 give one number. They are still worked out in two places, `series-build` and `ocean-temperature`, held equal by a
 test, until step 8. The method is `region-mean-v2`, and the temperature's answer lists the change.
 
+#### Step 5, built
+
+The command `el-nino` (`el_nino.py`) publishes, from 2020 and from the daily anomalies of `ocean-temperature`, whether
+an El Niño is under way and since when, the first days two degrees above usual, the Pacific along the Equator, the
+weekly frames of the map played week by week and the answer for "What we watch". Pulse and that map read it; the 1997
+line of both is still worked out from the raw files until step 8. No number changes.
+
+#### Step 6, built but for the range of usual
+
+The command `seas` (`seas.py`) publishes each named sea's anomaly from 2020, taken from `ocean-temperature`, with the
+sea's definition, and Pulse reads it. No number changes. Which range is "usual" for a sea is not decided, so it holds
+none. Pulse's mean anomaly by latitude is in no product yet.
+
 These need the platform's next release. It has no date; the platform names its tag.
 
 | Step | What lands |
@@ -405,6 +420,7 @@ These need the platform's next release. It has no date; the platform names its t
    9 February 2026 the 21 cells off eastern North America are painted in the darkest blue of the difference layer, the
    colour of −5 °C or less, as the cold water round them is, and the value read at the pointer is as low as −16.1 °C.
    The routes, the figures and the means leave them out. Left as it is for now.
+3. **The range of usual of a sea**: which years, over how many days around the date, and which percentiles.
 
 ### Decided on 30 December 2026
 
@@ -451,6 +467,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.5 · 2026-12-30 · Steps 5 and 6 built: El Niño watch and the seas; two facts read from the comparison record.
 - v0.5 · 2026-12-30 · The answer's form, changed once for the pages: `drawing`, `provider`, points on a map, the line of 1997, reef
   heat's series and facts, what `rev`, `error` and `credit_line` are, and the method's sources.
 - v0.5 · 2026-12-30 · Method `region-mean-v2`: values outside the range NOAA's file declares valid are left out, for

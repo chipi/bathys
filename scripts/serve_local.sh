@@ -91,6 +91,8 @@ mode_of() {
     interactive-build) echo "built again from the day files; the Pulse bundle keeps its settled years" ;;
     marine-heatwaves) echo "from stored state: the shares of a year whose files changed, and the shown day" ;;
     ocean-temperature) echo "from stored state: only the days whose daily file changed are read" ;;
+    el-nino) echo "from stored state: only the frames of weeks whose file changed are drawn again" ;;
+    seas) echo "from what ocean-temperature holds" ;;
     argo-index) echo "full: the whole index is downloaded and replaces the floats held" ;;
     *)
       "$python" -c '
@@ -266,7 +268,9 @@ print("{key} {value} {unit} on {as_of}, state {state}".format(**f))
     rm -f "$work/figures-refused"
     # The products the figures and the Pulse page read. One that is not built leaves its readers'
     # last bundles standing.
-    (job ocean-temperature) || echo ocean-temperature >>"$work/figures-refused"
+    for product in ocean-temperature el-nino seas; do
+      (job "$product") || echo "$product" >>"$work/figures-refused"
+    done
     for id in el-nino-peru sea-surface-years; do
       claims="$content/interactive/$id.json"
       with=()

@@ -14,11 +14,11 @@ import logging
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Sequence
 
 import numpy as np
 
-from . import bundles, cells, interactive_build as built, named_areas, series, watch
+from . import bundles, cells, comparison, interactive_build as built, named_areas, series, watch
 from .bundles import CheckFailed
 
 ID = "ocean-temperature"
@@ -54,6 +54,13 @@ CHANGES = (
     ),
 )
 
+#: A day of the grid that the named seas and the Pacific take one day in four of: fixed, so that
+#: the samples do not move as the twelve months do.
+SAMPLED = date(2026, 1, 1)
+
+#: The fact of the day's rank among the years of the record and of the product.
+SINCE_1982 = "rank-since-1982"
+
 Read = Callable[[Path, str], np.ndarray]
 
 
@@ -66,9 +73,26 @@ class Known:
     product: str = ID
 
 
+def months_back(last: date) -> date:
+    """The first day of the twelve months that end on ``last``."""
+    after = last + timedelta(days=1)
+    try:
+        return after.replace(year=after.year - 1)
+    except ValueError:
+        return date(after.year - 1, 3, 1)
+
+
+def sampled_days(held: Sequence[date], first: date) -> list[date]:
+    """The days from ``first`` that are drawn: one in four of a fixed grid, the first and the
+    last."""
+    window = [d for d in sorted(held) if d >= first]
+    taken = {d for d in window if (d - SAMPLED).days % 4 == 0}
+    return sorted(taken | {window[0], window[-1]})
+
+
 def method() -> dict:
     return {
-        "page": 1,
+        "page": 2,
         "version": series.METHOD_VERSION,
         "sums": built.METHOD_VERSION,
         "areas": named_areas.definitions(sorted({*AREAS, *ANOMALIES})),
@@ -90,7 +114,13 @@ def _values(todo: list[built.Input], read: Read) -> dict[str, dict[date, float]]
     return {name: dict(zip(days, values)) for name, values in named.items()}
 
 
-def build(held: list[built.Input], out: Path, *, read: Read | None = None) -> built.Bundle:
+def build(
+    held: list[built.Input],
+    out: Path,
+    *,
+    record: comparison.Record | None = None,
+    read: Read | None = None,
+) -> built.Bundle:
     """The bundle of the days of ``held`` from ``FIRST``; the one that stands where nothing it was
     built from has changed."""
     read = read or built.read_field
@@ -107,8 +137,10 @@ def build(held: list[built.Input], out: Path, *, read: Read | None = None) -> bu
             known = _held_values(before)
             of = {line["day"]: line["sha256"] for line in before.said()["inputs"]}
     changed = [i for i in span if of.get(i.day.isoformat()) != i.sha256]
+    extra = {} if record is None else {"comparison": record.rev}
     if before and not changed and len(of) == len(span):
-        return built.Bundle(ID, before.rev, before.folder, before.manifest, span)
+        if before.said().get("comparison") == extra.get("comparison"):
+            return built.Bundle(ID, before.rev, before.folder, before.manifest, span)
 
     newest = span[-1]
     todo = changed if changed and changed[-1] is newest else [*changed, newest]
@@ -134,11 +166,15 @@ def build(held: list[built.Input], out: Path, *, read: Read | None = None) -> bu
         "preliminary": [i.day.isoformat() for i in span if i.state != "final"],
     }
     by_name = {name: dict(zip(days, values[name])) for name in RANGES}
-    data["watch"] = watch.stored(_page(span, by_name))
-    return bundles.write(out, ID, method(), span, data)
+    data["watch"] = watch.stored(_page(span, by_name, record))
+    return bundles.write(out, ID, method(), span, data, extra=extra)
 
 
-def _page(span: list[built.Input], held: dict[str, dict[date, float]]) -> watch.Stored:
+def _page(
+    span: list[built.Input],
+    held: dict[str, dict[date, float]],
+    record: comparison.Record | None,
+) -> watch.Stored:
     """What "What we watch" says of the product (``watch``)."""
     sst, anomaly, error = held["ocean"], held["ocean-anomaly"], held["ocean-error"]
     days = sorted(sst)
@@ -157,6 +193,18 @@ def _page(span: list[built.Input], held: dict[str, dict[date, float]]) -> watch.
     warmer = sum(value > sst[day] for value in same.values())
     facts.append(watch.Fact(key="rank-since-2020", value=1 + warmer, day=day))
     facts.append(watch.Fact(key="rank-of", value=len(same), unit="count", day=day))
+    if record is not None:
+        # The same day of each earlier year, from the record.
+        earlier = [
+            value
+            for d, value in record.series("ocean").items()
+            if (d.month, d.day) == (day.month, day.day) and d < FIRST
+        ]
+        if earlier:
+            higher = warmer + sum(value > sst[day] for value in earlier)
+            facts.append(
+                watch.Fact(key=SINCE_1982, value=1 + higher, day=day, source=comparison.SOURCE)
+            )
     marks = [
         watch.extreme("highest", "sst", sst),
         watch.extreme("furthest-above-usual", "anomaly", anomaly),
@@ -210,7 +258,13 @@ def _page(span: list[built.Input], held: dict[str, dict[date, float]]) -> watch.
         ),
         map=None,
         citation=watch.citation("Ocean temperature", "60° S to 60° N", version, day, fetched),
-        method=watch.method(version, FIRST, CHANGES),
+        method=watch.method(version, FIRST, (watch.NCEI, watch.ATBD), CHANGES),
+        drawing=watch.LineDrawing(
+            lines=[
+                watch.monthly("sst", "Sea surface temperature", sst),
+                watch.monthly("usual", "Usual for the day, 1971 to 2000", usual),
+            ]
+        ),
     )
 
 
@@ -225,6 +279,7 @@ parse = bundles.parser(ID)
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     def made(root: Path, day: date) -> built.Bundle:
-        return build(built.inputs(root, day, 1), built.bundles_dir(root))
+        held = built.inputs(root, day, 1)
+        return build(held, built.bundles_dir(root), record=comparison.reading(root))
 
     return bundles.run(ID, log, made)

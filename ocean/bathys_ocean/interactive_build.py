@@ -314,10 +314,12 @@ def series_of(
     read: Callable[[Path, str], np.ndarray],
     box: Map | None = None,
     known: dict[str, dict[date, float]] | None = None,
+    known_frames: dict[date, np.ndarray] | None = None,
 ) -> tuple[dict[str, list], dict[int, list[np.ndarray]], dict[int, list[str]]]:
     """``(series, frames, drawn)``: each named area's mean of ``variable`` on each day of ``held``
     and, with a ``box``, the frames of the days of its editions by year, with those days. A day
-    whose every value ``known`` holds, and that has no frame, is not read."""
+    whose every value ``known`` holds, and whose frame if it has one ``known_frames`` holds, is not
+    read."""
     # The sea's mask is the same on every day; the newest gives it.
     sea = np.isfinite(read(held[-1].path, variable))
     taken = areas(sea, names)
@@ -327,15 +329,17 @@ def series_of(
     for item in held:
         year = item.day.year
         framed = bool(box) and any(a <= year <= b for a, b in box.editions)
-        if known and not framed and all(item.day in known.get(name, ()) for name in names):
+        frame = (known_frames or {}).get(item.day) if framed else None
+        if known and all(item.day in known.get(name, ()) for name in names):
             for name in names:
                 series[name].append(known[name][item.day])
-            continue
-        field = read(item.path, variable)
-        for name, area in taken.items():
-            series[name].append(mean_over(field, area))
+            field = None if not framed or frame is not None else read(item.path, variable)
+        else:
+            field = read(item.path, variable)
+            for name, area in taken.items():
+                series[name].append(mean_over(field, area))
         if framed:
-            frames.setdefault(year, []).append(classes(field, box))
+            frames.setdefault(year, []).append(classes(field, box) if frame is None else frame)
             drawn.setdefault(year, []).append(item.day.isoformat())
     return series, frames, drawn
 
@@ -378,7 +382,13 @@ def build(
     if not held:
         raise LookupError("no day file is held")
     series, frames, drawn = series_of(
-        held, figure.variable, figure.series, read, figure.map, known and known.series
+        held,
+        figure.variable,
+        figure.series,
+        read,
+        figure.map,
+        known and known.series,
+        getattr(known, "frames", None),
     )
     dates = [item.day for item in held]
     named = name_claims(claims, dates, series)
@@ -540,7 +550,7 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     today = datetime.now(timezone.utc).date()
 
     def work(day: date) -> int:
-        from . import marine_heatwaves, temperature
+        from . import el_nino, marine_heatwaves, seas, temperature
 
         held = inputs(root, day, FIGURES[args.id].step)
         out = bundles_dir(root)
@@ -549,13 +559,26 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
 
             known = temperature.values(out, held)
             heat = marine_heatwaves.values(out, root, held)
+            nino = el_nino.values(out, root, held)
+            sea = seas.values(out, held)
             with rw_engine().connect() as conn:
                 events, published = pulse_build.open_events(conn)
             bundle = pulse_build.build(
-                held, out, root, events, published, temperature=known, heatwaves=heat
+                held,
+                out,
+                root,
+                events,
+                published,
+                temperature=known,
+                heatwaves=heat,
+                el_nino=nino,
+                seas=sea,
             )
         else:
-            known = temperature.values(out, held) if args.id == "sea-surface-years" else None
+            if args.id == "sea-surface-years":
+                known = temperature.values(out, held)
+            else:
+                known = el_nino.values(out, root, held)
             bundle = build(args.id, held, out, claims, stated_to=stated_to, known=known)
         with rw_engine().begin() as conn:
             evidence_id = record(conn, bundle)
