@@ -1,6 +1,6 @@
 # PRD-009 — Data products
 
-> **Status** · Draft v0.1 · 2026-12-30  
+> **Status** · Draft v0.2 · 2026-12-30  
 > **Sources** · The owner's request of 2026-12-30; PRD-002, PRD-007; [RFC-023](../rfc/RFC-023-data-products.md)  
 > **Audiences** · curious-non-specialist, diver, student-researcher, developer-data-user (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher, PA §audiences/developer-data-user)  
 > **Promises** · the-ocean-today, evidence-on-every-claim, science-you-can-check, open-data-with-terms (PA §promises/the-ocean-today, PA §promises/evidence-on-every-claim, PA §promises/science-you-can-check, PA §promises/open-data-with-terms)  
@@ -9,7 +9,7 @@
 
 Ana teaches geography, and her class wants to know whether the sea off Peru is still warm. Under Data she finds what
 Bathys keeps watch on, each as a question. She opens El Niño watch. The answer stands at the top with the day it is of,
-and beside it a small chart of this year and 1997. Under them, in plain words, is how the number is made, what it
+and beside it a small chart of this year and 1997, the earlier year drawn from a fixed record. Under them, in plain words, is how the number is made, what it
 cannot tell her, and whose measurements it rests on. She copies the citation, saves the chart with its credit line and
 puts the page's address on the class sheet.
 
@@ -33,7 +33,8 @@ it is of. A product that is not built, or whose source is not cleared, is not li
 - how fresh it is: the "as of" day, how often it is worked out, and current, late or unavailable;
 - its sources, each with provider, licence and credit line, and the way to the provider's own download;
 - where on Bathys it appears, with a link to each place;
-- its history over time, as a chart, and every change of method with its date;
+- its history over time, as a chart, and every change of method with its date. Temperature and heatwaves, and what
+  follows from them, have a history from 2020; an earlier year shown for comparison is named as that;
 - how to use it.
 
 **How to use it.** Read it on this page. Cite it: a citation to copy, naming Bathys's method and its version, the
@@ -41,8 +42,8 @@ data behind it, the day of the value and the page's address. Reuse its chart: th
 to put beneath it, under the terms the page states. Link to it: the address stays. There is no file of numbers here
 and no address for programs; a reader who wants the numbers gets them from the people who made the measurements.
 
-**Where it lives.** The pages stand under Data, at `/data/products`, beside Sources and credits, which leads to them
-from its top. A number on Pulse, on a figure or in an article leads to its product.
+**Where it lives.** The pages stand under Data, at `/data/products`. Data in the bar opens Sources and credits, and a
+block at its top leads to the products. A number on Pulse, on a figure or in an article leads to its product.
 
 ## Why now
 
@@ -58,8 +59,8 @@ once, before the next surface is built, costs less than reconciling them after.
 
 ## Out of scope
 
-- Downloads, a public data API and dataset releases. They are a separate question for the owner
-  ([RFC-023](../rfc/RFC-023-data-products.md), "Downloads or a public address"), and this page assumes none.
+- Downloads, a public data API, dataset releases and any address for programs. Bathys offers none
+  ([RFC-023](../rfc/RFC-023-data-products.md)).
 - Forecasts, alerts, subscriptions and anything to sign in to.
 - The table of datasets and the credits, which stay on Sources and credits (PRD-007).
 - A product without a settled method or a cleared source.
@@ -74,10 +75,8 @@ gives the number more authority than it has, and quoting it correctly spreads th
 ## Open threads
 
 - UXS for the list and the product page, following once a prototype exists.
-- Reef heat: its method is open (RFC-023, open question 1).
-- How far back a history reaches (RFC-023, open question 3).
-- Whether the bar's Data item still opens on Sources and credits.
-- Downloads or a public address for others: for the owner.
+- Reef heat shows Coral Reef Watch's own measure for our reefs; its method and the choice of reef pixels are checked
+  against the literature before the page is built.
 
 ## Links
 
@@ -88,4 +87,6 @@ gives the number more authority than it has, and quoting it correctly spreads th
 
 ## Changelog
 
+- v0.2 · 2026-12-30 · No downloads or public address; histories from 2020; Coral Reef Watch's measure for reef heat;
+  Data in the bar still opens Sources and credits.
 - v0.1 · 2026-12-30 · Created.

@@ -1,6 +1,6 @@
 # RFC-023 — Data products
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/route-table ·
 > TA §constraints/every-number-has-evidence · TA §constraints/idempotent-jobs · TA §constraints/rights-never-inferred  
 > **Related** · PRD-009, PRD-002, PRD-007, RFC-001, RFC-002, RFC-014, RFC-022, ADR-014  
@@ -52,28 +52,30 @@ table says they exist.
 
 | Product | Question | Inputs | Job (chain) | Method version | Freshness | Page |
 |---|---|---|---|---|---|---|
-| Ocean temperature | How warm is the sea today, and since when has it been so? | OISST daily files | `ocean-temperature`, head | `region-mean-v1` | daily | `/data/products/ocean-temperature` |
+| Ocean temperature | How warm is the sea today, and how has it been since 2020? | OISST daily files from 2020 | `ocean-temperature`, head | `region-mean-v1` | daily | `/data/products/ocean-temperature` |
 | Marine heatwaves | Where is the sea in a heatwave, and how much of it? | OISST, thresholds of two baselines, places | `marine-heatwaves`, after temperature | `hobday2016-v1-draft` | daily; the share a week behind | `/data/products/marine-heatwaves` |
-| El Niño watch | How warm is the sea off Peru and along the Equator, and how does it stand beside 1997? | OISST since 1982, one set of thresholds | `el-nino`, after temperature | `interactive-v3`, until it has its own | daily | `/data/products/el-nino` |
+| El Niño watch | How warm is the sea off Peru and along the Equator, and how does it stand beside 1997? | OISST from 2020, one set of thresholds, the comparison record | `el-nino`, after temperature | `interactive-v3`, until it has its own | daily | `/data/products/el-nino` |
 | The seas | How warm is each named sea beside its usual? | OISST | `seas`, after temperature | new | daily | `/data/products/seas` |
 | Places today | What is the sea doing at our places? | OISST, heatwave state, curated places | `places-today`, after heatwaves | new | daily | `/data/products/places` |
-| Reef heat | How long have our reefs been too warm? | Open (below) | `reef-heat`, a head of its own | open | daily | `/data/products/reef-heat` |
+| Reef heat | How long have our reefs been too warm? | Coral Reef Watch's daily files, our reef places | `reef-heat`, a head of its own | Coral Reef Watch's measure | daily | `/data/products/reef-heat` |
 | Ocean floats | Where are the floats that reported lately? | Argo profile index | `argo.index`, a head of its own | new | daily | `/data/products/ocean-floats` |
 
 | Product | Surfaces | State today | Missing |
 |---|---|---|---|
-| Ocean temperature | Home, Pulse, science "See it now", the Globe's daily layers, the year chart | Built: day files, the global band by day and month (routes 1, 2, 25 to 27). Database rows from 2020; the figures read raw files from 1982 | One home for the daily global mean, worked out three times over; a published revision; checks; a page |
-| Marine heatwaves | Pulse, event pages, Home, science "See it now" | Built: detection for both baselines, strong areas, the share, place states. The map of the day's categories and the shares since 1982 exist only in the Pulse builder | Map and long share moved into the product; page |
+| Ocean temperature | Home, Pulse, science "See it now", the Globe's daily layers, the year chart | Built: day files, the global band by day and month (routes 1, 2, 25 to 27). Database rows from 2020; the figures read raw files from 1982 on every build | One home for the daily global mean, worked out three times over; a published revision; checks; a page |
+| Marine heatwaves | Pulse, event pages, Home, science "See it now" | Built: detection for both baselines, strong areas, the share, place states. The map of the day's categories and the shares since 1982 exist only in the Pulse builder | Map moved into the product, the shares before 2020 into the comparison record; page |
 | El Niño watch | Pulse, the map played week by week | Built twice: the figure's bundle and the Pulse builder. A third box in "See it now" | One product; the choice of box; page |
 | The seas | Pulse, the year chart | Begun: daily anomaly of five areas in the Pulse builder, temperature of two seas and the band in the year chart. No range of usual is worked out | A definition of each sea and of its usual range; page |
 | Places today | A place's panel and its timeline (routes 7 and 8) | Built, worked out when asked from the newest day file and the stored heatwave state | A published revision that names its inputs; page |
-| Reef heat | None | Not built. `crw.daily` is named in RFC-014 and not written | The method; reef areas; page |
+| Reef heat | None | Not built. `crw.daily` is named in RFC-014 and not written | The check of the method against the literature and of the choice of reef pixels; page |
 | Ocean floats | The count in "See it now" (route 1); route 10 serves positions | Built as a data job: latest positions, the whole index each time | History of the count; a page that draws the positions; page |
 
 ### The contract every product keeps
 
 1. **One home.** One module works the quantity out. Routes, figures and pages read the result.
-2. **Named areas.** Each box or coast strip has one definition, with one name, in one file.
+2. **Named areas.** Each box or coast strip has one definition, with one name, in one file. "The sea off Peru" is the
+   box from 5° S to 15° S and 82° W to 76° W. The coast strip of "See it now" is a second measure of the same product,
+   under a name of its own.
 3. **Input revisions.** A published result lists, for every input, the revision it was built from: the SHA-256 of
    each raw file, the revision of each day file, the revision of an upstream product, the threshold set, the places
    and the method version.
@@ -87,12 +89,62 @@ table says they exist.
    Until then the one before it stands.
 7. **State.** Each result carries its "as of" day and reads current, late or unavailable (D35; RFC-001 §6). A run
    that finds nothing new counts as a success for this.
-8. **History.** The values by day from the product's first day, all made by one method version. A change of method
-   rebuilds the history and says so on the page. Kept revisions of the published bundle are not the history.
+8. **History.** The values by day from the product's first day, all made by one method version. The temperature and
+   heatwave products, and what follows from them, begin on 1 January 2020. A change of method rebuilds the history and
+   says so on the page. Kept revisions of the published bundle are not the history.
 9. **Rights.** A product whose dataset is not cleared is absent (D19).
 
 The routes stay the site's own, limited ones (D13). The bundle and the two routes of RFC-022 carry a product as they
 carry a figure; nothing new is offered to others.
+
+### The comparison record
+
+Pulse keeps its drawing, and it shows years before 2020, as do the year chart and the comparison with 1997. Those
+years are no product's history. They come from one **comparison record**: built once from the raw files, with its own
+revision and method version, and read by Pulse and the two figures beside the products' values from 2020.
+
+| It holds, for 1982 to 2019 | Read by |
+|---|---|
+| The daily mean temperature of the band, the Mediterranean and the Coral Sea box | The year chart; Pulse's year lines, stripes and same-day ranking; the claims of a figure's words |
+| The daily anomaly off Peru | Pulse's comparison with 1997; the map played week by week |
+| The weekly map frames of 1997 and 1998 | The map played week by week |
+| The daily share of the ocean in a heatwave against 1982 to 2011 | Pulse's yearly shares |
+
+This list is read from `pulse_build.py` on the Pulse branch and from `interactive_build.py`. Pulse's other views are of
+the current year or from 2020.
+
+- Its revision is a manifest of every input file's SHA-256, the threshold set and the area definitions, and it is an
+  input revision of whatever reads it (rule 3).
+- Its method version is that of the products at the boundary. A change to an area, a threshold set or a sum rebuilds
+  it, on a machine that holds the old files; a product whose method version has moved on refuses it until then.
+- The share of a day depends on the days around it, so its last weeks of 2019 are built with the first of 2020.
+- It is derived from provider data and lives in the data directory, never in a repository.
+- RFC-014 records that the baseline years, 1982 to 2020, are reduced to thresholds and nothing else of them is kept.
+  The figures already read them on every build, and this record keeps series made from them. That statement changes
+  when the record is decided.
+
+### What the server holds
+
+Read from `load.py`, `series.py`, `detect.py`, `resume.py`, `cells.py`, `climatology.py` and the Pulse builder; not
+run on a server.
+
+| Run | Raw files it opens |
+|---|---|
+| `days-load` | The days it fetches: new, preliminary and unfinished, from 2020 |
+| `series-build` | None; it reads day files |
+| `heatwave-detect`, resumed | About the last 90 days: the state is held 60 days behind the newest, with a 30-day lead-in. It lists every day since 2016 from the manifests without opening it |
+| `heatwave-detect`, in full | Every day from 1 January 2016 (`detect_from`). This is what a change behind the stored state, or of the code, the parameters, the thresholds or the places, costs; an import of content that changes a place is one |
+| El Niño, the seas | The current year, and the recent days they average |
+| Places today, floats | None of OISST's: a day file, and the Argo index |
+| Thresholds | Read as built grids and a manifest. Building them again opens every file of 1982 to 2020 |
+| The comparison record | Every file from 1982, once, not on the server |
+
+So the server keeps the raw files from 1 January 2016, their manifest lines, the two threshold sets, the published
+detection runs and the record. The files of 1982 to 2015 are needed only where the thresholds or the record are built.
+At the sizes measured in RFC-001 §5 (23.9 GB for 14,245 files; 5.6 GB for the thresholds), 2016 to 2026 is about
+7 GB of raw files, growing by about 0.6 GB a year; that is arithmetic, not a measurement. Keeping 2016 to 2019 on the
+server goes against RFC-001 §5 and RFC-014, which record the baseline years as not kept; whether they are kept, or
+`detect_from` moves, is open question 2.
 
 ### Whether the revisions in the code are enough
 
@@ -149,8 +201,9 @@ until then there is exactly one.
 
 ### What the pages do
 
-A page asks each product for its current revision and shows that product's own "as of" day. Pulse keeps its drawing
-and its words; its builder's sums move into the products, and the `pulse` bundle goes when the last of them has. The
+A page asks each product for its current revision and shows that product's own "as of" day. Pulse stays exactly as
+drawn; its builder's sums move into the products and the comparison record, and the `pulse` bundle goes when the last
+of them has. The
 guard that keeps the map and the share on one day becomes one product, marine heatwaves, holding both.
 
 Each product has a page at `/data/products/{id}` (PRD-009). The prerendered page holds no provider value: the value
@@ -164,15 +217,17 @@ Each lands alone. Steps 1 to 9 need nothing from the platform and run by hand, a
 |---|---|
 | 1 | One file of named areas, read by every builder; no number changes |
 | 2 | Input revisions: the Pulse builder's caches keyed by input files, the manifest naming everything read, code changes guarded by the method version |
+| 2a | The comparison record: its build, revision and checks; its values agree with what Pulse and the figures show today |
 | 3 | Ocean temperature: one daily global mean and area means, with checks; route 1, the year chart and Pulse read it |
-| 4 | Marine heatwaves: the day's category map and the shares since 1982 move from the Pulse builder into the product |
-| 5 | El Niño watch: one product, read by Pulse and the map played week by week; the box of open question 2 |
+| 4 | Marine heatwaves: the day's category map and the shares from 2020 move from the Pulse builder into the product |
+| 5 | El Niño watch: one product, read by Pulse and the map played week by week; the box of rule 2. The science article names the coast strip as the second measure, by its own name |
 | 6 | The seas: the definitions, the range of usual, the product |
 | 7 | Places today and ocean floats: published revisions that name their inputs |
-| 8 | Pulse reads only products; the `pulse` bundle is removed; a test that no page or builder outside a product works a number out |
+| 8 | Pulse, the year chart and the comparison with 1997 read the products from 2020 and the comparison record before; the `pulse` bundle is removed; a test that no page or builder outside a product works a number out |
 | 9 | The pages under `/data/products`, after their UXS and its prototype |
 
-Reef heat joins when its method is settled; its own steps need no platform release either.
+Reef heat shows Coral Reef Watch's own measure for our reefs. Its method and the choice of reef pixels are checked
+against the literature first; neither is checked yet. Its own steps need no platform release either.
 
 These need the platform's next release. It has no date; the platform names its tag.
 
@@ -204,31 +259,26 @@ These need the platform's next release. It has no date; the platform names its t
 - Seven jobs and seven published bundles to watch instead of one command.
 - A page that reads several products can show two "as of" days side by side.
 - A correction reaches a dependent up to a day late.
-- Comparing input revisions reads each manifest on every run, and a full history of raw files must stay on the server
-  (RFC-022).
+- Comparing input revisions reads each manifest on every run, and the server holds the raw files from 2016.
+- Two sources for one chart, the record and the product, that have to stay of one method.
 - One method version per history means a change of method rebuilds years of values.
 
 ## Open questions
 
-1. **Reef heat.** Coral Reef Watch publishes degree heating weeks and alert levels, its terms are read (BA-03 §1.11),
-   and its baseline differs from the OISST anomaly's, so the two never share a scale. Recommended: show its values
-   for our reefs, not a measure of Bathys's own. Either way the method and the choice of reef pixels are checked
-   against the literature before anything is built, and neither is checked here.
-2. **Which box is "the sea off Peru".** Recommended: 5° S to 15° S, as Pulse and the map use, so Pulse does not
-   change; the coast strip of "See it now" stays only as a second, named measure of the same product.
-3. **How far back each history reaches.** V1 shows from 2020 (D93); the figures and the redrawn Pulse draw from 1982.
-4. **Who finds a provider's change to a final file**, and how often.
-5. **Downloads, or an address for others.** For the owner; nothing above depends on it.
+1. **Who finds a provider's change to a final file**, and how often.
+2. **The files of 2016 to 2019.** A full detection run reads them; RFC-001 and RFC-014 record the baseline years as
+   not kept. Either the server keeps them or detection starts later, which is a change to the method.
 
-### Downloads or a public address: what the question holds
+### Decided on 30 December 2026
 
-The decision stands: no downloads, no public data API, no dataset releases. This section proposes no change.
+| Asked | Decided |
+|---|---|
+| Whose measure of reef heat | Coral Reef Watch's own, for our reefs (BA-03 §1.11); its baseline differs from the OISST anomaly's, so the two never share a scale |
+| Which area is "the sea off Peru" | The box from 5° S to 15° S; the coast strip is a second measure with its own name |
+| How far back the temperature and heatwave histories go | To 2020. Earlier years that Pulse and the figures show come from the comparison record |
+| Downloads or a public address for others | Neither, for now. The decision of 23 December 2026 stands (TA §constraints/rights-never-inferred) |
 
-It would give a researcher the exact numbers behind a chart, a teacher a file for a class, and an answer to the
-sharpest threat of PRD-007, that a reader cannot get from the provider's page to the number shown. It would cost a new
-ADR superseding part of the present decision; addresses and formats that stay stable for as long as they are cited;
-corrections that reach copies already taken; traffic and limits to run; and a terms check for every dataset behind
-every product.
+### The terms, if downloads are asked again
 
 | Behind a product | What the terms say | Status |
 |---|---|---|
@@ -246,7 +296,8 @@ At the closing slice, on a running worker: the chain fires from one cron and eac
 fail leaves every dependent `skipped` and every page on its last revision; a missed day and a killed run are caught up
 as stated above, or the statement is corrected here; a day file corrected by hand is picked up by the next run in
 every product built from it; and Pulse, drawn from products, matches Pulse drawn from the `pulse` bundle for the same
-files.
+files. A full detection run also succeeds on a server holding the raw files from 2016 only, and Pulse reads the
+comparison record for the years before 2020.
 
 ## How this closes
 
@@ -262,4 +313,6 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.2 · 2026-12-30 · Decided: no downloads; the box off Peru; histories from 2020, with earlier years in a comparison
+  record (new section and step 2a); Coral Reef Watch's measure for reef heat. New: what the server holds.
 - v0.1 · 2026-12-30 · First draft.
