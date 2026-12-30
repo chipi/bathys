@@ -2135,9 +2135,9 @@ those that wait on the platform. An ADR then records the result.
 | ADR-020 | The public repository holds code; content, pictures and masters live in private repositories | Accepted |
 | ADR-021 | Fault reports and visit counts go through the own address; the opt-out flag is the one storage exception | Superseded by ADR-023 |
 | ADR-023 | Fault reports and visit counts go through the own address, and one choice stops both | Accepted |
-| ADR-024 | Craft models are a view on the Atlas asset, drawn with Three.js, and are part of V1 | Accepted |
+| ADR-024 | Craft models are a view on the Atlas asset, drawn with Three.js, and are part of V1 | Accepted; the number of craft models changed by ADR-029 |
 | ADR-026 | A map is its own field of an entry and is shown whole | Accepted |
-| ADR-027 | V1 holds the map plates, four interactive figures and three craft models | Accepted |
+| ADR-027 | V1 holds the map plates, four interactive figures and three craft models | Accepted; the number of craft models changed by ADR-029 |
 | ADR-028 | A map may hold a narrow file for phones | Accepted |
 | ADR-029 | Alvin is the fourth craft model of V1 | Accepted |
 
