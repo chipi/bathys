@@ -38,6 +38,7 @@ def test_refresh_loads_in_order_and_then_rebuilds():
         "interactive",
         "heatwaves",
         "pulse",
+        "sea-ice",
         "argo",
         "snapshot",
         "pictures",
