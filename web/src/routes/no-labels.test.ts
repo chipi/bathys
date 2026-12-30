@@ -5,7 +5,11 @@ import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../tests/body';
 
 const LABEL =
-	/language model|drafted with|with AI\b|by an independent|independent (scientific )?review|(scientific|independent) reviewer|the reviewer is|not (yet )?reviewed|\bReviewed (on )?[$\d]|\(ADR-\d|this \w+ is a draft|checked against (the )?(reviewed )?article/i;
+	/language model|drafted with|with AI\b|by an independent|independent (scientific )?review|(scientific|independent) reviewer|the reviewer is|not (yet )?reviewed|\bReviewed (on )?[$\d]|\(ADR-\d|this \w+ is a draft|checked against (the )?article|reviewed (against|article)|by the reviewer/i;
+
+// The content writes of other people's reviews, so only words about our own are looked for there.
+const OURS =
+	/drafted with|by the reviewer|independent scientific review|reviewed (against its sources|article)|checked against (the )?article/i;
 
 const STRINGS = 'src/lib/strings';
 
@@ -37,7 +41,7 @@ describe('lines about drafting and review', () => {
 			.filter((name) => name.endsWith('.json'))
 			.flatMap((name) =>
 				strings(JSON.parse(readFileSync(join(CONTENT, name), 'utf8')))
-					.filter((text) => LABEL.test(text))
+					.filter((text) => OURS.test(text))
 					.map((text) => `${name}: ${text.slice(-120)}`)
 			);
 
