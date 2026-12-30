@@ -57,6 +57,40 @@ export function nearest(points: [number, number][], day: number): [number, numbe
 
 const longDay = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
+/** What a sentence names: the content's own claim, or the bundle's for the same series and kind. */
+export interface Named {
+	series: string;
+	kind: string;
+	years?: number[];
+	year?: number;
+}
+
+export interface Said {
+	text: string;
+	// The words for one year that stands alone, where `text` speaks of several level ones.
+	otherwise?: string;
+	claim: Named;
+}
+
+/** "2023 to 2026" for a run of three or more, else "2020, 2023 and 2024". */
+export function listed(years: number[]): string {
+	if (years.length > 2 && years.every((year, k) => year === years[0] + k))
+		return `${years[0]} to ${years.at(-1)}`;
+	const [last, ...rest] = [...years].reverse();
+	return rest.length ? `${rest.reverse().join(', ')} and ${last}` : String(last);
+}
+
+/** A sentence with its years filled: by the bundle's, and until it is in by the content's. */
+export function sentence(said: Said, named: Named[] | undefined, to: string): string {
+	const { series, kind } = said.claim;
+	const found = named?.find((one) => one.series === series && one.kind === kind) ?? said.claim;
+	const words = found.years?.length === 1 ? (said.otherwise ?? said.text) : said.text;
+	return dated(
+		words.replace('{years}', listed(found.years ?? [])).replace('{year}', String(found.year ?? '')),
+		to
+	);
+}
+
 /** A sentence with its `{to}` filled by the last day the figure's values reach. */
 export const dated = (said: string, to: string): string =>
 	said.replace('{to}', longDay.format(new Date(`${to}T00:00:00Z`)));

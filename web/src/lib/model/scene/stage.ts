@@ -87,9 +87,11 @@ export function createStage(data: SceneData, options: { small: boolean; reducedM
 	// The camera's limits were set on a craft about 18 m long; a smaller one scales them down.
 	const hint = THREE.MathUtils.clamp(extent / 18, 0.08, 1);
 
+	// Anything longer than the craft the lights were set for is lit from as much further off.
+	const large = Math.max(1, extent / 18);
 	const studio = new THREE.Group();
 	const key = new THREE.DirectionalLight('#fff0dd', 2.3);
-	key.position.set(7, 15, 12);
+	key.position.set(7, 15, 12).multiplyScalar(large);
 	key.castShadow = true;
 	key.shadow.mapSize.setScalar(small ? 1024 : 3072);
 	const reach = Math.max(...Object.values(data.overall_box).flat().map(Math.abs)) * 1.75;
@@ -99,7 +101,7 @@ export function createStage(data: SceneData, options: { small: boolean; reducedM
 		top: reach * 0.88,
 		bottom: -reach * 0.88,
 		near: 2,
-		far: 50
+		far: 50 * large
 	});
 	key.shadow.bias = -0.0004;
 	key.shadow.normalBias = 0.025;
@@ -107,7 +109,7 @@ export function createStage(data: SceneData, options: { small: boolean; reducedM
 	const rim = new THREE.DirectionalLight('#bcd4ff', 1.9);
 	rim.position.set(-12, 7, -14);
 	const floor = new THREE.Mesh(
-		new THREE.PlaneGeometry(90, 90),
+		new THREE.PlaneGeometry(90 * large, 90 * large),
 		new THREE.ShadowMaterial({ opacity: 0.34 })
 	);
 	floor.rotation.x = -Math.PI / 2;
@@ -119,13 +121,13 @@ export function createStage(data: SceneData, options: { small: boolean; reducedM
 	studio.add(key, rim, bounce, floor);
 	scene.add(studio);
 
-	const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 600);
+	const camera = new THREE.PerspectiveCamera(28, 1, 0.1 * large, 600 * large);
 	const controls = new OrbitControls(camera, renderer.domElement);
 	controls.enableDamping = true;
 	controls.dampingFactor = 0.09;
 	controls.autoRotateSpeed = 0.45;
 	controls.enablePan = false;
-	controls.maxDistance = 160 * hint;
+	controls.maxDistance = 160 * hint * large;
 	controls.minDistance = 1.2 * hint;
 
 	let tween: {

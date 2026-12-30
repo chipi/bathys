@@ -6,15 +6,36 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 	import type { LineCraft } from '#lib/server/line-up.ts';
 	import { model as words } from '#lib/strings/model.ts';
 
-	let { craft }: { craft: LineCraft[] } = $props();
+	interface Props {
+		craft: LineCraft[];
+		label?: string;
+		// A row that must stand at the same scale as this one.
+		beside?: LineCraft[];
+		// How an outline of this row is named.
+		outline?: (name: string) => string;
+	}
+
+	let { craft, label, beside, outline }: Props = $props();
 	const text = words.lineUp;
 
 	// The bar is a round length near a quarter of the longest craft.
-	const bar = $derived(Math.max(1, Math.round(Math.max(...craft.map((c) => c.width)) / 4)));
-	const widest = $derived(Math.max(...craft.map((c) => c.width)));
-	// Those drawn wider than a column share the room; each of the rest, the diver too, takes a column.
-	const wide = $derived(craft.filter((c) => c.width >= widest / 4));
-	const share = $derived(wide.reduce((sum, c) => sum + c.width, 0));
+	// The room a row asks for: those drawn wider than a column share it; each of the rest, the diver
+	// too, takes a column.
+	function room(row: LineCraft[]) {
+		const widest = Math.max(...row.map((c) => c.width));
+		const wide = row.filter((c) => c.width >= widest / 4);
+		return {
+			widest,
+			share: wide.reduce((sum, c) => sum + c.width, 0),
+			others: row.length + 1 - wide.length
+		};
+	}
+
+	// Rows that stand beside each other take the scale of the one that asks for the smallest.
+	const own = $derived(room(craft));
+	const other = $derived(beside?.length ? room(beside) : own);
+	const widest = $derived(Math.max(own.widest, other.widest));
+	const bar = $derived(Math.max(1, Math.round(widest / 4)));
 
 	// Once a picture has arrived, the outline under it is put away: without script the picture
 	// covers it.
@@ -28,14 +49,14 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 
 <div
 	class="lu"
-	style="--widest:{widest}; --share:{share}; --others:{craft.length + 1 - wide.length}"
+	style="--widest:{widest}; --share:{own.share}; --others:{own.others}; --share2:{other.share}; --others2:{other.others}"
 >
-	<ul role="list" aria-label={text.list}>
+	<ul role="list" aria-label={label ?? text.list}>
 		{#each craft as one (one.id)}
-			<li class={[one.width < widest / 4 && 'lu-narrow']} style="--w:{one.width}; --h:{one.height}">
+			<li class={[one.width < own.widest / 4 && 'lu-narrow']} style="--w:{one.width}; --h:{one.height}">
 				<a class="lu-craft" href={one.href} aria-label="{text.model}: {one.name}">
 					<span class="lu-shape">
-						<svg viewBox={one.viewBox} role="img" aria-label={text.outline(one.name)}>
+						<svg viewBox={one.viewBox} role="img" aria-label={(outline ?? text.outline)(one.name)}>
 							<path d={one.outline} fill-rule="evenodd" />
 						</svg>
 						{#if one.picture}
@@ -105,11 +126,15 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 	.lu {
 		container-type: inline-size;
 		margin-block-start: 24px;
-		--column: 10rem;
+		--column: 8.75rem;
 	}
 	ul {
 		/* The metre as drawn: the wide craft take what the narrow columns leave. */
-		--metre: min(calc((100cqw - var(--others) * var(--column)) / var(--share)), 56px);
+		--metre: min(
+			calc((100cqw - var(--others) * var(--column)) / var(--share)),
+			calc((100cqw - var(--others2) * var(--column)) / var(--share2)),
+			56px
+		);
 		display: grid;
 		grid-auto-flow: column;
 		grid-template-rows: auto auto;
@@ -236,7 +261,11 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 		font-size: 0.75rem;
 		color: var(--muted);
 		/* The same metre as the craft above. */
-		--metre: min(calc((100cqw - var(--others) * var(--column)) / var(--share)), 56px);
+		--metre: min(
+			calc((100cqw - var(--others) * var(--column)) / var(--share)),
+			calc((100cqw - var(--others2) * var(--column)) / var(--share2)),
+			56px
+		);
 	}
 	.lu-bar {
 		inline-size: calc(var(--bar) * var(--metre));
@@ -244,8 +273,9 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 		border: 1px solid currentcolor;
 		border-block-start: 0;
 	}
-	/* Narrow: one under another at one scale. A slim craft has its words beside it. */
-	@media (max-width: 899px) {
+	/* Narrow: one under another at one scale. A slim craft has its words beside it. The measure is the
+	row's own room: with many craft the columns do not fit long before the window is small. */
+	@container (max-width: 1180px) {
 		ul,
 		.lu-scale {
 			--metre: calc(100cqw / var(--widest));

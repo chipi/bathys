@@ -26,6 +26,12 @@ describe('a scene’s own day', () => {
 		expect(day.stops[0].told).toEqual([{ label: 'A page', href: 'https://example.org/a' }]);
 	});
 
+	it('opens on the stop a scene names', () => {
+		const day = ownDay([stop('a', 0), stop('b', 1250)], sources, 'a');
+
+		expect(day.rest).toBe(0);
+	});
+
 	it('keeps the times a scene gives', () => {
 		const day = ownDay(
 			[stop('a', 0, { minute: 5, clock: '08:05' }), stop('b', 100, { minute: 35, clock: '08:35' })],

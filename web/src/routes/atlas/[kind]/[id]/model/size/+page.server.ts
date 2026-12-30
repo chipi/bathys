@@ -3,6 +3,7 @@ import { modelAddress } from '#lib/address.ts';
 import { citer } from '#lib/model/cite.ts';
 import { chart } from '#lib/model/size.ts';
 import { sizeModels, viewLinks } from '#lib/server/models.ts';
+import { modelOutline } from '#lib/server/outlines.ts';
 import { shareImage } from '#lib/server/share.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -23,7 +24,7 @@ export const load: PageServerLoad = ({ params }) => {
 		note: size.note,
 		views: viewLinks(found, 'size'),
 		model: modelAddress(found.id),
-		chart: chart(found),
+		chart: chart(found, modelOutline),
 		things: size.things.map((one) => ({
 			label: one.label,
 			length: one.length_m,

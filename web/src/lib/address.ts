@@ -87,6 +87,9 @@ export function viewAddress(id: string): string | undefined {
 	if (id === 'pulse') return '/pulse';
 	// The Globe has no heatwave layer; the strong areas are listed on Pulse.
 	if (id === 'pulse-heatwaves') return '/pulse#ev-h';
+	if (id === 'pulse-ice') return '/pulse/ice';
+	if (id === 'pulse-reefs') return '/pulse/reefs';
+	if (id === 'pulse-slow-changes') return '/pulse/slow-changes';
 	if (id === 'sources') return '/data';
 	// The Globe's layers have no address yet.
 	if (id.startsWith('globe-')) return '/globe';

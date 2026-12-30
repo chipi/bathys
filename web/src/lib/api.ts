@@ -2,8 +2,10 @@
 const BASE = '/api/app/ocean';
 const TIME_LIMIT_MS = 8000;
 
+import type { UnderData } from './components/pulse/front/under.ts';
 import type { PulseData } from './components/pulse/front/front.ts';
 import type { IceData } from './components/pulse/ice/ice.ts';
+import type { ReefData } from './components/pulse/reefs/reefs.ts';
 
 export interface Evidence {
 	id: number;
@@ -523,6 +525,8 @@ export interface FigureSeries {
 		dates: string[];
 		series: Record<string, (number | null)[]>;
 		preliminary: string[];
+		// What the sentences of a chart of the years name, worked out by the bundle's build.
+		named?: { series: string; kind: string; years?: number[]; year?: number }[];
 		// A figure with a map: its box, its grid and each year's frames by their days.
 		map?: {
 			west: number;
@@ -545,6 +549,34 @@ export async function figureFrames(
 	leave: AbortSignal
 ): Promise<Uint8Array> {
 	const path = `/interactive/${encodeURIComponent(id)}/frames/${year}?rev=${encodeURIComponent(rev)}`;
+	const response = await fetch(BASE + path, {
+		signal: AbortSignal.any([leave, AbortSignal.timeout(FILE_TIME_LIMIT_MS)])
+	});
+	if (!response.ok) throw new Error(`${path}: ${response.status}`);
+	return new Uint8Array(await response.arrayBuffer());
+}
+
+// Route 28 for a data product of the Slow changes view (RFC-023), whose data is its own shape.
+export async function productBundle<T extends { id: string }>(
+	id: string,
+	leave: AbortSignal
+): Promise<{ rev: string; data: T; evidence: EvidenceRecord[] }> {
+	const path = `/interactive/${encodeURIComponent(id)}`;
+	const answer = await get<{ rev: string; data: T; evidence: EvidenceRecord[] }>(path, leave);
+	if (answer?.data?.id !== id || !answer.evidence?.[0]?.credit_text) {
+		throw new Error(`${path}: an answer of another shape`);
+	}
+	return answer;
+}
+
+// A layer of a product's slices or maps under its revision, unpacked by the browser.
+export async function productLayer(
+	id: string,
+	name: string,
+	rev: string,
+	leave: AbortSignal
+): Promise<Uint8Array> {
+	const path = `/interactive/${encodeURIComponent(id)}/layers/${name}?rev=${encodeURIComponent(rev)}`;
 	const response = await fetch(BASE + path, {
 		signal: AbortSignal.any([leave, AbortSignal.timeout(FILE_TIME_LIMIT_MS)])
 	});
@@ -585,6 +617,50 @@ export async function iceBundle(
 		throw new Error(`${path}: an answer of another shape`);
 	}
 	return answer;
+}
+
+// Route 28 for the reef heat product's bundle (RFC-023), whose data is its own shape.
+export async function reefBundle(
+	leave: AbortSignal
+): Promise<{ rev: string; data: ReefData; evidence: EvidenceRecord[] }> {
+	const path = '/interactive/reef-heat';
+	const answer = await get<{ rev: string; data: ReefData; evidence: EvidenceRecord[] }>(
+		path,
+		leave
+	);
+	const data = answer?.data;
+	const whole =
+		!!data?.reefs?.length &&
+		!!data.map &&
+		data.reefs.every((reef) => Number.isFinite(reef.now) && reef.years?.every(Number.isFinite));
+	if (!whole || !answer.evidence?.[0]?.credit_text) {
+		throw new Error(`${path}: an answer of another shape`);
+	}
+	return answer;
+}
+
+// Route 28 for the cut along the Equator (RFC-023), whose data is its own shape.
+export async function underBundle(
+	leave: AbortSignal
+): Promise<{ rev: string; data: UnderData; evidence: EvidenceRecord[] }> {
+	const path = '/interactive/sea-under';
+	const answer = await get<{ rev: string; data: UnderData; evidence: EvidenceRecord[] }>(
+		path,
+		leave
+	);
+	const data = answer?.data;
+	const whole =
+		(data?.grid?.depth?.length ?? 0) > 1 &&
+		data!.grid.lon?.length > 1 &&
+		(data!.months?.length ?? 0) > 0 &&
+		data!.months.every(
+			(one) =>
+				one.peak?.length === 3 && one.cool?.length === 3 && one.now?.length && one.usual?.length
+		);
+	if (!whole || !answer!.evidence?.[0]?.credit_text) {
+		throw new Error(`${path}: an answer of another shape`);
+	}
+	return answer!;
 }
 
 export async function figureSeries(id: string, leave: AbortSignal): Promise<FigureSeries> {

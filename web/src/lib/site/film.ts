@@ -2,7 +2,7 @@
 // path and moving parts of their own, all from one clock.
 import type { Citation, Point } from '#lib/model/types.ts';
 
-export type Pose = 'sit' | 'stand' | 'walk' | 'climb' | 'swim' | 'hover' | 'work';
+export type Pose = 'sit' | 'stand' | 'walk' | 'climb' | 'swim' | 'hover' | 'work' | 'lie';
 
 export type Sound = 'breath' | 'water' | 'dome' | 'room' | 'winch' | 'rush' | 'pump' | 'turn';
 
@@ -23,6 +23,8 @@ export interface Shot {
 	look_narrow?: Point[];
 	hide?: string[];
 	wide?: boolean;
+	// How wide the eye sees from side to side, in degrees, where the usual does not do.
+	across?: number;
 	// The stop of the walk a reader can leave for.
 	stop?: string;
 	sound?: Sound[];
@@ -35,15 +37,24 @@ export interface Key {
 	pose?: Pose;
 	// Where it faces, in radians from +x towards +z; without it, the way it goes.
 	heading?: number;
+	// The nose up, in radians.
+	pitch?: number;
 }
 
 export interface Thing {
 	id: string;
-	kind: 'person';
-	suit: 'plain' | 'silver' | 'black';
+	// A person of the village's family, or a craft of the content drawn from its own model.
+	kind: 'person' | 'craft';
+	suit?: 'plain' | 'silver' | 'black';
+	// A craft's model; the parts that move, by set; and the parts left off.
+	model?: string;
+	sets?: Record<string, string[]>;
+	leave?: string[];
 	// Mask, air cylinders and fins.
 	gear?: boolean;
 	beanie?: boolean;
+	// In the dry though the water is all round: inside a craft.
+	dry?: boolean;
 	// Which of the family of figures, so that one person is the same in two things.
 	who?: number;
 	torch?: boolean;
@@ -74,6 +85,10 @@ export interface FilmData {
 	// Other things of the scene that move, by name: `trigger`, the height of the fish in the hatch.
 	tracks?: Record<string, Track>;
 	cues?: Cue[];
+	// The craft whose depth stands in a corner all through.
+	gauge?: string;
+	// Layers or finishes of the site that this film draws for itself, by group and finish.
+	without?: string[];
 	props?: Prop[];
 	shots: Shot[];
 	things: Thing[];
@@ -94,6 +109,8 @@ export interface FilmFile extends Omit<FilmData, 'shots'> {
 	// The line that stays on the screen all through.
 	mark: string;
 	note: string;
+	// What stands on the screen when the film is over, with its sources.
+	card?: { text: string; citations: Citation[] };
 	shots: FilmShot[];
 }
 
@@ -104,6 +121,7 @@ export interface FilmView {
 	button: string;
 	mark: string;
 	note: string;
+	card?: { text: string; sources: { id: string; text: string }[] };
 	shots: {
 		id: string;
 		seconds: number;

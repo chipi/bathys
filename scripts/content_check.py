@@ -1024,8 +1024,27 @@ class Check:
                 if said["claim"]["series"] != sea["id"]:
                     message = f"{what}: a claim is of another series"
                     self.fault(where, message, "figure")
-                for value in sorted(figures(DATED.sub(" ", said["text"]))):
+                texts = [said["text"], *([said["otherwise"]] if "otherwise" in said else [])]
+                for value in sorted(figures(DATED.sub(" ", " ".join(texts)))):
                     self.fault(where, f"{what}: {value:g} is said and no claim holds it", "figure")
+                self.named_years(where, what, said["claim"], texts)
+
+    def named_years(self, where, what, claim, texts):
+        """A sentence of the sea's years names them from the bundle: it leaves their place, and its
+        claim states what stands there on the figure's ``to``."""
+        kind = claim["kind"]
+        if kind == "highest-to-date":
+            return
+        key = "year" if kind == "latest-mostly-above" else "years"
+        place = "{" + key + "}"
+        if any(place not in text for text in texts):
+            self.fault(where, f"{what}: a sentence has no place {place}", "figure")
+        if key not in claim:
+            self.fault(where, f"{what}: a claim states no {key}", "figure")
+        elif kind == "warmest-years" and len(claim[key]) != claim.get("count"):
+            self.fault(where, f"{what}: a claim states another count of years", "figure")
+        if kind == "warmest-two-level" and len(texts) < 2:
+            self.fault(where, f"{what}: no words for one year that stands alone", "figure")
 
     def figure_map(self, where, document, listed):
         """A map played week by week: a sentence says no figure but a year, a date or the one its

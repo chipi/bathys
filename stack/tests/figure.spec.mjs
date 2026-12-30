@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { pulseBundle, pulseGrid } from "../../web/tests/fixtures/pulse-bundle.mjs";
+import { sentence } from "../../web/src/lib/components/interactive/years.ts";
 import { contentDir } from "../../web/scripts/roots.mjs";
 
 const all = (folder) =>
@@ -516,14 +517,8 @@ function madeUp() {
 
 for (const figure of charts) {
   // A sentence as the page shows it before the values are in, and after them in this test.
-  const said = (one, to) =>
-    one.text.replace(
-      "{to}",
-      new Intl.DateTimeFormat("en-GB", {
-        dateStyle: "long",
-        timeZone: "UTC",
-      }).format(new Date(to)),
-    );
+  // The made-up values name nothing, so a sentence says what the content states.
+  const said = (one, to) => sentence(one, undefined, to);
   const route = `**/api/app/ocean/interactive/${figure.id}`;
   const open = async (page) => {
     await page.route(route, (request) => request.fulfill({ json: madeUp() }));
@@ -923,6 +918,43 @@ test.describe("pulse", () => {
       expect(await sideways(page)).toBe(false);
       expect(await page.evaluate(() => window.__shift)).toBeLessThan(0.1);
       expect(errors).toEqual([]);
+    });
+  }
+
+  // The widths between a phone and the frame's own 1,440: a small laptop, a tablet held sideways.
+  for (const width of [900, 1024, 1280]) {
+    test(`keeps the map and its names inside the page at ${width}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await open(page);
+      await expect(page.locator(".pf-hero canvas")).toBeVisible();
+      await expect(page.locator(".pf-hero .callout")).toHaveCount(2);
+      expect(await sideways(page)).toBe(false);
+      // No name on the map is off the page or under the display, the key or the headline.
+      const hidden = () =>
+        page.evaluate(() => {
+          const covers = [".hud", ".key", "h1"].map((part) =>
+            document.querySelector(`.pf-hero ${part}`).getBoundingClientRect(),
+          );
+          return [...document.querySelectorAll(".pf-hero .callout text")]
+            .filter((name) => {
+              const box = name.getBoundingClientRect();
+              return (
+                box.left < 0 ||
+                box.right > document.documentElement.clientWidth ||
+                covers.some(
+                  (over) =>
+                    box.left < over.right &&
+                    over.left < box.right &&
+                    box.top < over.bottom &&
+                    over.top < box.bottom,
+                )
+              );
+            })
+            .map((name) => name.textContent);
+        });
+      await expect.poll(hidden).toEqual([]);
     });
   }
 

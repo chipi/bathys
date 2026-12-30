@@ -21,8 +21,11 @@ import json
 import logging
 import re
 import shutil
+from calendar import isleap
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
+from math import fsum
 from pathlib import Path
 from typing import Callable, Sequence
 
@@ -192,38 +195,102 @@ def _years(dates: Sequence[date], values: Sequence[float | None]) -> dict[int, l
     return out
 
 
-def check_claims(claims: Sequence[dict], dates: Sequence[date], series: dict[str, list]) -> None:
-    """Each claim again from the series. A year's mean is taken of the whole year, and also of each
-    year only up to the latest day held, so that a part year is never ranked against whole ones
-    alone."""
+#: The claims whose sentence names years, which the bundle holds for the page to write.
+NAMING = ("warmest-years", "warmest-two-level", "latest-mostly-above")
+#: The days a year holds before a sentence speaks of it.
+ENOUGH_DAYS = 30
+
+
+def name_claims(claims: Sequence[dict], dates: Sequence[date], series: dict[str, list]) -> list:
+    """What each naming sentence says of these series: the warmest of the whole years, those level
+    at the head of them, or the year spoken of, the running one once it holds enough days."""
+    named = []
+    for claim in claims:
+        kind, name = claim["kind"], claim["series"]
+        if kind not in NAMING or name not in series:
+            continue
+        years = _years(dates, series[name])
+        whole = {
+            y: float(np.mean([v for _, v in held]))
+            for y, held in years.items()
+            if len(held) == 365 + isleap(y)
+        }
+        order = sorted(whole, key=lambda y: whole[y], reverse=True)
+        said = {"series": name, "kind": kind}
+        if kind == "warmest-years":
+            said["years"] = sorted(order[: claim["count"]])
+        elif kind == "warmest-two-level":
+            said["years"] = sorted(y for y in order if whole[order[0]] - whole[y] < claim["within"])
+        else:
+            latest = max(years)
+            enough = len(years[latest]) >= ENOUGH_DAYS
+            said["year"] = latest if enough else max(whole, default=None)
+        named.append(said)
+    return named
+
+
+def _bears_out(claim: dict, said: dict, dates: Sequence[date], values: list) -> bool:
+    """Whether what a sentence names is so. Worked out from the series alone, apart from the code
+    that names it (``name_claims``)."""
+    held = [(day, value) for day, value in zip(dates, values) if value is not None]
+    count = Counter(day.year for day, _ in held)
+    total: dict[int, list] = {}
+    for day, value in held:
+        total.setdefault(day.year, []).append(value)
+    # A year is whole when every day of it is held, 31 December among them.
+    whole = {
+        year: fsum(total[year]) / days
+        for year, days in count.items()
+        if days == (date(year, 12, 31) - date(year, 1, 1)).days + 1
+    }
+    if claim["kind"] == "warmest-years":
+        named = set(said.get("years", ()))
+        return (
+            len(named) == claim["count"]
+            and named <= set(whole)
+            and max((whole[y] for y in set(whole) - named), default=-np.inf)
+            <= min(whole[y] for y in named)
+        )
+    if claim["kind"] == "warmest-two-level":
+        named = set(said.get("years", ()))
+        top = max(whole.values(), default=None)
+        return bool(named) and named == {y for y in whole if top - whole[y] < claim["within"]}
+    latest = max(count, default=None)
+    if latest is None:
+        return False
+    year = latest if count[latest] >= ENOUGH_DAYS else max(whole, default=None)
+    if said.get("year") != year or year is None:
+        return False
+    first, last = claim["base"]
+    base: dict[int, list] = {}
+    for day, value in held:
+        if first <= day.year <= last:
+            base.setdefault(day.timetuple().tm_yday, []).append(value)
+    compared = [
+        (value, np.median(base[day.timetuple().tm_yday]))
+        for day, value in held
+        if day.year == year and day.timetuple().tm_yday in base
+    ]
+    return sum(value > middle for value, middle in compared) > len(compared) / 2
+
+
+def check_claims(
+    claims: Sequence[dict],
+    dates: Sequence[date],
+    series: dict[str, list],
+    named: Sequence[dict] = (),
+) -> None:
+    """Each claim again from the series. A claim whose sentence names years is held to what
+    ``named`` says it names, and is refused where that is not what the series bear out."""
     for claim in claims:
         kind, name = claim["kind"], claim["series"]
         if name not in series:
             raise ClaimFailed(f"{kind}: no series {name}")
-        years = _years(dates, series[name])
-        latest = max(years)
-        cut = years[latest][-1][0]
-        orders = []
-        for end in (366, cut):
-            means = {y: np.mean([v for d, v in held if d <= end]) for y, held in years.items()}
-            orders.append((sorted(means, key=lambda y: means[y], reverse=True), means))
-        if kind == "warmest-years-are-last":
-            last = set(range(latest - claim["count"] + 1, latest + 1))
-            holds = all(set(order[: claim["count"]]) == last for order, _ in orders)
-        elif kind == "warmest-two-level":
-            pair = set(claim["years"])
-            holds = all(
-                set(order[:2]) == pair and means[order[0]] - means[order[1]] < claim["within"]
-                for order, means in orders
+        if kind in NAMING:
+            said = next(
+                (n for n in named if n.get("series") == name and n.get("kind") == kind), None
             )
-        elif kind == "latest-mostly-above":
-            first, last_base = claim["base"]
-            base: dict[int, list] = {}
-            for year in range(first, last_base + 1):
-                for day, value in years.get(year, []):
-                    base.setdefault(day, []).append(value)
-            compared = [(v, np.median(base[d])) for d, v in years[latest] if d in base]
-            holds = sum(v > mid for v, mid in compared) > len(compared) / 2
+            holds = said is not None and _bears_out(claim, said, dates, series[name])
         elif kind == "highest-to-date":
             at = date.fromisoformat(claim["date"])
             before = [(d, v) for d, v in zip(dates, series[name]) if v is not None and d <= at]
@@ -255,8 +322,10 @@ def build(
     out: Path,
     claims: Sequence[dict] = (),
     read: Callable[[Path, str], np.ndarray] = read_field,
+    stated_to: str | None = None,
 ) -> Bundle:
-    """The bundle of one figure from ``held``, written under its revision."""
+    """The bundle of one figure from ``held``, written under its revision. ``stated_to`` is the day
+    of which the content states what its sentences name."""
     figure = FIGURES[figure_id]
     if not held:
         raise LookupError("no day file is held")
@@ -275,7 +344,14 @@ def build(
             frames.setdefault(year, []).append(classes(field, figure.map))
             drawn.setdefault(year, []).append(item.day.isoformat())
     dates = [item.day for item in held]
-    check_claims(claims, dates, series)
+    named = name_claims(claims, dates, series)
+    check_claims(claims, dates, series, named)
+    # A reader without the values reads what the content states of ``stated_to``: checked too.
+    if stated_to and dates[-1] >= date.fromisoformat(stated_to):
+        cut = sum(day <= date.fromisoformat(stated_to) for day in dates)
+        then = {name: values[:cut] for name, values in series.items()}
+        stated = [claim for claim in claims if claim["kind"] in NAMING]
+        check_claims(stated, dates[:cut], then, stated)
 
     method = {
         "version": METHOD_VERSION,
@@ -283,6 +359,8 @@ def build(
         "variable": figure.variable,
         "one-day-in": figure.step,
     }
+    if named:
+        method["claims"] = "whole years"
     if figure.map:
         method["smoothing-cells"] = SMOOTHING
         method["cells-per-source-cell"] = FINE
@@ -309,6 +387,8 @@ def build(
         "series": series,
         "preliminary": [item.day.isoformat() for item in held if item.state != "final"],
     }
+    if named:
+        data["named"] = named
     folder = out / figure_id / rev
     folder.mkdir(parents=True, exist_ok=True)
     if figure.map:
@@ -421,7 +501,9 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     from podcast_scraper.db.engines import rw_engine
 
     root = oisst.data_dir()
-    claims = claims_of(json.loads(args.claims.read_text("utf-8"))) if args.claims else []
+    document = json.loads(args.claims.read_text("utf-8")) if args.claims else []
+    claims = claims_of(document)
+    stated_to = document.get("to") if isinstance(document, dict) else None
     today = datetime.now(timezone.utc).date()
 
     def work(day: date) -> int:
@@ -433,7 +515,7 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
                 events, published = pulse_build.open_events(conn)
             bundle = pulse_build.build(held, bundles_dir(root), root, events, published)
         else:
-            bundle = build(args.id, held, bundles_dir(root), claims)
+            bundle = build(args.id, held, bundles_dir(root), claims, stated_to=stated_to)
         with rw_engine().begin() as conn:
             evidence_id = record(conn, bundle)
         point(bundles_dir(root), bundle, evidence_id)

@@ -7,14 +7,19 @@ import { corners, tight } from './frame.ts';
 import type { How, HowOptions } from './how.ts';
 import { createMaterials } from './materials.ts';
 import { createStage } from './stage.ts';
+import { createSurface } from './surface.ts';
 
 export function createExplain(container: HTMLElement, data: SceneData, options: HowOptions): How {
 	const { steps } = data.how!;
 	const stage = createStage(data, options);
 	const { renderer, scene, camera, controls } = stage;
 	const materials = createMaterials(data);
-	const craft = buildCraft(data, materials, renderer, stage.small);
+	// The craft, and the pieces only these steps show.
+	const whole = { ...data, parts: [...data.parts, ...(data.step_parts ?? [])] };
+	const craft = buildCraft(whole, materials, renderer, stage.small);
 	scene.add(craft.group);
+	const water = data.water ? createSurface(data.water, data.overall_box) : null;
+	if (water) scene.add(water.mesh);
 
 	let index = 0;
 	let frame = 0;
@@ -48,8 +53,15 @@ export function createExplain(container: HTMLElement, data: SceneData, options: 
 
 	function go(step: number) {
 		index = THREE.MathUtils.clamp(step, 0, steps.length - 1);
-		const { highlight, ghost } = steps[index];
-		craft.mounts(highlight ?? null);
+		const { highlight, ghost, show, hide, shift } = steps[index];
+		if (water) {
+			water.mesh.visible = !!steps[index].water;
+			water.ring(steps[index].ring);
+		}
+		stage.floor.visible = !steps[index].water;
+		craft.shift(shift);
+		craft.take([], hide);
+		craft.mounts(highlight ?? null, show);
 		craft.paint({ ghost: new Set(ghost ?? []), highlight: highlight ?? null });
 		aim(ready && !options.reducedMotion ? 1 : 0);
 		renderer.shadowMap.needsUpdate = true;
@@ -116,6 +128,7 @@ export function createExplain(container: HTMLElement, data: SceneData, options: 
 			sized.disconnect();
 			watched.disconnect();
 			document.removeEventListener('visibilitychange', invalidate);
+			water?.dispose();
 			craft.dispose();
 			materials.dispose();
 			stage.dispose();

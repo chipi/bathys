@@ -1,6 +1,7 @@
 <!-- One thin stripe a summer: the darker, the less ice at its smallest. -->
 <script lang="ts">
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
+	import Reader from '../chart/Reader.svelte';
 	import type { IceData, Pole } from './ice.ts';
 
 	let { data, pole }: { data: IceData; pole: Pole } = $props();
@@ -13,9 +14,18 @@
 	});
 </script>
 
-<div class="stripes" aria-hidden="true">
-	{#each lows as [year, value] (year)}<i style:background={colour(value)}></i>{/each}
-</div>
+<Reader
+	label={words.read.summers(words.poles[pole])}
+	count={lows.length}
+	place={(i) => ({ x: (i + 0.5) / lows.length })}
+	find={(f) => Math.min(lows.length - 1, Math.floor(f * lows.length))}
+	say={(i) => [words.read.year(lows[i][0], lows[i][1].toFixed(2))]}
+	rows={1}
+>
+	<div class="stripes" aria-hidden="true">
+		{#each lows as [year, value] (year)}<i style:background={colour(value)}></i>{/each}
+	</div>
+</Reader>
 <p class="line">
 	<span>{lows[0]?.[0]}</span>
 	<span>{words.stripes.line(words.smallest[pole])}</span>

@@ -6,6 +6,10 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+	// A ship is many times a craft's length: at one scale with them, the craft would be specks.
+	const craft = $derived(data.craft.filter((one) => !one.ship && !one.building));
+	const buildings = $derived(data.craft.filter((one) => one.building));
+	const ships = $derived(data.craft.filter((one) => one.ship));
 </script>
 
 <PageHead title={`${words.lineUp.title} · Bathys`} description={words.lineUp.line} />
@@ -19,7 +23,22 @@
 		<h1>{words.lineUp.title}</h1>
 		<p>{words.lineUp.line} {words.lineUp.note}</p>
 	</header>
-	<LineUp craft={data.craft} />
+	<LineUp {craft} beside={buildings} />
+	{#if buildings.length}
+		<h2>{words.lineUp.buildings.title}</h2>
+		<p>{words.lineUp.buildings.line}</p>
+		<LineUp
+			craft={buildings}
+			beside={craft}
+			label={words.lineUp.buildings.list}
+			outline={words.lineUp.buildings.outline}
+		/>
+	{/if}
+	{#if ships.length}
+		<h2>{words.lineUp.ships.title}</h2>
+		<p>{words.lineUp.ships.line}</p>
+		<LineUp craft={ships} label={words.lineUp.ships.list} />
+	{/if}
 </main>
 
 <style>
@@ -31,6 +50,9 @@
 	h1 {
 		font-size: clamp(2rem, 5vw, 3.2rem);
 		margin-block: 8px;
+	}
+	h2 {
+		margin-block: 40px 8px;
 	}
 	p {
 		max-inline-size: 72ch;

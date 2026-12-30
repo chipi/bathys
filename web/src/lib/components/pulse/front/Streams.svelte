@@ -6,10 +6,11 @@ lasted and how large they were. -->
 	import {
 		areaName,
 		countWords,
-		dayOfYear,
+		daysBetween,
 		longDay,
 		million,
 		month,
+		monthsFrom,
 		type PulseData,
 		type PulseEvent
 	} from './front.ts';
@@ -21,9 +22,10 @@ lasted and how large they were. -->
 	let width = $state(1160);
 	let read = $state<PulseEvent | null>(null);
 
-	const year = $derived(data.last.slice(0, 4));
-	// The months the rows above share: January to the last day held.
-	const length = $derived(dayOfYear(data.seas.days.at(-1)!));
+	// The twelve months the rows above share, to the last day held.
+	const start = $derived(data.seas.days[0]);
+	const length = $derived(daysBetween(start, data.seas.days.at(-1)!) + 1);
+	const place = $derived((day: string) => Math.max(0, daysBetween(start, day)));
 	const height = $derived(width < 700 ? 300 : 420);
 
 	const SHADES = [
@@ -53,8 +55,8 @@ lasted and how large they were. -->
 		const largest = [...data.events].sort((a, b) => b.area - a.area).slice(0, 14);
 		return largest.map((event) => {
 			const raw = new Array<number>(length).fill(0);
-			const since = event.since.startsWith(year) ? dayOfYear(event.since) - 1 : 0;
-			const points = event.series.map(([d, a]) => [d.startsWith(year) ? dayOfYear(d) - 1 : 0, a]);
+			const since = place(event.since);
+			const points = event.series.map(([d, a]) => [place(d), a]);
 			for (let k = 0; k < points.length; k++) {
 				const [from, a] = points[k];
 				const [to, b] = points[k + 1] ?? [from, a];
@@ -171,10 +173,12 @@ lasted and how large they were. -->
 
 	const COLOURS = ['#deaa58', '#e77034', '#d9383c', '#a02463'];
 	const months = $derived(
-		Array.from({ length: 12 }, (_, m) => ({
-			m,
-			at: ((dayOfYear(`${year}-${String(m + 1).padStart(2, '0')}-01`) - 1) / (length - 1)) * width
-		})).filter((one) => one.at < width - 20)
+		monthsFrom(start, data.seas.days.at(-1)!).map((one) => ({
+			...one,
+			at: (place(one.day) / (length - 1)) * width,
+			// A month that begins at the right edge is written inwards from it.
+			end: (place(one.day) / (length - 1)) * width > width - 30
+		}))
 	);
 	const said = $derived(read ? about(read) : words.strong.point);
 
@@ -219,12 +223,21 @@ lasted and how large they were. -->
 		bind:clientWidth={width}
 	>
 		{#if view === 'river'}
-			<svg {width} height={height + 22} role="group" aria-label={words.strong.river}>
-				{#each months as one (one.m)}
+			<svg {width} height={height + 36} role="group" aria-label={words.strong.river}>
+				{#each months as one (one.day)}
 					<path class="month" d="M{one.at} 0V{height}" />
-					{#if width > 600 || one.m % 2 === 0}<text class="tk" x={one.at + 2} y={height + 16}
+					{#if width > 600 || !one.thin}
+						<text class={['tk', { end: one.end }]} x={one.end ? width : one.at + 2} y={height + 16}
 							>{month(one.m)}</text
-						>{/if}
+						>
+						{#if one.year}
+							<text
+								class={['tk', { end: one.end }]}
+								x={one.end ? width : one.at + 2}
+								y={height + 31}>{one.year}</text
+							>
+						{/if}
+					{/if}
 				{/each}
 				{#each river as one (one.event.id)}
 					<a
