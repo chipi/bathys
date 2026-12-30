@@ -28,6 +28,8 @@ export interface Figure {
 	group: string;
 	pose: 'sit' | 'stand' | 'swim';
 	suit: 'plain' | 'silver' | 'black';
+	// The red knitted cap, in the dry.
+	beanie?: boolean;
 	at: Point;
 	turn: number;
 }

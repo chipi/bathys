@@ -1,14 +1,14 @@
-// What makes a person of the village, for the still figures of the walk and the moving ones of a film alike:
-// the muted things of the time, on a plain figure without a face.
-export const SKIN = '#9a7862';
-export const HAIR = '#3b2f27';
-export const TRUNKS = '#2d3a52';
-export const SHIRTS = ['#6f7468', '#8a7c68', '#5d6a7a'];
+// The colours of the village's people: flat and clear.
+export const SKINS = ['#d8a988', '#c4906c', '#e2b797', '#b57f5c'];
+export const HAIRS = ['#2e221c', '#54392a', '#7c5a33', '#151313', '#8f8a84'];
+export const SHIRTS = ['#4f7a86', '#c9a45c', '#7d8a5a', '#b9674a', '#e2dccb'];
+// The knitted cap the team is known for.
+export const RED = '#c92a20';
 export const SUITS = {
 	// Indoors, as a warm and damp house is lived in.
-	plain: { body: '', legs: TRUNKS, limbs: SKIN },
+	plain: { body: '', legs: '#34456b', limbs: '' },
 	// The oceanauts' silver-grey suits, and the black of those who dive down from the ships
 	// (National Geographic); drawn dull.
-	silver: { body: '#878d91', legs: '#7a8084', limbs: '#878d91' },
-	black: { body: '#262d36', legs: '#20262e', limbs: '#262d36' }
+	silver: { body: '#a3abb0', legs: '#8f979c', limbs: '#a3abb0' },
+	black: { body: '#2c3541', legs: '#242c36', limbs: '#2c3541' }
 };

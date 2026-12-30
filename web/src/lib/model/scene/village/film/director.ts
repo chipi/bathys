@@ -4,7 +4,7 @@ import type * as THREE from 'three';
 import type { Point } from '#lib/model/types.ts';
 import type { FilmData, Prop, Sound } from '#lib/site/film.ts';
 import type { SiteData } from '#lib/site/types.ts';
-import { createFigure } from './figure.ts';
+import type { People } from '../people.ts';
 import {
 	createBeam,
 	createBloom,
@@ -36,6 +36,7 @@ export interface Stage {
 	target: THREE.Vector3;
 	built: THREE.Mesh[];
 	people: Map<string, THREE.Group>;
+	maker: People;
 	lamps: { light: THREE.PointLight; glow: THREE.Sprite }[];
 	water: { fog: THREE.FogExp2; time: { value: number } };
 	// What lives here and the standing bubbles, once they are built.
@@ -104,8 +105,12 @@ export function createDirector(
 		added.push(one);
 		return one;
 	};
-	const cast = film.things.map((thing) => {
-		const figure = createFigure(kit, thing, stage.wetten);
+	const cast = film.things.map((thing, i) => {
+		const figure = stage.maker.make(
+			{ suit: thing.suit, gear: thing.gear, beanie: thing.beanie, who: thing.who ?? i },
+			{ wetten: stage.wetten },
+			thing.torch
+		);
 		add(figure.group);
 		const beam = thing.torch ? createBeam(kit) : null;
 		if (beam) figure.hand.add(beam);
@@ -209,6 +214,8 @@ export function createDirector(
 			if (!shown) continue;
 			const state = stateAt(thing, t);
 			const wet = !inAir(air, mouthOf(state));
+			figure.group.position.set(...state.at);
+			figure.group.rotation.y = -state.heading;
 			figure.set(state, t, wet);
 			// In air a torch's beam does not show.
 			if (beam) beam.visible = wet;

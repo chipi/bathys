@@ -43,6 +43,9 @@ export interface Thing {
 	suit: 'plain' | 'silver' | 'black';
 	// Mask, air cylinders and fins.
 	gear?: boolean;
+	beanie?: boolean;
+	// Which of the family of figures, so that one person is the same in two things.
+	who?: number;
 	torch?: boolean;
 	bubbles?: boolean;
 	// When it is in the picture at all.

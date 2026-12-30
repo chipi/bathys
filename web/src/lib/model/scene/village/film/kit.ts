@@ -5,6 +5,7 @@ import type * as THREE from 'three';
 export type Kit = Pick<
 	typeof THREE,
 	| 'AdditiveBlending'
+	| 'BackSide'
 	| 'BoxGeometry'
 	| 'BufferAttribute'
 	| 'BufferGeometry'
@@ -16,6 +17,7 @@ export type Kit = Pick<
 	| 'Group'
 	| 'LatheGeometry'
 	| 'Mesh'
+	| 'MeshBasicMaterial'
 	| 'MeshStandardMaterial'
 	| 'PlaneGeometry'
 	| 'Points'

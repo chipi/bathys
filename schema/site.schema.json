@@ -275,6 +275,7 @@
           "pose": {
             "enum": ["sit", "stand", "swim"]
           },
+          "beanie": { "type": "boolean" },
           "suit": {
             "enum": ["plain", "silver", "black"]
           },
@@ -869,6 +870,13 @@
                 },
                 "gear": {
                   "type": "boolean"
+                },
+                "beanie": {
+                  "type": "boolean"
+                },
+                "who": {
+                  "type": "integer",
+                  "minimum": 0
                 },
                 "torch": {
                   "type": "boolean"

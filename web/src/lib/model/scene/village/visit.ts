@@ -10,7 +10,8 @@ import { createMaterials } from '../materials.ts';
 import { animals } from './fauna.ts';
 import type { Director, Stage } from './film/director.ts';
 import type { Kit } from './film/kit.ts';
-import { bubbles, figures } from './life.ts';
+import { bubbles } from './life.ts';
+import { createPeople } from './people.ts';
 import { corals, ground as groundOf, reefMesh, underwater } from './reef.ts';
 import { shapesOf } from './shapes.ts';
 import { createWater } from './water.ts';
@@ -93,6 +94,8 @@ const kit: Kit = {
 	PointLight: THREE.PointLight,
 	LatheGeometry: THREE.LatheGeometry,
 	Mesh: THREE.Mesh,
+	MeshBasicMaterial: THREE.MeshBasicMaterial,
+	BackSide: THREE.BackSide,
 	MeshStandardMaterial: THREE.MeshStandardMaterial,
 	PlaneGeometry: THREE.PlaneGeometry,
 	Points: THREE.Points,
@@ -312,7 +315,8 @@ export function createVisit(
 	const surface = groundOf(data.reef, small);
 	const bed = reefMesh(data.reef, data.lights, surface);
 	scene.add(bed);
-	const people = figures(data.figures, wetten);
+	const maker = createPeople(kit);
+	const people = maker.still(data.figures, { wetten });
 	for (const group of people.values()) scene.add(group);
 	// The saucer stands in the hangar's air; seen from the water, the water takes from it too.
 	const saucerWet = { value: 1 };
@@ -599,6 +603,7 @@ export function createVisit(
 					target: controls.target,
 					built,
 					people,
+					maker,
 					lamps: points.map((light, i) => ({ light, glow: glows[i] })),
 					water: { fog: water.fog, time: water.time },
 					animals: alive?.group,
