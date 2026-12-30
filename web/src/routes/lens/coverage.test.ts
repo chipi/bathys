@@ -19,7 +19,8 @@ vi.mock('$app/state', () => state);
 vi.mock('$app/navigation', () => ({
 	afterNavigate: () => {},
 	onNavigate: () => {},
-	goto: () => Promise.resolve()
+	goto: () => Promise.resolve(),
+	snapshot: () => {}
 }));
 
 type Node = AST.Fragment['nodes'][number] | AST.Fragment;
