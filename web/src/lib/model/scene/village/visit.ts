@@ -10,6 +10,7 @@ import { createMaterials } from '../materials.ts';
 import { finishesOf, piecesOf } from './built-from.ts';
 import { animals } from './fauna.ts';
 import type { Kit } from './film/kit.ts';
+import { KEY_KINDS, keyAnimals } from './key-animals.ts';
 import { bubbles } from './life.ts';
 import { createPeople } from './people.ts';
 import { corals, ground as groundOf, reefMesh, underwater } from './reef.ts';
@@ -169,6 +170,19 @@ function buildings(
 	});
 }
 
+// The house's model keeps a plain bird for its own page; in the village the one that lives takes its place.
+const perched = (building: SiteData['buildings'][number]) =>
+	building.data
+		? {
+				...building,
+				data: {
+					...building.data,
+					parts: building.data.parts.filter((one) => !PARROT.includes(one.id))
+				}
+			}
+		: building;
+const PARROT = ['parrot', 'parrot-tail'];
+
 export function createVisit(
 	container: HTMLElement,
 	data: SiteData,
@@ -249,7 +263,7 @@ export function createVisit(
 	} as unknown as SceneData);
 	const wetten = (material: THREE.MeshStandardMaterial) => underwater(material, data.lights);
 	const built = buildings(
-		[...sitePieces(data.parts), ...data.buildings.flatMap(piecesOf)],
+		[...sitePieces(data.parts), ...data.buildings.map(perched).flatMap(piecesOf)],
 		data.glow,
 		materials,
 		wetten,
@@ -285,6 +299,8 @@ export function createVisit(
 	}
 
 	let alive: ReturnType<typeof animals> | undefined;
+
+	let keyed: ReturnType<typeof keyAnimals> | null = null;
 	let air: ReturnType<typeof bubbles> | undefined;
 	let stop: SiteStop = data.stops[0];
 	let moving = !reducedMotion;
@@ -457,6 +473,7 @@ export function createVisit(
 		}
 		if (air) air.time.value = clock;
 		if (moving) alive?.move(clock);
+		keyed?.move(clock, camera.position);
 		if (craftMade) {
 			// It stands inside the hangar: from far off none of it is seen.
 			const away = camera.position.distanceTo(craftMade.group.position);
@@ -506,19 +523,29 @@ export function createVisit(
 	function populate() {
 		if (dead) return;
 		scene.add(corals(data.reef, data.lights, surface, small, bed.geometry));
-		alive = animals(data.life, small, surface, wetten, data.lights);
-		scene.add(alive.group);
+		const others = data.life.filter((one) => !KEY_KINDS.includes(one.kind));
+		alive = animals(others, small, surface, wetten, data.lights);
+		keyed = keyAnimals(data.life, { wetten, ground: surface });
+		scene.add(alive.group, keyed.group);
+		// The crowds take their levels of detail from where the eye now is.
+		keyed.move(clock, camera.position);
 		air = bubbles(data.bubbles);
 		scene.add(air.points);
-		// Every triangle of the scene, so that no view a reader turns to can pass the limit.
+		// Every triangle of the scene, so that no view a reader turns to can pass the limit. Of a thing
+		// kept at several levels of detail only one is ever drawn: the finest is counted.
 		let total = 0;
-		scene.traverse((o) => {
+		const tally = (o: THREE.Object3D) => {
 			const drawn = o as THREE.InstancedMesh;
+			if (drawn.isInstancedMesh && !drawn.visible) return;
 			const shape = drawn.isMesh ? drawn.geometry : null;
-			if (!shape) return;
-			const count = shape.index ? shape.index.count : shape.attributes.position.count;
-			total += (count / 3) * (drawn.isInstancedMesh ? drawn.count : 1);
-		});
+			if (shape) {
+				const count = shape.index ? shape.index.count : shape.attributes.position.count;
+				total += (count / 3) * (drawn.isInstancedMesh ? drawn.count : 1);
+			}
+			const levels = o as THREE.LOD;
+			for (const child of levels.isLOD ? [levels.levels[0].object] : o.children) tally(child);
+		};
+		tally(scene);
 		container.dataset.total = String(Math.round(total));
 		container.dataset.full = 'true';
 		invalidate();
