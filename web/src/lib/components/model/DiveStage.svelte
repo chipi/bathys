@@ -3,7 +3,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { player as playOf, type Player as Play } from '#lib/components/interactive/play.ts';
-	import { clockOf, metresOf, stopAt } from '#lib/components/interactive/section.ts';
+	import { clockOf, depthOf, stopAt } from '#lib/components/interactive/section.ts';
 	import type { Stop } from '#lib/components/interactive/types.ts';
 	import Player from '#lib/components/player/Player.svelte';
 	import Gauge from '#lib/components/model/Gauge.svelte';
@@ -27,6 +27,8 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			rest: number;
 			// The craft's side view, the gauge's marker.
 			craft: string | null;
+			// The scene's own day: depths exact, metres first and the feet in brackets.
+			own: boolean;
 		};
 	}
 
@@ -46,16 +48,23 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	const stop = $derived(dive.stops[at]);
 	const full = $derived(Math.max(...dive.timeline.map(([, feet]) => feet)));
 	const feet = $derived(feetAt(dive.timeline, minute));
+	// A day no source gives times shows no clock, and is stepped through, not played.
+	const timed = $derived(dive.stops[0].clock !== '');
 	const clock = $derived(
-		Math.abs(minute - stop.minute) < 0.5 ? stop.clock : clockOf(dive.start, minute)
+		!timed ? '' : Math.abs(minute - stop.minute) < 0.5 ? stop.clock : clockOf(dive.start, minute)
 	);
-	const metres = $derived(number.format(metresOf(feet)));
+	const depth = $derived(depthOf({ stops: dive.stops, exact: dive.own }, feet));
+	const metres = $derived(number.format(depth.metres));
 	const line = $derived(firstSentence(stop.text));
 	// Under the depth: feet, and at a stop the pressure the stop records. None is worked out here.
 	const under = $derived(
 		[
-			words.dive.feet(number.format(Math.round(feet / 100) * 100)),
-			...(Math.abs(minute - stop.minute) < 0.5 ? [words.dive.bar(number.format(stop.bar))] : [])
+			dive.own
+				? `(${words.dive.feet(number.format(depth.feet))})`
+				: words.dive.feet(number.format(depth.feet)),
+			...(Math.abs(minute - stop.minute) < 0.5 && stop.bar
+				? [words.dive.bar(number.format(stop.bar))]
+				: [])
 		].join(' · ')
 	);
 	let more = $state(false);
@@ -316,13 +325,15 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 				stops={minutes}
 				stopNames={dive.stops.map((one) => one.title)}
 				profile={dive.timeline}
-				{clock}
+				clock={clock || undefined}
 				title={stop.title}
-				playing={less ? null : playing}
+				playing={less || !timed ? null : playing}
 				live
 				names={{
 					time: day.time,
-					valueText: day.valueText(clock, words.dive.metres(metres), stop.title),
+					valueText: timed
+						? day.valueText(clock, words.dive.metres(metres), stop.title)
+						: `${words.dive.metres(metres)}, ${stop.title}`,
 					previous: day.previous,
 					next: day.next,
 					play: day.play,

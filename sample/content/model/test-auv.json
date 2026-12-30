@@ -1,0 +1,257 @@
+{
+	"id": "test-auv",
+	"name": "AUV Test Drifter",
+	"full_name": "The made-up AUV Test Drifter",
+	"configuration": "As made up",
+	"line": "A made-up model of one piece, on a day with no times.",
+	"still": "test-auv-model",
+	"sources": [
+		{
+			"id": "s1",
+			"short": "Sample report",
+			"label": "A made-up report on AUV Test Drifter. Nobody, 2001.",
+			"url": "https://example.org/auv-report",
+			"kind": "report",
+			"checked": "2026-01-02"
+		}
+	],
+	"disclosure": {
+		"note": "A made-up reconstruction of a machine that never existed.",
+		"about_title": "About this model",
+		"counts": "Of {modelled} modelled parts, {unknown} are not documented.",
+		"about": [
+			"Where a part is not documented, its made-up shape is invented."
+		]
+	},
+	"views": [
+		{
+			"id": "craft",
+			"title": "Meet AUV Test Drifter.",
+			"line": "Drag to turn it."
+		}
+	],
+	"colours": {},
+	"presets": [
+		{
+			"id": "threequarter",
+			"label": "Three-quarter",
+			"dir": [
+				0.7,
+				0.3,
+				0.65
+			]
+		}
+	],
+	"finishes": {
+		"bare-steel": {
+			"color": "#c4c1b8",
+			"roughness": 0.6,
+			"metalness": 0.2,
+			"chalk": 0.3,
+			"mottle": 0.2,
+			"streak": 0.2,
+			"rust": 0.2,
+			"chip": 0.2,
+			"under": "#6f231a",
+			"bump": 0.002,
+			"label": "Bare steel",
+			"evidence_words": "made up: invented values",
+			"physical": {}
+		}
+	},
+	"groups": [
+		{
+			"id": "test-auv",
+			"name": "AUV Test Drifter",
+			"parent": null
+		}
+	],
+	"parts": [
+		{
+			"id": "neck",
+			"finish": "bare-steel",
+			"name": "Body",
+			"system": "Body",
+			"parent": "test-auv",
+			"does": "A made-up line about what the neck to the cabin does.",
+			"does_basis": "reading",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "cylinder",
+			"params": {
+				"diameter": 2.2,
+				"length": 3.2
+			},
+			"position": [
+				0.4,
+				-0.1,
+				0
+			]
+		}
+	],
+	"principal": [
+		"neck"
+	],
+	"schema_version": 1,
+	"as_on": "2001-02-03",
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"frame": "x along the hull, stern to bow; y up; z to starboard",
+	"units": "m",
+	"floor_y": -1.7,
+	"contact_shadow": [
+		8,
+		5
+	],
+	"overall_box": {
+		"x": [
+			-2.6,
+			2.6
+		],
+		"y": [
+			-1.6,
+			1.8
+		],
+		"z": [
+			-1.1,
+			1.1
+		]
+	},
+	"scene": {
+		"stops": [
+			{
+				"id": "leave",
+				"title": "Under way",
+				"text": "The made-up hatch closes.",
+				"lamps": "off",
+				"feet": 0,
+				"citations": [
+					{
+						"key": "s1"
+					}
+				],
+				"quote": {
+					"text": "we began at 8:00 a.m.",
+					"by": "A made-up pilot, 1900",
+					"source": "s1"
+				}
+			},
+			{
+				"id": "dark",
+				"title": "Dark water",
+				"text": "The made-up water is dark here.",
+				"lamps": "blink",
+				"feet": 9800,
+				"citations": [
+					{
+						"key": "s1"
+					}
+				],
+				"quote": {
+					"text": "the made-up water was dark at 9,800 feet",
+					"by": "A made-up pilot, 1900",
+					"source": "s1"
+				}
+			},
+			{
+				"id": "lamps",
+				"title": "The lamps tried",
+				"text": "A made-up test of the lamps.",
+				"lamps": "blink",
+				"feet": 19000,
+				"citations": [
+					{
+						"key": "s1"
+					}
+				]
+			},
+			{
+				"id": "floor",
+				"title": "The floor",
+				"text": "They settle on the made-up floor.",
+				"lamps": "on",
+				"feet": 29528,
+				"citations": [
+					{
+						"key": "s1"
+					}
+				],
+				"quote": {
+					"text": "we settled on the made-up floor",
+					"by": "A made-up pilot, 1900",
+					"source": "s1"
+				}
+			}
+		],
+		"reviewed": {
+			"on": "2026-01-02",
+			"file": "test-review.md"
+		},
+		"still": "test-auv-dive",
+		"missions": [],
+		"note": "A made-up day that no source gives times to.",
+		"water": [
+			[
+				0,
+				"#2f80ad",
+				1
+			],
+			[
+				1000,
+				"#08203a",
+				0.1
+			],
+			[
+				2000,
+				"#02070f",
+				0
+			]
+		],
+		"floor": {
+			"colour": "#d8d3c0",
+			"y": -2
+		},
+		"silt": {
+			"centre": [
+				0,
+				-2,
+				0
+			],
+			"spread": [
+				6,
+				3,
+				4
+			],
+			"count": 120,
+			"colour": "#cfc9b4"
+		},
+		"snow": [
+			30,
+			18,
+			30
+		],
+		"view": {
+			"dir": [
+				0.62,
+				0.14,
+				1
+			],
+			"include": [
+				1,
+				-2.3,
+				0
+			]
+		}
+	}
+}

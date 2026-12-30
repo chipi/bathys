@@ -2,6 +2,7 @@
 	"id": "test-auv",
 	"name": "AUV Test Drifter",
 	"kind": "auv",
+	"model": "test-auv",
 	"curio": "A made-up curiosity about AUV Test Drifter.",
 	"lede": "A made-up autonomous vehicle that has never been to sea.",
 	"facts": [

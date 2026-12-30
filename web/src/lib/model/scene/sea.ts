@@ -10,11 +10,14 @@ export interface Lamp {
 	direction: THREE.Vector3;
 	intensity: number;
 	cone: [number, number];
+	// Where its glass is seen: one place, or each brick of a bank.
+	glass: THREE.Vector3[];
 }
 
 const vector = (p: Point | number[]) => new THREE.Vector3(p[0], p[1], p[2]);
 
-/** The lamps a craft carries: at the end of each lamp part, facing as the part says. */
+/** The lamps a craft carries: one for each lamp part, facing as the part says. A part that stands in
+ * many places, as a tall bank of lamps does, throws one light from their middle. */
 export function lampsOf(data: SceneData): Lamp[] {
 	return data.parts.flatMap((part) => {
 		if (!part.lamp || !part.position) return [];
@@ -22,12 +25,19 @@ export function lampsOf(data: SceneData): Lamp[] {
 			.normalize()
 			.multiplyScalar(part.lamp.facing);
 		const places = part.at?.length ? part.at : [part.position];
-		return places.map((at) => ({
-			position: vector(at).addScaledVector(axis, (part.params?.length ?? 0) / 2),
-			direction: part.lamp!.direction ? vector(part.lamp!.direction).normalize() : axis.clone(),
-			intensity: part.lamp!.intensity ?? 60,
-			cone: part.lamp!.cone ?? [5, 0.36]
-		}));
+		const glass = places.map((at) =>
+			vector(at).addScaledVector(axis, (part.params?.length ?? 0) / 2)
+		);
+		const middle = glass.reduce((sum, at) => sum.add(at), new THREE.Vector3());
+		return [
+			{
+				position: middle.divideScalar(glass.length),
+				direction: part.lamp!.direction ? vector(part.lamp!.direction).normalize() : axis.clone(),
+				intensity: part.lamp!.intensity ?? 60,
+				cone: part.lamp!.cone ?? [5, 0.36],
+				glass
+			}
+		];
 	});
 }
 
@@ -328,18 +338,22 @@ export function createSea(data: SceneData, world: ShippedScene, small: boolean) 
 		const cone = beam(lamp.cone, depth);
 		cone.position.copy(lamp.position);
 		cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), lamp.direction);
-		const glow = new THREE.Sprite(
-			new THREE.SpriteMaterial({
-				map: texture,
-				blending: THREE.AdditiveBlending,
-				depthWrite: false,
-				transparent: true
-			})
-		);
-		glow.position.copy(lamp.position).addScaledVector(lamp.direction, 0.12);
-		glow.scale.setScalar(0.9);
-		group.add(light, light.target, spill, cone, glow);
-		return { light, spill, cone, glow, power: light.intensity };
+		const glows = lamp.glass.map((at) => {
+			const glow = new THREE.Sprite(
+				new THREE.SpriteMaterial({
+					map: texture,
+					blending: THREE.AdditiveBlending,
+					depthWrite: false,
+					transparent: true
+				})
+			);
+			glow.position.copy(at).addScaledVector(lamp.direction, 0.12);
+			// The glasses of a bank stand close: each glows less, or they run into one white patch.
+			glow.scale.setScalar(lamp.glass.length > 4 ? 0.36 : 0.9);
+			return glow;
+		});
+		group.add(light, light.target, spill, cone, ...glows);
+		return { light, spill, cone, glows, power: light.intensity };
 	});
 
 	return {
@@ -382,10 +396,11 @@ export function createSea(data: SceneData, world: ShippedScene, small: boolean) 
 			cloud.visible = grown > 0.01 && height < 60;
 			(flakes.material as THREE.ShaderMaterial).uniforms.day.value = day;
 			beams.lampsOn.value = lit ? 1 : 0;
-			for (const { light, spill, cone, glow, power } of lights) {
+			for (const { light, spill, cone, glows, power } of lights) {
 				light.intensity = lit ? power : 0;
 				spill.intensity = lit ? 2.4 : 0;
-				cone.visible = glow.visible = lit;
+				cone.visible = lit;
+				for (const glow of glows) glow.visible = lit;
 				(cone.material as THREE.ShaderMaterial).uniforms.floorY.value = floorY;
 			}
 		},

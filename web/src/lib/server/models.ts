@@ -1,5 +1,5 @@
 // The craft models of the content, and what their pages, panel tabs and data files take from them.
-import type { SectionView } from '#lib/components/interactive/types.ts';
+import { ownDay, type Day } from '#lib/model/day.ts';
 import { figureView } from './interactive';
 import {
 	modelAddress,
@@ -228,7 +228,7 @@ export function sceneData(model: ModelFile): SceneData {
 	const scene =
 		model.scene &&
 		(Object.fromEntries(
-			Object.entries(model.scene).filter(([key]) => key !== 'reviewed')
+			Object.entries(model.scene).filter(([key]) => key !== 'reviewed' && key !== 'stops')
 		) as SceneData['scene']);
 	const finishes = Object.fromEntries(
 		Object.entries(model.finishes).map(([name, finish]) => {
@@ -262,11 +262,24 @@ export function sceneData(model: ModelFile): SceneData {
 	};
 }
 
-/** The models whose water is described and whose figure of the dive has a page. */
-export function divingModels(): { model: ModelFile; dive: SectionView }[] {
+export type DiveDay = Day & { craft: { src: string | null }; own: boolean };
+
+// The scene's own stops, or those of the figure it names; beside the depth, the craft as drawn.
+function dayOf(model: ModelFile): DiveDay | undefined {
+	const { stops, figure } = model.scene!;
+	if (stops) {
+		const drawn = model.side ? stillOf(model, model.side) : undefined;
+		return { ...ownDay(stops, model.sources), craft: { src: drawn?.src ?? null }, own: true };
+	}
+	const section = figureView(figure!)?.section;
+	return section && { ...section, own: false };
+}
+
+/** The models whose water is described and whose day can be told. */
+export function divingModels(): { model: ModelFile; dive: DiveDay }[] {
 	return publishedModels().flatMap((model) => {
 		const shown = model.scene && (!release || model.scene.reviewed);
-		const dive = shown && figureView(model.scene!.figure)?.section;
+		const dive = shown ? dayOf(model) : undefined;
 		return dive ? [{ model, dive }] : [];
 	});
 }

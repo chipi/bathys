@@ -142,9 +142,11 @@ describe('the dive page', () => {
 
 	it('tells the whole day in words without a script: every stop, its text and its quotation', async () => {
 		for (const model of diving) {
-			const figure = JSON.parse(
-				readFileSync(join(SAMPLE, 'interactive', `${model.scene!.figure}.json`), 'utf8')
-			);
+			const figure = model.scene!.stops
+				? { stops: model.scene!.stops }
+				: JSON.parse(
+						readFileSync(join(SAMPLE, 'interactive', `${model.scene!.figure}.json`), 'utf8')
+					);
 			const html = render(Dive, { props: { data: await page(model.id) } as never }).body;
 
 			expect(html).toContain('data-state="still"');

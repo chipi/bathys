@@ -47,6 +47,22 @@ export function metresOf(feet: number): number {
 	return Math.round(metres / step) * step;
 }
 
+// The depth a gauge shows, both units from one figure. A day of a scene's own keeps a stop's own
+// number whole, so that the gauge and the stop's words say the same.
+export function depthOf(
+	day: { stops: { feet?: number; workedDepth: boolean }[]; exact?: boolean },
+	feet: number
+): { metres: number; feet: number } {
+	const own =
+		day.exact &&
+		day.stops.some(
+			(stop) => !stop.workedDepth && stop.feet !== undefined && Math.abs(stop.feet - feet) < 0.5
+		);
+	return own
+		? { metres: Math.round(feet * FOOT), feet: Math.round(feet) }
+		: { metres: metresOf(feet), feet: Math.round(feet / 100) * 100 };
+}
+
 /** The last stop at or before a minute. */
 export function stopAt(minutes: number[], minute: number): number {
 	let found = 0;
