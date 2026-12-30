@@ -40,9 +40,18 @@ export function createGround(bottom: Bottom, order: Placed[]) {
 	});
 	const knoll = (e: number, n: number) =>
 		knolls.reduce(
-			(most, [a, b]) => Math.max(most, 1 - step(0.12, 0.55, Math.hypot(e - a, n - b))),
+			(most, [a, b]) => Math.max(most, 1 - step(0.2, 0.9, Math.hypot(e - a, n - b))),
 			0
 		);
+	// Rounded pillows of lava on each, some on one another.
+	const pillows = knolls.flatMap(([a, b], k) =>
+		Array.from({ length: 6 }, (_, i) => {
+			const turn = i * 2.4 + k;
+			const out = i ? 0.16 + noise(k, i, 3.5) * 0.3 : 0;
+			const r = i ? 0.14 + noise(k, i, 8.5) * 0.2 : 0.42;
+			return { e: a + Math.cos(turn) * out, n: b + Math.sin(turn) * out, r, high: r * 0.55 };
+		})
+	);
 
 	// Metres from a craft's middle, counting her length as half again her width.
 	const fromCraft = ({ at, ahead }: (typeof pads)[number], e: number, n: number) => {
@@ -51,7 +60,7 @@ export function createGround(bottom: Bottom, order: Placed[]) {
 	};
 
 	function open(e: number, n: number) {
-		let y = knoll(e, n) * (0.16 + 0.12 * noise(e * 5, 0.5, n * 5));
+		let y = 0;
 		for (const { at, radius, height } of rises) {
 			const d = Math.hypot(e - at[0], n - at[1]) / radius;
 			if (d < 1) y += height * (1 - d * d) ** 2;
@@ -84,6 +93,18 @@ export function createGround(bottom: Bottom, order: Placed[]) {
 		if (!weight) return free;
 		const flat = sum / weight + (noise(e * 2.2, 5.9, n * 2.2) - 0.5) * 0.04;
 		return free + (flat - free) * most;
+	}
+
+	/** The floor with the pillows that lie on it. */
+	function surface(e: number, n: number) {
+		const floor = height(e, n);
+		let top = floor;
+		for (const pillow of pillows) {
+			const q = Math.hypot(e - pillow.e, n - pillow.n) / pillow.r;
+			if (q >= 1) continue;
+			top = Math.max(top, height(pillow.e, pillow.n) - 0.03 + pillow.high * Math.sqrt(1 - q * q));
+		}
+		return top;
 	}
 
 	const chimneys: Chimney[] = bottom.chimneys.map((one, index) => ({
@@ -125,7 +146,7 @@ export function createGround(bottom: Bottom, order: Placed[]) {
 		};
 	}
 
-	return { height, chimneys, bottom, block, knolls, knoll };
+	return { height, surface, chimneys, bottom, block, knolls, knoll, pillows };
 }
 
 export const CELL = 0.8;
@@ -159,20 +180,17 @@ export function wallOf(chimney: Chimney, h: number, angle: number, broken: boole
 	// The dome at the top; a broken one ends square.
 	const dome = Math.max(0, (u - 0.72) / 0.28);
 	r *= Math.sqrt(Math.max(0.02, 1 - dome * dome));
-	// Ledges one over another, ribs down the sides and knobs, as beehive chimneys grow.
-	const shelves = h * 3.6 + noise(x * 1.1 + seed, h * 0.7, z * 1.1) * 3;
-	const f = shelves - Math.floor(shelves);
-	// Swelling to an edge, and drawn in again under it.
-	const ledge = (f < 0.8 ? (f / 0.8) ** 3 : 1 - step(0.8, 1, f)) - 0.25;
-	const around = Math.atan2(z, x);
-	const rib = 1 - Math.abs(noise(around * radius * 5 + seed, h * 1.6, seed) - 0.5) * 2;
+	// Beehives: rounded layers one over another, soft ribs and knobs.
+	const shelves = h * 3.1 + noise(x * 2.1 + seed, h * 0.9, z * 2.1) * 4.5;
+	const layer = Math.sin(Math.PI * (shelves - Math.floor(shelves))) ** 0.6 - 0.65;
+	// Strong here and lost there, so that no ring runs all the way round.
+	const clear = step(0.25, 0.75, noise(x * 1.6 + seed + 5, h * 1.8, z * 1.6));
 	r *=
 		1 +
-		0.34 * (noise(x * 1.9 + seed, h * 2.4, z * 1.9) - 0.5) +
-		0.2 * (noise(x * 5 + seed, h * 6, z * 5) - 0.5) +
-		0.11 * (noise(x * 11 + seed, h * 13, z * 11) - 0.5) +
-		0.13 * ledge +
-		0.08 * (rib ** 3 - 0.3);
+		0.42 * (noise(x * 1.9 + seed, h * 2.4, z * 1.9) - 0.5) +
+		0.24 * (noise(x * 4.5 + seed, h * 3, z * 4.5) - 0.5) +
+		0.07 * (noise(x * 11 + seed, h * 13, z * 11) - 0.5) +
+		0.19 * layer * clear;
 	// The foot spreads into its own rubble.
 	r *= 1 + 0.5 * (1 - step(0, 0.7, h));
 	return Math.max(0.03, r);
@@ -187,14 +205,26 @@ export function onWall(
 	lift = 0
 ): { at: [number, number, number]; normal: [number, number, number] } {
 	const r = wallOf(chimney, h, angle, broken);
-	const d = 0.04;
-	const dr =
-		(wallOf(chimney, h + d, angle, broken) - wallOf(chimney, h - d, angle, broken)) / (2 * d);
-	const slope = Math.max(-3, Math.min(3, Number.isFinite(dr) ? dr : 0));
-	const length = Math.hypot(1, slope);
+	// The way out from the wall's own slope, up it and round it.
+	const d = 0.025;
+	const turn = d / Math.max(0.1, r);
+	const up = Math.min(topOf(chimney, broken), h + d);
+	const down = Math.max(0, h - d);
+	const dh =
+		(wallOf(chimney, up, angle, broken) - wallOf(chimney, down, angle, broken)) / (up - down || d);
+	const da =
+		(wallOf(chimney, h, angle + turn, broken) - wallOf(chimney, h, angle - turn, broken)) /
+		(2 * turn);
+	const slope = Math.max(-3, Math.min(3, Number.isFinite(dh) ? dh : 0));
+	const side = Math.max(-2, Math.min(2, da / Math.max(0.1, r)));
+	const length = Math.hypot(1, slope, side);
 	const cos = Math.cos(angle);
 	const sin = Math.sin(angle);
-	const normal: [number, number, number] = [cos / length, -slope / length, sin / length];
+	const normal: [number, number, number] = [
+		(cos + sin * side) / length,
+		-slope / length,
+		(sin - cos * side) / length
+	];
 	return {
 		at: [
 			chimney.at[0] + cos * r + normal[0] * lift,
@@ -207,7 +237,7 @@ export function onWall(
 
 /** How deep a point of the site lies in floor or chimney, in metres; 0 in the water. */
 export function depthInRock(ground: Ground, x: number, y: number, z: number, broken: boolean) {
-	let deep = Math.max(0, ground.height(x, -z) - y);
+	let deep = Math.max(0, ground.surface(x, -z) - y);
 	const i = Math.floor(x / CELL);
 	const j = Math.floor(-z / CELL);
 	for (let di = -2; di <= 2; di++) {

@@ -54,13 +54,11 @@ export function createLight(lamps: Lamp[]) {
     }`;
 	const uniforms = () => ({ ...shared });
 
-	/** The stuff of everything solid down here: its own colour, under that light. */
-	function surface(kind: 'plain' | 'grained' | 'broken' = 'plain') {
-		const defines: Record<string, string> = {};
-		if (kind !== 'plain') defines.ROUGH = '';
-		if (kind === 'broken') defines.BROKEN = '';
+	/** The stuff of everything solid down here: its own colour, under that light. Each material has its
+	 * own relief, finer than its mesh, and no pattern laid over it. */
+	function surface(kind: 'plain' | 'rock' | 'mud' | 'bone' = 'plain') {
 		return new THREE.ShaderMaterial({
-			defines,
+			defines: kind === 'plain' ? {} : { RELIEF: '', [kind.toUpperCase()]: '' },
 			uniforms: uniforms(),
 			vertexShader: `attribute vec3 tint; varying vec3 vP, vN, vC;
         void main() {
@@ -84,30 +82,32 @@ export function createLight(lamps: Lamp[]) {
           vec4 g = fract(sin(vec4(a, a + 1.0, a + 57.0, a + 58.0) + 113.0) * 43758.5453);
           return mix(mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y), mix(mix(g.x, g.y, f.x), mix(g.z, g.w, f.x), f.y), f.z);
         }
+        #ifdef RELIEF
+        // The height of the surface's own unevenness at a point, in metres.
+        float relief(vec3 p) {
+          #ifdef ROCK
+          // Ribs that run down the sulphide, and small knobs.
+          return grain(p * vec3(15.0, 3.0, 15.0)) * 0.022 + grain(p * 27.0) * 0.008;
+          #endif
+          #ifdef MUD
+          // Fine settled mud: low swellings, and here and there a burrow.
+          return grain(p * 5.0) * 0.012 - smoothstep(0.9, 0.96, grain(p * 11.0)) * 0.014;
+          #endif
+          #ifdef BONE
+          return grain(p * 30.0) * 0.004;
+          #endif
+          return 0.0;
+        }
+        #endif
         void main() {
           vec3 n = normalize(vN) * (gl_FrontFacing ? 1.0 : -1.0);
           vec3 colour = vC;
-          #ifdef ROUGH
-          // A wall breaks in edges: each facet by itself. Mud, bone and wood keep their curves.
-          #ifdef BROKEN
-          n = normalize(cross(dFdx(vP), dFdy(vP)));
-          float strength = 1.0;
-          #else
-          float strength = 0.45;
-          #endif
-          float near = 1.0 - smoothstep(4.0, 10.0, distance(cameraPosition, vP));
-          vec3 q = vP * 24.0;
-          float here = grain(q);
-          vec3 slope = vec3(grain(q + vec3(0.35, 0.0, 0.0)), grain(q + vec3(0.0, 0.35, 0.0)), grain(q + vec3(0.0, 0.0, 0.35))) - here;
-          n = normalize(n - (slope - n * dot(slope, n)) * 3.2 * near * strength);
-          // Pores, and pale edges of crust.
-          float pore = smoothstep(0.7, 0.8, grain(vP * 38.0)) * near;
-          float crust = smoothstep(0.72, 0.84, grain(vP * 17.0 + 31.0));
-          #ifdef BROKEN
-          colour *= (1.0 + 0.45 * (grain(vP * 8.0) - 0.5)) * (1.0 - 0.65 * pore) * (1.0 + 0.6 * crust);
-          #else
-          colour *= 1.0 + 0.16 * (grain(vP * 8.0) - 0.5) - 0.12 * pore;
-          #endif
+          #ifdef RELIEF
+          float near = 1.0 - smoothstep(4.0, 11.0, distance(cameraPosition, vP));
+          float here = relief(vP);
+          vec3 slope = vec3(relief(vP + vec3(0.012, 0.0, 0.0)), relief(vP + vec3(0.0, 0.012, 0.0)), relief(vP + vec3(0.0, 0.0, 0.012))) - here;
+          slope /= 0.012;
+          n = normalize(n - (slope - n * dot(slope, n)) * near);
           #endif
           gl_FragColor = vec4(colour * lit(vP, n), 1.0);
           #include <tonemapping_fragment>

@@ -64,10 +64,10 @@ function chimneyMesh(chimney: Chimney, broken: boolean, fine: boolean) {
 	const tint: number[] = [];
 	const index: number[] = [];
 	const colour = new THREE.Color();
-	const black = new THREE.Color('#1c1a17');
-	const rust = new THREE.Color('#70442a');
-	const ochre = new THREE.Color('#87693a');
-	const mat = new THREE.Color('#aaa592');
+	const black = new THREE.Color('#221f1b');
+	const rust = new THREE.Color('#8a4a24');
+	const ochre = new THREE.Color('#85693c');
+	const mat = new THREE.Color('#a8a391');
 	for (let j = 0; j <= rows; j++) {
 		const h = (j / rows) * top;
 		for (let i = 0; i <= sides; i++) {
@@ -75,19 +75,21 @@ function chimneyMesh(chimney: Chimney, broken: boolean, fine: boolean) {
 			const { at } = onWall(chimney, h, angle, broken);
 			position.push(...at);
 			const [x, y, z] = at;
-			colour.set('#48413a');
-			colour.lerp(black, step(0.42, 0.66, noise(x * 2.6, y * 3.1, z * 2.6)));
-			// Rust runs down the sides; yellow grows near the top; bacteria low, by the warm cracks.
-			colour.lerp(rust, step(0.6, 0.76, noise(x * 4.5 + 9, y * 0.8, z * 4.5)) * 0.8);
+			colour.set('#474038').lerp(black, step(0.25, 0.8, noise(x * 1.3, y * 1.1, z * 1.3)) * 0.8);
+			// Rust runs down from where the warm water has come out.
+			colour.lerp(
+				rust,
+				step(0.45, 0.72, noise(x * 7 + 9, y * 0.7, z * 7)) *
+					step(0.3, 0.65, noise(x * 1.1, y * 1.4, z * 1.1 + 4))
+			);
 			colour.lerp(
 				ochre,
-				step(0.7, 0.82, noise(x * 3.3, y * 4 + 5, z * 3.3)) * step(0.4, 0.9, h / top) * 0.7
+				step(0.55, 0.9, noise(x * 1.7, y * 1.9 + 5, z * 1.7)) * step(0.55, 0.95, h / top) * 0.6
 			);
 			colour.lerp(
 				mat,
-				step(0.68, 0.76, noise(x * 9 + 3, y * 2.5, z * 9)) * (1 - step(0.7, 1.9, h)) * 0.6
+				step(0.66, 0.84, noise(x * 4 + 3, y * 2.5, z * 4)) * (1 - step(0.7, 1.9, h)) * 0.5
 			);
-			colour.multiplyScalar(0.75 + 0.5 * noise(x * 9, y * 9, z * 9));
 			tint.push(colour.r, colour.g, colour.b);
 			if (i < sides && j < rows) {
 				const a = j * (sides + 1) + i;
@@ -108,6 +110,17 @@ function chimneyMesh(chimney: Chimney, broken: boolean, fine: boolean) {
 	geometry.setAttribute('tint', new THREE.Float32BufferAttribute(tint, 3));
 	geometry.setIndex(index);
 	geometry.computeVertexNormals();
+	// Fine sediment lies on what faces up; what faces down stays in shade.
+	const normal = geometry.attributes.normal;
+	const paint = geometry.attributes.tint;
+	const dust = new THREE.Color('#6b6458');
+	for (let i = 0; i < normal.count; i++) {
+		const up = normal.getY(i);
+		colour.setRGB(paint.getX(i), paint.getY(i), paint.getZ(i));
+		if (up > 0.15) colour.lerp(dust, step(0.15, 0.7, up) * 0.75);
+		else colour.multiplyScalar(1 - step(0.05, 0.6, -up) * 0.6);
+		paint.setXYZ(i, colour.r, colour.g, colour.b);
+	}
 	return geometry;
 }
 
@@ -189,8 +202,9 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 	const ground = createGround(bottom, stops);
 	const light = createLight(lamps);
 	const surface = light.surface();
-	const rock = light.surface('broken');
-	const soft = light.surface('grained');
+	const rock = light.surface('rock');
+	const mud = light.surface('mud');
+	const boned = light.surface('bone');
 	const group = new THREE.Group();
 	const site = new THREE.Group();
 	const craft = new THREE.Group();
@@ -211,7 +225,7 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		new THREE.BufferAttribute(new Float32Array(floor.attributes.position.count * 3), 3)
 	);
 	const flat = floor.attributes.position.array.slice();
-	const floorMesh = new THREE.Mesh(floor, soft);
+	const floorMesh = new THREE.Mesh(floor, mud);
 	floorMesh.frustumCulled = false;
 	const stone = shapes.stone();
 	const blocks = new THREE.InstancedMesh(stone, rock, 2400);
@@ -278,6 +292,19 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		blocks.instanceMatrix.needsUpdate = true;
 	}
 
+	const pillowShape = shapes.pillow();
+	const pillows = new THREE.InstancedMesh(pillowShape, rock, ground.pillows.length);
+	ground.pillows.forEach(({ e, n, r, high }, i) => {
+		matrix.compose(
+			new THREE.Vector3(e, ground.height(e, n) - 0.03, -n),
+			spin.identity(),
+			new THREE.Vector3(r, high, r)
+		);
+		pillows.setMatrixAt(i, matrix);
+	});
+	pillows.frustumCulled = false;
+	site.add(pillows);
+
 	// --- the chimneys, whole and broken ---------------------------------------------------------------
 	const whole = new THREE.Mesh(
 		mergeGeometries(ground.chimneys.map((c) => chimneyMesh(c, false, c.index === 0 || c.breaks))),
@@ -322,11 +349,10 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 	const things = bottom.things.map((thing) => {
 		const [e, n] = thing.at;
 		const holder = new THREE.Group();
-		const rough = thing.kind === 'wood' || thing.kind === 'bone';
-		const mesh = new THREE.Mesh(made[thing.kind](), rough ? soft : surface);
+		const mesh = new THREE.Mesh(made[thing.kind](), thing.kind === 'bone' ? boned : surface);
 		holder.add(mesh);
 		holder.rotation.y = THREE.MathUtils.degToRad(-thing.turn);
-		holder.position.set(e, ground.height(e, n) - (thing.kind === 'wood' ? 0.035 : 0), -n);
+		holder.position.set(e, ground.surface(e, n) - (thing.kind === 'wood' ? 0.035 : 0), -n);
 		if (thing.kind === 'wood' || thing.kind === 'bone') {
 			// The shade under it, where the lamps' light does not get in.
 			const shade = new THREE.Mesh(
@@ -429,7 +455,6 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		side.crossVectors(forward, out).normalize();
 		forward.crossVectors(out, side);
 		basis.makeBasis(forward, out, side);
-		if (kind === 'near') basis.multiply(matrix.makeRotationZ(-0.34));
 		if (kind === 'anemone')
 			basis.multiply(matrix.makeRotationX(Math.sin(time * 0.6 + animal.seed * 20) * 0.08));
 	}
@@ -568,7 +593,7 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 			end
 		);
 		const way = curve.getTangentAt(1);
-		const nozzle = new THREE.CylinderGeometry(0.06, 0.03, 0.18, 10, 1, true);
+		const nozzle = new THREE.CylinderGeometry(0.035, 0.022, 0.12, 10, 1, true);
 		nozzle.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, way.clone().negate()));
 		nozzle.translate(end.x, end.y, end.z);
 		tool.geometry.dispose();
@@ -761,6 +786,7 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 				});
 			}
 			stone.dispose();
+			pillowShape.dispose();
 			halo.dispose();
 		}
 	};

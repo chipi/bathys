@@ -1,7 +1,7 @@
 // The animals and the things on the floor, as plain shapes in metres with their own colours. No
 // lettering but the marker's number, and nothing taken from a picture.
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { noise, seeded } from './noise.ts';
 
 type V = [number, number, number];
@@ -96,7 +96,7 @@ export function shrimp() {
 				faces(
 					[
 						[x + 0.0015, -0.001, 0.0035 * side],
-						[x + 0.004, -0.011, 0.01 * side],
+						[x + 0.004, -0.0065, 0.01 * side],
 						[x - 0.0015, -0.001, 0.0035 * side]
 					],
 					'#8f8172'
@@ -270,18 +270,27 @@ export function rattail() {
 	]);
 }
 
-/** A fallen block: a rough stone, one unit across in each half. */
-export function stone() {
-	const geometry = new THREE.IcosahedronGeometry(1, 0);
+// A ball whose faces share their corners, pushed out of round: it takes the light softly.
+function lumpy(detail: number, rough: number, colour: string) {
+	const ball = new THREE.IcosahedronGeometry(1, detail);
+	ball.deleteAttribute('normal');
+	ball.deleteAttribute('uv');
+	const geometry = mergeVertices(ball);
 	const p = geometry.attributes.position;
 	for (let i = 0; i < p.count; i++) {
 		const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
-		const k = 0.7 + noise(x * 2.3, y * 2.3, z * 2.3) * 0.6;
+		const k = 1 - rough / 2 + noise(x * 2.3, y * 2.3, z * 2.3) * rough;
 		p.setXYZ(i, x * k, y * k, z * k);
 	}
 	geometry.computeVertexNormals();
-	return tinted(geometry, '#3a332b');
+	return tinted(geometry, colour);
 }
+
+/** A fallen block, one unit across in each half. */
+export const stone = () => lumpy(1, 0.7, '#3a332b');
+
+/** A pillow of lava, one unit in radius and height before it is scaled. */
+export const pillow = () => lumpy(2, 0.14, '#2a2622');
 
 /** The rusted colonisation experiment: a small round cage, its rods and rings. */
 export function experiment() {
@@ -309,59 +318,67 @@ export function experiment() {
 	return merged(list);
 }
 
-// Roughens a shape and dirties it: every point pushed a little, its colour mottled.
-function weathered(geometry: THREE.BufferGeometry, colour: string, dirt: string, rough: number) {
+// A shape whose colour and surface vary a little from point to point; `paint` says how much lighter or
+// darker each point is.
+function worked(
+	geometry: THREE.BufferGeometry,
+	colour: string,
+	rough: number,
+	paint: (x: number, y: number, z: number) => number
+) {
 	const out = tinted(geometry, colour);
 	const p = out.attributes.position;
 	const c = out.attributes.tint;
-	const base = new THREE.Color(colour);
-	const soil = new THREE.Color(dirt);
-	const mixed = new THREE.Color();
 	for (let i = 0; i < p.count; i++) {
 		const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
-		const k = (noise(x * 37, y * 37, z * 37) - 0.5) * rough;
+		const k = (noise(x * 23, y * 23, z * 23) - 0.5) * rough;
 		p.setXYZ(i, x + k, y + k * 0.7, z - k);
-		mixed
-			.copy(base)
-			.lerp(soil, Math.min(1, Math.max(0, (noise(x * 21, y * 21, z * 21) - 0.42) * 4)));
-		c.setXYZ(i, mixed.r, mixed.g, mixed.b);
+		const shade = paint(x, y, z);
+		c.setXYZ(i, c.getX(i) * shade, c.getY(i) * shade, c.getZ(i) * shade);
 	}
-	out.computeVertexNormals();
 	return out;
 }
 
-/** Whale vertebrae, hardly eaten: broad, slightly dished bodies with short broken processes, grey and
- * dirty, half sunk. */
+/** Whale vertebrae, hardly eaten: broad, slightly dished bodies with short broken processes, pale, the
+ * spongy bone showing only on their ends, half sunk. */
 export function bone() {
 	const random = seeded(71);
 	const list: THREE.BufferGeometry[] = [];
+	// One end from the middle out to its rim, finely stepped so that its pits show.
+	const face: [number, number][] = Array.from({ length: 11 }, (_, i) => [
+		0.001 + i * 0.012,
+		0.045 + Math.max(0, i - 4) ** 2 * 0.0006
+	]);
+	face.push([0.15, 0.078], [0.17, 0.068]);
 	const profile = [
-		[0, -0.045],
-		[0.09, -0.052],
-		[0.15, -0.075],
-		[0.172, -0.06],
-		[0.15, -0.02],
-		[0.148, 0.02],
-		[0.172, 0.06],
-		[0.15, 0.075],
-		[0.09, 0.052],
-		[0, 0.045]
+		...face.map(([r, y]) => [r, -y]),
+		[0.155, -0.045],
+		[0.145, 0],
+		[0.155, 0.045],
+		...[...face].reverse()
 	].map(([r, y]) => new THREE.Vector2(r, y));
 	for (let k = 0; k < 3; k++) {
 		const turn = (random() - 0.5) * 0.7;
-		const lean = (random() - 0.5) * 0.45;
-		// The first lies on its face, the others lean against the mud.
-		const body = new THREE.LatheGeometry(profile, 26).rotateZ((k ? Math.PI / 2 : 0.25) + lean);
-		const parts = [weathered(body, '#8a836f', '#423c30', 0.016)];
+		const lean = (random() - 0.5) * 0.4;
+		const lathe = new THREE.LatheGeometry(profile, 56);
+		// Pitted within the rim of each end, smooth elsewhere.
+		const body = worked(lathe, '#877d66', 0.003, (x, y, z) =>
+			Math.hypot(x, z) < 0.135 && noise(x * 75, y * 75, z * 75) > 0.55
+				? 0.55
+				: 0.95 + 0.1 * noise(x * 9, y * 9, z * 9)
+		);
+		body.rotateZ((k ? Math.PI / 2 : 0.3) + lean);
+		const parts = [body];
 		// Broken off short and ragged.
 		for (const [dy, dz, long] of [
 			[0.17, 0, 0.14],
-			[0.03, 0.2, 0.13],
-			[0.02, -0.2, 0.08]
+			[0.03, 0.19, 0.12],
+			[0.02, -0.19, 0.08]
 		]) {
-			const stub = new THREE.CylinderGeometry(0.022, 0.042, long, 7, 3).scale(1.3, 1, 0.55);
-			stub.rotateX(Math.atan2(dz, dy)).translate(0, dy * 0.9, dz * 0.9);
-			parts.push(weathered(stub, '#827b68', '#3d382d', 0.026));
+			const stub = new THREE.CylinderGeometry(0.022, 0.045, long, 9, 4).scale(1.3, 1, 0.55);
+			const out = worked(stub, '#80765f', 0.016, (x, y) => (y > long / 2 - 0.006 ? 0.55 : 1));
+			out.rotateX(Math.atan2(dz, dy)).translate(0, dy * 0.9, dz * 0.9);
+			parts.push(out);
 		}
 		const one = mergeGeometries(parts);
 		one
@@ -372,40 +389,64 @@ export function bone() {
 	return merged(list);
 }
 
-/** The sunk wood: sawn blocks and a length of log, brown-grey, grained and bored, four months down. */
+/** The sunk wood: sawn blocks and a length of log, brown, with long grain, pale sawn ends and the round
+ * holes of what bores into it. */
 export function wood() {
 	const random = seeded(73);
 	const list: THREE.BufferGeometry[] = [];
-	const grained = (geometry: THREE.BufferGeometry, along: 'x', ends: number) => {
-		const out = weathered(geometry, '#7a5b44', '#453a30', 0.007);
-		const p = out.attributes.position;
-		const c = out.attributes.tint;
-		for (let i = 0; i < p.count; i++) {
-			const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
-			const sawn = Math.abs(x) > ends - 0.012;
-			// Rings on the sawn ends, streaks along the length; dark holes here and there.
-			const line = sawn
-				? Math.sin(Math.hypot(y, z) * 420)
-				: Math.sin((y + z) * 260 + noise(x * 6, y * 40, z * 40) * 7);
-			const hole = noise(x * 70, y * 70, z * 70) > 0.77 ? 0.25 : 1;
-			const k = (1 + 0.3 * line) * hole * (sawn ? 1.35 : 1);
-			c.setXYZ(i, c.getX(i) * k, c.getY(i) * k, c.getZ(i) * k);
-		}
-		return out;
-	};
+	// Streaks along the length, rings on the ends; `half` is where the saw went through.
+	const grained = (geometry: THREE.BufferGeometry, colour: string, half: number, rough: number) =>
+		worked(geometry, colour, rough, (x, y, z) => {
+			if (Math.abs(x) > half - 0.004) return 1.5 + 0.45 * Math.sin(Math.hypot(y, z) * 330);
+			return (
+				1 +
+				0.55 * (noise(x * 4, y * 75, z * 75) - 0.5) +
+				0.25 * Math.sin((y - z) * 210 + noise(x * 3, y * 9, z * 9) * 6)
+			);
+		});
+	// A few holes, each a small dark round on a face.
+	const holes = (count: number, place: (i: number) => THREE.BufferGeometry) =>
+		Array.from({ length: count }, (_, i) => place(i));
+	const dot = () => tinted(new THREE.CircleGeometry(0.006 + random() * 0.004, 8), '#0b0806');
 	for (const [x, y, z, turn] of [
-		[0, 0.05, -0.1, 0.1],
-		[0.05, 0.05, 0.09, -0.22]
+		[0, 0.05, -0.11, 0.1],
+		[0.05, 0.05, 0.1, -0.22]
 	]) {
-		const block = new THREE.BoxGeometry(0.62 + random() * 0.08, 0.15, 0.16, 48, 10, 10);
+		const long = 0.62 + random() * 0.08;
+		const block = grained(
+			new THREE.BoxGeometry(long, 0.15, 0.16, 56, 12, 12),
+			'#8c5432',
+			long / 2,
+			0.004
+		);
+		const bored = holes(12, () =>
+			dot()
+				.rotateX(-Math.PI / 2)
+				.translate((random() - 0.5) * (long - 0.04), 0.077, (random() - 0.5) * 0.13)
+		);
 		list.push(
-			grained(block, 'x', block.parameters.width / 2)
+			mergeGeometries([block, ...bored])
 				.rotateY(turn)
 				.translate(x, y, z)
 		);
 	}
-	const log = new THREE.CylinderGeometry(0.1, 0.11, 0.74, 22, 48).rotateZ(Math.PI / 2);
-	list.push(grained(log, 'x', 0.37).rotateY(0.45).translate(-0.02, 0.17, 0));
+	const log = grained(
+		new THREE.CylinderGeometry(0.1, 0.11, 0.74, 28, 56).rotateZ(Math.PI / 2),
+		'#774426',
+		0.37,
+		0.012
+	);
+	const bored = holes(16, () => {
+		const a = (random() - 0.5) * 2.4;
+		return dot()
+			.rotateX(-Math.PI / 2 + a)
+			.translate((random() - 0.5) * 0.66, Math.cos(a) * 0.108, Math.sin(a) * 0.108);
+	});
+	list.push(
+		mergeGeometries([log, ...bored])
+			.rotateY(0.45)
+			.translate(-0.02, 0.18, 0)
+	);
 	return merged(list);
 }
 

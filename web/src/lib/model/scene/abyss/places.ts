@@ -38,55 +38,51 @@ function swarm(ground: Ground, chimney: Chimney, count: number, seed: number): A
 	const top = topOf(chimney, chimney.breaks);
 	// South is a quarter turn from east towards south.
 	const south = Math.PI / 2;
-	const clumps = Array.from({ length: Math.max(3, Math.round(count / 45)) }, (_, i) => ({
+	const clumps = Array.from({ length: Math.max(3, Math.round(count / 110)) }, (_, i) => ({
 		h: 0.25 + random() ** (i % 3 ? 1 : 1.6) * (top * 0.85),
 		angle: south + spread() * (i % 4 === 0 ? Math.PI : 1.5),
-		wide: 0.07 + random() * 0.2
+		wide: 0.05 + random() * 0.1
 	}));
 	// About a square metre crowded where the camera and the sampler come to the first chimney.
-	const patch = { h: 1.45, angle: south + 0.2, wide: 0.3 };
+	const patch = { h: 1.25, angle: south - 0.15, wide: 0.2 };
 	const found: Animal[] = [];
-	for (let tries = 0; found.length < count && tries < count * 14; tries++) {
+	for (let tries = 0; found.length < count && tries < count * 24; tries++) {
 		const clump =
-			chimney.index === 0 && found.length < count * 0.3
+			chimney.index === 0 && found.length < count * 0.45
 				? patch
 				: clumps[Math.floor(random() ** 1.4 * clumps.length)];
 		const h = Math.min(top - 0.08, Math.max(0.1, clump.h + spread() * clump.wide * 1.5));
 		const angle = clump.angle + (spread() * clump.wide * 2) / chimney.radius;
 		// In the crowded patch they lie in layers over one another; here and there one swims.
-		const swims = random() < 0.035;
+		const swims = random() < 0.018;
 		const layer = clump === patch ? random() * 0.028 : 0;
 		const { at, normal } = onWall(
 			chimney,
 			h,
 			angle,
 			chimney.breaks,
-			0.026 + layer + (swims ? 0.08 + random() * 0.16 : 0)
+			0.0115 + layer * 0.5 + (swims ? 0.08 + random() * 0.16 : 0)
 		);
 		const animal: Animal = {
 			at,
 			normal,
 			// Heads mostly to the rock and up it, none in step.
 			turn: swims ? random() * Math.PI * 2 : (random() - 0.5) * 1.1,
-			size: 0.8 + random() * 0.45,
+			size: 0.72 + random() * 0.32,
 			seed: random()
 		};
 		// Nothing lives on the hot mouth, or within a hand or two of it.
 		if (chimney.breaks && h > top - 0.45) continue;
 		// Clear of the rock wherever its small crawl takes it: up, down and to each side.
-		const length = Math.hypot(normal[0], normal[2]) || 1;
-		const side: [number, number] = [-normal[2] / length, normal[0] / length];
-		const room = [-0.016, 0, 0.016].every((up) =>
-			[-0.014, 0, 0.014].every((along) =>
-				clear(
-					ground,
-					{ ...animal, at: [at[0] + side[0] * along, at[1] + up, at[2] + side[1] * along] },
-					-0.006
+		const room = [-0.008, 0, 0.008].every((up) =>
+			[-0.007, 0, 0.007].every((side) =>
+				[-0.004, 0.006, 0.014].every((out) =>
+					clear(ground, { ...animal, at: along(at, normal, side, up) }, out)
 				)
 			)
 		);
 		// Not under a ledge or on top of one, where the next is close over it.
-		if (room && Math.abs(normal[1]) < 0.6) found.push(animal);
+		if (room && Math.abs(normal[1]) < 0.75) found.push(animal);
 	}
 	return found;
 }
@@ -121,7 +117,7 @@ function onFloor(
 		const across = spread() * wide * 0.5;
 		const e = middle.e + Math.cos(middle.a) * along - Math.sin(middle.a) * across;
 		const n = middle.n + Math.sin(middle.a) * along + Math.cos(middle.a) * across;
-		const h = ground.height(e, n);
+		const h = ground.surface(e, n);
 		const animal: Animal = {
 			at: [e, h + sink, -n],
 			normal: [0, 1, 0],
@@ -195,7 +191,7 @@ export function placesOf(ground: Ground, small: boolean): Record<Kind, Animal[]>
 		anemone.push(
 			...onFloor(
 				ground,
-				{ centre: [e, n], radius: [0, 0.12], count, clumps: 2, wide: 0.11 },
+				{ centre: [e, n], radius: [0, 0.2], count, clumps: 3, wide: 0.13 },
 				() => 0.55 + random() ** 2 * 0.85,
 				-0.01,
 				random
@@ -255,6 +251,21 @@ export function placesOf(ground: Ground, small: boolean): Record<Kind, Animal[]>
 	return { near, far, anemone, snail, star, lobster, rattail };
 }
 
+/** A point moved along a wall: `side` round it and `up` it, keeping to its slope. */
+function along(
+	at: [number, number, number],
+	[x, y, z]: [number, number, number],
+	side: number,
+	up: number
+): [number, number, number] {
+	const flat = Math.hypot(x, z) || 1;
+	return [
+		at[0] - (z / flat) * side - ((x * y) / flat) * up,
+		at[1] + flat * up,
+		at[2] + (x / flat) * side - ((z * y) / flat) * up
+	];
+}
+
 /** Where an animal is at a moment. The swarm never rests; snails do not visibly move. */
 export function positionAt(
 	kind: Kind,
@@ -269,14 +280,12 @@ export function positionAt(
 	if (kind === 'near' || kind === 'far') {
 		// A small crawl or hover about its place, with a dart now and then.
 		const phase = seed * 40;
-		const along = Math.sin(time * (0.7 + seed) + phase) * 0.012;
-		const up = Math.sin(time * (0.9 + seed * 0.6) + phase * 1.7) * 0.014;
-		const dart = Math.max(0, Math.sin(time * (1.6 + seed * 2) + phase * 3)) ** 24 * 0.018;
+		const across = Math.sin(time * (0.7 + seed) + phase) * 0.006;
+		const up = Math.sin(time * (0.9 + seed * 0.6) + phase * 1.7) * 0.007;
+		const dart = Math.max(0, Math.sin(time * (1.6 + seed * 2) + phase * 3)) ** 24 * 0.008;
 		const lift = dart + (1 + Math.sin(time * 2.3 + phase)) * 0.003;
-		const length = Math.hypot(normal[0], normal[2]) || 1;
-		out[0] += (-normal[2] / length) * along + normal[0] * lift;
-		out[1] += up + normal[1] * lift;
-		out[2] += (normal[0] / length) * along + normal[2] * lift;
+		const moved = along(at, normal, across, up);
+		for (let i = 0; i < 3; i++) out[i] = moved[i] + normal[i] * lift;
 	} else if (kind === 'rattail') {
 		out[0] += Math.sin(time * 0.11) * 0.7;
 		out[1] += Math.sin(time * 0.23) * 0.08;
