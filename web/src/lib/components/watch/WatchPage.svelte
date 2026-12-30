@@ -29,9 +29,19 @@ asked in the browser. -->
 
 	type Phase = Asked<Answer> | { phase: 'empty' };
 
-	let { id, initial = { phase: 'before' } }: { id: WatchId; initial?: Phase } = $props();
+	let {
+		id,
+		figures = [],
+		initial = { phase: 'before' }
+	}: { id: WatchId; figures?: string[]; initial?: Phase } = $props();
 
 	const of = $derived(watched[id]);
+	const FIGURE = '/science/figures/';
+	const ways = $derived(
+		of.where.filter(
+			(one) => !one.href.startsWith(FIGURE) || figures.includes(one.href.slice(FIGURE.length))
+		)
+	);
 
 	let answered = $state<Phase | null>(null);
 	let attempt = $state(0);
@@ -293,7 +303,7 @@ asked in the browser. -->
 	<section class="split" aria-labelledby="where-h">
 		<h2 id="where-h">{words.sections.where}</h2>
 		<ul>
-			{#each of.where as one (one.label)}
+			{#each ways as one (one.label)}
 				<li><a href={one.href}>{one.label}</a><span>{one.line}</span></li>
 			{/each}
 		</ul>

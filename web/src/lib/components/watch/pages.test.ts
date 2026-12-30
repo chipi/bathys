@@ -165,6 +165,16 @@ describe('the page of one question', () => {
 	});
 });
 
+describe('a way to a figure’s page', () => {
+	const hrefsOf = (figures: string[]) =>
+		hrefs(render(WatchPage, { props: { id: 'el-nino', figures } }).body);
+
+	it('is made only where the build has that page', () => {
+		expect(hrefsOf(['el-nino-peru'])).toContain('/science/figures/el-nino-peru');
+		expect(hrefsOf([])).not.toContain('/science/figures/el-nino-peru');
+	});
+});
+
 describe('the ways in from Sources and credits', () => {
 	it('names the questions without a request', () => {
 		const body = render(WatchBlock).body;

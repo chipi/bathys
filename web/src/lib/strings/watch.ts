@@ -355,7 +355,10 @@ export const watched: Record<WatchId, Words> = {
 				href: CPC,
 				linked: 'NOAA’s definitions'
 			},
-			{ head: 'Not a forecast', line: 'It says what the sea has done, not what it will do.' },
+			{
+				head: 'Not a forecast',
+				line: 'It says how warm the sea has been, not how warm it will be.'
+			},
 			{ head: 'Nothing below the surface', line: 'Only the top of the sea is read.' },
 			{
 				head: 'The newest days can change',

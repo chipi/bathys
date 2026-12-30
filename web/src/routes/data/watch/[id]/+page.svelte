@@ -13,5 +13,5 @@
 />
 
 {#key data.id}
-	<WatchPage id={data.id} />
+	<WatchPage id={data.id} figures={data.figures} />
 {/key}
