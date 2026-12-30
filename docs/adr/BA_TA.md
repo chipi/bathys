@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.88 · 2026-12-30  
+> **Status** · v0.89 · 2026-12-30  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1228,9 +1228,12 @@ does (ADR-018). Nor does a rule read whether the quoted words support the senten
 
 **The sea year by year** (`years`) lists its `seas`, each with its axis and its `says`: every sentence with the
 `claim` that `interactive-build` proves from the series. The content check holds that a claim is of its own sea and
-that a sentence says no figure but a year or a date. A sentence writes `{to}` where it runs to the last day held,
-which the page fills from the values, and from the file's `to`, the day of the still, without them. The values come from route 28 when the page is open; the page
-without them shows the still and the sentences. The web build's data limit does not count them.
+that a sentence says no figure but a year or a date. A sentence writes `{years}` or `{year}` where it names years,
+which the bundle holds under `named`; its claim states what stands there on the file's `to`, the day of the still,
+for a page without the values, and the build holds that to the series too. `otherwise` is the sentence for one year
+that stands alone. The content check holds that each naming sentence leaves its place and states its years. A
+sentence writes `{to}` where it runs to the last day held. The values come from route 28 when the page is open; the
+page without them shows the still and the sentences. The web build's data limit does not count them.
 
 **A map played week by week** (`map`) names its `under` and `over` pictures, its `place-names`, the `boxed` stretch
 of coast and its `editions`, each a run of years with its `tab`, `heading` and `says`. A sentence may carry a `claim`
@@ -2091,7 +2094,7 @@ used.
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
 | RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.9 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
-| RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.4 | ADR (pending) | The time map's gate | none |
+| RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.5 | ADR (pending) | The time map's gate | none |
 | RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.4 | ADR (pending) | The first chain on a running worker | none |
 
 ### Questions closed by a part of the build or a test
@@ -2159,8 +2162,8 @@ RFC row here.
 
 ## Changelog
 
-- v0.89 · 2026-12-30 · The command `sea-ice`, the page `/pulse/ice` and route 28 for `sea-ice`; `map`: RFC-014 v0.19 and
-  RFC-023 v0.4.
+- v0.89 · 2026-12-30 · The command `sea-ice`, the page `/pulse/ice` and route 28 for `sea-ice`. The sea year by year:
+  its sentences name whole years from the bundle. `map`: RFC-014 v0.19, RFC-022 v0.5 and RFC-023 v0.4.
 - v0.88 · 2026-12-30 · ADR-029: V1 holds four craft models, Alvin the fourth; `map` ADR-029.
 - v0.87 · 2026-12-30 · §contracts/open-points: V1 detects heatwaves from 2016 and shows them from 2020. `map`:
   RFC-014 v0.18 and RFC-016 v0.14.

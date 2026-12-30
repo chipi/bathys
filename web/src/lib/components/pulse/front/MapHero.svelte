@@ -39,6 +39,18 @@ headline, the largest two named where they are, and the display. -->
 
 	const STRENGTHS = ['#deaa58', '#e77034', '#cd3034', '#8e164a'];
 
+	// On a desktop narrower than the picture, the map keeps its shape and is cut at the sides, mostly
+	// at the west, so that the eastern Pacific stays in view. `cut` and `clear` bound what a reader
+	// sees of it left of the display, in the picture's own units, which are then pixels.
+	let width = $state(0);
+	let hud = $state<HTMLElement>();
+	const narrowed = $derived(width > 0 && width < W);
+	const cut = $derived(narrowed ? (W - width) * 0.8 : 0);
+	const clear = $derived(narrowed && hud ? cut + hud.offsetLeft : W);
+	// The room a name takes, and the space kept beside it.
+	const NAME = 250;
+	const EDGE = 16;
+
 	let canvas = $state<HTMLCanvasElement>();
 
 	// Drawn at twice the grid, so that a dense screen shows no steps.
@@ -52,13 +64,14 @@ headline, the largest two named where they are, and the display. -->
 	// The two to name: the largest, and the largest whose centre stands well away from it.
 	const callouts = $derived.by(() => {
 		if (!data) return [];
-		const big = [...data.events].sort((a, b) => b.area - a.area);
+		const big = [...data.events]
+			.sort((a, b) => b.area - a.area)
+			.filter((one) => !narrowed || (x(one.lon) > cut && x(one.lon) < clear));
 		// Named only where the display on the right does not lie over it.
 		const away = big.find(
 			(one) =>
 				one !== big[0] &&
-				x(one.lon) > 200 &&
-				x(one.lon) < 900 &&
+				(narrowed || (x(one.lon) > 200 && x(one.lon) < 900)) &&
 				Math.hypot(x(one.lon) - x(big[0].lon), y(one.lat) - y(big[0].lat)) > 150
 		);
 		return [big[0], away]
@@ -66,8 +79,12 @@ headline, the largest two named where they are, and the display. -->
 			.map((event, k) => {
 				const x0 = x(event.lon);
 				const y0 = y(event.lat);
-				const bx = Math.max(150, Math.min(720, x0 - (k ? 230 : 290)));
-				const by = k ? 545 : 455;
+				const from = x0 - (k ? 230 : 290);
+				const bx = narrowed
+					? Math.max(cut + EDGE, Math.min(clear - NAME - EDGE, from))
+					: Math.max(150, Math.min(720, from));
+				// Where the map is cut, the key lies under more of it: the second name stands higher.
+				const by = k ? (narrowed ? 515 : 545) : 455;
 				return { event, x0, y0, bx, by };
 			});
 	});
@@ -78,12 +95,12 @@ headline, the largest two named where they are, and the display. -->
 		<ViewSwitch current="heat" />
 		<h1 id="pf-head">{headline}</h1>
 	</div>
-	<div class="frame">
+	<div class="frame" bind:clientWidth={width}>
 		<div class="layers">
 			{#if data && grid}
 				{#if relief}<img
 						class="relief"
-						{...imageAttrs(relief, '(max-width: 899px) 200vw, 100vw')}
+						{...imageAttrs(relief, '(max-width: 899px) 200vw, (max-width: 1439px) 1440px, 100vw')}
 						src={relief}
 						alt=""
 						fetchpriority="high"
@@ -103,14 +120,17 @@ headline, the largest two named where they are, and the display. -->
 				>
 					{#each [60, 30, 0, -30, -60] as lat (lat)}
 						<path class={['line', { equator: !lat }]} d="M0 {y(lat)}H{W}" />
-						<text x="12" y={y(lat) - 5}
+						<text x={cut + 12} y={y(lat) - 5}
 							>{lat ? `${Math.abs(lat)}° ${lat > 0 ? 'N' : 'S'}` : words.equator}</text
 						>
 					{/each}
 					{#each [90, 120, 150, 180, 210, 240, 270, 300, 330, 0, 30, 60] as lon (lon)}
 						<path class="line faint" d="M{x(lon)} 0V{H}" />
 						<path class="tick" d="M{x(lon)} {H - 8}v8" />
-						<text x={x(lon) + 5} y={H - 6}>{degrees(lon)}</text>
+						<!-- A degree that the cut would halve is left out. -->
+						{#if !narrowed || (x(lon) >= cut && x(lon) + 45 <= cut + width)}
+							<text x={x(lon) + 5} y={H - 6}>{degrees(lon)}</text>
+						{/if}
 					{/each}
 					{#each callouts as { event, x0, y0, bx, by } (event.id)}
 						<g class="callout">
@@ -140,7 +160,7 @@ headline, the largest two named where they are, and the display. -->
 		</ul>
 	{/if}
 	<p class="state" role="status">{failed ? words.failed : ''}</p>
-	<div class={['hud', { waiting: !data && !failed }]}>
+	<div bind:this={hud} class={['hud', { waiting: !data && !failed }]}>
 		{#if data}<Display {data} />{/if}
 	</div>
 </section>
@@ -154,11 +174,15 @@ headline, the largest two named where they are, and the display. -->
 		overflow: hidden;
 		aspect-ratio: 1440 / 600;
 		min-block-size: 600px;
+		/* A stated width, or the least height widens the frame past the page. */
+		inline-size: 100%;
 		background: #06131f;
 	}
 	.layers {
 		position: absolute;
 		inset: 0;
+		inline-size: max(100%, 1440px);
+		left: min(0px, (100% - 1440px) * 0.8);
 	}
 	.layers > img,
 	.layers > svg {

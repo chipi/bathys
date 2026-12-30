@@ -1,6 +1,6 @@
 # RFC-022 — Data for interactive figures
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §contracts/route-table · TA §constraints/every-number-has-evidence ·
 > TA §constraints/no-provider-data-in-repo · TA §constraints/hermetic-build  
 > **Related** · PRD-008, ADR-027, RFC-002, RFC-014  
@@ -71,6 +71,16 @@ The Pulse bundle is written only where it agrees with what the site publishes: i
 heatwaves and of the published share, and its share is that share. Where detection has not run, or has failed, since
 the newest days were loaded, the run fails with a line that says so and the bundle before it stands.
 
+**The sentences of the sea year by year** speak of whole years, a year being whole when every day of it is held, 31
+December included. The warmest years and the years level at the head are ranked among whole years alone. A sentence
+about one year takes the running one once it holds 30 days, and the newest whole one before. The build names these
+years in the bundle and the page writes them into the sentence; the check works them out again from the series,
+apart from the code that names them, and refuses a difference. So a year joins the warmest, or changes what is level,
+with the day of its 31 December, and no sentence compares a part year with whole ones.
+
+A figure that is not built, a refused claim among the reasons, keeps its last bundle. `make refresh` goes on through
+the heatwaves and the Pulse bundle and fails at its end, naming the figure.
+
 The same command builds one more bundle, `pulse`, served by the same two routes: every number the Pulse page says
 down to its heatwaves' drawings, and the day's categories as one grid of the cells, which the page smooths and paints.
 Heatwaves are found by the site's own method against 1982 to 2011 and the listed areas are read from the database;
@@ -79,6 +89,17 @@ Heatwaves are found by the site's own method against 1982 to 2011 and the listed
 the first time and are then kept in the data directory; a later run finds again only the years that can still change,
 and takes under a minute. On the files held to 25 December 2026 the bundle is 142 KB of numbers before compression and
 a 36 KB grid.
+
+In the Pulse bundle no series is cut at the calendar year of the newest day:
+
+- The five seas, the Equator across the Pacific and the areas of each heatwave run through the twelve months to the
+  newest day. The first two take one day in four of a fixed grid, so their samples stay as the months move.
+- An El Niño under way begins on the first day of the unbroken run, taken week by week back from the newest day, on
+  which the mean of the thirteen weeks to it is at NOAA's threshold. Its year is the one compared with 1997 and the
+  one from which the first day above 2 °C is sought. This is simpler than the count of five overlapping seasons: it
+  answers to the same rule by which the page says one is under way.
+- A new year has a stripe and a share once it holds 30 days.
+- The frames are of the shown day's year, which the page asks for, also where the temperature is in the next one.
 
 ## Alternatives considered
 
@@ -115,3 +136,8 @@ One ADR: how figure data is built, stored, served and refreshed.
 ## Links
 
 [PRD-008](../prd/PRD-008-figures-a-reader-can-move.md), [BA_TA](../adr/BA_TA.md).
+
+## Changelog
+
+- v0.5 · 2026-12-30 · The Pulse bundle across a new year; the sentences of the sea year by year name
+  whole years; a figure that is not built no longer stops the refresh.

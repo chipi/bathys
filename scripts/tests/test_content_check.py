@@ -1143,6 +1143,28 @@ def test_a_chart_of_the_years_holds_to_its_rules(content: Path, change, message:
     assert done.returncode == 1 and message in done.stdout, done.stdout
 
 
+# The places a sentence leaves for the years the bundle names, and what its claim states for them.
+YEARS_NAMED = [
+    (
+        lambda d: first_sea(d)["says"][0].update(text="The warmest years."),
+        "a sentence has no place",
+    ),
+    (lambda d: first_sea(d)["says"][0]["claim"].pop("years"), "a claim states no years"),
+    (lambda d: first_sea(d)["says"][0]["claim"].update(count=3), "another count of years"),
+    (lambda d: d["seas"][1]["says"][0].pop("otherwise"), "no words for one year"),
+    (lambda d: d["seas"][2]["says"][0]["claim"].pop("year"), "a claim states no year"),
+]
+
+
+@pytest.mark.parametrize("change,message", YEARS_NAMED)
+def test_a_sentence_of_the_years_leaves_the_place_of_what_it_names(
+    content: Path, change, message: str
+) -> None:
+    edit(content, YEARS, change)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
 MAP = "interactive/test-map.json"
 
 

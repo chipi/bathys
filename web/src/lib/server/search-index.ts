@@ -61,7 +61,7 @@ import {
 	toldSteps
 } from './models';
 import { publishedFigures, type FigureFile } from './interactive';
-import { dated } from '#lib/components/interactive/years.ts';
+import { dated, sentence } from '#lib/components/interactive/years.ts';
 import { parseInline } from './refs';
 
 export const WORD_FILES = 8;
@@ -264,7 +264,7 @@ function figureText(figure: FigureFile): (string | undefined)[] {
 	if (figure.type === 'years') {
 		return figure.seas.flatMap((sea) => [
 			`${sea.heading}.`,
-			...sea.says.map((said) => dated(said.text, figure.to))
+			...sea.says.map((said) => sentence(said, undefined, figure.to))
 		]);
 	}
 	if (figure.type === 'section') {

@@ -15,6 +15,7 @@
 	import Stripes from '#lib/components/pulse/front/Stripes.svelte';
 	import Years from '#lib/components/pulse/front/Years.svelte';
 	import {
+		dayBeside,
 		late,
 		longDay,
 		shortDay,
@@ -128,7 +129,7 @@
 			</ul>
 			<p class="pf-state">
 				{front.stateLine(
-					shortDay(bundle.last),
+					dayBeside(bundle.last, bundle.shown),
 					longDay(bundle.shown),
 					now > 0 && late(bundle.last, now)
 				)}
