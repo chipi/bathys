@@ -9,7 +9,9 @@ import { heldCraft } from '../held.ts';
 import { createMaterials } from '../materials.ts';
 import { finishesOf, piecesOf } from './built-from.ts';
 import { animals } from './fauna.ts';
-import { bubbles, figures } from './life.ts';
+import type { Kit } from './film/kit.ts';
+import { bubbles } from './life.ts';
+import { createPeople } from './people.ts';
 import { corals, ground as groundOf, reefMesh, underwater } from './reef.ts';
 import { shapesOf } from './shapes.ts';
 import { createWater } from './water.ts';
@@ -71,6 +73,34 @@ function ripple(material: THREE.MeshStandardMaterial, time: { value: number }) {
 
 // Rooms held dry by air: they keep their colours, and their lamps make them warm.
 const DRY = ['house-inside', 'cabin-inside'];
+
+// What the people's maker is lent of the drawing library.
+const kit: Kit = {
+	AdditiveBlending: THREE.AdditiveBlending,
+	BoxGeometry: THREE.BoxGeometry,
+	BufferAttribute: THREE.BufferAttribute,
+	BufferGeometry: THREE.BufferGeometry,
+	CircleGeometry: THREE.CircleGeometry,
+	Color: THREE.Color,
+	ConeGeometry: THREE.ConeGeometry,
+	CylinderGeometry: THREE.CylinderGeometry,
+	DoubleSide: THREE.DoubleSide,
+	Group: THREE.Group,
+	Vector2: THREE.Vector2,
+	PointLight: THREE.PointLight,
+	LatheGeometry: THREE.LatheGeometry,
+	Mesh: THREE.Mesh,
+	MeshBasicMaterial: THREE.MeshBasicMaterial,
+	BackSide: THREE.BackSide,
+	MeshStandardMaterial: THREE.MeshStandardMaterial,
+	PlaneGeometry: THREE.PlaneGeometry,
+	Points: THREE.Points,
+	Quaternion: THREE.Quaternion,
+	ShaderMaterial: THREE.ShaderMaterial,
+	SphereGeometry: THREE.SphereGeometry,
+	Vector3: THREE.Vector3,
+	mergeGeometries
+};
 
 /** A piece of a building as it goes into the scene: its shapes where they stand, and what it goes with. */
 export interface Placed {
@@ -245,7 +275,7 @@ export function createVisit(
 	const surface = groundOf(data.reef, small);
 	const bed = reefMesh(data.reef, data.lights, surface);
 	scene.add(bed);
-	const people = figures(data.figures, wetten);
+	const people = createPeople(kit).still(data.figures, { wetten });
 	for (const group of people.values()) scene.add(group);
 	// The saucer stands in the hangar's air; seen from the water, the water takes from it too.
 	const saucerWet = { value: 1 };

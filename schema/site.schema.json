@@ -305,6 +305,7 @@
               "swim"
             ]
           },
+          "beanie": { "type": "boolean" },
           "suit": {
             "enum": [
               "plain",
