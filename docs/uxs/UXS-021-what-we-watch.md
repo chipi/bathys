@@ -48,7 +48,7 @@ is the one accent: the newest line of a drawing, the chosen tab and focus.
 | map sea | `#0d1e30` | Sea with no value in a small map |
 | older line | `#6f8796` | A usual, or an earlier year |
 | heatwave classes | `#d9a679`, `#ef8354`, `#e0525a`, `#a8326e` | Moderate to extreme |
-| reef classes | `#a9f0e6`, `#ff9d84`, `#f4687c`, `#e85a9e` | Under 4, 4, 8, 12 heat weeks or more |
+| reef classes | `#a9f0e6`, `#ffb896`, `#ff847a`, `#f2587c` | Under 4, 4, 8, 12 heat weeks or more |
 
 The class colours are data scales and always carry their words.
 

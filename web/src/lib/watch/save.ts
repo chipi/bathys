@@ -59,7 +59,8 @@ export async function savePicture(
 		file: string;
 		// The labels of the time axis, each at its share of the chart's width.
 		moments: { at: number; text: string }[];
-		note: string;
+		// What each line is, a swatch beside it where it has a colour.
+		key: { colour: string; text: string }[];
 		address: string;
 	}
 ): Promise<void> {
@@ -77,10 +78,10 @@ export async function savePicture(
 	const title = lines(said.title, 22);
 	const line = lines(said.line, 13);
 	const credit = lines(said.credit, 12);
-	const after = [...(said.note ? [said.note] : []), ...lines(said.address, 12)];
+	const after = lines(said.address, 12);
 	const top = EDGE + title.length * 28 + line.length * 18 + 8;
 	const foot = top + chart.height + 24;
-	const height = foot + (credit.length + after.length) * 17 + EDGE;
+	const height = foot + (said.key.length + credit.length + after.length) * 17 + EDGE;
 	canvas.width = width * 2;
 	canvas.height = height * 2;
 	pen.scale(2, 2);
@@ -105,7 +106,16 @@ export async function savePicture(
 			top + chart.height + 14
 		);
 	}
-	write([...after, ...credit], 12, MUTED, foot, 17);
+	said.key.forEach((one, i) => {
+		const base = foot + (i + 1) * 17 - 6;
+		if (one.colour) {
+			pen.fillStyle = one.colour;
+			pen.fillRect(EDGE, base - 5, 14, 3);
+		}
+		pen.fillStyle = MUTED;
+		pen.fillText(one.text, EDGE + (one.colour ? 20 : 0), base);
+	});
+	write([...after, ...credit], 12, MUTED, foot + said.key.length * 17, 17);
 	const link = document.createElement('a');
 	link.download = said.file;
 	link.href = canvas.toDataURL('image/png');

@@ -33,7 +33,7 @@ few figures said of the history. -->
 				at: (INSET + 6 + q(one.t) * (width - 12 - INSET)) / width,
 				text: one.text
 			})),
-			note: view.key.find((one) => one.kind === 'note')?.text ?? '',
+			key: view.key,
 			address: `${SITE || location.origin}${location.pathname}`
 		});
 	}

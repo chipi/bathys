@@ -190,6 +190,15 @@ range (`runs.run_range`) takes every period, holds the lock for 30 at a time and
 fails; calling it again finishes the rest, if the job stores nothing for a period it already holds.
 `days-load` and `series-build` run this way.
 
+## Values typed by hand
+
+Numbers that no job reads, with the line that holds each and its date. They are read again once a year, and
+whenever the provider says something new.
+
+| Value | Where | Read at |
+|---|---|---|
+| NOAA's Relative Oceanic Niño Index, on the page `/data/watch/el-nino` | `NOAA_RONI` in `web/src/lib/strings/watch.ts`: the value, its three months and the day read, one line | [NOAA CPC](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/) |
+
 ## Datasets
 
 A dataset's row starts with `show` at `to_verify`. Two commands act on it:

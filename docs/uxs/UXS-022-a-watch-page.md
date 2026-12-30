@@ -22,7 +22,7 @@ number, its day, its chart, its way onward, its making and its limits stand.
 
 ## Scope
 
-In scope · `/data/watch/{id}` on desktop and phone. Built for ocean temperature, marine heatwaves, El Niño watch, the seas, our places today and ocean floats.  
+In scope · `/data/watch/{id}` on desktop and phone. Built for ocean temperature, marine heatwaves, El Niño watch, the seas, our places today, reef heat and ocean floats.  
 Non-goals · the list (UXS-021); the large maps (UXS-004, UXS-005); the bars and footer (UXS-003); the other
 questions, which take this form when their product answers.  
 Boundary note · Behaviour rules belong in an RFC, not here. Freshness, lateness and how values are made belong to
@@ -78,6 +78,7 @@ What differs by question:
 | El Niño watch | off Peru, along the Equator | Beside 1997, off Peru, where the line of 1997 is held | "Off Peru" is a box; the strip along the coast in a science article is another measure |
 | The seas | the five waters | Year over year | |
 | Our places today | | | A small map of the places; the large way is the Globe |
+| Reef heat | the reefs, in a selector | Since 2020 and since 1986 only; a point a year | A small map with a dot a reef; "heat, not observed bleaching" with the state |
 | Ocean floats | | | A small map of the floats; "counts can still rise" where others say preliminary |
 
 A sentence with a number is said only where the product gives its fact.
@@ -117,7 +118,7 @@ Static appearance per state. No timing and no transitions.
 
 ## As verified
 
-The prototype and then the built page are compared at 1440 and 390px: the six with the products' answers. Reef heat is drawn in the prototype and held by tests; it has no page until its product answers. Loading,
+The prototype and then the built page are compared at 1440 and 390px: all seven with the products' answers. Loading,
 empty and error are held by tests of the markup. The chart is the one of Pulse's Slow changes, moved by the arrows,
 Home and End; its page keys step ten years and do not serve a daily series. Not tried: a finger on a real phone, a
 saved picture on the built page, other widths, text at 200 per cent, a screen reader.

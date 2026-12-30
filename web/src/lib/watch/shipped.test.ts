@@ -58,9 +58,8 @@ describe('what a build holds', () => {
 		expect(watch.length).toBeGreaterThan(8);
 	});
 
-	it('has no page for a question whose product does not answer', () => {
+	it('has a page for each question whose product answers, and no other', () => {
 		expect(entries()).toEqual(WATCH_IDS.map((id) => ({ id })));
-		expect(WATCH_IDS).not.toContain('reef-heat');
-		expect(() => load({ params: { id: 'reef-heat' } } as never)).toThrow();
+		expect(() => load({ params: { id: 'sea-ice' } } as never)).toThrow();
 	});
 });

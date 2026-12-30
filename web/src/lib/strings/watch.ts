@@ -25,7 +25,16 @@ const CPC =
 
 const OLIVER = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5893591/';
 const ARGO_STATUS = 'https://argo.ucsd.edu/about/status/';
+const CRW = 'https://coralreefwatch.noaa.gov/product/5km/methodology.php';
 const RONI = 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/';
+
+// NOAA's own index of El Niño, typed by hand from its table: the one line to change when it is read
+// again (ocean/README.md, "Values typed by hand").
+export const NOAA_RONI = {
+	celsius: 2.15,
+	months: 'September to November 2026',
+	read: '26 December 2026'
+};
 
 export const watch = {
 	name: 'What we watch',
@@ -374,7 +383,7 @@ export const watched: Record<WatchId, Words> = {
 		limits: [
 			{
 				head: 'Not NOAA’s index',
-				line: 'NOAA’s Relative Oceanic Niño Index stood at 2.15 °C (3.9 °F) for September to November 2026, as read on 26 December 2026. Our numbers are higher: NOAA takes away the warming of the whole tropics, compares with 1991 to 2020 and averages three months, while ours keep that warming, compare with 1971 to 2000 and are of one day, or of thirteen weeks for our count. The number at the top is also of another stretch of sea, off Peru. We do not work NOAA’s index out.',
+				line: `NOAA’s Relative Oceanic Niño Index stood at ${NOAA_RONI.celsius} °C (${(NOAA_RONI.celsius * 1.8).toFixed(1)} °F) for ${NOAA_RONI.months}, as read on ${NOAA_RONI.read}. Our numbers are higher: NOAA takes away the warming of the whole tropics, compares with 1991 to 2020 and averages three months, while ours keep that warming, compare with 1971 to 2000 and are of one day, or of thirteen weeks for our count. The number at the top is also of another stretch of sea, off Peru. We do not work NOAA’s index out.`,
 				href: RONI,
 				linked: 'How NOAA works it out'
 			},
@@ -593,7 +602,12 @@ export const watched: Record<WatchId, Words> = {
 				label: 'Pulse, Reefs',
 				line: 'The map, large, and each reef through the years.'
 			},
-			{ href: '/atlas/place', label: 'Atlas, each reef', line: 'The reef itself.' }
+			{
+				href: '/science/reefs/reef-heat-stress',
+				label: 'Science, heat stress on reefs',
+				line: 'What heat does to a coral.'
+			},
+			{ href: '/atlas/place', label: 'Atlas, the places', line: 'The reefs themselves.' }
 		],
 		steps: [
 			{
@@ -602,7 +616,7 @@ export const watched: Record<WatchId, Words> = {
 			},
 			{
 				head: 'Heat is added up',
-				line: 'A heat week is one week at 1 °C (1.8 °F) above the warmest usual month, added over twelve weeks. Cooler days count for nothing.'
+				line: 'A heat week is one week at 1\u00a0°C (1.8\u00a0°F) above the warmest usual month, added up over twelve weeks. Days less than 1\u00a0°C above it count for nothing.'
 			},
 			{
 				head: 'We read it at each reef',
@@ -616,7 +630,11 @@ export const watched: Record<WatchId, Words> = {
 		limits: [
 			{
 				head: 'This is heat, not bleaching',
-				line: 'What the corals did can only be seen under water.'
+				line: 'No one has looked under water for this number. What the corals did can only be seen there.'
+			},
+			{
+				head: 'A square of 5 km',
+				line: 'Coral Reef Watch’s grid cannot see a lagoon, a shallow flat or the shade of a slope, where the water can be warmer or cooler.'
 			},
 			{
 				head: 'Not Coral Reef Watch’s station values',
@@ -626,15 +644,21 @@ export const watched: Record<WatchId, Words> = {
 				head: 'Only our reefs',
 				line: 'Warm-water reefs Bathys writes about that have a published position. They are not a sample of the world’s reefs.'
 			},
+			{
+				head: '“Usual” is an older sea',
+				line: 'The warmest usual month is that of 1985 to 1990 and 1993, so warming since then is in the number.',
+				href: CRW,
+				linked: 'Coral Reef Watch’s method'
+			},
 			{ head: 'The newest days are preliminary', line: 'They can change.' },
 			{
 				head: 'Never beside the temperature scale',
-				line: 'Heat weeks measure against a different usual from the one of ocean temperature.'
+				line: 'Heat weeks are measured against a different usual from the one of ocean temperature.'
 			}
 		],
 		method: {
 			line: 'Coral Reef Watch degree heating weeks, version 3.1, at the 90th percentile of the water around each reef.',
-			history: 'The page opens at 2020. “Since 1986” is the provider’s own record.'
+			history: 'The chart opens at 2020. “Since 1986” is the whole of the provider’s record.'
 		},
 		provider: 'Daily 5 km products at Coral Reef Watch',
 		cited: 'Reef heat at our reefs'

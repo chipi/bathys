@@ -23,14 +23,14 @@ export type WatchId =
 	| 'reef-heat'
 	| 'ocean-floats';
 
-// Those whose product answers. Only these are built, listed and linked: reef heat joins when its
-// product answers.
+// Those whose product answers, in the order of the list. Only these are built, listed and linked.
 export const WATCH_IDS: readonly WatchId[] = [
 	'ocean-temperature',
 	'marine-heatwaves',
 	'el-nino',
 	'seas',
 	'places-today',
+	'reef-heat',
 	'ocean-floats'
 ];
 

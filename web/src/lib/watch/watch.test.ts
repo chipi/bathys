@@ -393,7 +393,7 @@ describe('our places and the floats', () => {
 	});
 });
 
-describe('the drawing of reef heat, for when its product answers', () => {
+describe('reef heat', () => {
 	const reef = (key: string, choice: string, values: number[]) => ({
 		...series(key, choice, values),
 		name: key,
@@ -415,7 +415,10 @@ describe('the drawing of reef heat, for when its product answers', () => {
 	]);
 
 	it('names a reef from its id and speaks of the year before while January holds little', () => {
-		expect(sentences(today)[0]).toContain('At Made Up Bank (9.0 heat weeks)');
+		expect(sentences(today)).toEqual([
+			'1 of our 2 reefs is at eight heat weeks or more, where sensitive corals are likely to die, on 5 January.',
+			'Made Up Bank (9.0 heat weeks).'
+		]);
 		expect(reefName('cabo-pulmo')).toBe('Cabo Pulmo');
 		const view = reefView(history, today, 'all', '');
 		expect(view.marks.map((m) => [m.label, m.value])).toContainEqual([

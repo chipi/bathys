@@ -79,26 +79,22 @@ export const reefName = (id: string) =>
 		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
 		.join(' ');
 
+// As the Reefs view of Pulse says it: the count, the level and the day; then each reef at it.
 export function reefSentences(a: Today): string[] {
-	const level = 'the level where sensitive corals are likely to die';
-	const [first, second] = a.facts
+	const hot = a.facts
 		.filter((one) => one.key === 'reef-at-eight')
-		.map((one) => ({
-			name: reefWords.named[one.subject!] ?? reefName(one.subject!),
-			weeks: Number(one.value).toFixed(1)
-		}));
-	if (!first) return [`None of our ${a.of} reefs is at eight heat weeks or more.`];
-	if (a.value === 1) {
-		return [`At ${first.name} (${first.weeks} heat weeks) the heat stands at ${level}.`];
-	}
-	if (a.value === 2) {
-		return [
-			`At ${first.name} (${first.weeks} heat weeks) and ${second.name} (${second.weeks}) the heat stands at ${level}.`
-		];
-	}
-	return [
-		`At ${a.value} of our ${a.of} reefs the heat stands at ${level}; the most is at ${first.name}, ${first.weeks} heat weeks.`
+		.map(
+			(one) =>
+				`${reefWords.named[one.subject!] ?? reefName(one.subject!)} (${Number(one.value).toFixed(1)} heat weeks)`
+		);
+	const out = [
+		`${a.value} of our ${a.of} reefs ${a.value === 1 ? 'is' : 'are'} at eight heat weeks or more, where sensitive corals are likely to die, on ${shortDay(a.day)}.`
 	];
+	if (hot.length) {
+		const list = hot.length > 1 ? `${hot.slice(0, -1).join(', ')} and ${hot.at(-1)}` : hot[0];
+		out.push(`${list.charAt(0).toUpperCase()}${list.slice(1)}.`);
+	}
+	return out;
 }
 
 export function ninoSentences(a: Today): string[] {

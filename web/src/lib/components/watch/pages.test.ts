@@ -77,6 +77,7 @@ describe('the list of what we watch', () => {
 			'/data/watch/el-nino',
 			'/data/watch/seas',
 			'/data/watch/places-today',
+			'/data/watch/reef-heat',
 			'/data/watch/ocean-floats'
 		]);
 		expect(text(body).replace('1997', '')).not.toMatch(/\d/);
@@ -207,7 +208,7 @@ describe('the ways in from Sources and credits', () => {
 		expect(hrefs(body)).toContain('/data/watch');
 		expect(hrefs(body)).toContain('/data/watch/marine-heatwaves');
 		expect(hrefs(body)).toContain('/data/watch/seas');
-		expect(hrefs(body)).not.toContain('/data/watch/reef-heat');
+		expect(hrefs(body)).toContain('/data/watch/reef-heat');
 	});
 
 	it('marks the tab of the page it stands on', () => {
