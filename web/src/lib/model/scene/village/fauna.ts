@@ -387,7 +387,13 @@ function skin(beat: number, time: { value: number }) {
 	return material;
 }
 
-export function animals(all: Life[], small: boolean, ground?: Ground) {
+export function animals(
+	all: Life[],
+	small: boolean,
+	ground?: Ground,
+	// Puts a material under the water's rule of colour.
+	wetten: (material: THREE.MeshStandardMaterial) => void = () => {}
+) {
 	const random = seeded(91);
 	const group = new THREE.Group();
 	const time = { value: 0 };
@@ -396,7 +402,10 @@ export function animals(all: Life[], small: boolean, ground?: Ground) {
 		const way = WAYS[kind.kind];
 		const crowd = kind.count > 8;
 		const count = Math.max(1, Math.round(kind.count * (small && crowd ? 0.6 : 1)));
-		const mesh = new THREE.InstancedMesh(make(kind.kind, random), skin(way.beat, time), count);
+		const material = skin(way.beat, time);
+		// The parrot is in the dry, and shows in the dry's colours.
+		if (kind.kind !== 'parrot') wetten(material);
+		const mesh = new THREE.InstancedMesh(make(kind.kind, random), material, count);
 		mesh.frustumCulled = false;
 		mesh.name = kind.kind;
 		let centre = new THREE.Vector3(...kind.at);

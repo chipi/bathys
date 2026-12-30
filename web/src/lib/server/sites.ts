@@ -41,8 +41,20 @@ export function siteStill(id: string) {
 
 // What the scene draws; the words stay on the page.
 export function siteData(site: SiteFile): SiteData {
-	const { finishes, glow, parts, figures, reef, life, bubbles, lights, water, saucer, places } =
-		site;
+	const {
+		finishes,
+		glow,
+		parts,
+		figures,
+		reef,
+		life,
+		bubbles,
+		lights,
+		water,
+		ships,
+		saucer,
+		places
+	} = site;
 	const stops = site.stops.map(({ id, eye, look, eye_narrow, look_narrow, hide, wide }) => ({
 		id,
 		eye,
@@ -62,6 +74,7 @@ export function siteData(site: SiteFile): SiteData {
 		bubbles,
 		lights,
 		water,
+		ships,
 		saucer,
 		places,
 		stops
@@ -86,6 +99,7 @@ export function siteView(site: SiteFile) {
 			id: stop.id,
 			title: stop.title,
 			text: stop.text,
+			ours: stop.ours,
 			sources: cite.grouped(stop.citations)
 		})),
 		things: site.things.map((thing) => ({

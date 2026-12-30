@@ -63,6 +63,17 @@ export interface Params {
 	blades?: number;
 	hub_diameter?: number;
 	blade_width?: number;
+	// skin
+	rows?: Point[][];
+	ribbons?: number;
+	crease?: number;
+	// The height a sheet's outer side looks away from, for its ribbons.
+	centre?: number;
+	// compound
+	move?: Point;
+	// rail
+	every?: number;
+	bars?: number;
 	// tube and line
 	path?: Point[];
 	segments?: Point[][] | number;
@@ -153,6 +164,8 @@ export type Shape =
 	| 'bulkhead'
 	| 'sphere_strap'
 	| 'line'
+	| 'skin'
+	| 'rail'
 	| 'paint';
 
 export interface Features {

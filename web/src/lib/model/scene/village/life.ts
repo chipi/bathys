@@ -95,11 +95,8 @@ function figure(pose: Figure['pose'], suit: Figure['suit'], shirt: string) {
 			const foot: P = [-0.8, 0.16 * s - 0.06, 0.15 * s];
 			limb(look.legs, [0.02, 0, 0.1 * s], knee, 0.092, 0.064);
 			limb(look.legs, knee, foot, 0.062, 0.042);
-			const fin = new THREE.CylinderGeometry(0.11, 0.045, 0.5, 8).scale(1, 1, 0.16);
-			fin
-				.rotateX(Math.PI / 2)
-				.rotateZ(Math.PI / 2 - 0.2 * s)
-				.translate(foot[0] - 0.24, foot[1] + 0.05 * s, foot[2]);
+			const fin = new THREE.CylinderGeometry(0.11, 0.045, 0.5, 8).scale(0.16, 1, 1);
+			fin.rotateZ(Math.PI / 2 - 0.2 * s).translate(foot[0] - 0.24, foot[1] + 0.05 * s, foot[2]);
 			add('#2c3a46', fin);
 			const elbow: P = s > 0 ? [0.72, -0.1, 0.27] : [0.22, -0.13, -0.27];
 			const hand: P = s > 0 ? [0.98, -0.08, 0.2] : [-0.02, -0.19, -0.22];
@@ -127,13 +124,19 @@ function figure(pose: Figure['pose'], suit: Figure['suit'], shirt: string) {
 	return mergeGeometries(out);
 }
 
-export function figures(all: Figure[]) {
+export function figures(all: Figure[], wetten: (material: THREE.MeshStandardMaterial) => void) {
 	const groups = new Map<string, THREE.Group>();
+	// Those indoors are in the dry; the divers are in the sea.
 	const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
+	const sea = material.clone();
+	wetten(sea);
 	all.forEach((one, i) => {
 		const group = groups.get(one.group) ?? new THREE.Group();
 		groups.set(one.group, group);
-		const mesh = new THREE.Mesh(figure(one.pose, one.suit, SHIRTS[i % SHIRTS.length]), material);
+		const mesh = new THREE.Mesh(
+			figure(one.pose, one.suit, SHIRTS[i % SHIRTS.length]),
+			one.pose === 'swim' ? sea : material
+		);
 		mesh.position.set(...one.at);
 		mesh.rotation.y = -one.turn;
 		if (one.pose === 'swim') mesh.rotation.z = (i % 2 ? 1 : -1) * 0.16;
@@ -166,15 +169,16 @@ export function bubbles(sources: SiteData['bubbles']) {
 		vertexShader: `attribute float seed; uniform float time, scale; varying float vA;
       void main() {
         float rise = -position.y - 0.1;
-        float t = fract(time * (0.55 + seed * 0.3) / rise + seed * 7.31);
+        float speed = 0.22 + seed * 0.14;
+        float t = fract(time * speed / rise + seed * 7.31);
         vec3 p = position;
         p.y += t * rise;
-        p.x += sin(t * 37.0 + seed * 40.0) * 0.14 + (fract(seed * 13.0) - 0.5) * t * 1.3;
-        p.z += cos(t * 29.0 + seed * 60.0) * 0.14 + (fract(seed * 29.0) - 0.5) * t * 1.3;
+        p.x += sin(t * 37.0 + seed * 40.0) * 0.12 + (fract(seed * 13.0) - 0.5) * t * 0.5;
+        p.z += cos(t * 29.0 + seed * 60.0) * 0.12 + 0.26 * t * rise / speed;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         vA = (1.0 - t * 0.5) * smoothstep(0.5, 2.0, -mv.z) * exp(-max(-mv.z - 8.0, 0.0) * 0.035);
         gl_Position = projectionMatrix * mv;
-        gl_PointSize = clamp(scale * (0.02 + seed * seed * 0.07) * (1.0 + t) / -mv.z, 1.5, 22.0);
+        gl_PointSize = clamp(scale * (0.02 + seed * seed * 0.07) * pow((10.33 - position.y) / (10.33 - p.y), 0.3333) / -mv.z, 1.5, 22.0);
       }`,
 		fragmentShader: `varying float vA;
       void main() {

@@ -147,48 +147,77 @@ float n3(vec3 p) {
 }`;
 
 /**
- * Red goes first with depth, then yellow: what lies deep turns blue and grey, except where a lamp of the
- * village reaches it. With `grain`, the surface is also broken up finely, as rock is.
+ * What the sea takes from colour, one rule for everything in it: red goes first, then green, along the
+ * way the light came down and the way from the thing to the eye; for a lamp, from the lamp and on to the
+ * eye. About half of what red loses in nature, so that colours can still be seen. The haze takes each
+ * colour at its own rate too. With `grain`, the surface is broken up finely, as rock is. A material's
+ * own changes to its shader are kept.
  */
-export function underwater(material: THREE.MeshStandardMaterial, lamps: Lamps, grain = 0) {
+export function underwater(
+	material: THREE.MeshStandardMaterial,
+	lamps: Lamps,
+	grain = 0,
+	wet: { value: number } = { value: 1 }
+) {
 	const count = Math.max(1, lamps.length);
-	material.customProgramCacheKey = () => `water|${grain}`;
-	material.onBeforeCompile = (shader) => {
+	const before = material.onBeforeCompile;
+	const own = Object.hasOwn(material, 'customProgramCacheKey')
+		? material.customProgramCacheKey()
+		: String(before);
+	material.customProgramCacheKey = () => `${own}|water|${grain}|${count}`;
+	material.onBeforeCompile = (shader, renderer) => {
+		before.call(material, shader, renderer);
 		shader.uniforms.uLamps = { value: lamps.map((l) => new THREE.Vector4(...l.at, l.reach)) };
+		shader.uniforms.uWet = wet;
 		shader.vertexShader = shader.vertexShader
-			.replace('#include <common>', '#include <common>\nvarying vec3 vAt;')
+			.replace('#include <common>', '#include <common>\nvarying vec3 vWet;')
 			.replace(
 				'#include <project_vertex>',
 				`#include <project_vertex>
-        vec4 at = vec4(transformed, 1.0);
-        #ifdef USE_INSTANCING
-          at = instanceMatrix * at;
-        #endif
-        vAt = (modelMatrix * at).xyz;`
+        {
+          vec4 at = vec4(transformed, 1.0);
+          #ifdef USE_INSTANCING
+            at = instanceMatrix * at;
+          #endif
+          vWet = (modelMatrix * at).xyz;
+        }`
 			);
 		shader.fragmentShader = shader.fragmentShader
 			.replace(
 				'#include <common>',
-				`#include <common>\nuniform vec4 uLamps[${count}];\nvarying vec3 vAt;\n${NOISE}`
+				`#include <common>\nuniform vec4 uLamps[${count}];\nuniform float uWet;\nvarying vec3 vWet;\n${NOISE}`
 			)
 			.replace(
-				'#include <color_fragment>',
-				`#include <color_fragment>
-        {
-          float lamp = 0.0;
-          for (int i = 0; i < ${count}; i++) lamp = max(lamp, 1.0 - smoothstep(0.0, uLamps[i].w * 0.85, distance(vAt, uLamps[i].xyz)));
-          float deep = max(-vAt.y - 4.0, 0.0);
-          vec3 left = exp(-deep * vec3(0.085, 0.022, 0.006));
-          diffuseColor.rgb *= mix(left, vec3(1.0), lamp);
-          ${grain ? 'diffuseColor.rgb *= 0.55 + 0.6 * n3(vAt * 2.3) + 0.3 * n3(vAt * 9.0);' : ''}
-        }`
+				'#include <lights_physical_fragment>',
+				`{
+          float eye = distance(vWet, cameraPosition);
+          vec3 rate = vec3(0.07, 0.022, 0.015);
+          float lamp = 0.0, way = 0.0;
+          for (int i = 0; i < ${count}; i++) {
+            float d = distance(vWet, uLamps[i].xyz);
+            float close = 1.0 - smoothstep(0.0, uLamps[i].w * 0.85, d);
+            if (close > lamp) { lamp = close; way = d; }
+          }
+          // The way to the eye counts for half: the water is drawn about twice as clear as it is.
+          vec3 sun = exp(-max(max(-vWet.y, 0.0) + eye * 0.5 - 6.0, 0.0) * rate);
+          vec3 lit = exp(-max(way + eye * 0.35 - 6.0, 0.0) * rate);
+          diffuseColor.rgb *= mix(vec3(1.0), mix(sun, lit, lamp), uWet);
+          ${grain ? 'diffuseColor.rgb *= 0.55 + 0.6 * n3(vWet * 2.3) + 0.3 * n3(vWet * 9.0);' : ''}
+        }
+        #include <lights_physical_fragment>`
+			)
+			.replace(
+				'#include <fog_fragment>',
+				`#ifdef USE_FOG
+          gl_FragColor.rgb = mix(fogColor, gl_FragColor.rgb, mix(vec3(exp(-pow(fogDensity * vFogDepth, 2.0))), exp(-vec3(0.034, 0.019, 0.016) * max(vFogDepth - 4.0, 0.0)), uWet));
+        #endif`
 			);
 		if (grain) {
 			shader.fragmentShader = shader.fragmentShader.replace(
 				'#include <normal_fragment_maps>',
 				`#include <normal_fragment_maps>
         {
-          float h = (n3(vAt * 2.6) + n3(vAt * 7.0) * 0.4 + n3(vAt * 19.0) * 0.12) * ${grain.toFixed(3)};
+          float h = (n3(vWet * 2.6) + n3(vWet * 7.0) * 0.4 + n3(vWet * 19.0) * 0.12) * ${grain.toFixed(3)};
           vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition);
           vec3 r1 = cross(sy, normal), r2 = cross(normal, sx);
           float det = dot(sx, r1);

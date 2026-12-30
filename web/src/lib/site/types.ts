@@ -5,7 +5,21 @@ export interface SitePart extends Pick<ScenePart, 'id' | 'finish' | 'position' |
 	group: string;
 	// A lid is left out by the stops that look inside.
 	layer?: string;
-	shape: 'box' | 'cylinder' | 'torus' | 'tube' | 'lathe' | 'sweep' | 'prism' | 'gores' | 'faces';
+	shape:
+		| 'box'
+		| 'cylinder'
+		| 'torus'
+		| 'tube'
+		| 'lathe'
+		| 'sweep'
+		| 'prism'
+		| 'gores'
+		| 'faces'
+		| 'skin'
+		| 'plate'
+		| 'propeller'
+		| 'compound';
+	mirror?: boolean;
 	params: Record<string, unknown>;
 }
 
@@ -80,6 +94,18 @@ export interface Water {
 	// [depth in metres, colour, share of the day's light], from the surface down.
 	colours: [number, string, number][];
 	fog: number;
+	// Where air holds the water out: [x, z, radius, from y, to y].
+	air: [number, number, number, number, number][];
+}
+
+/** A ship overhead, as a part list in her own frame: x forward, y up from the keel. */
+export interface Ship {
+	finishes: Record<string, Finish>;
+	parts: SitePart[];
+	// The height of her waterline over her keel, and where she lies.
+	level: number;
+	position: Point;
+	turn: number;
 }
 
 /** What `/site/{id}.json` holds: what is drawn, and none of the page's words. */
@@ -93,6 +119,7 @@ export interface SiteData {
 	bubbles: { at: Point; count: number; spread: number }[];
 	lights: { at: Point; colour: string; intensity: number; reach: number }[];
 	water: Water;
+	ships: Ship[];
 	// `leave` names parts of the model that are not drawn here.
 	saucer: { model: string; position: Point; turn: number; leave?: string[] };
 	places: { name: string; at: Point }[];
@@ -114,7 +141,8 @@ export interface SiteFile extends Omit<SiteData, 'stops'> {
 	note: string;
 	about: string[];
 	things: { name: string; asset?: string; how: string; citations: Citation[] }[];
-	stops: (SiteStop & { title: string; text: string; citations: Citation[] })[];
+	// `ours` is the sentence of a stop's text on what is our own, shown without being asked for.
+	stops: (SiteStop & { title: string; text: string; ours?: string; citations: Citation[] })[];
 	then_now?: {
 		title: string;
 		then: string;

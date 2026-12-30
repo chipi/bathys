@@ -13,7 +13,7 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 		dataHref: string;
 		craftHref: string | null;
 		still?: { src: string; alt: string };
-		stops: { id: string; title: string; text: string }[];
+		stops: { id: string; title: string; text: string; ours?: string }[];
 	}
 
 	let { name, dataHref, craftHref, still, stops }: Props = $props();
@@ -147,6 +147,12 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 			<button type="button" aria-label={words.further} onclick={() => visit?.nudge(0, 0, 1.33)}>
 				−
 			</button>
+			<button type="button" aria-label={words.up} onclick={() => visit?.nudge(0, -0.18, 1)}>
+				⤒
+			</button>
+			<button type="button" aria-label={words.down} onclick={() => visit?.nudge(0, 0.18, 1)}>
+				⤓
+			</button>
 			{#if !less}
 				<button
 					type="button"
@@ -159,11 +165,13 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 		</div>
 		<div class="mv-foot">
 			<div class="mv-caption" aria-live="polite">
+				<p class="mv-note">{words.ours}</p>
 				<h2>{stop.title}</h2>
 				<p>{more ? stop.text : line}</p>
+				{#if !more && stop.ours && !line.includes(stop.ours)}<p class="mv-ours">{stop.ours}</p>{/if}
 				{#if line !== stop.text}
 					<button type="button" aria-expanded={more} onclick={() => (more = !more)}>
-						{more ? 'Less' : 'More'}
+						{more ? words.less : words.more}
 					</button>
 				{/if}
 			</div>
@@ -228,6 +236,9 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 		position: absolute;
 		inset-block-start: 12px;
 		inset-inline-end: 12px;
+		inset-inline-start: 12px;
+		justify-content: flex-end;
+		flex-wrap: wrap;
 		display: flex;
 		gap: 6px;
 	}
@@ -258,6 +269,18 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 		pointer-events: none;
 	}
 	.mv-caption,
+	.mv-caption p.mv-note {
+		display: block;
+		margin-block-end: 4px;
+		font: 0.72rem var(--text-font);
+		color: var(--muted);
+	}
+	.mv-caption p.mv-ours {
+		display: block;
+		margin-block-start: 4px;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
 	.mv-way {
 		pointer-events: auto;
 		text-shadow: 0 1px 8px #000;
