@@ -3,6 +3,7 @@
 import { dayFile, heldDays, oneDay, type EvidenceRecord } from '#lib/api.ts';
 import { decode, type DayData } from '#lib/dayfile/decode.ts';
 import type { Variable } from '#lib/dayfile/ramps.ts';
+import { readValid } from '#lib/dayfile/valid.ts';
 
 export type DayLayer =
 	| { phase: 'off' }
@@ -57,7 +58,7 @@ export function createDayLayer(tell: (next: DayLayer) => void) {
 			const file = await dayFile(one.day, one.rev, signal);
 			if (file === 'not held') return noValue;
 			if (file === 'unavailable') return failed;
-			day = await decode(file);
+			day = readValid(await decode(file));
 			if (day.day !== one.day) return failed;
 		}
 		keep(key, day);

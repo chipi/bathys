@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.44 · 2026-12-30  
+> **Status** · v0.45 · 2026-12-30  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -184,10 +184,10 @@ provider) and a reuse kit for a chart (citation, image, credit line, no
 data). There is no API documentation, there are no downloads, and V1 has
 no form or link for reporting an error (D9).
 
-Proposed (PRD-009, not built): the data products at `/data/products`, with a page for each at
-`/data/products/{id}`: the question it answers, today's value, how it is made, its limits, freshness, sources,
-where it appears and how to read, cite, reuse and link it. Sources and credits leads to them from its top. They
-add no download and no address for programs.
+Under Data also stands **What we watch**, at `/data/watch` (PRD-009, UXS-021): a list of the questions, each with
+today's answer, and a page for each at `/data/watch/{id}` (UXS-022). Two underlined tabs join it with Sources and
+credits, and a block at the top of Sources leads to it. A question whose product does not answer is neither listed
+nor linked; built today: all seven. It adds no download and no address for programs.
 
 The footer pages stand beside it: **Credits** (every reused image and
 text, with author, licence and where it is used), **Colophon** (what
@@ -305,8 +305,8 @@ design flavours and is not part of the product.
 | Every science article | `/science/articles` | not in the mock-up | Built. No science section takes the id `articles` |
 | Lab | `/lab` | `lab.html` | After V1 (D44) |
 | Sources and credits | `/data` | `sources.html` | Locked |
-| Data products | `/data/products` | not in the mock-up | Proposed (PRD-009); not built |
-| One data product | `/data/products/{id}` | not in the mock-up | Proposed (PRD-009); not built |
+| What we watch | `/data/watch` | not in the mock-up | Built (PRD-009, UXS-021) |
+| One question we watch | `/data/watch/{id}` | not in the mock-up | Built for `ocean-temperature`, `marine-heatwaves`, `el-nino`, `seas`, `places-today`, `reef-heat` and `ocean-floats` (UXS-022) |
 | Credits, Colophon, Library | `/credits`, `/colophon`, `/library` | `credits.html`, `colophon.html`, `library.html` | Proposed (RFC-007) |
 | About this project, Privacy | `/about`, `/privacy` | not in the mock-up | Built |
 | Sitemap and robots file | `/sitemap.xml`, `/robots.txt` | not in the mock-up | Built; only where the site's address is set (RFC-020) |
@@ -444,7 +444,7 @@ every row.
 | lab (after V1) | none | none in V1; its instruments are inside science | PRD-006 | UXS-008 |
 | contents | every science article, story, feature article, Atlas entry and reference page | the not-found page, search | none | UXS-010 |
 | about and privacy | the source code, credits, colophon | the footer, More on a phone, search | none | UXS-003 |
-| data | providers; proposed, from its data products, every surface that shows one | the bar (More on a phone), the footer, home; proposed, a number on pulse, a figure or a science article | PRD-007, PRD-009 | UXS-009; one for the data products follows |
+| data | providers; from What we watch, pulse, globe, atlas, science and home | the bar (More on a phone), the footer, home, search; to What we watch also "See it now" of a science article | PRD-007, PRD-009 | UXS-009, UXS-021, UXS-022 |
 
 Home's visual contract is UXS-010, which also draws the Atlas index.
 UXS-003, the shell, draws the Science Lens.
@@ -581,6 +581,8 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.45 · 2026-12-30 · The catalogue of data products is "What we watch", at `/data/watch` (PRD-009),
+  built with UXS-021 and UXS-022: §surfaces/data, §url-structure, §surface-map.
 - v0.44 · 2026-12-30 · Pulse shows four views, Heat, Ice, Reefs and Slow changes: §surfaces/pulse, §url-structure,
   §surface-map (UXS-018, UXS-019, UXS-020).
 - v0.43 · 2026-12-30 · Data products proposed under `/data` (PRD-009): §surfaces/data, §url-structure, §surface-map.

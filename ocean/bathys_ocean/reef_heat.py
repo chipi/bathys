@@ -26,10 +26,15 @@ from pathlib import Path
 from typing import Callable, Sequence
 
 import httpx
-from sqlalchemy import select
 
-from . import dayfile, interactive_build as built, oisst, reef_heat_data as data, roots, runs
-from .tables import ocean_dataset, ocean_evidence
+from . import (
+    dayfile,
+    interactive_build as built,
+    products,
+    reef_heat_data as data,
+    roots,
+    watch,
+)
 
 ID = "reef-heat"
 JOB = "reef-heat"
@@ -48,6 +53,7 @@ TITLE = "Daily Global 5km Satellite Coral Bleaching Heat Stress Products, Versio
 SHORT_NAME = "NOAA Coral Reef Watch"
 LANDING_URL = "https://coralreefwatch.noaa.gov/product/5km/index.php"
 LICENCE = "Public domain; may be distributed freely, with credit"
+METHOD_URL = "https://coralreefwatch.noaa.gov/product/5km/methodology.php"
 LICENCE_URL = "https://coralreefwatch.noaa.gov/satellite/docs/recommendations_crw_citation.php"
 CREDIT = (
     "NOAA Coral Reef Watch. 2018, updated daily. NOAA Coral Reef Watch Version 3.1 Daily Global "
@@ -55,12 +61,25 @@ CREDIT = (
     f"NOAA Coral Reef Watch. {LANDING_URL}"
 )
 
+DATASET = products.Dataset(
+    provider=PROVIDER,
+    dataset_id=DATASET_ID,
+    version=VERSION,
+    title=TITLE,
+    short_name=SHORT_NAME,
+    landing_url=LANDING_URL,
+    licence=LICENCE,
+    licence_url=LICENCE_URL,
+    credit_text=CREDIT,
+    cadence="daily",
+    doi=None,
+)
+
 #: ``url`` written to ``path``; False where the provider has no such file.
 Fetch = Callable[[str, Path], bool]
 
 
-class CheckFailed(ValueError):
-    """An input or a result that must not be published."""
+CheckFailed = products.CheckFailed
 
 
 def daily_url(kind: str, day: date) -> str:
@@ -211,6 +230,89 @@ def _required(found: Read | None, url: str) -> Read:
     return found
 
 
+def _page(day: date, reefs: list[dict], share: float, grid, fetched: datetime) -> watch.Stored:
+    """What "What we watch" says of the product (``watch``)."""
+    hot = sorted((r for r in reefs if r["now"] >= data.DYING), key=lambda r: (-r["now"], r["id"]))
+    facts = [
+        watch.Fact(key="reef-at-eight", value=r["now"], unit="weeks", day=day, subject=r["id"])
+        for r in hot
+    ]
+    facts.append(watch.Fact(key="share-tropics", value=share, unit="%", day=day))
+    first = date(data.FIRST_YEAR, 1, 1)
+
+    def series(key: str, name: str, choice: str, unit: str, values: list) -> watch.Series:
+        return watch.Series(
+            key=key, name=name, choice=choice, unit=unit, step="year", first=first, values=values
+        )
+
+    def counted(level: float) -> list[int]:
+        return [sum(year >= level for year in of) for of in zip(*(r["years"] for r in reefs))]
+
+    history = [
+        series("at-four", "Reefs at 4 heat weeks or more", "all", "count", counted(data.BLEACHING)),
+        series("at-eight", "Reefs at 8 heat weeks or more", "all", "count", counted(data.DYING)),
+        *(series(r["id"], r["short"], "reef", "weeks", r["years"]) for r in reefs),
+    ]
+    points = [
+        watch.Point(lon=r["lon"], lat=r["lat"], name=r["short"], code=data.class_of(r["now"]))
+        for r in reefs
+    ]
+    of_map = watch.small_map(
+        grid,
+        day,
+        ("4 heat weeks or more", "8 or more", "12 or more"),
+        f"The heat of {watch.long_day(day)} in heat weeks, with our reefs.",
+        points,
+    )
+    return watch.Stored(
+        today=watch.Said(
+            id=ID,
+            question="How long have our reefs been too warm?",
+            value=len(hot),
+            of=len(reefs),
+            unit="count",
+            subject="our reefs",
+            day=day,
+            newest_input_day=day,
+            last_loaded=fetched.date(),
+            lag_days=0,
+            preliminary=True,
+            facts=facts,
+            method_version=METHOD_VERSION,
+            published_at=watch.now(),
+            provider=SHORT_NAME,
+            provider_delay_days=1,
+        ),
+        history=watch.History(series=history, preliminary=[], marks=[]),
+        map=of_map,
+        citation=watch.citation(
+            "Reef heat",
+            "our reefs, degree heating weeks",
+            METHOD_VERSION,
+            day,
+            fetched,
+            f"{len(hot)} of {len(reefs)} reefs at 8 heat weeks or more",
+            source=CREDIT,
+            credited=f"{SHORT_NAME}, version {VERSION}.",
+            url=LANDING_URL,
+            licence=LICENCE,
+        ),
+        method=watch.method(
+            METHOD_VERSION,
+            first,
+            (
+                watch.Source(name=TITLE, url=LANDING_URL, says=LICENCE),
+                watch.Source(
+                    name="Coral Reef Watch, how the heat stress is worked out",
+                    url=METHOD_URL,
+                    says="",
+                ),
+            ),
+        ),
+        drawing=watch.MapDrawing(info=of_map),
+    )
+
+
 def build(
     root: Path, out: Path, fetch: Fetch, reefs: Sequence[data.Reef], today: date
 ) -> tuple[built.Bundle, str]:
@@ -296,8 +398,7 @@ def build(
     listed = [f.input() for f in held] + day_inputs
     listed.append({"file": "places", "sha256": hashlib.sha256(places).hexdigest()})
     record_of = {"product": ID, "method": {"version": METHOD_VERSION}, "inputs": listed}
-    manifest = (json.dumps(record_of, indent=1) + "\n").encode("utf-8")
-    rev = hashlib.sha256(manifest).hexdigest()[:16]
+    manifest, _ = products.manifest_bytes(record_of)
     said = {
         "id": ID,
         "shown": day.isoformat(),
@@ -307,82 +408,33 @@ def build(
         "map": described,
         "reefs": said_reefs,
     }
-    folder = out / ID / rev
-    folder.mkdir(parents=True, exist_ok=True)
     body = gzip.compress(grid.tobytes(), compresslevel=9, mtime=0)
-    dayfile._publish(folder, f"frames-{day.year}.bin.gz", body)
     text = json.dumps(said, separators=(",", ":"), ensure_ascii=False)
-    dayfile._publish(folder, "data.json", text.encode("utf-8"))
-    dayfile._publish(folder, "manifest.json", manifest)
+    small = data.classes_of(newest["dhw"])
+    fetched = datetime.fromisoformat(max(f.retrieved_at for f in held))
+    page = _page(day, said_reefs, share, small, fetched)
+    files = {
+        f"frames-{day.year}.bin.gz": body,
+        watch.MAP_FILE: gzip.compress(small.tobytes(), compresslevel=9, mtime=0),
+        watch.PAGE_FILE: json.dumps(watch.stored(page), separators=(",", ":")).encode("utf-8"),
+    }
+    made = products.publish_files(out, ID, manifest, text.encode("utf-8"), files)
     # Older days' files are not needed again: their digests stand in the manifests.
     for old in (root / "raw" / "crw").iterdir():
         if old not in newest.values():
             old.unlink()
     retrieved = max([f.retrieved_at for f in held])
-    return built.Bundle(ID, rev, folder, manifest, []), retrieved
-
-
-def record(conn, bundle: built.Bundle, retrieved_at: str) -> int:
-    """The dataset's row and the bundle's evidence record, its manifest. What the row says of
-    showing is changed only by ``dataset-show``."""
-    from sqlalchemy.dialects.postgresql import insert
-
-    described = {
-        "title": TITLE,
-        "short_name": SHORT_NAME,
-        "doi": None,
-        "landing_url": LANDING_URL,
-        "licence": LICENCE,
-        "licence_url": LICENCE_URL,
-        "credit_text": CREDIT,
-        "cadence": "daily",
-    }
-    conn.execute(
-        insert(ocean_dataset)
-        .values(provider=PROVIDER, dataset_id=DATASET_ID, **described)
-        .on_conflict_do_update(index_elements=["provider", "dataset_id"], set_=described)
-    )
-    shown = date.fromisoformat(json.loads((bundle.folder / "data.json").read_bytes())["shown"])
-    digest = hashlib.sha256(bundle.manifest).hexdigest()
-    name = f"{bundle.id}.{bundle.rev[:12]}.json"
-    conn.execute(
-        insert(ocean_evidence)
-        .values(
-            kind="observation",
-            dataset_id=DATASET_ID,
-            dataset_version=VERSION,
-            variables="degree_heating_week,bleaching_alert_area",
-            file_name=name,
-            source_url=BASE,
-            product_state="preliminary",
-            retrieved_at=datetime.fromisoformat(retrieved_at),
-            size_bytes=len(bundle.manifest),
-            sha256=digest,
-            period_start=date(data.FIRST_YEAR, 1, 1),
-            period_end=shown,
-            method_version=METHOD_VERSION,
-        )
-        .on_conflict_do_nothing(constraint="ocean_evidence_file_sha")
-    )
-    return conn.execute(
-        select(ocean_evidence.c.id).where(
-            ocean_evidence.c.file_name == name, ocean_evidence.c.sha256 == digest
-        )
-    ).scalar_one()
+    return made, retrieved
 
 
 def publish(
     root: Path, fetch: Fetch, reefs: Sequence[data.Reef] | None = None, today: date | None = None
 ) -> int:
     """One run: builds, records and names the revision, the pointer last. Returns 1 when a new
-    revision stands and 0 when the inputs are those of the one that does."""
-    from podcast_scraper.db.engines import rw_engine
-
+    revision stands and 0 when the inputs are those of the one that does, which is named again: a
+    database made anew holds other ids than the pointer."""
     out = built.bundles_dir(root)
-    try:
-        current = json.loads((out / ID / "current.json").read_bytes())["rev"]
-    except FileNotFoundError:
-        current = None
+    before = products.current_rev(out, ID)
     bundle, retrieved = build(
         root,
         out,
@@ -390,37 +442,23 @@ def publish(
         data.reefs_of(roots.content_dir()) if reefs is None else reefs,
         today or datetime.now(timezone.utc).date(),
     )
-    with rw_engine().begin() as conn:
-        evidence_id = record(conn, bundle, retrieved)
-    # Named again where nothing is new: a database made anew holds other ids than the pointer.
-    built.point(out, bundle, evidence_id)
-    built.prune(out / ID, bundle.rev)
-    return int(bundle.rev != current)
+    shown = date.fromisoformat(json.loads((bundle.folder / "data.json").read_bytes())["shown"])
+    products.stand(
+        out,
+        bundle,
+        DATASET,
+        date(data.FIRST_YEAR, 1, 1),
+        shown,
+        product_state="preliminary",
+        retrieved_at=datetime.fromisoformat(retrieved),
+        variables="degree_heating_week,bleaching_alert_area",
+        source_url=BASE,
+    )
+    return int(bundle.rev != before)
 
 
-def parse(argv) -> argparse.Namespace:
-    ns = argparse.ArgumentParser(prog="podcast_scraper reef-heat").parse_args(list(argv))
-    ns.command = "reef-heat"
-    return ns
+parse = products.parser(ID)
 
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
-    root = oisst.data_dir()
-    changed: list[int] = []
-
-    def work(_: date) -> int:
-        with httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=240) as http:
-            changed.append(publish(root, web_fetch(http)))
-        return changed[-1]
-
-    job = runs.Job(name=JOB, dataset_id=DATASET_ID, work=work, max_attempts=2)
-    try:
-        ran = runs.run(job, [datetime.now(timezone.utc).date()])
-    except (LookupError, ValueError, OSError, httpx.HTTPError) as exc:
-        log.error("reef-heat: %s", exc)
-        return 1
-    if ran is None:
-        log.info("reef-heat: another process is running it")
-    else:
-        log.info("reef-heat: %s", "published" if changed[-1] else "nothing new")
-    return 0
+    return products.run(ID, DATASET_ID, log, lambda root, http: publish(root, web_fetch(http)))

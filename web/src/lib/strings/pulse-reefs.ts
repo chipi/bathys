@@ -128,7 +128,7 @@ export const reefs = {
 	list: {
 		title: 'How they are today',
 		lead: (day: string, since: number) =>
-			`Heat weeks on ${day}, and the most each reef has known since ${since}. A heat week is one week at 1 °C (1.8 °F) above the warmest usual month. Heat weeks are added up over the last twelve weeks; only days at least 1 °C (1.8 °F) above count, and half a week at 2 °C (3.6 °F) makes one heat week too. The warmest usual month is as it was around 1985 to 1993. From four, corals are at risk of bleaching; from eight, the sensitive ones are likely to begin to die. From twelve, many kinds of coral are likely to die; from twenty, nearly all.`,
+			`Heat weeks on ${day}, and the most each reef has known since ${since}. A heat week is one week at 1 °C (1.8 °F) above the warmest usual month. Heat weeks are added up over the last twelve weeks; only days at least 1 °C (1.8 °F) above count, and half a week at 2 °C (3.6 °F) makes one heat week too. The warmest usual month is as it was in 1985 to 1990 and 1993. From four, corals are at risk of bleaching; from eight, the sensitive ones are likely to begin to die. From twelve, many kinds of coral are likely to die; from twenty, nearly all.`,
 		rest: (shown: string, others: string, most: string) =>
 			`Shown: the ${shown} with the most heat today. The other ${others} ${others === 'one' ? 'has' : 'have'} ${most} heat weeks or less.`,
 		dying: 'at the level where sensitive corals are likely to die',
@@ -152,7 +152,7 @@ export const reefs = {
 		higher: 'What twelve and twenty mean',
 		events: 'The four global bleaching events, as Coral Reef Watch lists them',
 		state: (day: string, late: string) =>
-			stateLine(`Heat to ${day}`, 'the warmest month as it was around 1985 to 1993', late),
+			stateLine(`Heat to ${day}`, 'the warmest month as it was in 1985 to 1990 and 1993', late),
 		late: dataLate
 	},
 	// What a finger, the pointer or the arrow keys read from the drawings.

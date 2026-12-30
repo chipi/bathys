@@ -12,7 +12,7 @@ from typing import Callable
 import httpx
 import numpy as np
 
-from . import interactive_build as built, products, sea_month
+from . import interactive_build as built, named_areas, products, sea_month
 from .sea_slices import encode, ENCODE as SLICES, fill, LEVELS
 
 ID = "sea-this-month"
@@ -21,8 +21,8 @@ ENCODE = {"off": -10.0, "step": 0.1}
 BOTTOM = 2000
 #: The cut along the Equator: the mean of this many degrees either side of it, between these
 #: degrees east, down to this depth; the box of "Under the surface" (``sea-under``).
-HALF_WIDTH = 2.0
-WEST, EAST = 130.0, 281.0
+HALF_WIDTH = float(named_areas.EQUATOR_CUT.north)
+WEST, EAST = float(named_areas.EQUATOR_CUT.west), float(named_areas.EQUATOR_CUT.east)
 EQUATOR_BOTTOM = 400.0
 DATASET = products.Dataset(
     provider="Scripps Institution of Oceanography",

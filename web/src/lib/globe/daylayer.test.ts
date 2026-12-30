@@ -194,3 +194,14 @@ describe('a day layer', () => {
 		expect((await settled()).phase).toBe('failed');
 	});
 });
+
+it('hands the globe a day without the values its file declares invalid', async () => {
+	platform();
+	const { layer, told, settled } = await ready();
+
+	layer.choose('anom');
+	await settled();
+
+	const shown = told.at(-1)!;
+	expect(shown.phase === 'shown' && shown.day.outOfRange?.some(Boolean)).toBe(true);
+});

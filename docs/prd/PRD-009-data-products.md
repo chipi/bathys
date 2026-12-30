@@ -1,6 +1,6 @@
 # PRD-009 — Data products
 
-> **Status** · Draft v0.2 · 2026-12-30  
+> **Status** · Draft v0.3 · 2026-12-30  
 > **Sources** · The owner's request of 2026-12-30; PRD-002, PRD-007; [RFC-023](../rfc/RFC-023-data-products.md)  
 > **Audiences** · curious-non-specialist, diver, student-researcher, developer-data-user (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher, PA §audiences/developer-data-user)  
 > **Promises** · the-ocean-today, evidence-on-every-claim, science-you-can-check, open-data-with-terms (PA §promises/the-ocean-today, PA §promises/evidence-on-every-claim, PA §promises/science-you-can-check, PA §promises/open-data-with-terms)  
@@ -23,26 +23,28 @@ wrong. A list of sources says whose data came in. It does not say what was done 
 
 **What we watch.** One page lists the data products: ocean temperature, marine heatwaves, El Niño watch, the seas,
 our places today, reef heat and ocean floats. Each is a question, with today's answer or a small picture and the day
-it is of. A product that is not built, or whose source is not cleared, is not listed.
+it is of. A product that is not built, or whose source is not cleared, is not listed and not linked. The list is
+UXS-021 and the page UXS-022.
 
-**One product, one page.** It has its own address. In this order it gives:
+**One product, one page.** It has its own address. It is a page of a catalogue, calm and exact: it leads into
+Pulse, the Globe, the Atlas and Science and does not repeat their large pictures. In this order it gives:
 
-- the question it answers, and today's value or a small picture;
+- the question it answers, today's value in a sentence, and how fresh it is: the "as of" day, and late said once
+  with what it means. Where a map is the product itself, a small one stands beside it;
+- its history over time, as a chart to read by finger, with a few figures of it. Temperature and heatwaves, and
+  what follows from them, have a history from 2020; an earlier year shown for comparison is named as that;
+- where on Bathys it appears, with a link to each place;
 - how it is made, in plain words: what is measured, over which area, against which years;
 - its limits: what it cannot say, and what would make it wrong;
-- how fresh it is: the "as of" day, how often it is worked out, and current, late or unavailable;
-- its sources, each with provider, licence and credit line, and the way to the provider's own download;
-- where on Bathys it appears, with a link to each place;
-- its history over time, as a chart, and every change of method with its date. Temperature and heatwaves, and what
-  follows from them, have a history from 2020; an earlier year shown for comparison is named as that;
-- how to use it.
+- how to use it;
+- its method, each change of method with its date, and its sources with the way to the provider's own download.
 
 **How to use it.** Read it on this page. Cite it: a citation to copy, naming Bathys's method and its version, the
 data behind it, the day of the value and the page's address. Reuse its chart: the image to save, with the credit line
 to put beneath it, under the terms the page states. Link to it: the address stays. There is no file of numbers here
 and no address for programs; a reader who wants the numbers gets them from the people who made the measurements.
 
-**Where it lives.** The pages stand under Data, at `/data/products`. Data in the bar opens Sources and credits, and a
+**Where it lives.** The pages stand under Data, at `/data/watch`, under the name "What we watch". Data in the bar opens Sources and credits, and a
 block at its top leads to the products. A number on Pulse, on a figure or in an article leads to its product.
 
 ## Why now
@@ -74,7 +76,6 @@ gives the number more authority than it has, and quoting it correctly spreads th
 
 ## Open threads
 
-- UXS for the list and the product page, following once a prototype exists.
 - Reef heat shows Coral Reef Watch's own measure for our reefs; its method and the choice of reef pixels are checked
   against the literature before the page is built.
 
@@ -87,6 +88,8 @@ gives the number more authority than it has, and quoting it correctly spreads th
 
 ## Changelog
 
+- v0.3 · 2026-12-30 · The section is "What we watch", at `/data/watch`; the order of a product's page; no large
+  picture (the owner).
 - v0.2 · 2026-12-30 · No downloads or public address; histories from 2020; Coral Reef Watch's measure for reef heat;
   Data in the bar still opens Sources and credits.
 - v0.1 · 2026-12-30 · Created.
