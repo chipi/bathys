@@ -98,6 +98,8 @@ export interface Ground {
 	position: Float32Array;
 	index: number[];
 	normal: Float32Array;
+	// How deep in a crack each point lies, 0 to 1.
+	crack?: Float32Array;
 }
 
 /** The reef's surface as triangles, with the dark of its cracks at each point. */
@@ -288,7 +290,7 @@ function shapes(): Record<CoralKind, THREE.BufferGeometry> {
 	const table = [
 		shaded(branch(v(0, -0.05, 0), v(0.03, 0.29, 0), 0.1, 0.8, 7), 0.55),
 		shaded(plate.translate(0, 0.3, 0), 0.8),
-		...Array.from({ length: 46 }, () => {
+		...Array.from({ length: 30 }, () => {
 			const a = random() * Math.PI * 2;
 			const r = Math.sqrt(random()) * 0.56;
 			const from = v(Math.cos(a) * r, 0.31, Math.sin(a) * r);
@@ -309,7 +311,7 @@ function shapes(): Record<CoralKind, THREE.BufferGeometry> {
 		}
 	}
 	// A soft coral: a thick trunk, a few arms and many small clusters.
-	const soft = [shaded(branch(v(0, -0.04, 0), v(0, 0.2, 0), 0.075, 0.65, 7), 1.35)];
+	const soft = [shaded(branch(v(0, -0.04, 0), v(0, 0.2, 0), 0.11, 0.6, 7), 1.35)];
 	for (let i = 0; i < 6; i++) {
 		const a = (i / 6) * Math.PI * 2 + random();
 		const out = 0.1 + random() * 0.14;
@@ -317,12 +319,12 @@ function shapes(): Record<CoralKind, THREE.BufferGeometry> {
 		soft.push(shaded(branch(v(0, 0.13 + random() * 0.07, 0), tip, 0.05, 0.7, 4), 1.2));
 		for (let k = 0; k < 4; k++) {
 			const bud = new THREE.OctahedronGeometry(0.055 + random() * 0.05, 0);
-			bud.translate(tip.x + off(0.11), tip.y + off(0.09), tip.z + off(0.11));
+			bud.translate(tip.x + off(0.06), tip.y + off(0.05), tip.z + off(0.06));
 			soft.push(shaded(bud, 0.85 + random() * 0.3));
 		}
 	}
 	// A brain coral: a smooth dome, its winding grooves darker.
-	const sphere = new THREE.SphereGeometry(0.34, 16, 9, 0, Math.PI * 2, 0, Math.PI * 0.58);
+	const sphere = new THREE.SphereGeometry(0.34, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.58);
 	const dome = lumpy(sphere, 0.22, 6).toNonIndexed();
 	dome.deleteAttribute('uv');
 	const P = dome.attributes.position;
@@ -365,14 +367,41 @@ function shapes(): Record<CoralKind, THREE.BufferGeometry> {
 		}
 	};
 	limb(v(0, -0.02, 0), v(0, 1, 0), 0.34, 3);
+	// The fine growth that covers bare rock: a low crust, a cluster of small tube sponges, sea whips.
+	const skin = new THREE.SphereGeometry(0.24, 7, 2, 0, Math.PI * 2, 0, Math.PI / 2);
+	const crust = shaded(lumpy(skin, 0.7, 9).scale(1, 0.22, 1), 1);
+	const sponge = Array.from({ length: 5 }, () => {
+		const foot = v(off(0.14), -0.02, off(0.14));
+		const tip = foot.clone().add(v(off(0.08), 0.1 + random() * 0.16, off(0.08)));
+		return shaded(branch(foot, tip, 0.028, 1.25, 6), 0.9 + random() * 0.3);
+	});
+	const whip: THREE.BufferGeometry[] = [];
+	for (let i = 0; i < 3; i++) {
+		let from = v(off(0.1), -0.02, off(0.1));
+		const way = v(off(0.5), 1, off(0.5)).normalize();
+		for (let k = 0; k < 5; k++) {
+			const to = from.clone().addScaledVector(way, 0.16);
+			whip.push(shaded(branch(from, to, 0.014 - k * 0.0018, 0.85, 3), 1));
+			way.add(v(off(0.35), 0, off(0.35))).normalize();
+			from = to;
+		}
+	}
+	// A low swelling at the root, so that each stands on the rock and is seen to.
+	const footed = (list: THREE.BufferGeometry[], wide: number) => {
+		const pad = new THREE.SphereGeometry(wide, 7, 2, 0, Math.PI * 2, 0, Math.PI / 2);
+		return whole([shaded(lumpy(pad, 0.5, 13).scale(1, 0.38, 1), 0.8), ...list]);
+	};
 	return {
+		crust,
+		sponge: whole(sponge),
+		whip: whole(whip),
 		table: whole(table),
-		branching: whole(branching),
-		soft: whole(soft),
+		branching: footed(branching, 0.19),
+		soft: footed(soft, 0.17),
 		brain: toCreasedNormals(dome, Math.PI / 2.4),
-		fan: whole(fan),
+		fan: footed(fan, 0.11),
 		fire: whole(fire),
-		black: whole(black)
+		black: footed(black, 0.13)
 	};
 }
 
@@ -384,7 +413,10 @@ const COLOURS: Record<CoralKind, string[]> = {
 	brain: ['#a9aa78', '#b0946f', '#93a292'],
 	fan: ['#c95a4c', '#b25c87', '#d4824c'],
 	fire: ['#cfa255', '#b99043', '#dcb366'],
-	black: ['#3d443a', '#525640']
+	black: ['#3d443a', '#525640'],
+	crust: ['#8a5f68', '#7d6a4c', '#6f7a58', '#8a7f6a', '#7a5a78', '#9a6c4a'],
+	sponge: ['#a8704e', '#8d6a86', '#b09a5c', '#9a5a50'],
+	whip: ['#b0643f', '#c0a25c', '#8f5a70']
 };
 
 interface Home {
@@ -400,11 +432,14 @@ interface Home {
 const HOME: Record<CoralKind, Home> = {
 	table: { from: -16, to: -2, up: [0.65, 1], lean: 0.2, size: [0.35, 1.5] },
 	branching: { from: -30, to: -1.5, up: [0.2, 1], lean: 0.55, size: [0.45, 1.6] },
-	soft: { from: -46, to: -7, up: [-1, 0.35], lean: 1, size: [0.45, 1.5] },
+	soft: { from: -46, to: -7, up: [-1, 0.35], lean: 0.6, size: [0.45, 1.5] },
 	brain: { from: -22, to: -2, up: [0.45, 1], lean: 0.8, size: [0.3, 1.4] },
 	fan: { from: -55, to: -14, up: [-0.4, 0.45], lean: 0.8, size: [0.5, 1.5] },
 	fire: { from: -14, to: -1.2, up: [0.2, 1], lean: 0.5, size: [0.4, 1.4] },
-	black: { from: -60, to: -46, up: [-1, 1], lean: 0.6, size: [0.6, 1.6] }
+	black: { from: -60, to: -46, up: [-1, 1], lean: 0.6, size: [0.6, 1.6] },
+	crust: { from: -50, to: -2, up: [-0.6, 0.9], lean: 1, size: [0.4, 1.7] },
+	sponge: { from: -46, to: -6, up: [-0.3, 0.85], lean: 0.75, size: [0.5, 1.4] },
+	whip: { from: -50, to: -12, up: [-0.2, 0.7], lean: 0.7, size: [0.5, 1.3] }
 };
 
 const STONE: Home = { from: -50, to: -2, up: [0.75, 1], lean: 0, size: [0.12, 0.9] };
@@ -442,7 +477,20 @@ export function seats(reef: Reef, surface: Ground, small: boolean): Seat[] {
 		b.fromArray(position, index[i + 1] * 3);
 		c.fromArray(position, index[i + 2] * 3);
 	};
-	const triangles: { i: number; y: number; up: number; weight: number; level: number }[] = [];
+	interface Face {
+		i: number;
+		x: number;
+		y: number;
+		z: number;
+		up: number;
+		weight: number;
+		level: number;
+	}
+	const triangles: Face[] = [];
+	// The faces by the metre of space they stand in, to find a piece's neighbours.
+	const near = new Map<string, Face[]>();
+	const key = (x: number, y: number, z: number) =>
+		`${Math.floor(x)},${Math.floor(y)},${Math.floor(z)}`;
 	for (let i = 0; i < index.length; i += 3) {
 		corners(i);
 		const x = (a.x + b.x + c.x) / 3;
@@ -453,25 +501,52 @@ export function seats(reef: Reef, surface: Ground, small: boolean): Seat[] {
 		if (!area) continue;
 		const up = face(surface, i).y;
 		const edge = y < -11.6 && y > -24 ? 5 : y < -24 ? 1.2 : up > 0.9 ? 0.25 : 1;
-		// Coral stands in colonies, with bare rock between them.
-		const patch = 0.03 + smooth(noise(x * 0.42, y * 0.42, z * 0.42), 0.52, 0.68);
-		const near = 1.25 - Math.min(1, Math.abs(z) / 60);
-		triangles.push({ i, y, up, weight: area * edge * patch * near, level: level(reef, x, z) });
+		// Coral stands in colonies, with barer rock between them.
+		const patch = 0.04 + smooth(noise(x * 0.42, y * 0.42, z * 0.42), 0.52, 0.68);
+		// It takes to ledges and to cracks.
+		const hold = y < -11.6 && (up > 0.55 || (surface.crack?.[index[i]] ?? 0) > 0.25) ? 2.6 : 1;
+		const middle = 1.25 - Math.min(1, Math.abs(z) / 60);
+		const found = {
+			i,
+			x,
+			y,
+			z,
+			up,
+			weight: area * edge * patch * hold * middle,
+			level: level(reef, x, z)
+		};
+		triangles.push(found);
+		const at = key(x, y, z);
+		near.set(at, [...(near.get(at) ?? []), found]);
 	}
 	const out: Seat[] = [];
+	// A point on one face, a piece set there; false where the cabin needs the room.
+	const set = (kind: Seat['kind'], i: number, size: number) => {
+		corners(i);
+		const root = Math.sqrt(random());
+		const share = random();
+		const at = a
+			.clone()
+			.multiplyScalar(1 - root)
+			.addScaledVector(b, root * (1 - share))
+			.addScaledVector(c, root * share);
+		if (at.y < -18 && at.y > -30 && Math.abs(at.z - 0.5) < 2.2) return false;
+		out.push({ kind, at, normal: face(surface, i), size });
+		return true;
+	};
 	const choose = (kind: Seat['kind'], home: Home, wanted: number) => {
-		const suited = triangles.filter(
-			(t) =>
-				t.y >= home.from &&
-				t.y <= home.to &&
-				t.up >= home.up[0] &&
-				t.up <= home.up[1] &&
-				(t.y < -13 || t.level < 0.05)
-		);
+		const fits = (t: Face) =>
+			t.y >= home.from &&
+			t.y <= home.to &&
+			t.up >= home.up[0] &&
+			t.up <= home.up[1] &&
+			(t.y < -13 || t.level < 0.05);
+		const suited = triangles.filter(fits);
 		const sums: number[] = [];
 		let sum = 0;
 		for (const t of suited) sums.push((sum += t.weight));
 		if (!sum) return;
+		const size = () => home.size[0] + random() ** 2.2 * (home.size[1] - home.size[0]);
 		for (let k = 0, tries = 0; k < wanted && tries < wanted * 4; tries++) {
 			const goal = random() * sum;
 			let lo = 0;
@@ -481,20 +556,28 @@ export function seats(reef: Reef, surface: Ground, small: boolean): Seat[] {
 				if (sums[mid] < goal) lo = mid + 1;
 				else hi = mid;
 			}
-			const { i } = suited[lo];
-			corners(i);
-			const root = Math.sqrt(random());
-			const share = random();
-			const at = a
-				.clone()
-				.multiplyScalar(1 - root)
-				.addScaledVector(b, root * (1 - share))
-				.addScaledVector(c, root * share);
-			// The cabin stands clear of them.
-			if (at.y < -18 && at.y > -30 && Math.abs(at.z - 0.5) < 2.2) continue;
-			const size = home.size[0] + random() ** 2.2 * (home.size[1] - home.size[0]);
-			out.push({ kind, at, normal: face(surface, i), size });
+			const first = suited[lo];
+			const big = size();
+			if (!set(kind, first.i, big)) continue;
 			k++;
+			if (kind === 'rock') continue;
+			// Smaller ones round it, on the faces close by.
+			const beside: Face[] = [];
+			for (let dx = -1; dx <= 1; dx++) {
+				for (let dy = -1; dy <= 1; dy++) {
+					for (let dz = -1; dz <= 1; dz++) {
+						for (const t of near.get(
+							key(first.x + dx * 0.7, first.y + dy * 0.7, first.z + dz * 0.7)
+						) ?? []) {
+							if (fits(t)) beside.push(t);
+						}
+					}
+				}
+			}
+			for (let n = Math.floor(random() * 4); n > 0 && k < wanted && beside.length; n--) {
+				if (set(kind, beside[Math.floor(random() * beside.length)].i, big * (0.4 + random() * 0.4)))
+					k++;
+			}
 		}
 	};
 	for (const kind of Object.keys(reef.corals) as CoralKind[]) {
@@ -524,7 +607,52 @@ export function seats(reef: Reef, surface: Ground, small: boolean): Seat[] {
 	return out;
 }
 
-export function corals(reef: Reef, lamps: Lamps, surface: Ground, small: boolean) {
+// The shade each piece throws on the rock at its foot, painted into the reef's own colours: it is what
+// shows that a coral stands on the wall.
+function shade(rock: THREE.BufferGeometry, all: Seat[]) {
+	const position = rock.attributes.position;
+	const colour = rock.attributes.color;
+	const cells = new Map<string, number[]>();
+	const cell = (x: number, y: number, z: number) =>
+		`${Math.floor(x)},${Math.floor(y)},${Math.floor(z)}`;
+	for (let i = 0; i < position.count; i++) {
+		const at = cell(position.getX(i), position.getY(i), position.getZ(i));
+		const held = cells.get(at);
+		if (held) held.push(i);
+		else cells.set(at, [i]);
+	}
+	const dark = new Float32Array(position.count);
+	for (const { at, size, kind } of all) {
+		const reach = Math.min(1, size * (kind === 'crust' ? 0.35 : 0.65));
+		for (let dx = -1; dx <= 1; dx++) {
+			for (let dy = -1; dy <= 1; dy++) {
+				for (let dz = -1; dz <= 1; dz++) {
+					for (const i of cells.get(cell(at.x + dx, at.y + dy, at.z + dz)) ?? []) {
+						const d = Math.hypot(
+							position.getX(i) - at.x,
+							position.getY(i) - at.y,
+							position.getZ(i) - at.z
+						);
+						dark[i] = Math.max(dark[i], 0.6 * (1 - d / reach));
+					}
+				}
+			}
+		}
+	}
+	for (let i = 0; i < position.count; i++) {
+		const keep = 1 - dark[i];
+		colour.setXYZ(i, colour.getX(i) * keep, colour.getY(i) * keep, colour.getZ(i) * keep);
+	}
+	colour.needsUpdate = true;
+}
+
+export function corals(
+	reef: Reef,
+	lamps: Lamps,
+	surface: Ground,
+	small: boolean,
+	under?: THREE.BufferGeometry
+) {
 	const random = seeded(reef.seed + 1);
 	const group = new THREE.Group();
 	const geometries = shapes();
@@ -537,10 +665,11 @@ export function corals(reef: Reef, lamps: Lamps, surface: Ground, small: boolean
 	underwater(material, lamps);
 	const stone = new THREE.MeshStandardMaterial({ color: '#6b6354', roughness: 1 });
 	underwater(stone, lamps, 0.06);
-	const rock = lumpy(new THREE.SphereGeometry(1, 12, 9), 0.75, 1.9);
+	const rock = lumpy(new THREE.SphereGeometry(1, 10, 7), 0.75, 1.9);
 	const dummy = new THREE.Object3D();
 	const UP = new THREE.Vector3(0, 1, 0);
 	const all = seats(reef, surface, small);
+	if (under) shade(under, all);
 	for (const kind of [...(Object.keys(reef.corals) as CoralKind[]), 'rock' as const]) {
 		const found = all.filter((seat) => seat.kind === kind);
 		if (!found.length) continue;
@@ -556,7 +685,7 @@ export function corals(reef: Reef, lamps: Lamps, surface: Ground, small: boolean
 				dummy.rotation.set(0, random() * 6, 0);
 				dummy.scale.set(size, size * (0.45 + random() * 0.25), size * (0.6 + random() * 0.6));
 			} else {
-				dummy.position.copy(at).addScaledVector(normal, -0.02);
+				dummy.position.copy(at).addScaledVector(normal, -0.035 * size);
 				const up = UP.clone().lerp(normal, HOME[kind].lean).normalize();
 				dummy.quaternion.setFromUnitVectors(UP, up);
 				dummy.rotateY(random() * Math.PI * 2);

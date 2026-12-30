@@ -192,7 +192,8 @@ export function createVisit(
 	const built = buildings(data, materials);
 	scene.add(...built);
 	const surface = groundOf(data.reef, small);
-	scene.add(reefMesh(data.reef, data.lights, surface));
+	const bed = reefMesh(data.reef, data.lights, surface);
+	scene.add(bed);
 	const people = figures(data.figures);
 	for (const group of people.values()) scene.add(group);
 	const craftMade = craft && saucer(craft, data.saucer.leave ?? [], renderer, small);
@@ -352,7 +353,7 @@ export function createVisit(
 
 	function populate() {
 		if (dead) return;
-		scene.add(corals(data.reef, data.lights, surface, small));
+		scene.add(corals(data.reef, data.lights, surface, small, bed.geometry));
 		alive = animals(data.life, small);
 		scene.add(alive.group);
 		air = bubbles(data.bubbles);

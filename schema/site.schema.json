@@ -354,7 +354,10 @@
             "brain",
             "fan",
             "fire",
-            "black"
+            "black",
+            "crust",
+            "sponge",
+            "whip"
           ],
           "additionalProperties": false,
           "properties": {
@@ -383,6 +386,18 @@
               "minimum": 0
             },
             "black": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "crust": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sponge": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "whip": {
               "type": "integer",
               "minimum": 0
             }

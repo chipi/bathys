@@ -29,7 +29,17 @@ export interface Reef {
 	trigger: Point;
 }
 
-export type CoralKind = 'table' | 'branching' | 'soft' | 'brain' | 'fan' | 'fire' | 'black';
+export type CoralKind =
+	| 'table'
+	| 'branching'
+	| 'soft'
+	| 'brain'
+	| 'fan'
+	| 'fire'
+	| 'black'
+	| 'crust'
+	| 'sponge'
+	| 'whip';
 
 export interface Life {
 	kind: 'school' | 'sleeper' | 'trigger' | 'barracuda' | 'grouper' | 'basketstar';

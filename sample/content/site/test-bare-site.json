@@ -479,7 +479,10 @@
       "brain": 4,
       "fan": 4,
       "fire": 4,
-      "black": 4
+      "black": 4,
+      "crust": 4,
+      "sponge": 4,
+      "whip": 4
     },
     "grottoes": [
       [

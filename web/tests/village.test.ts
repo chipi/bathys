@@ -16,7 +16,18 @@ const reef: Reef = {
 	],
 	width: [-15, 15],
 	clear: [[0, 0, 3, 3]],
-	corals: { table: 30, branching: 60, soft: 40, brain: 30, fan: 20, fire: 20, black: 10 },
+	corals: {
+		table: 30,
+		branching: 60,
+		soft: 40,
+		brain: 30,
+		fan: 20,
+		fire: 20,
+		black: 10,
+		crust: 60,
+		sponge: 30,
+		whip: 20
+	},
 	grottoes: [[9, -11, 6]],
 	trigger: [4, -11, -4]
 };
