@@ -1,6 +1,6 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.15  
+> **Status** · Draft v0.16  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-014  
 > **Closes into** · ADR (pending)  
@@ -253,8 +253,9 @@ each day (D93, which replaces D31's whole record since 1981 for V1; the long
 record is V2). From 1 January 2020 to 25 December 2026 is 2,551 days; the load
 counts its own days from the start date to the newest day published. Besides,
 the baseline years 1982 to 2020 are fetched once for the heatwave thresholds
-and not kept (D94, the coordinating session's reading, which the owner
-confirmed; [RFC-003](RFC-003-observation-uncertainty.md) §4).
+(D94). The server keeps the raw daily files from 1 January 2016, which a full
+detection run reads, and a comparison record of 1982 to 2019 is kept
+([RFC-003](RFC-003-observation-uncertainty.md) §4; decided on 30 December 2026).
 
 The backfill is the job run over a range, by hand (D80), not a second program.
 It is the command `days-load`, which stores each day as `oisst-fetch` does and
@@ -457,6 +458,8 @@ the same commit.
 
 ## Changelog
 
+- v0.16 · 2026-12-30 · §5: the server keeps the raw files from 2016, and a comparison record of 1982 to 2019 is kept
+  (decided).
 - v0.15 · 2026-12-30 · §1 names RFC-023's proposal of one job for each data product, chained with `after`.
 - v0.14 · 2026-12-28 · The platform's data jobs are present at the pinned commit. Proposed: one chained OISST job and a
   separate Argo job; `ocean_run` and the advisory lock are kept. Built: `argo.index` as a data job. Records what the

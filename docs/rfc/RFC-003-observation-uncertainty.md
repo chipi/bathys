@@ -1,6 +1,6 @@
 # RFC-003 — Observation uncertainty: stored and shown
 
-> **Status** · Draft v0.7  
+> **Status** · Draft v0.8  
 > **TA anchor** · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/evidence-record · TA §constraints/every-number-has-evidence · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-017](RFC-017-the-spike.md), RFC-014 (sources), PRD-002 (Pulse), UXS-005 (Pulse and an event's page)  
 > **Closes into** · ADR (pending), the observation ADR  
@@ -135,8 +135,10 @@ thirty years, and V1 holds days from 2020 (D93).
 **The reading used here.** The coordinating session reads D94 as follows, and
 the owner confirmed that reading (D94): the thirty baseline years,
 1982 to 2011, and 1991 to 2020 for the second baseline of D37 and D59, are
-fetched once and reduced to the thresholds the definition needs, and nothing
-else of them is kept. V1 stores and shows days from 2020, and events are
+fetched once and reduced to the thresholds the definition needs. On 30 December
+2026 it was decided that the server keeps the raw daily files from 1 January
+2016, and that a comparison record of 1982 to 2019 is kept
+([RFC-023](RFC-023-data-products.md)). V1 stores and shows days from 2020, and events are
 detected and shown from 2020. The method itself is
 [RFC-014](RFC-014-sources.md)'s.
 
@@ -153,10 +155,12 @@ What follows from that reading:
   to 2020, 14,245 days. Measured on 26 December 2026 on the development machine,
   the download took about 3.5 hours and holds 23.9 GB
   ([findings](../research/findings/2026-12-26-real-load.md)).
-- **Nothing of the baseline years is kept** but the thresholds. That sits
-  against the rule that raw files are kept unchanged
-  (TA §constraints/raw-files-immutable) and leaves open what the thresholds'
-  evidence names and how they are rebuilt (open: O104).
+- **What is kept of the baseline years** is the thresholds, the comparison
+  record and, on the server, the raw files from 2016. The server does not need
+  the files of 1982 to 2015; rebuilding the thresholds or the record does. What
+  becomes of them, against the rule that raw files are kept unchanged
+  (TA §constraints/raw-files-immutable), and what the thresholds' evidence names
+  are open (O104).
 
 ## Alternatives considered
 
@@ -197,7 +201,7 @@ What follows from that reading:
 4. Which other sources publish an error or a quality flag, per source review
    (RFC-014), and whether a flag such as GEBCO's measured or interpolated is
    shown the same way.
-5. What a threshold's evidence names when the baseline files are not kept
+5. What a threshold's evidence names where the baseline files are not at hand
    (open: O104).
 6. How a page words an event that was already running on the first day held.
 
@@ -228,6 +232,8 @@ without an error, checked against the stored row by a test.
 
 ## Changelog
 
+- v0.8 · 2026-12-30 · §4: the server keeps the raw files from 2016 and a comparison record of 1982 to 2019 is kept
+  (decided). O104 stays open for the files of 1982 to 2015.
 - v0.7 · 2026-12-26 · How a detected heatwave is stated in V1 (D163, D175; section 4): the share of the ocean is
   dated a week back and its evidence says it can change once; the strong areas say that moderate heatwaves are not
   listed; a place's line comes from its own cell on the newest day, preliminary where the data is.

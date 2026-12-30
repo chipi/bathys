@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.16  
+> **Status** · Draft v0.17  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -64,8 +64,11 @@ exist.
   for V2.
 - Marine heatwaves stay in V1 (D94). The coordinating session's reading, which
   the owner confirmed, is that the baseline years, 1982 to 2011 and 1991
-  to 2020, are fetched once and reduced to thresholds, and nothing else of them
-  is kept ([RFC-003](RFC-003-observation-uncertainty.md) §4).
+  to 2020, are fetched once and reduced to thresholds
+  ([RFC-003](RFC-003-observation-uncertainty.md) §4). The server keeps the raw daily
+  files from 1 January 2016, which a full detection run reads, and a comparison
+  record of 1982 to 2019 is kept ([RFC-023](RFC-023-data-products.md); decided on
+  30 December 2026).
 
 ## Proposed approach
 
@@ -231,8 +234,8 @@ reader's choice is carried in the address, and the Globe follows it (D59);
 routes 6, 7 and 8 name events of that baseline (RFC-002).
 
 Both climatologies are computed from the baseline years, fetched once for this
-and not kept (D94, the coordinating session's reading, which the owner
-confirmed; [RFC-003](RFC-003-observation-uncertainty.md) §4). Heatwaves are
+(D94; [RFC-003](RFC-003-observation-uncertainty.md) §4, which says what of them is
+kept). Heatwaves are
 detected from 2020, under both baselines, and the share of ocean has a record
 from 2020. Detecting them back to 1982 is V2 (D93). An event running on the
 first day held has no true start in V1. An event
@@ -502,7 +505,7 @@ two agree.
 - Detection per cell needs a threshold store and each day's grids, and its
   identity rules are Bathys's own, not the definition's.
 - A load from 2020 before release (D93), and one fetch of the baseline years
-  before the first heatwave (D94), whose files are not kept.
+  before the first heatwave (D94); the server keeps their files from 2016 on.
 - Three baselines to explain, and two sets of climatologies, detections and
   events to compute, store and keep true.
 - A link to a heatwave names one baseline's reading of it.
@@ -566,6 +569,8 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.17 · 2026-12-30 · Of the baseline years, the server keeps the raw files from 2016 and a comparison record of 1982
+  to 2019 is kept, besides the thresholds (decided).
 - v0.16 · 2026-12-28 · The sources table: the Natural Earth coastline of the maps drawn by code.
 - v0.15 · 2026-12-27 · A run goes on from a stored state: what a new day can change, and that the result is that of
   a run over every day.

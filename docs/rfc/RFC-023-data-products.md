@@ -1,6 +1,6 @@
 # RFC-023 — Data products
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/route-table ·
 > TA §constraints/every-number-has-evidence · TA §constraints/idempotent-jobs · TA §constraints/rights-never-inferred  
 > **Related** · PRD-009, PRD-002, PRD-007, RFC-001, RFC-002, RFC-014, RFC-022, ADR-014  
@@ -119,9 +119,7 @@ the current year or from 2020.
   it, on a machine that holds the old files; a product whose method version has moved on refuses it until then.
 - The share of a day depends on the days around it, so its last weeks of 2019 are built with the first of 2020.
 - It is derived from provider data and lives in the data directory, never in a repository.
-- RFC-014 records that the baseline years, 1982 to 2020, are reduced to thresholds and nothing else of them is kept.
-  The figures already read them on every build, and this record keeps series made from them. That statement changes
-  when the record is decided.
+- It is kept, beside the thresholds, as one of the things made from the baseline years (RFC-003 §4).
 
 ### What the server holds
 
@@ -142,9 +140,8 @@ run on a server.
 So the server keeps the raw files from 1 January 2016, their manifest lines, the two threshold sets, the published
 detection runs and the record. The files of 1982 to 2015 are needed only where the thresholds or the record are built.
 At the sizes measured in RFC-001 §5 (23.9 GB for 14,245 files; 5.6 GB for the thresholds), 2016 to 2026 is about
-7 GB of raw files, growing by about 0.6 GB a year; that is arithmetic, not a measurement. Keeping 2016 to 2019 on the
-server goes against RFC-001 §5 and RFC-014, which record the baseline years as not kept; whether they are kept, or
-`detect_from` moves, is open question 2.
+7 GB of raw files, growing by about 0.6 GB a year; that is arithmetic, not a measurement. The files of 2016 to 2019
+are baseline years and stay on the server; `detect_from` and the heatwave method stand.
 
 ### Whether the revisions in the code are enough
 
@@ -266,8 +263,6 @@ These need the platform's next release. It has no date; the platform names its t
 ## Open questions
 
 1. **Who finds a provider's change to a final file**, and how often.
-2. **The files of 2016 to 2019.** A full detection run reads them; RFC-001 and RFC-014 record the baseline years as
-   not kept. Either the server keeps them or detection starts later, which is a change to the method.
 
 ### Decided on 30 December 2026
 
@@ -276,6 +271,7 @@ These need the platform's next release. It has no date; the platform names its t
 | Whose measure of reef heat | Coral Reef Watch's own, for our reefs (BA-03 §1.11); its baseline differs from the OISST anomaly's, so the two never share a scale |
 | Which area is "the sea off Peru" | The box from 5° S to 15° S; the coast strip is a second measure with its own name |
 | How far back the temperature and heatwave histories go | To 2020. Earlier years that Pulse and the figures show come from the comparison record |
+| The comparison record and the files of 2016 on | The record of 1982 to 2019 is kept; the server keeps the raw daily files from 1 January 2016; `detect_from` and the heatwave method stand |
 | Downloads or a public address for others | Neither, for now. The decision of 23 December 2026 stands (TA §constraints/rights-never-inferred) |
 
 ### The terms, if downloads are asked again
@@ -313,6 +309,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.3 · 2026-12-30 · Decided: the comparison record is kept, and the server keeps the raw files from 2016.
 - v0.2 · 2026-12-30 · Decided: no downloads; the box off Peru; histories from 2020, with earlier years in a comparison
   record (new section and step 2a); Coral Reef Watch's measure for reef heat. New: what the server holds.
 - v0.1 · 2026-12-30 · First draft.
