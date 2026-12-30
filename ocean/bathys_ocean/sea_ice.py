@@ -365,13 +365,12 @@ def publish(root: Path, fetch: Fetch) -> int:
     except FileNotFoundError:
         current = None
     bundle, held = build(root, out, fetch)
-    if bundle.rev == current:
-        return 0
     with rw_engine().begin() as conn:
         evidence_id = record(conn, bundle, held)
+    # Named again where nothing is new: a database made anew holds other ids than the pointer.
     built.point(out, bundle, evidence_id)
     built.prune(out / ID, bundle.rev)
-    return 1
+    return int(bundle.rev != current)
 
 
 def parse(argv) -> argparse.Namespace:

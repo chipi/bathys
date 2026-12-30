@@ -105,8 +105,9 @@ Pulse, sea ice, 900px and up
 
 ## As built
 
-The words, their conditions and what they are measured against. "Share" is the day's extent over the provider's mean
-of the same day of the year, 1981 to 2010. "Least" and "most" compare the day with the same calendar day of every
+The words, their conditions and what they are measured against. The usual of a day is the mean of the same calendar
+day in 1981 to 2010, single days, from the provider's daily table; "share" is the day's extent over it. Under the three
+figures a line says so, that the six seas are five-day averages, and that the newest days are preliminary. "Least" and "most" compare the day with the same calendar day of every
 year since 1979; before mid 1987, when the satellite gave one day in two, a year's value is the mean of the days on
 each side. The tests are `web/src/lib/components/pulse/ice/ice.test.ts`.
 

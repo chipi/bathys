@@ -264,3 +264,33 @@ def test_the_first_day_of_a_year_is_a_year_of_one_day(tmp_path):
     assert north["years"]["end"][0] == 1
     assert north["seas"]["barents"]["days"] == [1]
     assert [year for year, _ in north["minima"]][-1] == 2025
+
+
+def test_the_usual_is_of_the_same_calendar_day_as_the_value_beside_it():
+    # The provider's file counts days of the year, on which a leap year is a day behind.
+    daily = {date(y, 12, 29): 7.0 for y in range(1981, 2011)}
+    daily |= {date(y, 12, 28): 9.0 for y in range(1981, 2011)}
+    assert data.usual_on(daily, date(2026, 12, 29)) == 7.0
+    assert data.usual_on({date(1984, 2, 28): 1.0, date(1984, 3, 1): 3.0}, date(2028, 2, 29)) == 2.0
+
+
+def test_a_new_database_is_given_the_evidence_of_the_bundle_that_stands(
+    http, tmp_path, monkeypatch
+):
+    from podcast_scraper.db.engines import rw_engine
+
+    from bathys_ocean.tables import ocean_dataset, ocean_evidence
+
+    monkeypatch.setenv("OCEAN_DATA_DIR", str(tmp_path))
+    sea_ice.publish(tmp_path, Provider())
+    with rw_engine().begin() as conn:
+        conn.execute(ocean_evidence.delete())
+        conn.execute(ocean_dataset.delete())
+    assert sea_ice.publish(tmp_path, Provider()) == 0
+    with rw_engine().begin() as conn:
+        conn.execute(
+            ocean_dataset.update()
+            .where(ocean_dataset.c.dataset_id == sea_ice.DATASET_ID)
+            .values(show="yes")
+        )
+    assert http.get("/api/app/ocean/interactive/sea-ice").status_code == 200

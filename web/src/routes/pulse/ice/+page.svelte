@@ -7,7 +7,7 @@
 	import IceStripes from '#lib/components/pulse/ice/IceStripes.svelte';
 	import IceYears from '#lib/components/pulse/ice/IceYears.svelte';
 	import { largerThan, signed, type IceData, type Pole } from '#lib/components/pulse/ice/ice.ts';
-	import { shortDay } from '#lib/components/pulse/front/front.ts';
+	import { late, longDay, shortDay } from '#lib/components/pulse/front/front.ts';
 	import { figureFrames, iceBundle, type EvidenceRecord } from '#lib/api.ts';
 	import { shell } from '#lib/strings/index.ts';
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
@@ -70,6 +70,10 @@
 					<li><b>{figure.value}</b><span>{figure.label}</span></li>
 				{/each}
 			</ul>
+			<p class="pi-basis">
+				{words.strip.basis(longDay(bundle.shown), shortDay(bundle.shown), ...bundle.baseline)}
+				{#if now > 0 && late(bundle.shown, now)}{words.where.late(longDay(bundle.shown))}{/if}
+			</p>
 			<IceYears data={bundle} {pole} />
 			<IceStripes data={bundle} {pole} />
 			<IceSeas data={bundle} {evidence} {now} />
@@ -112,6 +116,13 @@
 	.pi-three span {
 		color: var(--muted);
 		font-size: 0.86rem;
+	}
+	.pi-basis {
+		margin: 10px 0;
+		padding-inline: var(--pf-edge);
+		color: var(--muted);
+		font-family: var(--text-font);
+		font-size: 0.8rem;
 	}
 	@media (scripting: enabled) {
 		.pi-day {

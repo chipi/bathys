@@ -269,6 +269,22 @@ def same_day(daily: dict[date, float], year: int, month: int, day: int) -> float
     return None if None in sides else (sides[0] + sides[1]) / 2
 
 
+def usual_on(daily: dict[date, float], day: date) -> float:
+    """The average of a calendar day in 1981 to 2010, single days, a gap filled as the provider
+    fills it. By the date and not by the day's number in its year, which the provider's own
+    climatology file counts: that is a day behind in leap years, and the rank, the map and the
+    seas all go by the date."""
+    dates = [(day.month, day.day)]
+    if dates == [(2, 29)]:
+        dates = [(2, 28), (3, 1)]
+    held = [
+        same_day(daily, year, month, of_month)
+        for year in range(BASE_FIRST, BASE_LAST + 1)
+        for month, of_month in dates
+    ]
+    return float(np.mean([value for value in held if value is not None]))
+
+
 def rank_of(daily: dict[date, float], day: date) -> dict:
     """Where the day stands among the same day of every year, by the values as printed."""
     held = {}
@@ -408,7 +424,6 @@ def pole(
 ) -> dict:
     """One hemisphere's numbers for ``day``."""
     held = {d: v for d, v in daily.items() if d <= day}
-    usual = climatology[day.timetuple().tm_yday]
     lows = minima(held, hemisphere, day)
     least = min(
         (row for row in lows if row[0] != day.year), key=lambda row: row[1], default=[None]
@@ -416,7 +431,7 @@ def pole(
     lines = year_lines(held, day)
     return {
         "extent": round(held[day], 3),
-        "usual": round(usual["mean"], 3),
+        "usual": round(usual_on(held, day), 3),
         "rank": rank_of(held, day),
         "history": history(held, day),
         "minima": lows,

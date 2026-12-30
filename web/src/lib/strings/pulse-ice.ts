@@ -97,7 +97,9 @@ export const ice = {
 		arctic: (day: string) => `million km² of ice in the Arctic, ${day}`,
 		there: 'million km² against the usual there',
 		around: 'million km² against the usual around Antarctica',
-		larger: (country: string) => `: an area larger than ${country}`
+		larger: (country: string) => `: an area larger than ${country}`,
+		basis: (day: string, date: string, first: number, last: number) =>
+			`The ice of ${day} alone, beside the average of ${date} alone in ${first} to ${last}. The seas, on the map and below, are five-day averages. The newest days are preliminary.`
 	},
 	years: {
 		falling: 'Less ice, decade by decade',

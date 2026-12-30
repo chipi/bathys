@@ -80,8 +80,11 @@ platform's schedule.
 - One run fetches the provider's six tables and the two maps of the newest day that every table reaches, keeps each
   file unchanged with its digest, and publishes one bundle, served by routes 28 and 29 under `sea-ice`.
 - The usual ice of a day of the year is counted from the maps of that day in 1981 to 2010, 30 for each pole, fetched
-  once and kept with their digests. The provider's median lines have gaps at the coast, so they are not used. The
-  usual figures are the provider's own daily climatology.
+  once and kept with their digests. The provider's median lines have gaps at the coast, so they are not used.
+- The usual figure of a day is the mean of that calendar day in the provider's daily table, a gap filled from the days
+  on each side as the provider fills it. The provider's daily climatology file counts days of the year, a day behind
+  in leap years (0.06 million km² around Antarctica on 29 December), so only the band of the season's chart and the
+  map's check read it.
 - Its revision is the digest of every input's SHA-256, so a run that finds nothing new publishes nothing.
 - It publishes only where each map's extent equals the table's published value to 0.005 million km², the area usually
   ice by the maps is within 0.3 million km² of the table's median, and the newest day does not go backwards.
