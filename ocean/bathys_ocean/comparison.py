@@ -38,6 +38,8 @@ from . import (
 )
 
 ID = "comparison"
+#: How a fact that comes from the record names it.
+SOURCE = "comparison record, 1982 to 2019"
 JOB = "oisst.comparison"
 FIRST = built.FIRST_DAY
 LAST = date(2019, 12, 31)
@@ -71,6 +73,11 @@ class Record:
     rev: str
     data: dict
     folder: Path
+
+    def series(self, name: str) -> dict[date, float]:
+        """A series of the record by day: a temperature, ``peru`` or ``share``."""
+        values = self.data["share"] if name == "share" else self.data["series"][name]
+        return {date.fromisoformat(d): v for d, v in zip(self.data["dates"], values)}
 
 
 def folder(root: Path) -> Path:
@@ -222,6 +229,16 @@ def load(root: Path) -> Record:
     if differs:
         raise Moved(f"the record {rev} is of another {', '.join(differs)}; run comparison-record")
     return Record(rev, json.loads((held / "data.json").read_bytes()), held)
+
+
+def reading(root: Path) -> Record | None:
+    """The record for a reader that can do without it: ``None`` where it is not held, or is not one
+    ``load`` takes, so that what it would have said is left out rather than wrong."""
+    try:
+        return load(root)
+    except (LookupError, OSError, ValueError) as exc:
+        logging.getLogger(__name__).warning("the comparison record is not read: %s", exc)
+        return None
 
 
 def check(root: Path) -> dict:

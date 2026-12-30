@@ -1,6 +1,6 @@
 # RFC-023 — Data products
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/route-table ·
 > TA §constraints/every-number-has-evidence · TA §constraints/idempotent-jobs · TA §constraints/rights-never-inferred  
 > **Related** · PRD-009, PRD-002, PRD-007, RFC-001, RFC-002, RFC-014, RFC-022, ADR-014  
@@ -52,7 +52,7 @@ table says they exist.
 
 | Product | Question | Inputs | Job (chain) | Method version | Freshness | Page |
 |---|---|---|---|---|---|---|
-| Ocean temperature | How warm is the sea today, and how has it been since 2020? | OISST daily files from 2020 | `ocean-temperature`, head | `region-mean-v1` | daily | `/data/watch/ocean-temperature` |
+| Ocean temperature | How warm is the sea today, and how has it been since 2020? | OISST daily files from 2020 | `ocean-temperature`, head | `region-mean-v2` | daily | `/data/watch/ocean-temperature` |
 | Marine heatwaves | Where is the sea in a heatwave, and how much of it? | OISST, thresholds of two baselines, places | `marine-heatwaves`, after temperature | `hobday2016-v1-draft` | daily; the share a week behind | `/data/watch/marine-heatwaves` |
 | El Niño watch | How warm is the sea off Peru and along the Equator, and how does it stand beside 1997? | OISST from 2020, one set of thresholds, the comparison record | `el-nino`, after temperature | `interactive-v3`, until it has its own | daily | `/data/watch/el-nino` |
 | The seas | How warm is each named sea beside its usual? | OISST | `seas`, after temperature | new | daily | `/data/watch/seas` |
@@ -197,12 +197,13 @@ mark a product cannot state yet is absent from its list, and the page leaves its
 
 | Route, under `/api/app/ocean` | Answers |
 |---|---|
-| `GET /watch` | `{"answers": [Today]}`: one for each product that is built and cleared, in the catalogue's order |
+| `GET /watch` | `{"answers": [Today with `drawing`]}`: one for each product that is built and cleared, in the catalogue's order; the overview needs no other request but its maps' grids |
 | `GET /watch/{id}` | `{"today": Today, "history": History, "map": Map or null, "citation": Citation, "method": Method}`; 404 for a product not built or not cleared |
-| `GET /watch/{id}/map?rev=` | The small map's grid: `application/octet-stream`, gzip, one byte a cell, rows from the north; `immutable` under its `rev` |
+| `GET /watch/{id}/map?rev=` | `rev` is `today.revision`. The small map's grid: `application/octet-stream`, gzip, one byte a cell, rows from the north; `immutable` under its `rev` |
 
 `id` is one of `ocean-temperature`, `marine-heatwaves`, `el-nino`, `seas`, `places-today`, `reef-heat`,
-`ocean-floats`. Days are `YYYY-MM-DD`. Temperatures are in °C (`degC`), shares in per cent (`%`), counts in `count`.
+`ocean-floats`. Days are `YYYY-MM-DD`. Temperatures are in °C (`degC`), shares in per cent (`%`), counts in `count`, degree
+heating weeks in `weeks`.
 
 **Today.**
 
@@ -218,38 +219,49 @@ mark a product cannot state yet is absent from its list, and the page leaves its
 | `lag_days` | integer | How far `day` is behind `newest_input_day` by design (heatwaves 7, else 0) |
 | `state` | `current` or `late` | Judged on `newest_input_day`, never on `day`: late when it is more than 3 days old, or the product's run has not succeeded in 2 days (RFC-001 §6) |
 | `preliminary` | boolean | Whether the value can still change |
-| `facts` | `[{key, value, unit, day, subject}]` | Every other number a sentence uses, each with its day; `value` is a number, a string or null |
+| `provider`, `provider_delay_days` | string, integer | Who measures, and how many days their file usually comes after its day |
+| `facts` | `[{key, value, unit, day, subject, source}]` | Every other number a sentence uses, each with its day; `value` is a number, a string or null; `source` is null but where a number is not the product's own |
 | `revision`, `method_version` | string | The bundle's revision and its method |
 | `published_at` | time | When the revision was written |
 | `evidence` | list | The evidence records, as other routes give them (TA §contracts/evidence-record) |
 
-**History.** `{"series": [Series], "preliminary": [day], "marks": [Mark]}`, the whole span in one answer. A series is
-`{key, name, choice, unit, step, first, values, usual, error}`: `values` run from `first`, one each `step` (`day` or
-`year`) with none left out, `null` where nothing is held; `usual` and `error` are lists of the same length or null.
-`choice` groups the series a page draws together (a measure, a baseline). A mark is `{key, series, value, day}`.
+**Drawing**, in `/watch` alone: `null`, or `{"kind": "line", "lines": [{key, name, first, values}]}` with `values` one a
+month from `first` (`YYYY-MM`), or `{"kind": "map", "info": Map}`, whose grid is asked from `/watch/{id}/map`. The
+line of the temperature is `sst` beside `usual` since 2020; of El Niño the sea off Peru this year beside 1997, the
+latter only where the record is held; of the seas each sea through this year.
 
-**Map.** `{columns, rows, west, north, south, day, classes: [{code, word}], sentence}`. Columns run eastwards from
+**History.** `{"series": [Series], "preliminary": [day], "marks": [Mark]}`, the whole span in one answer. A series is
+`{key, name, choice, unit, step, first, values, usual, error, source}`: `values` run from `first`, one each `step` (`day` or
+`year`) with none left out, `null` where nothing is held; `usual` and `error` are lists of the same length or null.
+`choice` groups the series a page draws together (a measure, a baseline). `error` is a half-width: the value lies
+within it on each side. `source` is as a fact's. A mark is `{key, series, value, day}`.
+
+**Map.** `{columns, rows, west, north, south, day, classes: [{code, word}], sentence, points: [{lon, lat, code,
+name}]}`. `points` are places drawn on the map, each with its class, 0 for none; the list is empty where a map has
+none. Columns run eastwards from
 `west`; rows from `north` to `south`. A cell is 0 for nothing to colour, a `code` of `classes`, or 255 for land.
 
 **Citation.** `{text, credit_line, provider_url, licence, retrieved_at}`. `text` holds `{address}` where the page
-puts its own address.
+puts its own address. `credit_line`, for a saved picture, names Bathys, the method's version and the data.
 
 **Method.** `{version, history_from, sources: [{name, url, says}], changes: [{date, from_version, to_version,
-what}]}`. An empty `changes` reads "no change recorded". The steps of the path and the limits are words of the page,
+what}]}`. `sources` are the method's own papers and the provider's description of its data, not the dataset's address alone.
+An empty `changes` reads "no change recorded". The steps of the path and the limits are words of the page,
 tied to `version`.
 
-**What each product states.** Keys of `facts`, series and marks. Those marked (8) come from the comparison record and
-are absent until step 8.
+**What each product states.** Keys of `facts`, series and marks. What is marked (R) comes from the comparison record:
+its `source` says so, and it is absent where the server holds no record it can read, so the page leaves it out.
 
 | Product | `value` | `facts` | Series (`key`, by `choice`) | Marks |
 |---|---|---|---|---|
-| `ocean-temperature` | The band's mean temperature | `anomaly`, `usual`, `error`, `change-week`, `rank-since-2020` (1 is warmest; `rank-of` how many years), `rank-since-1982` (8) | `sst` (`temperature`, with `usual` and `error`), `anomaly` (`anomaly`) | `highest`, `furthest-above-usual`, `year-before`, `next-warmest-same-day` |
+| `ocean-temperature` | The band's mean temperature | `anomaly`, `usual`, `error`, `change-week`, `rank-since-2020` (1 is warmest; `rank-of` how many years), `rank-since-1982` (R) | `sst` (`temperature`, with `usual` and `error`), `anomaly` (`anomaly`) | `highest`, `furthest-above-usual`, `year-before`, `next-warmest-same-day` |
 | `marine-heatwaves` | The share of the ocean in a heatwave, 1982 to 2011 | `moderate`, `strong`, `severe`, `extreme`, `share-1991-2020`, `strong-areas` | `share-1982-2011` (`1982-2011`), `share-1991-2020` (`1991-2020`) | For each series `highest`, `lowest`, `year-before` |
-| `el-nino` | The anomaly off Peru | `equator` (the Niño 3.4 box), `under-way` (1 or 0), `since` (the day it began), `mean-13-weeks`, `first-warm-peru`, `first-warm-nino34` (days), `same-week-1997` (8) | `peru` (`anomaly`), `nino34` (`anomaly`) | `highest` |
+| `el-nino` | The anomaly off Peru | `equator` (the Niño 3.4 box), `under-way` (1 or 0), `since` (the day it began), `mean-13-weeks`, `first-warm-peru`, `first-warm-nino34` (days), `same-week-1997` (R) | `peru` (`anomaly`), `nino34` (`anomaly`), `peru-1997` (`compare`, 1997 and 1998 day by day) (R) | `highest` |
 | `seas` | The named sea, the Caribbean or the Mediterranean, furthest from its usual | `peru`, `med`, `carib`, `nino34`, `ocean`: each sea's anomaly | The same five keys (`anomaly`) | `highest` of each |
+| `reef-heat` | Reefs at 8 heat weeks or more, `of` all our reefs | `reef-at-eight`, one a reef at 8 or more (`subject` the reef's id), `share-tropics` | By year from 1986: `at-four`, `at-eight` (`all`, counts of reefs) and one a reef (`reef`, keyed by its id, named by its short name, in `weeks`) | none |
 
-`places-today`, `reef-heat` and `ocean-floats` take the same form when they are built; reef heat after its branch has
-joined. A range of usual for the seas is not decided, so `usual` is null there. The `usual` of the temperature is each day's
+Reef heat's map has a point a reef. `places-today` and `ocean-floats` take the same form, with their points, when they
+are built; reef heat after its branch has joined. A range of usual for the seas is not decided, so `usual` is null there. The `usual` of the temperature is each day's
 mean less its mean anomaly.
 
 ### The comparison record
@@ -290,7 +302,9 @@ their values out with.
   written. `comparison-record --check` does the same and names the days whose listed files are no longer the inputs.
   Both need the manifests of the raw files and the thresholds, not the files of 1982 to 2015.
 
-Nothing reads it yet: step 8 does.
+A reader that can do without it asks `comparison.reading`, which answers nothing where the record is not held or not
+one `load` takes. The temperature's rank since 1982 and El Niño's same week of 1997 are read so, and name the
+record's revision among their inputs. The rest of its readers come with step 8.
 
 ### What the server holds
 
@@ -431,29 +445,30 @@ Niño 3.4 box and the Caribbean box, worked out from the raw daily files as the 
 Pulse page take their days from 2020 from it, naming its revision. No number changes. `make refresh` runs it before
 the figures.
 
-Route 1 and route 2 still read the global band of `series-build`, so the global mean is still worked out twice. On
-30 December 2026, over the files held:
+#### The range a value has to lie in
 
-- The day files of 2020 on hold exactly what the raw files hold, every cell of 2,551 days.
-- The temperature differs only by the rounding of single precision, at most 0.0000005 °C; to three decimals, on 12 of
-  16,430 days, 3 of them from 2020.
-- The anomaly differs by up to 0.0009 °C. The figures' reader drops the cells outside the range the file declares
-  valid, −12 to +12 °C; the day files keep them. On 9 February 2026 they are 21 cells off the east coast of North
-  America, at −12 to −16 °C.
+**Values outside the range NOAA's file declares valid are left out of every number.** The daily file declares it for
+each variable: the temperature from −3 to 45 °C, the anomaly from −12 to +12 °C, the error estimate from 0 to 10 °C.
+On 9 February 2026, 21 cells off eastern North America hold an anomaly of −12 to −16 °C; they are in no mean.
 
-Which of the two readings is the product's is open: either one changes a number a reader sees.
+The figures, Pulse and the product read the raw files that way. The routes, the coast figures and a place's values
+read a day file, which holds every value of its source, through `dayfile.read_valid`, which does the same; the global
+band is worked out in single precision, as the files scale their values, so that route 1, route 2 and the product
+give one number. They are still worked out in two places, `series-build` and `ocean-temperature`, held equal by a
+test, until step 8. The method is `region-mean-v2`, and the temperature's answer lists the change.
 
-#### Step 4, built
+#### Step 5, built
 
-The command `marine-heatwaves` (`marine_heatwaves.py`) publishes, from 2020, the share of the ocean in a heatwave day
-by day against each baseline and, of the shown day, its categories, its shares by strength and ocean, a small map and
-the number of strong areas. It finds a year's shares again only when its files change, and refuses a shown day or a
-share that the detection has not published, or a map whose share is not its year's. The Pulse page takes the shares
-from 2020 and the shown day from it and names its revision; the yearly shares before 2020 stay the builder's until
-step 8. No number changes. `make refresh` runs it after the detection.
+The command `el-nino` (`el_nino.py`) publishes, from 2020 and from the daily anomalies of `ocean-temperature`, whether
+an El Niño is under way and since when, the first days two degrees above usual, the Pacific along the Equator, the
+weekly frames of the map played week by week and the answer for "What we watch". Pulse and that map read it; the 1997
+line of both is still worked out from the raw files until step 8. No number changes.
 
-Routes 30 to 32 serve the answers of "The answer a product publishes" (`watch.py`), for ocean temperature and marine
-heatwaves so far.
+#### Step 6, built but for the range of usual
+
+The command `seas` (`seas.py`) publishes each named sea's anomaly from 2020, taken from `ocean-temperature`, with the
+sea's definition, and Pulse reads it. No number changes. Which range is "usual" for a sea is not decided, so it holds
+none. Pulse's mean anomaly by latitude is in no product yet.
 
 These need the platform's next release. It has no date; the platform names its tag.
 
@@ -492,8 +507,11 @@ These need the platform's next release. It has no date; the platform names its t
 ## Open questions
 
 1. **Who finds a provider's change to a final file**, and how often.
-2. **Whether an anomaly outside the range the file declares valid counts.** It decides which reading is the daily
-   global mean's (step 3, above), and the Globe and the place figures keep such cells today.
+2. **What the Globe shows for a value outside the declared range.** It draws the day file, which holds it: on
+   9 February 2026 the 21 cells off eastern North America are painted in the darkest blue of the difference layer, the
+   colour of −5 °C or less, as the cold water round them is, and the value read at the pointer is as low as −16.1 °C.
+   The routes, the figures and the means leave them out. Left as it is for now.
+3. **The range of usual of a sea**: which years, over how many days around the date, and which percentiles.
 
 ### Decided on 30 December 2026
 
@@ -541,6 +559,28 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.5 · 2026-12-30 · Steps 5 and 6 built: El Niño watch and the seas; two facts read from the comparison record.
+- v0.5 · 2026-12-30 · The answer's form, changed once for the pages: `drawing`, `provider`, points on a map, the line of 1997, reef
+  heat's series and facts, what `rev`, `error` and `credit_line` are, and the method's sources.
+- v0.5 · 2026-12-30 · Method `region-mean-v2`: values outside the range NOAA's file declares valid are left out, for
+  the routes as for the figures and the product. Route 1 and route 2 change in digits past those shown, and on these
+  days from 2020 the anomaly of the global band changes at two decimals (°C):
+
+  | Day | Before | After |
+  |---|---|---|
+  | 2021-08-18 | 0.4352 | 0.4349 |
+  | 2021-08-22 | 0.4450 | 0.4447 |
+  | 2022-08-18 | 0.4151 | 0.4147 |
+  | 2023-01-01 | 0.365 | 0.365, rounding the other way |
+  | 2024-07-07 | 0.6950 | 0.6948 |
+  | 2025-07-22 | 0.6151 | 0.6150 |
+  | 2025-07-25 | 0.6251 | 0.6249 |
+  | 2026-06-30 | 0.7351 | 0.7349 |
+  | 2026-07-03 | 0.7450 | 0.7448 |
+  | 2026-08-06 | 0.8252 | 0.8249 |
+  | 2026-08-10 | 0.8351 | 0.8348 |
+
+  No month's value changes at two decimals.
 - v0.4 · 2026-12-30 · Sea ice, the first product built: the catalogue and its own section.
   Steps 1, 2, 2a and, but for one home of the global mean, 3 built: one file of named areas,
   input revisions, the comparison record, ocean temperature. Rule 4: no new revision where no input differs. New:

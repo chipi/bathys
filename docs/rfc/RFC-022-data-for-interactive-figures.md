@@ -52,7 +52,8 @@ The command `interactive-build` and routes 28 and 29 (TA §contracts/route-table
 home of the areas, the classes of a frame and the claims a figure may make.
 
 - The year chart takes every day held, from 2020 as the product `ocean-temperature` holds it
-  ([RFC-023](RFC-023-data-products.md)); the time map one day in seven, as its prototype does.
+  ([RFC-023](RFC-023-data-products.md)); the time map one day in seven, as its prototype does, and from 2020 as the product
+  `el-nino` holds it.
 - A bundle's evidence is its manifest, every input file with its SHA-256, recorded as a monthly region value's is.
 - The revision is the manifest's digest. The manifest names every input file, the areas and the method version, and
   a test holds the bytes of a made-up record's bundles to that version

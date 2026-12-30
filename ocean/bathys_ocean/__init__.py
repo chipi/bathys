@@ -46,6 +46,7 @@ def _cli() -> dict:
         datasets,
         dayfile,
         detect,
+        el_nino,
         interactive_build,
         jobs,
         load,
@@ -54,6 +55,7 @@ def _cli() -> dict:
         obs,
         reef_heat,
         sea_ice,
+        seas,
         series,
         temperature,
         worker,
@@ -79,6 +81,8 @@ def _cli() -> dict:
         "reef-heat": CliCommand(parse=reef_heat.parse, run=reef_heat.run_cli),
         "ocean-temperature": CliCommand(parse=temperature.parse, run=temperature.run_cli),
         "marine-heatwaves": CliCommand(parse=marine_heatwaves.parse, run=marine_heatwaves.run_cli),
+        "el-nino": CliCommand(parse=el_nino.parse, run=el_nino.run_cli),
+        "seas": CliCommand(parse=seas.parse, run=seas.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
     return obs.observed(commands)

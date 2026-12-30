@@ -26,9 +26,9 @@ from pathlib import Path
 from typing import Callable, Sequence
 
 import numpy as np
-from scipy import ndimage
 
 from . import bundles, cells, dayfile, interactive_build as built, named_areas
+from .el_nino import BESIDE, pacific, peru_points, state, thinned as _thinned
 from .marine_heatwaves import (  # noqa: F401 - the page's grid and box are read from here too
     BAND,
     LAND,
@@ -42,17 +42,12 @@ from .marine_heatwaves import (  # noqa: F401 - the page's grid and box are read
     SHOWN_BACK,
     year_shares,
 )
+from .temperature import months_back, sampled_days
 
 ID = "pulse"
 BASELINE = "1982-2011"
-#: NOAA's threshold of an El Niño, asked of the mean of the last thirteen weeks in its own box.
-NINO_FROM = 0.5
-NINO_DAYS = 91
 #: The days a year must hold before its stripe and its share so far are drawn.
 ENOUGH_DAYS = 30
-#: A day of the grid that the five seas and the Pacific take one day in four of: fixed, so that the
-#: samples do not move as the twelve months do.
-SAMPLED = date(2026, 1, 1)
 SEAS = ("peru", "nino34", "carib", "med", "ocean")
 #: The named areas the page's numbers are taken over.
 AREAS = ("ocean", "peru", "med", "nino34", "carib", "equator-pacific")
@@ -148,80 +143,11 @@ def year_sst(held: dict[date, built.Input], year: int, read: Read = read_day) ->
     return {d.isoformat(): round(_mean(read(held[d], "sst"), area), 4) for d in days}
 
 
-def pacific(
-    by_day: dict[date, built.Input], days: Sequence[date], thr: cells.Thresholds, read: Read
-) -> dict:
-    """The Pacific along the Equator, from 120 E to the American coast, a column a degree and a row
-    for each of ``days``: tenths of a degree from the 1982 to 2011 mean of the day, lightly
-    smoothed, null over land."""
-    box = named_areas.EQUATOR_PACIFIC
-    rows, cols = box.rows(LAT), box.cols(LON)
-    taken = []
-    for day in days:
-        part = (read(by_day[day], "sst") - thr.day(day)[0])[np.ix_(rows, cols)]
-        held = np.isfinite(part)
-        count = held.sum(axis=0)
-        total = np.where(held, part, 0).sum(axis=0)
-        taken.append(np.where(count > 0, total / np.maximum(count, 1), np.nan))
-    field = np.array(taken)
-    sea = np.isfinite(field)
-
-    def smoothed(a: np.ndarray) -> np.ndarray:
-        return ndimage.gaussian_filter(a.astype("f4"), (1.1, 5))
-
-    wet = smoothed(sea)
-    even = smoothed(np.where(sea, field, 0)) / np.maximum(wet, 0.05)
-    # Four cells of a quarter degree to a column.
-    wide = field.shape[1] // 4
-    values = []
-    for row, land in zip(even, ~sea):
-        for c in range(wide):
-            cut = slice(c * 4, c * 4 + 4)
-            values.append(None if land[cut].sum() > 2 else int(round(float(row[cut].mean()) * 10)))
-    return {
-        "west": box.west,
-        "east": box.east,
-        "columns": wide,
-        "days": [d.isoformat() for d in days],
-        "values": values,
-    }
-
-
 def _mean(field: np.ndarray, area: np.ndarray) -> float:
     value = built.mean_over(field, area)
     if value is None:
         raise ValueError("an area of the page holds no value")
     return value
-
-
-def _thinned(days: Sequence[date], step: int) -> list[date]:
-    """Every ``step``-th day from the first, and the last."""
-    return sorted(set(days[::step]) | {days[-1]}) if days else []
-
-
-def months_back(last: date) -> date:
-    """The first day of the twelve months that end on ``last``."""
-    after = last + timedelta(days=1)
-    try:
-        return after.replace(year=after.year - 1)
-    except ValueError:
-        return date(after.year - 1, 3, 1)
-
-
-def nino_began(held: Sequence[date], last: date, mean_of: Callable[[date], float]) -> date | None:
-    """The first day of the El Niño under way on ``last``, ``None`` where none is: the earliest
-    end, going back week by week, of an unbroken run of thirteen-week means at the threshold."""
-
-    def under_way(end: date) -> bool:
-        weeks = [d for d in held if 0 <= (end - d).days < NINO_DAYS][::4]
-        return bool(weeks) and float(np.mean([mean_of(d) for d in weeks])) >= NINO_FROM
-
-    if not under_way(last):
-        return None
-    first = last
-    while under_way(first - timedelta(days=7)):
-        first -= timedelta(days=7)
-    return first
 
 
 def _event(event: dict, first: date) -> dict:
@@ -314,50 +240,28 @@ def facts(
 
     # The five seas through the twelve months to the newest day, one day in four and the last.
     first_day = months_back(last)
-    window = [d for d in sorted(by_day) if d >= first_day]
-    sea_days = sorted({d for d in window if (d - SAMPLED).days % 4 == 0} | {window[0], window[-1]})
-    seas: dict[str, list[float]] = {name: [] for name in SEAS}
-    for day in sea_days:
-        field = read(by_day[day], "anom")
-        for name in SEAS:
-            seas[name].append(_mean(field, taken[name]))
+    sea_days = sampled_days(list(by_day), first_day)
 
-    # Whether an El Niño is under way, in its own box, and since when.
     @cache
-    def nino_mean(day: date) -> float:
-        return _mean(read(by_day[day], "anom"), taken["nino34"])
+    def sea_mean(name: str, day: date) -> float:
+        held = given.get("seas", {}).get(name, {})
+        return held[day] if day in held else _mean(read(by_day[day], "anom"), taken[name])
 
-    recent = [d for d in sorted(by_day) if (last - d).days < NINO_DAYS][::4]
-    mean_now = float(np.mean([nino_mean(d) for d in recent]))
-    began = nino_began(sorted(by_day), last, nino_mean)
-    # An El Niño keeps the year in which it began; without one, last year stands beside this one.
-    since = began.year if began else last.year - 1
+    seas: dict[str, list[float]] = {name: [sea_mean(name, d) for d in sea_days] for name in SEAS}
 
-    # The first day, from that year on, that each of two seas passed two degrees above usual.
-    first_warm: dict[str, str | None] = {"peru": None, "nino34": None}
-    for day in (d for d in sorted(by_day) if d.year >= since):
-        if all(first_warm.values()):
-            break
-        field = read(by_day[day], "anom")
-        for name, found in first_warm.items():
-            if found is None and _mean(field, taken[name]) >= 2:
-                first_warm[name] = day.isoformat()
+    # Whether an El Niño is under way, since when, and the first days two degrees above usual.
+    said_of = given.get("el-nino") or state(
+        list(by_day), lambda d: sea_mean("nino34", d), lambda d: sea_mean("peru", d)
+    )
+    since = said_of["since"]
 
     # Off Peru, week by week: the El Niño of 1997 beside this one.
     pairs = []
-    for first in (1997, since):
-        chosen = [d for d in sorted(by_day) if first <= d.year <= first + 1]
-        if not chosen:
-            continue
-        pairs.append(
-            {
-                "first": first,
-                "points": [
-                    [d.isoformat(), _mean(read(by_day[d], "anom"), taken["peru"])]
-                    for d in _thinned(chosen, 7)
-                ],
-            }
-        )
+    for first in (BESIDE, since):
+        points = said_of.get("peru-points") if first == since else None
+        points = points or peru_points(list(by_day), first, lambda d: sea_mean("peru", d))
+        if points:
+            pairs.append({"first": first, "points": points})
 
     # Every year's temperature, one day in four; the newest day of the year in each; and each
     # year's mean of the days up to it.
@@ -403,8 +307,8 @@ def facts(
         "preliminary": [
             i.day.isoformat() for i in held if i.state != "final" and i.day >= first_day
         ],
-        "el-nino": {"under-way": began is not None, "mean": round(mean_now, 2)},
-        "first-warm": first_warm,
+        "el-nino": said_of["el-nino"],
+        "first-warm": said_of["first-warm"],
         "share": heat["share"],
         "yearly": [[y, round(float(np.mean(v)), 2), len(v)] for y, v in sorted(per_year.items())],
         "seasons": seasons,
@@ -414,7 +318,7 @@ def facts(
         "peru": pairs,
         "years": lines_of_years,
         "stripes": stripes,
-        "pacific": pacific(by_day, sea_days, thr, read),
+        "pacific": said_of.get("pacific") or pacific(by_day, sea_days, thr, read),
         "today": {
             "sst": round(daily_sst[last.isoformat()], 3),
             "anom": given.get("today-anom", _mean(anom, taken["ocean"])),
@@ -441,11 +345,14 @@ def build(
     read: Read = read_day,
     temperature=None,
     heatwaves=None,
+    el_nino=None,
+    seas=None,
 ) -> built.Bundle:
     """The bundle, written under its revision; nothing of it where it would not agree with what is
     published. ``temperature`` is what the product ``ocean-temperature`` holds
     (``temperature.Known``) and ``heatwaves`` what ``marine-heatwaves`` does
-    (``marine_heatwaves.Known``): the page takes the days they have from them."""
+    (``marine_heatwaves.Known``), ``el_nino`` and ``seas`` what those products do: the page takes
+    what they hold from them."""
     if not held:
         raise LookupError("no day file is held")
     thr = cells.thresholds(root, BASELINE)
@@ -479,6 +386,10 @@ def build(
         given["today-anom"] = temperature.series["ocean-anomaly"][max(by_day)]
     if heatwaves is not None:
         given["heat"] = heatwaves.day
+    if el_nino is not None:
+        given["el-nino"] = el_nino.data
+    if seas is not None:
+        given["seas"] = seas.series
     data, grid = facts(held, events, daily, sst, thr, root, read, given)
     check_published(data, published)
     record_of = {
@@ -502,7 +413,7 @@ def build(
         },
         "events": _digest(data["events"]),
     }
-    read_of = [p for p in (temperature, heatwaves) if p is not None]
+    read_of = [p for p in (temperature, heatwaves, el_nino, seas) if p is not None]
     if read_of:
         record_of["products"] = {p.product: p.rev for p in read_of}
     manifest = (json.dumps(record_of, indent=1) + "\n").encode("utf-8")

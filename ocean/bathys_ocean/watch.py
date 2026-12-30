@@ -35,6 +35,8 @@ ORDER = (
 MAP_FILE = "watch-map.bin.gz"
 #: What a citation holds where the page puts its own address.
 ADDRESS = "{address}"
+#: Who measures the sea surface, and how many days their file usually comes after its day.
+PROVIDER, DELAY_DAYS = "NOAA", 2
 
 
 class _Form(BaseModel):
@@ -47,6 +49,8 @@ class Fact(_Form):
     unit: str | None = None
     day: date | None = None
     subject: str | None = None
+    #: Where a number is not the product's own.
+    source: str | None = None
 
 
 class Said(_Form):
@@ -66,6 +70,8 @@ class Said(_Form):
     facts: list[Fact]
     method_version: str
     published_at: datetime
+    provider: str = PROVIDER
+    provider_delay_days: int = DELAY_DAYS
 
 
 class Today(Said):
@@ -83,7 +89,10 @@ class Series(_Form):
     first: date
     values: list[float | None]
     usual: list[float | None] | None = None
+    #: A half-width: the value lies within it on each side.
     error: list[float | None] | None = None
+    #: Where a series is not the product's own.
+    source: str | None = None
 
 
 class Mark(_Form):
@@ -104,6 +113,13 @@ class MapClass(_Form):
     word: str
 
 
+class Point(_Form):
+    lon: float
+    lat: float
+    code: int
+    name: str
+
+
 class SmallMap(_Form):
     columns: int
     rows: int
@@ -113,6 +129,7 @@ class SmallMap(_Form):
     day: date
     classes: list[MapClass]
     sentence: str
+    points: list[Point] = []
 
 
 class Citation(_Form):
@@ -145,6 +162,25 @@ class Method(_Form):
     changes: list[Change]
 
 
+class Line(_Form):
+    """A line of a drawing, one value a month from ``first`` (``YYYY-MM``)."""
+
+    key: str
+    name: str
+    first: str
+    values: list[float | None]
+
+
+class LineDrawing(_Form):
+    kind: Literal["line"] = "line"
+    lines: list[Line]
+
+
+class MapDrawing(_Form):
+    kind: Literal["map"] = "map"
+    info: SmallMap
+
+
 class Stored(_Form):
     """What a bundle holds under ``watch``."""
 
@@ -153,18 +189,64 @@ class Stored(_Form):
     map: SmallMap | None
     citation: Citation
     method: Method
+    drawing: LineDrawing | MapDrawing | None
 
 
-class Page(Stored):
+class Page(_Form):
     today: Today
+    history: History
+    map: SmallMap | None
+    citation: Citation
+    method: Method
+
+
+class Listed(Today):
+    drawing: LineDrawing | MapDrawing | None
 
 
 class Watch(BaseModel):
-    answers: list[Today]
+    answers: list[Listed]
 
 
 def stored(page: Stored) -> dict:
     return page.model_dump(mode="json", by_alias=True)
+
+
+CREDITED = (
+    f"{dayfile.SHORT_NAME}, a NOAA Climate Data Record (Huang and others 2020, "
+    "doi:10.25921/RE9P-PT57)."
+)
+NCEI = Source(
+    name="NOAA National Centers for Environmental Information, Optimum Interpolation SST",
+    url="https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
+    says=dayfile.LICENCE,
+)
+ATBD = Source(
+    name="NOAA\u2019s algorithm description, of version 2 (2013)",
+    url=(
+        "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/"
+        "Sea_Surface_Temperature_Optimum_Interpolation/AlgorithmDescription_01B-09.pdf"
+    ),
+    says="",
+)
+HOBDAY_2016 = Source(
+    name="Hobday and others (2016), the definition",
+    url="https://doi.org/10.1016/j.pocean.2015.12.014",
+    says="",
+)
+HOBDAY_2018 = Source(
+    name="Hobday and others (2018), the four strengths",
+    url="https://doi.org/10.5670/oceanog.2018.205",
+    says="",
+)
+CPC = Source(
+    name="NOAA Climate Prediction Center, ENSO Alert System definitions",
+    url=(
+        "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/"
+        "enso-alert-readme.shtml"
+    ),
+    says="",
+)
 
 
 def long_day(day: date) -> str:
@@ -187,26 +269,39 @@ def citation(title: str, area: str, version: str, day: date, retrieved_at: datet
             f"Bathys. {title}, {area}, method {version}: value for {long_day(day)}. {ADDRESS}. "
             f"From {source}"
         ),
-        credit_line=f"Data: {dayfile.SHORT_NAME}. Chart: Bathys.",
-        provider_url="https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
+        credit_line=f"Bathys, method {version}. {CREDITED}",
+        provider_url=NCEI.url,
         licence=dayfile.LICENCE,
         retrieved_at=retrieved_at,
     )
 
 
-def method(version: str, history_from: date) -> Method:
+def method(
+    version: str,
+    history_from: date,
+    sources: Sequence[Source],
+    changes: Sequence[Change] = (),
+) -> Method:
     return Method(
         version=version,
         history_from=history_from,
-        sources=[
-            Source(
-                name=dayfile.SHORT_NAME,
-                url="https://doi.org/10.25921/RE9P-PT57",
-                says=dayfile.LICENCE,
-            )
-        ],
-        changes=[],
+        sources=list(sources),
+        changes=list(changes),
     )
+
+
+def monthly(key: str, name: str, held: dict[date, float]) -> Line:
+    """The mean of each month that ``held`` has a day of, months without one left ``None``."""
+    found: dict[tuple[int, int], list[float]] = {}
+    for day, value in held.items():
+        found.setdefault((day.year, day.month), []).append(value)
+    (year, month), last = min(found), max(found)
+    first, values = f"{year}-{month:02d}", []
+    while (year, month) <= last:
+        of = found.get((year, month))
+        values.append(round(sum(of) / len(of), 3) if of else None)
+        year, month = year + month // 12, month % 12 + 1
+    return Line(key=key, name=name, first=first, values=values)
 
 
 def a_year_before(day: date) -> date:
@@ -227,9 +322,9 @@ def _today() -> date:
     return datetime.now(timezone.utc).date()
 
 
-def _current(product: str) -> tuple[Page, str] | None:
-    """A product's page and its bundle's revision, ``None`` where it is not built or its dataset
-    is not cleared to show (rights-never-inferred)."""
+def _current(product: str) -> tuple[Page, LineDrawing | MapDrawing | None, str] | None:
+    """A product's page, its drawing for the list and its revision, ``None`` where it is not built
+    or its dataset is not cleared to show (rights-never-inferred)."""
     folder = built.bundles_dir() / product
     try:
         pointer = json.loads((folder / "current.json").read_bytes())
@@ -269,10 +364,10 @@ def _current(product: str) -> tuple[Page, str] | None:
         citation=held.citation,
         method=held.method,
     )
-    return page, pointer["rev"]
+    return page, held.drawing, pointer["rev"]
 
 
-def _page(product: str) -> tuple[Page, str]:
+def _page(product: str) -> tuple[Page, LineDrawing | MapDrawing | None, str]:
     found = _current(product) if product in ORDER else None
     if found is None:
         raise HTTPException(404, f"no product {product}", NO_STORE)
@@ -282,12 +377,16 @@ def _page(product: str) -> tuple[Page, str]:
 @router.get("/watch", response_model=Watch)
 def watch(request: Request) -> Response:
     found = [_current(product) for product in ORDER]
-    return answer(request, Watch(answers=[page.today for page, _ in filter(None, found)]))
+    listed = [
+        Listed(**page.today.model_dump(), drawing=drawing)
+        for page, drawing, _ in filter(None, found)
+    ]
+    return answer(request, Watch(answers=listed))
 
 
 @router.get("/watch/{product}", response_model=Page)
 def watch_page(request: Request, product: str) -> Response:
-    page, _ = _page(product)
+    page, _, _ = _page(product)
     return answer(request, page)
 
 
@@ -302,7 +401,7 @@ def watch_page(request: Request, product: str) -> Response:
 def watch_map(request: Request, product: str, rev: str) -> Response:
     """The grid of a product's small map under its revision, to be kept for good."""
     gone = HTTPException(404, f"no map for {product}", NO_STORE)
-    page, current = _page(product)
+    page, _, current = _page(product)
     if page.map is None or rev != current:
         raise gone
     content = (built.bundles_dir() / product / current / MAP_FILE).read_bytes()

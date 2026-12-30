@@ -189,7 +189,7 @@ def small_grid(state: np.ndarray, sea: np.ndarray) -> np.ndarray:
 
 def method(thr: cells.Thresholds, other: cells.Thresholds) -> dict:
     return {
-        "page": 1,
+        "page": 2,
         "thresholds-1991-2020": other.evidence_name,
         "version": climatology.METHOD_VERSION,
         "sums": built.METHOD_VERSION,
@@ -344,6 +344,16 @@ def _page(
         if before in held:
             marks.append(watch.Mark(key="year-before", series=key, value=held[before], day=before))
     fetched = watch.loaded(span)
+    of_map = watch.SmallMap(
+        columns=small.shape[1],
+        rows=small.shape[0],
+        west=SMALL_WEST,
+        north=SMALL_NORTH,
+        south=-SMALL_NORTH,
+        day=shown,
+        classes=[watch.MapClass(code=c, word=w) for c, w in enumerate(CATEGORIES, 1)],
+        sentence=f"The sea in a marine heatwave on {watch.long_day(shown)}, by strength.",
+    )
     return watch.Stored(
         today=watch.Said(
             id=ID,
@@ -365,16 +375,7 @@ def _page(
             preliminary=[i.day for i in span if FIRST <= i.day <= shown and i.state != "final"],
             marks=marks,
         ),
-        map=watch.SmallMap(
-            columns=small.shape[1],
-            rows=small.shape[0],
-            west=SMALL_WEST,
-            north=SMALL_NORTH,
-            south=-SMALL_NORTH,
-            day=shown,
-            classes=[watch.MapClass(code=c, word=w) for c, w in enumerate(CATEGORIES, 1)],
-            sentence=f"The sea in a marine heatwave on {watch.long_day(shown)}, by strength.",
-        ),
+        map=of_map,
         citation=watch.citation(
             "Marine heatwaves",
             "share of the ocean 60° S to 60° N against 1982 to 2011",
@@ -382,7 +383,8 @@ def _page(
             shown,
             fetched,
         ),
-        method=watch.method(version, FIRST),
+        method=watch.method(version, FIRST, (watch.HOBDAY_2016, watch.HOBDAY_2018, watch.NCEI)),
+        drawing=watch.MapDrawing(info=of_map),
     )
 
 

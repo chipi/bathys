@@ -89,7 +89,8 @@ def test_the_temperature_states_its_day_and_every_number_of_its_sentences(
         "year-before",
         "next-warmest-same-day",
     }
-    assert "{address}" in page.citation.text and "region-mean-v1" in page.citation.text
+    assert "{address}" in page.citation.text and series.METHOD_VERSION in page.citation.text
+    assert page.method.changes[-1].to_version == series.METHOD_VERSION
 
 
 def test_the_heatwaves_are_a_week_behind_by_design(made_up_heat: None, tmp_path: Path) -> None:
@@ -160,7 +161,18 @@ def test_the_routes_answer_what_is_built_and_cleared(
     ]
 
     page = http.get("/api/app/ocean/watch/marine-heatwaves").json()
+    drawing = heatwaves_now.pop("drawing")
     assert page["today"] == heatwaves_now
+    assert drawing == {"kind": "map", "info": page["map"]} and page["map"]["points"] == []
+    line = temperature_now["drawing"]["lines"][0]
+    assert temperature_now["drawing"]["kind"] == "line" and line["first"] == "2020-01"
+    assert len(line["values"]) == 15
+    assert (heatwaves_now["provider"], heatwaves_now["provider_delay_days"]) == ("NOAA", 2)
+    assert page["citation"]["credit_line"].startswith("Bathys, method hobday2016-v1-draft. ")
+    assert [s["name"].split(",")[0] for s in page["method"]["sources"]][:2] == [
+        "Hobday and others (2016)",
+        "Hobday and others (2018)",
+    ]
     assert set(page) == {"today", "history", "map", "citation", "method"}
     rev = made["marine-heatwaves"].rev
     grid = http.get(f"/api/app/ocean/watch/marine-heatwaves/map?rev={rev}")
