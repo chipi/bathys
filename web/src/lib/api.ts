@@ -3,6 +3,7 @@ const BASE = '/api/app/ocean';
 const TIME_LIMIT_MS = 8000;
 
 import type { PulseData } from './components/pulse/front/front.ts';
+import type { IceData } from './components/pulse/ice/ice.ts';
 
 export interface Evidence {
 	id: number;
@@ -563,6 +564,23 @@ export async function pulseBundle(
 	const data = answer?.data;
 	const whole =
 		Number.isFinite(data?.share?.all) && Array.isArray(data.events) && data.map?.columns > 0;
+	if (!whole || !answer.evidence?.[0]?.credit_text) {
+		throw new Error(`${path}: an answer of another shape`);
+	}
+	return answer;
+}
+
+// Route 28 for the sea ice product's bundle (RFC-023), whose data is its own shape.
+export async function iceBundle(
+	leave: AbortSignal
+): Promise<{ rev: string; data: IceData; evidence: EvidenceRecord[] }> {
+	const path = '/interactive/sea-ice';
+	const answer = await get<{ rev: string; data: IceData; evidence: EvidenceRecord[] }>(path, leave);
+	const data = answer?.data;
+	const whole = ['N', 'S'].every((pole) => {
+		const one = data?.poles?.[pole as 'N' | 'S'];
+		return Number.isFinite(one?.extent) && Number.isFinite(one?.usual) && data.map?.[pole as 'N'];
+	});
 	if (!whole || !answer.evidence?.[0]?.credit_text) {
 		throw new Error(`${path}: an answer of another shape`);
 	}

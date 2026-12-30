@@ -1,6 +1,6 @@
 # PRD-002 — Pulse
 
-> **Status** · Draft v0.7 · 2026-12-30  
+> **Status** · Draft v0.8 · 2026-12-30  
 > **Sources** · BA-02 §4, ADR-011, the owner's decisions D5, D6, D9, D19, D33 to D37, D93, D94, the mock-up
 > (`web/mockup/pulse.html`, `event.html`), the [heatwave baseline research](../research/2026-12-25-heatwave-baselines.md)  
 > **Audiences** · curious-non-specialist, diver, student-researcher, developer-data-user (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher, PA §audiences/developer-data-user)  
@@ -73,6 +73,14 @@ From here he goes to the Sargasso Sea, back to all open events, or to the event 
 On a phone, Pulse is the second button of the bottom bar. With the Science Lens on, words such as heatwave or anomaly
 are marked, and a note says what each means and leads to the science article that explains it.
 
+Heat is one thing the sea tells by the day, and ice is another. A switch at the top of the page turns Pulse to the
+sea ice of the Arctic and of Antarctica: the ice of the newest day in white over the sea floor, and in orange the
+water where there is usually ice on that date and now there is none. Under it stand the day's extent against its
+usual, every year since 1979 as a line, the smallest ice of each summer, and six seas through the year. The page says
+"less than on any 29 December on record" on the days when that is so, and something else on the others. Antarctica's
+ice held or grew for decades before it fell, so the page never tells its story decade by decade. The view has its own
+address, so a class can be sent straight to it.
+
 ## Why now
 
 The promise that the ocean is alive on this site is kept or broken here. A catalogue and a globe are as true next
@@ -113,6 +121,8 @@ the threat that matters most.
   [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md)); none of it is built.
 - The reading of the terms for the bleaching, storm and sea ice sources; RFC-014 records where each stands.
 - The page with two figures is drawn; with three it is not.
+- UXS-018 is the visual contract of the sea ice view. Its source is shown with the citation the
+  provider asks (RFC-014).
 - UXS-005 is the visual contract of Pulse and the event page; RFC-001 covers the daily jobs and RFC-014 the sources.
 
 ## Links
@@ -123,6 +133,7 @@ the threat that matters most.
 
 ## Changelog
 
+- v0.8 · 2026-12-30 · A second view, sea ice, with a switch and an address of its own.
 - v0.7 · 2026-12-30 · Pulse as redrawn: the map of the day's heatwaves, the display, every year since 1982. Events
   still start in 2020.
 - v0.6 · 2026-12-25 · Pulse looks back to 2020 (D93); heatwaves stay, detected from 2020 against the two baselines, and

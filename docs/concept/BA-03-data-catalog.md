@@ -2,7 +2,9 @@
 
 ## BA-03 · Data / Content Catalog
 
-> v0.10 · Draft · December 2026
+> v0.11 · Draft · December 2026
+> What changed in v0.11 (2026-12-30): the NSIDC Sea Ice Index may be shown (§1.9).
+>
 > What changed in v0.10 (2026-12-28): the Natural Earth coastline of the pages' maps (§1.15).
 >
 > What changed in v0.9 (2026-12-27): the OISST credit is the citation of version 2.1.
@@ -210,10 +212,11 @@ None has code in OceanCanvas. Terms of each are to verify; OC-03 records CC-BY f
 | HadSST4 | UK Met Office SST anomaly record, 1850 on, 5° | Platform job | Annual | Observation | Science, Stories |
 | Open-Meteo Marine | Waves, wind, swell, point queries, 1940 on | Platform job or platform on demand | Hourly/daily | Observation | Pulse, Globe |
 
-Rights read 2026-12-23 (`docs/research/2026-12-23-rights-check.md`). The Redistribution column says what may be shown and the credit required. Sources not listed here (NSIDC Sea Ice Index, NOAA ERDDAP OSCAR and WW3, NDBC, SOCAT, Open-Meteo Marine) could not be read and stay "to verify".
+Rights read 2026-12-23 (`docs/research/2026-12-23-rights-check.md`). The Redistribution column says what may be shown and the credit required. The NSIDC Sea Ice Index was read on 2026-12-30. Sources not listed here (NOAA ERDDAP OSCAR and WW3, NDBC, SOCAT, Open-Meteo Marine) could not be read and stay "to verify".
 
 | Source | License | Redistribution (show, and credit) |
 |--------|---------|-----------------------------------|
+| NSIDC Sea Ice Index, version 4 | No licence named. "As a condition of using these data, you must cite the use of this data set" (read 2026-12-30; RFC-014) | Show: yes (owner, 2026-12-30), with the citation: Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & Stafford, T. (2025). Sea Ice Index. (G02135, Version 4). <https://doi.org/10.7265/a98x-0f50> |
 | ESA CCI products | CCI Data Policy: "CCI data shall be made freely available without any restrictions on use." The OC-03 note "CC-BY" is not what the policy says | Show: yes, unless a third-party licence prevents onward distribution; check each product's own licence. Credit: "Data from ESA Climate Change Initiative <ECV> project, <acronym>, are provided via the <data provider name>." |
 | NOAA WOA23 and WOD23 | WOD page: "available for public use without restriction"; WOA is free of charge | Show: yes. Credit: "World Ocean Atlas 2023. NOAA National Centers for Environmental Information." |
 | HadSST4 | Open Government Licence v3, Crown copyright | Show: yes, with the Met Office acknowledgement line: "(c) British Crown Copyright, Met Office [year of first publication], provided under an Open Government Licence" and the data citation |
@@ -1104,6 +1107,7 @@ context and decider. One line each, with where it lives:
 
 ## Changelog
 
+- v0.11 · 2026-12-30 · §1.9: the NSIDC Sea Ice Index's terms read; shown with its citation.
 - v0.10 · 2026-12-28 · §1.15: Natural Earth's 1:110m land, the base of the maps drawn by code.
 - v0.9 · 2026-12-27 · §1.3: the OISST credit is NCEI's citation of version 2.1 and its method paper, where v0.8 held
   the version 2 acknowledgement and DOI.

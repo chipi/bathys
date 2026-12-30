@@ -96,6 +96,11 @@ const ROUTES: Route[] = [
 	{ page: '+page.svelte', load: '+page.server.ts', address: () => '/' },
 	{ page: 'globe/+page.svelte', address: () => '/globe' },
 	{ page: 'pulse/+page.svelte', address: () => '/pulse' },
+	{
+		page: 'pulse/ice/+page.svelte',
+		load: 'pulse/ice/+page.server.ts',
+		address: () => '/pulse/ice'
+	},
 	{ page: 'stories/+page.svelte', load: 'stories/+page.server.ts', address: () => '/stories' },
 	{
 		page: 'stories/[id]/+page.svelte',

@@ -3,6 +3,7 @@ headline, the largest two named where they are, and the display. -->
 <script lang="ts">
 	import { imageAttrs } from '#lib/pictures.ts';
 	import { front as words } from '#lib/strings/pulse-front.ts';
+	import ViewSwitch from '../ViewSwitch.svelte';
 	import Display from './Display.svelte';
 	import { heat } from './paint.ts';
 	import { areaName, longDay, million, shareWords, type PulseData } from './front.ts';
@@ -73,7 +74,10 @@ headline, the largest two named where they are, and the display. -->
 </script>
 
 <section class="pf-hero" aria-labelledby="pf-head">
-	<h1 id="pf-head">{headline}</h1>
+	<div class="say">
+		<ViewSwitch current="heat" />
+		<h1 id="pf-head">{headline}</h1>
+	</div>
 	<div class="frame">
 		<div class="layers">
 			{#if data && grid}
@@ -172,13 +176,15 @@ headline, the largest two named where they are, and the display. -->
 	.still {
 		object-fit: cover;
 	}
-	h1 {
+	.say {
 		position: absolute;
 		z-index: 2;
-		inset-block-start: 26px;
+		inset-block-start: 10px;
 		inset-inline-start: var(--pf-edge);
+	}
+	h1 {
 		max-inline-size: 12ch;
-		margin: 0;
+		margin: 8px 0 0;
 		font-size: 2.85rem;
 		line-height: 1.04;
 		font-weight: 300;
@@ -267,10 +273,12 @@ headline, the largest two named where they are, and the display. -->
 			position: static;
 			margin: 8px var(--pf-edge) 0;
 		}
-		h1 {
+		.say {
 			position: static;
 			padding-inline: var(--pf-edge);
-			margin-block: 16px 12px;
+		}
+		h1 {
+			margin-block: 8px 12px;
 			font-size: 2rem;
 			max-inline-size: 16ch;
 		}

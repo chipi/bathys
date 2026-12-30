@@ -136,7 +136,7 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 ```
 
 The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `interactive-build` for each figure,
-`heatwave-detect` for both baselines, `interactive-build --id pulse` and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once.
+`heatwave-detect` for both baselines, `interactive-build --id pulse`, `sea-ice` and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once.
 
 | Command | Does |
 |---|---|
@@ -215,6 +215,22 @@ To withdraw:
 4. If the withdrawal must be complete, remove the revision files by hand: they stay under
    `$OCEAN_DATA_DIR/maps/day/{day}/` until then. Remove each day's folder whole, `current.json` with it, and
    never while `days-load` or `day-file` runs.
+
+## Sea ice
+
+`sea-ice` fetches the NSIDC Sea Ice Index's tables and the two maps of its newest day into
+`$OCEAN_DATA_DIR/raw/nsidc/`, and publishes the bundle of `/pulse/ice`. The first run for a day of the year also
+fetches the 60 maps of that day in 1981 to 2010, about 38 MB, and keeps what it counts from them in
+`$OCEAN_DATA_DIR/nsidc/usual/`. Nothing is served until `dataset-show` says the dataset may be (RFC-014, "The sea
+ice terms").
+
+```bash
+.venv/bin/python -m podcast_scraper.cli sea-ice
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset nsidc-g02135-v4 --show yes --basis "BA-03 §1.9"
+```
+
+The two relief pictures under its map are drawn once from NOAA ETOPO1 by `scripts/paint_polar_relief.py` and kept
+with the site's pictures.
 
 ## Argo floats
 
