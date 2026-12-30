@@ -3,14 +3,16 @@
 	import { front as words } from '#lib/strings/pulse-front.ts';
 	import { dayOfYear, month, peruFirst, shortDay, signed, type PulseData } from './front.ts';
 	import { across } from './paint.ts';
+	import Under from './Under.svelte';
 
 	let { data }: { data: PulseData } = $props();
 
 	const SEAS = ['peru', 'nino34', 'carib', 'med', 'ocean'] as const;
-	const VIEWS = ['seas', 'pacific'] as const;
-	let view = $state<(typeof VIEWS)[number]>('seas');
+	type View = 'seas' | 'pacific' | 'under';
+	let view = $state<View>('seas');
 
 	const underWay = $derived(data['el-nino']['under-way']);
+	const views = $derived<View[]>(underWay ? ['seas', 'pacific', 'under'] : ['seas', 'pacific']);
 	const first = $derived(peruFirst(data));
 	const days = $derived(data.seas.days);
 	// The months the rows and the streams below share: January to the last day held.
@@ -64,10 +66,13 @@
 	const warmest = $derived(signed(Math.max(...lastRow) / 10));
 
 	function key(event: KeyboardEvent, k: number) {
-		const to = { ArrowRight: 1 - k, ArrowLeft: 1 - k, Home: 0, End: 1 }[event.key];
+		const n = views.length;
+		const to = { ArrowRight: (k + 1) % n, ArrowLeft: (k + n - 1) % n, Home: 0, End: n - 1 }[
+			event.key
+		];
 		if (to === undefined) return;
 		event.preventDefault();
-		view = VIEWS[to];
+		view = views[to];
 		(event.currentTarget as HTMLElement).parentElement!.querySelectorAll('button')[to].focus();
 	}
 </script>
@@ -75,7 +80,7 @@
 <section class="pf-nino" aria-labelledby="pf-nino-h">
 	<h2 id="pf-nino-h">{underWay ? words.nino.title : words.nino.titleNot}</h2>
 	<div class="pf-tabs" role="tablist" aria-label={words.nino.views.name}>
-		{#each VIEWS as one, k (one)}
+		{#each views as one, k (one)}
 			<button
 				type="button"
 				role="tab"
@@ -156,6 +161,8 @@
 					</tbody>
 				</table>
 			</div>
+		{:else if view === 'under'}
+			<Under />
 		{:else}
 			<p class="lead">{words.nino.pacific}</p>
 			<div

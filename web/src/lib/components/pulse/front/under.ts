@@ -1,0 +1,103 @@
+// What "Under the surface" reads from its bundle and the rules that turn its lines into words.
+import { under as words } from '#lib/strings/pulse-under.ts';
+import { month as monthName } from './front.ts';
+
+// `[longitude, depth in metres]`, longitude in degrees east from 0 to 360.
+export type Line = [number, number][];
+
+export interface UnderMonth {
+	// `YYYY-MM`
+	month: string;
+	// Where the sea cools to 20 °C, this month and in its usual.
+	now: Line;
+	usual: Line;
+	// The warmest point: longitude, depth, degrees above usual.
+	peak: [number, number, number];
+}
+
+export interface UnderData {
+	baseline: [number, number];
+	// The cells of a frame: one row for each depth, one column for each longitude.
+	grid: { lon: number[]; depth: number[] };
+	// Oldest first, twelve at most.
+	months: UnderMonth[];
+}
+
+export const WEST = 131;
+export const EAST = 280;
+export const DEEPEST = 400;
+// The depth axis gives the upper water a little more room.
+export const STRETCH = 0.8;
+
+export const across = (lon: number) => ((lon - WEST) / (EAST - WEST)) * 100;
+export const down = (depth: number) => (depth / DEEPEST) ** STRETCH * 100;
+
+// The two stretches the slope of the edge is measured between.
+const WESTERN = [140, 180];
+const EASTERN = [230, 270];
+
+function meanDepth(line: Line, [from, to]: number[]): number {
+	const held = line.filter(([lon]) => lon >= from && lon <= to);
+	return held.reduce((sum, [, depth]) => sum + depth, 0) / held.length;
+}
+
+// How much deeper the edge lies in the west than in the east, in metres.
+export const slope = (line: Line) => meanDepth(line, WESTERN) - meanDepth(line, EASTERN);
+
+const slopeShare = (one: UnderMonth) => slope(one.now) / slope(one.usual);
+
+export const monthOf = (month: string) => monthName(Number(month.slice(5)) - 1, 'long');
+export const dated = (month: string) => `${monthOf(month)} ${month.slice(0, 4)}`;
+
+// What the newest month's edge does beside its usual one.
+export function slopeWords(months: UnderMonth[]): string {
+	const last = months.at(-1)!;
+	const share = slopeShare(last);
+	const name = monthOf(last.month);
+	const s = words.slope;
+	if (!(slope(last.usual) > 0) || !Number.isFinite(share)) return '';
+	if (share < -0.25) return s.reversed(name);
+	if (share <= 0.25) {
+		return months.slice(0, -1).some((one) => slopeShare(one) >= 0.75)
+			? s.gone(name)
+			: s.level(name);
+	}
+	if (share < 0.75) return s.flatter(name);
+	return share <= 1.25 ? s.usual(name) : s.steeper(name);
+}
+
+// Said only where the newest month holds water far warmer than usual below the surface, well
+// east of where an earlier month held it.
+export function movedEast(months: UnderMonth[]): boolean {
+	const [lon, depth, value] = months.at(-1)!.peak;
+	return (
+		value >= 6 &&
+		depth >= 50 &&
+		months.slice(0, -1).some(({ peak }) => peak[2] >= 4 && peak[1] >= 50 && peak[0] <= lon - 40)
+	);
+}
+
+export function lead(months: UnderMonth[]): string {
+	return [words.lead, movedEast(months) ? words.moved : '', words.lines, slopeWords(months)]
+		.filter(Boolean)
+		.join(' ');
+}
+
+export const metres = (depth: number) =>
+	words.depth(depth.toFixed(0), (Math.round((depth * 3.28084) / 10) * 10).toLocaleString('en-GB'));
+
+// Below this a month holds no warm water worth a point.
+export const WARM_FROM = 0.5;
+
+export function warmest([, depth, value]: UnderMonth['peak']): string {
+	return value < WARM_FROM
+		? words.none(String(WARM_FROM))
+		: words.warmest(value.toFixed(1), metres(depth));
+}
+
+export function longitude(lon: number): string {
+	const east = ((lon % 360) + 360) % 360;
+	if (east === 180) return '180°';
+	const value = east < 180 ? east : 360 - east;
+	return `${Number.isInteger(value) ? value : value.toFixed(1)}° ${east < 180 ? 'E' : 'W'}`;
+}

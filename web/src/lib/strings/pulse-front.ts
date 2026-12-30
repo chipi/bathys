@@ -96,7 +96,12 @@ export const front = {
 	nino: {
 		title: 'El Niño’s year',
 		titleNot: 'The year in five seas',
-		views: { name: 'How the year is shown', seas: 'Sea by sea', pacific: 'Across the Pacific' },
+		views: {
+			name: 'How the year is shown',
+			seas: 'Sea by sea',
+			pacific: 'Across the Pacific',
+			under: 'Under the surface'
+		},
 		lead: 'How much warmer than the 1971 to 2000 average five seas were, on one scale.',
 		first: (peru: string, equator: string) =>
 			`This year it showed off Peru first: 2 °C above usual there on ${peru}, at the Equator on ${equator}.`,
