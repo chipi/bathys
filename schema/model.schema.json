@@ -570,6 +570,7 @@
         "inner": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "uniqueItems": true }
       }
     },
+    "drawn_words": { "$ref": "bathys:common#/$defs/text" },
     "step_parts": { "type": "array", "items": { "$ref": "#/properties/parts/items" } },
     "principal": {
       "type": "array",

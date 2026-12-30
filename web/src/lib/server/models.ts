@@ -342,6 +342,7 @@ function partViews(model: ModelFile): { system: string; view: PartView }[] {
 			count: part.count,
 			modelled: part.modelled,
 			confidence: part.confidence,
+			...(part.confidence === 'drawn' && model.drawn_words && { how: model.drawn_words }),
 			size: sizeWords(part),
 			does: part.does,
 			reading: part.does_basis === 'reading',

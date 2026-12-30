@@ -28,7 +28,7 @@
 					part.name,
 					parts.indexOf(part) + 1,
 					parts.length,
-					words.confidence[part.confidence],
+					part.how ?? words.confidence[part.confidence],
 					part.size,
 					part.does
 				)

@@ -628,6 +628,7 @@ export interface ModelFile extends Omit<
 	views: { id: 'craft'; title: string; line: string }[];
 	groups: { id: string; name: string; parent: string | null }[];
 	parts: Part[];
+	drawn_words?: string;
 	// Pieces only a step of How it works shows: no parts of the craft, listed and counted nowhere.
 	step_parts?: Part[];
 	// The parts named where no model is drawn.
@@ -641,6 +642,8 @@ export interface Cited {
 }
 
 export interface PartView {
+	// The model's own words for `drawn`, where its shapes come from something other than a plan.
+	how?: string;
 	id: string;
 	name: string;
 	count: number;
