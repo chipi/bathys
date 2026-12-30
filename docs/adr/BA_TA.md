@@ -257,7 +257,8 @@ figure it names, or its own, and is stepped through or played on the shared play
 
 A site is a place that is walked round: several buildings, the reef about them and what lives there, at
 `/atlas/mission/{id}/visit`, with its geometry in `/site/{id}.json` (RFC-024, draft). Conshelf Two is the first. It is
-one more stage of the same viewer, and draws a craft that stands in it from that craft's own model.
+one more stage of the same viewer, and draws a craft that stands in it, and each building an asset shows, from that
+thing's own model.
 
 ### science-lens
 
@@ -1485,7 +1486,7 @@ A craft model is `model/{id}.json`, with `{id}` the id of the asset it shows, an
 (a picture id), `reviewed`, `sources` `{id, short, label, url, kind?, checked?}`, the disclosure
 `{note, about_title, counts, about}`, the view's words,
 the frame and bounds, the colours, the camera presets, the finishes, the paint schemes, the lettering, the groups and
-the parts, and `principal`, the ids of the parts named where no model is drawn. A part carries its confidence word, `measured`, `maker`, `drawn`, `seen` or `unknown`, its citations
+the parts, and `principal`, the ids of the parts named where no model is drawn. A part carries its confidence word, `measured`, `maker`, `drawn`, `seen`, `eye` or `unknown`, its citations
 `{key, page?, what?}` against the file's sources, its shape and that shape's parameters; the pages its material
 comes from are citations of their own, `material_citations`. Everything in the file
 reaches the browser, so it holds nothing that no page renders. The content check asks that every citation resolves,
