@@ -69,6 +69,18 @@ the first ship, was made, what was harder than a craft, and what the next ship c
 The `skin` and `rail` shapes, the sea, the views that open a model, the steps that move things, the row of ships, and
 the order of work above. New per ship: the traced sections, the camera picks and the tables of sizes.
 
+## When she gets her scene
+
+A ship in her place, on her day, is an underwater scene as well as a model: from above, and from below the surface.
+The road is the underwater scene recipe (`docs/recipes/underwater-scene.md`, on its own branch as this is written):
+one moment from a source, a water brief and a life brief, one sea seen from both sides, and two reviews on the
+running scene. The model brings the hull, the waterline at its draught and the sea (`water`).
+
+## Open points
+
+- **A slow roll and a moving sea.** She and the water stand still. The viewer draws only when something changes, so
+  motion needs a loop of its own, held still for a reader who asks for less motion.
+
 ## Verification
 
 - `make content-check` and `make release-check` pass for the content.
