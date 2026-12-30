@@ -25,7 +25,9 @@ export function visitOf(kind: string, id: string): string | undefined {
 			(kind === 'asset' && site.assets.includes(id)) ||
 			(kind === 'place' && site.place === id)
 	);
-	return found && visitAddress(found.mission);
+	if (!found) return undefined;
+	const stop = kind === 'asset' ? found.things.find((one) => one.asset === id)?.stop : undefined;
+	return stop ? `${visitAddress(found.mission)}#${stop}` : visitAddress(found.mission);
 }
 
 /** A picture of a site's page, where its file is there. */
@@ -54,7 +56,8 @@ export function siteData(site: SiteFile): SiteData {
 		water,
 		ships,
 		saucer,
-		places
+		places,
+		buildings
 	} = site;
 	const stops = site.stops.map(({ id, eye, look, eye_narrow, look_narrow, hide, wide }) => ({
 		id,
@@ -76,6 +79,7 @@ export function siteData(site: SiteFile): SiteData {
 		lights,
 		water,
 		ships,
+		buildings,
 		saucer,
 		places,
 		stops

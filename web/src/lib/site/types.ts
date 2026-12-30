@@ -1,5 +1,5 @@
 // A site as schema/site.schema.json has it: a place that is walked round, not a craft on a day.
-import type { Citation, Finish, Point, ScenePart, Source } from '#lib/model/types.ts';
+import type { Citation, Finish, Point, ScenePart, Source, SceneData } from '#lib/model/types.ts';
 import type { FilmFile } from './film.ts';
 
 export interface SitePart extends Pick<ScenePart, 'id' | 'finish' | 'position' | 'axis' | 'at'> {
@@ -111,6 +111,21 @@ export interface Ship {
 	turn: number;
 }
 
+/** A building drawn from its own model. */
+export interface SiteBuilding {
+	model: string;
+	// The name its parts go by, as `house` in `house-lid`.
+	group: string;
+	position: Point;
+	turn: number;
+	// Held dry by air: its rooms keep their colours.
+	dry?: boolean;
+	// Within this many metres of its place its small fittings are drawn.
+	near: number;
+	// The model's data, fetched by the page before the village is made.
+	data?: SceneData;
+}
+
 /** What `/site/{id}.json` holds: what is drawn, and none of the page's words. */
 export interface SiteData {
 	finishes: Record<string, Finish>;
@@ -123,6 +138,7 @@ export interface SiteData {
 	lights: { at: Point; colour: string; intensity: number; reach: number; halo?: number }[];
 	water: Water;
 	ships: Ship[];
+	buildings: SiteBuilding[];
 	// `leave` names parts of the model that are not drawn here.
 	saucer: { model: string; position: Point; turn: number; leave?: string[] };
 	places: { name: string; at: Point }[];
@@ -143,7 +159,7 @@ export interface SiteFile extends Omit<SiteData, 'stops'> {
 	reviewed: false | { on: string; file: string };
 	note: string;
 	about: string[];
-	things: { name: string; asset?: string; how: string; citations: Citation[] }[];
+	things: { name: string; asset?: string; stop?: string; how: string; citations: Citation[] }[];
 	// `ours` is the sentence of a stop's text on what is our own, shown without being asked for.
 	stops: (SiteStop & { title: string; text: string; ours?: string; citations: Citation[] })[];
 	then_now?: {

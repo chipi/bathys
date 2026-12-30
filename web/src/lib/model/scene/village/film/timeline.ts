@@ -171,18 +171,21 @@ export function surfacingsOf(
 	return out;
 }
 
-/** Where the breath goes out: by the mouth of one who swims, else by the head. */
+/**
+ * Where the breath goes out: the valve of a twin-hose lung of the time stands on the cylinders, behind the
+ * neck, as the photographs of 1963 show its bubbles.
+ */
 export function mouthOf({ at, heading, pose }: State): Point {
 	const lying = pose === 'swim';
-	const ahead = lying ? 0.72 : 0.14;
-	const up = lying ? 0.02 : pose === 'hover' ? 0.62 : 1.52;
+	const ahead = lying ? 0.35 : -0.14;
+	const up = lying ? 0.2 : pose === 'hover' ? 0.62 : 1.5;
 	return [at[0] + Math.cos(heading) * ahead, at[1] + up, at[2] + Math.sin(heading) * ahead];
 }
 
 export const BREATH = { every: 4.2, out: 1.5, bubbles: 14 };
 
 /** The times at which the bubbles that could still be seen at `t` left a mouth. */
-export function breaths(t: number, seed: number, life = 4) {
+export function breaths(t: number, seed: number, life = 10) {
 	const out: { born: number; n: number }[] = [];
 	const offset = (seed * 1.7) % BREATH.every;
 	for (

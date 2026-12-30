@@ -29,6 +29,7 @@ export const model = {
 		maker: 'published figure',
 		drawn: 'drawn from a plan',
 		seen: 'seen in photographs',
+		eye: 'judged by eye',
 		unknown: 'not documented'
 	},
 	unreviewed: 'Draft: this model has not had its independent review.',
@@ -56,6 +57,8 @@ export const model = {
 		notDrawn: 'Not drawn',
 		reading: 'Our reading of the photographs.',
 		mount: 'Placed; mount not documented.',
+		readingBuilding: 'Our reading of the plan, the pictures and the accounts.',
+		doesReadingBuilding: 'What it does: our reading of the plan, the pictures and the accounts.',
 		accuracyHeading: 'Sources and accuracy',
 		does: 'What it does:',
 		doesReading: 'What it does: our reading of the photographs.',
@@ -168,7 +171,10 @@ export const model = {
 		blueprint: 'Blueprint',
 		how: 'How it works',
 		dive: 'The dive',
-		size: 'Size'
+		size: 'Size',
+		// A building of a site has these two beside them: itself, and the place it stood.
+		building: 'The building',
+		sea: 'In the village'
 	},
 	principal: 'The main parts',
 	finishes: 'Colours and finishes',
@@ -188,7 +194,8 @@ export const model = {
 		unknown: 'Size not documented',
 		judged: {
 			drawn: 'judged from a plan or drawing',
-			seen: 'judged from photographs'
+			seen: 'judged from photographs',
+			eye: 'judged by eye'
 		},
 		about: (figures: string, basis: string) => `about ${figures} (${basis})`,
 		each: (count: number, figures: string) => `${count} of them; each ${figures}`,

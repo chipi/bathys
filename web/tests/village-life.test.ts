@@ -58,6 +58,11 @@ function depthInRock(surface: Ground) {
 	};
 }
 
+// A body of content may hold no visit; a file with no test in it fails.
+it('looks at every visit the content holds', () => {
+	expect(sites.length > 0).toBe(existsSync(folder));
+});
+
 describe.skipIf(!sites.length).each(sites)('the animals of $id', (site) => {
 	it.each([false, true])(
 		'stay in the water for a minute (small screen: %s)',

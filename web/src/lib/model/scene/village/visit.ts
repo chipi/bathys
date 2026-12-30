@@ -5,8 +5,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { SiteData, SitePart, SiteStop } from '#lib/site/types.ts';
 import type { SceneData, ScenePart } from '../../types.ts';
-import { buildCraft } from '../craft.ts';
+import { heldCraft } from '../held.ts';
 import { createMaterials } from '../materials.ts';
+import { finishesOf, piecesOf } from './built-from.ts';
 import { animals } from './fauna.ts';
 import type { Director, Stage } from './film/director.ts';
 import type { Kit } from './film/kit.ts';
@@ -107,20 +108,38 @@ const kit: Kit = {
 	mergeGeometries
 };
 
+/** A piece of a building as it goes into the scene: its shapes where they stand, and what it goes with. */
+export interface Placed {
+	group: string;
+	layer?: string;
+	finish: string;
+	// The building it is a small fitting of, drawn only from close by.
+	fine?: string;
+	shapes: () => THREE.BufferGeometry[];
+}
+
+const sitePieces = (parts: SitePart[]): Placed[] =>
+	parts.map((part) => ({
+		group: part.group,
+		layer: part.layer,
+		finish: part.finish,
+		shapes: () => shapesOf(part)
+	}));
+
 // Parts gathered into one mesh for each group, lid and finish: few draw calls for a thousand pieces.
 function buildings(
-	parts: SitePart[],
+	parts: Placed[],
 	glows: Record<string, number>,
 	materials: ReturnType<typeof createMaterials>,
 	wetten: (material: THREE.MeshStandardMaterial) => void,
 	time: { value: number }
 ) {
-	const found = new Map<string, { part: SitePart; geometries: THREE.BufferGeometry[] }>();
+	const found = new Map<string, { part: Placed; geometries: THREE.BufferGeometry[] }>();
 	for (const part of parts) {
-		const key = `${part.group}|${part.layer ?? ''}|${part.finish}`;
+		const key = `${part.group}|${part.layer ?? ''}|${part.finish}|${part.fine ?? ''}`;
 		const held = found.get(key) ?? { part, geometries: [] };
 		found.set(key, held);
-		for (const source of shapesOf(part)) {
+		for (const source of part.shapes()) {
 			const geometry = source.index ? source.toNonIndexed() : source;
 			for (const name of Object.keys(geometry.attributes)) {
 				if (name !== 'position' && name !== 'normal') geometry.deleteAttribute(name);
@@ -158,68 +177,10 @@ function buildings(
 			made.set(key, material);
 		}
 		const mesh = new THREE.Mesh(geometry, material);
-		mesh.userData = { group: part.group, layer: part.layer, finish: part.finish };
+		mesh.userData = { group: part.group, layer: part.layer, fine: part.fine, finish: part.finish };
 		if (material.transparent) mesh.renderOrder = 3;
 		return mesh;
 	});
-}
-
-// The saucer as its model has it, its pieces gathered by surface. Nothing of the model is changed.
-function saucer(
-	model: SceneData,
-	leave: string[],
-	renderer: THREE.WebGLRenderer,
-	small: boolean,
-	wetten: (material: THREE.MeshStandardMaterial) => void
-) {
-	const materials = createMaterials(model);
-	const craft = buildCraft(model, materials, renderer, small);
-	craft.mounts(null);
-	// Its small fittings are kept apart, and drawn only from close by.
-	const by = new Map<THREE.Material, THREE.BufferGeometry[]>();
-	const little = new Map<THREE.Material, THREE.BufferGeometry[]>();
-	const loose: THREE.Object3D[] = [];
-	craft.group.updateMatrixWorld(true);
-	for (const mesh of craft.meshes) {
-		if (!mesh.visible || leave.includes(mesh.userData.part.id)) continue;
-		const geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
-		for (const name of Object.keys(geometry.attributes)) {
-			if (!['position', 'normal', 'aCraft'].includes(name)) geometry.deleteAttribute(name);
-		}
-		geometry.clearGroups();
-		geometry.computeBoundingSphere();
-		const into = geometry.boundingSphere!.radius < 0.3 ? little : by;
-		into.set(mesh.material, [...(into.get(mesh.material) ?? []), geometry]);
-		for (const child of mesh.children) {
-			const own = child.clone();
-			child.matrixWorld.decompose(own.position, own.quaternion, own.scale);
-			loose.push(own);
-		}
-	}
-	for (const material of new Set([...by.keys(), ...little.keys()])) {
-		wetten(material as THREE.MeshStandardMaterial);
-	}
-	const group = new THREE.Group();
-	const fine = new THREE.Group();
-	for (const [into, held] of [
-		[group, by],
-		[fine, little]
-	] as const) {
-		for (const [material, geometries] of held) {
-			into.add(new THREE.Mesh(mergeGeometries(geometries), material));
-			for (const one of geometries) one.dispose();
-		}
-	}
-	if (loose.length) fine.add(...loose);
-	group.add(fine);
-	return {
-		group,
-		fine,
-		dispose() {
-			craft.dispose();
-			materials.dispose();
-		}
-	};
 }
 
 export function createVisit(
@@ -296,18 +257,24 @@ export function createVisit(
 	});
 
 	const materials = createMaterials({
-		finishes: data.finishes,
+		finishes: finishesOf(data.buildings, data.finishes),
 		colours: {},
 		parts: []
 	} as unknown as SceneData);
 	const wetten = (material: THREE.MeshStandardMaterial) => underwater(material, data.lights);
-	const built = buildings(data.parts, data.glow, materials, wetten, water.time);
+	const built = buildings(
+		[...sitePieces(data.parts), ...data.buildings.flatMap(piecesOf)],
+		data.glow,
+		materials,
+		wetten,
+		water.time
+	);
 	scene.add(...built);
 	// The ships overhead, each from its own parts, set at her waterline.
 	const fleet = data.ships.map((ship) => {
 		const own = createMaterials(ship as unknown as SceneData);
 		const hull = new THREE.Group();
-		hull.add(...buildings(ship.parts, {}, own, wetten, water.time));
+		hull.add(...buildings(sitePieces(ship.parts), {}, own, wetten, water.time));
 		hull.position.set(ship.position[0], -ship.level, ship.position[2]);
 		hull.rotation.y = ship.turn;
 		scene.add(hull);
@@ -323,7 +290,7 @@ export function createVisit(
 	const saucerWet = { value: 1 };
 	const craftMade =
 		craft &&
-		saucer(craft, data.saucer.leave ?? [], renderer, small, (material) =>
+		heldCraft(craft, data.saucer.leave ?? [], renderer, small, (material) =>
 			underwater(material, data.lights, 0, saucerWet)
 		);
 	if (craftMade) {
@@ -356,8 +323,36 @@ export function createVisit(
 		at: THREE.Vector3;
 	} | null = null;
 
+	let hidden: string[] = [];
+	// The buildings whose small fittings are drawn: the ones the eye stands in or close before.
+	const close = new Set<string>();
+	// Within the closed dome of the hangar, what stands round it cannot be seen, and is not drawn.
+	let within = false;
+	const ROUND = /^(house|cabin|shed|pens|cages)/;
+
+	function show() {
+		for (const mesh of built) {
+			const { group, layer, fine } = mesh.userData;
+			mesh.visible =
+				!hidden.includes(layer) && (!fine || close.has(fine)) && !(within && ROUND.test(group));
+		}
+	}
+
+	function approach() {
+		let changed = false;
+		for (const { group, position, near } of data.buildings) {
+			const within = camera.position.distanceTo(new THREE.Vector3(...position)) < near;
+			if (within === close.has(group)) continue;
+			changed = true;
+			if (within) close.add(group);
+			else close.delete(group);
+		}
+		if (changed) show();
+	}
+
 	function hide(layers: string[] = []) {
-		for (const mesh of built) mesh.visible = !layers.includes(mesh.userData.layer);
+		hidden = layers;
+		show();
 		// Figures stay, whatever is taken off round them.
 	}
 
@@ -487,10 +482,21 @@ export function createVisit(
 		if (craftMade) {
 			// It stands inside the hangar: from far off none of it is seen.
 			const away = camera.position.distanceTo(craftMade.group.position);
-			craftMade.group.visible = away < 13;
-			craftMade.fine.visible = away < 7.5;
+			// Nor from outside and above it, where the dome is in the way, unless the dome is taken off.
+			const from = camera.position.clone().sub(craftMade.group.position);
+			const inside = (from.x ** 2 + from.z ** 2) / 9 + Math.max(0, from.y) ** 2 / 14 < 1;
+			const open = hidden.includes('hangar-lid');
+			const seen = from.y < -0.3 || inside || open;
+			const enclosed = inside && from.y > -0.3 && !open;
+			if (enclosed !== within) {
+				within = enclosed;
+				show();
+			}
+			craftMade.group.visible = seen && away < 13;
+			craftMade.fine.visible = away < 4.5;
 			saucerWet.value = away < 3.4 ? 0 : 1;
 		}
+		approach();
 		water.from(camera.position);
 		const points = renderer.domElement.height * 0.9;
 		water.scale.value = points;
@@ -548,7 +554,7 @@ export function createVisit(
 		film?.take();
 		invalidate();
 	});
-	const hidden = () => {
+	const turnedAway = () => {
 		previous = 0;
 		if (document.hidden) film?.away();
 		invalidate();
@@ -558,7 +564,7 @@ export function createVisit(
 		options.onFail();
 	};
 	canvas.addEventListener('webglcontextlost', lost);
-	document.addEventListener('visibilitychange', hidden);
+	document.addEventListener('visibilitychange', turnedAway);
 	const sized = new ResizeObserver(invalidate);
 	sized.observe(container);
 	const watched = new IntersectionObserver(([entry]) => {
@@ -611,7 +617,7 @@ export function createVisit(
 					maker,
 					craft: craft
 						? (sets, leave) =>
-								partedCraft(craft, sets, leave, renderer, small, (material) =>
+								partedCraft(craft, sets, leave, renderer, true, (material) =>
 									underwater(material, data.lights)
 								)
 						: undefined,
@@ -636,7 +642,7 @@ export function createVisit(
 			sized.disconnect();
 			watched.disconnect();
 			container.removeEventListener('wheel', wheel, { capture: true });
-			document.removeEventListener('visibilitychange', hidden);
+			document.removeEventListener('visibilitychange', turnedAway);
 			film?.dispose();
 			canvas.removeEventListener('webglcontextlost', lost);
 			controls.dispose();

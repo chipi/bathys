@@ -1,6 +1,7 @@
 <!-- The stage of a visit: the village fills it, one caption and the way from stop to stop lie over its
 foot. Until it runs, and where it cannot, the still stands there and the page's words tell the visit. -->
 <script lang="ts">
+	import { modelDataAddress } from '#lib/address.ts';
 	import { onMount } from 'svelte';
 	import type { Label, Visit } from '#lib/model/scene/village/visit.ts';
 	import FilmPlayer from '#lib/components/site/FilmPlayer.svelte';
@@ -70,6 +71,12 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 				import('#lib/model/scene/index.ts')
 			]);
 			await new Promise(requestAnimationFrame);
+			// Each building is drawn from its own model, the same as on its page.
+			await Promise.all(
+				data.buildings.map(async (one) => {
+					one.data = await read<SceneData>(modelDataAddress(one.model));
+				})
+			);
 			if (gone) return;
 			visit = scene.createVisit(host!, data, craft, {
 				reducedMotion: less,
@@ -86,6 +93,9 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 	}
 
 	onMount(() => {
+		// A building's page leads to the stop it is seen from.
+		const wanted = stops.findIndex((one) => `#${one.id}` === location.hash);
+		if (wanted > 0) at = wanted;
 		less = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		moving = !less;
 		const probe = document.createElement('canvas').getContext('webgl2');

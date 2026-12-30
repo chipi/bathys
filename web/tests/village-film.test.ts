@@ -16,9 +16,11 @@ import {
 	track
 } from '../src/lib/model/scene/village/film/timeline.ts';
 import { ground } from '../src/lib/model/scene/village/reef.ts';
+import { piecesOf } from '../src/lib/model/scene/village/built-from.ts';
 import { shapesOf } from '../src/lib/model/scene/village/shapes.ts';
+import type { SceneData } from '../src/lib/model/types.ts';
 import type { FilmData } from '../src/lib/site/film.ts';
-import type { SiteFile } from '../src/lib/site/types.ts';
+import type { SiteBuilding, SiteFile } from '../src/lib/site/types.ts';
 import { depthInRock } from './village-rock.ts';
 
 const folder = join(contentDir(), 'site');
@@ -92,12 +94,28 @@ describe('the clock of a film', () => {
 
 // Every triangle of the buildings, by the layer a shot may take off.
 function walls(site: SiteFile, taken: string[] = []) {
-	return site.parts
+	// The site's own parts, and each building as its model has it.
+	const pieces = site.parts.map((part) => ({
+		id: part.id,
+		group: part.group,
+		layer: part.layer,
+		finish: part.finish,
+		shapes: () => shapesOf(part)
+	}));
+	const buildings = (site.buildings ?? []).flatMap((building) => {
+		const file = join(contentDir(), 'model', `${building.model}.json`);
+		const data = JSON.parse(readFileSync(file, 'utf8')) as SceneData;
+		return piecesOf({ ...building, data } as SiteBuilding).map((piece, i) => ({
+			...piece,
+			id: `${building.model}-${i}-${piece.finish}`
+		}));
+	});
+	return [...pieces, ...buildings]
 		.filter((part) => part.finish !== 'water')
 		.map((part) => {
 			const triangles: THREE.Triangle[] = [];
 			const box = new THREE.Box3();
-			for (const made of shapesOf(part)) {
+			for (const made of part.shapes()) {
 				const geometry = made.index ? made.toNonIndexed() : made;
 				const at = geometry.attributes.position;
 				for (let i = 0; i < at.count; i += 3) {
@@ -150,10 +168,11 @@ describe.skipIf(!films.length).each(films)('%s, the film %s', (_, __, site, film
 
 	// The craft's room, round her own upright axis: [out to this radius, from this height, to this height],
 	// a little more than her model measures without its aerial and mast.
+	// Then her half width to either side, which her corners alone pass.
 	const ROOM = [
-		[1.0, 0, 1.69],
-		[1.5, 0, 1.49],
-		[1.775, 0.75, 1.1]
+		[1.0, 0, 1.69, 1.47],
+		[1.5, 0, 1.49, 1.47],
+		[1.775, 0.75, 1.1, 1.47]
 	];
 
 	it.each(film.things.filter((thing) => thing.kind === 'craft').map((thing) => [thing.id, thing]))(
@@ -162,7 +181,7 @@ describe.skipIf(!films.length).each(films)('%s, the film %s', (_, __, site, film
 			const faults: string[] = [];
 			const point = new THREE.Vector3();
 			for (let t = craft.from; t <= craft.to; t += STEP) {
-				const { at } = stateAt(craft, t);
+				const { at, heading } = stateAt(craft, t);
 				const near = new THREE.Box3().setFromCenterAndSize(
 					new THREE.Vector3(at[0], at[1] + 0.85, at[2]),
 					new THREE.Vector3(3.6, 1.7, 3.6)
@@ -194,7 +213,12 @@ describe.skipIf(!films.length).each(films)('%s, the film %s', (_, __, site, film
 							point.divideScalar(i + j + k);
 							const r = Math.hypot(point.x - at[0], point.z - at[2]);
 							const y = point.y - at[1];
-							return ROOM.some(([out, from, to]) => r < out && y > from && y < to);
+							const side = Math.abs(
+								(point.z - at[2]) * Math.cos(heading) - (point.x - at[0]) * Math.sin(heading)
+							);
+							return ROOM.some(
+								([out, from, to, half]) => r < out && side < half && y > from && y < to
+							);
 						})
 					);
 					// What the film draws for itself, moving, is not a wall.

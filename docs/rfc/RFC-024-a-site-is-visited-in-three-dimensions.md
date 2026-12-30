@@ -45,6 +45,13 @@ craft models' finishes, figures, the cut through the reef, the kinds and numbers
 the water) and what is said (stops with an eye, a point looked at, words and citations; how each building is known;
 the sources; the review record).
 
+**Its buildings.** A building that an asset shows is a model of that asset (`model/{id}.json`, marked `of:
+building`), with a card for every part, its own views and no place among the craft side by side. The site names it
+under `buildings`, with where it stands and how near the eye must come before its small fittings are drawn, and the
+village draws the very same shapes, under the same light and water. A part of the model's `lid` shell is what a stop
+takes off to look in. A model may hold another, as the saucer's hangar holds the saucer. From inside the hangar's
+closed dome, and from above it, what cannot be seen is not drawn.
+
 **The page.** `/atlas/mission/{id}/visit` is prerendered with a still, every stop and how each thing is known. The
 geometry data is a second prerendered file, `/site/{id}.json`, holding none of the page's words. The viewer is the
 craft models' module: a visit is one more stage of it. Coral, animals and bubbles are built after the first frame
@@ -107,7 +114,7 @@ each visit. Shapes from parameters are coarser than sculpted ones.
 ## Open questions
 
 - What a visit costs on a mid-range phone.
-- Whether the buildings become models of their assets that the site draws, as it draws the saucer.
+- Whether the triangles of a whole site should be counted by what can be seen at once, rather than by all it holds.
 
 ## Closing evidence
 

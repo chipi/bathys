@@ -32,7 +32,8 @@
     "saucer",
     "places",
     "species",
-    "ships"
+    "ships",
+    "buildings"
   ],
   "additionalProperties": false,
   "properties": {
@@ -92,6 +93,7 @@
           "name": {
             "$ref": "bathys:common#/$defs/text"
           },
+          "stop": { "$ref": "bathys:common#/$defs/slug" },
           "asset": {
             "$ref": "bathys:common#/$defs/slug"
           },
@@ -278,6 +280,7 @@
           "beanie": {
             "type": "boolean"
           },
+          "beanie": { "type": "boolean" },
           "suit": {
             "enum": ["plain", "silver", "black"]
           },
@@ -577,6 +580,22 @@
             "minItems": 5,
             "maxItems": 5
           }
+        }
+      }
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["model", "group", "position", "turn", "near"],
+        "additionalProperties": false,
+        "properties": {
+          "model": { "$ref": "bathys:common#/$defs/slug" },
+          "group": { "$ref": "bathys:common#/$defs/slug" },
+          "position": { "$ref": "bathys:model#/$defs/point" },
+          "turn": { "type": "number" },
+          "dry": { "type": "boolean" },
+          "near": { "type": "number", "exclusiveMinimum": 0 }
         }
       }
     },

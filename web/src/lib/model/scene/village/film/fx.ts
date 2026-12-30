@@ -18,7 +18,7 @@ export function createBreath(
 	air: [number, number, number, number, number][],
 	streams: Prop[] = []
 ) {
-	const room = Math.max(1, breathers.length + streams.length * 3) * BREATH.bubbles * 2;
+	const room = Math.max(1, breathers.length * 3 + streams.length * 3) * BREATH.bubbles * 2;
 	const position = new Float32Array(room * 3);
 	const look = new Float32Array(room * 2);
 	const geometry = new kit.BufferGeometry();
@@ -61,16 +61,15 @@ export function createBreath(
 					const seed = hash(n * 3 + who);
 					const age = t - born;
 					const y = mouth[1] + age * (0.22 + seed * 0.14);
-					if (y > -0.15) continue;
-					position.set(
-						[
-							mouth[0] + Math.sin(age * 7 + seed * 40) * 0.04 + (hash(n) - 0.5) * age * 0.16,
-							y,
-							mouth[2] + Math.cos(age * 6 + seed * 60) * 0.04 + age * 0.12
-						],
-						at * 3
-					);
-					look.set([0.015 + seed * seed * 0.055, Math.min(1, age * 8) * (1 - age / 5)], at * 2);
+					const place: Point = [
+						mouth[0] + Math.sin(age * 7 + seed * 40) * 0.04 + (hash(n) - 0.5) * age * 0.16,
+						y,
+						mouth[2] + Math.cos(age * 6 + seed * 60) * 0.04 + age * 0.12
+					];
+					// A bubble ends at the water's surface, under the sky or in a room.
+					if (y > -0.15 || inAir(air, place)) continue;
+					position.set(place, at * 3);
+					look.set([0.015 + seed * seed * 0.055, Math.min(1, age * 8) * (1 - age / 10)], at * 2);
 					at++;
 				}
 			});
@@ -80,17 +79,15 @@ export function createBreath(
 					const born = stream.from + seed * (stream.to - stream.from);
 					const age = t - born;
 					const y = stream.at[1] + age * (0.22 + hash(n) * 0.14);
-					if (age < 0 || age > 4 || y > -0.15) continue;
-					position.set(
-						[
-							stream.at[0] +
-								(hash(n + 1) - 0.5) * stream.radius +
-								Math.sin(age * 7 + seed * 40) * 0.04,
-							y,
-							stream.at[2] + (hash(n + 2) - 0.5) * stream.radius + age * 0.12
-						],
-						at * 3
-					);
+					const place: Point = [
+						stream.at[0] +
+							(hash(n + 1) - 0.5) * stream.radius +
+							Math.sin(age * 7 + seed * 40) * 0.04,
+						y,
+						stream.at[2] + (hash(n + 2) - 0.5) * stream.radius + age * 0.12
+					];
+					if (age < 0 || age > 4 || y > -0.15 || inAir(air, place)) continue;
+					position.set(place, at * 3);
 					look.set([0.015 + hash(n + 3) * 0.04, Math.min(1, age * 8) * (1 - age / 4)], at * 2);
 					at++;
 				}
@@ -117,15 +114,22 @@ export function createBeam(kit: Kit) {
 		blending: kit.AdditiveBlending,
 		uniforms: { length: { value: length } },
 		vertexShader: `uniform float length; varying float vFar, vFace;
+      varying vec3 vAt;
       void main() {
+        vAt = position;
         vFar = -position.y / length;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
         vFace = abs(dot(normalize(normalMatrix * normal), normalize(-mv.xyz)));
         gl_Position = projectionMatrix * mv;
       }`,
 		fragmentShader: `varying float vFar, vFace;
+      varying vec3 vAt;
       void main() {
-        float a = pow(1.0 - vFar, 1.6) * pow(vFace, 1.5) * 0.3;
+        float a = pow(1.0 - vFar, 1.6) * pow(vFace, 3.0) * 0.16;
+        // What drifts in the beam shows it.
+        vec3 cell = floor(vAt * 22.0);
+        float speck = step(0.985, fract(sin(dot(cell, vec3(12.9, 78.2, 37.7))) * 43758.5453));
+        a += speck * (1.0 - vFar) * smoothstep(0.75, 0.2, length(fract(vAt * 22.0) - 0.5)) * 0.5;
         gl_FragColor = vec4(0.75, 0.93, 0.9, a);
         #include <colorspace_fragment>
       }`

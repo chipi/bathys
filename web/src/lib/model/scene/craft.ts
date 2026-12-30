@@ -258,11 +258,18 @@ export function buildCraft(
 
 	// A fitting whose mount is not documented would hang in the air: it is drawn only while it is the
 	// part chosen.
+	let hidden = new Set<string>();
 	function mounts(chosen: string | null) {
 		for (const mesh of meshes) {
 			const { part } = mesh.userData;
-			mesh.visible = !part.mount || part.id === chosen;
+			mesh.visible = (!part.mount && !hidden.has(part.id)) || part.id === chosen;
 		}
+	}
+
+	/** Takes parts off, as a roof is taken off to look in; the chosen part stays. */
+	function hide(ids: string[], chosen: string | null) {
+		hidden = new Set(ids);
+		mounts(chosen);
 	}
 
 	const box = (list: PartMesh[] = meshes) => {
@@ -283,5 +290,5 @@ export function buildCraft(
 		});
 	}
 
-	return { group, meshes, meshesOf, paint, mounts, box, dispose };
+	return { group, meshes, meshesOf, paint, mounts, hide, box, dispose };
 }

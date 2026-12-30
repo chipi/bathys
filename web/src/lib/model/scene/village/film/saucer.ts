@@ -1,4 +1,4 @@
-// The diving saucer on her way: where she is and how she lies, and her own moving parts, all from the film's
+// A craft on her way through a film: where she is and how she lies, and her own moving parts, all from the film's
 // second. Her weights stay where they were let go, her mercury is where the pump has put it, her nozzles
 // throw water, her lamps light what she passes and her skin can be seen through.
 import type * as THREE from 'three';
@@ -127,6 +127,12 @@ export function createSaucer(
 
 	return {
 		scale,
+		/** Her small fittings, drawn only where the eye is near enough to tell them. */
+		near(eye: Point) {
+			const at = body.position;
+			const close = Math.hypot(eye[0] - at.x, eye[1] - at.y - 0.8, eye[2] - at.z) < 5;
+			for (const mesh of made.fine) mesh.visible = close;
+		},
 		/** The depth of her lowest point, in metres. */
 		depth: (t: number) => Math.max(0, -stateAt(thing, t).at[1]),
 		set(t: number) {

@@ -350,8 +350,18 @@ export function createDirector(
 			const { fog } = stage.water;
 			fog.density = dry ? 0.004 : data.water.fog;
 			if (dry) fog.color.set('#1d180f');
+			// The wide glow that finds a lit place from afar is thinned close by, where it would veil it.
+			for (const { glow } of stage.lamps) {
+				if (glow.scale.x < 3) continue;
+				const far = camera.position.distanceTo(glow.position);
+				const share = Math.max(0, Math.min(1, (far - 8) / 17));
+				glow.material.opacity = 0.1 + 0.65 * share * share * (3 - 2 * share);
+			}
 			breath.scale.value = stage.height() * 0.9;
-			for (const craft of crafts) craft.scale.value = stage.height() * 0.9;
+			for (const craft of crafts) {
+				craft.scale.value = stage.height() * 0.9;
+				craft.near(eye);
+			}
 			// Called last before the picture is drawn, so that the site's own craft stays away.
 			if (crafts.length && stage.standing) stage.standing.visible = false;
 			sound?.set(shotAt(film, t).shot.sound ?? [], t, dry ? 1 : 0, playing);
@@ -416,6 +426,7 @@ export function createDirector(
 			}
 			if (trigger) trigger.position.y = 0;
 			stage.water.fog.density = data.water.fog;
+			for (const { glow } of stage.lamps) if (glow.scale.x >= 3) glow.material.opacity = 0.75;
 		}
 	};
 }

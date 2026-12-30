@@ -2,7 +2,7 @@
 
 export type Point = [number, number, number];
 export type Span = [number, number];
-export type Confidence = 'measured' | 'maker' | 'drawn' | 'seen' | 'unknown';
+export type Confidence = 'measured' | 'maker' | 'drawn' | 'seen' | 'eye' | 'unknown';
 
 export interface Citation {
 	key: string;
@@ -63,17 +63,6 @@ export interface Params {
 	blades?: number;
 	hub_diameter?: number;
 	blade_width?: number;
-	// skin
-	rows?: Point[][];
-	ribbons?: number;
-	crease?: number;
-	// The height a sheet's outer side looks away from, for its ribbons.
-	centre?: number;
-	// compound
-	move?: Point;
-	// rail
-	every?: number;
-	bars?: number;
 	// tube and line
 	path?: Point[];
 	segments?: Point[][] | number;
@@ -102,6 +91,17 @@ export interface Params {
 	groups?: Element[][];
 	overall?: number[];
 	flat?: { at: Point; normal: Point };
+	// skin
+	rows?: Point[][];
+	ribbons?: number;
+	crease?: number;
+	// The height a sheet's outer side looks away from, for its ribbons.
+	centre?: number;
+	// compound
+	move?: Point;
+	// rail
+	every?: number;
+	bars?: number;
 }
 
 export interface Station {
@@ -156,6 +156,8 @@ export type Shape =
 	| 'limb'
 	| 'compound'
 	| 'loft'
+	| 'skin'
+	| 'rail'
 	| 'plan_loft'
 	| 'plate'
 	| 'tower'
@@ -164,8 +166,10 @@ export type Shape =
 	| 'bulkhead'
 	| 'sphere_strap'
 	| 'line'
-	| 'skin'
-	| 'rail'
+	| 'sweep'
+	| 'prism'
+	| 'gores'
+	| 'faces'
 	| 'paint';
 
 export interface Features {
@@ -287,6 +291,17 @@ export interface Preset {
 	dir: Point;
 	margin?: number;
 	ids?: string[];
+	// A shell whose parts are taken off for this view, as a roof is to look in.
+	hide?: string;
+}
+
+/** Another model drawn standing in this one, as a craft in its garage. */
+export interface Holds {
+	model: string;
+	position: Point;
+	turn: number;
+	// The parts of it that are not drawn here.
+	leave: string[];
 }
 
 /** One flat shape of the Size view, in metres with y upward. */
@@ -562,9 +577,14 @@ export interface SceneData {
 	how?: { steps: HowStep[]; diagram?: Diagram; full_depth_ft?: number };
 	blueprint?: BlueprintScene;
 	scene?: ShippedScene;
+	// Where the data of a model held in this one is served.
+	holds?: Omit<Holds, 'model'> & { href: string };
 }
 
-export interface ModelFile extends Omit<SceneData, 'apart' | 'how' | 'blueprint' | 'scene'> {
+export interface ModelFile extends Omit<
+	SceneData,
+	'apart' | 'how' | 'blueprint' | 'scene' | 'holds'
+> {
 	blueprint?: BlueprintPlan;
 	how?: HowPlan;
 	explain?: ExplainPlan;
@@ -572,6 +592,9 @@ export interface ModelFile extends Omit<SceneData, 'apart' | 'how' | 'blueprint'
 	size?: Size;
 	lineup?: Lineup;
 	scene?: SceneWorld;
+	// A building of a site, drawn as a craft is; it has no place among the craft.
+	of?: 'building';
+	holds?: Holds;
 	id: string;
 	name: string;
 	full_name: string;
@@ -607,6 +630,8 @@ export interface PartView {
 	size: string;
 	does: string;
 	reading: boolean;
+	// A part of a building, whose reading rests on more than photographs.
+	building?: boolean;
 	mount: boolean;
 	material?: string;
 	partOf?: string;
