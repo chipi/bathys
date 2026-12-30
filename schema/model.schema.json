@@ -570,6 +570,7 @@
         "inner": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "uniqueItems": true }
       }
     },
+    "step_parts": { "type": "array", "items": { "$ref": "#/properties/parts/items" } },
     "principal": {
       "type": "array",
       "items": { "$ref": "bathys:common#/$defs/slug" },
@@ -644,7 +645,6 @@
             "minItems": 1
           },
           "mirror": { "type": "boolean" },
-          "aside": { "type": "boolean" },
           "colour": { "$ref": "bathys:common#/$defs/text" },
           "mount": { "$ref": "bathys:common#/$defs/text" },
           "hidden_inside": { "$ref": "bathys:common#/$defs/slug" },

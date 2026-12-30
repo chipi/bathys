@@ -191,7 +191,7 @@ export interface ScenePart {
 	explode?: Explode;
 	// The plane that opens this part where a view shows a section.
 	cut?: string;
-	// Shown only when it is chosen, or where a step of How it works names it.
+	// Set on a piece of a step: shown only where a step names it.
 	aside?: boolean;
 	id: string;
 	finish: string;
@@ -592,6 +592,8 @@ export interface SceneData {
 	paint_schemes?: Record<string, PaintScheme>;
 	decals?: Decal[];
 	parts: ScenePart[];
+	// Built by How it works alone.
+	step_parts?: ScenePart[];
 	water?: Water;
 	apart?: Apart;
 	how?: { steps: HowStep[]; diagram?: Diagram; full_depth_ft?: number };
@@ -599,7 +601,10 @@ export interface SceneData {
 	scene?: ShippedScene;
 }
 
-export interface ModelFile extends Omit<SceneData, 'apart' | 'how' | 'blueprint' | 'scene'> {
+export interface ModelFile extends Omit<
+	SceneData,
+	'apart' | 'how' | 'blueprint' | 'scene' | 'step_parts'
+> {
 	blueprint?: BlueprintPlan;
 	how?: HowPlan;
 	explain?: ExplainPlan;
@@ -623,6 +628,8 @@ export interface ModelFile extends Omit<SceneData, 'apart' | 'how' | 'blueprint'
 	views: { id: 'craft'; title: string; line: string }[];
 	groups: { id: string; name: string; parent: string | null }[];
 	parts: Part[];
+	// Pieces only a step of How it works shows: no parts of the craft, listed and counted nowhere.
+	step_parts?: Part[];
 	// The parts named where no model is drawn.
 	principal: string[];
 }

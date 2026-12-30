@@ -14,7 +14,9 @@ export function createExplain(container: HTMLElement, data: SceneData, options: 
 	const stage = createStage(data, options);
 	const { renderer, scene, camera, controls } = stage;
 	const materials = createMaterials(data);
-	const craft = buildCraft(data, materials, renderer, stage.small);
+	// The craft, and the pieces only these steps show.
+	const whole = { ...data, parts: [...data.parts, ...(data.step_parts ?? [])] };
+	const craft = buildCraft(whole, materials, renderer, stage.small);
 	scene.add(craft.group);
 	const water = data.water ? createSurface(data.water, data.overall_box) : null;
 	if (water) scene.add(water.mesh);

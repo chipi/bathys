@@ -13,6 +13,8 @@
 	let { modelId, part, onclose }: Props = $props();
 
 	const card = words.card;
+	// What we read a part from: the drawings where its shape is drawn from them.
+	const drawn = $derived(part.confidence === 'drawn');
 	const rows = $derived(
 		[
 			[card.size, part.size],
@@ -41,7 +43,7 @@
 	<button type="button" class="mv-close" aria-label={card.close} onclick={onclose}>×</button>
 	<h2>{part.name}</h2>
 	<p>{part.does}</p>
-	{#if part.reading}<p class="mv-basis">{card.reading}</p>{/if}
+	{#if part.reading}<p class="mv-basis">{drawn ? card.readingDrawn : card.reading}</p>{/if}
 	{#if part.mount}<p class="mv-basis">{card.mount}</p>{/if}
 	<dl>
 		<dt>{card.confidence}</dt>
@@ -59,7 +61,7 @@
 		{#if part.doesSources}
 			<p>{card.does} {@render cited(part.doesSources)}</p>
 		{:else}
-			<p>{card.doesReading}</p>
+			<p>{drawn ? card.doesReadingDrawn : card.doesReading}</p>
 		{/if}
 		{#if part.sizeSources}
 			<p>{card.sizeAndPlace} {@render cited(part.sizeSources)}</p>

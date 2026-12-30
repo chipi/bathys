@@ -313,40 +313,6 @@
         0,
         0
       ]
-    },
-    {
-      "id": "boat",
-      "finish": "bare-steel",
-      "name": "Boat on deck",
-      "system": "Body",
-      "parent": "test-ship",
-      "does": "A made-up line about what the boat on deck does.",
-      "does_basis": "reading",
-      "confidence": "drawn",
-      "uncertainty": {
-        "text": "made up: about 0.1 m"
-      },
-      "count": 1,
-      "modelled": true,
-      "citations": [
-        {
-          "key": "s1"
-        }
-      ],
-      "shape": "box",
-      "params": {
-        "size": [
-          1,
-          0.3,
-          0.5
-        ]
-      },
-      "position": [
-        1,
-        2.2,
-        0
-      ],
-      "aside": true
     }
   ],
   "principal": [
@@ -479,5 +445,40 @@
         }
       }
     ]
-  }
+  },
+  "step_parts": [
+    {
+      "id": "boat",
+      "finish": "bare-steel",
+      "name": "Boat on deck",
+      "system": "Body",
+      "parent": "test-ship",
+      "does": "A made-up line about what the boat on deck does.",
+      "does_basis": "reading",
+      "confidence": "drawn",
+      "uncertainty": {
+        "text": "made up: about 0.1 m"
+      },
+      "count": 1,
+      "modelled": true,
+      "citations": [
+        {
+          "key": "s1"
+        }
+      ],
+      "shape": "box",
+      "params": {
+        "size": [
+          1,
+          0.3,
+          0.5
+        ]
+      },
+      "position": [
+        1,
+        2.2,
+        0
+      ]
+    }
+  ]
 }
