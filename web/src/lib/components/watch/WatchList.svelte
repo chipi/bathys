@@ -47,26 +47,35 @@ request answers the list; a map's grid is asked after it. -->
 	const until = (a: Today) =>
 		[
 			words.upTo(shortDay(a.day)),
-			a.lag_days > 0 ? words.behind : a.preliminary ? words.preliminary : ''
+			a.lag_days > 0
+				? words.behind
+				: a.id === 'ocean-floats'
+					? words.stillRising
+					: a.preliminary
+						? words.preliminary
+						: ''
 		]
 			.filter(Boolean)
 			.join(', ');
 	// Said once, over the list.
+	// One line a provider, of its newest late day.
 	const late = $derived(
-		rows.flatMap((row) => (row.listed?.state === 'late' ? [row.listed] : []))[0]
+		rows
+			.flatMap((row) => (row.listed?.state === 'late' ? [row.listed] : []))
+			.filter((a, i, all) => all.findIndex((one) => one.provider === a.provider) === i)
 	);
 </script>
 
-{#if late}
+{#each late as one (one.provider)}
 	<p class="late">
-		{words.late(longDay(late.newest_input_day))}
+		{words.late(longDay(one.newest_input_day))}
 		{words.arrives(
-			late.provider,
-			countWords(late.provider_delay_days),
-			late.last_loaded ? shortDay(late.last_loaded) : null
+			one.provider,
+			countWords(one.provider_delay_days),
+			one.last_loaded ? shortDay(one.last_loaded) : null
 		)}
 	</p>
-{/if}
+{/each}
 {#if asked.phase === 'answered' && !rows.length}
 	<p class="late">{words.states.empty}</p>
 {/if}

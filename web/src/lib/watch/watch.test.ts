@@ -99,7 +99,7 @@ describe('the sentences of ocean temperature', () => {
 		const facts = { anomaly: -0.5, 'rank-since-2020': 1, 'rank-of': 7, 'change-week': 0.2 };
 		const said = sentences(temperature(facts)).join(' ');
 
-		expect(said).toContain('0.50 °C (0.9 °F) colder than usual for 2 March.');
+		expect(said).toContain('0.50 °C (0.9 °F) colder than usual for 2 March, by 1971 to 2000.');
 		expect(said).toContain('No 2 March since 2020 was warmer.');
 		expect(said).toContain('It is 0.20 °C up on a week before.');
 		expect(said).not.toContain('1982');
@@ -249,19 +249,22 @@ describe('El Niño watch', () => {
 		expect(nino([])).toEqual(['The sea off Peru is 1.3 °C (2.3 °F) above usual on 2 March.']);
 	});
 
-	it('says whether one is under way, and the year set beside only when the record gives it', () => {
+	it('answers first whether one is under way, by our own count', () => {
 		const running = nino([
 			factSaid('equator', -0.5),
 			factSaid('under-way', 1),
 			factSaid('since', '2030-06-07'),
 			factSaid('same-week-1997', 3.2, '1997-02-26')
-		]).join(' ');
+		]);
 
-		expect(running).toContain('On the Equator, in the Niño 3.4 box, it is 0.5 °C below usual.');
-		expect(running).toContain('under way since 7 June 2030.');
-		expect(running).toContain('on 26 February 1997 the sea off Peru was 3.2 °C above usual.');
-		expect(nino([factSaid('under-way', 0), factSaid('since', null)])[1]).toBe(
-			'No El Niño is under way.'
+		expect(running[0]).toBe(
+			'Yes. By our count an El Niño has been under way since 7 June 2030, the first day our thirteen-week average reached 0.5 °C.'
+		);
+		expect(running[2]).toBe('On the Equator, in the Niño 3.4 box, it is 0.5 °C below usual.');
+		// The year set beside is read on the chart, on the same day as this year.
+		expect(running.join(' ')).not.toContain('1997');
+		expect(nino([factSaid('under-way', 0), factSaid('since', null)])[0]).toBe(
+			'By our count no El Niño is under way.'
 		);
 	});
 
@@ -330,8 +333,8 @@ describe('our places and the floats', () => {
 		const today = said({ id: 'places-today', value: 3, of: 7 }, [factSaid('not-worked-out', 2)]);
 
 		expect(sentences(today)).toEqual([
-			'3 of our 7 places where it can be told were in a marine heatwave on 2 March.',
-			'At 2 more it is not worked out.'
+			'3 of our 7 places were in a marine heatwave on 2 March.',
+			'2 more have no sea square near them, so they are not counted.'
 		]);
 		expect(headline(today)).toEqual({ value: '3 of 7', unit: 'places' });
 	});
@@ -340,9 +343,27 @@ describe('our places and the floats', () => {
 		const today = said({ id: 'ocean-floats', value: 1234 }, [factSaid('without-position', 0)]);
 
 		expect(sentences(today)).toEqual([
-			'1,234 Argo floats sent a report from inside the sea in the 30 days to 2 March.'
+			'1,234 Argo floats measured the sea in the 30 days to 2 March.'
 		]);
 		expect(headline(today).value).toBe('1,234');
+	});
+
+	it('say apart the floats whose dot is older than their newest report', () => {
+		const today = said({ id: 'ocean-floats', value: 90 }, [factSaid('older-position', 4)]);
+
+		expect(sentences(today)[1]).toBe(
+			'4 more gave none in their newest report; their dot is an earlier position.'
+		);
+		expect(stateSaid(today)).toContain('can still rise');
+		expect(stateSaid(today)).not.toContain('preliminary');
+	});
+
+	it('say a value that is behind and late in one go', () => {
+		const today = said({ id: 'marine-heatwaves', lag_days: 7, state: 'late' });
+
+		expect(stateSaid(today)).toBe(
+			'Shown to 2 March, a week behind the newest file (2 March). That file is late: NOAA’s usually come after about two days.'
+		);
 	});
 
 	it('say one day where a provider’s file comes a day after', () => {

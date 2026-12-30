@@ -37,8 +37,8 @@ export function temperatureSentences(a: Today): string[] {
 		const size = Math.abs(anomaly);
 		out.push(
 			size < NONE
-				? `The sea’s surface is about as warm as usual for ${day}.`
-				: `The sea’s surface is ${degrees(size, 2, false)} (${fahrenheit(size)} °F) ${anomaly > 0 ? 'warmer' : 'colder'} than usual for ${day}.`
+				? `The sea’s surface is about as warm as usual for ${day}, by 1971 to 2000.`
+				: `The sea’s surface is ${degrees(size, 2, false)} (${fahrenheit(size)} °F) ${anomaly > 0 ? 'warmer' : 'colder'} than usual for ${day}, by 1971 to 2000.`
 		);
 	}
 	// The longer record is said where the product holds it, and then only that.
@@ -60,7 +60,7 @@ export function temperatureSentences(a: Today): string[] {
 
 export function heatwaveSentences(a: Today): string[] {
 	const out = [
-		`${shareWords(a.value)} the ocean was in a marine heatwave on ${shortDay(a.day)}: days on end far warmer than usual for the season.`
+		`${shareWords(a.value)} the ocean was in a marine heatwave on ${shortDay(a.day)}: warmer than on nine days in ten of that season in 1982 to 2011, for five days or more.`
 	];
 	const strengths = ['moderate', 'strong', 'severe', 'extreme'].map((key) => factOf(a, key));
 	if (strengths.every((one) => one !== null)) {
@@ -102,20 +102,18 @@ export function reefSentences(a: Today): string[] {
 }
 
 export function ninoSentences(a: Today): string[] {
-	const out = [`The sea off Peru is ${fromUsual(a.value, true)} on ${shortDay(a.day)}.`];
+	const out: string[] = [];
+	const underWay = factOf(a, 'under-way');
+	const since = dayOf(a, 'since');
+	if (underWay === 1 && since) {
+		out.push(
+			`Yes. By our count an El Niño has been under way since ${longDay(since)}, the first day our thirteen-week average reached 0.5 °C.`
+		);
+	} else if (underWay === 0) out.push('By our count no El Niño is under way.');
+	out.push(`The sea off Peru is ${fromUsual(a.value, true)} on ${shortDay(a.day)}.`);
 	const equator = factOf(a, 'equator');
 	if (equator !== null)
 		out.push(`On the Equator, in the Niño 3.4 box, it is ${fromUsual(equator)}.`);
-	const underWay = factOf(a, 'under-way');
-	const since = dayOf(a, 'since');
-	if (underWay === 1 && since) out.push(`An El Niño has been under way since ${longDay(since)}.`);
-	else if (underWay === 0) out.push('No El Niño is under way.');
-	const then = a.facts.find((one) => one.key === 'same-week-1997');
-	if (then && typeof then.value === 'number' && then.day) {
-		out.push(
-			`For comparison, on ${longDay(then.day)} the sea off Peru was ${fromUsual(then.value)}.`
-		);
-	}
 	return out;
 }
 
@@ -142,19 +140,27 @@ export const whole = (n: number) => n.toLocaleString('en-GB');
 
 export function placeSentences(a: Today): string[] {
 	const out = [
-		`${whole(a.value)} of our ${whole(a.of ?? 0)} places where it can be told were in a marine heatwave on ${shortDay(a.day)}.`
+		`${whole(a.value)} of our ${whole(a.of ?? 0)} places were in a marine heatwave on ${shortDay(a.day)}.`
 	];
 	const left = factOf(a, 'not-worked-out');
-	if (left) out.push(`At ${whole(left)} more it is not worked out.`);
+	if (left === 1) out.push('One more has no sea square near it, so it is not counted.');
+	else if (left)
+		out.push(`${whole(left)} more have no sea square near them, so they are not counted.`);
 	return out;
 }
 
 export function floatSentences(a: Today): string[] {
 	const out = [
-		`${whole(a.value)} Argo floats sent a report from inside the sea in the 30 days to ${shortDay(a.day)}.`
+		`${whole(a.value)} Argo floats measured the sea in the 30 days to ${shortDay(a.day)}.`
 	];
 	const left = factOf(a, 'without-position');
 	if (left) out.push(`${whole(left)} of them gave no position and are not on the map.`);
+	const older = factOf(a, 'older-position');
+	if (older) {
+		out.push(
+			`${whole(older)} more gave none in their newest report; their dot is an earlier position.`
+		);
+	}
 	return out;
 }
 
@@ -190,17 +196,21 @@ export function stateSaid(a: Today): string {
 	const newest = shortDay(a.newest_input_day);
 	const late = a.state === 'late';
 	const parts: string[] = [];
-	if (a.lag_days > 0) {
+	if (a.lag_days > 0 && late) {
+		parts.push(words.shownBehindLate(day, newest, a.provider, countWords(a.provider_delay_days)));
+	} else if (a.lag_days > 0) {
 		parts.push(words.shownBehind(day, newest));
-		if (late) parts.push(words.late(newest));
 	} else {
 		parts.push(late ? words.late(day) : words.newest(day));
 	}
-	if (late) {
+	if (late && a.lag_days === 0) {
 		const loaded = a.last_loaded ? shortDay(a.last_loaded) : null;
 		parts.push(words.arrives(a.provider, countWords(a.provider_delay_days), loaded));
 	}
-	if (a.preliminary && a.lag_days === 0) parts.push(`The newest days are ${words.preliminary}.`);
+	if (a.id === 'ocean-floats') parts.push(words.canRise);
+	else if (a.preliminary && a.lag_days === 0) {
+		parts.push(`The newest days are ${words.preliminary}.`);
+	}
 	if (a.id === 'reef-heat') parts.push(words.notBleaching);
 	return parts.join(' ');
 }

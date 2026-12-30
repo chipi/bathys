@@ -33,16 +33,19 @@ asked in the browser. -->
 	let {
 		id,
 		figures = [],
+		articles = [],
 		initial = { phase: 'before' }
-	}: { id: WatchId; figures?: string[]; initial?: Phase } = $props();
+	}: { id: WatchId; figures?: string[]; articles?: string[]; initial?: Phase } = $props();
 
 	const of = $derived(watched[id]);
 	const FIGURE = '/science/figures/';
-	const ways = $derived(
-		of.where.filter(
-			(one) => !one.href.startsWith(FIGURE) || figures.includes(one.href.slice(FIGURE.length))
-		)
-	);
+	// A science article is three parts deep; `/science` itself is always there.
+	const ARTICLE = /^\/science\/[^/]+\/[^/]+$/;
+	const built = (href: string) =>
+		href.startsWith(FIGURE)
+			? figures.includes(href.slice(FIGURE.length))
+			: !ARTICLE.test(href) || articles.includes(href);
+	const ways = $derived(of.where.filter((one) => built(one.href)));
 
 	let answered = $state<Phase | null>(null);
 	let attempt = $state(0);
@@ -153,7 +156,8 @@ asked in the browser. -->
 	);
 
 	const citation = $derived(
-		answer?.citation.text.replace('{address}', `${SITE}${page.url.pathname}`) ?? ''
+		answer?.citation.text.replace('{address}', `${SITE || page.url.origin}${page.url.pathname}`) ??
+			''
 	);
 	let copied = $state(false);
 	async function copy() {
@@ -315,6 +319,21 @@ asked in the browser. -->
 		{/if}
 	</section>
 
+	<section class="split" aria-labelledby="limits-h">
+		<h2 id="limits-h">{words.sections.limits}</h2>
+		<ul>
+			{#each of.limits as one (one.head)}
+				<li>
+					<h3>{one.head}</h3>
+					<p>
+						{one.line}
+						{#if one.href}<a href={one.href} rel="noopener external">{one.linked}</a>{/if}
+					</p>
+				</li>
+			{/each}
+		</ul>
+	</section>
+
 	<section class="split" aria-labelledby="where-h">
 		<h2 id="where-h">{words.sections.where}</h2>
 		<ul>
@@ -334,21 +353,6 @@ asked in the browser. -->
 				</li>
 			{/each}
 		</ol>
-	</section>
-
-	<section class="split" aria-labelledby="limits-h">
-		<h2 id="limits-h">{words.sections.limits}</h2>
-		<ul>
-			{#each of.limits as one (one.head)}
-				<li>
-					<h3>{one.head}</h3>
-					<p>
-						{one.line}
-						{#if one.href}<a href={one.href} rel="noopener external">{one.linked}</a>{/if}
-					</p>
-				</li>
-			{/each}
-		</ul>
 	</section>
 
 	<section class="split" aria-labelledby="use-h">
@@ -388,7 +392,7 @@ asked in the browser. -->
 		<h2 id="history-h">{words.sections.history}</h2>
 		<ul>
 			<li>
-				<h3>{words.method}{answer ? ` ${answer.method.version}` : ''}</h3>
+				<h3>{words.method}</h3>
 				<p>{of.method.line}</p>
 			</li>
 			<li>
@@ -409,6 +413,7 @@ asked in the browser. -->
 				</li>
 			{/if}
 		</ul>
+		{#if answer}<p class="version">{words.version(answer.method.version)}</p>{/if}
 	</section>
 </main>
 

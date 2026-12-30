@@ -1,6 +1,6 @@
 # UXS-022 — The page of one question we watch
 
-> **Status** · Draft v0.1 · 2026-12-30  
+> **Status** · Draft v0.2 · 2026-12-30  
 > **Visual fidelity** · Verified against prototype  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shared-tokens  
 > **Related PRD** · PRD-009  
@@ -53,11 +53,11 @@ The order, the same on every page:
 | 2 | Value, sentence, state | Value at up to 3.4rem with its unit; one to three sentences at 1.08rem, at most 36em; the state in `--muted`: the newest day, preliminary or late, and what late means. |
 | 3 | Small map | Only where a map is the product (heatwaves, reef heat, floats, places): 380px beside part 2, its key, and "See it large in Pulse" (or "Globe"). Below 900px it stands under the state at full width. Temperature, El Niño and the seas have none. |
 | 4 | Through time | Underlined tabs for ranges at the left, a second set (measure or baseline) at the right; the day read, large, above the chart; the chart 340px high (270px on a phone) with room over its highest step, so that no number of the scale meets the words above; its key; four key figures in a row (two by two on a phone), each with its day. |
-| 5 | Where it appears on Bathys | A ruled list: a link and one line each. |
-| 6 | How it is made | A drawn path of four steps on one line with a dot at each; upright on a phone. No pictures. |
-| 7 | What it cannot tell you | A ruled list: a short head and one or two sentences, with the source where a sentence is the provider's. |
+| 5 | What it cannot tell you | A ruled list: a short head and one or two sentences, with the source where a sentence rests on one. It stands right after the chart. |
+| 6 | Where it appears on Bathys | A ruled list: a link and one line each; the line says where on the target the thing is. A link to a figure or an article stands only where the build has it. |
+| 7 | How it is made | A drawn path of four steps on one line with a dot at each; upright on a phone. No pictures. |
 | 8 | Quote it, keep it | The citation in mono behind a 1px accent rule, "Copy the citation", "Save as picture", the address, and the provider's own download. |
-| 9 | Method and history | Version, the day the history starts, each change of method with its date, sources with links and licence. |
+| 9 | Method and history | The method in words, the day the history starts, each change with its date, sources with links and licence, and the version small at the foot. |
 
 One content edge, up to 1160px. From part 5 on, the heading stands in a column of 320px and the text beside it.
 Sections are parted by a hairline.
@@ -65,7 +65,9 @@ Sections are parted by a hairline.
 Histories start at 1 January 2020. An earlier year is drawn or named only as a comparison, in those words. Reef
 heat alone offers "Since 1986", the provider's own record.
 
-The saved picture holds the chart as drawn, its title, range and unit above and the credit line below.
+The numbers of the chart's scale stand in their own margin, 40px wide, and never on the line. The saved picture
+holds the chart as drawn with its time labels, its title, range and unit above, and below them the note on dotted
+days, the page's address and the credit line.
 
 What differs by question:
 
@@ -76,7 +78,7 @@ What differs by question:
 | El Niño watch | off Peru, along the Equator | Beside 1997, off Peru, where the line of 1997 is held | "Off Peru" is a box; the strip along the coast in a science article is another measure |
 | The seas | the five waters | Year over year | |
 | Our places today | | | A small map of the places; the large way is the Globe |
-| Ocean floats | | | A small map of the floats; no preliminary line |
+| Ocean floats | | | A small map of the floats; "counts can still rise" where others say preliminary |
 
 A sentence with a number is said only where the product gives its fact.
 
@@ -122,4 +124,6 @@ saved picture on the built page, other widths, text at 200 per cent, a screen re
 
 ## Changelog
 
+- v0.2 · 2026-12-30 · The limits stand after the chart; the scale has its own margin; the saved picture carries
+  time labels and the address; the version stands at the foot.
 - v0.1 · 2026-12-30 · Written from the prototype.

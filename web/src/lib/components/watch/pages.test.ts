@@ -161,7 +161,7 @@ describe('the page of one question', () => {
 	it('puts the answer first and the page’s address into the citation', () => {
 		const body = text(page({ phase: 'answered', answer }));
 
-		expect(body).toContain('0.50 °C (0.9 °F) warmer than usual for 2 March.');
+		expect(body).toContain('0.50 °C (0.9 °F) warmer than usual for 2 March, by 1971 to 2000.');
 		expect(body).toContain('/data/watch/x.');
 		expect(body).not.toContain('{address}');
 	});
@@ -175,6 +175,17 @@ describe('the choices of a page', () => {
 		expect(tabs('marine-heatwaves')).toContain('Against 1982–2011');
 		expect(tabs('places-today')).not.toContain('Against 1982–2011');
 		expect(tabs('ocean-floats')).not.toContain('Against 1982–2011');
+	});
+});
+
+describe('a way to a science article', () => {
+	it('is offered only where the article is built', () => {
+		const to = '/science/temperature/el-nino';
+		const links = (articles: string[]) =>
+			render(WatchPage, { props: { id: 'el-nino', articles } }).body;
+
+		expect(links([to])).toContain(`href="${to}"`);
+		expect(links([])).not.toContain(`href="${to}"`);
 	});
 });
 

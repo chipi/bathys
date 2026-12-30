@@ -23,6 +23,10 @@ const ATBD =
 const CPC =
 	'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/enso-alert-readme.shtml';
 
+const OLIVER = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5893591/';
+const ARGO_STATUS = 'https://argo.ucsd.edu/about/status/';
+const RONI = 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/';
+
 export const watch = {
 	name: 'What we watch',
 	line: 'Questions about the sea, each with today’s answer and a page that says how it is made and how far to trust it.',
@@ -44,6 +48,11 @@ export const watch = {
 	newest: (day: string) => `Newest day ${day}.`,
 	shownBehind: (day: string, newest: string) =>
 		`Shown to ${day}, a week behind the newest day, ${newest}.`,
+	shownBehindLate: (day: string, newest: string, provider: string, days: string) =>
+		`Shown to ${day}, a week behind the newest file (${newest}). That file is late: ${provider}’s usually come after about ${days} ${days === 'one' ? 'day' : 'days'}.`,
+	canRise: 'The newest counts can still rise as late reports arrive.',
+	stillRising: 'counts can still rise',
+	version: (version: string) => `Version: ${version}`,
 	arrives: (provider: string, days: string, day: string | null) =>
 		`${provider}’s files come about ${days} ${days === 'one' ? 'day' : 'days'} after their day` +
 		(day ? `; the newest one here was fetched on ${day}.` : '.'),
@@ -108,7 +117,7 @@ export const watch = {
 		usualAt: 'usual',
 		places: 'places in a marine heatwave, each day',
 		floats: 'floats with a profile in the 30 days to each day',
-		anomaly: 'above or below usual, each day',
+		anomaly: 'above or below the usual of 1971 to 2000, each day',
 		record: (year: number) => `${year}, from the comparison record`
 	},
 	reading: {
@@ -185,14 +194,14 @@ export const watched: Record<WatchId, Words> = {
 			{
 				href: '/pulse',
 				label: 'Pulse, Heat',
-				line: 'The years since 1982 and the warmth above usual.'
+				line: 'Further down the page: the years since 1982 and the warmth above usual.'
 			},
 			{ href: '/globe', label: 'Globe', line: 'The day’s temperature as a map, large.' },
 			{ href: '/', label: 'Home, the ocean today', line: 'The day’s global temperature.' },
 			{
-				href: '/science',
-				label: 'Science, “See it now”',
-				line: 'Today’s values beside an article.'
+				href: '/science/temperature/sst',
+				label: 'Science, sea surface temperature',
+				line: 'What the number is, with today’s value beside it.'
 			}
 		],
 		steps: [
@@ -210,7 +219,7 @@ export const watched: Record<WatchId, Words> = {
 			},
 			{
 				head: 'One number a day',
-				line: '“Usual” is the average for that day of the year in 1971 to 2000, as NOAA gives it.'
+				line: '“Usual” is the average for that day of the year in 1971 to 2000, the one NOAA’s daily file carries. Marine heatwaves are told against 1982 to 2011 instead, the first thirty full years of the daily map.'
 			}
 		],
 		limits: [
@@ -234,7 +243,7 @@ export const watched: Record<WatchId, Words> = {
 			},
 			{
 				head: '“Usual” is an older sea',
-				line: 'The years 1971 to 2000 were cooler than today, so much of what reads as above usual is the long warming.'
+				line: 'The years 1971 to 2000 were cooler than today, so today often reads above it.'
 			},
 			{
 				head: 'An error estimate, not a promise',
@@ -244,10 +253,10 @@ export const watched: Record<WatchId, Words> = {
 		method: {
 			line: 'The mean from 60° south to 60° north, each square weighted by its area.',
 			history:
-				'From 1 January 2020, all by this one method. Earlier years that are named are a comparison record and not this history.'
+				'From 1 January 2020, all by this one method. Years before 2020 come from a separate record we use only for comparison.'
 		},
 		provider: 'Daily sea surface temperature at NOAA',
-		cited: 'Ocean temperature, sea surface 60° S to 60° N'
+		cited: 'Ocean temperature, sea surface 60°\u00a0S to 60°\u00a0N'
 	},
 	'marine-heatwaves': {
 		name: 'Marine heatwaves',
@@ -258,14 +267,18 @@ export const watched: Record<WatchId, Words> = {
 			{
 				href: '/pulse',
 				label: 'Pulse, Heat',
-				line: 'The map of the day, large, and the strong heatwaves.'
+				line: 'The map of the day, large; further down the page, the strong heatwaves.'
 			},
-			{ href: '/science', label: 'Science, “See it now”', line: 'The share beside an article.' },
+			{
+				href: '/science/temperature/heatwaves',
+				label: 'Science, marine heatwaves',
+				line: 'What one is, with the share beside it.'
+			},
 			{ href: '/', label: 'Home, the ocean today', line: 'The share of the day.' },
 			{
 				href: '/atlas/place',
-				label: 'Atlas, each place',
-				line: 'Whether the sea there is in a heatwave.'
+				label: 'Atlas, the places',
+				line: 'Each place’s page says whether the sea there is in one.'
 			}
 		],
 		steps: [
@@ -275,7 +288,7 @@ export const watched: Record<WatchId, Words> = {
 			},
 			{
 				head: 'A line for each square',
-				line: 'For each day of the year, the temperature that only one day in ten went above in the years measured against.'
+				line: 'For each day of the year, the temperature that only one day in ten went above in 1982 to 2011.'
 			},
 			{
 				head: 'Five days make a heatwave',
@@ -298,21 +311,26 @@ export const watched: Record<WatchId, Words> = {
 			},
 			{
 				head: '“Unusual” depends on the years chosen',
-				line: 'Against 1991 to 2020 the share is lower than against 1982 to 2011. Much of either is the long warming.'
+				line: 'Against 1991 to 2020 the share is lower than against 1982 to 2011. Much of the rise in marine heatwaves is the long warming of the sea.',
+				href: OLIVER,
+				linked: 'Oliver and others, 2018'
 			},
 			{
 				head: 'Small and mild ones are counted, not listed',
 				line: 'The share holds every square in a heatwave. The areas listed in Pulse are strong ones only, of 100,000 km² (39,000 square miles) or more.'
 			},
 			{ head: 'The polar seas are not counted', line: 'Our band ends at 60° north and south.' },
-			{ head: 'A draft method', line: 'Its version is named a draft.' }
+			{
+				head: 'The method can change',
+				line: 'We may still change how this is worked out. A change rebuilds the history and is noted below.'
+			}
 		],
 		method: {
 			line: 'After Hobday and others, 2016 for the definition and 2018 for the four strengths.',
 			history: 'From 1 January 2020, all by this one method, against either set of years.'
 		},
 		provider: 'Daily sea surface temperature at NOAA',
-		cited: 'Marine heatwaves, share of the ocean 60° S to 60° N against 1982 to 2011'
+		cited: 'Marine heatwaves, share of the ocean 60°\u00a0S to 60°\u00a0N against 1982 to 2011'
 	},
 	'el-nino': {
 		name: 'El Niño watch',
@@ -323,12 +341,17 @@ export const watched: Record<WatchId, Words> = {
 			{
 				href: '/pulse',
 				label: 'Pulse, Heat',
-				line: 'This El Niño beside earlier ones, and the Pacific along the Equator.'
+				line: 'Further down the page: this El Niño beside earlier ones, and the Pacific along the Equator.'
 			},
 			{
 				href: '/science/figures/el-nino-peru',
 				label: 'The sea off Peru, week by week',
 				line: 'The map of 1997 and of this year, played.'
+			},
+			{
+				href: '/science/temperature/el-nino',
+				label: 'Science, El Niño',
+				line: 'What it is, and NOAA’s index of it.'
 			},
 			{ href: '/globe', label: 'Globe', line: 'The day’s temperature as a map, large.' }
 		],
@@ -352,6 +375,12 @@ export const watched: Record<WatchId, Words> = {
 		],
 		limits: [
 			{
+				head: 'Not NOAA’s index',
+				line: 'NOAA’s Relative Oceanic Niño Index stood at 2.15 °C (3.9 °F) for September to November 2026, as read on 26 December 2026. Our numbers are higher: NOAA takes away the warming of the whole tropics, compares with 1991 to 2020 and averages three months, while ours keep that warming, compare with 1971 to 2000 and are of one day, or of thirteen weeks for our count. The number at the top is also of another stretch of sea, off Peru. We do not work NOAA’s index out.',
+				href: RONI,
+				linked: 'How NOAA works it out'
+			},
+			{
 				head: '“Off Peru” is a box, not the coast',
 				line: 'The strip along the coast that a science article shows is another measure, and its number differs.'
 			},
@@ -372,7 +401,7 @@ export const watched: Record<WatchId, Words> = {
 			},
 			{
 				head: 'One usual for both years',
-				line: 'Both are measured against the same usual, of 1971 to 2000.'
+				line: 'This year and 1997 are measured against the same usual, of 1971 to 2000.'
 			}
 		],
 		method: {
@@ -389,7 +418,11 @@ export const watched: Record<WatchId, Words> = {
 		unit: '',
 		line: 'How far the Caribbean, the Mediterranean, the sea off Peru, the middle of the Pacific and the whole ocean are from their usual today.',
 		where: [
-			{ href: '/pulse', label: 'Pulse, Heat', line: 'The seas side by side through this year.' },
+			{
+				href: '/pulse',
+				label: 'Pulse, Heat',
+				line: 'Further down the page: the seas side by side through this year.'
+			},
 			{ href: '/globe', label: 'Globe', line: 'The day’s temperature as a map, large.' }
 		],
 		steps: [
@@ -406,8 +439,8 @@ export const watched: Record<WatchId, Words> = {
 				line: 'The average over its squares of how far the water is from usual, each square counted by its size.'
 			},
 			{
-				head: 'The one furthest from usual',
-				line: 'The number at the top is of the Caribbean or the Mediterranean, whichever stands further from its usual.'
+				head: 'The number at the top',
+				line: 'Of the two seas, the Caribbean and the Mediterranean, the one further from its usual.'
 			}
 		],
 		limits: [
@@ -437,8 +470,8 @@ export const watched: Record<WatchId, Words> = {
 		where: [
 			{
 				href: '/atlas/place',
-				label: 'Atlas, each place',
-				line: 'The sea there today, and the place itself.'
+				label: 'Atlas, the places',
+				line: 'Each place’s page has the sea there today.'
 			},
 			{ href: '/globe', label: 'Globe', line: 'Our places on the globe.' },
 			{ href: '/pulse', label: 'Pulse, Heat', line: 'The marine heatwaves of the whole ocean.' }
@@ -464,7 +497,7 @@ export const watched: Record<WatchId, Words> = {
 		limits: [
 			{
 				head: 'One square is not the whole place',
-				line: 'A square is about 25 km wide. A lagoon, a slope or a trench within it can be warmer or cooler.'
+				line: 'A square is about 25 km (16 miles) wide. A lagoon, a bay or a shore within it can be warmer or cooler.'
 			},
 			{
 				head: 'Only our places',
@@ -476,8 +509,8 @@ export const watched: Record<WatchId, Words> = {
 			},
 			{ head: 'Only the surface', line: 'A place deep under water is not read at its depth.' },
 			{
-				head: 'The newest days can change',
-				line: 'NOAA’s files are preliminary at first, and whether a day belongs to a heatwave depends on the days after it.'
+				head: 'Nothing younger than five days',
+				line: 'A heatwave needs five days, so one that has just begun cannot be told yet. The count is of a day a week behind the newest file.'
 			}
 		],
 		method: {
@@ -503,7 +536,7 @@ export const watched: Record<WatchId, Words> = {
 		steps: [
 			{
 				head: 'Floats drift and dive',
-				line: 'Argo floats drift with the sea, dive, and surface to send what they measured.'
+				line: 'Most Argo floats drift about 1,000 m (3,300 ft) down, dive to 2,000 m (6,600 ft) and come up every ten days to send what they measured and where they are.'
 			},
 			{
 				head: 'A list of every report',
@@ -514,8 +547,8 @@ export const watched: Record<WatchId, Words> = {
 				line: 'A float counts on a day when it has a profile in the thirty days that end on it.'
 			},
 			{
-				head: 'A dot where it surfaced',
-				line: 'Each dot is where the float’s newest profile was taken.'
+				head: 'A dot where it was last known',
+				line: 'Each dot is the float’s newest report that gave a position.'
 			}
 		],
 		limits: [
@@ -523,7 +556,13 @@ export const watched: Record<WatchId, Words> = {
 				head: 'Where, not what',
 				line: 'This counts reports. It says nothing of the temperature or salt they measured.'
 			},
-			{ head: 'They have moved since', line: 'A dot is where a float was at its last report.' },
+			{ head: 'They have moved since', line: 'A dot is a float’s last known position.' },
+			{
+				head: 'An empty patch is not an empty sea',
+				line: 'Argo was first designed for the open ocean, leaving out seas that freeze in season and seas at the ocean’s margins. Newer floats reach more of them.',
+				href: ARGO_STATUS,
+				linked: 'The Argo programme on its coverage'
+			},
 			{
 				head: 'Not every float has a position',
 				line: 'Those without one are counted and not drawn.'

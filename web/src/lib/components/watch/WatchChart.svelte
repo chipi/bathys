@@ -2,11 +2,14 @@
 few figures said of the history. -->
 <script lang="ts">
 	import LineChart from '#lib/components/pulse/chart/LineChart.svelte';
+	import { SITE } from '#lib/head.ts';
 	import { savePicture } from '#lib/watch/save.ts';
 	import type { View } from '#lib/watch/views.ts';
 
 	let { view, label, credit }: { view: View; label: string; credit: string } = $props();
 
+	// The width of the numbers beside the chart, such as 4,000 or usual.
+	const INSET = 40;
 	let width = $state(1160);
 	let at = $state<number | null>(null);
 	let box = $state<HTMLElement>();
@@ -22,7 +25,17 @@ few figures said of the history. -->
 
 	export async function keep() {
 		const svg = box?.querySelector('svg');
-		if (svg) await savePicture(svg, { ...view.saved, credit });
+		if (!svg) return;
+		await savePicture(svg, {
+			...view.saved,
+			credit,
+			moments: view.axis.map((one) => ({
+				at: (INSET + 6 + q(one.t) * (width - 12 - INSET)) / width,
+				text: one.text
+			})),
+			note: view.key.find((one) => one.kind === 'note')?.text ?? '',
+			address: `${SITE || location.origin}${location.pathname}`
+		});
 	}
 </script>
 
@@ -41,6 +54,7 @@ few figures said of the history. -->
 		{label}
 		valuetext={`${said.big} ${said.when} ${said.small}`}
 		{at}
+		inset={INSET}
 		read={at === null ? null : said.point}
 		zero={view.zero}
 		colour={view.colour}
@@ -54,7 +68,7 @@ few figures said of the history. -->
 <div class="moments" aria-hidden="true">
 	{#each view.axis as one (one.t)}
 		<span
-			style:inset-inline-start="calc(6px + {q(one.t)} * (100% - 12px))"
+			style:inset-inline-start="calc({INSET + 6}px + {q(one.t)} * (100% - {INSET + 12}px))"
 			style:translate="{q(one.t) < 0.03 ? 0 : q(one.t) > 0.97 ? -100 : -50}% 0">{one.text}</span
 		>
 	{/each}

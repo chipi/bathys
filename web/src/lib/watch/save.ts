@@ -21,6 +21,7 @@ const EDGE = 24;
 // Words broken into lines no wider than `width`, as `measure` sees them.
 export function wrap(text: string, width: number, measure: (line: string) => number): string[] {
 	const out: string[] = [];
+	// Split at plain spaces only: a no-break space holds "60° S" together.
 	for (const word of text.split(' ')) {
 		const last = out.at(-1);
 		if (last !== undefined && measure(`${last} ${word}`) <= width)
@@ -51,7 +52,16 @@ function standalone(svg: SVGSVGElement): string {
 
 export async function savePicture(
 	svg: SVGSVGElement,
-	said: { title: string; line: string; credit: string; file: string }
+	said: {
+		title: string;
+		line: string;
+		credit: string;
+		file: string;
+		// The labels of the time axis, each at its share of the chart's width.
+		moments: { at: number; text: string }[];
+		note: string;
+		address: string;
+	}
 ): Promise<void> {
 	const chart = new Image();
 	chart.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(standalone(svg))}`;
@@ -67,8 +77,10 @@ export async function savePicture(
 	const title = lines(said.title, 22);
 	const line = lines(said.line, 13);
 	const credit = lines(said.credit, 12);
+	const after = [...(said.note ? [said.note] : []), ...lines(said.address, 12)];
 	const top = EDGE + title.length * 28 + line.length * 18 + 8;
-	const height = top + chart.height + 16 + credit.length * 17 + EDGE;
+	const foot = top + chart.height + 24;
+	const height = foot + (credit.length + after.length) * 17 + EDGE;
 	canvas.width = width * 2;
 	canvas.height = height * 2;
 	pen.scale(2, 2);
@@ -82,7 +94,18 @@ export async function savePicture(
 	write(title, 22, INK, EDGE, 28);
 	write(line, 13, MUTED, EDGE + title.length * 28, 18);
 	pen.drawImage(chart, EDGE, top);
-	write(credit, 12, MUTED, top + chart.height + 16, 17);
+	pen.font = `12px ${family}`;
+	pen.fillStyle = MUTED;
+	for (const one of said.moments) {
+		const wide = pen.measureText(one.text).width;
+		const x = EDGE + one.at * chart.width - wide / 2;
+		pen.fillText(
+			one.text,
+			Math.max(EDGE, Math.min(x, width - EDGE - wide)),
+			top + chart.height + 14
+		);
+	}
+	write([...after, ...credit], 12, MUTED, foot, 17);
 	const link = document.createElement('a');
 	link.download = said.file;
 	link.href = canvas.toDataURL('image/png');

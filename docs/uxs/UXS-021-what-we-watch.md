@@ -59,7 +59,7 @@ The class colours are data scales and always carry their words.
 What we watch
 One sentence.
 [What we watch] [Sources and credits]
-One quiet line, only where something is late.
+One quiet line for each provider that is late, and none where nothing is.
 ──────────────────────────────────────────────────────────────
 Name (link)      Value  unit                     [drawing   ]
 Question         One or two sentences.           [300 x 130 ]
