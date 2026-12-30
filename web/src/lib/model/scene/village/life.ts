@@ -3,19 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Figure, SiteData } from '#lib/site/types.ts';
 import { seeded } from './noise.ts';
-
-// Muted things of the time: skin, swimming trunks, a shirt, a dark wetsuit without a mark on it.
-const SKIN = '#9a7862';
-const TRUNKS = '#2d3a52';
-const SHIRTS = ['#6f7468', '#8a7c68', '#5d6a7a'];
-const SUITS = {
-	// Indoors, as a warm and damp house is lived in.
-	plain: { body: '', legs: TRUNKS, limbs: SKIN },
-	// The oceanauts' silver-grey suits, and the black of those who dive down from the ships
-	// (National Geographic); drawn dull.
-	silver: { body: '#878d91', legs: '#7a8084', limbs: '#878d91' },
-	black: { body: '#262d36', legs: '#20262e', limbs: '#262d36' }
-};
+import { HAIR, SHIRTS, SKIN, SUITS } from './person.ts';
 
 function painted(geometry: THREE.BufferGeometry, colour: string) {
 	const out = geometry.index ? geometry.toNonIndexed() : geometry;
@@ -68,7 +56,7 @@ function figure(pose: Figure['pose'], suit: Figure['suit'], shirt: string) {
 	const head = (x: number, y: number) => {
 		add(SKIN, new THREE.SphereGeometry(0.105, 16, 12).scale(1, 1.15, 0.92).translate(x, y, 0));
 		add(
-			'#3b2f27',
+			HAIR,
 			new THREE.SphereGeometry(0.108, 14, 8, 0, Math.PI * 2, 0, 1.25)
 				.rotateZ(0.35)
 				.translate(x - 0.008, y + 0.015, 0)

@@ -2,10 +2,18 @@
 // thing is and what its parts do. A reader can take hold at any moment, and go on.
 import type * as THREE from 'three';
 import type { Point } from '#lib/model/types.ts';
-import type { FilmData, Sound } from '#lib/site/film.ts';
+import type { FilmData, Prop, Sound } from '#lib/site/film.ts';
 import type { SiteData } from '#lib/site/types.ts';
 import { createFigure } from './figure.ts';
-import { createBeam, createBreath, createDrops, createSkin } from './fx.ts';
+import {
+	createBeam,
+	createBloom,
+	createBreath,
+	createDrops,
+	createGleam,
+	createShaft,
+	createSkin
+} from './fx.ts';
 import type { Kit } from './kit.ts';
 import {
 	cameraAt,
@@ -106,7 +114,8 @@ export function createDirector(
 	const breath = createBreath(
 		kit,
 		film.things.filter((thing) => thing.bubbles),
-		air
+		air,
+		film.props?.filter((one) => one.kind === 'stream')
 	);
 	add(breath.points);
 	// The people who stand in the still village step out: the film has its own.
@@ -143,6 +152,22 @@ export function createDirector(
 		add(createSkin(kit, at, (box.max.x - box.min.x) / 2, stage.water.time));
 		mesh.visible = false;
 	}
+	type Placed = { prop: Prop; object: THREE.Object3D; lit: { value: number } | null };
+	const props = (film.props ?? []).flatMap((prop): Placed[] => {
+		if (prop.kind === 'stream') return [];
+		if (prop.kind === 'bloom') {
+			const { mesh, lit } = createBloom(kit, prop.at, prop.radius);
+			return [{ prop, object: add(mesh), lit }];
+		}
+		const made =
+			prop.kind === 'gleam'
+				? createGleam(kit, prop.at, prop.radius, stage.water.time)
+				: createShaft(kit, prop.at, prop.radius);
+		return [{ prop, object: add(made), lit: null }];
+	});
+	// The warm light of the room on one who goes down through the hatch. It is there all through, dark
+	// but for its seconds, so that no surface has to be made again in the middle of the film.
+	const rim = add(new kit.PointLight('#ffc27a', 0, 3.2, 1.4));
 	const drops = createDrops(kit);
 	add(drops.mesh);
 	const lamps = (film.lamps?.which ?? []).flatMap((i) => {
@@ -194,6 +219,23 @@ export function createDirector(
 			lamp.light.intensity = lamp.bright * level;
 			lamp.glow.material.opacity = lamp.shine * level;
 		}
+		for (const { prop, object, lit } of props) {
+			object.visible = t >= prop.from && t <= prop.to;
+			// The colour comes as the torch of the first who carries one draws near.
+			const carrier =
+				lit && cast.find(({ thing }) => thing.torch && t >= thing.from && t <= thing.to);
+			if (lit && carrier) {
+				const state = stateAt(carrier.thing, t);
+				const dx = prop.at[0] - state.at[0];
+				const dz = prop.at[2] - state.at[2];
+				const ahead = dx * Math.cos(state.heading) + dz * Math.sin(state.heading);
+				const near = Math.max(0, Math.min(1, (3.4 - Math.hypot(dx, dz)) / 1.2));
+				lit.value = ahead > 0 ? near : 0;
+			}
+		}
+		const shaft = props.find(({ prop }) => prop.kind === 'shaft' && t >= prop.from && t <= prop.to);
+		rim.intensity = shaft ? 5 : 0;
+		if (shaft) rim.position.set(shaft.prop.at[0], shaft.prop.at[1] - 0.25, shaft.prop.at[2] + 0.2);
 		if (trigger) trigger.position.y = track(film.tracks?.trigger, t, 0);
 		const since = surfacings
 			.filter((s) => s <= t && s >= startOf(film, shotAt(film, t).index))

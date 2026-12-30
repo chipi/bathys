@@ -30,8 +30,31 @@ the line that says whose it is. The film's run is fetched when it is first start
 	const seconds = (one: FilmView) => one.shots.reduce((sum, s) => sum + s.seconds, 0);
 
 	let gone = false;
+	let run: FilmData | undefined;
+	// Off until a reader turns it on; made by us as it plays.
+	let sounding = $state(false);
+	let speaker: { close(): void } | undefined;
+	function hush() {
+		director?.sound(null);
+		speaker?.close();
+		speaker = undefined;
+		sounding = false;
+	}
+	async function sound() {
+		if (sounding) return hush();
+		// A browser lets sound start only within the press itself.
+		const context = new AudioContext();
+		sounding = true;
+		const code = await import('#lib/model/scene/village/film/sound.ts');
+		if (gone || !director) return void context.close();
+		const made = code.createSound(context, run?.cues);
+		speaker = made;
+		director.sound(made);
+		visit.redraw();
+	}
 	onMount(() => () => {
 		gone = true;
+		hush();
 	});
 
 	async function watch(chosen: FilmView) {
@@ -46,6 +69,7 @@ the line that says whose it is. The film's run is fetched when it is first start
 			const data = (await response.json()) as FilmData;
 			if (gone) return;
 			film = chosen;
+			run = data;
 			watching = true;
 			director = visit.direct((stage) => code.createDirector(stage, data, (next) => (now = next)));
 		} catch (error) {
@@ -57,6 +81,7 @@ the line that says whose it is. The film's run is fetched when it is first start
 
 	function leave() {
 		const stop = shot?.stop;
+		hush();
 		director = null;
 		watching = false;
 		onleave(stop);
@@ -77,16 +102,19 @@ the line that says whose it is. The film's run is fetched when it is first start
 {#if !watching}
 	<div class="mv-choose" role="group" aria-label={words.choose}>
 		{#each films as one (one.id)}
-			<button type="button" disabled={loading} onclick={() => watch(one)}>
+			<button type="button" class="btn" disabled={loading} onclick={() => watch(one)}>
 				▶ {one.button} <span>{words.seconds(seconds(one))}</span>
 			</button>
 		{/each}
-		<button type="button" aria-pressed="true">{words.walk}</button>
+		<button type="button" class="btn" aria-pressed="true">{words.walk}</button>
 		{#if loading || failed}<p role="status">{loading ? words.loading : words.failed}</p>{/if}
 	</div>
 {:else if film && shot}
 	<div class="mv-film">
-		<p class="mv-mark">{film.mark}</p>
+		<p class="mv-mark">
+			{film.mark}
+			{#if sounding}<span>{words.soundNote}</span>{/if}
+		</p>
 		<p class="mv-sentence" aria-live="polite">{shot.text}</p>
 		<div class="mv-bar">
 			<button
@@ -96,11 +124,11 @@ the line that says whose it is. The film's run is fetched when it is first start
 				onclick={() => to(now.shot - 1)}>←</button
 			>
 			{#if now.ended}
-				<button type="button" class="mv-main" onclick={() => tell((d) => d.play())}>
+				<button type="button" class="btn" onclick={() => tell((d) => d.play())}>
 					{words.again}
 				</button>
 			{:else if now.held}
-				<button type="button" class="mv-main" onclick={() => tell((d) => d.play())}>
+				<button type="button" class="btn" onclick={() => tell((d) => d.play())}>
 					{words.goOn}
 				</button>
 			{:else}
@@ -127,7 +155,10 @@ the line that says whose it is. The film's run is fetched when it is first start
 				{/each}
 			</div>
 			<span class="mv-time">{words.time(now.t, total)}</span>
-			<button type="button" class="mv-leave" onclick={leave}>
+			<button type="button" class="btn mv-sound" aria-pressed={sounding} onclick={sound}>
+				{sounding ? words.soundOff : words.soundOn}
+			</button>
+			<button type="button" class="btn" onclick={leave}>
 				{now.ended ? words.walk : words.leave}
 			</button>
 		</div>
@@ -135,15 +166,24 @@ the line that says whose it is. The film's run is fetched when it is first start
 {/if}
 
 <style>
-	button {
+	/* The arrows and play are round; what carries words takes the site's own button. */
+	button:not(.btn) {
 		min-block-size: 44px;
 		min-inline-size: 44px;
 		border: 1px solid rgb(230 244 247 / 0.26);
-		border-radius: 999px;
+		border-radius: 50%;
 		background: rgb(2 6 12 / 0.82);
 		color: var(--ink);
 		font: 1rem var(--text-font);
 		cursor: pointer;
+	}
+	.btn {
+		justify-content: center;
+		min-height: 44px;
+		padding: 6px 16px;
+		border-radius: var(--radius-ctl, 4px);
+		background: rgb(2 6 12 / 0.82);
+		font-size: 0.85rem;
 	}
 	button:disabled {
 		opacity: 0.45;
@@ -164,7 +204,6 @@ the line that says whose it is. The film's run is fetched when it is first start
 		pointer-events: none;
 	}
 	.mv-choose button {
-		padding-inline: 16px;
 		pointer-events: auto;
 	}
 	.mv-choose button[aria-pressed='true'] {
@@ -173,7 +212,6 @@ the line that says whose it is. The film's run is fetched when it is first start
 	.mv-choose span {
 		color: var(--muted);
 		font-size: 0.8rem;
-		margin-inline-start: 4px;
 	}
 	.mv-choose p {
 		inline-size: 100%;
@@ -185,15 +223,16 @@ the line that says whose it is. The film's run is fetched when it is first start
 		position: absolute;
 		inset-inline: 0;
 		inset-block-end: 0;
-		padding: 56px 24px 14px;
-		background: linear-gradient(transparent, rgb(2 6 12 / 0.86));
+		padding: 64px 24px 14px;
+		/* Dark enough under the words that they stand over lit sand as over deep water. */
+		background: linear-gradient(transparent, rgb(2 6 12 / 0.82) 56px, rgb(2 6 12 / 0.94));
 		pointer-events: none;
 	}
 	.mv-mark {
 		margin: 0 0 6px;
-		font: 0.75rem var(--text-font);
-		color: var(--muted);
-		text-shadow: 0 1px 6px #000;
+		font: 0.78rem var(--text-font);
+		color: #c5d6e0;
+		text-shadow: 0 1px 3px #000;
 	}
 	.mv-sentence {
 		margin: 0 0 10px;
@@ -202,7 +241,8 @@ the line that says whose it is. The film's run is fetched when it is first start
 		font-family: 'Source Serif 4', serif;
 		font-size: 1.2rem;
 		line-height: 1.45;
-		text-shadow: 0 1px 8px #000;
+		color: #fff;
+		text-shadow: 0 1px 4px #000;
 	}
 	.mv-bar {
 		display: flex;
@@ -211,17 +251,12 @@ the line that says whose it is. The film's run is fetched when it is first start
 		gap: 8px;
 		pointer-events: auto;
 	}
-	.mv-main,
-	.mv-leave {
-		padding-inline: 16px;
-		font-size: 0.85rem;
-	}
 	.mv-ticks {
 		display: flex;
 		flex: 1 1 12rem;
 		gap: 3px;
 	}
-	.mv-ticks button {
+	.mv-ticks button:not(.btn) {
 		flex-basis: 0;
 		min-inline-size: 0;
 		padding: 0;
@@ -251,7 +286,7 @@ the line that says whose it is. The film's run is fetched when it is first start
 			inset-block-start: 120px;
 		}
 		.mv-film {
-			padding: 40px 12px 10px;
+			padding: 56px 12px 10px;
 		}
 		.mv-sentence {
 			font-size: 1rem;
@@ -260,7 +295,7 @@ the line that says whose it is. The film's run is fetched when it is first start
 			order: -1;
 			flex-basis: 100%;
 		}
-		.mv-leave {
+		.mv-sound {
 			margin-inline-start: auto;
 		}
 	}

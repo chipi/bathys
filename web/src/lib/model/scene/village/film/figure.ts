@@ -3,14 +3,8 @@
 import type * as THREE from 'three';
 import type { Pose, Thing } from '#lib/site/film.ts';
 import type { Kit } from './kit.ts';
+import { HAIR, SHIRTS, SKIN, SUITS } from '../person.ts';
 import type { State } from './timeline.ts';
-
-const SKIN = '#9a7862';
-const SUITS = {
-	plain: { body: '#6f7468', legs: '#2d3a52', limbs: SKIN },
-	silver: { body: '#878d91', legs: '#7a8084', limbs: '#878d91' },
-	black: { body: '#262d36', legs: '#20262e', limbs: '#262d36' }
-};
 
 // Angles in degrees; positive swings a limb forward. `pitch` turns the whole body, -90 to lie face down.
 interface Angles {
@@ -71,16 +65,17 @@ function angles(pose: Pose, gone: number, t: number, speed: number, torch: boole
 		};
 	}
 	if (pose === 'work') {
-		const s = Math.sin(t * 1.9);
+		// On one knee, the other foot flat before: the weight is on the floor.
+		const busy = Math.sin(t * 1.9);
 		return {
 			...still,
-			rise: 0.4,
-			lean: -28,
-			hip: [95, 20],
-			knee: [-125, -110],
-			ankle: 40,
-			shoulder: [62 + 6 * s, 55 - 9 * s],
-			elbow: [42 - 12 * s, 50 + 14 * s]
+			rise: 0.52,
+			lean: -34,
+			hip: [70, 14],
+			knee: [-112, -142],
+			ankle: 80,
+			shoulder: [52 + 6 * busy, 44 - 8 * busy],
+			elbow: [44 - 12 * busy, 52 + 12 * busy]
 		};
 	}
 	// In the water: a kick from the hip with the knees following, about one a second.
@@ -154,15 +149,17 @@ export function createFigure(
 		out.setAttribute('color', new kit.BufferAttribute(all, 3));
 		return out;
 	};
-	// A limb from its joint down -y, thicker where it starts, rounded at both ends.
-	const limb = (colour: string, length: number, wide: number, thin: number) => [
+	// A shape turned about its own length: [how far down from the joint, how thick] from the top.
+	const turned = (colour: string, profile: [number, number][]) =>
 		painted(
-			new kit.CylinderGeometry(wide, thin, length, 9, 1, true).translate(0, -length / 2, 0),
+			new kit.LatheGeometry(
+				[...profile].reverse().map(([down, r]) => new kit.Vector2(r, -down)),
+				14
+			),
 			colour
-		),
-		painted(new kit.SphereGeometry(wide, 9, 6), colour),
-		painted(new kit.SphereGeometry(thin, 9, 6).translate(0, -length, 0), colour)
-	];
+		);
+	const ball = (colour: string, r: number, x: number, y: number, z: number, high = 1, wide = 1) =>
+		painted(new kit.SphereGeometry(r, 14, 10).scale(1, high, wide).translate(x, y, z), colour);
 	const joint = (parent: THREE.Group, x: number, y: number, z: number) => {
 		const group = new kit.Group();
 		group.position.set(x, y, z);
@@ -181,52 +178,87 @@ export function createFigure(
 	const group = new kit.Group();
 	const body = joint(group, 0, 0, 0);
 	const spine = joint(body, 0, 0, 0);
+	const shirt = look.body || SHIRTS[[...thing.id].length % SHIRTS.length];
+	// The trunk is one smooth shape, broader at the shoulders than it is deep.
 	const trunk = [
-		...limb(look.body, 0.4, 0.15, 0.12).map((g) => g.scale(1, -1, 1.28).translate(0, 0.04, 0)),
-		painted(new kit.SphereGeometry(0.125, 10, 8).scale(1, 0.85, 1.25), look.legs),
+		turned(shirt, [
+			[-0.53, 0.04],
+			[-0.5, 0.11],
+			[-0.43, 0.14],
+			[-0.32, 0.135],
+			[-0.16, 0.108],
+			[-0.05, 0.115],
+			[0.0, 0.12]
+		]).scale(0.82, 1, 1.32),
+		turned(look.legs, [
+			[-0.03, 0.118],
+			[0.03, 0.125],
+			[0.09, 0.09],
+			[0.12, 0.0]
+		]).scale(0.85, 1, 1.22),
+		turned(SKIN, [
+			[-0.62, 0.046],
+			[-0.5, 0.055]
+		]),
+		ball(SKIN, 0.1, 0.012, 0.7, 0, 1.18, 0.9),
 		painted(
-			new kit.SphereGeometry(0.105, 14, 10).scale(1, 1.15, 0.92).translate(0.01, 0.69, 0),
-			SKIN
-		),
-		painted(
-			new kit.SphereGeometry(0.108, 12, 7, 0, Math.PI * 2, 0, 1.25)
-				.rotateZ(0.35)
-				.translate(0.002, 0.705, 0),
-			'#3b2f27'
-		),
-		painted(new kit.CylinderGeometry(0.052, 0.06, 0.12, 8).translate(0, 0.56, 0), SKIN)
+			new kit.SphereGeometry(0.106, 14, 8, 0, Math.PI * 2, 0, 1.3)
+				.rotateZ(0.42)
+				.scale(1, 1.14, 0.93)
+				.translate(0, 0.712, 0),
+			HAIR
+		)
 	];
-	// Indoors the two faces of a turned cylinder would show inside out: it is drawn from both sides.
+	// The two faces of a turned shape: it is drawn from both sides.
 	dry.side = wet.side = kit.DoubleSide;
 	if (thing.gear) {
 		for (const z of [-0.085, 0.085]) {
 			trunk.push(
 				painted(
-					new kit.CylinderGeometry(0.075, 0.075, 0.44, 10).translate(-0.19, 0.28, z),
+					new kit.CylinderGeometry(0.075, 0.075, 0.44, 12).translate(-0.19, 0.28, z),
 					'#8d979b'
 				),
-				painted(new kit.SphereGeometry(0.075, 10, 6).translate(-0.19, 0.5, z), '#8d979b')
+				ball('#8d979b', 0.075, -0.19, 0.5, z)
 			);
 		}
 		trunk.push(
-			painted(new kit.BoxGeometry(0.06, 0.08, 0.16).translate(0.11, 0.71, 0), '#4a5862'),
-			painted(new kit.BoxGeometry(0.05, 0.05, 0.08).translate(0.11, 0.63, 0), '#1a1f24')
+			painted(new kit.BoxGeometry(0.06, 0.08, 0.16).translate(0.11, 0.72, 0), '#4a5862'),
+			painted(new kit.BoxGeometry(0.05, 0.05, 0.08).translate(0.11, 0.64, 0), '#1a1f24')
 		);
 	}
 	flesh(spine, trunk);
 	const legs = [-1, 1].map((s) => {
-		const hip = joint(body, 0, 0, 0.095 * s);
-		flesh(hip, limb(look.legs, 0.43, 0.088, 0.066));
+		const hip = joint(body, 0, 0, 0.09 * s);
+		flesh(hip, [
+			turned(look.legs, [
+				[-0.03, 0.06],
+				[0.04, 0.086],
+				[0.2, 0.076],
+				[0.36, 0.058],
+				[0.43, 0.054]
+			]),
+			ball(look.limbs, 0.054, 0, -0.43, 0)
+		]);
 		const knee = joint(hip, 0, -0.43, 0);
-		flesh(knee, limb(look.limbs === SKIN ? SKIN : look.limbs, 0.43, 0.062, 0.042));
+		flesh(knee, [
+			turned(look.limbs, [
+				[0.0, 0.054],
+				[0.11, 0.062],
+				[0.24, 0.047],
+				[0.4, 0.032],
+				[0.44, 0.034]
+			])
+		]);
 		const ankle = joint(knee, 0, -0.44, 0);
+		// The foot, lying along -y of its joint: heel to toes.
 		const foot = [
-			painted(new kit.BoxGeometry(0.075, 0.2, 0.09).translate(0, -0.07, 0), look.limbs)
+			ball(look.limbs, 0.045, 0.005, -0.06, 0, 2.3, 1),
+			ball(look.limbs, 0.038, 0, 0, 0)
 		];
 		if (thing.gear) {
 			foot.push(
 				painted(
-					new kit.CylinderGeometry(0.045, 0.11, 0.46, 8).scale(0.16, 1, 1).translate(0, -0.34, 0),
+					new kit.CylinderGeometry(0.045, 0.11, 0.46, 10).scale(0.16, 1, 1).translate(0, -0.36, 0),
 					'#2c3a46'
 				)
 			);
@@ -235,14 +267,31 @@ export function createFigure(
 		return { hip, knee, ankle };
 	});
 	const arms = [-1, 1].map((s) => {
-		const shoulder = joint(spine, 0, 0.46, 0.215 * s);
-		flesh(shoulder, limb(look.body, 0.3, 0.06, 0.047));
-		const elbow = joint(shoulder, 0, -0.3, 0);
-		flesh(elbow, limb(look.limbs, 0.29, 0.045, 0.03));
+		const shoulder = joint(spine, 0, 0.45, 0.19 * s);
+		flesh(shoulder, [
+			ball(shirt, 0.066, 0, -0.012, 0),
+			turned(shirt, [
+				[0.0, 0.062],
+				[0.12, 0.049],
+				[0.29, 0.036]
+			]),
+			ball(look.limbs, 0.036, 0, -0.29, 0)
+		]);
+		const elbow = joint(shoulder, 0, -0.29, 0);
+		flesh(elbow, [
+			turned(look.limbs, [
+				[0.0, 0.036],
+				[0.07, 0.042],
+				[0.26, 0.024]
+			]),
+			// A flat hand with its thumb.
+			ball(SKIN, 0.03, 0, -0.31, 0, 1.7, 1),
+			ball(SKIN, 0.013, 0.028, -0.3, 0, 2.1, 1)
+		]);
 		return { shoulder, elbow };
 	});
 	// The torch is in the leading hand, and points on from the forearm.
-	const hand = joint(arms[0].elbow, 0, -0.31, 0);
+	const hand = joint(arms[0].elbow, 0, -0.33, 0);
 
 	const rad = (d: number) => (d * Math.PI) / 180;
 	return {

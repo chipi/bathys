@@ -86,7 +86,7 @@ export function siteData(site: SiteFile): SiteData {
 export function filmData(site: SiteFile, id: string): FilmData | undefined {
 	const film = site.films?.find((one) => one.id === id);
 	if (!film) return undefined;
-	const { lamps, tracks, things } = film;
+	const { lamps, tracks, things, cues, props } = film;
 	const shots = film.shots.map(
 		({ id, seconds, eye, look, eye_narrow, look_narrow, hide, wide, stop, sound }) => ({
 			id,
@@ -101,7 +101,7 @@ export function filmData(site: SiteFile, id: string): FilmData | undefined {
 			sound
 		})
 	);
-	return { id, lamps, tracks, things, shots };
+	return { id, lamps, tracks, things, cues, props, shots };
 }
 
 function filmViews(site: SiteFile, cite: ReturnType<typeof citer>): FilmView[] {

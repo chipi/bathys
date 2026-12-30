@@ -19,8 +19,8 @@ export const film = {
 	ticks: 'Shots of the film',
 	leave: 'Leave the film',
 	again: 'Watch again',
-	soundOn: 'Turn the sound on',
-	soundOff: 'Turn the sound off',
+	soundOn: 'Sound on',
+	soundOff: 'Sound off',
 	soundNote: 'Sounds we made. Not recordings from 1963.',
 	status: { told: 'As told', likely: 'Likely', ours: 'Our own' },
 	words: 'in words and pictures'

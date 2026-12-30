@@ -1,7 +1,8 @@
 // What the film adds to the water: breath that follows a mouth, a torch's beam, the skin of the water in an
 // opening, and the drops that run off a mask that has come up into air. All of it is set from the second.
+import type * as THREE from 'three';
 import type { Point } from '#lib/model/types.ts';
-import type { Thing } from '#lib/site/film.ts';
+import type { Prop, Thing } from '#lib/site/film.ts';
 import type { Kit } from './kit.ts';
 import { BREATH, breaths, inAir, mouthOf, stateAt } from './timeline.ts';
 
@@ -14,9 +15,10 @@ const hash = (n: number) => {
 export function createBreath(
 	kit: Kit,
 	breathers: Thing[],
-	air: [number, number, number, number, number][]
+	air: [number, number, number, number, number][],
+	streams: Prop[] = []
 ) {
-	const room = Math.max(1, breathers.length) * BREATH.bubbles * 2;
+	const room = Math.max(1, breathers.length + streams.length * 3) * BREATH.bubbles * 2;
 	const position = new Float32Array(room * 3);
 	const look = new Float32Array(room * 2);
 	const geometry = new kit.BufferGeometry();
@@ -69,6 +71,27 @@ export function createBreath(
 						at * 3
 					);
 					look.set([0.015 + seed * seed * 0.055, Math.min(1, age * 8) * (1 - age / 5)], at * 2);
+					at++;
+				}
+			});
+			streams.forEach((stream, who) => {
+				for (let n = 0; n < 40 && at < room; n++) {
+					const seed = hash(n * 5 + who);
+					const born = stream.from + seed * (stream.to - stream.from);
+					const age = t - born;
+					const y = stream.at[1] + age * (0.22 + hash(n) * 0.14);
+					if (age < 0 || age > 4 || y > -0.15) continue;
+					position.set(
+						[
+							stream.at[0] +
+								(hash(n + 1) - 0.5) * stream.radius +
+								Math.sin(age * 7 + seed * 40) * 0.04,
+							y,
+							stream.at[2] + (hash(n + 2) - 0.5) * stream.radius + age * 0.12
+						],
+						at * 3
+					);
+					look.set([0.015 + hash(n + 3) * 0.04, Math.min(1, age * 8) * (1 - age / 4)], at * 2);
 					at++;
 				}
 			});
@@ -206,4 +229,99 @@ export function createDrops(kit: Kit) {
 	mesh.frustumCulled = false;
 	mesh.renderOrder = 20;
 	return { mesh, age };
+}
+
+/** The moving light the water under a dome throws up on its wall. */
+export function createGleam(kit: Kit, [x, y, z]: Point, radius: number, time: { value: number }) {
+	const high = 1.4;
+	const material = new kit.ShaderMaterial({
+		transparent: true,
+		depthWrite: false,
+		side: kit.DoubleSide,
+		blending: kit.AdditiveBlending,
+		uniforms: { time },
+		vertexShader: `varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+		fragmentShader: `uniform float time; varying vec3 vP;
+      void main() {
+        float a = atan(vP.z, vP.x) * 9.0;
+        float w = sin(a + sin(vP.y * 7.0 - time * 1.4) * 2.0 + time) * sin(a * 0.7 - vP.y * 11.0 - time * 1.9 + sin(a * 0.3 + time));
+        float low = 1.0 - smoothstep(-0.7, 0.7, vP.y);
+        gl_FragColor = vec4(0.75, 0.95, 0.85, pow(max(w, 0.0), 3.0) * low * 0.3);
+        #include <colorspace_fragment>
+      }`
+	});
+	const mesh = new kit.Mesh(new kit.CylinderGeometry(radius, radius, high, 72, 1, true), material);
+	mesh.position.set(x, y + high / 2, z);
+	mesh.renderOrder = 5;
+	return mesh;
+}
+
+/** Light falling through a hatch into the water under it. */
+export function createShaft(kit: Kit, [x, y, z]: Point, radius: number) {
+	const length = 1.9;
+	const material = new kit.ShaderMaterial({
+		transparent: true,
+		depthWrite: false,
+		side: kit.DoubleSide,
+		blending: kit.AdditiveBlending,
+		vertexShader: `varying float vFar, vFace;
+      void main() {
+        vFar = 0.5 - position.y / ${length.toFixed(1)};
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vFace = abs(dot(normalize(normalMatrix * normal), normalize(-mv.xyz)));
+        gl_Position = projectionMatrix * mv;
+      }`,
+		fragmentShader: `varying float vFar, vFace;
+      void main() {
+        gl_FragColor = vec4(1.0, 0.82, 0.55, pow(1.0 - vFar, 1.3) * pow(vFace, 2.0) * 0.34);
+        #include <colorspace_fragment>
+      }`
+	});
+	const mesh = new kit.Mesh(
+		new kit.CylinderGeometry(radius * 0.8, radius * 1.7, length, 32, 6, true),
+		material
+	);
+	mesh.position.set(x, y - length / 2, z);
+	mesh.renderOrder = 5;
+	return mesh;
+}
+
+/**
+ * A small soft coral on the sand, dull as all red things are down here, until a torch brings its colour
+ * back: `lit` goes from 0 to 1.
+ */
+export function createBloom(kit: Kit, [x, y, z]: Point, radius: number) {
+	const lit = { value: 0 };
+	const parts: THREE.BufferGeometry[] = [];
+	for (let i = 0; i < 44; i++) {
+		const [a, b] = [hash(i) * Math.PI * 2, hash(i + 91)];
+		const out = radius * Math.sqrt(hash(i + 37)) * 0.9;
+		const high = radius * (0.35 + 0.9 * b * (1 - out / radius / 1.4));
+		parts.push(
+			new kit.CylinderGeometry(radius * 0.02, radius * 0.05, high, 5)
+				.translate(Math.cos(a) * out * 0.6, high / 2, Math.sin(a) * out * 0.6)
+				.toNonIndexed(),
+			new kit.SphereGeometry(radius * (0.08 + 0.07 * hash(i + 5)), 7, 5)
+				.translate(Math.cos(a) * out * 0.6, high, Math.sin(a) * out * 0.6)
+				.toNonIndexed()
+		);
+	}
+	const geometry = kit.mergeGeometries(parts);
+	for (const one of parts) one.dispose();
+	const material = new kit.ShaderMaterial({
+		uniforms: { lit },
+		vertexShader: `varying vec3 vN; varying float vH; void main() { vN = normalize(normalMatrix * normal); vH = position.y;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+		fragmentShader: `uniform float lit; varying vec3 vN; varying float vH;
+      void main() {
+        float round = 0.45 + 0.55 * abs(vN.z);
+        vec3 dull = vec3(0.04, 0.07, 0.13);
+        vec3 bright = mix(vec3(0.75, 0.08, 0.12), vec3(1.0, 0.42, 0.2), smoothstep(0.1, 0.5, vH));
+        gl_FragColor = vec4(mix(dull, bright, lit) * round, 1.0);
+        #include <colorspace_fragment>
+      }`
+	});
+	const mesh = new kit.Mesh(geometry, material);
+	mesh.position.set(x, y, z);
+	return { mesh, lit };
 }

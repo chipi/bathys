@@ -4,7 +4,10 @@ import type { Citation, Point } from '#lib/model/types.ts';
 
 export type Pose = 'sit' | 'stand' | 'walk' | 'climb' | 'swim' | 'hover' | 'work';
 
-export type Sound = 'breath' | 'water' | 'dome' | 'room';
+export type Sound = 'breath' | 'water' | 'dome' | 'room' | 'winch' | 'rush' | 'pump' | 'turn';
+
+/** A sound that happens once, at a second of the film. */
+export type Cue = [number, 'clank' | 'clunk' | 'ping' | 'splash'];
 
 /** A value over the film's time, as [second, value], in the order of the seconds. */
 export type Track = [number, number][];
@@ -50,12 +53,25 @@ export interface Thing {
 	tracks?: Record<string, Track>;
 }
 
+/** A light, a growth or a stream of bubbles that the film sets in the scene for some of its seconds. */
+export interface Prop {
+	// The water's light moving on a wall; light falling through a hatch; a coral whose colour a torch
+	// brings out; bubbles rising from a place.
+	kind: 'gleam' | 'shaft' | 'bloom' | 'stream';
+	at: Point;
+	radius: number;
+	from: number;
+	to: number;
+}
+
 export interface FilmData {
 	id: string;
 	// The lamps of the site that the film brings up, by their number, and how bright over time.
 	lamps?: { which: number[]; level: Track };
 	// Other things of the scene that move, by name: `trigger`, the height of the fish in the hatch.
 	tracks?: Record<string, Track>;
+	cues?: Cue[];
+	props?: Prop[];
 	shots: Shot[];
 	things: Thing[];
 }

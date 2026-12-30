@@ -672,6 +672,51 @@
           "note": {
             "$ref": "bathys:common#/$defs/text"
           },
+          "cues": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "enum": ["clank", "clunk", "ping", "splash"]
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "props": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kind", "at", "radius", "from", "to"],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": ["gleam", "shaft", "bloom", "stream"]
+                },
+                "at": {
+                  "$ref": "bathys:model#/$defs/point"
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "to": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "from": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
           "lamps": {
             "type": "object",
             "required": ["which", "level"],
@@ -779,7 +824,16 @@
                 "sound": {
                   "type": "array",
                   "items": {
-                    "enum": ["breath", "water", "dome", "room"]
+                    "enum": [
+                      "breath",
+                      "water",
+                      "dome",
+                      "room",
+                      "winch",
+                      "rush",
+                      "pump",
+                      "turn"
+                    ]
                   }
                 },
                 "text": {
