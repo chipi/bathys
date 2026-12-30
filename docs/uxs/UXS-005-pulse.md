@@ -1,6 +1,6 @@
 # UXS-005 — Pulse and an event's page
 
-> **Status** · Draft v0.9 · 2026-12-30  
+> **Status** · Draft v0.10 · 2026-12-30  
 > **Visual fidelity** · Verified against prototype (Pulse: the owner's drawings of the whole page, compared with the
 > built page at 1440 and 390 px; an event's page: the mock-up's `event.html`, `mockup.js`, `base.css`, `flavors.css`,
 > read as code)  
@@ -100,14 +100,14 @@ An event, 960px and up
 | Region | Rule |
 |---|---|
 | Edge | The maps and bands run the full width; every word stands on the site's one content edge, up to 1240px. |
-| Map | Sea-floor relief round the globe from 75° E; the day's heatwaves from 60° N to 60° S in four strengths (tan, orange, red, crimson), edges interpolated and cut at a half, a fine light line round strong and above; degrees in the frame; a key of the strengths at the lower left; the largest two named where they are. |
+| Map | Sea-floor relief round the globe from 75° E; the day's heatwaves from 60° N to 60° S in four strengths (tan, orange, red, crimson), edges interpolated and cut at a half, a fine light line round strong and above; degrees in the frame; a key of the strengths at the lower left; the largest two named where they are. From 900px to 1,439px the map keeps its shape and is cut at the sides, mostly at the west; the names stand in the part that is seen, clear of the display. |
 | Headline | The share in words, computed: "Nearly half the ocean is in a marine heatwave." |
 | Display | A plate on the map with the picker Strength, Seasons, Latitude, Oceans, El Niño, over "Each year's average share". It opens on El Niño while one is under way, else on Strength. Below 900px it stands under the map. |
 | Three figures | The share in a heatwave with its day; degrees above the 1971 to 2000 average; degrees off Peru. Under them one line: to which days temperatures and heatwaves run, that the newest weeks are preliminary, and that the data is late where it is. |
-| Years | A line a year, older darker, the newest amber, with a key of the shade and two degree marks; a panel with today's temperature to two decimals and the four warmest years on this day. |
-| Stripes | One thin stripe a year, its colour the year's average to today's day of the year. |
-| El Niño's year | Five seas on one scale with month names under the last; or the Equator across the Pacific, the year from top to bottom, a fine line at each degree. |
-| Today's strong heatwaves | A river of the fourteen largest, each from its "since" day, names only where they fit whole (the three largest as a key on a phone); or every area as a circle on a straight scale of days, with a reference circle of 1 million km². The day stands beside the picker. |
+| Years | A line a year, older darker, the newest amber, with a key of the shade and two degree marks; a panel with today's temperature to two decimals and the four warmest years on this day. While the newest year holds fewer than 30 days, the year before stays amber and named beside it, and the newest is marked by its dot and number. |
+| Stripes | One thin stripe a year, its colour the year's average to today's day of the year. While the newest year holds fewer than 30 days it has no stripe, each colour is the whole year's average, and the line under the band says so. |
+| El Niño's year | Five seas on one scale with month names under the last; or the Equator across the Pacific, the twelve months from top to bottom, a fine line at each degree. Both run through the twelve months to the newest day; the year stands under the first month named and under January. |
+| Today's strong heatwaves | A river of the fourteen largest over the same twelve months, each from its "since" day or from their start, names only where they fit whole (the three largest as a key on a phone); or every area as a circle on a straight scale of days, with a reference circle of 1 million km². The day stands beside the picker. |
 | Where they are | Rows of a circle to scale, name, strength and start, days, and sea covered at its peak; twelve, then the rest from a summary. |
 | Look closer | One chart: Warmer than average, Temperature or Share in a heatwave; 30 days, 1 year, Since 2020; for the share the two baselines as a picker of the same kind. Its values' names stand left of the plot; the day read, the highest day and the preliminary end are marked. |
 | Closing columns | The data, the method (and that ours is a draft), citation and licence; then a disclosure with every figure as a table, its source, its evidence and its citation. |
@@ -160,6 +160,12 @@ Static appearance per state. No timing and no transitions.
 Pulse reads one bundle a day (RFC-022) for everything down to the river and circles, and the pages' routes for
 "Where they are", "Look closer" and the tables. Rules that write its words:
 
+- An El Niño keeps the year in which it began until it ends: the year of the first day of the unbroken run, taken
+  week by week back from the newest day, on which the mean of the last thirteen weeks in its box is 0.5 °C or more.
+  Off Peru, the two years from that year stand beside 1997 and 1998; with none under way, last year and this one do.
+- The amber ring of the seasons is the year before while the newest holds fewer than 30 shown days. A year has its
+  share in "Each year's average share" from 30 shown days, and "so far" only while it is the shown day's year.
+- A date that stands beside one of another year is written with its year.
 - The share in words: within 1.5 points of a named fraction "About", up to 5 short "Nearly", else "More than" the
   fraction below.
 - An El Niño is under way where the mean of its box over the last thirteen weeks is 0.5 °C or more above the 1971 to
@@ -187,6 +193,9 @@ Pulse reads one bundle a day (RFC-022) for everything down to the river and circ
 
 ## Changelog
 
+- v0.10 · 2026-12-30 · Across a new year: twelve months to the newest day in El Niño's year and the river, the El Niño's
+  year of beginning, the year before beside a new one with few days, stripes and shares from 30 days. From 900px to
+  1,439px the map is cut at the sides and no longer widens the page.
 - v0.9 · 2026-12-30 · Pulse drawn anew: the map and its display, the years, El Niño's year, the heatwaves as a river
   and circles, the list, one chart to look closer and three closing columns. The anomaly globe, the month's strip and
   the method block of the mock-up are gone from it.

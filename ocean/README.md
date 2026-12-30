@@ -136,7 +136,9 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 ```
 
 The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `interactive-build` for each figure,
-`heatwave-detect` for both baselines, `interactive-build --id pulse` and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once.
+`heatwave-detect` for both baselines, `interactive-build --id pulse` and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once. A
+figure's bundle that is not built, a refused claim among the reasons, stays as it was: the steps after it run, and
+`make refresh` fails at its end.
 
 | Command | Does |
 |---|---|
