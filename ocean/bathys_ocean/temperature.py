@@ -10,6 +10,7 @@ theirs out. A run reads only the days whose files are not those of the bundle th
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -22,6 +23,8 @@ from . import cells, comparison, interactive_build as built, named_areas, produc
 from .products import CheckFailed
 
 ID = "ocean-temperature"
+#: The file of a bundle that holds the newest day by latitude.
+ZONAL_FILE = "zonal.json"
 #: The first day of the product's history.
 FIRST = date(2020, 1, 1)
 AREAS = ("ocean", "med", "coral")
@@ -70,6 +73,8 @@ class Known:
 
     rev: str
     series: dict[str, dict[date, float]]
+    #: The newest day's mean anomaly by two degrees of latitude, from the south: ``[[lat, mean]]``.
+    zonal: list
     product: str = ID
 
 
@@ -93,6 +98,7 @@ def sampled_days(held: Sequence[date], first: date) -> list[date]:
 def method() -> dict:
     return {
         "page": 2,
+        "zonal": 1,
         "version": series.METHOD_VERSION,
         "sums": built.METHOD_VERSION,
         "areas": named_areas.definitions(sorted({*AREAS, *ANOMALIES})),
@@ -112,6 +118,17 @@ def _values(todo: list[built.Input], read: Read) -> dict[str, dict[date, float]]
     named = {**sst, **{f"{name}-anomaly": values for name, values in anom.items()}}
     named["ocean-error"] = err["ocean"]
     return {name: dict(zip(days, values)) for name, values in named.items()}
+
+
+def zonal_of(anomaly: np.ndarray) -> list:
+    """The mean anomaly of each two degrees of latitude from 60 S to 90 N less, from the south,
+    each with the latitude of its middle."""
+    out = []
+    for row in range(120, 600, 8):
+        band = np.zeros(anomaly.shape, bool)
+        band[row : row + 8] = True
+        out.append([float(built.LAT[row] + 0.875), built.mean_over(anomaly, band)])
+    return out
 
 
 def build(
@@ -167,7 +184,8 @@ def build(
     }
     by_name = {name: dict(zip(days, values[name])) for name in RANGES}
     data["watch"] = watch.stored(_page(span, by_name, record))
-    return products.write_days(out, ID, method(), span, data, extra=extra)
+    zonal = json.dumps(zonal_of(read(newest.path, "anom"))).encode("utf-8")
+    return products.write_days(out, ID, method(), span, data, {ZONAL_FILE: zonal}, extra)
 
 
 def _page(
@@ -271,7 +289,8 @@ def _page(
 def values(out: Path, held: list[built.Input]) -> Known:
     """The product's values for a reader of ``held``."""
     found = products.of_files(out, ID, method(), held)
-    return Known(found.rev, _held_values(found))
+    zonal = json.loads((found.folder / ZONAL_FILE).read_bytes())
+    return Known(found.rev, _held_values(found), zonal)
 
 
 parse = products.parser(ID)

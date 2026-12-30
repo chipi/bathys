@@ -88,7 +88,7 @@ mode_of() {
   case $1 in
     days-load) echo "from stored state: only the days missing or not yet final are fetched" ;;
     series-build) echo "from stored state: only the days whose day file changed, and their months" ;;
-    interactive-build) echo "built again from the day files; the Pulse bundle keeps its settled years" ;;
+    interactive-build) echo "from what the products and the comparison record hold" ;;
     marine-heatwaves) echo "from stored state: the shares of a year whose files changed, and the shown day" ;;
     ocean-temperature) echo "from stored state: only the days whose daily file changed are read" ;;
     el-nino) echo "from stored state: only the frames of weeks whose file changed are drawn again" ;;

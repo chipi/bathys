@@ -139,7 +139,8 @@ The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `o
 `el-nino`, `seas`, `interactive-build` for each figure, `heatwave-detect` for both baselines,
 `marine-heatwaves`, `places-today`, `interactive-build --id pulse`, `sea-ice`, `reef-heat`, `sea-slices`,
 `sea-this-month`, `sea-under`, `slow-records`, `argo-index` and `ocean-floats`. `heatwave-detect` needs the
-thresholds that `heatwave-climatology` builds once. A figure's bundle that is not built, a refused claim among the
+thresholds that `heatwave-climatology` builds once, and the figures and `pulse` need the record that
+`comparison-record` builds once, from the files from 1982: without it they are refused. A figure's bundle that is not built, a refused claim among the
 reasons, stays as it was: the steps after it run, and `make refresh` fails at its end.
 
 | Command | Does |
@@ -153,7 +154,7 @@ reasons, stays as it was: the steps after it run, and `make refresh` fails at it
 | `marine-heatwaves` | From 2020, the share of the ocean in a heatwave against both baselines and the shown day's map and shares (RFC-023). Run after `heatwave-detect`; it refuses a share the detection has not published. `pulse` refuses to build without it |
 | `ocean-temperature` | From the raw files of 2020 on, each day's mean temperature of the band, the Mediterranean and the Coral Sea box and the anomaly of the band and of each named sea (RFC-023). Reads only the days whose files changed. The year chart, `el-nino`, `seas` and `pulse` refuse to build without it |
 | `el-nino`, `seas` | El Niño watch and the named seas (RFC-023), from what `ocean-temperature` holds. The El Niño figure and `pulse` refuse to build without them |
-| `comparison-record [--check]` | Builds, once, what Pulse and the year chart and El Niño figures show of 1982 to 2019, from every raw file of those years and January 2020 and the 1982-2011 thresholds (RFC-023); `--check` checks the record held and names inputs that have changed. No step of `make refresh` |
+| `comparison-record [--check]` | Builds, once, what Pulse and the year chart and El Niño figures show of 1982 to 2019, from every raw file of those years and January 2020 and the 1982-2011 thresholds (RFC-023); `--check` checks the record held and names inputs that have changed. No step of `make refresh`; the figures and `pulse` need it |
 
 Each command but `curated-import`, `dataset-show` and `datasets-export` writes a row of `ocean_run` for each period it
 works on and, with the pipeline URL set, one of the platform's `ingestion_runs`. `days-load`, `series-build` and

@@ -346,7 +346,7 @@ their values out with.
 
 A reader that can do without it asks `comparison.reading`, which answers nothing where the record is not held or not
 one `load` takes. The temperature's rank since 1982 and El Niño's same week of 1997 are read so, and name the
-record's revision among their inputs. The rest of its readers come with step 8.
+record's revision among their inputs. Pulse and the two figures cannot do without it (step 8).
 
 ### What the server holds
 
@@ -535,6 +535,17 @@ from the values and the day's file it already reads: the view's `data.json`, its
 were. A reef's marks on the small map are 4, 8 and 12 heat weeks. Its provider's usual delay is taken as one day, from
 the one run measured; it is not a figure the provider states.
 
+#### Step 8, built for the builders
+
+The Pulse builder, the year chart and the El Niño figure take the days from 2020 from the products and the days before
+from the comparison record. A run of any of them needs the record: `comparison-record` is run once, on a machine that
+holds the files from 1982, before the first of them, or it is refused. With the products and the record the Pulse
+builder opens no daily file and detects nothing, which a test holds, and the mean anomaly by latitude, which it alone
+worked out, is in `ocean-temperature`. On the files held no number of Pulse or of either figure changes.
+
+The `pulse` bundle stays: the Pulse page reads it. Two things are not done. The builder still takes each year's mean
+and orders the same day of past years from the values it reads, and no test looks at what the pages work out.
+
 #### One module for the products
 
 Every product is written, recorded, named as current, run and read through `products.py`; none keeps a copy of those
@@ -634,6 +645,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.5 · 2026-12-30 · Step 8 built for the builders: Pulse and the two figures read the products and the record.
 - v0.5 · 2026-12-30 · Reef heat answers What we watch.
 - v0.5 · 2026-12-30 · One module for every product, all of them in the method guard.
 - v0.5 · 2026-12-30 · Step 7 built: our places today and ocean floats.

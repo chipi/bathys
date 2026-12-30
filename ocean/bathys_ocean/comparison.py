@@ -15,6 +15,7 @@ threshold set and the areas. The values are worked out by the code the figures a
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import logging
@@ -229,6 +230,36 @@ def load(root: Path) -> Record:
     if differs:
         raise Moved(f"the record {rev} is of another {', '.join(differs)}; run comparison-record")
     return Record(rev, json.loads((held / "data.json").read_bytes()), held)
+
+
+@dataclass(frozen=True)
+class Beside:
+    """What a figure takes: the record's days before the product's history, then the product's."""
+
+    rev: str
+    product: str
+    comparison: str
+    series: dict[str, dict[date, float]]
+    frames: dict[date, np.ndarray]
+
+
+def frames(record: Record) -> dict[date, np.ndarray]:
+    """The record's weekly map frames by day."""
+    out: dict[date, np.ndarray] = {}
+    rows, columns = record.data["map"]["rows"], record.data["map"]["columns"]
+    for year, days in record.data["map"]["frames"].items():
+        body = gzip.decompress((record.folder / f"frames-{year}.bin.gz").read_bytes())
+        stack = np.frombuffer(body, np.uint8).reshape(len(days), rows, columns)
+        out |= {date.fromisoformat(day): frame for day, frame in zip(days, stack)}
+    return out
+
+
+def beside(record: Record, known, names: Sequence[str], framed: bool = False) -> Beside:
+    """``known`` (what a product holds) with the record's days before it, for the series
+    ``names`` and, where ``framed``, the frames."""
+    series_of = {name: record.series(name) | known.series[name] for name in names}
+    held = frames(record) | getattr(known, "frames", {}) if framed else {}
+    return Beside(known.rev, known.product, record.rev, series_of, held)
 
 
 def reading(root: Path) -> Record | None:
