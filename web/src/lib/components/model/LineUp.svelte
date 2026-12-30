@@ -246,7 +246,7 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 	}
 	/* Narrow: one under another at one scale. A slim craft has its words beside it. The measure is the
 	row's own room: with many craft the columns do not fit long before the window is small. */
-	@container (max-width: 1200px) {
+	@container (max-width: 1180px) {
 		ul,
 		.lu-scale {
 			--metre: calc(100cqw / var(--widest));
