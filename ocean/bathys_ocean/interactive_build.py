@@ -349,6 +349,7 @@ def build(
         "series": list(figure.series),
         "variable": figure.variable,
         "one-day-in": figure.step,
+        "areas": named_areas.definitions(figure.series),
     }
     if named:
         method["claims"] = "whole years"

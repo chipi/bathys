@@ -6,8 +6,12 @@ day's heatwave categories as one grid, a byte a cell, which the page paints over
 The heatwaves are found by the site's own method against 1982 to 2011 (``cells``); how much warmer
 than usual is the daily files' own ``anom``, against 1971 to 2000.
 
-The yearly and daily shares since 1982 take minutes to find, so they are kept in ``shares.json`` and
-only the years that can still change are found again.
+The yearly and daily shares since 1982 take minutes to find, so they are kept in ``shares.json``,
+and the daily temperatures in ``sst.json``, each year beside a digest of the files it was found
+from. A year is found again when that digest is another one, and while it can still change.
+
+The manifest names everything a bundle was read from: the daily files, the threshold set, the areas,
+the kept years, the detection's evidence and the events listed. The revision is its digest.
 """
 
 from __future__ import annotations
@@ -47,6 +51,8 @@ MAP_WEST, MAP_NORTH, MAP_SOUTH = 75.0, 60.0, -60.0
 LAND = 255
 SEAS = ("peru", "nino34", "carib", "med", "ocean")
 OCEANS = ("pacific", "atlantic", "indian", "mediterranean", "caribbean")
+#: The named areas the page's numbers are taken over.
+AREAS = ("ocean", "peru", "med", "nino34", "carib", "equator-pacific")
 
 LAT, LON = built.LAT, built.LON
 WEIGHT = np.cos(np.radians(LAT))[:, None]
@@ -63,6 +69,8 @@ class Published:
     open_on: date | None
     share_on: date | None
     share: float | None
+    #: The name and SHA-256 of each evidence record the share and the events were read from.
+    evidence: tuple[tuple[str, str], ...] = ()
 
 
 class Mismatch(LookupError):
@@ -127,13 +135,19 @@ def share_of(flagged: np.ndarray, sea: np.ndarray, within: np.ndarray) -> float:
     return float(weight[flagged & sea & within].sum() / whole * 100) if whole else 0.0
 
 
+def share_days(held: dict[date, built.Input], year: int) -> list[date]:
+    """The days a year's shares are worked out from: the year's and a margin each side, as far as
+    days are held."""
+    first = max(date(year, 1, 1) - timedelta(days=SPELL_BACK), min(held))
+    last = min(date(year + 1, 1, 30), max(held))
+    return cells.day_list(first, last)
+
+
 def year_shares(
     root: Path, held: dict[date, built.Input], year: int, thr: cells.Thresholds
 ) -> dict[str, float]:
-    """The share of each held day of a year, from the days of the year and of a margin each side."""
-    first = max(date(year, 1, 1) - timedelta(days=SPELL_BACK), min(held))
-    last = min(date(year + 1, 1, 30), max(held))
-    days = cells.day_list(first, last)
+    """The share of each held day of a year, from the days of ``share_days``."""
+    days = share_days(held, year)
     lines = {
         day: {"file": held[day].path.name, "sha256": held[day].sha256, "state": held[day].state}
         for day in days
@@ -153,26 +167,43 @@ def shares(
     cache: Path,
     stamp: str,
     of_year: Callable[[int], dict[str, float]],
+    reads: Callable[[int], list[date]] | None = None,
 ) -> dict[str, float]:
-    """The share of every held day, the earlier years from ``cache``: a year is found again while
-    a day of it is missing there or is within a year and more of the newest one."""
+    """The value of every held day, the earlier years from ``cache``: a year is found again while
+    a day of it is missing there, when the files it is read from, ``reads`` of the year or else its
+    own days', are not those it was found from, and while it is within a year and more of the newest
+    one."""
     try:
         kept = json.loads(cache.read_bytes())
     except (OSError, ValueError):
         kept = {}
-    have = kept.get("days", {}) if kept.get("stamp") == stamp else {}
+    same = kept.get("stamp") == stamp
+    have = kept.get("days", {}) if same else {}
+    found_from = kept.get("inputs", {}) if same else {}
     newest = max(held)
     for year in range(min(held).year, newest.year + 1):
-        days = [d for d in held if d.year == year]
+        days = sorted(d for d in held if d.year == year)
+        key = _files_key(held, reads(year) if reads else days)
         settled = (newest - max(days)).days > 400
-        if settled and all(d.isoformat() in have for d in days):
+        unchanged = found_from.get(str(year)) == key
+        if settled and unchanged and all(d.isoformat() in have for d in days):
             continue
-        have.update(of_year(year))
+        have = {d: v for d, v in have.items() if not d.startswith(f"{year}-")} | of_year(year)
+        found_from[str(year)] = key
         cache.parent.mkdir(parents=True, exist_ok=True)
-        dayfile._publish(
-            cache.parent, cache.name, json.dumps({"stamp": stamp, "days": have}).encode("utf-8")
-        )
+        body = {"stamp": stamp, "inputs": found_from, "days": have}
+        dayfile._publish(cache.parent, cache.name, json.dumps(body).encode("utf-8"))
     return have
+
+
+def _files_key(held: dict[date, built.Input], days: Sequence[date]) -> str:
+    """The digest of the daily files of ``days``."""
+    lines = "".join(f"{day.isoformat()} {held[day].sha256}\n" for day in days)
+    return hashlib.sha256(lines.encode("utf-8")).hexdigest()
+
+
+def _digest(value: object) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode("utf-8")).hexdigest()
 
 
 def year_sst(held: dict[date, built.Input], year: int, read: Read = read_day) -> dict[str, float]:
@@ -298,11 +329,15 @@ def open_events(conn) -> tuple[list[dict], Published]:
 
     answer = _list(conn, BASELINE, "open", None, None)
     listed = answer.model_dump(mode="json")["events"]
-    share = _share(conn, BASELINE, {})
+    used: dict = {}
+    share = _share(conn, BASELINE, used)
     published = Published(
         open_on=answer.open_on,
         share_on=share[0].as_of if share else None,
         share=share[0].value if share else None,
+        evidence=tuple(
+            sorted({(e.file_name, e.sha256) for e in [*used.values(), *answer.evidence]})
+        ),
     )
     days: dict[str, list] = {}
     rows = conn.execute(
@@ -510,6 +545,7 @@ def build(
         out / ID / "shares.json",
         f"{built.METHOD_VERSION} {thr.evidence_name}",
         lambda year: year_shares(root, by_day, year, thr),
+        lambda year: share_days(by_day, year),
     )
     sst = shares(
         by_day, out / ID / "sst.json", built.METHOD_VERSION, lambda y: year_sst(by_day, y, read)
@@ -522,15 +558,23 @@ def build(
             "version": built.METHOD_VERSION,
             "thresholds": thr.evidence_name,
             "map": "categories of the cells",
+            "areas": named_areas.definitions(AREAS)
+            | {"naming-seas": [list(box) for box in named_areas.NAMING_SEAS]},
         },
         "inputs": [
             {"day": i.day.isoformat(), "file": i.path.name, "sha256": i.sha256, "state": i.state}
             for i in held
         ],
+        "caches": {"shares.json": _digest(daily), "sst.json": _digest(sst)},
+        "detection": {
+            "open-on": published.open_on.isoformat(),
+            "share-on": published.share_on.isoformat(),
+            "evidence": [{"file": name, "sha256": sha} for name, sha in published.evidence],
+        },
+        "events": _digest(data["events"]),
     }
     manifest = (json.dumps(record_of, indent=1) + "\n").encode("utf-8")
-    events_digest = json.dumps(data["events"], sort_keys=True).encode("utf-8")
-    rev = hashlib.sha256(manifest + events_digest).hexdigest()[:16]
+    rev = hashlib.sha256(manifest).hexdigest()[:16]
     folder = out / ID / rev
     folder.mkdir(parents=True, exist_ok=True)
     body = gzip.compress(grid.tobytes(), compresslevel=9, mtime=0)

@@ -2096,7 +2096,7 @@ used.
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
 | RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.9 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
-| RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.5 | ADR (pending) | The time map's gate | none |
+| RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.6 | ADR (pending) | The time map's gate | none |
 | RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.4 | ADR (pending) | The first chain on a running worker | none |
 
 ### Questions closed by a part of the build or a test
@@ -2164,7 +2164,7 @@ RFC row here.
 
 ## Changelog
 
-- v0.90 · 2026-12-30 · §components/ocean-extension: one file of named areas. `map`: RFC-023 v0.4.
+- v0.90 · 2026-12-30 · §components/ocean-extension: one file of named areas. `map`: RFC-022 v0.6 and RFC-023 v0.4.
 - v0.89 · 2026-12-30 · The sea year by year: its sentences name whole years from the bundle. `map`: RFC-022 v0.5.
 - v0.88 · 2026-12-30 · ADR-029: V1 holds four craft models, Alvin the fourth; `map` ADR-029.
 - v0.87 · 2026-12-30 · §contracts/open-points: V1 detects heatwaves from 2016 and shows them from 2020. `map`:

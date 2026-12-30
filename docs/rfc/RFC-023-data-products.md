@@ -145,23 +145,24 @@ are baseline years and stay on the server; `detect_from` and the heatwave method
 
 ### Whether the revisions in the code are enough
 
-Partly. Read in this repository and on the Pulse branch:
+One thing is open. Read in this repository:
 
 | Holds | Where |
 |---|---|
 | A day file's revision is the hash of its bytes, and `current.json` names it with its evidence | `dayfile.py`, `days.py` |
 | `series-build` redoes a day whose rows name other evidence than the day file's pointer, and a month whose input digest differs | `series.py` |
 | `heatwave-detect` records each input's SHA-256, compares them on the next run and computes in full when one behind its stored state changed, or the thresholds, places, parameters or code | `detect.py`, `resume.py` |
-| A figure's revision is the digest of a manifest of every input's SHA-256 and the method version | `interactive_build.py` |
+| A figure's revision is the digest of a manifest of every input's SHA-256, the areas and the method version | `interactive_build.py` |
+| The Pulse builder keeps each year's share and temperatures beside a digest of the files they were found from, and finds the year again when a file of them changes, however old the year | `pulse_build.py` |
+| The Pulse bundle's revision is the digest of a manifest of the daily files, the threshold set, the areas, the kept years, the evidence of the detection's share and events, and the events listed | `pulse_build.py` |
+| Code cannot change the bytes of a bundle under one method version unseen: bundles of a made-up record are held, byte for byte, to what was recorded for the version | `tests/test_method_version.py` |
 
 | Does not hold | Consequence |
 |---|---|
-| The Pulse builder keeps yearly shares and yearly temperatures in caches keyed by method and, for the shares, threshold set, not by input file. A year more than 400 days old is not worked out again | A changed file of an older year never reaches those series |
-| The Pulse bundle's revision covers the raw files, the method and the listed events, not the detection run or the caches it read | A bundle cannot say which detection it shows |
-| A figure's or the Pulse bundle's code can change without a change of `METHOD_VERSION`, and the revision stays | The same revision can name other bytes |
 | `days-load` asks again only for days that are missing, unfinished or preliminary | A provider's change to a final file is not seen at all. Finding it needs a separate check, which is open |
 
-The first steps below close the first three.
+The guard of the code is a test, so it holds what the made-up record exercises and no more, and it says nothing of a
+change in a library. A kept year is trusted as long as its files and method are the same.
 
 ### The job chain
 
@@ -235,6 +236,12 @@ two things under one name, both outside this step:
 - the box that names a heatwave area "Mediterranean Sea" and parts it off among Pulse's five oceans is not the
   Mediterranean whose temperature Pulse and the year chart draw;
 - the science article's words do not yet name the coast of central Peru as a measure of its own (step 5).
+
+#### Step 2, built
+
+The three gaps of the revisions are closed, as "Whether the revisions in the code are enough" sets out. Every figure's
+and the Pulse bundle's revision changes once with the fuller manifest, and no number with it. The first Pulse build
+after it finds every year's share and temperatures again, because the years kept before name no files.
 
 These need the platform's next release. It has no date; the platform names its tag.
 
@@ -319,7 +326,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
-- v0.4 · 2026-12-30 · Step 1 built: one file of named areas.
+- v0.4 · 2026-12-30 · Steps 1 and 2 built: one file of named areas; input revisions.
 - v0.3 · 2026-12-30 · Decided: the comparison record is kept, and the server keeps the raw files from 2016.
 - v0.2 · 2026-12-30 · Decided: no downloads; the box off Peru; histories from 2020, with earlier years in a comparison
   record (new section and step 2a); Coral Reef Watch's measure for reef heat. New: what the server holds.
