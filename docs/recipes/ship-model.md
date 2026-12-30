@@ -59,7 +59,8 @@ the first ship, was made, what was harder than a craft, and what the next ship c
 - **Fairing.** A craft is turned solids; a hull is a surface that has to be found between few sections.
 - **Size.** Lights, shadows, camera limits and the floor scale with the model. A phone needs its own directions.
 - **Water.** A ripple drawn with a regular wave makes rings; smoothed noise, fading where it is finer than a pixel,
-  does not.
+  does not. Under water the surface is not glass: past about 49 degrees from the upright it is a mirror, so a view
+  from below looks up steeply, and a reviewer of water and light checks it.
 - **Life.** A hull with houses looks like a toy until it has rails, ladders, hatches, ventilators, ropes and boats.
 - **Thin places.** Anything inside is narrower than it looks near the ends: check it against the hull.
 

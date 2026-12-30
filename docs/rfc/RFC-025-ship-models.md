@@ -31,7 +31,9 @@ A ship is a model like any other, with the same file, page and limits. Six thing
   maker's script, which also reports how far the surface lies from each drawing; the file holds the result.
 - **A rail** (`rail`): posts and bars along a line, said once and not post by post.
 - **The sea** (`water`): one surface at the waterline with a pale edge where the hull meets it, drawn where a view or a
-  step asks for it. Without it the whole hull stands dry.
+  step asks for it. Without it the whole hull stands dry. From above it gives back the sky at low angles and lets the
+  hull show from steeper ones. From below the sky is seen only in a round window of about 97 degrees overhead, and
+  outside it the surface mirrors the water. A step may ring a thing afloat.
 - **Views that open** (`open`, `without`): a view takes away the port side of named parts, or whole parts.
 - **A narrow picture** (`tall`): a view names a second direction for a stage taller than it is wide.
 - **Steps that move things** (`show`, `hide`, `shift`): a step adds parts set aside (`aside`), takes parts away and
