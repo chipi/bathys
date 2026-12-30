@@ -51,6 +51,9 @@ export const lately = (data: ReefData, reef: Reef) => reef.years[mostYear(data) 
 // The newest year's name under a drawing: in January it says that the year has only begun.
 export const lastLabel = (data: ReefData) =>
 	january(data) ? words.soFar(yearOf(data)) : String(yearOf(data));
+// The year of a reading by its place in a reef's years.
+export const yearSaid = (data: ReefData, i: number) =>
+	data.first + i === yearOf(data) ? lastLabel(data) : String(data.first + i);
 export const atLeast = (list: Reef[], level: number) => list.filter((r) => r.now >= level);
 
 // The most a reef has had, and its year: the first year that reached it.

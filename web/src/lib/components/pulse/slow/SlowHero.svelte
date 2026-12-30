@@ -2,11 +2,11 @@
 the picture with the deep water's way, its captions and our places, and what chooses the cut, the
 colour and the depth. -->
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import ViewSwitch from '../ViewSwitch.svelte';
 	import { slow as words } from '#lib/strings/pulse-slow.ts';
 	import { month as monthName } from '../front/front.ts';
 	import SlowMapDraw from './SlowMapDraw.svelte';
+	import { parts, spot, words as wordsIn } from '../chart/spot.ts';
 	import {
 		colourOf,
 		depthAt,
@@ -42,7 +42,6 @@ colour and the depth. -->
 	} from './slow.ts';
 	import {
 		cutSentence,
-		isLate,
 		depthSaid,
 		monthHeadline,
 		nearest,
@@ -98,10 +97,6 @@ colour and the depth. -->
 				(loaded.layer !== view.layer ||
 					JSON.stringify(loaded.cut.line) !== JSON.stringify(view.cut.line)))
 	);
-	let now = $state(0);
-	onMount(() => {
-		now = Date.now();
-	});
 	const width = $derived(Math.round(Math.min(1440, wide || 1440) * (draft ? 0.5 : 1)));
 	const height = $derived(Math.round((tall || 550) * (draft ? 0.5 : 1)));
 	// The newest month is always named with its year: in January it is the year before's.
@@ -374,6 +369,29 @@ colour and the depth. -->
 
 	const pointedX = $derived(pointed && sea ? (pointed.x / sea.width) * W : 0);
 
+	// What is read stands where there are no words, and its upright line breaks off at them.
+	let cut = $state<HTMLDivElement>();
+	let tip = $state<HTMLDivElement>();
+	let free = $state({ left: 0, top: 0 });
+	let cross = $state('');
+	$effect(() => {
+		if (!at || !probe || !cut) return;
+		const frame = cut.getBoundingClientRect();
+		const boxes = wordsIn(cut, frame).map((w) => w.box);
+		cross = parts(at.x, H, boxes)
+			.map(([top, bottom]) => `M${at!.x} ${top}V${bottom}`)
+			.join('');
+		if (!tip) return;
+		const size = { width: tip.offsetWidth, height: tip.offsetHeight };
+		const room = {
+			width: frame.width,
+			height: frame.height,
+			from: 64 - frame.top,
+			to: window.innerHeight - frame.top
+		};
+		free = spot(room, size, at.x, at.y, boxes);
+	});
+
 	const probe = $derived.by(() => {
 		if (!at || !sea) return null;
 		const x = Math.min(sea.width - 1, Math.max(0, Math.floor((at.x / W) * sea.width)));
@@ -507,7 +525,7 @@ colour and the depth. -->
 		</div>
 	</div>
 
-	<div class="cut" bind:clientWidth={wide} bind:clientHeight={tall}>
+	<div class="cut" bind:this={cut} bind:clientWidth={wide} bind:clientHeight={tall}>
 		<canvas bind:this={canvas} aria-hidden="true"></canvas>
 		<!-- A picture that is read with the pointer or the arrow keys. -->
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
@@ -574,7 +592,7 @@ colour and the depth. -->
 			<text class="end" x="16" y={H - 14}>{ends[0]}</text>
 			<text class="end" x={W - 16} y={H - 14} text-anchor="end">{ends[1]}</text>
 			{#if at && probe}
-				<path class="cross" d="M{at.x} 0V{H}" />
+				<path class="cross" d={cross} />
 				<circle class="dot" cx={at.x} cy={at.y} r="4" />
 			{/if}
 		</svg>
@@ -583,9 +601,10 @@ colour and the depth. -->
 		{/each}
 		{#if at && probe}
 			<div
-				class={['tip', { before: at.x > W / 2 }]}
-				style:inset-inline-start="{at.x > W / 2 ? at.x - 16 : at.x + 16}px"
-				style:inset-block-start="{Math.min(H - 60, Math.max(8, at.y - 24))}px"
+				bind:this={tip}
+				class="tip"
+				style:inset-inline-start="{free.left}px"
+				style:inset-block-start="{free.top}px"
 			>
 				<b>{probe.title}</b><br />{probe.detail}
 			</div>
@@ -601,6 +620,13 @@ colour and the depth. -->
 		</div>
 	</div>
 
+	<div class="legend">
+		<ul class="key">
+			{#each legend as item (item.label)}
+				<li><i style:background={item.colour}></i>{item.label}</li>
+			{/each}
+		</ul>
+	</div>
 	<div class="choices">
 		<div class="bar">
 			<span class="row-name" aria-hidden="true">{words.rows.cut}</span>
@@ -654,13 +680,7 @@ colour and the depth. -->
 			<p class="sentence" id="ps-about" aria-live="polite">
 				{sentence}
 				{shown.cut.moved ? words.about.moved[shown.cut.moved] : ''}
-				{month && now && isLate(month.year, month.month, now) ? words.late(monthLong) : ''}
 			</p>
-			<ul class="key">
-				{#each legend as item (item.label)}
-					<li><i style:background={item.colour}></i>{item.label}</li>
-				{/each}
-			</ul>
 		</div>
 	</div>
 	{#if captions.length || marks.ticks.length}
@@ -825,7 +845,8 @@ colour and the depth. -->
 		padding-block-end: 6px;
 		color: #06263f;
 		font-size: 11.5px;
-		white-space: nowrap;
+		inline-size: max-content;
+		max-inline-size: min(100%, 36ch);
 		pointer-events: none;
 	}
 	.above::after {
@@ -847,9 +868,6 @@ colour and the depth. -->
 		white-space: nowrap;
 		pointer-events: none;
 	}
-	.tip.before {
-		translate: -100% 0;
-	}
 	.tip b {
 		font-weight: 500;
 		font-size: 1rem;
@@ -870,6 +888,11 @@ colour and the depth. -->
 		background: rgb(6 38 70 / 0.86);
 		color: #fff;
 		pointer-events: auto;
+	}
+	.legend {
+		padding: 10px var(--pf-edge) 4px;
+		background: #071d35;
+		color: #cfe3ee;
 	}
 	.choices {
 		display: flex;
@@ -963,6 +986,10 @@ colour and the depth. -->
 		h1 {
 			font-size: 2rem;
 		}
+		/* The switch stands as high as on the other views. */
+		.say {
+			padding-block-start: 0;
+		}
 		.inset {
 			flex: none;
 			padding-block-start: 4px;
@@ -980,8 +1007,7 @@ colour and the depth. -->
 		}
 		.row-name,
 		.choices nav,
-		.choices p,
-		.key {
+		.choices p {
 			margin-inline: var(--pf-edge);
 		}
 		.row-name {
@@ -1002,9 +1028,6 @@ colour and the depth. -->
 		}
 		.sentence {
 			order: 4;
-		}
-		.key {
-			order: 5;
 		}
 		.bar:first-child p {
 			order: 6;

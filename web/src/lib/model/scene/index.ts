@@ -6,6 +6,7 @@ import { buildCraft, type PartMesh } from './craft.ts';
 import { createMaterials } from './materials.ts';
 import { FRAMES } from './plan.ts';
 import { createContactShadow, createShade } from './shade.ts';
+import { createSurface } from './surface.ts';
 import { createStage } from './stage.ts';
 
 // Taking apart is drawn by a viewer of its own, in the same built file as this one.
@@ -44,6 +45,8 @@ export function createViewer(
 	scene.add(craft.group);
 	const shade = createShade(stage);
 	const contact = createContactShadow(stage, data);
+	const water = data.water ? createSurface(data.water, data.overall_box) : null;
+	if (water) scene.add(water.mesh);
 	const canvas = renderer.domElement;
 	canvas.setAttribute('aria-hidden', 'true');
 	container.append(canvas);
@@ -74,8 +77,11 @@ export function createViewer(
 	function floor() {
 		const above =
 			camera.position.y - controls.target.y < 0.75 * camera.position.distanceTo(controls.target);
-		stage.floor.visible = above;
-		if (stage.shadow) stage.shadow.visible = above;
+		// A ship at sea stands on no floor.
+		const afloat = !!water && !!preset.water && !selected;
+		if (water) water.mesh.visible = afloat;
+		stage.floor.visible = above && !afloat;
+		if (stage.shadow) stage.shadow.visible = above && !afloat;
 	}
 
 	// One frame of the plan: what is stale is redrawn a frame at a time, then the picture.
@@ -151,7 +157,11 @@ export function createViewer(
 		invalidate();
 	}
 
-	function frameCraft(seconds: number, dir: number[] = preset.dir) {
+	/** A long thing on a tall stage is seen from the side that fills it. */
+	const dirOf = () =>
+		preset.tall && container.clientHeight > container.clientWidth ? preset.tall : preset.dir;
+
+	function frameCraft(seconds: number, dir: number[] = dirOf()) {
 		const chosen = preset.ids?.flatMap((id) => craft.meshesOf(id));
 		let box = craft.box(chosen);
 		// A preset that names nothing drawn shows the whole craft.
@@ -246,7 +256,7 @@ export function createViewer(
 		invalidate();
 	});
 
-	craft.mounts(null);
+	craft.take(preset.open, preset.without);
 	stage.resize(1, 1);
 	sync();
 	aim();
@@ -265,6 +275,8 @@ export function createViewer(
 			select(null);
 			preset = found;
 			controls.autoRotate = false;
+			craft.take(found.open, found.without);
+			stage.changed();
 			before = null;
 			moved = false;
 			frameCraft(1);
@@ -286,6 +298,7 @@ export function createViewer(
 			canvas.removeEventListener('pointerdown', down);
 			canvas.removeEventListener('pointerup', up);
 			canvas.removeEventListener('webglcontextlost', lost);
+			water?.dispose();
 			craft.dispose();
 			materials.dispose();
 			shade.dispose();

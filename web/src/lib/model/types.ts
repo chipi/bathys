@@ -91,6 +91,17 @@ export interface Params {
 	groups?: Element[][];
 	overall?: number[];
 	flat?: { at: Point; normal: Point };
+	// skin
+	rows?: Point[][];
+	ribbons?: number;
+	crease?: number;
+	// The height a sheet's outer side looks away from, for its ribbons.
+	centre?: number;
+	// compound
+	move?: Point;
+	// rail
+	every?: number;
+	bars?: number;
 }
 
 export interface Station {
@@ -145,6 +156,8 @@ export type Shape =
 	| 'limb'
 	| 'compound'
 	| 'loft'
+	| 'skin'
+	| 'rail'
 	| 'plan_loft'
 	| 'plate'
 	| 'tower'
@@ -178,6 +191,8 @@ export interface ScenePart {
 	explode?: Explode;
 	// The plane that opens this part where a view shows a section.
 	cut?: string;
+	// Set on a piece of a step: shown only where a step names it.
+	aside?: boolean;
 	id: string;
 	finish: string;
 	name: string;
@@ -274,6 +289,13 @@ export interface Preset {
 	dir: Point;
 	margin?: number;
 	ids?: string[];
+	// The direction where the stage stands taller than it is wide: a long thing turned to fill it.
+	tall?: Point;
+	// The parts whose port side is taken away, to look in; and the parts left out altogether.
+	open?: string[];
+	without?: string[];
+	// The sea's surface is drawn, at the model's water level.
+	water?: boolean;
 }
 
 /** One flat shape of the Size view, in metres with y upward. */
@@ -314,6 +336,11 @@ export interface Size {
 	};
 }
 
+export interface Shift {
+	parts: string[];
+	by: Point;
+}
+
 /** What a section passes through, by the kind of wall. */
 export type Section =
 	| { type: 'shell_slices'; parts: string[] }
@@ -343,6 +370,10 @@ export interface Diagram {
 }
 
 export interface HowStep {
+	hide?: string[];
+	shift?: Shift;
+	water?: boolean;
+	ring?: Point;
 	view: { dir: Point; only?: string[]; expand?: number };
 	show: string[];
 	depth_ft?: number;
@@ -444,6 +475,14 @@ export interface ExplainPlan {
 		text: Told[];
 		view: HowStep['view'];
 		ghost: string[];
+		// The parts set aside that this step shows, those it takes away, those it moves and by how
+		// much, and whether the sea is drawn.
+		show?: string[];
+		hide?: string[];
+		shift?: Shift;
+		water?: boolean;
+		// Disturbed water round a thing afloat: [x, z, radius].
+		ring?: Point;
 		highlight?: string;
 		figure?: { view_box: string; svg: string; aria: string; caption: string };
 		note?: string;
@@ -534,6 +573,14 @@ export interface OwnStop {
 
 export type Particles = 'none' | 'snow' | 'plankton' | 'mud';
 
+/** The sea a ship floats in: the height of its surface in the model's frame. */
+export interface Water {
+	level: number;
+	colour: string;
+	// Where the hull meets the surface on the starboard side, as [x, z]; the other side is its mirror.
+	line?: Span[];
+}
+
 /** What `/model/{id}.json` holds: the geometry and the surfaces, and none of the page's text. */
 export interface SceneData {
 	overall_box: { x: Span; y: Span; z: Span };
@@ -547,13 +594,19 @@ export interface SceneData {
 	paint_schemes?: Record<string, PaintScheme>;
 	decals?: Decal[];
 	parts: ScenePart[];
+	// Built by How it works alone.
+	step_parts?: ScenePart[];
+	water?: Water;
 	apart?: Apart;
 	how?: { steps: HowStep[]; diagram?: Diagram; full_depth_ft?: number };
 	blueprint?: BlueprintScene;
 	scene?: ShippedScene;
 }
 
-export interface ModelFile extends Omit<SceneData, 'apart' | 'how' | 'blueprint' | 'scene'> {
+export interface ModelFile extends Omit<
+	SceneData,
+	'apart' | 'how' | 'blueprint' | 'scene' | 'step_parts'
+> {
 	blueprint?: BlueprintPlan;
 	how?: HowPlan;
 	explain?: ExplainPlan;
@@ -577,6 +630,9 @@ export interface ModelFile extends Omit<SceneData, 'apart' | 'how' | 'blueprint'
 	views: { id: 'craft'; title: string; line: string }[];
 	groups: { id: string; name: string; parent: string | null }[];
 	parts: Part[];
+	drawn_words?: string;
+	// Pieces only a step of How it works shows: no parts of the craft, listed and counted nowhere.
+	step_parts?: Part[];
 	// The parts named where no model is drawn.
 	principal: string[];
 }
@@ -588,6 +644,8 @@ export interface Cited {
 }
 
 export interface PartView {
+	// The model's own words for `drawn`, where its shapes come from something other than a plan.
+	how?: string;
 	id: string;
 	name: string;
 	count: number;
@@ -612,11 +670,13 @@ export interface PartView {
 
 /** What stands under a craft on the page that shows the craft side by side. */
 export interface Lineup {
+	// A ship stays on the surface: it stands in a row of its own, with no depth reached.
+	kind?: 'ship';
 	length_m: number;
 	// "long" or "tall".
 	measure: string;
 	year: number;
-	depth_m: number;
-	depth_note: string;
+	depth_m?: number;
+	depth_note?: string;
 	citations: Citation[];
 }
