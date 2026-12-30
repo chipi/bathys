@@ -106,12 +106,13 @@ mark a product cannot state yet is absent from its list, and the page leaves its
 
 | Route, under `/api/app/ocean` | Answers |
 |---|---|
-| `GET /watch` | `{"answers": [Today]}`: one for each product that is built and cleared, in the catalogue's order |
+| `GET /watch` | `{"answers": [Today with `drawing`]}`: one for each product that is built and cleared, in the catalogue's order; the overview needs no other request but its maps' grids |
 | `GET /watch/{id}` | `{"today": Today, "history": History, "map": Map or null, "citation": Citation, "method": Method}`; 404 for a product not built or not cleared |
-| `GET /watch/{id}/map?rev=` | The small map's grid: `application/octet-stream`, gzip, one byte a cell, rows from the north; `immutable` under its `rev` |
+| `GET /watch/{id}/map?rev=` | `rev` is `today.revision`. The small map's grid: `application/octet-stream`, gzip, one byte a cell, rows from the north; `immutable` under its `rev` |
 
 `id` is one of `ocean-temperature`, `marine-heatwaves`, `el-nino`, `seas`, `places-today`, `reef-heat`,
-`ocean-floats`. Days are `YYYY-MM-DD`. Temperatures are in °C (`degC`), shares in per cent (`%`), counts in `count`.
+`ocean-floats`. Days are `YYYY-MM-DD`. Temperatures are in °C (`degC`), shares in per cent (`%`), counts in `count`, degree
+heating weeks in `weeks`.
 
 **Today.**
 
@@ -127,38 +128,49 @@ mark a product cannot state yet is absent from its list, and the page leaves its
 | `lag_days` | integer | How far `day` is behind `newest_input_day` by design (heatwaves 7, else 0) |
 | `state` | `current` or `late` | Judged on `newest_input_day`, never on `day`: late when it is more than 3 days old, or the product's run has not succeeded in 2 days (RFC-001 §6) |
 | `preliminary` | boolean | Whether the value can still change |
-| `facts` | `[{key, value, unit, day, subject}]` | Every other number a sentence uses, each with its day; `value` is a number, a string or null |
+| `provider`, `provider_delay_days` | string, integer | Who measures, and how many days their file usually comes after its day |
+| `facts` | `[{key, value, unit, day, subject, source}]` | Every other number a sentence uses, each with its day; `value` is a number, a string or null; `source` is null but where a number is not the product's own |
 | `revision`, `method_version` | string | The bundle's revision and its method |
 | `published_at` | time | When the revision was written |
 | `evidence` | list | The evidence records, as other routes give them (TA §contracts/evidence-record) |
 
-**History.** `{"series": [Series], "preliminary": [day], "marks": [Mark]}`, the whole span in one answer. A series is
-`{key, name, choice, unit, step, first, values, usual, error}`: `values` run from `first`, one each `step` (`day` or
-`year`) with none left out, `null` where nothing is held; `usual` and `error` are lists of the same length or null.
-`choice` groups the series a page draws together (a measure, a baseline). A mark is `{key, series, value, day}`.
+**Drawing**, in `/watch` alone: `null`, or `{"kind": "line", "lines": [{key, name, first, values}]}` with `values` one a
+month from `first` (`YYYY-MM`), or `{"kind": "map", "info": Map}`, whose grid is asked from `/watch/{id}/map`. The
+line of the temperature is `sst` beside `usual` since 2020; of El Niño the sea off Peru this year beside 1997, the
+latter only where the record is held; of the seas each sea through this year.
 
-**Map.** `{columns, rows, west, north, south, day, classes: [{code, word}], sentence}`. Columns run eastwards from
+**History.** `{"series": [Series], "preliminary": [day], "marks": [Mark]}`, the whole span in one answer. A series is
+`{key, name, choice, unit, step, first, values, usual, error, source}`: `values` run from `first`, one each `step` (`day` or
+`year`) with none left out, `null` where nothing is held; `usual` and `error` are lists of the same length or null.
+`choice` groups the series a page draws together (a measure, a baseline). `error` is a half-width: the value lies
+within it on each side. `source` is as a fact's. A mark is `{key, series, value, day}`.
+
+**Map.** `{columns, rows, west, north, south, day, classes: [{code, word}], sentence, points: [{lon, lat, code,
+name}]}`. `points` are places drawn on the map, each with its class, 0 for none; the list is empty where a map has
+none. Columns run eastwards from
 `west`; rows from `north` to `south`. A cell is 0 for nothing to colour, a `code` of `classes`, or 255 for land.
 
 **Citation.** `{text, credit_line, provider_url, licence, retrieved_at}`. `text` holds `{address}` where the page
-puts its own address.
+puts its own address. `credit_line`, for a saved picture, names Bathys, the method's version and the data.
 
 **Method.** `{version, history_from, sources: [{name, url, says}], changes: [{date, from_version, to_version,
-what}]}`. An empty `changes` reads "no change recorded". The steps of the path and the limits are words of the page,
+what}]}`. `sources` are the method's own papers and the provider's description of its data, not the dataset's address alone.
+An empty `changes` reads "no change recorded". The steps of the path and the limits are words of the page,
 tied to `version`.
 
-**What each product states.** Keys of `facts`, series and marks. Those marked (8) come from the comparison record and
-are absent until step 8.
+**What each product states.** Keys of `facts`, series and marks. What is marked (R) comes from the comparison record:
+its `source` says so, and it is absent where the server holds no record it can read, so the page leaves it out.
 
 | Product | `value` | `facts` | Series (`key`, by `choice`) | Marks |
 |---|---|---|---|---|
-| `ocean-temperature` | The band's mean temperature | `anomaly`, `usual`, `error`, `change-week`, `rank-since-2020` (1 is warmest; `rank-of` how many years), `rank-since-1982` (8) | `sst` (`temperature`, with `usual` and `error`), `anomaly` (`anomaly`) | `highest`, `furthest-above-usual`, `year-before`, `next-warmest-same-day` |
+| `ocean-temperature` | The band's mean temperature | `anomaly`, `usual`, `error`, `change-week`, `rank-since-2020` (1 is warmest; `rank-of` how many years), `rank-since-1982` (R) | `sst` (`temperature`, with `usual` and `error`), `anomaly` (`anomaly`) | `highest`, `furthest-above-usual`, `year-before`, `next-warmest-same-day` |
 | `marine-heatwaves` | The share of the ocean in a heatwave, 1982 to 2011 | `moderate`, `strong`, `severe`, `extreme`, `share-1991-2020`, `strong-areas` | `share-1982-2011` (`1982-2011`), `share-1991-2020` (`1991-2020`) | For each series `highest`, `lowest`, `year-before` |
-| `el-nino` | The anomaly off Peru | `equator` (the Niño 3.4 box), `under-way` (1 or 0), `since` (the day it began), `mean-13-weeks`, `first-warm-peru`, `first-warm-nino34` (days), `same-week-1997` (8) | `peru` (`anomaly`), `nino34` (`anomaly`) | `highest` |
+| `el-nino` | The anomaly off Peru | `equator` (the Niño 3.4 box), `under-way` (1 or 0), `since` (the day it began), `mean-13-weeks`, `first-warm-peru`, `first-warm-nino34` (days), `same-week-1997` (R) | `peru` (`anomaly`), `nino34` (`anomaly`), `peru-1997` (`compare`, 1997 and 1998 day by day) (R) | `highest` |
 | `seas` | The named sea, the Caribbean or the Mediterranean, furthest from its usual | `peru`, `med`, `carib`, `nino34`, `ocean`: each sea's anomaly | The same five keys (`anomaly`) | `highest` of each |
+| `reef-heat` | Reefs at 8 heat weeks or more, `of` all our reefs | `reef-at-eight`, one a reef at 8 or more (`subject` the reef's id), `share-tropics` | By year from 1986: `at-four`, `at-eight` (`all`, counts of reefs) and one a reef (`reef`, keyed by its id, named by its short name, in `weeks`) | none |
 
-`places-today`, `reef-heat` and `ocean-floats` take the same form when they are built; reef heat after its branch has
-joined. A range of usual for the seas is not decided, so `usual` is null there. The `usual` of the temperature is each day's
+Reef heat's map has a point a reef. `places-today` and `ocean-floats` take the same form, with their points, when they
+are built; reef heat after its branch has joined. A range of usual for the seas is not decided, so `usual` is null there. The `usual` of the temperature is each day's
 mean less its mean anomaly.
 
 ### The comparison record
@@ -439,6 +451,8 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.5 · 2026-12-30 · The answer's form, changed once for the pages: `drawing`, `provider`, points on a map, the line of 1997, reef
+  heat's series and facts, what `rev`, `error` and `credit_line` are, and the method's sources.
 - v0.5 · 2026-12-30 · Method `region-mean-v2`: values outside the range NOAA's file declares valid are left out, for
   the routes as for the figures and the product. Route 1 and route 2 change in digits past those shown, and on these
   days from 2020 the anomaly of the global band changes at two decimals (°C):
