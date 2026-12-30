@@ -59,6 +59,17 @@ describe.skipIf(!models.length).each(models)('the bottom under $id', (model) => 
 		60_000
 	);
 
+	it('has every kind of animal there, as many as asked', () => {
+		const places = placesOf(ground, false);
+		const asked = (name: 'anemones' | 'snails') =>
+			bottom.chimneys.reduce((sum, one) => sum + one[name], bottom.field[name]);
+		expect(places.anemone.length).toBeGreaterThan(asked('anemones') * 0.9);
+		expect(places.snail.length).toBeGreaterThan(asked('snails') * 0.9);
+		expect(places.star.length).toBeGreaterThan(bottom.chimlets.stars * 0.9);
+		const shrimp = bottom.chimneys.reduce((sum, one) => sum + one.shrimp, 0);
+		expect(places.near.length + places.far.length).toBeGreaterThan(shrimp * 0.9);
+	});
+
 	it('has nothing alive on the hot mouth of the broken chimney', () => {
 		const chimney = ground.chimneys.find((one) => one.breaks)!;
 		const mouth = [chimney.at[0], chimney.base + topOf(chimney, true), -chimney.at[1]];

@@ -55,9 +55,12 @@ export function createLight(lamps: Lamp[]) {
 	const uniforms = () => ({ ...shared });
 
 	/** The stuff of everything solid down here: its own colour, under that light. */
-	function surface(rough = false) {
+	function surface(kind: 'plain' | 'grained' | 'broken' = 'plain') {
+		const defines: Record<string, string> = {};
+		if (kind !== 'plain') defines.ROUGH = '';
+		if (kind === 'broken') defines.BROKEN = '';
 		return new THREE.ShaderMaterial({
-			defines: rough ? { ROUGH: '' } : {},
+			defines,
 			uniforms: uniforms(),
 			vertexShader: `attribute vec3 tint; varying vec3 vP, vN, vC;
         void main() {
@@ -83,14 +86,30 @@ export function createLight(lamps: Lamp[]) {
         }
         void main() {
           vec3 n = normalize(vN) * (gl_FrontFacing ? 1.0 : -1.0);
-          // The pits and crusts of rock, finer than the mesh: lost where it is too far to see.
-          float rough = 0.0;
+          vec3 colour = vC;
           #ifdef ROUGH
-          float near = 1.0 - smoothstep(3.0, 9.0, distance(cameraPosition, vP));
-          rough = grain(vP * 7.0) - 0.5 + (grain(vP * 23.0) - 0.5) * near;
-          n = normalize(n + 0.9 * (vec3(grain(vP * 11.0), grain(vP * 11.0 + 7.0), grain(vP * 11.0 + 19.0)) - 0.5));
+          // A wall breaks in edges: each facet by itself. Mud, bone and wood keep their curves.
+          #ifdef BROKEN
+          n = normalize(cross(dFdx(vP), dFdy(vP)));
+          float strength = 1.0;
+          #else
+          float strength = 0.45;
           #endif
-          gl_FragColor = vec4(vC * (1.0 + 1.1 * rough) * lit(vP, n), 1.0);
+          float near = 1.0 - smoothstep(4.0, 10.0, distance(cameraPosition, vP));
+          vec3 q = vP * 24.0;
+          float here = grain(q);
+          vec3 slope = vec3(grain(q + vec3(0.35, 0.0, 0.0)), grain(q + vec3(0.0, 0.35, 0.0)), grain(q + vec3(0.0, 0.0, 0.35))) - here;
+          n = normalize(n - (slope - n * dot(slope, n)) * 3.2 * near * strength);
+          // Pores, and pale edges of crust.
+          float pore = smoothstep(0.7, 0.8, grain(vP * 38.0)) * near;
+          float crust = smoothstep(0.72, 0.84, grain(vP * 17.0 + 31.0));
+          #ifdef BROKEN
+          colour *= (1.0 + 0.45 * (grain(vP * 8.0) - 0.5)) * (1.0 - 0.65 * pore) * (1.0 + 0.6 * crust);
+          #else
+          colour *= 1.0 + 0.16 * (grain(vP * 8.0) - 0.5) - 0.12 * pore;
+          #endif
+          #endif
+          gl_FragColor = vec4(colour * lit(vP, n), 1.0);
           #include <tonemapping_fragment>
           gl_FragColor.rgb += dark;
           #include <colorspace_fragment>

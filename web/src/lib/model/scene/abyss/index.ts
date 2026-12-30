@@ -45,7 +45,7 @@ const UP = new THREE.Vector3(0, 1, 0);
 function floorColour(e: number, n: number, near: number, out: THREE.Color) {
 	const rust = step(0.56, 0.72, noise(e * 0.7, 2.3, n * 0.7)) * near;
 	const black = step(0.55, 0.72, noise(e * 1.1, 8.9, n * 1.1)) * near;
-	out.set('#6f685a').lerp(FLOOR.dark, near);
+	out.set('#575146').lerp(FLOOR.dark, near);
 	out.lerp(FLOOR.rust, rust * 0.85).lerp(FLOOR.black, black * 0.8);
 	return out.multiplyScalar(0.8 + 0.4 * noise(e * 6.1, 4.4, n * 6.1));
 }
@@ -56,18 +56,18 @@ const FLOOR = {
 };
 
 // A chimney's wall as a mesh, its colours worked out from where each point stands.
-function chimneyMesh(chimney: Chimney, broken: boolean) {
+function chimneyMesh(chimney: Chimney, broken: boolean, fine: boolean) {
 	const top = topOf(chimney, broken);
-	const sides = Math.round(THREE.MathUtils.clamp(chimney.radius * 44, 18, 62));
-	const rows = Math.round(THREE.MathUtils.clamp(top * 14, 8, 52));
+	const sides = fine ? 150 : Math.round(THREE.MathUtils.clamp(chimney.radius * 40, 18, 56));
+	const rows = fine ? Math.round(top * 34) : Math.round(THREE.MathUtils.clamp(top * 13, 8, 46));
 	const position: number[] = [];
 	const tint: number[] = [];
 	const index: number[] = [];
 	const colour = new THREE.Color();
-	const black = new THREE.Color('#211d18');
-	const rust = new THREE.Color('#8a4c24');
-	const ochre = new THREE.Color('#a57a35');
-	const mat = new THREE.Color('#bdb9a6');
+	const black = new THREE.Color('#1c1a17');
+	const rust = new THREE.Color('#70442a');
+	const ochre = new THREE.Color('#87693a');
+	const mat = new THREE.Color('#aaa592');
 	for (let j = 0; j <= rows; j++) {
 		const h = (j / rows) * top;
 		for (let i = 0; i <= sides; i++) {
@@ -75,13 +75,19 @@ function chimneyMesh(chimney: Chimney, broken: boolean) {
 			const { at } = onWall(chimney, h, angle, broken);
 			position.push(...at);
 			const [x, y, z] = at;
-			colour.set('#51463a');
-			colour.lerp(black, step(0.45, 0.66, noise(x * 2.6, y * 3.1, z * 2.6)));
-			colour.lerp(rust, step(0.55, 0.72, noise(x * 1.7 + 9, y * 2.2, z * 1.7)));
-			colour.lerp(ochre, step(0.68, 0.8, noise(x * 3.3, y * 4 + 5, z * 3.3)));
-			// Threads of bacteria near the warm water.
-			colour.lerp(mat, step(0.72, 0.82, noise(x * 4.6 + 3, y * 5, z * 4.6)) * 0.35);
-			colour.multiplyScalar(0.8 + 0.4 * noise(x * 5, y * 5, z * 5));
+			colour.set('#48413a');
+			colour.lerp(black, step(0.42, 0.66, noise(x * 2.6, y * 3.1, z * 2.6)));
+			// Rust runs down the sides; yellow grows near the top; bacteria low, by the warm cracks.
+			colour.lerp(rust, step(0.6, 0.76, noise(x * 4.5 + 9, y * 0.8, z * 4.5)) * 0.8);
+			colour.lerp(
+				ochre,
+				step(0.7, 0.82, noise(x * 3.3, y * 4 + 5, z * 3.3)) * step(0.4, 0.9, h / top) * 0.7
+			);
+			colour.lerp(
+				mat,
+				step(0.68, 0.76, noise(x * 9 + 3, y * 2.5, z * 9)) * (1 - step(0.7, 1.9, h)) * 0.6
+			);
+			colour.multiplyScalar(0.75 + 0.5 * noise(x * 9, y * 9, z * 9));
 			tint.push(colour.r, colour.g, colour.b);
 			if (i < sides && j < rows) {
 				const a = j * (sides + 1) + i;
@@ -140,6 +146,19 @@ function haloTexture() {
 	return new THREE.CanvasTexture(canvas);
 }
 
+function shadeTexture() {
+	const canvas = document.createElement('canvas');
+	canvas.width = canvas.height = 64;
+	const g = canvas.getContext('2d')!;
+	const fall = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+	fall.addColorStop(0, 'rgba(0,0,0,0.75)');
+	fall.addColorStop(0.6, 'rgba(0,0,0,0.45)');
+	fall.addColorStop(1, 'rgba(0,0,0,0)');
+	g.fillStyle = fall;
+	g.fillRect(0, 0, 64, 64);
+	return new THREE.CanvasTexture(canvas);
+}
+
 function label(text: string) {
 	const canvas = document.createElement('canvas');
 	canvas.width = 256;
@@ -170,7 +189,8 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 	const ground = createGround(bottom, stops);
 	const light = createLight(lamps);
 	const surface = light.surface();
-	const rock = light.surface(true);
+	const rock = light.surface('broken');
+	const soft = light.surface('grained');
 	const group = new THREE.Group();
 	const site = new THREE.Group();
 	const craft = new THREE.Group();
@@ -191,7 +211,7 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		new THREE.BufferAttribute(new Float32Array(floor.attributes.position.count * 3), 3)
 	);
 	const flat = floor.attributes.position.array.slice();
-	const floorMesh = new THREE.Mesh(floor, rock);
+	const floorMesh = new THREE.Mesh(floor, soft);
 	floorMesh.frustumCulled = false;
 	const stone = shapes.stone();
 	const blocks = new THREE.InstancedMesh(stone, rock, 2400);
@@ -230,6 +250,7 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 			const z = flat[i * 3 + 2] + z0;
 			p.setXYZ(i, x, ground.height(x, -z), z);
 			floorColour(x, -z, ring(x, -z), colour);
+			colour.lerp(FLOOR.black, ground.knoll(x, -z) * 0.75);
 			c.setXYZ(i, colour.r, colour.g, colour.b);
 		}
 		p.needsUpdate = true;
@@ -259,11 +280,11 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 
 	// --- the chimneys, whole and broken ---------------------------------------------------------------
 	const whole = new THREE.Mesh(
-		mergeGeometries(ground.chimneys.map((c) => chimneyMesh(c, false))),
+		mergeGeometries(ground.chimneys.map((c) => chimneyMesh(c, false, c.index === 0 || c.breaks))),
 		rock
 	);
 	const after = new THREE.Mesh(
-		mergeGeometries(ground.chimneys.map((c) => chimneyMesh(c, true))),
+		mergeGeometries(ground.chimneys.map((c) => chimneyMesh(c, true, c.index === 0 || c.breaks))),
 		rock
 	);
 	whole.frustumCulled = after.frustumCulled = false;
@@ -301,22 +322,39 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 	const things = bottom.things.map((thing) => {
 		const [e, n] = thing.at;
 		const holder = new THREE.Group();
-		const mesh = new THREE.Mesh(made[thing.kind](), surface);
+		const rough = thing.kind === 'wood' || thing.kind === 'bone';
+		const mesh = new THREE.Mesh(made[thing.kind](), rough ? soft : surface);
 		holder.add(mesh);
 		holder.rotation.y = THREE.MathUtils.degToRad(-thing.turn);
-		holder.position.set(e, ground.height(e, n), -n);
+		holder.position.set(e, ground.height(e, n) - (thing.kind === 'wood' ? 0.035 : 0), -n);
+		if (thing.kind === 'wood' || thing.kind === 'bone') {
+			// The shade under it, where the lamps' light does not get in.
+			const shade = new THREE.Mesh(
+				new THREE.CircleGeometry(0.5, 24).rotateX(-Math.PI / 2),
+				new THREE.MeshBasicMaterial({
+					map: shadeTexture(),
+					transparent: true,
+					depthWrite: false,
+					fog: false
+				})
+			);
+			shade.position.y = 0.05;
+			shade.scale.set(1, 1, 0.75);
+			holder.add(shade);
+		}
 		if (thing.kind === 'experiment') {
 			// Half buried in the wall of the chimney that has grown round it.
 			const chimney = ground.chimneys[0];
 			const angle = Math.atan2(-n + chimney.at[1], e - chimney.at[0]);
 			const h = ground.height(e, n) + 1.15 - chimney.base;
-			const { at } = onWall(chimney, h, angle, false, -0.035);
+			const { at } = onWall(chimney, h, angle, false, 0.07);
 			holder.position.set(...at);
+			mesh.scale.setScalar(1.25);
 			const lumps = [0, 1, 2, 3, 4, 5, 6, 7].map((k) =>
 				shapes
 					.stone()
 					.scale(0.12, 0.1, 0.12)
-					.translate(Math.cos(k * 0.8) * 0.12, -0.12 + random() * 0.14, Math.sin(k * 0.8) * 0.12)
+					.translate(Math.cos(k * 0.8) * 0.14, -0.19 + random() * 0.12, Math.sin(k * 0.8) * 0.14)
 			);
 			holder.add(new THREE.Mesh(mergeGeometries(lumps), surface));
 		}
@@ -391,6 +429,7 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		side.crossVectors(forward, out).normalize();
 		forward.crossVectors(out, side);
 		basis.makeBasis(forward, out, side);
+		if (kind === 'near') basis.multiply(matrix.makeRotationZ(-0.34));
 		if (kind === 'anemone')
 			basis.multiply(matrix.makeRotationX(Math.sin(time * 0.6 + animal.seed * 20) * 0.08));
 	}
@@ -416,7 +455,7 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 	const starts: [number, number, number][] = [];
 	const source = seeded(91);
 	for (const chimney of ground.chimneys) {
-		const count = Math.round((3 + chimney.height * 4) * share);
+		const count = Math.round((3 + chimney.height * 4) * (chimney.breaks ? 0.35 : 1) * share);
 		for (let i = 0; i < count; i++) {
 			const top = topOf(chimney, chimney.breaks);
 			starts.push(
@@ -431,7 +470,7 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		}
 	}
 	const thin = wisps(light, starts);
-	const black = jet(light, Math.round(420 * share));
+	const black = jet(light, Math.round(700 * share));
 	black.position.set(...mouth);
 	const cloud = silt(light, Math.round(120 * share));
 	site.add(thin, black);
@@ -498,22 +537,34 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 			return glow;
 		})
 	);
-	const HAND: Point = [5.19, 0.556, 0.7];
+	const HAND = new THREE.Vector3(5.19, 0.556, 0.7);
+	const ELBOW = new THREE.Vector3(3.895, 1.383, 0.7);
+	// How the forearm is turned about its elbow.
+	const arm = { pivot: ELBOW, turn: new THREE.Quaternion() };
+	const aim = new THREE.Quaternion();
+	const hand = new THREE.Vector3();
 	let reached = '';
-	function reach(to: Point | undefined) {
-		const key = to?.join(' ') ?? '';
+	function reach(to: Point | undefined, time: number) {
+		const moving = to ? Math.sin(time * 0.45) * 0.03 : 0;
+		const key = `${to?.join(' ') ?? ''} ${moving.toFixed(3)}`;
 		if (key === reached) return;
 		reached = key;
 		tool.visible = !!to;
+		arm.turn.identity();
 		if (!to) return;
-		const from = new THREE.Vector3(...HAND);
 		const end = new THREE.Vector3(...to);
+		aim.setFromUnitVectors(
+			hand.copy(HAND).sub(ELBOW).normalize(),
+			end.clone().sub(ELBOW).normalize()
+		);
+		arm.turn.slerp(aim, 0.45 + moving);
+		hand.copy(HAND).sub(ELBOW).applyQuaternion(arm.turn).add(ELBOW);
 		const curve = new THREE.QuadraticBezierCurve3(
-			from,
-			from
+			hand.clone(),
+			hand
 				.clone()
 				.lerp(end, 0.5)
-				.add(new THREE.Vector3(0, 0.28, 0.12)),
+				.add(new THREE.Vector3(0, 0.2, 0.1)),
 			end
 		);
 		const way = curve.getTangentAt(1);
@@ -523,7 +574,7 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		tool.geometry.dispose();
 		tool.geometry = mergeGeometries([
 			shapes.tinted(new THREE.TubeGeometry(curve, 24, 0.022, 7), '#3c4650'),
-			shapes.tinted(nozzle, '#b9bcb4')
+			shapes.tinted(nozzle, '#8e938c')
 		]);
 	}
 
@@ -587,7 +638,8 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		}
 		sample.visible = isBroken;
 		reach(
-			now.k < 0.02 ? stopOf(now.stop)?.reach : now.k > 0.98 ? stopOf(now.next)?.reach : undefined
+			now.k < 0.02 ? stopOf(now.stop)?.reach : now.k > 0.98 ? stopOf(now.next)?.reach : undefined,
+			now.clock
 		);
 
 		if (deep && now.clock !== swum) {
@@ -601,7 +653,7 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		const uniforms = light.shared;
 		uniforms.lampOn.value = now.lit ? 1 : 0;
 		uniforms.trueEye.value = now.window ? 1 : 0;
-		uniforms.fill.value.setRGB(0.3, 0.42, 0.55).multiplyScalar(now.window ? 0 : 1);
+		uniforms.fill.value.setRGB(0.24, 0.33, 0.43).multiplyScalar(now.window ? 0 : 1);
 		uniforms.time.value = now.clock;
 		const toward = THREE.MathUtils.degToRad(bottom.current.toward);
 		uniforms.current.value
@@ -641,6 +693,7 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 	return {
 		group,
 		set,
+		arm,
 		/** The outside camera of the moment, in the craft frame; none above the bottom's stops. */
 		view(where: Where, narrow: boolean) {
 			const a = stopOf(where.stop);

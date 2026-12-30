@@ -163,7 +163,7 @@ export function wisps(light: Light, starts: [number, number, number][]) {
         mv.xy += position.xy * size * vec2(1.0, 1.7);
         vUv = uv; vSeed = seed + b.y;
         vA = 0.42 * sin(3.14159 * age) * smoothstep(0.2, 0.8, -mv.z);
-        vC = vec3(0.09, 0.085, 0.08) * lit(p, vec3(0.0));
+        vC = vec3(0.035, 0.03, 0.026) * lit(p, vec3(0.0));
         gl_Position = projectionMatrix * mv;
       }`,
 		`varying vec2 vUv; varying float vA, vSeed; varying vec3 vC; ${SOFT}
@@ -191,7 +191,7 @@ export function jet(light: Light, count: number) {
 	const material = veil(
 		light,
 		uniforms,
-		`attribute vec4 a, b; uniform float time; uniform vec3 current; varying vec2 vUv; varying float vA, vSeed; varying vec3 vC;
+		`attribute vec4 a, b; uniform float time; uniform vec3 current; varying vec2 vUv; varying float vA, vSeed, vH; varying vec3 vC;
       ${light.glsl}
       void main() {
         // Height grows with age a little faster than it: fast at the mouth, slower above.
@@ -203,22 +203,26 @@ export function jet(light: Light, count: number) {
         vec3 p = mouth + vec3(0.0, h, 0.0) + current * h * h * 0.6;
         p.xz += vec2(a.y - 0.5, a.z - 0.5) * radius * 1.3 + vec2(sin(roll), cos(roll * 1.3)) * radius * 0.3;
         vec4 mv = viewMatrix * vec4(p, 1.0);
-        float size = radius * (1.5 + b.x);
+        float size = radius * (1.9 + b.x);
         float turn = a.w * 6.28 + time * 0.3 / (1.0 + h);
         mv.xy += mat2(cos(turn), -sin(turn), sin(turn), cos(turn)) * position.xy * size;
         vUv = uv; vSeed = a.w;
         // Thinned as it mixes: nearly opaque low down, a haze at ten metres.
         float thick = h < 0.3 ? 0.95 : 0.95 * pow(0.3 / h, 0.66);
-        vA = thick * 0.6 * smoothstep(0.02, 0.1, h) * smoothstep(0.2, 0.7, -mv.z) * (1.0 - smoothstep(0.85, 1.0, age));
+        vA = thick * 0.85 * smoothstep(0.02, 0.1, h) * smoothstep(0.2, 0.7, -mv.z) * (1.0 - smoothstep(0.85, 1.0, age));
         vec3 shine = lit(p + vec3(a.y - 0.5, 0.2, a.z - 0.5) * radius, vec3(0.0));
-        vC = mix(vec3(0.012, 0.011, 0.01), vec3(0.085, 0.072, 0.06), smoothstep(0.3, 4.0, h) * 0.6 + b.y * 0.5) * shine;
+        // Black where it has just broken out; grey-brown as it rolls and mixes.
+        vC = mix(vec3(0.001, 0.0009, 0.0008), vec3(0.11, 0.082, 0.056), smoothstep(0.35, 1.8, h) * (0.45 + 0.55 * b.y)) * shine;
+        vH = h;
         gl_Position = projectionMatrix * mv;
       }`,
-		`varying vec2 vUv; varying float vA, vSeed; varying vec3 vC; ${SOFT}
+		`varying vec2 vUv; varying float vA, vSeed, vH; varying vec3 vC; ${SOFT}
       void main() {
         float round = soft(vUv, vSeed);
         // The lamps catch the billows' edges; the core stays dark.
-        vec3 c = vC * (0.6 + 1.6 * smoothstep(0.12, 0.45, length(vUv - 0.5)));
+        // The lamps stand to one side: that edge of each billow is lit, and the more the higher.
+        float rim = smoothstep(0.1, 0.42, length(vUv - 0.5)) * smoothstep(0.55, 0.2, vUv.x);
+        vec3 c = vC + vec3(0.16, 0.13, 0.1) * rim * smoothstep(0.12, 0.7, vH) * min(1.0, length(vC) * 40.0);
         gl_FragColor = vec4(c, vA * round);
         ${END}
       }`

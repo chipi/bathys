@@ -1,6 +1,6 @@
 // The shape of the bottom: the floor's height anywhere, the beehive chimneys, and what is solid.
 // The site's frame: x east, y up from the landing point, z south. Drawn by us on the report's depths.
-import type { Bottom } from '../../types.ts';
+import type { Bottom, Spot } from '../../types.ts';
 import { noise, step } from './noise.ts';
 
 export const FOOT = 0.3048;
@@ -18,7 +18,7 @@ export type Chimney = Bottom['chimneys'][number] & {
 };
 
 // Flat ground under a craft that sits on it: full within the first, gone past the second.
-const PAD: [number, number] = [2.8, 6.5];
+const PAD: [number, number] = [3.3, 7];
 
 export function createGround(bottom: Bottom, order: Placed[]) {
 	const { cliff, rises, datum_m } = bottom;
@@ -27,11 +27,31 @@ export function createGround(bottom: Bottom, order: Placed[]) {
 		const stop = bottom.stops[id];
 		if (!stop || stop.up > 5) return [];
 		const craft = datum_m - feet * FOOT;
-		return craft < -100 || craft > 100 ? [] : [{ at: stop.at, y: craft - stop.up }];
+		if (craft < -100 || craft > 100) return [];
+		const bow = (stop.heading * Math.PI) / 180;
+		return [{ at: stop.at, y: craft - stop.up - 0.05, ahead: [Math.sin(bow), Math.cos(bow)] }];
 	});
 
+	// Low knolls of hard rock in the anemone field.
+	const knolls: Spot[] = Array.from({ length: 9 }, (_, i) => {
+		const a = i * 2.4;
+		const r = bottom.field.radius * Math.sqrt((i + 0.5) / 9);
+		return [bottom.field.at[0] + Math.cos(a) * r, bottom.field.at[1] + Math.sin(a) * r];
+	});
+	const knoll = (e: number, n: number) =>
+		knolls.reduce(
+			(most, [a, b]) => Math.max(most, 1 - step(0.12, 0.55, Math.hypot(e - a, n - b))),
+			0
+		);
+
+	// Metres from a craft's middle, counting her length as half again her width.
+	const fromCraft = ({ at, ahead }: (typeof pads)[number], e: number, n: number) => {
+		const [de, dn] = [e - at[0], n - at[1]];
+		return Math.hypot((de * ahead[0] + dn * ahead[1]) / 1.6, de * ahead[1] - dn * ahead[0]);
+	};
+
 	function open(e: number, n: number) {
-		let y = 0;
+		let y = knoll(e, n) * (0.16 + 0.12 * noise(e * 5, 0.5, n * 5));
 		for (const { at, radius, height } of rises) {
 			const d = Math.hypot(e - at[0], n - at[1]) / radius;
 			if (d < 1) y += height * (1 - d * d) ** 2;
@@ -47,16 +67,20 @@ export function createGround(bottom: Bottom, order: Placed[]) {
 		let weight = 0;
 		let sum = 0;
 		let most = 0;
-		for (const { at, y } of pads) {
-			const w = 1 - step(PAD[0], PAD[1], Math.hypot(e - at[0], n - at[1]));
+		for (const pad of pads) {
+			const { y } = pad;
+			const w = 1 - step(PAD[0], PAD[1], fromCraft(pad, e, n));
 			if (!w) continue;
-			weight += w;
-			sum += w * y;
+			// The nearer of two places she sits has by far the greater say.
+			weight += w ** 4;
+			sum += w ** 4 * y;
 			most = Math.max(most, w);
 		}
 		const rough =
 			(noise(e * 0.3, 1.7, n * 0.3) - 0.5) * 0.7 + (noise(e * 1.4, 3.1, n * 1.4) - 0.5) * 0.18;
-		const free = open(e, n) + rough;
+		// Broken rock on the steep foot of the mound, between the flat places.
+		const broken = 4 * most * (1 - most);
+		const free = open(e, n) + rough + (noise(e * 1.9, 9.1, n * 1.9) - 0.35) * 1.9 * broken;
 		if (!weight) return free;
 		const flat = sum / weight + (noise(e * 2.2, 5.9, n * 2.2) - 0.5) * 0.04;
 		return free + (flat - free) * most;
@@ -69,7 +93,14 @@ export function createGround(bottom: Bottom, order: Placed[]) {
 	}));
 
 	/** The fallen block of a cell of the floor, if one lies there: the same at every visit. */
+	const laid = new Map<string, Block | null>();
 	function block(i: number, j: number): Block | null {
+		const key = `${i} ${j}`;
+		let found = laid.get(key);
+		if (found === undefined) laid.set(key, (found = lay(i, j)));
+		return found;
+	}
+	function lay(i: number, j: number): Block | null {
 		const random = (k: number) => noise(i * 7.31 + k * 13.1, j * 5.77, k * 3.3 + 0.5);
 		const e = (i + 0.15 + random(1) * 0.7) * CELL;
 		const n = (j + 0.15 + random(2) * 0.7) * CELL;
@@ -80,10 +111,10 @@ export function createGround(bottom: Bottom, order: Placed[]) {
 		// Thick talus round the chimneys and under the cliff, little on the open mud.
 		const under = 1 - step(0, 5, Math.abs(n - cliff.north)) * 1;
 		if (random(3) > 0.07 + 0.55 * near + 0.4 * under) return null;
-		let size = 0.08 + random(4) ** 3 * (0.3 + 0.5 * Math.max(near, under));
+		let size = 0.08 + random(4) ** 3 * (0.35 + 0.6 * Math.max(near, under));
 		// The craft sits on small rubble, not on a boulder.
-		for (const { at } of pads) {
-			if (Math.hypot(e - at[0], n - at[1]) < PAD[0] + 1.5) size = Math.min(size, 0.13);
+		for (const pad of pads) {
+			if (fromCraft(pad, e, n) < PAD[0] + 0.2) size = Math.min(size, 0.11);
 		}
 		return {
 			x: e,
@@ -94,7 +125,7 @@ export function createGround(bottom: Bottom, order: Placed[]) {
 		};
 	}
 
-	return { height, chimneys, bottom, block };
+	return { height, chimneys, bottom, block, knolls, knoll };
 }
 
 export const CELL = 0.8;
@@ -128,13 +159,20 @@ export function wallOf(chimney: Chimney, h: number, angle: number, broken: boole
 	// The dome at the top; a broken one ends square.
 	const dome = Math.max(0, (u - 0.72) / 0.28);
 	r *= Math.sqrt(Math.max(0.02, 1 - dome * dome));
-	// Shelves and knobs, as beehive chimneys grow.
-	const shelf = Math.sin(h * 7.5 + noise(x * 1.3 + seed, h, z * 1.3) * 7);
+	// Ledges one over another, ribs down the sides and knobs, as beehive chimneys grow.
+	const shelves = h * 3.6 + noise(x * 1.1 + seed, h * 0.7, z * 1.1) * 3;
+	const f = shelves - Math.floor(shelves);
+	// Swelling to an edge, and drawn in again under it.
+	const ledge = (f < 0.8 ? (f / 0.8) ** 3 : 1 - step(0.8, 1, f)) - 0.25;
+	const around = Math.atan2(z, x);
+	const rib = 1 - Math.abs(noise(around * radius * 5 + seed, h * 1.6, seed) - 0.5) * 2;
 	r *=
 		1 +
 		0.34 * (noise(x * 1.9 + seed, h * 2.4, z * 1.9) - 0.5) +
 		0.2 * (noise(x * 5 + seed, h * 6, z * 5) - 0.5) +
-		0.06 * shelf;
+		0.11 * (noise(x * 11 + seed, h * 13, z * 11) - 0.5) +
+		0.13 * ledge +
+		0.08 * (rib ** 3 - 0.3);
 	// The foot spreads into its own rubble.
 	r *= 1 + 0.5 * (1 - step(0, 0.7, h));
 	return Math.max(0.03, r);
@@ -172,8 +210,8 @@ export function depthInRock(ground: Ground, x: number, y: number, z: number, bro
 	let deep = Math.max(0, ground.height(x, -z) - y);
 	const i = Math.floor(x / CELL);
 	const j = Math.floor(-z / CELL);
-	for (let di = -1; di <= 1; di++) {
-		for (let dj = -1; dj <= 1; dj++) {
+	for (let di = -2; di <= 2; di++) {
+		for (let dj = -2; dj <= 2; dj++) {
 			const block = ground.block(i + di, j + dj);
 			if (!block) continue;
 			const cos = Math.cos(block.turn);

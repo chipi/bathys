@@ -177,6 +177,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 			clock
 		});
 		abyss?.set({ ...moment, lit, day, window: view === 'window', clock });
+		if (abyss) work(abyss.arm);
 		(abyss ?? sea!).group.visible &&= view !== 'cabin';
 		if (abyss && day === 0) {
 			water.set(DARK);
@@ -192,6 +193,17 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		rim.intensity = outside ? 1.8 * found : 0;
 		front.intensity = outside ? 0.7 * found : 0;
 		scene.environmentIntensity = (abyss ? 0.07 : 0.4) + 0.45 * day;
+	}
+
+	// Her starboard forearm, turned about its elbow as the bottom's work asks.
+	const forearm = craft.meshes
+		.filter((mesh) => /^arm-starboard-(fore|reach|wrist|hand|claw)$/.test(mesh.userData.part.id))
+		.map((mesh) => ({ mesh, at: mesh.position.clone() }));
+	function work({ pivot, turn }: { pivot: THREE.Vector3; turn: THREE.Quaternion }) {
+		for (const { mesh, at } of forearm) {
+			mesh.quaternion.copy(turn);
+			mesh.position.copy(at).sub(pivot).applyQuaternion(turn).add(pivot);
+		}
 	}
 
 	// What of the craft is seen from where: all of it outside, only the cabin's parts inside, none of

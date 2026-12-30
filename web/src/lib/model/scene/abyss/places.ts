@@ -18,14 +18,18 @@ export interface Animal {
 export const NEAR = 1100;
 export const FAR = 2500;
 
-const clear = (ground: Ground, a: Animal, lift: number) =>
-	depthInRock(
-		ground,
-		a.at[0] + a.normal[0] * lift,
-		a.at[1] + a.normal[1] * lift,
-		a.at[2] + a.normal[2] * lift,
-		false
-	) === 0 && depthInRock(ground, ...a.at, true) === 0;
+// Its body, a little off what it sits on, is in the water before and after the chimney breaks.
+const clear = (ground: Ground, { at, normal }: Animal, lift: number) =>
+	[false, true].every(
+		(broken) =>
+			depthInRock(
+				ground,
+				at[0] + normal[0] * lift,
+				at[1] + normal[1] * lift,
+				at[2] + normal[2] * lift,
+				broken
+			) === 0
+	);
 
 /** Shrimp in clumps on a chimney's wall, thickest on the side the craft comes to. */
 function swarm(ground: Ground, chimney: Chimney, count: number, seed: number): Animal[] {
@@ -42,25 +46,47 @@ function swarm(ground: Ground, chimney: Chimney, count: number, seed: number): A
 	// About a square metre crowded where the camera and the sampler come to the first chimney.
 	const patch = { h: 1.45, angle: south + 0.2, wide: 0.3 };
 	const found: Animal[] = [];
-	for (let tries = 0; found.length < count && tries < count * 6; tries++) {
+	for (let tries = 0; found.length < count && tries < count * 14; tries++) {
 		const clump =
 			chimney.index === 0 && found.length < count * 0.3
 				? patch
 				: clumps[Math.floor(random() ** 1.4 * clumps.length)];
 		const h = Math.min(top - 0.08, Math.max(0.1, clump.h + spread() * clump.wide * 1.5));
 		const angle = clump.angle + (spread() * clump.wide * 2) / chimney.radius;
-		const { at, normal } = onWall(chimney, h, angle, chimney.breaks, 0.03);
+		// In the crowded patch they lie in layers over one another; here and there one swims.
+		const swims = random() < 0.035;
+		const layer = clump === patch ? random() * 0.028 : 0;
+		const { at, normal } = onWall(
+			chimney,
+			h,
+			angle,
+			chimney.breaks,
+			0.026 + layer + (swims ? 0.08 + random() * 0.16 : 0)
+		);
 		const animal: Animal = {
 			at,
 			normal,
 			// Heads mostly to the rock and up it, none in step.
-			turn: (random() - 0.5) * 2.6,
-			size: 0.72 + random() * 0.5,
+			turn: swims ? random() * Math.PI * 2 : (random() - 0.5) * 1.1,
+			size: 0.8 + random() * 0.45,
 			seed: random()
 		};
 		// Nothing lives on the hot mouth, or within a hand or two of it.
 		if (chimney.breaks && h > top - 0.45) continue;
-		if (clear(ground, animal, 0.02)) found.push(animal);
+		// Clear of the rock wherever its small crawl takes it: up, down and to each side.
+		const length = Math.hypot(normal[0], normal[2]) || 1;
+		const side: [number, number] = [-normal[2] / length, normal[0] / length];
+		const room = [-0.016, 0, 0.016].every((up) =>
+			[-0.014, 0, 0.014].every((along) =>
+				clear(
+					ground,
+					{ ...animal, at: [at[0] + side[0] * along, at[1] + up, at[2] + side[1] * along] },
+					-0.006
+				)
+			)
+		);
+		// Not under a ledge or on top of one, where the next is close over it.
+		if (room && Math.abs(normal[1]) < 0.6) found.push(animal);
 	}
 	return found;
 }
@@ -103,7 +129,7 @@ function onFloor(
 			size: size(),
 			seed: random()
 		};
-		if (clear(ground, animal, 0.04)) found.push(animal);
+		if (clear(ground, animal, 0.018)) found.push(animal);
 	}
 	return found;
 }
@@ -163,9 +189,19 @@ export function placesOf(ground: Ground, small: boolean): Record<Kind, Animal[]>
 		clumps,
 		wide
 	});
-	anemone.push(
-		...onFloor(ground, bed(field.anemones, 11, 0.45), () => 0.6 + random() * 0.6, -0.01, random)
-	);
+	// Crowded on the knolls of rock, none on the mud between.
+	ground.knolls.forEach(([e, n], i) => {
+		const count = Math.round((field.anemones * share) / ground.knolls.length + (i % 3) - 1);
+		anemone.push(
+			...onFloor(
+				ground,
+				{ centre: [e, n], radius: [0, 0.12], count, clumps: 2, wide: 0.11 },
+				() => 0.55 + random() ** 2 * 0.85,
+				-0.01,
+				random
+			)
+		);
+	});
 	snail.push(
 		...onFloor(ground, bed(field.snails, 14, 0.14), () => 0.7 + random() * 0.5, 0.006, random)
 	);
