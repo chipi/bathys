@@ -35,14 +35,25 @@ says what stands there, and speaks it. The drawing itself is left as it is. -->
 	let at = $state<number | null>(null);
 	// Where the finger is, down the drawing.
 	let down = $state(0);
+	// A drawing near the top of the window has no room above it: what is read stands below.
+	let root = $state<HTMLDivElement>();
+	let below = $state(false);
+	const settle = () => (below = !follow && root!.getBoundingClientRect().top < 190);
 	const read = $derived(at === null || at >= count ? null : { ...place(at), lines: say(at) });
 	const last = $derived(count ? say(count - 1).join('. ') : '');
 
 	const behaviour = reading({
-		at: (x, y) => ((down = y), (at = find(x, y))),
+		at: (x, y) => {
+			settle();
+			down = y;
+			at = find(x, y);
+		},
 		key: (key) => {
 			const to = keyStep(at, count, key, page);
-			if (to !== null) at = to;
+			if (to !== null) {
+				settle();
+				at = to;
+			}
 			return to !== null;
 		},
 		away: () => (at = null),
@@ -50,7 +61,7 @@ says what stands there, and speaks it. The drawing itself is left as it is. -->
 	});
 </script>
 
-<div class="reader">
+<div class="reader" bind:this={root}>
 	{@render children()}
 	<div
 		class="over"
@@ -74,8 +85,8 @@ says what stands there, and speaks it. The drawing itself is left as it is. -->
 		<p
 			class="said"
 			style:left="{read.x * 100}%"
-			style:top="{follow ? down * 100 : 0}%"
-			style:translate="{-read.x * 100}% calc(-100% - 12px)"
+			style:top="{below ? 100 : follow ? down * 100 : 0}%"
+			style:translate="{-read.x * 100}% {below ? '12px' : 'calc(-100% - 12px)'}"
 			aria-hidden="true"
 		>
 			{#each read.lines as line, i (i)}<span>{line}</span>{/each}
