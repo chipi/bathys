@@ -27,7 +27,7 @@ from typing import Callable, Sequence
 
 import numpy as np
 
-from . import cells, dayfile, interactive_build as built, named_areas, products
+from . import cells, comparison, dayfile, interactive_build as built, named_areas, products
 from .el_nino import BESIDE, pacific, peru_points, state, thinned as _thinned
 from .marine_heatwaves import (  # noqa: F401 - the page's grid and box are read from here too
     BAND,
@@ -41,13 +41,12 @@ from .marine_heatwaves import (  # noqa: F401 - the page's grid and box are read
     share_of,
     SHOWN_BACK,
     year_shares,
+    yearly,
 )
-from .temperature import months_back, sampled_days, zonal_of
+from .temperature import months_back, same_day, sampled_days, stripes, zonal_of
 
 ID = "pulse"
 BASELINE = "1982-2011"
-#: The days a year must hold before its stripe and its share so far are drawn.
-ENOUGH_DAYS = 30
 SEAS = ("peru", "nino34", "carib", "med", "ocean")
 #: The named areas the page's numbers are taken over.
 AREAS = ("ocean", "peru", "med", "nino34", "carib", "equator-pacific")
@@ -268,36 +267,24 @@ def facts(
         if points:
             pairs.append({"first": first, "points": points})
 
-    # Every year's temperature, one day in four; the newest day of the year in each; and each
-    # year's mean of the days up to it.
+    # Every year's temperature, one day in four; and what the products say of the years.
     lines_of_years: dict[str, list] = {}
-    on_day: list[list] = []
-    stripes: list[list] = []
-    years = sorted({d.year for d in by_day})
-    # A new year has no stripe until it holds enough days; until then each is its whole year's.
-    young = len(years) > 1 and sum(d.year == year for d in by_day) < ENOUGH_DAYS
-    upto = 366 if young else last.timetuple().tm_yday
-    for y in years:
+    for y in sorted({d.year for d in by_day}):
         of_year = [d for d in sorted(by_day) if d.year == y]
         lines_of_years[str(y)] = [
             [d.timetuple().tm_yday, round(daily_sst[d.isoformat()], 3)]
             for d in _thinned(of_year, 4)
         ]
-        early = [daily_sst[d.isoformat()] for d in of_year if d.timetuple().tm_yday <= upto]
-        if not (young and y == year):
-            stripes.append([y, round(float(np.mean(early)), 3)])
-        same = date(y, last.month, min(last.day, 28) if last.month == 2 else last.day)
-        if same in by_day:
-            on_day.append([y, round(daily_sst[same.isoformat()], 3)])
+    if "stripes" in given:
+        stripes_of, on_day = given["stripes"], given["same-day"]
+    else:
+        held_sst = {d: daily_sst[d.isoformat()] for d in by_day}
+        stripes_of, on_day = stripes(held_sst), same_day(held_sst)
+    yearly_of = given["yearly"] if "yearly" in given else yearly(daily_share, shown)
+    first_year = yearly_of[0][0] if yearly_of else 2020
 
-    per_year: dict[int, list[float]] = {}
-    for day, value in daily_share.items():
-        if day <= shown.isoformat():
-            per_year.setdefault(int(day[:4]), []).append(value)
-    if len(per_year) > 1 and len(per_year[max(per_year)]) < ENOUGH_DAYS:
-        del per_year[max(per_year)]
     seasons = {}
-    for y in range(max(2020, min(per_year, default=2020)), year + 1):
+    for y in range(max(2020, first_year), year + 1):
         of_year = sorted(d for d in daily_share if d[:4] == str(y) and d <= shown.isoformat())
         if of_year:
             seasons[str(y)] = [
@@ -315,14 +302,14 @@ def facts(
         "el-nino": said_of["el-nino"],
         "first-warm": said_of["first-warm"],
         "share": heat["share"],
-        "yearly": [[y, round(float(np.mean(v)), 2), len(v)] for y, v in sorted(per_year.items())],
+        "yearly": yearly_of,
         "seasons": seasons,
         "zonal": [[lat, value] for lat, value in zonal],
         "oceans": heat["oceans"],
         "seas": {"days": [d.isoformat() for d in sea_days], **seas},
         "peru": pairs,
         "years": lines_of_years,
-        "stripes": stripes,
+        "stripes": stripes_of,
         "pacific": said_of.get("pacific") or pacific(by_day, sea_days, thr, read),
         "today": {
             "sst": round(daily_sst[last.isoformat()], 3),
@@ -331,7 +318,7 @@ def facts(
                 if "today-anom" in given
                 else _mean(newest_anom(), taken()["ocean"])
             ),
-            "same-day": sorted(on_day, key=lambda p: -p[1])[:4],
+            "same-day": on_day[:4],
         },
         "events": [_event(e, first_day) for e in events],
     }
@@ -408,8 +395,18 @@ def build(
     if seas is not None:
         given["seas"] = seas.series
     if record is not None:
-        first_two = [d for d in by_day if BESIDE <= d.year <= BESIDE + 1]
-        given["peru-beside"] = peru_points(first_two, BESIDE, record.series("peru").__getitem__)
+        of_each = (
+            ("ocean-temperature", temperature, "years"),
+            ("marine-heatwaves", heatwaves, "yearly"),
+            ("el-nino", el_nino, "beside"),
+        )
+        for name, known, held_as in of_each:
+            if known is None or getattr(known, held_as) is None:
+                raise LookupError(comparison.without(name))
+        given["stripes"] = temperature.years["stripes"]
+        given["same-day"] = temperature.years["same-day"]
+        given["yearly"] = heatwaves.yearly
+        given["peru-beside"] = el_nino.beside
     data, grid = facts(held, events, daily, sst, thr, root, read, given)
     check_published(data, published)
     record_of = {

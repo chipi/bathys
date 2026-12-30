@@ -61,6 +61,11 @@ class Known:
     data: dict
     product: str = ID
 
+    @property
+    def beside(self) -> list | None:
+        """Off Peru week by week through 1997 and 1998; ``None`` without the comparison record."""
+        return self.data.get("peru-beside")
+
 
 def thinned(days: Sequence[date], step: int) -> list[date]:
     """Every ``step``-th day from the first, and the last."""
@@ -183,6 +188,7 @@ def method(thr: cells.Thresholds) -> dict:
     return {
         "version": built.METHOD_VERSION,
         "page": 3,
+        "beside": 1,
         "baseline": BASELINE,
         "thresholds": thr.evidence_name,
         "threshold-of-el-nino": [NINO_FROM, NINO_DAYS],
@@ -279,6 +285,10 @@ def build(
         "map": built.map_of(box, by_year, drawn),
         "preliminary": [i.day.isoformat() for i in span if i.state != "final"],
     }
+    if record is not None:
+        then = record.series("peru")
+        first_two = [d for d in then if BESIDE <= d.year <= BESIDE + 1]
+        data["peru-beside"] = peru_points(first_two, BESIDE, then.__getitem__)
     data["watch"] = watch.stored(_page(span, peru, nino, said_of, record))
     files = {
         f"frames-{year}.bin.gz": gzip.compress(np.stack(stack).tobytes(), compresslevel=9, mtime=0)

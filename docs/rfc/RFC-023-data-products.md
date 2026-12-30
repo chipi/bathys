@@ -549,11 +549,15 @@ holds the files from 1982, before the first of them, or it is refused. With the 
 builder opens no daily file and detects nothing, which a test holds, and the mean anomaly by latitude, which it alone
 worked out, is in `ocean-temperature`. On the files held no number of Pulse or of either figure changes.
 
-The `pulse` bundle stays: the Pulse page reads it. Two things are not done. The builder still takes each year's mean
-and orders the same day of past years from the values it reads, and no test looks at what the pages work out.
+Each year's mean of the temperature and the order of the newest day's date among the years are `ocean-temperature`'s,
+the heatwaves' share by year `marine-heatwaves`', and off Peru in 1997 and 1998 `el-nino`'s: each is worked out
+where the product is built, with the record, and stored in its bundle. The Pulse builder takes them, and the year
+chart's page takes each year's mean from the figure's bundle. A product built before the record was held is refused
+with the two commands to run. A test holds that the Pulse builder averages, adds and ranks nothing, and that the year
+chart is given its means.
 
-`named_areas.py` holds the two boxes along the Equator under their own names: Pulse's chart of the surface, 120° E to
-78° W, and the cut through the floats' mapped months, 130° E to 79° W.
+The `pulse` bundle stays: the Pulse page reads it. Outside this: the Slow changes view still works out its fitted
+trends and fastest ten years in the browser, from the records that view holds.
 
 #### One module for the products
 
@@ -654,6 +658,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.5 · 2026-12-30 · Step 8: the products hold the years' means and order; the first filling.
 - v0.5 · 2026-12-30 · The Globe leaves values outside the declared range empty.
 - v0.5 · 2026-12-30 · Step 8 built for the builders: Pulse and the two figures read the products and the record.
 - v0.5 · 2026-12-30 · Reef heat answers What we watch.

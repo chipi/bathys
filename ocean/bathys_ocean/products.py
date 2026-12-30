@@ -34,6 +34,10 @@ class CheckFailed(ValueError):
     """An input or a result that must not be published."""
 
 
+#: The days a year must hold before its mean so far is drawn.
+ENOUGH_DAYS = 30
+
+
 @dataclass(frozen=True)
 class Dataset:
     """The row of a dataset. What it says of showing is changed only by ``dataset-show``."""
