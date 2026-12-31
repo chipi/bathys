@@ -161,6 +161,12 @@ export const model = {
 		// A figure and its unit are one word to the eye: no line breaks inside them.
 		metres: (m: number) =>
 			`${m.toLocaleString('en-GB', { maximumFractionDigits: m < 5 ? 2 : m < 100 ? 1 : 0 })}\u00a0m\u00a0(${(m * 3.28084).toLocaleString('en-GB', { maximumFractionDigits: m < 30 ? 1 : 0 })}\u00a0ft)`,
+		// A building's sizes are rougher than a craft's: whole feet, and a depth of 20 m or more to
+		// the nearest five.
+		roughMetres: (m: number) => {
+			const feet = m * 3.28084;
+			return `${m.toLocaleString('en-GB', { maximumFractionDigits: 1 })}\u00a0m\u00a0(${(m < 20 ? Math.round(feet) : Math.round(feet / 5) * 5).toLocaleString('en-GB')}\u00a0ft)`;
+		},
 		// The figure that stands beside the ships, and the book it is drawn after.
 		silver: 'Long John Silver',
 		silverNote:
