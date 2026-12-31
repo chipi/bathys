@@ -34,7 +34,7 @@ export const load: PageServerLoad = ({ params }) => {
 		model: modelAddress(view.id),
 		dataHref: modelDataAddress(view.id),
 		dive: { stops, timeline, length, start, rest, craft: craft.src, own, seen },
-		ours: (model.scene!.bottom ?? model.scene!.plain)?.ours,
+		ours: (model.scene!.bottom ?? model.scene!.rift ?? model.scene!.plain)?.ours,
 		share: shareImage(view.fullName, model.scene!.still)
 	};
 };
