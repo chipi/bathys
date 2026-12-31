@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.95 · 2026-12-31  
+> **Status** · v0.96 · 2026-12-31  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -2126,7 +2126,7 @@ used.
 | RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.6 | ADR (pending) | The time map's gate | none |
 | RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.5 | ADR (pending) | The first chain on a running worker | none |
 | RFC-024 | A site is visited: its shape, loading and views | Draft v0.2 | ADR (pending) | The review and publication of the first site | none |
-| RFC-025 | Ship models | Draft v0.1 | ADR (pending) | The review and publication of the first ship | Where ships stand; levels of detail |
+| RFC-025 | Ship models | Draft v0.2 | ADR (pending) | The review and publication of the first ship | Where ships stand; levels of detail |
 
 ### Questions closed by a part of the build or a test
 
@@ -2196,6 +2196,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.96 · 2026-12-31 · `map`: RFC-025 v0.2.
 - v0.95 · 2026-12-31 · §components/craft-model: a site's films; `map`: RFC-024 v0.2. No page shows when an entry was
   checked; `map`: ADR-032, RFC-004 v0.14, RFC-007 v0.14.
 - v0.94 · 2026-12-31 · §components/craft-model: a site that is visited; `map`: RFC-024 v0.1.

@@ -26,19 +26,45 @@ const INK = new THREE.Color('#cfeef8');
 // Far enough out that nothing is cut.
 const FAR = 100;
 
-const EDGES = `uniform sampler2D ids, normals; uniform vec2 texel; uniform vec3 paper, ink;
-	varying vec2 vUv;
+// One pass holds both of what an edge is told by: the part's number and the normal's two sides.
+const MARK_VERTEX = `attribute vec2 tag; varying vec2 vTag; varying vec3 vNormal;
+	#include <clipping_planes_pars_vertex>
 	void main() {
-		vec3 id = texture2D(ids, vUv).rgb, n = texture2D(normals, vUv).rgb;
+		vTag = tag;
+		vNormal = normalMatrix * normal;
+		vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+		gl_Position = projectionMatrix * mvPosition;
+		#include <clipping_planes_vertex>
+	}`;
+
+const MARK_FRAGMENT = `varying vec2 vTag; varying vec3 vNormal;
+	#include <clipping_planes_pars_fragment>
+	void main() {
+		#include <clipping_planes_fragment>
+		vec3 n = normalize(vNormal) * (gl_FrontFacing ? 1.0 : -1.0);
+		gl_FragColor = vec4(vTag, n.xy * 0.5 + 0.5);
+	}`;
+
+const EDGES = `uniform sampler2D marked; uniform vec2 texel; uniform vec3 paper, ink;
+	varying vec2 vUv;
+	vec3 normalOf(vec4 m) {
+		if (m.r + m.g < 0.001) return vec3(0.0);
+		vec2 xy = m.ba * 2.0 - 1.0;
+		return vec3(m.ba, sqrt(max(0.0, 1.0 - dot(xy, xy))) * 0.5 + 0.5);
+	}
+	void main() {
+		vec4 m = texture2D(marked, vUv);
+		vec3 n = normalOf(m);
 		float e = 0.0;
 		for (int i = 0; i < 4; i++) {
 			vec2 o = i == 0 ? vec2(texel.x, 0.0) : i == 1 ? vec2(0.0, texel.y)
 				: i == 2 ? vec2(-texel.x, 0.0) : vec2(0.0, -texel.y);
 			float w = i < 2 ? 1.0 : 0.3;
-			if (distance(id, texture2D(ids, vUv + o).rgb) > 0.003) e = max(e, w);
-			if (distance(n, texture2D(normals, vUv + o).rgb) > 0.22) e = max(e, w * 0.85);
+			vec4 by = texture2D(marked, vUv + o);
+			if (distance(m.rg, by.rg) > 0.003) e = max(e, w);
+			if (distance(n, normalOf(by)) > 0.22) e = max(e, w * 0.85);
 		}
-		float body = step(0.001, id.r + id.g + id.b);
+		float body = step(0.001, m.r + m.g);
 		gl_FragColor = vec4(mix(paper + body * 0.022, ink, e), 1.0);
 	}`;
 
@@ -65,8 +91,7 @@ export function createBlueprint(
 	);
 	const unhidden = new Set(plan.unhidden);
 	const inner = new Set(plan.inner);
-	const idScene = new THREE.Scene();
-	const normalScene = new THREE.Scene();
+	const markScene = new THREE.Scene();
 	const depthScene = new THREE.Scene();
 	const hiddenScene = new THREE.Scene();
 	const shownScene = new THREE.Scene();
@@ -92,8 +117,18 @@ export function createBlueprint(
 		);
 	}
 
+	// Every part that one plane cuts is one mesh in each pass, so that a ship costs no more calls than a
+	// float. A part keeps a mesh of its own for the press that finds it.
+	const solids = new Map<string, { at: number[]; normal: number[]; tag: number[] }>();
+	const edged = new Map<string, number[]>();
+	const pickable = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+	const add = (to: number[], from: ArrayLike<number>) => {
+		for (let i = 0; i < from.length; i++) to.push(from[i]);
+	};
+
 	data.parts.forEach((part, n) => {
-		if (!shaped(part)) return;
+		// The seams between planks are a surface's finish, and no line of a drawing.
+		if (!shaped(part) || part.params.ribbons) return;
 		const clip = part.cut ? [planes[part.cut]] : [];
 		let copies = buildCopies(part, data.parts).map(({ geometry }) => geometry);
 		if (halved.has(part.id)) copies = copies.flatMap((g) => [halfOf(g, 1), halfOf(g, -1)]);
@@ -121,42 +156,66 @@ export function createBlueprint(
 				shownScene.add(dashed);
 				continue;
 			}
-			const own = new THREE.Color().setRGB(
-				((n + 1) % 64) / 64 + 0.01,
-				(Math.floor((n + 1) / 64) % 4) / 4 + 0.1,
-				0.5
-			);
-			const both = { side: THREE.DoubleSide, clippingPlanes: clip };
-			const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: own, ...both }));
+			const mesh = new THREE.Mesh(geometry, pickable);
 			mesh.userData.part = part;
-			idScene.add(mesh);
 			picked.push(mesh);
-			normalScene.add(new THREE.Mesh(geometry, new THREE.MeshNormalMaterial(both)));
-			const solid = new THREE.MeshBasicMaterial({
-				colorWrite: false,
-				polygonOffset: true,
-				polygonOffsetFactor: 2,
-				polygonOffsetUnits: 2,
-				...both
-			});
-			depthScene.add(new THREE.Mesh(geometry, solid));
+			const key = part.cut ?? '';
+			const solid = solids.get(key) ?? { at: [], normal: [], tag: [] };
+			solids.set(key, solid);
+			const flat = geometry.index ? geometry.toNonIndexed() : geometry;
+			add(solid.at, flat.attributes.position.array);
+			add(solid.normal, flat.attributes.normal.array);
+			const own = [((n + 1) % 64) / 64 + 0.01, (Math.floor((n + 1) / 64) % 4) / 4 + 0.1];
+			for (let i = 0; i < flat.attributes.position.count; i++) add(solid.tag, own);
+			if (flat !== geometry) flat.dispose();
 			// Corrugated partitions would grey out the end view.
 			if (unhidden.has(part.id)) continue;
-			const line = new THREE.LineSegments(
-				edges,
-				new THREE.LineBasicMaterial({
-					color: '#7fc3da',
-					transparent: true,
-					opacity: 0.17,
-					depthFunc: THREE.GreaterDepth,
-					depthWrite: false,
-					clippingPlanes: clip
-				})
-			);
-			hiddenScene.add(line);
-			hiddenLines.push({ line, inner: inner.has(part.id) });
+			const group = `${key} ${inner.has(part.id) ? 'inner' : ''}`;
+			const lines = edged.get(group) ?? [];
+			edged.set(group, lines);
+			add(lines, edges.attributes.position.array);
 		}
 	});
+	const attribute = (values: number[], size: number) =>
+		new THREE.Float32BufferAttribute(values, size);
+	for (const [key, { at, normal, tag }] of solids) {
+		const both = { side: THREE.DoubleSide, clippingPlanes: key ? [planes[key]] : [] };
+		const geometry = new THREE.BufferGeometry()
+			.setAttribute('position', attribute(at, 3))
+			.setAttribute('normal', attribute(normal, 3))
+			.setAttribute('tag', attribute(tag, 2));
+		const mark = new THREE.ShaderMaterial({
+			vertexShader: MARK_VERTEX,
+			fragmentShader: MARK_FRAGMENT,
+			clipping: true,
+			...both
+		});
+		markScene.add(new THREE.Mesh(geometry, mark));
+		const depth = new THREE.MeshBasicMaterial({
+			colorWrite: false,
+			polygonOffset: true,
+			polygonOffsetFactor: 2,
+			polygonOffsetUnits: 2,
+			...both
+		});
+		depthScene.add(new THREE.Mesh(geometry, depth));
+	}
+	for (const [group, at] of edged) {
+		const [key, inside] = group.split(' ');
+		const line = new THREE.LineSegments(
+			new THREE.BufferGeometry().setAttribute('position', attribute(at, 3)),
+			new THREE.LineBasicMaterial({
+				color: '#7fc3da',
+				transparent: true,
+				opacity: 0.17,
+				depthFunc: THREE.GreaterDepth,
+				depthWrite: false,
+				clippingPlanes: key ? [planes[key]] : []
+			})
+		);
+		hiddenScene.add(line);
+		hiddenLines.push({ line, inner: inside === 'inner' });
+	}
 	const hatch = new THREE.ShaderMaterial({
 		side: THREE.DoubleSide,
 		vertexShader:
@@ -166,19 +225,15 @@ export function createBlueprint(
 	const faces = new THREE.Scene();
 	faces.add(sectionFaces(plan.sections, data.parts, hatch));
 
-	const target = () =>
-		new THREE.WebGLRenderTarget(1, 1, {
-			minFilter: THREE.NearestFilter,
-			magFilter: THREE.NearestFilter
-		});
-	const idTarget = target();
-	const normalTarget = target();
+	const marked = new THREE.WebGLRenderTarget(1, 1, {
+		minFilter: THREE.NearestFilter,
+		magFilter: THREE.NearestFilter
+	});
 	const edge = new THREE.ShaderMaterial({
 		depthTest: false,
 		depthWrite: false,
 		uniforms: {
-			ids: { value: idTarget.texture },
-			normals: { value: normalTarget.texture },
+			marked: { value: marked.texture },
 			texel: { value: new THREE.Vector2() },
 			paper: { value: PAPER.clone().convertLinearToSRGB() },
 			ink: { value: INK.clone().convertLinearToSRGB() }
@@ -251,28 +306,23 @@ export function createBlueprint(
 		rects = placed.rects;
 		const views = Object.entries(rects) as [ViewKey, Rect][];
 		renderer.setClearColor(0x000000, 1);
-		for (const [to, scene] of [
-			[idTarget, idScene],
-			[normalTarget, normalScene]
-		] as const) {
-			if (to.width !== size.x || to.height !== size.y) to.setSize(size.x, size.y);
-			to.scissorTest = false;
-			renderer.setRenderTarget(to);
-			renderer.clear();
-			for (const [key, rect] of views) {
-				const box = [rect.x, height - rect.y - rect.h, rect.w, rect.h].map((v) =>
-					Math.round(v * ratio)
-				) as [number, number, number, number];
-				to.viewport.set(...box);
-				to.scissor.set(...box);
-				to.scissorTest = true;
-				renderer.setRenderTarget(to);
-				section(key);
-				renderer.render(scene, aim(key, rect));
-			}
-			to.viewport.set(0, 0, size.x, size.y);
-			to.scissorTest = false;
+		if (marked.width !== size.x || marked.height !== size.y) marked.setSize(size.x, size.y);
+		marked.scissorTest = false;
+		renderer.setRenderTarget(marked);
+		renderer.clear();
+		for (const [key, rect] of views) {
+			const box = [rect.x, height - rect.y - rect.h, rect.w, rect.h].map((v) =>
+				Math.round(v * ratio)
+			) as [number, number, number, number];
+			marked.viewport.set(...box);
+			marked.scissor.set(...box);
+			marked.scissorTest = true;
+			renderer.setRenderTarget(marked);
+			section(key);
+			renderer.render(markScene, aim(key, rect));
 		}
+		marked.viewport.set(0, 0, size.x, size.y);
+		marked.scissorTest = false;
 		edge.uniforms.texel.value.set(1 / size.x, 1 / size.y);
 		renderer.setRenderTarget(null);
 		renderer.setViewport(0, 0, width, height);
@@ -390,7 +440,7 @@ export function createBlueprint(
 			cancelAnimationFrame(frame);
 			sized.disconnect();
 			window.removeEventListener('pointermove', move);
-			for (const scene of [idScene, normalScene, depthScene, hiddenScene, shownScene, faces]) {
+			for (const scene of [markScene, depthScene, hiddenScene, shownScene, faces]) {
 				scene.traverse((o) => {
 					if (!(o instanceof THREE.Mesh || o instanceof THREE.LineSegments)) return;
 					o.geometry.dispose();
@@ -399,8 +449,9 @@ export function createBlueprint(
 			}
 			quad.geometry.dispose();
 			edge.dispose();
-			idTarget.dispose();
-			normalTarget.dispose();
+			marked.dispose();
+			for (const mesh of picked) mesh.geometry.dispose();
+			pickable.dispose();
 			renderer.dispose();
 			renderer.forceContextLoss();
 			canvas.remove();

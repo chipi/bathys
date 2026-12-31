@@ -1,6 +1,6 @@
 # RFC-025 — Ship models
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §components/craft-model · TA §constraints/performance-gate  
 > **Related** · [RFC-021](RFC-021-craft-models-data-loading-and-views.md),
 > [ADR-024](../adr/ADR-024-craft-models-are-a-view-on-the-atlas-asset.md), the
@@ -46,14 +46,21 @@ model's outer parts.
 **Beside the craft.** The page that stands the craft side by side gives ships a row and a scale of their own, under
 the craft (`lineup.kind` is `ship`). A ship has no depth reached.
 
-**Views.** A ship has the craft view, How it works and Size. It has no dive: it stays on top. It is not taken apart:
-it was never put together from these pieces, and the view that cuts it open says more. It has no blueprint while its
-upper works are judged by eye, as a drawing with dimension lines reads as a builder's plan.
+**Views.** A ship has every view a craft has but the dive: it stays on top. Taken apart, its decks lift off the hull
+with what they carry, then its rooms, upper works, gear and the things under water come away. Its drawing is cut on
+the centre plane. A dimension stands only where a source gives the figure, and the drawing says that it is not a
+builder's plan and what its upper works are judged from. A thing inside that a source names and no drawing sizes is a
+plain volume, marked on its card as not documented, with what is ours named.
+
+**A drawing of many parts.** The drawing merges the meshes one plane cuts, and marks each part's number and its
+normal in one pass, so that a ship costs no more calls than a float. The seams between planks are not drawn.
 
 **Budget.** The limits of RFC-021 hold unchanged. The data file the page fetches for Calypso is 40 KB with
 `gzip -9`, of the 100 KB allowed, for 139 parts and 18 pieces that only steps show (measured on the build of
 2026-12-30). Her first view draws at most 616 calls and 252,292 triangles in a frame. Nothing is loaded in levels and
-no interior is fetched apart. The written model file is larger, 73 KB with `gzip -9`, and no reader fetches it.
+no interior is fetched apart. With the two views of v0.2 the data file is 42 KB as built, for 142 parts; taken apart
+she draws at most 609 calls and 259,102 triangles, and her drawing 15 calls and 753,306 triangles (measured on the
+build of 2026-12-31). The written model file is larger, 73 KB with `gzip -9`, and no reader fetches it.
 
 **Words.** A part read off a drawing says "Our reading of the drawings", on every craft, and not "of the
 photographs". The first view of a ship is named "The ship".
@@ -94,3 +101,9 @@ An ADR: what a ship adds to a model, and where ships stand beside the craft.
 
 [RFC-021](RFC-021-craft-models-data-loading-and-views.md) · [the ship model recipe](../recipes/ship-model.md) ·
 [the technical reference](../adr/BA_TA.md)
+
+## Changelog
+
+- v0.2 · 2026-12-31 · A ship is taken apart and has a drawing, cut on the centre plane. The drawing merges its
+  meshes and leaves plank seams out.
+- v0.1 · 2026-12-30 · First draft.

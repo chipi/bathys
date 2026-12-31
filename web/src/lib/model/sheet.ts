@@ -73,6 +73,8 @@ export interface Mark {
 
 // Under this many pixels to the metre the drawing is small.
 const SMALL = 30;
+// A cut view seen alone writes the names of its rooms down to this many.
+const ROOMS = 18;
 
 /** The dimensions, leaders and view names, in pixels. `at` puts a point of a view on the picture. */
 export function marks(
@@ -113,10 +115,11 @@ export function marks(
 				ref: d.ref
 			});
 		}
-		// Small, the leaders' words would lie over one another: they are read below the drawing.
-		if (small) continue;
 		for (const note of plan.notes) {
 			if (note.view !== key || (note.cut_only && !cut)) continue;
+			// Small, the leaders' words would lie over one another: they are read below the drawing.
+			// The rooms of a long hull, cut and seen alone, still have the room to be named.
+			if (small && !(note.cut_only && shown !== 'sheet' && scale >= ROOMS)) continue;
 			const [a, b] = [at(key, note.from), at(key, note.to)];
 			line(a, b, true);
 			out.dots.push(a);
