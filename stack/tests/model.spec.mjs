@@ -440,6 +440,38 @@ for (const model of models.filter((one) => one.scene)) {
     await expect(host).toHaveAttribute('data-frames', drawn);
   });
 
+  test(`${model.id}: on a phone no bubble or stop name leaves the stage`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(dive);
+    await ready(page);
+    const past = () =>
+      stage(page).evaluate((root) => {
+        const box = root.getBoundingClientRect();
+        return [...root.querySelectorAll('.dl-title, .dl-tip')]
+          .filter((one) => getComputedStyle(one).visibility === 'visible')
+          .filter((one) => {
+            const own = one.getBoundingClientRect();
+            return own.left < box.left - 0.5 || own.right > box.right + 0.5 || one.scrollWidth > one.clientWidth + 1;
+          })
+          .map((one) => one.textContent.trim());
+      });
+    const previous = stage(page).getByRole('button', { name: 'Previous stop' });
+    for (const stop of stops) {
+      await seek(page, stop.minute);
+      await previous.hover({ force: true });
+      expect(await past(), `${stop.id}, the step before under the pointer`).toEqual([]);
+    }
+    // The pointer on each stop of the line names it.
+    const marks = stage(page).locator('.dl-stop');
+    for (let at = 0; at < (await marks.count()); at++) {
+      const mark = await marks.nth(at).boundingBox();
+      await range(page).dispatchEvent('pointermove', { clientX: mark.x + mark.width / 2, clientY: mark.y });
+      await expect(stage(page).locator('.dl-stop-tip')).toBeVisible();
+      expect(await past(), `the name of stop ${at + 1}`).toEqual([]);
+    }
+  });
+
   test(`${model.id}: with no WebGL 2 the day stands in words, and the engine is never asked for`, async ({ page }) => {
     await page.addInitScript(() => {
       const original = HTMLCanvasElement.prototype.getContext;

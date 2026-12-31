@@ -15,6 +15,10 @@ import { haze, shimmer } from './water.ts';
 // The lamps of 1977 are not recorded: a warm white, as of bulbs of that day. Our choice.
 const LAMP = '#ffe9c4';
 const NEARER = 2.2;
+// The lowest the outside camera goes over the floor she sits on, in metres.
+const LOWEST = 1.2;
+// How far a crab walks to either side of its home.
+const STRIDE = 0.28;
 const FOOT = 0.3048;
 const turnOf = (heading: number) => T.MathUtils.degToRad(90 - heading);
 // Where the one octopus creeps and the puffballs hang, east and north of the site's middle.
@@ -37,6 +41,14 @@ const CRABS_BY: Spot[] = [
 ];
 
 /** The lava's own stuff: black glass with a brown skin where warm water touches it, under her lamps. */
+// Through the port the eye takes the blue-green of far things for grey, as an eye does that has only
+// that light to see by; how little of it comes back stands, and what is near keeps its colours.
+const ADAPTED = `
+        float grey = dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+        float far = smoothstep(1.8, 5.0, distance(cameraPosition, vP));
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, grey * vec3(1.05, 0.99, 0.93), trueEye * (0.35 + 0.57 * far));
+`;
+
 function lava(light: ReturnType<typeof createLight>) {
 	return new T.ShaderMaterial({
 		uniforms: light.uniforms(),
@@ -86,7 +98,7 @@ function lava(light: ReturnType<typeof createLight>) {
         float glint = pow(max(dot(n, halfway), 0.0), 36.0) * 0.034 * (1.0 - stain * 0.7);
         // Grey-black glass: what the lamps' warm light would tint is taken back, as a camera set for them would.
         gl_FragColor = vec4((colour * 1.6 + glint) * got * mix(vec3(1.03, 1.0, 0.98), vec3(2.6, 1.0, 0.95), trueEye), 1.0);
-        #include <tonemapping_fragment>
+        ${ADAPTED}        #include <tonemapping_fragment>
         gl_FragColor.rgb += dark;
         #include <colorspace_fragment>
       }`,
@@ -112,10 +124,15 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 	light.shared.lampColour.value.set(LAMP);
 	// The animals' stuff: through the port, what is near keeps more of its red than what is far.
 	const colourKept = (material: THREE.ShaderMaterial) => {
-		material.fragmentShader = material.fragmentShader.replace(
-			'vec3(1.65, 1.0, 0.92)',
-			'mix(vec3(1.65, 1.0, 0.92), vec3(5.0, 1.0, 0.85), trueEye * (1.0 - smoothstep(2.0, 6.5, distance(cameraPosition, vP))))'
-		);
+		material.fragmentShader = material.fragmentShader
+			.replace(
+				'#include <tonemapping_fragment>',
+				ADAPTED + '        #include <tonemapping_fragment>'
+			)
+			.replace(
+				'vec3(1.65, 1.0, 0.92)',
+				'mix(vec3(1.65, 1.0, 0.92), vec3(5.0, 1.0, 0.85), trueEye * (1.0 - smoothstep(2.0, 6.5, distance(cameraPosition, vP))))'
+			);
 		return material;
 	};
 	const surface = colourKept(light.surface());
@@ -138,6 +155,9 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 	const group = new T.Group();
 	const site = new T.Group();
 	group.add(site);
+
+	// The water's time at the last drawing of what moves; none yet.
+	let swum = -1;
 
 	// --- the lava round her ---------------------------------------------------------------------------
 	const NEAR = small ? 7 : 9;
@@ -224,218 +244,11 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 		});
 	}
 
-	// --- the clams and mussels, in the cracks by the warm openings ------------------------------------
-	const random = T.seeded(1977);
-	const anyOpening = () => ground.openings[Math.floor(random() * ground.openings.length)];
-	const bed = ground.openings.filter((o) => Math.hypot(o.e - 7, o.n + 3.5) < 4);
-	// Which way the lava faces at a place, over the width of what lies there.
-	function facing(e: number, n: number, wide: number, out: THREE.Vector3) {
-		const d = Math.max(0.03, wide / 3);
-		const east = (ground.surface(e + d, n) - ground.surface(e - d, n)) / (2 * d);
-		const north = (ground.surface(e, n + d) - ground.surface(e, n - d)) / (2 * d);
-		return out.set(-steep(east), 1, steep(north)).normalize();
-	}
-	const steep = (v: number) => Math.max(-1.2, Math.min(1.2, v));
-	const lean = new T.Quaternion();
-	const normal = new T.Vector3();
-	const euler = new T.Euler();
-	// The clams laid, by which the octopus finds what to rest on.
-	const shells: { e: number; n: number; y: number; size: number }[] = [];
-	function beds(
-		kinds: THREE.BufferGeometry[],
-		count: number,
-		sizes: Spot,
-		reach: number,
-		high: number,
-		sunk: number,
-		tilt: number,
-		apart: number,
-		stuff: THREE.ShaderMaterial,
-		laidAt?: typeof shells
-	) {
-		const meshes = kinds.map((geometry) => {
-			const mesh = new T.InstancedMesh(geometry, stuff, count);
-			mesh.frustumCulled = false;
-			mesh.count = 0;
-			site.add(mesh);
-			return mesh;
-		});
-		const taken: [number, number, number][] = [];
-		for (let tries = 0; taken.length < count && tries < count * 60; tries++) {
-			// More by the openings near where she comes to them.
-			const o = random() < 0.4 ? bed[Math.floor(random() * bed.length)] : anyOpening();
-			const a = random() * Math.PI * 2;
-			const r = Math.sqrt(random()) * reach;
-			const [e, n] = [o.e + Math.cos(a) * r, o.n + Math.sin(a) * r];
-			if (ground.above(e, n) > high || ground.under(e, n) > 0.5) continue;
-			const size = sizes[0] + random() * (sizes[1] - sizes[0]);
-			if (taken.some(([te, tn, ts]) => Math.hypot(e - te, n - tn) < (size + ts) * apart)) continue;
-			// Those of one crack lie much the same way; a few have rolled onto a side.
-			const rolled = laidAt && random() < 0.3;
-			euler.set(
-				(rolled ? Math.PI / 2 - 0.45 : 0) + (random() - 0.5) * tilt,
-				(laidAt ? o.e * 2.3 + o.n * 3.1 : random() * Math.PI * 2) + (random() - 0.5) * 1.1,
-				(random() - 0.5) * tilt * 0.6,
-				'YXZ'
-			);
-			facing(e, n, size, normal);
-			lean.setFromUnitVectors(UP, normal);
-			const y = ground.surface(e, n);
-			matrix.compose(
-				position.set(e, y, -n).addScaledVector(normal, size * sunk),
-				spin.setFromEuler(euler).premultiply(lean),
-				scale.setScalar(size)
-			);
-			const mesh = meshes[taken.length % meshes.length];
-			mesh.setMatrixAt(mesh.count++, matrix);
-			taken.push([e, n, size]);
-			laidAt?.push({ e, n, y: y + size * (sunk + 0.16), size });
-		}
-	}
-	// 15 to 30 cm, and 10 to 15 cm, as the cruise measured; how many is our drawing.
-	const whites = ['#c2beae', '#8d846d', '#a9a89c'].map((white) => shapes.clam(white));
-	beds(whites, Math.round(400 * share), [0.16, 0.29], 0.55, 0.13, 0.04, 0.5, 0.18, shell, shells);
-	beds(
-		[shapes.mussel()],
-		Math.round(340 * share),
-		[0.1, 0.15],
-		0.85,
-		0.22,
-		0.02,
-		0.45,
-		0.2,
-		surface
-	);
-
-	// --- the crabs ------------------------------------------------------------------------------------
-	const homes = Array.from({ length: 26 }, (_, i) => {
-		const by = i < 8 ? CRABS_BY[i % CRABS_BY.length] : null;
-		const any = anyOpening();
-		return {
-			e: (by ? by[0] : any.e) + (random() - 0.5) * 1.2,
-			n: (by ? by[1] : any.n) + (random() - 0.5) * 1.2,
-			turn: random() * Math.PI * 2,
-			seed: random() * 40,
-			size: 0.85 + random() * 0.15
-		};
-	});
-	const crabs = new T.InstancedMesh(shapes.crab(), surface, homes.length);
-	crabs.frustumCulled = false;
-	site.add(crabs);
-
-	// --- the one octopus, on the clams ----------------------------------------------------------------
-	const near = shells.reduce(
-		(best, one) =>
-			Math.hypot(one.e - OCTOPUS[0], one.n - OCTOPUS[1]) <
-			Math.hypot(best.e - OCTOPUS[0], best.n - OCTOPUS[1])
-				? one
-				: best,
-		shells[0]
-	);
-	// What it lies on at a place: the tops of the clams near it and the lava between, evened out, so
-	// that its arms bend gently over them.
-	const beneath = shells.filter((one) => Math.hypot(one.e - near.e, one.n - near.n) < 0.6);
-	const rest = (e: number, n: number) => {
-		let weight = 0.25;
-		let sum = ground.surface(e, n) * weight;
-		for (const one of beneath) {
-			const w = Math.exp(-((Math.hypot(e - one.e, n - one.n) / 0.09) ** 2));
-			weight += w;
-			sum += w * one.y;
-		}
-		return sum / weight;
-	};
-	// Its eyes are turned to where it is looked at from, to the south-west.
-	const HEADING = -2.45;
-	const seat = rest(near.e, near.n);
-	// Bends a part of it, turned by `turn` about its own middle, down or up to what lies under it.
-	function drape(geometry: THREE.BufferGeometry, turn: number) {
-		const p = geometry.attributes.position;
-		for (let i = 0; i < p.count; i++) {
-			const [x, z] = [p.getX(i), p.getZ(i)];
-			const e = near.e + x * Math.cos(turn) + z * Math.sin(turn);
-			const n = near.n + x * Math.sin(turn) - z * Math.cos(turn);
-			const far = Math.min(1, Math.hypot(x, z) / 0.08);
-			p.setY(i, p.getY(i) + T.MathUtils.clamp(rest(e, n) - seat, -0.07, 0.05) * far);
-		}
-		geometry.computeVertexNormals();
-		return geometry;
-	}
-	const octopus = new T.Group();
-	octopus.position.set(near.e, seat - 0.008, -near.n);
-	octopus.rotation.y = HEADING;
-	// Eight arms spread to the sides and back, none across its face.
-	[40, 78, 118, 158].forEach((deg, i) => {
-		for (const side of [-1, 1]) {
-			const turn = side * T.MathUtils.degToRad(deg + (random() - 0.5) * 12);
-			const one = new T.Mesh(shapes.arm(side * (i % 2 ? -0.5 : 0.7)), surface);
-			one.geometry.rotateY(turn);
-			drape(one.geometry, HEADING);
-			octopus.add(one);
-		}
-	});
-	const head = new T.Mesh(shapes.mantle(), surface);
-	octopus.add(head);
-	site.add(octopus);
-
-	// --- the puffballs, each just off the rock on fine threads ----------------------------------------
-	const ball = shapes.puffball();
-	const puffs = PUFFBALLS.map(([e, n], i) => {
-		const holder = new T.Group();
-		const y = ground.surface(e, n) + 0.14 + (i % 3) * 0.04;
-		holder.position.set(e, y, -n);
-		const head = new T.Mesh(ball, surface);
-		const threads = [0, 1, 2].map((k) => {
-			const a = k * 2.1 + i;
-			const [de, dn] = [Math.cos(a) * 0.14, Math.sin(a) * 0.14];
-			return shapes.thread([de, ground.surface(e + de, n + dn) - y, -dn]);
-		});
-		holder.add(head, new T.Mesh(T.mergeGeometries(threads), surface));
-		site.add(holder);
-		return head;
-	});
-
-	const dummy = new T.Object3D();
-	function live(time: number) {
-		homes.forEach((crab, i) => {
-			// A few steps sideways, then a pause.
-			const t = time * 0.11 + crab.seed;
-			const gone = Math.floor(t) + T.MathUtils.smoothstep(t % 1, 0, 0.4);
-			const along = Math.sin(gone * 1.7) * 0.28;
-			const e = crab.e + Math.sin(crab.turn) * along;
-			const n = crab.n + Math.cos(crab.turn) * along;
-			facing(e, n, 0.14, normal);
-			dummy.position.set(e, ground.surface(e, n), -n).addScaledVector(normal, -0.002);
-			dummy.quaternion
-				.setFromUnitVectors(UP, normal)
-				.multiply(spin.setFromAxisAngle(UP, crab.turn));
-			dummy.scale.setScalar(crab.size);
-			dummy.updateMatrix();
-			crabs.setMatrixAt(i, dummy.matrix);
-		});
-		crabs.instanceMatrix.needsUpdate = true;
-		// It breathes; its arms lie where they are.
-		head.scale.y = 1 + Math.sin(time * 0.9) * 0.05;
-		puffs.forEach((head, i) => {
-			head.position.y = Math.sin(time * 0.7 + i * 2) * 0.012;
-			head.rotation.y = time * 0.05 + i;
-		});
-	}
-	live(0);
-
 	// --- the water ------------------------------------------------------------------------------------
 	const flakeCount = Math.round(1800 * share);
 	const flakes = T.snow(light, flakeCount);
-	const milk = haze(light, ground.openings);
-	site.add(milk);
 	group.add(flakes.object);
-	// None stands round the octopus, which it would pull out of shape.
-	const wavering = shimmer(
-		ground.openings.filter((o) => Math.hypot(o.e - near.e, o.n - near.n) > 0.7),
-		light.shared.time
-	);
 	const over = new T.Scene();
-	over.add(wavering.mesh);
 	let picture: THREE.FramebufferTexture | null = null;
 	const size = new T.Vector2();
 	const origin = new T.Vector2();
@@ -447,6 +260,249 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 		group.add(spill);
 		return spill;
 	});
+
+	let live: (time: number) => void = () => {};
+	let milk: ReturnType<typeof haze> | null = null;
+	let wavering: ReturnType<typeof shimmer> | null = null;
+	function* populate() {
+		// --- the clams and mussels, in the cracks by the warm openings ------------------------------------
+		const random = T.seeded(1977);
+		const anyOpening = () => ground.openings[Math.floor(random() * ground.openings.length)];
+		const bed = ground.openings.filter((o) => Math.hypot(o.e - 7, o.n + 3.5) < 4);
+		// Which way the lava faces at a place, over the width of what lies there.
+		function facing(e: number, n: number, wide: number, out: THREE.Vector3) {
+			const d = Math.max(0.03, wide / 3);
+			const east = (ground.surface(e + d, n) - ground.surface(e - d, n)) / (2 * d);
+			const north = (ground.surface(e, n + d) - ground.surface(e, n - d)) / (2 * d);
+			return out.set(-steep(east), 1, steep(north)).normalize();
+		}
+		const steep = (v: number) => Math.max(-1.2, Math.min(1.2, v));
+		const lean = new T.Quaternion();
+		const normal = new T.Vector3();
+		const euler = new T.Euler();
+		// The clams laid, by which the octopus finds what to rest on.
+		const shells: { e: number; n: number; y: number; size: number }[] = [];
+		function beds(
+			kinds: THREE.BufferGeometry[],
+			count: number,
+			sizes: Spot,
+			reach: number,
+			high: number,
+			sunk: number,
+			tilt: number,
+			apart: number,
+			stuff: THREE.ShaderMaterial,
+			laidAt?: typeof shells
+		) {
+			const meshes = kinds.map((geometry) => {
+				const mesh = new T.InstancedMesh(geometry, stuff, count);
+				mesh.frustumCulled = false;
+				mesh.count = 0;
+				site.add(mesh);
+				return mesh;
+			});
+			const taken: [number, number, number][] = [];
+			for (let tries = 0; taken.length < count && tries < count * 60; tries++) {
+				// More by the openings near where she comes to them.
+				const o = random() < 0.4 ? bed[Math.floor(random() * bed.length)] : anyOpening();
+				const a = random() * Math.PI * 2;
+				const r = Math.sqrt(random()) * reach;
+				const [e, n] = [o.e + Math.cos(a) * r, o.n + Math.sin(a) * r];
+				if (ground.above(e, n) > high || ground.under(e, n) > 0.5) continue;
+				const size = sizes[0] + random() * (sizes[1] - sizes[0]);
+				if (taken.some(([te, tn, ts]) => Math.hypot(e - te, n - tn) < (size + ts) * apart))
+					continue;
+				// Those of one crack lie much the same way; a few have rolled onto a side.
+				const rolled = laidAt && random() < 0.3;
+				euler.set(
+					(rolled ? Math.PI / 2 - 0.45 : 0) + (random() - 0.5) * tilt,
+					(laidAt ? o.e * 2.3 + o.n * 3.1 : random() * Math.PI * 2) + (random() - 0.5) * 1.1,
+					(random() - 0.5) * tilt * 0.6,
+					'YXZ'
+				);
+				facing(e, n, size, normal);
+				lean.setFromUnitVectors(UP, normal);
+				const y = ground.surface(e, n);
+				matrix.compose(
+					position.set(e, y, -n).addScaledVector(normal, size * sunk),
+					spin.setFromEuler(euler).premultiply(lean),
+					scale.setScalar(size)
+				);
+				const mesh = meshes[taken.length % meshes.length];
+				mesh.setMatrixAt(mesh.count++, matrix);
+				taken.push([e, n, size]);
+				laidAt?.push({ e, n, y: y + size * (sunk + 0.16), size });
+			}
+		}
+		yield;
+		// 15 to 30 cm, and 10 to 15 cm, as the cruise measured; how many is our drawing.
+		const whites = ['#c2beae', '#8d846d', '#a9a89c'].map((white) => shapes.clam(white));
+		beds(whites, Math.round(400 * share), [0.16, 0.29], 0.55, 0.13, 0.04, 0.5, 0.18, shell, shells);
+		yield;
+		beds(
+			[shapes.mussel()],
+			Math.round(340 * share),
+			[0.1, 0.15],
+			0.85,
+			0.22,
+			0.02,
+			0.45,
+			0.2,
+			surface
+		);
+
+		yield;
+
+		// --- the crabs ------------------------------------------------------------------------------------
+		// A crab's walk is taken only where the lava under it is all of a piece, so that it never drops
+		// off the edge of a pillow from one look to the next.
+		const even = (e: number, n: number, turn: number) => {
+			let before = ground.surface(e - Math.sin(turn) * STRIDE, n - Math.cos(turn) * STRIDE);
+			for (let s = -STRIDE + 0.02; s <= STRIDE; s += 0.02) {
+				const here = ground.surface(e + Math.sin(turn) * s, n + Math.cos(turn) * s);
+				if (Math.abs(here - before) > 0.025) return false;
+				before = here;
+			}
+			return true;
+		};
+		const homes = Array.from({ length: 26 }, (_, i) => {
+			const by = i < 8 ? CRABS_BY[i % CRABS_BY.length] : null;
+			let any = anyOpening();
+			let [e, n, turn] = [0, 0, 0];
+			for (let tries = 0; tries < 200; tries++) {
+				if (tries % 20 === 19) any = anyOpening();
+				const wide = 1.2 + tries / 100;
+				e = (by ? by[0] : any.e) + (random() - 0.5) * wide;
+				n = (by ? by[1] : any.n) + (random() - 0.5) * wide;
+				turn = random() * Math.PI * 2;
+				if (even(e, n, turn)) break;
+			}
+			return { e, n, turn, seed: random() * 40, size: 0.85 + random() * 0.15 };
+		});
+		const crabs = new T.InstancedMesh(shapes.crab(), surface, homes.length);
+		crabs.frustumCulled = false;
+		site.add(crabs);
+
+		yield;
+
+		// --- the one octopus, on the clams ----------------------------------------------------------------
+		const near = shells.reduce(
+			(best, one) =>
+				Math.hypot(one.e - OCTOPUS[0], one.n - OCTOPUS[1]) <
+				Math.hypot(best.e - OCTOPUS[0], best.n - OCTOPUS[1])
+					? one
+					: best,
+			shells[0]
+		);
+		// What it lies on at a place: the tops of the clams near it and the lava between, evened out, so
+		// that its arms bend gently over them.
+		const beneath = shells.filter((one) => Math.hypot(one.e - near.e, one.n - near.n) < 0.6);
+		const rest = (e: number, n: number) => {
+			let weight = 0.25;
+			let sum = ground.surface(e, n) * weight;
+			for (const one of beneath) {
+				const w = Math.exp(-((Math.hypot(e - one.e, n - one.n) / 0.09) ** 2));
+				weight += w;
+				sum += w * one.y;
+			}
+			return sum / weight;
+		};
+		// Its eyes are turned to where it is looked at from, to the south-west.
+		const HEADING = -2.45;
+		const seat = rest(near.e, near.n);
+		// Bends a part of it, turned by `turn` about its own middle, down or up to what lies under it.
+		function drape(geometry: THREE.BufferGeometry, turn: number) {
+			const p = geometry.attributes.position;
+			for (let i = 0; i < p.count; i++) {
+				const [x, z] = [p.getX(i), p.getZ(i)];
+				const e = near.e + x * Math.cos(turn) + z * Math.sin(turn);
+				const n = near.n + x * Math.sin(turn) - z * Math.cos(turn);
+				const far = Math.min(1, Math.hypot(x, z) / 0.08);
+				p.setY(i, p.getY(i) + T.MathUtils.clamp(rest(e, n) - seat, -0.07, 0.05) * far);
+			}
+			geometry.computeVertexNormals();
+			return geometry;
+		}
+		const octopus = new T.Group();
+		octopus.position.set(near.e, seat - 0.008, -near.n);
+		octopus.rotation.y = HEADING;
+		// Eight arms spread to the sides and back, none across its face.
+		[40, 78, 118, 158].forEach((deg, i) => {
+			for (const side of [-1, 1]) {
+				const turn = side * T.MathUtils.degToRad(deg + (random() - 0.5) * 12);
+				const one = new T.Mesh(shapes.arm(side * (i % 2 ? -0.5 : 0.7)), surface);
+				one.geometry.rotateY(turn);
+				drape(one.geometry, HEADING);
+				octopus.add(one);
+			}
+		});
+		const head = new T.Mesh(shapes.mantle(), surface);
+		octopus.add(head);
+		site.add(octopus);
+
+		// --- the puffballs, each just off the rock on fine threads ----------------------------------------
+		const ball = shapes.puffball();
+		const puffs = PUFFBALLS.map(([e, n], i) => {
+			const holder = new T.Group();
+			const y = ground.surface(e, n) + 0.14 + (i % 3) * 0.04;
+			holder.position.set(e, y, -n);
+			const head = new T.Mesh(ball, surface);
+			const threads = [0, 1, 2].map((k) => {
+				const a = k * 2.1 + i;
+				const [de, dn] = [Math.cos(a) * 0.14, Math.sin(a) * 0.14];
+				return shapes.thread([de, ground.surface(e + de, n + dn) - y, -dn]);
+			});
+			holder.add(head, new T.Mesh(T.mergeGeometries(threads), surface));
+			site.add(holder);
+			return head;
+		});
+
+		const dummy = new T.Object3D();
+		live = (time: number) => {
+			homes.forEach((crab, i) => {
+				// A few steps sideways, then a pause.
+				const t = time * 0.11 + crab.seed;
+				const gone = Math.floor(t) + T.MathUtils.smoothstep(t % 1, 0, 0.4);
+				const along = Math.sin(gone * 1.7) * STRIDE;
+				const e = crab.e + Math.sin(crab.turn) * along;
+				const n = crab.n + Math.cos(crab.turn) * along;
+				facing(e, n, 0.14, normal);
+				dummy.position.set(e, ground.surface(e, n), -n).addScaledVector(normal, -0.002);
+				dummy.quaternion
+					.setFromUnitVectors(UP, normal)
+					.multiply(spin.setFromAxisAngle(UP, crab.turn));
+				dummy.scale.setScalar(crab.size);
+				dummy.updateMatrix();
+				crabs.setMatrixAt(i, dummy.matrix);
+			});
+			crabs.instanceMatrix.needsUpdate = true;
+			// It breathes; its arms lie where they are.
+			head.scale.y = 1 + Math.sin(time * 0.9) * 0.05;
+			puffs.forEach((head, i) => {
+				head.position.y = Math.sin(time * 0.7 + i * 2) * 0.012;
+				head.rotation.y = time * 0.05 + i;
+			});
+		};
+		live(swum < 0 ? 0 : swum);
+
+		yield;
+		// --- the warm water -------------------------------------------------------------------------
+		milk = haze(light, ground.openings);
+		site.add(milk);
+		// None stands round the octopus, which it would pull out of shape.
+		wavering = shimmer(
+			ground.openings.filter((o) => Math.hypot(o.e - near.e, o.n - near.n) > 0.7),
+			light.shared.time
+		);
+		over.add(wavering.mesh);
+	}
+	// The animals and the warm water are built after the first view, a part to a frame; a view that
+	// needs them sooner builds what is left at once.
+	const parts = populate();
+	const grow = () => !parts.next().done;
+	const finish = () => {
+		while (grow());
+	};
 
 	// --- where she is ---------------------------------------------------------------------------------
 	const craftAt = new T.Vector3();
@@ -477,17 +533,21 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 	const toCraft = (point: THREE.Vector3) => point.sub(craftAt).applyAxisAngle(UP, -turn);
 	const toSite = (point: THREE.Vector3) => point.applyAxisAngle(UP, turn).add(craftAt);
 
-	let swum = -1;
 	let shimmering = false;
 
+	// The stop the first view was drawn at.
+	let first = '';
 	function set(now: Now) {
+		first ||= now.stop;
+		// Another stop, the way to one, or the port: everything has to be there.
+		if (now.stop !== first || now.k > 0 || now.window) finish();
 		shimmering = false;
 		group.visible = pose(now);
 		if (!group.visible) return;
 		site.rotation.y = -turn;
 		site.position.copy(craftAt).negate().applyAxisAngle(UP, -turn);
-		wavering.mesh.rotation.copy(site.rotation);
-		wavering.mesh.position.copy(site.position);
+		over.rotation.copy(site.rotation);
+		over.position.copy(site.position);
 		const height = craftAt.y;
 		const deep = height < 40;
 		site.visible = deep;
@@ -499,14 +559,16 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 		uniforms.lampOn.value = now.lit ? 1 : 0;
 		uniforms.trueEye.value = now.window ? 1 : 0;
 		// The eye at the port is used to the dark: it is given more of the little that comes back.
-		uniforms.power.value = (now.window ? 34 : 11) / Math.max(1, lamps.length);
+		// Higher over the floor less comes back, and the eye, longer in the dark, is given more of it.
+		const higher = 1 + 1.4 * T.MathUtils.clamp(height, 0, 1.6);
+		uniforms.power.value = (now.window ? 34 * higher : 11) / Math.max(1, lamps.length);
 		// Outside, more of the floor than her one lamp would show.
 		uniforms.fill.value.setRGB(0.95, 1.12, 1.3).multiplyScalar(now.window ? 0 : 1);
 		uniforms.time.value = now.clock;
 		// At the stop that tells of the warm water it is drawn a little stronger.
 		const told = (now.stop === 'water' ? 1 - now.k : 0) + (now.next === 'water' ? now.k : 0);
-		milk.material.uniforms.thick.value = 0.026 + 0.006 * told;
-		wavering.uniforms.told.value = told;
+		if (milk) milk.material.uniforms.thick.value = 0.026 + 0.006 * told;
+		if (wavering) wavering.uniforms.told.value = told;
 		// Fewer flakes through the port, where each near one would stand out as a star.
 		flakes.object.geometry.setDrawRange(0, now.window ? Math.round(flakeCount * 0.12) : flakeCount);
 		uniforms.current.value.set(0.035, 0, 0.012).applyAxisAngle(UP, -turn);
@@ -516,12 +578,14 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 		const sinking = now.stop === now.next ? 0 : Math.sign(stopFeet(now.next) - stopFeet(now.stop));
 		flakes.uniforms.carried.value.y += now.clock * sinking * 0.5;
 		flakes.uniforms.floorY.value = -height;
-		shimmering = deep && now.lit;
+		shimmering = deep && now.lit && !!wavering;
 	}
 
 	return {
 		group,
 		set,
+		/** Builds the next part of what the first view did without; false when all is there. */
+		grow,
 		// The eye at the forward port looks down at the floor: degrees from level.
 		tilt: -24,
 		// No sampler is drawn: her arm stays as the model has it.
@@ -531,7 +595,8 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 			const a = stopOf(where.stop);
 			const b = stopOf(where.next) ?? a;
 			const from = a ?? b;
-			if (!from) return null;
+			// Standing at a stop off the floor, the dive frames the whole of her itself.
+			if (!from || (!a && where.k < 0.001)) return null;
 			const to = b ?? from;
 			const k = a && b ? where.k : 0;
 			const one = narrow ? from.phone : from;
@@ -545,14 +610,15 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 		clear(eye: THREE.Vector3) {
 			if (!group.visible || !site.visible) return;
 			const p = toSite(eye.clone());
-			const least = ground.surface(p.x, -p.z) + 0.4;
+			// Never so low that a pillow hides what the stop looks at.
+			const least = Math.max(ground.surface(p.x, -p.z) + 0.4, LOWEST);
 			if (p.y >= least) return;
 			p.y = least;
 			eye.copy(toCraft(p));
 		},
 		/** Draws the shimmer over the finished picture. */
 		over(renderer: THREE.WebGLRenderer, camera: THREE.Camera) {
-			if (!shimmering) return;
+			if (!shimmering || !wavering) return;
 			renderer.getDrawingBufferSize(size);
 			if (!picture || picture.image.width !== size.x || picture.image.height !== size.y) {
 				picture?.dispose();

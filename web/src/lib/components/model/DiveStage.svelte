@@ -200,23 +200,28 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 		probe.getExtension('WEBGL_lose_context')?.loseContext();
 		phase = 'loading';
 		const start = async () => {
-			const [data, scene] = await Promise.all([
-				fetch(dataHref).then((response) => {
-					if (!response.ok) throw new Error(`${dataHref}: ${response.status}`);
-					return response.json() as Promise<SceneData>;
-				}),
-				import('#lib/model/scene/index.ts')
+			const read = fetch(dataHref).then((response) => {
+				if (!response.ok) throw new Error(`${dataHref}: ${response.status}`);
+				return response.json() as Promise<SceneData>;
+			});
+			// A rift floor's code is asked for as soon as the scene is read, while the viewer is still
+			// coming.
+			const floor = read.then((data) =>
+				data.scene?.rift ? import('#lib/model/scene/rift/index.ts') : undefined
+			);
+			const [data, scene, rift] = await Promise.all([
+				read,
+				import('#lib/model/scene/index.ts'),
+				floor
 			]);
 			await new Promise(requestAnimationFrame);
-			if (gone) return;
-			const rift = data.scene?.rift && (await import('#lib/model/scene/rift/index.ts'));
 			if (gone) return;
 			world = data.scene;
 			diver = scene.createDiver(host!, data, {
 				reducedMotion: less,
 				small: matchMedia('(pointer: coarse), (max-width: 599px), (max-height: 599px)').matches,
 				stops: dive.stops.map((one) => ({ id: one.id, feet: one.feet ?? 0 })),
-				rift: rift ? rift.createRift : undefined,
+				rift: rift?.createRift,
 				onReady: () => (phase = 'ready'),
 				onFail: fail,
 				onLabels: (next) => (labels = next)

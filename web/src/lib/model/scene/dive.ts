@@ -475,10 +475,24 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		if (view !== 'cabin') abyss?.over(renderer, camera);
 		container.dataset.frames = String(++frames);
 		labels();
-		if (frames === 1) options.onReady();
+		if (frames === 1) {
+			options.onReady();
+			grow();
+		}
 		if (playing || moving || living || (rings && running > 0)) return invalidate();
 		previous = 0;
 		container.dataset.rest = String(!frame);
+	}
+
+	// What a floor left for after its first view, a part to a frame.
+	function grow() {
+		const floor = abyss as { grow?: () => boolean } | null;
+		if (!floor?.grow) return;
+		requestAnimationFrame(() => {
+			if (dead) return;
+			if (floor.grow!()) return grow();
+			invalidate();
+		});
 	}
 
 	controls.minDistance = 6 * stage.hint;
