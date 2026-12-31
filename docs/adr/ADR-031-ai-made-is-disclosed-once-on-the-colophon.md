@@ -1,6 +1,6 @@
 # ADR-031 — That Bathys is made with AI is said once, on the Colophon
 
-> **Status** · Accepted  
+> **Status** · Superseded by [ADR-032](ADR-032-no-page-says-how-or-when-a-text-was-drafted-or-checked.md)  
 > **Date** · 2026-12-31  
 > **Decider** · the owner  
 > **TA anchor** · TA §constraints/no-machine-made-text  

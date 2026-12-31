@@ -451,7 +451,7 @@ with English unprefixed, and "stable" is one month public with no change
 beyond corrections (D52). Names of seas and common names of animals are
 translated where an official one exists, the scientific name always beside
 an animal; names of ships and expeditions are never translated; no page says
-whether its translation was reviewed (ADR-031).
+whether its translation was reviewed (ADR-032).
 
 ### decompression-engine
 
@@ -1929,7 +1929,7 @@ owner's own review of each piece is not required (D102; ADR-018). Each
 translated or drafted text records how it was made in its provenance
 record, and the Colophon alone says that Bathys is made with AI: no other
 page carries a line about drafting or review. (BA-04 §15, §17; ADR-002,
-ADR-018, ADR-031.)
+ADR-018, ADR-032.)
 
 ### structured-records-no-text-stages
 
@@ -2149,7 +2149,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR | Title | Status |
 |---|---|---|
 | ADR-001 | CesiumJS renders the globe and the seafloor and water explorer | Accepted |
-| ADR-002 | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted; the owner's review superseded by ADR-018, where disclosure stands by ADR-031 |
+| ADR-002 | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted; the owner's review superseded by ADR-018, where disclosure stands by ADR-032 |
 | ADR-003 | Pages are prerendered from authored files; the browser calls its own origin only; there are no accounts | Superseded by ADR-013 |
 | ADR-004 | Curated content is written as files in the web repository and reviewed by commit | Accepted; where the files sit amended by ADR-020 |
 | ADR-005 | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Superseded by ADR-014 |
@@ -2176,7 +2176,8 @@ those that wait on the platform. An ADR then records the result.
 | ADR-028 | A map may hold a narrow file for phones | Accepted |
 | ADR-029 | Alvin is the fourth craft model of V1 | Accepted |
 | ADR-030 | Shinkai 6500 is the fifth craft model, in version 1.1 | Accepted |
-| ADR-031 | That Bathys is made with AI is said once, on the Colophon | Accepted |
+| ADR-031 | That Bathys is made with AI is said once, on the Colophon | Superseded by ADR-032 |
+| ADR-032 | No page says how or when a text was drafted, reviewed or checked | Accepted |
 
 ### External dependencies
 
@@ -2196,7 +2197,7 @@ RFC row here.
 ## Changelog
 
 - v0.95 · 2026-12-31 · §components/craft-model: a site's films; `map`: RFC-024 v0.2. No page shows when an entry was
-  checked; `map`: RFC-004 v0.14, RFC-007 v0.14.
+  checked; `map`: ADR-032, RFC-004 v0.14, RFC-007 v0.14.
 - v0.94 · 2026-12-31 · §components/craft-model: a site that is visited; `map`: RFC-024 v0.1.
 - v0.93 · 2026-12-31 · ADR-031: §constraints/no-machine-made-text and §components say that disclosure stands on the
   Colophon alone. `map`: ADR-031, RFC-008 v0.7, RFC-013 v0.6.

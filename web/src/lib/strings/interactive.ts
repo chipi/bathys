@@ -3,6 +3,9 @@
 const number = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
 const metres = (depth: number) => `${number.format(depth)} m`;
 
+// A provider's citation may come with its own full stop.
+const closed = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
+
 export const interactive = {
 	figures: 'Figures you can move',
 	open: (title: string) => `Open ${title}`,
@@ -66,7 +69,7 @@ export const interactive = {
 		base: (year: number) => `${year} against the middle of the 1980s, same day`,
 		mean: (value: string) => `${value} on average`,
 		key: 'Each line is a year; its shade is its decade',
-		evidence: (credit: string, last: string) => `${credit}. Data to ${last}.`,
+		evidence: (credit: string, last: string) => `${closed(credit)} Data to ${last}.`,
 		preliminary: 'The newest days are preliminary.',
 		source: 'The dataset'
 	},
@@ -92,7 +95,7 @@ export const interactive = {
 		equator: 'The dashed line is the Equator',
 		failed: 'The weekly maps could not be loaded. The picture and the sentences stand.',
 		evidence: (credit: string, last: string) =>
-			`${credit}. Data to ${last}. The edges of the colours are smoothed from a quarter-degree grid.`,
+			`${closed(credit)} Data to ${last}. The edges of the colours are smoothed from a quarter-degree grid.`,
 		source: 'The dataset'
 	},
 	column: {

@@ -5,7 +5,7 @@
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
 > **Related PRD** · PRD-007  
-> **Related ADRs** · ADR-002, ADR-008, ADR-011, ADR-018, ADR-031  
+> **Related ADRs** · ADR-002, ADR-008, ADR-011, ADR-018, ADR-032  
 > **Related RFC** · RFC-007 (provenance records, licences and these pages), RFC-014 (sources and their freshness),
 > RFC-009 (what is measured)
 
@@ -38,7 +38,7 @@ Decided, and part of this contract:
 - Bathys is not an API hub: no API documentation and no data downloads (owner, 2026-12-23).
 - No error-report link and no form on any of the four (D9).
 - That pictures are generated is said once, on the Colophon, for the section, without naming a product (ADR-008).
-- That Bathys is made with AI is said once, on the Colophon, and on no other page (ADR-031). The first release is in English.
+- That Bathys is made with AI is said once, on the Colophon, and on no other page (ADR-032). The first release is in English.
 - A picture or video licensed for non-commercial use is shown with that licence named on its credit line, and each is
   recorded (D16). One whose licence forbids derivatives is shown like any other, marked the same way (D48).
 - The photographer's own photographs are all rights reserved, shown with the photographer's permission, for Bathys

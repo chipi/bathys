@@ -21,7 +21,7 @@ own words and cites the number only as a label.
 | ADR | Decision | Status |
 |---|---|---|
 | [ADR-001](ADR-001-globe-engine-cesiumjs.md) | CesiumJS renders the globe and the seafloor and water explorer | Accepted, 2026-12-23 |
-| [ADR-002](ADR-002-machine-translation-and-drafted-text.md) | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted, 2026-12-24; the owner's review superseded by ADR-018; where disclosure stands superseded by ADR-031 |
+| [ADR-002](ADR-002-machine-translation-and-drafted-text.md) | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted, 2026-12-24; the owner's review superseded by ADR-018; where disclosure stands superseded by ADR-032 |
 | [ADR-003](ADR-003-prerendered-pages-own-origin-no-accounts.md) | Pages are prerendered from authored files; the browser calls its own origin only; there are no accounts | Superseded by ADR-013, 2026-12-25 |
 | [ADR-004](ADR-004-curated-content-as-files.md) | Curated content is written as files in the web repository and reviewed by commit | Accepted, 2026-12-24; where the files sit amended by ADR-020 |
 | [ADR-005](ADR-005-extension-owned-tables.md) | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Superseded by ADR-014, 2026-12-25 |
@@ -48,4 +48,5 @@ own words and cites the number only as a label.
 | [ADR-028](ADR-028-a-map-may-hold-a-narrow-file-for-phones.md) | A map may hold a narrow file for phones | Accepted, 2026-12-29 |
 | [ADR-029](ADR-029-alvin-is-the-fourth-craft-model.md) | Alvin is the fourth craft model of V1 | Accepted, 2026-12-30 |
 | [ADR-030](ADR-030-shinkai-6500-is-the-fifth-craft-model.md) | Shinkai 6500 is the fifth craft model, in version 1.1 | Accepted, 2026-12-30 |
-| [ADR-031](ADR-031-ai-made-is-disclosed-once-on-the-colophon.md) | That Bathys is made with AI is said once, on the Colophon | Accepted, 2026-12-31 |
+| [ADR-031](ADR-031-ai-made-is-disclosed-once-on-the-colophon.md) | That Bathys is made with AI is said once, on the Colophon | Superseded by ADR-032 |
+| [ADR-032](ADR-032-no-page-says-how-or-when-a-text-was-drafted-or-checked.md) | No page says how or when a text was drafted, reviewed or checked | Accepted, 2026-12-31 |

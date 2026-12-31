@@ -163,7 +163,7 @@ checks the shape. The body is a list of blocks:
 - Use only facts from the research note. Where sources disagree, say so; do not pick one.
 - Say what is not known. An inferred leg is called inferred in the text and on the map.
 - The page's one intro line is "Bathys Atlas · <subject>". No line says that the text is drafted with AI: the Colophon
-  says that of the whole site, once (ADR-031).
+  says that of the whole site, once (ADR-032).
 
 ### 6a. Scientific review
 
