@@ -31,6 +31,18 @@
   "properties": {
     "id": { "$ref": "bathys:common#/$defs/slug" },
     "schema_version": { "const": 1 },
+    "of": { "enum": ["building"] },
+    "holds": {
+      "type": "object",
+      "required": ["model", "position", "turn", "leave"],
+      "additionalProperties": false,
+      "properties": {
+        "model": { "$ref": "bathys:common#/$defs/slug" },
+        "position": { "$ref": "#/$defs/point" },
+        "turn": { "type": "number" },
+        "leave": { "$ref": "#/$defs/ids" }
+      }
+    },
     "name": { "$ref": "bathys:common#/$defs/text" },
     "full_name": { "$ref": "bathys:common#/$defs/text" },
     "as_on": { "$ref": "bathys:common#/$defs/date" },
@@ -116,6 +128,7 @@
           "id": { "$ref": "bathys:common#/$defs/slug" },
           "label": { "$ref": "bathys:common#/$defs/text" },
           "dir": { "$ref": "#/$defs/point" },
+          "hide": { "$ref": "bathys:common#/$defs/slug" },
           "margin": { "type": "number", "exclusiveMinimum": 0 },
           "ids": { "$ref": "#/$defs/ids" },
           "tall": { "$ref": "#/$defs/point" },
@@ -174,7 +187,9 @@
               "clearcoat": { "type": "number" },
               "clearcoatRoughness": { "type": "number" },
               "ior": { "type": "number" },
-              "envMapIntensity": { "type": "number" }
+              "envMapIntensity": { "type": "number" },
+              "emissive": { "type": "integer" },
+              "emissiveIntensity": { "type": "number" }
             }
           }
         }
@@ -966,7 +981,7 @@
           "does_basis": { "enum": ["source", "reading"] },
           "does_citations": { "$ref": "#/$defs/citations" },
           "citations": { "$ref": "#/$defs/citations" },
-          "confidence": { "enum": ["measured", "maker", "drawn", "seen", "unknown"] },
+          "confidence": { "enum": ["measured", "maker", "drawn", "seen", "eye", "unknown"] },
           "uncertainty": {
             "type": "object",
             "required": ["text"],
@@ -998,7 +1013,7 @@
             "enum": [
               "lathe", "dome", "sphere_joint", "grating", "bolts", "cylinder", "cone", "sphere_slice", "sphere_band",
               "box", "torus", "limb", "compound", "loft", "skin", "rail", "plan_loft", "plate", "tower", "propeller", "tube", "bulkhead",
-              "sphere_strap", "line", "paint"
+              "sphere_strap", "line", "sweep", "prism", "gores", "faces", "paint"
             ]
           },
           "params": { "type": "object" },

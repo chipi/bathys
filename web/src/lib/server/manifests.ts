@@ -7,6 +7,7 @@ import {
 	modelAddress,
 	lineUpAddress,
 	modelDiveAddress,
+	visitAddress,
 	figureAddress,
 	listAddress,
 	sectionAddress,
@@ -33,6 +34,7 @@ import {
 import { told } from '../../routes/stories/views.server';
 import { files, inOneRead, single } from './files';
 import { publishedModels } from './models';
+import { publishedSites } from './sites';
 import { figureOf, publishedFigures } from './interactive';
 import { LIST_IDS, listSections, type ListId } from './lists';
 import { graphicOf, pictureOf, STILL, type Graphic, type Picture } from './media';
@@ -360,6 +362,22 @@ function modelUses(u: Uses) {
 	}
 }
 
+// A visit's pictures stand on its page.
+function siteUses(u: Uses) {
+	for (const found of publishedSites()) {
+		const on = page(found.full_name, visitAddress(found.mission));
+		for (const id of [found.still, found.then_now?.then, found.then_now?.now]) {
+			if (id) u.use(id, on);
+		}
+		// Both are renders of ours, credited apart from the generated illustrations.
+		for (const id of [found.still, found.then_now?.then]) {
+			const at = id && u.key(id);
+			const shown = at && u.found.get(at);
+			if (shown) shown.still = true;
+		}
+	}
+}
+
 // A figure's still stands on the landing of Science and on each piece that shows its card; its
 // drawings on its own page.
 function figureUses(u: Uses) {
@@ -426,6 +444,9 @@ function citing(): { page: Page; sources: Source[] }[] {
 	for (const model of publishedModels()) {
 		add(page(model.full_name, modelAddress(model.id)), model.sources);
 	}
+	for (const found of publishedSites()) {
+		add(page(found.full_name, visitAddress(found.mission)), found.sources);
+	}
 	for (const id of LIST_IDS) {
 		const listed = listSections(id).flatMap((section) => section.entries);
 		add(
@@ -481,6 +502,7 @@ function gathered(): Manifests {
 	scienceUses(u);
 	storyUses(u);
 	modelUses(u);
+	siteUses(u);
 	figureUses(u);
 	listUses(u);
 	const shown = [...u.found.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'));

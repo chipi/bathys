@@ -13,6 +13,7 @@ import type {
 	Span,
 	Station
 } from '../types.ts';
+import { faceted, gores, prism, sweep } from './built.ts';
 
 type Geometry = THREE.BufferGeometry;
 type Strip = [number, number, number, number][];
@@ -196,7 +197,8 @@ const roundedBox = ([x, y, z]: Point) =>
 	new RoundedBoxGeometry(x, y, z, 2, Math.min(0.012, Math.min(x, y, z) * 0.3));
 
 function torus(p: Params) {
-	return new THREE.TorusGeometry(p.diameter! / 2, p.tube! / 2, 14, 72);
+	// `sides` and `samples` draw a small ring coarsely, where the eye cannot tell.
+	return new THREE.TorusGeometry(p.diameter! / 2, p.tube! / 2, p.sides ?? 14, p.samples ?? 72);
 }
 
 function tubePaths(p: Params): Point[][] {
@@ -1338,6 +1340,17 @@ function oneSide(part: ShapedPart, parts: ScenePart[]): Copy[] {
 			}));
 		case 'sphere_strap':
 			return whole(place(sphereStrap(p), position));
+		// A building's shapes: a sweep, a slab and bare faces stand where their own points say.
+		case 'sweep':
+			return whole(sweep(p as unknown as Parameters<typeof sweep>[0]));
+		case 'prism':
+			return whole(prism(p as unknown as Parameters<typeof prism>[0]));
+		case 'faces': {
+			const { points, faces } = p as unknown as { points: Point[]; faces: number[][] };
+			return whole(faceted(points, faces));
+		}
+		case 'gores':
+			return whole(gores(p as unknown as Parameters<typeof gores>[0], position));
 		case 'line':
 			return whole(tubes(p, 0.022));
 		default:

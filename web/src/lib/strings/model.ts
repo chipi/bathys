@@ -29,6 +29,7 @@ export const model = {
 		maker: 'published figure',
 		drawn: 'drawn from a plan',
 		seen: 'seen in photographs',
+		eye: 'judged by eye',
 		unknown: 'not documented'
 	},
 	parts: {
@@ -55,6 +56,8 @@ export const model = {
 		reading: 'Our reading of the photographs.',
 		readingSources: 'Our reading of the sources.',
 		mount: 'Placed; mount not documented.',
+		readingBuilding: 'Our reading of the plan, the pictures and the accounts.',
+		doesReadingBuilding: 'What it does: our reading of the plan, the pictures and the accounts.',
 		accuracyHeading: 'Sources and accuracy',
 		does: 'What it does:',
 		doesReading: 'What it does: our reading of the photographs.',
@@ -134,12 +137,17 @@ export const model = {
 		about: (metres: string, feet: string) => `about ${metres} m (${feet} ft)`
 	},
 	lineUp: {
-		title: 'The craft, side by side',
-		line: 'The machines Bathys has rebuilt part by part, seen from their right, all at one scale.',
+		title: 'Side by side',
+		line: 'The craft and the buildings Bathys has rebuilt part by part, drawn to scale.',
 		note: 'Each is drawn from its own model; choose one to see it.',
 		list: 'The craft, largest first',
 		model: 'See the model',
 		scale: 'Scale',
+		buildings: {
+			title: 'The buildings',
+			line: 'The houses of the undersea village of 1963, at the same scale as the craft, seen from the front.',
+			list: 'The buildings, largest first'
+		},
 		ships: {
 			title: 'The ships',
 			line: 'The craft go down from ships. These stand at a scale of their own.',
@@ -147,12 +155,27 @@ export const model = {
 		},
 		diver: 'A diver with fins',
 		diverNote: 'For scale: a drawing, taken as 1.8\u00a0m\u00a0(5.9\u00a0ft) tall.',
-		outline: (name: string) => `Outline of ${name}, seen from its right`,
+		outline: (name: string) => `Outline of ${name}, seen from one side`,
 		// A figure and its unit are one word to the eye: no line breaks inside them.
 		metres: (m: number) =>
 			`${m.toLocaleString('en-GB', { maximumFractionDigits: m < 5 ? 2 : m < 100 ? 1 : 0 })}\u00a0m\u00a0(${(m * 3.28084).toLocaleString('en-GB', { maximumFractionDigits: m < 30 ? 1 : 0 })}\u00a0ft)`,
+		// A building's sizes are rougher than a craft's: whole feet, and a depth of 20 m or more to
+		// the nearest five.
+		roughMetres: (m: number) => {
+			const feet = m * 3.28084;
+			return `${m.toLocaleString('en-GB', { maximumFractionDigits: 1 })}\u00a0m\u00a0(${(m < 20 ? Math.round(feet) : Math.round(feet / 5) * 5).toLocaleString('en-GB')}\u00a0ft)`;
+		},
+		// The figure that stands beside the ships, and the book it is drawn after.
+		silver: 'Long John Silver',
+		silverNote:
+			'For scale: a drawing, taken as 1.8\u00a0m\u00a0(5.9\u00a0ft) tall. The parrot is Captain Flint.',
+		silverSource: 'Long John Silver is drawn after Robert Louis Stevenson, Treasure Island, 1883.',
+		// A scale bar is a round length, its feet rounded.
+		bar: (m: number) => `${m}\u00a0m\u00a0(${Math.round(m * 3.28084)}\u00a0ft)`,
 		year: 'Year',
-		reached: 'Reached'
+		reached: 'Reached',
+		stood: 'Stood at',
+		silverLarger: 'Here he is again, drawn larger.'
 	},
 	blueprintView: {
 		pageTitle: (name: string) => `${name}, the drawing · Bathys`,
@@ -174,7 +197,10 @@ export const model = {
 		blueprint: 'Blueprint',
 		how: 'How it works',
 		dive: 'The dive',
-		size: 'Size'
+		size: 'Size',
+		// A building of a site has these two beside them: itself, and the place it stood.
+		building: 'The building',
+		sea: 'In the village'
 	},
 	principal: 'The main parts',
 	finishes: 'Colours and finishes',
@@ -194,7 +220,8 @@ export const model = {
 		unknown: 'Size not documented',
 		judged: {
 			drawn: 'judged from a plan or drawing',
-			seen: 'judged from photographs'
+			seen: 'judged from photographs',
+			eye: 'judged by eye'
 		},
 		about: (figures: string, basis: string) => `about ${figures} (${basis})`,
 		each: (count: number, figures: string) => `${count} of them; each ${figures}`,

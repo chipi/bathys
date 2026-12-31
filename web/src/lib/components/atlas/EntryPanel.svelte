@@ -10,6 +10,7 @@
 	import { pageHref } from '#lib/components/shell/links.ts';
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { atlas, here, model } from '#lib/strings/index.ts';
+	import { site } from '#lib/strings/site.ts';
 	import DrawnTag from './DrawnTag.svelte';
 	import FigureCard from '../interactive/FigureCard.svelte';
 	import EntryMaps from './EntryMaps.svelte';
@@ -234,6 +235,13 @@
 			<p>
 				<a class="btn primary" href={entry.dive} data-sveltekit-replacestate="false">
 					{model.dive.open}
+				</a>
+			</p>
+		{/if}
+		{#if entry.visit}
+			<p>
+				<a class="btn primary" href={entry.visit} data-sveltekit-replacestate="false">
+					{site.visit}
 				</a>
 			</p>
 		{/if}

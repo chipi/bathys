@@ -267,11 +267,12 @@ export function buildCraft(
 
 	// A fitting whose mount is not documented would hang in the air: it is drawn only while it is the
 	// part chosen. A part set aside is drawn where it is chosen or a step names it.
+	let hidden = new Set<string>();
 	function mounts(chosen: string | null, shown: string[] = []) {
 		last = { chosen, shown };
 		for (const mesh of meshes) {
 			const { part, side } = mesh.userData;
-			const stands = !part.mount && !part.aside;
+			const stands = !part.mount && !part.aside && !hidden.has(part.id);
 			const away =
 				taken.without.has(part.id) || (side < 0 && taken.open.has(part.id) && part.id !== chosen);
 			mesh.visible = part.id === chosen || shown.includes(part.id) || (stands && !away);
@@ -292,6 +293,12 @@ export function buildCraft(
 		}
 	}
 
+	/** Takes parts off, as a roof is taken off to look in; the chosen part stays. */
+	function hide(ids: string[], chosen: string | null) {
+		hidden = new Set(ids);
+		mounts(chosen);
+	}
+
 	const box = (list: PartMesh[] = meshes) => {
 		const out = new THREE.Box3();
 		group.updateMatrixWorld(true);
@@ -310,5 +317,5 @@ export function buildCraft(
 		});
 	}
 
-	return { group, meshes, meshesOf, paint, mounts, take, shift, box, dispose };
+	return { group, meshes, meshesOf, paint, mounts, hide, take, shift, box, dispose };
 }

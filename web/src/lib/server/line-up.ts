@@ -1,5 +1,5 @@
-// The craft that have a model, each as an outline to one scale, for the page that stands them side
-// by side. A craft appears when its model file exists.
+// Everything that has a model, each as an outline to one scale, for the page that stands them side by side:
+// craft, ships and the buildings of a site. One appears when its model file exists.
 import { modelAddress } from '#lib/address.ts';
 import type { ModelFile } from '#lib/model/types.ts';
 import { content } from './content';
@@ -18,6 +18,7 @@ export interface LineCraft {
 	// The side view, cut to the outline; without one the outline stands.
 	picture?: { src: string; alt: string; credit: string };
 	ship: boolean;
+	building: boolean;
 	length?: { metres: number; measure: string };
 	year?: string;
 	depth?: { metres: number; note: string };
@@ -69,6 +70,7 @@ function craft(model: ModelFile): LineCraft[] {
 		{
 			id: model.id,
 			ship,
+			building: model.of === 'building',
 			name: model.name,
 			href: modelAddress(model.id),
 			outline,

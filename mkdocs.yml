@@ -84,6 +84,7 @@ nav:
       - "RFC-021 Craft models": rfc/RFC-021-craft-models-data-loading-and-views.md
       - "RFC-022 Data for interactive figures": rfc/RFC-022-data-for-interactive-figures.md
       - "RFC-023 Data products": rfc/RFC-023-data-products.md
+      - "RFC-024 A site is visited": rfc/RFC-024-a-site-is-visited-in-three-dimensions.md
       - "RFC-025 Ship models": rfc/RFC-025-ship-models.md
       - "RFC template": rfc/RFC_TEMPLATE.md
   - Decisions (ADRs):

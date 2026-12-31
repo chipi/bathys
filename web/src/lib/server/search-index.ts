@@ -10,6 +10,7 @@ import {
 	modelApartAddress,
 	modelBlueprintAddress,
 	modelDiveAddress,
+	visitAddress,
 	modelHowAddress,
 	modelSizeAddress,
 	modelSourcesAddress,
@@ -41,6 +42,8 @@ import { WATCH_IDS } from '#lib/watch/types.ts';
 import { science } from '#lib/strings/science.ts';
 import { shell } from '#lib/strings/shell.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
+import { site as visitWords } from '#lib/strings/site.ts';
+import { publishedSites } from './sites';
 import { entries as features } from '../../routes/atlas/[kind]/[id]/story/+page.server';
 import { fullArticles, sectionView } from '../../routes/science/views.server';
 import { load as sources } from '../../routes/data/+page.server';
@@ -412,6 +415,16 @@ function diveDocuments(): Document[] {
 	}));
 }
 
+function visitDocuments(): Document[] {
+	return publishedSites().map((found) => ({
+		g: 'page',
+		t: found.full_name,
+		l: visitWords.visit,
+		h: visitAddress(found.mission),
+		passages: text(found.line, ...found.stops.map((stop) => stop.text))
+	}));
+}
+
 // The pages that are no record's. An event's page is one shell for addresses that no record names.
 function pageDocuments(): Document[] {
 	const colophon = data.colophon;
@@ -485,6 +498,7 @@ export function documents(): Document[] {
 		...modelHowDocuments(),
 		...modelSourceDocuments(),
 		...diveDocuments(),
+		...visitDocuments(),
 		...storyDocuments(),
 		...sectionDocuments(),
 		...articleDocuments(),

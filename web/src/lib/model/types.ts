@@ -2,7 +2,7 @@
 
 export type Point = [number, number, number];
 export type Span = [number, number];
-export type Confidence = 'measured' | 'maker' | 'drawn' | 'seen' | 'unknown';
+export type Confidence = 'measured' | 'maker' | 'drawn' | 'seen' | 'eye' | 'unknown';
 
 export interface Citation {
 	key: string;
@@ -166,6 +166,10 @@ export type Shape =
 	| 'bulkhead'
 	| 'sphere_strap'
 	| 'line'
+	| 'sweep'
+	| 'prism'
+	| 'gores'
+	| 'faces'
 	| 'paint';
 
 export interface Features {
@@ -289,6 +293,8 @@ export interface Preset {
 	dir: Point;
 	margin?: number;
 	ids?: string[];
+	// A shell whose parts are taken off for this view, as a roof is to look in.
+	hide?: string;
 	// The direction where the stage stands taller than it is wide: a long thing turned to fill it.
 	tall?: Point;
 	// The parts whose port side is taken away, to look in; and the parts left out altogether.
@@ -296,6 +302,15 @@ export interface Preset {
 	without?: string[];
 	// The sea's surface is drawn, at the model's water level.
 	water?: boolean;
+}
+
+/** Another model drawn standing in this one, as a craft in its garage. */
+export interface Holds {
+	model: string;
+	position: Point;
+	turn: number;
+	// The parts of it that are not drawn here.
+	leave: string[];
 }
 
 /** One flat shape of the Size view, in metres with y upward. */
@@ -665,11 +680,13 @@ export interface SceneData {
 	how?: { steps: HowStep[]; diagram?: Diagram; full_depth_ft?: number };
 	blueprint?: BlueprintScene;
 	scene?: ShippedScene;
+	// Where the data of a model held in this one is served.
+	holds?: Omit<Holds, 'model'> & { href: string };
 }
 
 export interface ModelFile extends Omit<
 	SceneData,
-	'apart' | 'how' | 'blueprint' | 'scene' | 'step_parts'
+	'apart' | 'how' | 'blueprint' | 'scene' | 'holds' | 'step_parts'
 > {
 	blueprint?: BlueprintPlan;
 	how?: HowPlan;
@@ -678,6 +695,9 @@ export interface ModelFile extends Omit<
 	size?: Size;
 	lineup?: Lineup;
 	scene?: SceneWorld;
+	// A building of a site, drawn as a craft is; it has no place among the craft.
+	of?: 'building';
+	holds?: Holds;
 	id: string;
 	name: string;
 	full_name: string;
@@ -718,6 +738,8 @@ export interface PartView {
 	size: string;
 	does: string;
 	reading: boolean;
+	// A part of a building, whose reading rests on more than photographs.
+	building?: boolean;
 	mount: boolean;
 	material?: string;
 	partOf?: string;

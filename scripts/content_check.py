@@ -31,7 +31,7 @@ IDENTIFICATION = "identification-thumbnail"
 INLINE_LINK = re.compile(r"\[[^\]]+\]\(([^)]*)\)")
 MARKER = re.compile(r"\{ev:([^}]*)\}")
 # The counts a craft model's disclosure may ask the build to fill in.
-COUNTED = {"modelled", "measured", "maker", "drawn", "seen", "unknown"}
+COUNTED = {"modelled", "measured", "maker", "drawn", "seen", "eye", "unknown"}
 PLACEHOLDER = re.compile(r"\{([^}]*)\}")
 # A page of a source, which a part's card names among its sources and not in the material.
 PAGE_REFERENCE = re.compile(r"\bpp?\.\s?\d|\bFig\.")
@@ -880,6 +880,67 @@ class Check:
             for text in (source["short"], source["label"]):
                 if OWN_FILE.search(text):
                     self.fault(where, f"a string names a file of ours: {text}", "schema")
+
+    def site(self, where, document, listed):
+        """A site and what it shows name each other, and every name inside it resolves."""
+        self.picture(where, document["still"], drawings=False)
+        then = document.get("then_now")
+        if then:
+            self.picture(where, then["then"], drawings=False)
+            self.picture(where, then["now"], drawings=False)
+        for kind, ident in (
+            [("mission", document["mission"]), ("place", document["place"])]
+            + [("asset", one) for one in document["assets"]]
+            + [("species", one) for one in document["species"]]
+        ):
+            self.links += 1
+            self.need(where, kind, ident)
+
+        def known(what, names, found):
+            for name in names:
+                if name not in found:
+                    self.fault(where, f"{what} names '{name}', which is not there", "relation")
+
+        def cited(what, citations):
+            self.listed_sources(where, what, [c["key"] for c in citations], listed)
+
+        parts, stops = document["parts"], document["stops"]
+        self.repeated(where, "part id", [part["id"] for part in parts])
+        self.repeated(where, "stop id", [stop["id"] for stop in stops])
+        finishes = document["finishes"]
+        known("a part's finish", {part["finish"] for part in parts}, finishes)
+        known("glow", document["glow"], finishes)
+        layers = {part["layer"] for part in parts if "layer" in part}
+        # A building drawn from its model has the lid its model names.
+        for building in document["buildings"]:
+            self.links += 1
+            self.need(where, "asset", building["model"])
+            model = self.entries.get(("model", building["model"]))
+            if model is None:
+                message = f"the building '{building['model']}' has no model"
+                self.fault(where, message, "relation")
+                continue
+            if "lid" in model.get("shells", {}):
+                layers.add(f"{building['group']}-lid")
+            if document["reviewed"] and not model["reviewed"]:
+                message = f"a reviewed site draws '{building['model']}', which is not reviewed"
+                self.fault(where, message, "relation")
+        known(
+            "a thing's stop",
+            [t["stop"] for t in document["things"] if "stop" in t],
+            {stop["id"] for stop in stops},
+        )
+        for stop in stops:
+            cited(f"stop '{stop['id']}'", stop["citations"])
+            known(f"stop '{stop['id']}'", stop.get("hide", []), layers)
+        for thing in document["things"]:
+            cited(f"'{thing['name']}'", thing["citations"])
+            if "asset" in thing:
+                known("a thing", [thing["asset"]], document["assets"])
+        if then:
+            cited("then and now", then["citations"])
+        for name, finish in finishes.items():
+            cited(f"finish '{name}'", finish.get("citations", []))
 
     def scene(self, where, scene, parts):
         """A craft's dive follows the stops of a figure that draws a section."""

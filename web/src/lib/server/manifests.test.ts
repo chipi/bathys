@@ -21,6 +21,8 @@ import { featureArticles, scienceArticle, scienceSections, stories } from './edi
 import { listView } from './lists';
 import { manifests, type Manifests } from './manifests';
 import { load as dive } from '../../routes/atlas/[kind]/[id]/model/dive/+page.server';
+import { load as visit } from '../../routes/atlas/[kind]/[id]/visit/+page.server';
+import { publishedSites } from './sites';
 
 const CONTENT = contentDir();
 
@@ -84,6 +86,13 @@ function buildPages(): [string, unknown][] {
 		pages.push([
 			`/atlas/asset/${model.id}/model/dive`,
 			dive({ params } as Parameters<typeof dive>[0])
+		]);
+	}
+	for (const { mission } of publishedSites()) {
+		const params = { kind: 'mission', id: mission };
+		pages.push([
+			`/atlas/mission/${mission}/visit`,
+			visit({ params } as Parameters<typeof visit>[0])
 		]);
 	}
 	for (const { id } of publishedFigures()) pages.push([`/science/figures/${id}`, figureView(id)]);
