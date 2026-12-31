@@ -101,6 +101,16 @@ hidden or scrolled away) and is closed when the page is left.
 an animation format inside a model file (it carries no sources); recorded or licensed sounds (rights to check,
 and none from the village exists for us to use).
 
+## What a page loads
+
+A 3D page loads the viewer, the record of what it shows and the code of what it shows, and nothing else. Every other
+page loads none of the three. A page that shows one thing beside another it holds, as the hangar holds the saucer,
+takes both records; a page that only links to a model does not take it. `stack/tests/loads.spec.mjs` holds every
+route to this on the built site, and a new route declares there what it loads.
+
+The village, each dive floor, the ship's tour, the films and their sound are chunks of their own. The viewer's own
+chunk is still one for every 3D page, so a page carries parts of it that it does not use (Open questions).
+
 ## Alternatives considered
 
 - **A model of an asset with several buildings in it:** the village is no asset; every model view (apart, size, how it
@@ -122,6 +132,9 @@ each visit. Shapes from parameters are coarser than sculpted ones.
 ## Open questions
 
 - What a visit costs on a mid-range phone.
+- The viewer's one chunk still holds what only some 3D pages use: the dive's stage with the floor of the bottom (about
+  27 KB gzipped, on model pages, the visit and the tour), and take-apart, blueprint and how-it-works (about 10 KB).
+  Each would be handed the engine as the village is.
 
 ## Closing evidence
 
@@ -139,6 +152,7 @@ Into an ADR: the kind, the loading, the fallback and the measured budget.
 
 ## Changelog
 
+- 2026-12-31, v0.4: what a page loads is stated, and held by a test on the built site.
 - 2026-12-31, v0.4: the village loads only where a visit is shown, as a chunk of its own handed the engine by the
   viewer; the open point of v0.3 is closed.
 - 2026-12-31, v0.3: films are offered with reduced motion, started by a press; the sound context rests and there is
