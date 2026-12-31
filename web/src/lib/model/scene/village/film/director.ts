@@ -65,7 +65,8 @@ export interface FilmState {
 }
 
 export interface FilmSound {
-	set(on: Sound[], t: number, air: number, playing: boolean): void;
+	// `surfaced` is true in the one frame in which the eye comes up through water into air.
+	set(on: Sound[], t: number, air: number, playing: boolean, surfaced?: boolean): void;
 }
 
 export interface Director {
@@ -107,6 +108,8 @@ export function createDirector(
 	let shot = -1;
 	let back: { k: number; eye: THREE.Vector3; look: THREE.Vector3 } | null = null;
 	let sound: FilmSound | null = null;
+	// The second the sound was last told of.
+	let heard = 0;
 	let told = '';
 
 	const added: THREE.Object3D[] = [];
@@ -353,7 +356,9 @@ export function createDirector(
 			}
 			// Called last before the picture is drawn, so that the site's own craft stays away.
 			if (crafts.length && stage.standing) stage.standing.visible = false;
-			sound?.set(shotAt(film, t).shot.sound ?? [], t, dry ? 1 : 0, playing);
+			const surfaced = playing && surfacings.some((s) => s > heard && s <= t && t - heard < 0.3);
+			heard = t;
+			sound?.set(shotAt(film, t).shot.sound ?? [], t, dry ? 1 : 0, playing, surfaced);
 		},
 		take() {
 			if (held) return;

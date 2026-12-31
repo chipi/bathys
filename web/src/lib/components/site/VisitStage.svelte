@@ -194,9 +194,6 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 				>{label.text}</span
 			>
 		{/each}
-		{#if films.length && !less}
-			<FilmPlayer site={id} {films} visit={visit!} bind:watching onleave={leaveFilm} />
-		{/if}
 		<div class="mv-tools">
 			<button type="button" aria-label={words.left} onclick={() => visit?.nudge(0.35, 0, 1)}>
 				↺
@@ -226,6 +223,9 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 				</button>
 			{/if}
 		</div>
+		{#if films.length && !less}
+			<FilmPlayer site={id} {films} visit={visit!} bind:watching onleave={leaveFilm} />
+		{/if}
 		<div class="mv-foot" hidden={watching}>
 			<div class="mv-caption" aria-live="polite">
 				<p class="mv-note">{words.ours}</p>

@@ -527,6 +527,8 @@ export function createVisit(
 
 	function draw(now: number) {
 		frame = 0;
+		// A frame asked for before the film went out of sight would bring its sound back.
+		if (film && (!seen || document.hidden)) return;
 		// A film on a phone is drawn thirty times a second, which spares its battery.
 		if (film?.running && small && now - drawn < 30) return invalidate();
 		drawn = now;
