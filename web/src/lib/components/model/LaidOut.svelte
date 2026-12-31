@@ -9,10 +9,11 @@
 		parts: PartView[];
 		picture: (id: string, width: number, height: number) => string;
 		selected: string | null;
+		rim?: boolean;
 		onselect: (id: string) => void;
 	}
 
-	let { rows, parts, picture, selected, onselect }: Props = $props();
+	let { rows, parts, picture, selected, rim = false, onselect }: Props = $props();
 
 	let width = $state(0);
 	// Drawn again only when the width has changed enough to matter.
@@ -42,7 +43,7 @@
 	);
 </script>
 
-<div class="lo" bind:clientWidth={width}>
+<div class={['lo', rim && 'lo-rim']} bind:clientWidth={width}>
 	{#each laid as board (board.name)}
 		<section>
 			<h2>{board.name}</h2>
@@ -134,6 +135,9 @@
 		display: block;
 		max-inline-size: 100%;
 		block-size: auto;
+	}
+	.lo-rim img {
+		filter: drop-shadow(0 0 1px rgb(232 230 223 / 0.75));
 	}
 	.lo-name {
 		display: none;
