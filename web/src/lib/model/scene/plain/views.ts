@@ -26,6 +26,7 @@ const LOOKS: Record<string, Look> = {
 	slow: { aim: [0, -2.2, 0], from: [-0.45, 0.28, 0.85], half: [12.5, 8] },
 	bang: { aim: [-0.2, -2, 0], from: [0.25, -0.05, 1], half: [3, 3] },
 	sounder: { aim: [0, -1.5, 0], from: [0.35, -0.31, 0.9], half: WHOLE },
+	near: { aim: [1.5, -2.6, 0], from: [0.3, 0.05, 1], half: [6, 3.6] },
 	floor: { aim: [1.5, -2.6, 0], from: [0.3, 0.05, 1], half: [6, 3.6] },
 	touchdown: { aim: [0, -1.7, 0], from: [0.45, 0.05, 0.9], half: [14, 7] },
 	crack: { aim: [-0.4, -1.9, 0], from: [-0.4, 0.04, 0.9], half: [3, 2.8] },

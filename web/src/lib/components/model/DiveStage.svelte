@@ -101,9 +101,15 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	const view = $derived<View | 'hatch'>(
 		side === 'out' ? 'out' : moment?.view === 'hatch' && world?.hatch ? 'hatch' : inner
 	);
+	// The window's note says what it is; the rest of it is of the pale shape, at that stop alone.
+	const windowNote = $derived(
+		world?.plain && world.plain.sights[stop.id] !== 'pale-shape'
+			? world.window && firstSentence(world.window.note)
+			: world?.window?.note
+	);
 	const sideNote = $derived(
 		view === 'window'
-			? world?.window?.note
+			? windowNote
 			: view === 'cabin'
 				? world?.cabin?.note
 				: view === 'hatch'

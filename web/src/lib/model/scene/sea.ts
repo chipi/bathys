@@ -255,7 +255,7 @@ export function glowTexture() {
 }
 
 // Short luminous trails that come and go before the window: living light, as the accounts tell of it.
-export function glimmers(eye: THREE.Vector3, axis: THREE.Vector3) {
+function glimmers(eye: THREE.Vector3, axis: THREE.Vector3) {
 	const random = seeded(41);
 	const group = new THREE.Group();
 	const up = new THREE.Vector3(0, 1, 0);

@@ -9,7 +9,7 @@ import { DARK } from './abyss/light.ts';
 import { waterAt } from '../water.ts';
 import { buildCraft } from './craft.ts';
 import { createMaterials } from './materials.ts';
-import { beam, createSea, glimmers, glowTexture, lampsOf } from './sea.ts';
+import { beam, createSea, glowTexture, lampsOf } from './sea.ts';
 import { createStage } from './stage.ts';
 import type { Walk } from './walk/index.ts';
 import { kit } from './walk/kit.ts';
@@ -479,7 +479,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 					TubeGeometry: THREE.TubeGeometry,
 					Vector3: THREE.Vector3
 				};
-				const helpers = { beam, glimmers, glowTexture, lampsOf };
+				const helpers = { beam, glowTexture, lampsOf };
 				sea = createPlain(kit, helpers, data, world, {
 					small: stage.small,
 					reducedMotion: options.reducedMotion
