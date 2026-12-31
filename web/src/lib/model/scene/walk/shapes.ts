@@ -106,7 +106,8 @@ export function whipCurve(x: number, z: number, height: number, seed: number) {
 			const r = wide * coil;
 			return new K.Vector3(
 				x + Math.cos(a) * r,
-				base + tall * (up - 0.1 * K.step(0.8, 1, up)),
+				// The tip droops; the height given is the stalk as it stands.
+				base + (tall * (up - 0.1 * K.step(0.8, 1, up))) / 0.9,
 				z + Math.sin(a) * r + 0.34 * up * up
 			);
 		})
