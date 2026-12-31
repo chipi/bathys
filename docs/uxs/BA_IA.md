@@ -585,10 +585,10 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
-- v0.46 · 2026-12-31 · A visit to a site, a place walked round: §url-structure.
 - v0.45 · 2026-12-30 · The catalogue of data products is "What we watch", at `/data/watch` (PRD-009),
   built with UXS-021 and UXS-022: §surfaces/data, §url-structure, §surface-map. The reading list and the watch
   list of Science: §surfaces/science, §url-structure, §surface-map (UXS-007).
+- v0.46 · 2026-12-30 · A visit to a site, a place walked round: §url-structure.
 - v0.44 · 2026-12-30 · Pulse shows four views, Heat, Ice, Reefs and Slow changes: §surfaces/pulse, §url-structure,
   §surface-map (UXS-018, UXS-019, UXS-020).
 - v0.43 · 2026-12-30 · Data products proposed under `/data` (PRD-009): §surfaces/data, §url-structure, §surface-map.

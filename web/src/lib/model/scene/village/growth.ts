@@ -225,6 +225,8 @@ const PAINT = `
   col = mix(col, vec3(0.55, 0.52, 0.42), speck * 0.6 * near);
   if (pane) col = mix(was, vec3(0.3, 0.34, 0.24), smoothstep(0.4, 0.95, hold + (n3 - 0.5) * 0.5) * 0.45);
   diffuseColor.rgb = col;
+  // Rust and bare paint give off none of the paint's own dusk blue.
+  totalEmissiveRadiance *= 1.0 - 0.75 * max(wChip, wRust);
   wSkin = 1.0;
   wTouch = contact;
   // The relief: a bead along each seam, plates a little dented at their edges, blisters, the skin's fur,
@@ -262,12 +264,62 @@ const RELIEF = `
 `;
 
 // Puts the weather on a material, over whatever wear it has of its own.
-function weather(material: THREE.MeshStandardMaterial, kind: number, near: Field, deep: Field) {
+// A room held by air, as the site gives it: an axis in plan, from (x, z) to (x, z), how far the room
+// reaches from it, its middle height and half its height, and the power of its cross-section's curve.
+type Room = [number, number, number, number, number, number, number, number];
+
+/**
+ * Whether a face stands in a dry room: well inside it, or at its wall and looking in. Steel there has
+ * not stood in the sea.
+ */
+export function indoors(rooms: Room[], at: THREE.Vector3, normal: THREE.Vector3) {
+	return rooms.some(([ax, az, bx, bz, radius, y, half, power]) => {
+		const [dx, dz] = [bx - ax, bz - az];
+		const along = THREE.MathUtils.clamp(
+			((at.x - ax) * dx + (at.z - az) * dz) / (dx * dx + dz * dz || 1),
+			0,
+			1
+		);
+		const [cx, cz] = [ax + dx * along, az + dz * along];
+		const out =
+			((Math.hypot(at.x - cx, at.z - cz) / radius) ** power +
+				(Math.abs(at.y - y) / half) ** power) **
+			(1 / power);
+		if (out > 1.02) return false;
+		return (
+			out < 0.75 || (cx - at.x) * normal.x + (y - at.y) * normal.y + (cz - at.z) * normal.z > 0
+		);
+	});
+}
+
+// The same rule for every point of a surface.
+const indoorsGlsl = (rooms: number) => `
+uniform vec4 uRoomAxis[${rooms}], uRoomForm[${rooms}];
+bool indoors(vec3 at, vec3 n) {
+  for (int i = 0; i < ${rooms}; i++) {
+    vec4 axis = uRoomAxis[i], form = uRoomForm[i];
+    vec2 d = axis.zw - axis.xy;
+    float along = clamp(dot(at.xz - axis.xy, d) / max(dot(d, d), 1.0e-6), 0.0, 1.0);
+    vec2 c = axis.xy + d * along;
+    float out_ = pow(pow(length(at.xz - c) / form.x, form.w) + pow(abs(at.y - form.y) / form.z, form.w), 1.0 / form.w);
+    if (out_ <= 1.02 && (out_ < 0.75 || dot(vec3(c.x, form.y, c.y) - at, n) > 0.0)) return true;
+  }
+  return false;
+}
+`;
+
+function weather(
+	material: THREE.MeshStandardMaterial,
+	kind: number,
+	near: Field,
+	deep: Field,
+	rooms: Room[]
+) {
 	const before = material.onBeforeCompile;
 	const own = Object.hasOwn(material, 'customProgramCacheKey')
 		? material.customProgramCacheKey()
 		: String(before);
-	material.customProgramCacheKey = () => `${own}|weather|${kind}`;
+	material.customProgramCacheKey = () => `${own}|weather|${kind}|${rooms.length}`;
 	material.onBeforeCompile = (shader, renderer) => {
 		before.call(material, shader, renderer);
 		Object.assign(shader.uniforms, {
@@ -279,6 +331,12 @@ function weather(material: THREE.MeshStandardMaterial, kind: number, near: Field
 			uDeepSpan: { value: deep.span },
 			uKind: { value: kind }
 		});
+		if (rooms.length) {
+			Object.assign(shader.uniforms, {
+				uRoomAxis: { value: rooms.map((r) => new THREE.Vector4(r[0], r[1], r[2], r[3])) },
+				uRoomForm: { value: rooms.map((r) => new THREE.Vector4(r[4], r[5], r[6], r[7])) }
+			});
+		}
 		shader.vertexShader = shader.vertexShader
 			.replace('#include <common>', '#include <common>\nvarying vec3 vWorn, vWornN;')
 			.replace(
@@ -296,8 +354,23 @@ function weather(material: THREE.MeshStandardMaterial, kind: number, near: Field
         }`
 			);
 		shader.fragmentShader = shader.fragmentShader
-			.replace('#include <common>', `#include <common>\n${GLSL}`)
-			.replace('#include <color_fragment>', `#include <color_fragment>\n${PAINT}`)
+			.replace(
+				'#include <common>',
+				`#include <common>\n${GLSL}${rooms.length ? indoorsGlsl(rooms.length) : ''}`
+			)
+			.replace(
+				'#include <color_fragment>',
+				rooms.length
+					? `#include <color_fragment>
+        vec3 wasColor = diffuseColor.rgb, wasGlow = totalEmissiveRadiance;
+        ${PAINT}
+        if (indoors(vWorn, normalize(vWornN) * (gl_FrontFacing ? 1.0 : -1.0))) {
+          diffuseColor.rgb = wasColor;
+          totalEmissiveRadiance = wasGlow;
+          wSkin = wChip = wRust = wSilt = wLive = wHigh = wTouch = 0.0;
+        }`
+					: `#include <color_fragment>\n${PAINT}`
+			)
 			.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${ROUGH}`)
 			.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${RELIEF}`);
 	};
@@ -432,6 +505,7 @@ export function growth(
 	// Where the few bodies may sit: at seams and feet, and under rims.
 	const seats: Seat[] = [];
 	const finishes = new Map<string, string>();
+	const rooms = buildings.flatMap((one) => one.rooms ?? []) as Room[];
 	const take = (
 		geometry: THREE.BufferGeometry,
 		id: string,
@@ -451,9 +525,19 @@ export function growth(
 			});
 		}
 		if (!painted) return;
-		edges(geometry, (at) => all.push({ at, channel: 0 }));
+		edges(geometry, (at) => {
+			// No seam in a dry room gathers rust.
+			if (
+				!rooms.some((room) =>
+					indoors([room], at, v(0, 0, 0).set(room[0] - at.x, room[5] - at.y, room[1] - at.z))
+				)
+			) {
+				all.push({ at, channel: 0 });
+			}
+		});
 		const holds = SEAM.test(id) || /leg|lead|shell|dome|hull|join/.test(id);
 		points(geometry, holds ? 14 : 0, random, (at, normal) => {
+			if (indoors(rooms, at, normal)) return;
 			const foot = at.y < (at.y < -16 ? -27 : -12) + 0.6;
 			if (SEAM.test(id) || foot || normal.y < -0.3) {
 				seats.push({ at, normal: normal.clone(), of, layer });
@@ -510,7 +594,7 @@ export function growth(
 			const kind = kindOf(finishes.get(material.color.getHexString()) ?? '');
 			if (kind === undefined) return;
 			worn.add(material);
-			weather(material, kind, near, deep);
+			weather(material, kind, near, deep, rooms);
 		});
 	}
 

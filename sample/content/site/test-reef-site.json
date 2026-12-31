@@ -637,7 +637,8 @@
       "turn": 0,
       "dry": true,
       "near": 15,
-      "leave": ["window"]
+      "leave": ["window"],
+      "rooms": [[4, 2, 5, 2, 1.0, -11, 1.0, 4]]
     },
     {
       "model": "test-house",

@@ -34,9 +34,11 @@ interface Sweep {
 	dome?: number;
 	// Or closed by two flat faces that run this far beyond `to` and meet in an upright ridge.
 	wedge?: number;
+	// A round opening through the underside: where it is in plan, and its radius.
+	hole?: V;
 }
 
-export function sweep({ section, from, to, closed, caps, round_end, dome, wedge }: Sweep) {
+export function sweep({ section, from, to, closed, caps, round_end, dome, wedge, hole }: Sweep) {
 	const start = new THREE.Vector3(...from);
 	const along = new THREE.Vector3(...to).sub(start);
 	const length = along.length();
@@ -106,7 +108,44 @@ export function sweep({ section, from, to, closed, caps, round_end, dome, wedge 
 		points.push(middle.toArray() as V);
 		for (let i = 0; i < n; i++) index.push([last + i, points.length - 1, last + ((i + 1) % n)]);
 	}
-	return faceted(points, index);
+	if (!hole) return faceted(points, index);
+	const below = start.y + section.reduce((sum, [, v]) => sum + v, 0) / n;
+	return faceted(points, pierced(points, index, hole, below));
+}
+
+// The faces of an underside with a round opening cut through them: those that reach it are halved until
+// small, and those whose middle lies inside it are left out.
+function pierced(points: V[], index: number[][], [x, z, radius]: V, below: number) {
+	const centre = new THREE.Vector3(x, 0, z);
+	const near = new THREE.Vector3();
+	const flat = new THREE.Triangle();
+	const kept: number[][] = [];
+	const waiting = [...index];
+	while (waiting.length) {
+		const face = waiting.pop()!;
+		const [a, b, c] = face.map((at) => points[at]);
+		flat.a.set(a[0], 0, a[2]);
+		flat.b.set(b[0], 0, b[2]);
+		flat.c.set(c[0], 0, c[2]);
+		const low = Math.min(a[1], b[1], c[1]) < below;
+		if (!low || flat.closestPointToPoint(centre, near).distanceTo(centre) >= radius) {
+			kept.push(face);
+			continue;
+		}
+		const long = [0, 1, 2].map((i) => {
+			const [p, q] = [points[face[i]], points[face[(i + 1) % 3]]];
+			return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+		});
+		const worst = long.indexOf(Math.max(...long));
+		if (long[worst] > 0.08) {
+			const [p, q, r] = [face[worst], face[(worst + 1) % 3], face[(worst + 2) % 3]];
+			const middle = points.push(points[p].map((v, k) => (v + points[q][k]) / 2) as V) - 1;
+			waiting.push([p, middle, r], [middle, q, r]);
+		} else if (Math.hypot((a[0] + b[0] + c[0]) / 3 - x, (a[2] + b[2] + c[2]) / 3 - z) >= radius) {
+			kept.push(face);
+		}
+	}
+	return kept;
 }
 
 export function prism({
