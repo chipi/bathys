@@ -1,7 +1,7 @@
 // Jules, the great barracuda that hung under a support ship at Conshelf Two: built from measured
 // sections, painted in code, at two levels of detail, and alive in small ways.
-import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as THREE from './lent.ts';
+import { mergeGeometries } from './lent.ts';
 import type { Life } from '#lib/site/types.ts';
 import { hide, levels, loft, paintTexture, sheet, swim, type Swim } from './beast.ts';
 import { seeded } from './noise.ts';

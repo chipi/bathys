@@ -1,5 +1,5 @@
 // The bubbles that stand in the village: what rises from its hatches and from those who breathe.
-import * as THREE from 'three';
+import * as THREE from './lent.ts';
 import type { SiteData } from '#lib/site/types.ts';
 import { seeded } from './noise.ts';
 

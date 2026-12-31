@@ -1,6 +1,6 @@
 # RFC-024 — A site is visited: its shape, loading and views
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/craft-model · TA §contracts/curated-files · TA §constraints/performance-gate ·
 > TA §constraints/webgl2-with-fallback  
 > **Related** · [RFC-021](RFC-021-craft-models-data-loading-and-views.md),
@@ -55,7 +55,7 @@ closed dome, and from above it, what cannot be seen is not drawn.
 
 **The page.** `/atlas/mission/{id}/visit` is prerendered with a still, every stop and how each thing is known. The
 geometry data is a second prerendered file, `/site/{id}.json`, holding none of the page's words. The viewer is the
-craft models' module: a visit is one more stage of it. Coral, animals and bubbles are built after the first frame
+craft models' module: a visit is one more stage of it, and the village's own code is a chunk that module asks for. Coral, animals and bubbles are built after the first frame
 is on the screen. The mission's, the place's and each asset's panel link to the visit.
 
 **The reef.** The profile is swept along its length and broken into ledges and cracks by seeded noise, so that it is
@@ -107,21 +107,21 @@ and none from the village exists for us to use).
   works, blueprint) would have to say that it does not apply.
 - **A scene on the mission's own file:** a mission is a catalogue card; a thousand parts do not belong in it.
 - **A mesh file (glTF):** carries no sources and no confidence, and adds a binary to a content store made of text.
-- **A viewer module of its own, fetched by the visit page alone:** the build refuses any second door to Three.js
-  (`web/scripts/model-chunks.mjs`). This was set aside when the village cost about 10 KB gzipped; it now costs far
-  more (see Trade-offs), and the question is open again.
+- **A second module that loads Three.js itself, fetched by the visit page alone:** the build refuses any second door
+  to Three.js (`web/scripts/model-chunks.mjs`).
 
 ## Trade-offs
 
-Every craft page fetches the village's code with the viewer: about 48 KB gzipped of the viewer's 242 KB, against a
-limit of 250 KB (measured on 2026-12-31 by building with and without it). A reef built in the browser costs time on a phone at
+The village is a chunk of its own, about 49 KB gzipped, that the viewer asks for when a visit opens; the engine it
+draws with is handed to it, named class by class (`village/kit.ts`), and held for its files (`village/lent.ts`).
+No model page or dive fetches it, and the viewer is 192 KB against a limit of 250 KB, from 242 KB with the village
+inside. A visit pays for it with a second file: on a slowed phone it is ready about 0.3 s later than with one, and
+the other 3D pages about 0.2 s sooner (measured on 2026-12-31). A reef built in the browser costs time on a phone at
 each visit. Shapes from parameters are coarser than sculpted ones.
 
 ## Open questions
 
 - What a visit costs on a mid-range phone.
-- The village has to leave the viewer's module for one of its own, fetched when a visit is opened, as the tour's code
-  is. With 8 KB left under the limit, the next shared change or the next animal can break the build.
 
 ## Closing evidence
 
@@ -139,6 +139,8 @@ Into an ADR: the kind, the loading, the fallback and the measured budget.
 
 ## Changelog
 
+- 2026-12-31, v0.4: the village loads only where a visit is shown, as a chunk of its own handed the engine by the
+  viewer; the open point of v0.3 is closed.
 - 2026-12-31, v0.3: films are offered with reduced motion, started by a press; the sound context rests and there is
   one at most; the village's share of the viewer is corrected from about 10 KB to about 48 KB, and moving it out is an
   open question.

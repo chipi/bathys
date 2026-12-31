@@ -1,7 +1,7 @@
 // What the moray, the triggerfish, the sardines and the parrot share beside `beast.ts`: a skin painted
 // by place on the animal, eyes in their sockets, and fins that ripple from a still root.
-import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as THREE from './lent.ts';
+import { mergeGeometries } from './lent.ts';
 import { hide, monotone, paintTexture, sheet, type Section, type Swim } from './beast.ts';
 
 export type Rgb = readonly [number, number, number];

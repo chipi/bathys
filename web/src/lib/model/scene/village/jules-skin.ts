@@ -1,7 +1,7 @@
 // Jules's colours, painted in code: our own small pictures, free of anyone's rights. The body is
 // painted by where each point stands seen from the side, after the marks the sources give: dark
 // blue-green back, silver flank, white belly, bars above the lateral line, inky blotches low behind.
-import * as THREE from 'three';
+import * as THREE from './lent.ts';
 import { paintTexture } from './beast.ts';
 import { noise } from './noise.ts';
 import { BARS, BLOTCHES, BODY, CORNER, FINS, gillAt, lineAt, outline } from './jules-shape.ts';
@@ -26,7 +26,10 @@ const mix = (a: Rgb, b: Rgb, t: number): Rgb => [
 	a[2] + (b[2] - a[2]) * t
 ];
 const lit = (c: Rgb, by: number): Rgb => [c[0] * by, c[1] * by, c[2] * by];
-const { clamp, smoothstep } = THREE.MathUtils;
+// Asked of the engine at each use: it is handed over only as a visit opens.
+const clamp = (v: number, low: number, high: number) => THREE.MathUtils.clamp(v, low, high);
+const smoothstep = (v: number, low: number, high: number) =>
+	THREE.MathUtils.smoothstep(v, low, high);
 const speck = (x: number, y: number) => noise(x, y, 0.37);
 const soft = (d: number, edge: number) => 1 - smoothstep(d, -edge, edge);
 

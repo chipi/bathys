@@ -5,6 +5,7 @@ import type { SiteData } from '#lib/site/types.ts';
 import type { SceneData } from '../types.ts';
 import { kit as tourKit } from './tour/kit.ts';
 import type { Visit, VisitOptions } from './village/visit.ts';
+import { kit as villageKit } from './village/kit.ts';
 import { buildCraft, type PartMesh } from './craft.ts';
 import { holdIn } from './held.ts';
 import { createMaterials } from './materials.ts';
@@ -320,8 +321,18 @@ export function createViewer(
 	};
 }
 
-// A site walked round is one more stage of the same viewer.
-export { createVisit, type Visit } from './village/visit.ts';
+// A site walked round is one more stage of the same viewer, and loads its own part when a visit opens.
+export type { Visit } from './village/visit.ts';
+
+export async function createVisit(
+	container: HTMLElement,
+	data: SiteData,
+	craft: SceneData | null,
+	options: VisitOptions
+): Promise<Visit> {
+	const { openVisit } = await import('./village/visit.ts');
+	return openVisit(villageKit, container, data, craft, options);
+}
 
 // A ship walked through loads its own part with its page.
 export async function createTour(

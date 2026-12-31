@@ -6,6 +6,7 @@ import type { SceneData } from '../../types.ts';
 import type { Visit, VisitOptions } from '../village/visit.ts';
 import { posed } from './figures.ts';
 import type { TourKit } from './kit.ts';
+import { createPeople } from '../village/people.ts';
 import { createChamber } from './chamber.ts';
 import { gather } from './merge.ts';
 import { createRooms, openingOf, ROOMS } from './rooms.ts';
@@ -116,7 +117,7 @@ export function tour(
 		held.group.rotation.y = data.saucer!.turn;
 		scene.add(held.group);
 	}
-	const maker = kit.createPeople(three as unknown as Parameters<TourKit['createPeople']>[0]);
+	const maker = createPeople(three as unknown as Parameters<typeof createPeople>[0]);
 	const figures = data.figures.map((one, i) => posed(maker, one, i));
 	const people = new Map<string, T.Group>();
 	data.figures.forEach(({ group }, i) => {

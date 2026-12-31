@@ -1,5 +1,5 @@
 // The water itself: its colour by depth at evening, the surface seen from below, and what drifts in it.
-import * as THREE from 'three';
+import * as THREE from './lent.ts';
 import type { Water } from '#lib/site/types.ts';
 import { seeded } from './noise.ts';
 

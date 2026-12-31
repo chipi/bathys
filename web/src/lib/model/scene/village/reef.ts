@@ -1,8 +1,8 @@
 // The reef: the cut through it swept along its length, broken into ledges, overhangs and cracks, then
 // coral set on the rock itself. Its depths are the site file's; its shape, its coral and their places are
 // illustration, and the page says so.
-import * as THREE from 'three';
-import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as THREE from './lent.ts';
+import { mergeGeometries, toCreasedNormals } from './lent.ts';
 import type { CoralKind, Reef, SiteData } from '#lib/site/types.ts';
 import { noise, seeded } from './noise.ts';
 
@@ -14,7 +14,7 @@ interface Station {
 	ny: number;
 }
 
-const smooth = THREE.MathUtils.smoothstep;
+const smooth = (v: number, low: number, high: number) => THREE.MathUtils.smoothstep(v, low, high);
 
 function stations(profile: [number, number][], small: boolean): Station[] {
 	const out: Station[] = [];
@@ -138,9 +138,16 @@ export function ground(reef: Reef, small: boolean): Ground & { crack: Float32Arr
 export type Lamps = SiteData['lights'];
 
 /** A lamp that moves, on a craft: where it is and how far it reaches, and the way it points. */
+let lampAt: { value: THREE.Vector4 } | undefined;
+let lampTo: { value: THREE.Vector3 } | undefined;
+// Made at first use, once the engine is there.
 export const craftLamp = {
-	at: { value: new THREE.Vector4() },
-	to: { value: new THREE.Vector3(1, 0, 0) }
+	get at() {
+		return (lampAt ??= { value: new THREE.Vector4() });
+	},
+	get to() {
+		return (lampTo ??= { value: new THREE.Vector3(1, 0, 0) });
+	}
 };
 
 const NOISE = /* glsl */ `

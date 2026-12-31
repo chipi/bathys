@@ -33,12 +33,10 @@ import { heldCraft } from '../held.ts';
 import { createMaterials } from '../materials.ts';
 import { createStage } from '../stage.ts';
 import { createSurface } from '../surface.ts';
-import { createPeople } from '../village/people.ts';
 
 export const kit = {
 	buildCraft,
 	createMaterials,
-	createPeople,
 	createStage,
 	createSurface,
 	heldCraft,

@@ -1,9 +1,10 @@
 // A village's buildings, each drawn from its own model: the same parts and shapes as on its page, set where
 // the site says. A part of the model's `lid` shell is what a stop takes off to look in; a `fine` one is drawn
 // only from close by.
-import * as THREE from 'three';
+import * as THREE from './lent.ts';
+import { buildCopies } from './lent.ts';
 import type { SiteBuilding, SiteData } from '#lib/site/types.ts';
-import { buildCopies, type ShapedPart } from '../geometry.ts';
+import type { ShapedPart } from '../geometry.ts';
 import type { Placed } from './visit.ts';
 
 export function piecesOf({ group, position, turn, dry, data }: SiteBuilding): Placed[] {

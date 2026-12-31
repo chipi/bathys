@@ -1,7 +1,8 @@
 // The village's own parts, beside the models': the model's shapes, and a ring drawn coarsely.
-import * as THREE from 'three';
+import * as THREE from './lent.ts';
+import { buildCopies } from './lent.ts';
 import type { SitePart } from '#lib/site/types.ts';
-import { buildCopies, type ShapedPart } from '../geometry.ts';
+import type { ShapedPart } from '../geometry.ts';
 
 type V = [number, number, number];
 
