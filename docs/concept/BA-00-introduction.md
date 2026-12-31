@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.20 · Draft · December 2026
+> v0.21 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -143,7 +143,7 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 
 | Document | Version | Status |
 |----------|---------|--------|
-| BA-00 Introduction | v0.20 | Glossary: Data product; Expeditions, Ships and machines, Long read |
+| BA-00 Introduction | v0.21 | Glossary: Film; Data product; Expeditions, Ships and machines, Long read |
 | BA-01 Vision | v0.6 | News, incidents and corpus removed; MCP deferred |
 | BA-02 Project Concept | v0.13 | Science holds eleven sections, the coral reef section among them |
 | BA-03 Data Catalog | v0.10 | The Natural Earth coastline of the maps drawn by code |
@@ -972,7 +972,7 @@ A running sum of recent heat at a reef. Coral Reef Watch counts
 every HotSpot of 1 °C or more over the last 12 weeks, each day
 as a seventh of a week. One week at 1 °C above the hottest usual
 month makes 1 degree heating week. Alert Level 2 starts at 8
-(BA-02 §5).
+(BA-02 §5). Pulse calls one a heat week.
 
 **Diel vertical migration**
 A daily journey that many sea animals make, up towards the surface
@@ -1107,6 +1107,10 @@ lists some as "Journeys".
 Chinese manned deep-sea submersible. Reached Challenger Deep
 November 2020 with a crew of three, to 10,909m. Active.
 Operated by IDSSE.
+
+**Film**
+A short run inside a visit's three-dimensional scene, made of shots on one clock, that starts with a press and can
+be taken hold of at any moment. Its sentences have sources, and the screen says what in it is our own (RFC-024).
 
 **Final (product state)**
 A day's value from NCEI's final file, which replaces the
@@ -2552,6 +2556,7 @@ coral uses, and they give many corals their colour.
 
 ## Changelog
 
+- v0.21 · 2026-12-30 · Glossary: added Film.
 - v0.20 · 2026-12-30 · Glossary: added Data product.
 - v0.19 · 2026-12-30 · Glossary: added Expeditions and Ships and machines, the names a reader sees for missions and
   research assets, and Long read.

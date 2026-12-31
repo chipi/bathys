@@ -110,32 +110,36 @@ def daily(year: int, days: int) -> list[date]:
 
 
 def test_a_claim_that_the_series_do_not_bear_out_is_refused() -> None:
-    dates = [*daily(2024, 40), *daily(2025, 40)]
-    series = {"ocean": [1.0] * 40 + [2.0] * 40}
-    warmest = {"kind": "warmest-years-are-last", "series": "ocean", "count": 1}
+    dates = [*daily(2024, 366), *daily(2025, 365)]
+    series = {"ocean": [1.0] * 366 + [2.0] * 365}
+    warmest = {"kind": "warmest-years", "series": "ocean", "count": 1}
+    above = {"kind": "latest-mostly-above", "series": "ocean", "base": [2024, 2024]}
+    level = {"kind": "warmest-two-level", "series": "ocean", "within": 0.05}
+    named = [
+        {"series": "ocean", "kind": "warmest-years", "years": [2025]},
+        {"series": "ocean", "kind": "latest-mostly-above", "year": 2025},
+        {"series": "ocean", "kind": "warmest-two-level", "years": [2024, 2025]},
+    ]
     built.check_claims(
-        [
-            warmest,
-            {"kind": "latest-mostly-above", "series": "ocean", "base": [2024, 2024]},
-            {"kind": "highest-to-date", "series": "ocean", "date": "2025-01-01"},
-        ],
+        [warmest, above, {"kind": "highest-to-date", "series": "ocean", "date": "2025-01-01"}],
         dates,
         series,
+        named,
     )
 
     peak = {"kind": "highest-to-date", "series": "ocean", "date": "2025-01-01"}
     built.check_claims([{**peak, "value": 2.0}], dates, series)
     for claim in (
         {**peak, "value": 2.1},
-        {"kind": "warmest-two-level", "series": "ocean", "years": [2024, 2025], "within": 0.05},
+        level,
         {"kind": "highest-to-date", "series": "ocean", "date": "2025-01-02"},
-        {"kind": "warmest-years-are-last", "series": "med", "count": 1},
+        {"kind": "warmest-years", "series": "med", "count": 1},
         {"kind": "no-such-kind", "series": "ocean"},
     ):
         with pytest.raises(built.ClaimFailed):
-            built.check_claims([claim], dates, series)
+            built.check_claims([claim], dates, series, named)
     with pytest.raises(built.ClaimFailed):
-        built.check_claims([warmest], dates, {"ocean": [2.0] * 40 + [1.0] * 40})
+        built.check_claims([warmest], dates, {"ocean": [2.0] * 366 + [1.0] * 365}, named)
 
 
 def test_claims_are_read_from_a_list_or_from_a_figures_content_file() -> None:

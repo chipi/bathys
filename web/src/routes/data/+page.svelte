@@ -4,6 +4,8 @@
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import { shortDay } from '#lib/components/ui/format.ts';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
+	import DataTabs from '#lib/components/watch/DataTabs.svelte';
+	import WatchBlock from '#lib/components/watch/WatchBlock.svelte';
 	import { data as words, globe, live as liveWords } from '#lib/strings/index.ts';
 	import { citeId, sourcesLine, type ShownDataset } from './snapshot.ts';
 
@@ -58,7 +60,10 @@
 	<header class="src-head">
 		<h1>{words.pages.sources}</h1>
 		<p>{line}</p>
+		<DataTabs here="sources" />
 	</header>
+
+	<WatchBlock />
 
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex (the keyboard has to reach a box that scrolls) -->
 	<div class="table-scroll" role="region" aria-label={text.table} tabindex="0">

@@ -44,6 +44,19 @@ export function modelDataAddress(assetId: string): string {
 	return `/model/${assetId}.json`;
 }
 
+// The place a mission built, walked round, and the geometry its stage fetches.
+export function visitAddress(mission: string): string {
+	return `${entryAddress('mission', mission)}/visit`;
+}
+
+export function siteDataAddress(id: string): string {
+	return `/site/${id}.json`;
+}
+
+export function filmDataAddress(site: string, film: string): string {
+	return `/site/${site}/${film}.json`;
+}
+
 export function sectionAddress(id: string): string {
 	return `/science/${id}`;
 }
@@ -54,6 +67,10 @@ export function articleAddress(section: string, id: string): string {
 
 export function figureAddress(id: string): string {
 	return `/science/figures/${id}`;
+}
+
+export function listAddress(list: 'reading' | 'watching'): string {
+	return list === 'reading' ? '/science/reading-list' : '/science/watch-list';
 }
 
 export function storyAddress(id: string): string {
@@ -78,6 +95,9 @@ export function viewAddress(id: string): string | undefined {
 	if (id === 'pulse') return '/pulse';
 	// The Globe has no heatwave layer; the strong areas are listed on Pulse.
 	if (id === 'pulse-heatwaves') return '/pulse#ev-h';
+	if (id === 'pulse-ice') return '/pulse/ice';
+	if (id === 'pulse-reefs') return '/pulse/reefs';
+	if (id === 'pulse-slow-changes') return '/pulse/slow-changes';
 	if (id === 'sources') return '/data';
 	// The Globe's layers have no address yet.
 	if (id.startsWith('globe-')) return '/globe';

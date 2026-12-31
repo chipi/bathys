@@ -274,5 +274,40 @@
 		"source_page_url": "https://example.org/auv-dive",
 		"own": true,
 		"caption": "The made-up dive of AUV Test Drifter."
+	},
+	"cover-test-picture-book": {
+		"file": "img/sample/cover-test-picture-book.jpg",
+		"title": "The Made-up Picture Book",
+		"author_or_credit": "An invented publisher",
+		"licence": "Shown small, to identify the work; all rights with the holder",
+		"licence_id": "identification-thumbnail",
+		"source_page_url": "https://example.org/lists/picture-book",
+		"taken": "2026-01-02",
+		"sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+		"bytes": 1,
+		"no_master": "A made-up cover."
+	},
+	"test-ship-model": {
+		"file": "img/sample/test-ship-model.png",
+		"title": "A made-up picture: the model of RV Test Petrel",
+		"author_or_credit": "Bathys sample",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"licence_url": "https://example.org/licence",
+		"source_page_url": "https://example.org/test-ship-model",
+		"own": true,
+		"caption": "A made-up view: the model of RV Test Petrel."
+	},
+	"test-ship-side": {
+		"file": "img/sample/test-ship-side.png",
+		"title": "A made-up picture: the side of RV Test Petrel",
+		"author_or_credit": "Bathys sample",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"licence_url": "https://example.org/licence",
+		"source_page_url": "https://example.org/test-ship-side",
+		"own": true,
+		"caption": "A made-up view: the side of RV Test Petrel.",
+		"alt": "A made-up drawing of a ship from the side."
 	}
 }

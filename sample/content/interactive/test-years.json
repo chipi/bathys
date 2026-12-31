@@ -23,11 +23,15 @@
 			"area": "A made-up area.",
 			"says": [
 				{
-					"text": "The two warmest test years are the last two, to {to}.",
+					"text": "The two warmest whole test years are {years}.",
 					"claim": {
-						"kind": "warmest-years-are-last",
+						"kind": "warmest-years",
 						"series": "ocean",
-						"count": 2
+						"count": 2,
+						"years": [
+							1982,
+							1983
+						]
 					}
 				}
 			]
@@ -46,13 +50,14 @@
 			"area": "A made-up area.",
 			"says": [
 				{
-					"text": "In this test box 1983 and 1984 are level.",
+					"text": "In this test box the warmest whole years are {years}, level with each other.",
+					"otherwise": "In this test box the warmest whole year is {years}.",
 					"claim": {
 						"kind": "warmest-two-level",
 						"series": "med",
 						"years": [
-							1983,
-							1984
+							1982,
+							1983
 						],
 						"within": 0.05
 					}
@@ -81,10 +86,11 @@
 			"area": "A made-up area.",
 			"says": [
 				{
-					"text": "On most test days the newest year is above the first.",
+					"text": "On most test days of {year} the sea is above the first.",
 					"claim": {
 						"kind": "latest-mostly-above",
 						"series": "coral",
+						"year": 1983,
 						"base": [
 							1982,
 							1982

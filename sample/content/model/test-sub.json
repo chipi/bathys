@@ -1383,6 +1383,222 @@
 			18,
 			30
 		],
+		"bottom": {
+			"datum_m": 9000,
+			"ours": "A made-up floor with made-up animals, drawn to try the page.",
+			"outside": "A made-up line on a view nobody had.",
+			"current": {
+				"toward": 90,
+				"speed": 0.05
+			},
+			"cliff": {
+				"north": -18,
+				"drop": 6,
+				"east": [
+					10,
+					20
+				]
+			},
+			"rises": [
+				{
+					"at": [
+						0,
+						16
+					],
+					"radius": 14,
+					"height": 3
+				}
+			],
+			"chimneys": [
+				{
+					"at": [
+						0,
+						15
+					],
+					"height": 3,
+					"radius": 1,
+					"shrimp": 120,
+					"anemones": 6,
+					"snails": 12,
+					"breaks": false
+				},
+				{
+					"at": [
+						-4,
+						13
+					],
+					"height": 2,
+					"radius": 0.7,
+					"shrimp": 30,
+					"anemones": 2,
+					"snails": 0,
+					"breaks": true
+				}
+			],
+			"broken_from": "leaving",
+			"field": {
+				"at": [
+					12,
+					20
+				],
+				"radius": 2,
+				"anemones": 8,
+				"snails": 12
+			},
+			"chimlets": {
+				"at": [
+					6,
+					14
+				],
+				"radius": 1.5,
+				"stars": 6
+			},
+			"lobsters": [
+				[
+					5,
+					9
+				]
+			],
+			"rattail": [
+				-6,
+				8
+			],
+			"things": [
+				{
+					"kind": "experiment",
+					"at": [
+						-3.0,
+						6
+					],
+					"turn": 0,
+					"from": "floor",
+					"until": "surface"
+				},
+				{
+					"kind": "marker",
+					"at": [
+						-1.8,
+						6
+					],
+					"turn": 0,
+					"from": "floor",
+					"until": "surface"
+				},
+				{
+					"kind": "bone",
+					"at": [
+						-0.6000000000000001,
+						6
+					],
+					"turn": 0,
+					"from": "floor",
+					"until": "surface"
+				},
+				{
+					"kind": "wood",
+					"at": [
+						0.5999999999999996,
+						6
+					],
+					"turn": 0,
+					"from": "floor",
+					"until": "surface"
+				},
+				{
+					"kind": "plates",
+					"at": [
+						1.7999999999999998,
+						6
+					],
+					"turn": 0,
+					"from": "floor",
+					"until": "surface"
+				}
+			],
+			"stops": {
+				"floor": {
+					"at": [
+						0,
+						0
+					],
+					"heading": 0,
+					"up": 0,
+					"eye": [
+						6,
+						3,
+						6
+					],
+					"aim": [
+						4,
+						0.5,
+						0
+					],
+					"phone": {
+						"eye": [
+							8.399999999999999,
+							3,
+							8.399999999999999
+						],
+						"aim": [
+							4,
+							0.5,
+							0
+						]
+					},
+					"seen": {
+						"text": "A made-up chimney stands ahead.",
+						"citations": [
+							{
+								"key": "s1"
+							}
+						]
+					},
+					"reach": [
+						6,
+						0.3,
+						0.5
+					]
+				},
+				"leaving": {
+					"at": [
+						0,
+						0
+					],
+					"heading": 0,
+					"up": 0,
+					"eye": [
+						6,
+						3,
+						6
+					],
+					"aim": [
+						4,
+						0.5,
+						0
+					],
+					"phone": {
+						"eye": [
+							8.399999999999999,
+							3,
+							8.399999999999999
+						],
+						"aim": [
+							4,
+							0.5,
+							0
+						]
+					},
+					"seen": {
+						"text": "A made-up top lies broken.",
+						"citations": [
+							{
+								"key": "s1"
+							}
+						]
+					}
+				}
+			}
+		},
 		"view": {
 			"dir": [
 				0.62,

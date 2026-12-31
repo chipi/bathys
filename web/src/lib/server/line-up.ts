@@ -1,10 +1,10 @@
-// The craft that have a model, each as an outline to one scale, for the page that stands them side
-// by side. A craft appears when its model file exists.
+// Everything that has a model, each as an outline to one scale, for the page that stands them side by side:
+// craft, ships and the buildings of a site. One appears when its model file exists.
 import { modelAddress } from '#lib/address.ts';
-import { silhouette } from '#lib/model/silhouette.ts';
 import type { ModelFile } from '#lib/model/types.ts';
 import { content } from './content';
 import { publishedModels, stillOf } from './models';
+import { modelOutline } from './outlines';
 
 export interface LineCraft {
 	id: string;
@@ -17,7 +17,10 @@ export interface LineCraft {
 	height: number;
 	// The side view, cut to the outline; without one the outline stands.
 	picture?: { src: string; alt: string; credit: string };
-	length?: { metres: number; measure: string };
+	ship: boolean;
+	building: boolean;
+	// `about`: the size is a rough one, and is said so before it.
+	length?: { metres: number; measure: string; about?: boolean };
 	year?: string;
 	depth?: { metres: number; note: string };
 }
@@ -39,16 +42,23 @@ export function boxOf(path: string) {
 	return { left, top, width: right - left, height: bottom - top };
 }
 
-// Tracing an outline builds every part of a model: it is done once for each model read.
+// An outline is asked for by the hash of its whole model: that is done once for each model read.
 const outlines = new WeakMap<ModelFile, string>();
 
 function outlineOf(model: ModelFile) {
 	let found = outlines.get(model);
 	if (found === undefined) {
-		found = silhouette(model.parts, model.size?.leave_out ?? [], model.size?.turn ?? 0);
+		found = modelOutline(model);
 		outlines.set(model, found);
 	}
 	return found;
+}
+
+// A record writes "tall, about" where the size is a rough one. Read after the number that leaves
+// "about" standing alone, so it is taken to the front: "about 2 m tall".
+export function measureOf(written: string) {
+	const measure = written.replace(/, about\b/, '');
+	return measure === written ? { measure } : { measure, about: true };
 }
 
 function craft(model: ModelFile): LineCraft[] {
@@ -58,14 +68,17 @@ function craft(model: ModelFile): LineCraft[] {
 	const asset = content().kinds.get('asset')?.get(model.id) as Asset | undefined;
 	const said = model.lineup;
 	const picture = model.side ? stillOf(model, model.side) : undefined;
-	const depth = said
-		? { metres: said.depth_m, note: said.depth_note }
-		: asset?.depth
+	const ship = said?.kind === 'ship';
+	const depth = said?.depth_m
+		? { metres: said.depth_m, note: said.depth_note ?? '' }
+		: asset?.depth && !ship
 			? { metres: asset.depth, note: asset.depthNote ?? '' }
 			: undefined;
 	return [
 		{
 			id: model.id,
+			ship,
+			building: model.of === 'building',
 			name: model.name,
 			href: modelAddress(model.id),
 			outline,
@@ -73,7 +86,7 @@ function craft(model: ModelFile): LineCraft[] {
 			width,
 			height,
 			...(picture && { picture }),
-			...(said && { length: { metres: said.length_m, measure: said.measure } }),
+			...(said && { length: { metres: said.length_m, ...measureOf(said.measure) } }),
 			year: said ? String(said.year) : asset?.years,
 			...(depth && { depth })
 		}

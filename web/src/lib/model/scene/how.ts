@@ -6,6 +6,7 @@ import { buildCraft } from './craft.ts';
 import { createExplain } from './explain.ts';
 import { corners, tight } from './frame.ts';
 import { createMaterials } from './materials.ts';
+import { holdIn } from './held.ts';
 import { sectionFaces } from './section.ts';
 import { createStage } from './stage.ts';
 
@@ -45,6 +46,10 @@ export function createHow(container: HTMLElement, data: SceneData, options: HowO
 	const materials = createMaterials(data, planes);
 	const craft = buildCraft(data, materials, renderer, stage.small);
 	scene.add(craft.group);
+	const release = holdIn(scene, data, renderer, stage.small, () => {
+		stage.changed();
+		invalidate();
+	});
 	stage.floor.visible = false;
 	const homes = new Map(craft.meshes.map((mesh) => [mesh, mesh.position.clone()]));
 	const byId = new Map(data.parts.map((part) => [part.id, part]));
@@ -354,6 +359,7 @@ export function createHow(container: HTMLElement, data: SceneData, options: HowO
 				o.geometry.dispose();
 				(o.material as THREE.Material).dispose();
 			});
+			release();
 			craft.dispose();
 			materials.dispose();
 			stage.dispose();

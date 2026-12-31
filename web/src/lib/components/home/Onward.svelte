@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Latin from '#lib/components/model/Latin.svelte';
+	import { markLatin } from '#lib/latin.ts';
 	import { pageHref } from '#lib/components/shell/links.ts';
 	import { home as words } from '#lib/strings/index.ts';
 	import type { Piece, Way } from './types.ts';
@@ -14,7 +16,7 @@
 				<a href={pageHref(piece.path.split('/').slice(0, 2).join('/'), false) && piece.path}>
 					<span class="r-kind label">{piece.label}</span>
 					<span class="r-title">
-						{piece.title}{#if piece.latin}, <i class="latin">{piece.latin}</i>{/if}
+						{piece.title}{#if piece.latin}, <Latin text={markLatin(piece.latin)} />{/if}
 					</span>
 					<span class="r-meta">{piece.meta}</span>
 				</a>

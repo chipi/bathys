@@ -26,6 +26,14 @@
     "position": { "$ref": "bathys:common#/$defs/position" },
     "geometry": { "type": "object" },
     "no_position": { "type": "string", "minLength": 10 },
+    "warm_water_corals": {
+      "description": "false on a reef that holds no warm-water corals: deep, cold or temperate. Such a reef is left out of the reef heat product.",
+      "type": "boolean"
+    },
+    "short_name": {
+      "description": "A shorter name, where a list or a map has no room for the whole one.",
+      "$ref": "bathys:common#/$defs/text"
+    },
     "depth_m": { "type": "number" },
     "why": { "$ref": "bathys:common#/$defs/text" },
     "sensitive": { "$ref": "bathys:common#/$defs/text" },

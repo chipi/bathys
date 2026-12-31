@@ -135,7 +135,7 @@ export interface YearsFile {
 	alt: string;
 	'still-alt'?: string;
 	to: string;
-	seas: (Omit<YearsView['seas'][number], 'says'> & { says: { text: string }[] })[];
+	seas: YearsView['seas'];
 	notes: { h: string; text: string }[];
 	sources: Source[];
 	reviewed: false | { on: string; file: string };
@@ -416,7 +416,7 @@ export function figureView(id: string): FigureView | undefined {
 				alt: figure.alt,
 				to: figure.to,
 				still: { src, alt },
-				seas: figure.seas.map((sea) => ({ ...sea, says: sea.says.map((said) => said.text) }))
+				seas: figure.seas
 			}
 		};
 	}

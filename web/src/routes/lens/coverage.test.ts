@@ -96,6 +96,21 @@ const ROUTES: Route[] = [
 	{ page: '+page.svelte', load: '+page.server.ts', address: () => '/' },
 	{ page: 'globe/+page.svelte', address: () => '/globe' },
 	{ page: 'pulse/+page.svelte', address: () => '/pulse' },
+	{
+		page: 'pulse/ice/+page.svelte',
+		load: 'pulse/ice/+page.server.ts',
+		address: () => '/pulse/ice'
+	},
+	{
+		page: 'pulse/reefs/+page.svelte',
+		load: 'pulse/reefs/+page.server.ts',
+		address: () => '/pulse/reefs'
+	},
+	{
+		page: 'pulse/slow-changes/+page.svelte',
+		load: 'pulse/slow-changes/+page.server.ts',
+		address: () => '/pulse/slow-changes'
+	},
 	{ page: 'stories/+page.svelte', load: 'stories/+page.server.ts', address: () => '/stories' },
 	{
 		page: 'stories/[id]/+page.svelte',
@@ -152,6 +167,12 @@ const ROUTES: Route[] = [
 		entries: 'atlas/[kind]/[id]/model/dive/+page.server.ts',
 		address: (p) => `/atlas/${p.kind}/${p.id}/model/dive`
 	},
+	{
+		page: 'atlas/[kind]/[id]/visit/+page@.svelte',
+		load: 'atlas/[kind]/[id]/visit/+page.server.ts',
+		entries: 'atlas/[kind]/[id]/visit/+page.server.ts',
+		address: (p) => `/atlas/${p.kind}/${p.id}/visit`
+	},
 	{ page: 'atlas/event/+page.svelte', address: () => '/atlas/event' },
 	{
 		page: 'atlas/models/+page.svelte',
@@ -164,6 +185,13 @@ const ROUTES: Route[] = [
 		address: () => '/atlas/articles'
 	},
 	{ page: 'data/+page.svelte', address: () => '/data' },
+	{ page: 'data/watch/+page.svelte', address: () => '/data/watch' },
+	{
+		page: 'data/watch/[id]/+page.svelte',
+		load: 'data/watch/[id]/+page.server.ts',
+		entries: 'data/watch/[id]/+page.server.ts',
+		address: (p) => `/data/watch/${p.id}`
+	},
 	{ page: 'credits/+page.svelte', load: 'credits/+page.server.ts', address: () => '/credits' },
 	{ page: 'colophon/+page.svelte', load: 'colophon/+page.server.ts', address: () => '/colophon' },
 	{ page: 'library/+page.svelte', load: 'library/+page.server.ts', address: () => '/library' },

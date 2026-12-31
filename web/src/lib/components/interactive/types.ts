@@ -1,4 +1,5 @@
 import type { Credit } from '../feature/types.ts';
+import type { Said } from './years.ts';
 
 export type Group = 'animal' | 'craft' | 'place';
 export type Layout = 'narrow' | 'wide';
@@ -155,7 +156,7 @@ export interface Sea {
 	high: number;
 	ticks: number[];
 	area: string;
-	says: string[];
+	says: Said[];
 }
 
 export interface YearsView {

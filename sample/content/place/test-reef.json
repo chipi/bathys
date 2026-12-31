@@ -2,6 +2,7 @@
 	"id": "test-reef",
 	"name": "Test Reef",
 	"kind": "reef",
+	"short_name": "Reef",
 	"curio": "A curious sentence.",
 	"lede": "A short description.",
 	"facts": [

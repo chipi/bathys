@@ -844,6 +844,25 @@ def test_an_unreviewed_model_is_refused_by_a_release(content: Path) -> None:
     assert run(content, "--no-source-check").returncode == 0
 
 
+def test_a_bottom_that_names_no_stop_of_the_day_is_refused(content: Path) -> None:
+    edit(
+        content, "model/test-sub.json", lambda d: d["scene"]["bottom"].update(broken_from="nowhere")
+    )
+    done = run(content)
+    assert done.returncode == 1
+    assert "the bottom names 'nowhere', no stop of the day" in done.stdout
+
+
+def test_a_bottom_that_cites_no_source_of_the_model_is_refused(content: Path) -> None:
+    def cite(document: dict) -> None:
+        document["scene"]["bottom"]["stops"]["floor"]["seen"]["citations"] = [{"key": "nobody"}]
+
+    edit(content, "model/test-sub.json", cite)
+    done = run(content)
+    assert done.returncode == 1
+    assert "what 'floor' shows cites 'nobody', no source of the model" in done.stdout
+
+
 FIGURE = "interactive/test-column.json"
 
 
@@ -1138,6 +1157,28 @@ YEARS_FAULTS = [
 
 @pytest.mark.parametrize("change,message", YEARS_FAULTS)
 def test_a_chart_of_the_years_holds_to_its_rules(content: Path, change, message: str) -> None:
+    edit(content, YEARS, change)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
+# The places a sentence leaves for the years the bundle names, and what its claim states for them.
+YEARS_NAMED = [
+    (
+        lambda d: first_sea(d)["says"][0].update(text="The warmest years."),
+        "a sentence has no place",
+    ),
+    (lambda d: first_sea(d)["says"][0]["claim"].pop("years"), "a claim states no years"),
+    (lambda d: first_sea(d)["says"][0]["claim"].update(count=3), "another count of years"),
+    (lambda d: d["seas"][1]["says"][0].pop("otherwise"), "no words for one year"),
+    (lambda d: d["seas"][2]["says"][0]["claim"].pop("year"), "a claim states no year"),
+]
+
+
+@pytest.mark.parametrize("change,message", YEARS_NAMED)
+def test_a_sentence_of_the_years_leaves_the_place_of_what_it_names(
+    content: Path, change, message: str
+) -> None:
     edit(content, YEARS, change)
     done = run(content, "--no-source-check")
     assert done.returncode == 1 and message in done.stdout, done.stdout

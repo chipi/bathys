@@ -47,6 +47,8 @@ beforeAll(async () => {
 	data = (await load({} as Parameters<typeof load>[0])) as Data;
 }, 60_000);
 
+type Lists = Record<'reading' | 'watching', { entries: Piece[] }[]>;
+
 describe('home', () => {
 	it('offers the six ways in', () => {
 		const hrefs = [...ways(html()).matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
@@ -93,10 +95,17 @@ describe('home', () => {
 				'story',
 				'feature-article',
 				'model',
-				'interactive'
+				'interactive',
+				'site'
 			]
 				.flatMap((folder) => files<Piece>(folder))
 				.concat(glossary)
+				// The reading list and the watch list cite for each entry.
+				.concat(
+					[read<Lists>('lists').reading, read<Lists>('lists').watching]
+						.flat()
+						.flatMap((section) => section.entries)
+				)
 				.flatMap((piece) => piece.sources ?? [])
 				.map((source) => source.url)
 		);

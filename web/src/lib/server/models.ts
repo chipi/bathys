@@ -5,6 +5,7 @@ import {
 	modelAddress,
 	modelApartAddress,
 	modelBlueprintAddress,
+	modelDataAddress,
 	modelDiveAddress,
 	modelHowAddress,
 	modelSizeAddress
@@ -24,6 +25,7 @@ import type {
 import { files } from './files';
 import { picture } from './media';
 import { release } from './release';
+import { visitOf } from './sites';
 
 /** A release has no page, tab, data file or credit for a model with no recorded review. */
 export function publishedModels(): ModelFile[] {
@@ -81,7 +83,8 @@ const PARTS_OF_A_SCENE = [
 	'lamp',
 	'count',
 	'explode',
-	'cut'
+	'cut',
+	'aside'
 ] as const;
 
 function apartOf({ apart, parts }: ModelFile): Apart | undefined {
@@ -99,12 +102,18 @@ function apartOf({ apart, parts }: ModelFile): Apart | undefined {
 // The drawing takes where each step looks and what it shows; its words stay on the page.
 function howOf({ how, explain }: ModelFile) {
 	if (explain) {
-		const steps = explain.steps.map(({ view, ghost, highlight }) => ({
-			view,
-			show: [],
-			ghost,
-			highlight
-		}));
+		const steps = explain.steps.map(
+			({ view, ghost, highlight, show, hide, shift, water, ring }) => ({
+				view,
+				show: show ?? [],
+				ghost,
+				highlight,
+				hide,
+				shift,
+				ring,
+				water
+			})
+		);
 		return { steps };
 	}
 	if (!how) return undefined;
@@ -200,7 +209,11 @@ export const apartModels = () => publishedModels().filter((found) => found.apart
 /** The models with a drawing of how big they are. */
 export const sizeModels = () => publishedModels().filter((found) => found.size);
 
-export type ViewName = 'craft' | 'apart' | 'blueprint' | 'how' | 'dive' | 'size';
+export type ViewName = 'craft' | 'apart' | 'blueprint' | 'how' | 'dive' | 'size' | 'sea';
+
+// The first view is named for what it shows: a craft, a ship or a building.
+const labelOf = (found: ModelFile, name: ViewName, whole: string) =>
+	name !== 'craft' ? words.views[name] : found.of === 'building' ? words.views.building : whole;
 
 /** The line of views under a model's title: none where the craft is all there is. */
 export function viewLinks(found: ModelFile, open: ViewName) {
@@ -213,12 +226,21 @@ export function viewLinks(found: ModelFile, open: ViewName) {
 			'dive',
 			divingModels().some(({ model }) => model.id === found.id) && modelDiveAddress(found.id)
 		],
-		['size', !!found.size && modelSizeAddress(found.id)]
+		['size', !!found.size && modelSizeAddress(found.id)],
+		['sea', (found.of === 'building' && visitOf('asset', found.id)) || false]
 	];
+	const whole = found.lineup?.kind === 'ship' ? words.views.ship : words.views.craft;
 	const links = views.flatMap(([name, href]) =>
-		href ? [{ label: words.views[name], href, open: name === open }] : []
+		href ? [{ label: labelOf(found, name, whole), href, open: name === open }] : []
 	);
 	return links.length > 1 ? links : [];
+}
+
+// A held model that is not published is left out, as its data is not served.
+function holdsOf({ holds }: ModelFile): SceneData['holds'] {
+	if (!holds || !modelOf(holds.model)) return undefined;
+	const { model, ...rest } = holds;
+	return { ...rest, href: modelDataAddress(model) };
 }
 
 export function sceneData(model: ModelFile): SceneData {
@@ -237,12 +259,13 @@ export function sceneData(model: ModelFile): SceneData {
 			return [name, drawn];
 		})
 	);
-	const parts = model.parts.map(
-		(part) =>
-			Object.fromEntries(
-				PARTS_OF_A_SCENE.filter((key) => part[key] !== undefined).map((key) => [key, part[key]])
-			) as unknown as SceneData['parts'][number]
-	);
+	const drawnPart = (part: ModelFile['parts'][number]) =>
+		Object.fromEntries(
+			PARTS_OF_A_SCENE.filter((key) => part[key] !== undefined).map((key) => [key, part[key]])
+		) as unknown as SceneData['parts'][number];
+	const parts = model.parts.map(drawnPart);
+	// The pieces a step alone shows stand apart from the craft's own parts.
+	const step_parts = model.step_parts?.map((part) => drawnPart({ ...part, aside: true }));
 	return {
 		overall_box,
 		floor_y,
@@ -255,24 +278,46 @@ export function sceneData(model: ModelFile): SceneData {
 		paint_schemes,
 		decals,
 		parts,
+		step_parts,
+		water: model.water,
 		apart: apartOf(model),
 		how: howOf(model),
 		blueprint: blueprintOf(model),
-		scene
+		scene,
+		holds: holdsOf(model)
 	};
 }
 
-export type DiveDay = Day & { craft: { src: string | null }; own: boolean };
+export type DiveDay = Day & {
+	craft: { src: string | null };
+	own: boolean;
+	// What each stop shows on a drawn bottom, by the stop's id.
+	seen: Record<string, string>;
+};
 
 // The scene's own stops, or those of the figure it names; beside the depth, the craft as drawn.
 function dayOf(model: ModelFile): DiveDay | undefined {
-	const { stops, figure } = model.scene!;
+	const { stops, figure, opens, bottom } = model.scene!;
+	const seen = Object.fromEntries(
+		Object.entries(bottom?.stops ?? {}).map(([id, stop]) => [id, stop.seen.text])
+	);
 	if (stops) {
+		// A stop's sources are those of its words and of what it shows.
+		const told = stops.map((stop) => {
+			const own = bottom?.stops[stop.id]?.seen.citations ?? [];
+			const more = own.filter(({ key }) => !stop.citations.some((one) => one.key === key));
+			return { ...stop, citations: [...stop.citations, ...more] };
+		});
 		const drawn = model.side ? stillOf(model, model.side) : undefined;
-		return { ...ownDay(stops, model.sources), craft: { src: drawn?.src ?? null }, own: true };
+		return {
+			...ownDay(told, model.sources, opens),
+			craft: { src: drawn?.src ?? null },
+			own: true,
+			seen
+		};
 	}
 	const section = figureView(figure!)?.section;
-	return section && { ...section, own: false };
+	return section && { ...section, own: false, seen };
 }
 
 /** The models whose water is described and whose day can be told. */
@@ -315,7 +360,7 @@ export interface ModelView {
 	principal: { id: string; name: string; does: string }[];
 }
 
-const CONFIDENCE: Confidence[] = ['measured', 'maker', 'drawn', 'seen', 'unknown'];
+const CONFIDENCE: Confidence[] = ['measured', 'maker', 'drawn', 'seen', 'eye', 'unknown'];
 const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
 function partViews(model: ModelFile): { system: string; view: PartView }[] {
@@ -331,9 +376,11 @@ function partViews(model: ModelFile): { system: string; view: PartView }[] {
 			count: part.count,
 			modelled: part.modelled,
 			confidence: part.confidence,
+			...(part.confidence === 'drawn' && model.drawn_words && { how: model.drawn_words }),
 			size: sizeWords(part),
 			does: part.does,
 			reading: part.does_basis === 'reading',
+			building: model.of === 'building' || undefined,
 			mount: !!part.mount,
 			material: part.material,
 			partOf: names.get(part.parent),

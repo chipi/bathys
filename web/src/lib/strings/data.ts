@@ -59,6 +59,9 @@ export const data = {
 		noDerivatives: 'no derivatives',
 		illustration: 'Bathys illustration',
 		illustrationLicence: 'CC BY 4.0',
+		covers: 'Covers, posters, stills and marks',
+		coversNote:
+			'Covers, posters, stills and marks of other people’s books, films, podcasts and channels, shown small and only so that a reader can recognise the work. They are not ours and not under a free licence; all rights stay with their holders. A rights holder who wants one gone can reach the maker of Bathys from the Colophon.',
 		illustrationLicenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
 		checkedAgainst: 'checked against',
 		drawingFor: (title: string) => `Drawing for ${title}`,
@@ -78,7 +81,7 @@ export const data = {
 		},
 		wording: {
 			heading: 'Words and sources',
-			line: 'The texts of Bathys are compared with the sentences that the research notes record from their sources. Where a passage follows a source’s wording too closely, it is reworded, and the change is independently reviewed. The check covers the source sentences that were recorded, not every page of every source.'
+			line: 'The texts of Bathys are compared with the sentences that the research notes record from their sources. Where a passage follows a source’s wording too closely, it is reworded. The check covers the source sentences that were recorded, not every page of every source.'
 		},
 		standIn: (kind: string) => `Stand-in drawing: ${kind}`,
 		standKinds: {
@@ -102,6 +105,7 @@ export const data = {
 		original: 'We send you to the original wherever we can.',
 		from: 'From',
 		unsorted: 'Unsorted',
+		others: 'Other people’s books and films about the sea are on two pages of Science.',
 		names: {
 			agency: 'Agencies',
 			book: 'Books and textbooks',
@@ -123,8 +127,9 @@ export const data = {
 	},
 	colophon: {
 		title: 'Colophon · Bathys',
-		line: 'How Bathys is made: our diagrams, illustrations, writing, fonts and code.',
+		line: 'How Bathys is made: our diagrams, illustrations, fonts and code.',
 		summary: 'What Bathys makes itself, and how.',
+		ai: 'Bathys is made with AI: its texts, its drawings, its code and the checks on them. The photographs are by the people credited with them, and the measurements come from the sources each page names.',
 		reused: 'Reused material is on',
 		cited: 'every source our pages cite is in the',
 		on: 'On',
@@ -136,7 +141,6 @@ export const data = {
 			maps: 'Maps',
 			illustrations: 'Generated illustrations',
 			renders: 'Renders',
-			writing: 'Writing',
 			photographs: 'Photographs',
 			fonts: 'Fonts',
 			code: 'Code',
@@ -201,11 +205,6 @@ export const data = {
 		photographs: {
 			name: 'Our own photographs',
 			what: 'Photographs taken by the person who makes Bathys'
-		},
-		writing: {
-			name: "The pages' text",
-			what: 'Science articles, stories, long reads, catalogue entries, captions',
-			made: 'Drafted with a language model. An independent scientific review is the release gate; the reviewer is an AI, not a person, and did not write the piece.'
 		},
 		font: {
 			what: 'Typeface',

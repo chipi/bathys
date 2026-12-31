@@ -9,7 +9,7 @@ still and the sentences stand. -->
 	import Controls from '../player/Player.svelte';
 	import { player, type Player } from './play.ts';
 	import type { YearsView } from './types.ts';
-	import { dated as filled, middle, nearest, yearsOf } from './years.ts';
+	import { middle, nearest, sentence, yearsOf } from './years.ts';
 
 	let { id, years: figure }: { id: string; years: YearsView } = $props();
 
@@ -45,7 +45,9 @@ still and the sentences stand. -->
 	let part = 0;
 
 	const shown = $derived(figure.seas[sea]);
-	const years = $derived(held ? yearsOf(held.data.dates, held.data.series[shown.id]) : []);
+	const years = $derived(
+		held ? yearsOf(held.data.dates, held.data.series[shown.id], held.data.means?.[shown.id]) : []
+	);
 	const index = $derived(Math.min(picked ?? years.length - 1, years.length - 1));
 	const year = $derived(years[index]);
 	const other = $derived(years.find((y) => y.year === compared && y !== year));
@@ -305,8 +307,8 @@ still and the sentences stand. -->
 
 	{#each figure.seas as one (one.id)}
 		<h2>{one.heading}</h2>
-		{#each one.says as said (said)}
-			<p class="says">{filled(said, held?.data.last ?? figure.to)}</p>
+		{#each one.says as said (said.text)}
+			<p class="says">{sentence(said, held?.data.named, held?.data.last ?? figure.to)}</p>
 		{/each}
 	{/each}
 

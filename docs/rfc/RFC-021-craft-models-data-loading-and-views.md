@@ -1,6 +1,6 @@
 # RFC-021 — Craft models: how they are stored, loaded and drawn
 
-> **Status** · Draft v0.9  
+> **Status** · Draft v0.10  
 > **TA anchor** · TA §components/craft-model · TA §contracts/curated-files · TA §constraints/performance-gate ·
 > TA §constraints/webgl2-with-fallback  
 > **Related** · [ADR-024](../adr/ADR-024-craft-models-are-a-view-on-the-atlas-asset.md),
@@ -63,6 +63,14 @@ reads a stop's recorded pressure and works out none. A scene carries its own rev
 release draws none without it. It may also describe the views from inside (a window, a cabin, a drawing through a
 hatch) and what each stop shows that its words do not carry (what drifts, living light, the hatch).
 
+**The bottom.** A scene may draw the floor where the craft was in place of the flat one (`bottom`). The craft stays
+at the origin and the site moves and turns round it. The only light there is the craft's lamps, and each colour falls
+off at its own rate along the way out and back; the outside view, which nobody had, takes a way back no longer than
+the way out, and a dim fill the page names. Floor, chimneys and animals are worked out from the file's few numbers,
+the same at every visit, and a test tries every animal's place against floor, chimneys and fallen blocks over a
+minute. The water moves for twelve seconds after a stop is reached or the picture is touched, then rests; with
+reduced motion it does not move.
+
 **States.** The stage carries `data-state`: `still`, `loading`, `ready` or `failed`. WebGL 2 is tested before the
 viewer is fetched. With reduced motion the scene loads with no turning on its own and no camera flight. A lost
 context or any fault returns to the still, with one line. Until a model is drawn the page names the craft's main
@@ -86,7 +94,7 @@ screen. A turning frame draws two. The unit tests bound what a frame can draw fr
 spec counts every frame at the graphics context.
 
 **Views, in order.** V1 holds four craft, the Trieste, the JIM suit, DEEPSEA CHALLENGER and Alvin, each with all six
-views; other craft come after V1 (ADR-024, ADR-029). The craft with its parts first; then taking it apart, size, how it works, a blueprint, and
+views; version 1.1 adds Shinkai 6500 as the fifth (ADR-024, ADR-029, ADR-030). The craft with its parts first; then taking it apart, size, how it works, a blueprint, and
 the dive or the walk. The schema's list of views grows with each, so a file cannot name a view the site lacks.
 
 ## Alternatives considered

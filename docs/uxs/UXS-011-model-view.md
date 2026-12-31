@@ -1,6 +1,6 @@
 # UXS-011 — The Model view
 
-> **Status** · Draft v0.14 · 2026-12-30  
+> **Status** · Draft v0.15 · 2026-12-31  
 > **Visual fidelity** · Verified against prototype (the built page, screenshots at 1440 and 390 wide, drawn by a
 > software renderer; no phone)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -63,7 +63,7 @@ A colour never stands alone: its word stands beside it.
 wide (900px and up)                         narrow
 +----------------------------------+        +------------------+
 | back link, title, configuration  |        | back, title,     |
-| disclosure, review line          |        | disclosure       |
+| disclosure                       |        | disclosure       |
 +----------------------+-----------+        +------------------+
 | stage                | part card |        | stage            |
 |                      | (chosen)  |        +------------------+
@@ -86,7 +86,7 @@ wide (900px and up)                         narrow
 | Part card | wide: 21rem beside the stage, which narrows for it; narrow: fixed above the bottom bar, at most 40% of the height, scrolling inside |
 | About | a few plain sentences on what is reconstructed and invented, in a text measure of 72 characters; no counts and no list |
 | Line to the sources | where the list stood: "Sources (n)" in the stamp face, small and muted, a link; nothing else |
-| Sources page | a 72-character column: the way back to the model, the heading, the craft's name, the review line, the counts of how parts are known, the numbered list with each entry's link to the source itself, colours and finishes, the cite block |
+| Sources page | a 72-character column: the way back to the model, the heading, the craft's name, the counts of how parts are known, the numbered list with each entry's link to the source itself, colours and finishes, the cite block |
 | Entry linked to | the list entry a card's link names stands below the site's head, on `--row-on` with an `--accent` outline |
 
 ## Take it apart
@@ -222,6 +222,7 @@ not drawn says so and why. The close button is 44px square at the top corner.
 
 ## Changelog
 
+- v0.15 · 2026-12-31 · No review line on the Model view or its sources page.
 - v0.14 · 2026-12-30 · The dive of an upright craft: its marker, its place on a phone, its bank of lamps.
 - v0.13 · 2026-12-30 · A day with no times: steps alone.
 - v0.12 · 2026-12-29 · The dive: a second view of a craft, its water, player and depth.

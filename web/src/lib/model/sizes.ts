@@ -78,7 +78,7 @@ export function sizeWords(part: Part): string {
 	if (part.size_text) return part.size_text;
 	if (part.confidence === 'unknown') return words.unknown;
 	const judged =
-		part.confidence === 'drawn' || part.confidence === 'seen'
+		part.confidence === 'drawn' || part.confidence === 'seen' || part.confidence === 'eye'
 			? words.judged[part.confidence]
 			: undefined;
 	const m = judged ? rough : exact;

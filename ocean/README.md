@@ -135,8 +135,57 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 .venv/bin/python -m podcast_scraper.cli datasets-export --out datasets.json            # before a site build
 ```
 
-The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `interactive-build` for each figure,
-`heatwave-detect` for both baselines, `interactive-build --id pulse` and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once.
+The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `comparison-record`, `ocean-temperature`,
+`el-nino`, `seas`, `interactive-build` for each figure, `heatwave-detect` for both baselines,
+`marine-heatwaves`, `places-today`, `interactive-build --id pulse`, `sea-ice`, `reef-heat`, `sea-slices`,
+`sea-this-month`, `sea-under`, `slow-records`, `argo-index` and `ocean-floats`. `heatwave-detect` needs the
+thresholds that `heatwave-climatology` builds once. The figures and `pulse` need the record that `comparison-record`
+builds once from the files from 1982, and the products built after it hold what they take from it; `make refresh`
+runs it first, and it finds itself done on every later day. Without it they are refused, and the refusal names the
+command. A figure's bundle that is not built, a refused claim among the
+reasons, stays as it was: the steps after it run, and `make refresh` fails at its end.
+
+### The first filling
+
+A server has its numbers after one run of each command below, in this order, with the environment of "Run it locally".
+After that `make refresh`, or the same commands without the once-only ones, keeps them.
+
+**A new server.**
+
+1. `db upgrade --plane player`, then `curated-import` and `dataset-show` for the daily temperature, as above.
+2. The files from 1982 to 2020: `python3 scripts/baseline_fetch.py`. Then `heatwave-climatology`. Nothing else runs
+   beside the fetch.
+3. `days-load`, which loads from 1 January 2020, then `series-build`.
+4. `comparison-record`.
+5. `ocean-temperature`, `el-nino`, `seas`.
+6. `heatwave-detect --baseline 1982-2011`, then `--baseline 1991-2020`; `marine-heatwaves`; `places-today`.
+7. `interactive-build --id el-nino-peru`, `--id sea-surface-years`, `--id pulse`.
+8. `sea-ice`, `reef-heat`, `sea-slices`, `sea-this-month`, `sea-under`, `slow-records`, `argo-index`, `ocean-floats`.
+
+**A server that comes from 1.0.0.** It holds the files, the thresholds and the detection already.
+
+1. `db upgrade --plane player`, then `curated-import`.
+2. `days-load`, then `series-build`: its method is new (`region-mean-v2`), so this first run works every month out
+   again.
+3. Steps 4 to 8 above. The first `marine-heatwaves` works every year from 2020 out.
+
+The Globe needs no step: it reads the range NOAA declares valid as it draws, and no day file is written again.
+
+**Times, measured on one Apple-silicon Mac on 30 December 2026, under load from other work**, with files to 27 December
+2026 already on disk. A server's will differ.
+
+| Command | Time |
+|---|---|
+| `comparison-record`, first | about 18 minutes |
+| `comparison-record`, again with nothing new | 2 seconds |
+| `ocean-temperature`, first | about 2 minutes |
+| `marine-heatwaves`, first | about 4 to 5 minutes |
+| `el-nino`, `seas`, `places-today` | under half a minute each |
+| `ocean-floats` | under a minute |
+| `pulse` and both figures, with the products and the record held | under half a minute together |
+
+Not measured here: the fetch of the files, `heatwave-climatology`, `days-load`, `series-build`, `heatwave-detect` and
+the commands of step 8 other than `ocean-floats`.
 
 | Command | Does |
 |---|---|
@@ -145,6 +194,11 @@ The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `i
 | `heatwave-climatology [--baseline B] [--check]` | Builds the heatwave thresholds of the baselines from the raw files of their years; `--check` checks what is built |
 | `heatwave-detect --baseline B [--full] [--check]` | Detects the heatwaves of one baseline through the newest listed day and publishes them: the daily share, the strong areas and each place's state; goes on from the stored state unless `--full` is given; `--check` checks what is published |
 | `oisst-fetch --date DAY`, `day-file --day DAY` | One day's rows, and one day's map file |
+| `places-today`, `ocean-floats` | How many of our places are in a heatwave, and how many Argo floats reported in 30 days, day by day from 2020 (RFC-023). After `heatwave-detect` and `argo-index` |
+| `marine-heatwaves` | From 2020, the share of the ocean in a heatwave against both baselines and the shown day's map and shares (RFC-023). Run after `heatwave-detect`; it refuses a share the detection has not published. `pulse` refuses to build without it |
+| `ocean-temperature` | From the raw files of 2020 on, each day's mean temperature of the band, the Mediterranean and the Coral Sea box and the anomaly of the band and of each named sea (RFC-023). Reads only the days whose files changed. The year chart, `el-nino`, `seas` and `pulse` refuse to build without it |
+| `el-nino`, `seas` | El Niño watch and the named seas (RFC-023), from what `ocean-temperature` holds. The El Niño figure and `pulse` refuse to build without them |
+| `comparison-record [--check]` | Builds, once, what Pulse and the year chart and El Niño figures show of 1982 to 2019, from every raw file of those years and January 2020 and the 1982-2011 thresholds (RFC-023); `--check` checks the record held and names inputs that have changed. In `make refresh`, before the products; the figures and `pulse` need it |
 
 Each command but `curated-import`, `dataset-show` and `datasets-export` writes a row of `ocean_run` for each period it
 works on and, with the pipeline URL set, one of the platform's `ingestion_runs`. `days-load`, `series-build` and
@@ -179,6 +233,15 @@ leaves its run rows. A run of one period (`runs.run`) stops at the first period 
 range (`runs.run_range`) takes every period, holds the lock for 30 at a time and stops at the first that
 fails; calling it again finishes the rest, if the job stores nothing for a period it already holds.
 `days-load` and `series-build` run this way.
+
+## Values typed by hand
+
+Numbers that no job reads, with the line that holds each and its date. The El Niño index is new each month: it
+is read then, with the science article that states it.
+
+| Value | Where | Read at |
+|---|---|---|
+| NOAA's Relative Oceanic Niño Index, on the page `/data/watch/el-nino` | `NOAA_RONI` in `web/src/lib/strings/watch.ts`: the value, its three months and the day read, one line | [NOAA CPC](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/) |
 
 ## Datasets
 
@@ -215,6 +278,65 @@ To withdraw:
 4. If the withdrawal must be complete, remove the revision files by hand: they stay under
    `$OCEAN_DATA_DIR/maps/day/{day}/` until then. Remove each day's folder whole, `current.json` with it, and
    never while `days-load` or `day-file` runs.
+
+## Sea ice
+
+`sea-ice` fetches the NSIDC Sea Ice Index's tables and the two maps of its newest day into
+`$OCEAN_DATA_DIR/raw/nsidc/`, and publishes the bundle of `/pulse/ice`. The first run for a day of the year also
+fetches the 60 maps of that day in 1981 to 2010, about 38 MB, and keeps what it counts from them in
+`$OCEAN_DATA_DIR/nsidc/usual/`. Nothing is served until `dataset-show` says the dataset may be (RFC-014, "The sea
+ice terms").
+
+```bash
+.venv/bin/python -m podcast_scraper.cli sea-ice
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset nsidc-g02135-v4 --show yes --basis "BA-03 §1.9"
+```
+
+The two relief pictures under its map are drawn once from NOAA ETOPO1 by `scripts/paint_polar_relief.py` and kept
+with the site's pictures.
+
+## Reef heat
+
+`reef-heat` reads NOAA Coral Reef Watch's degree heating weeks at the content's warm-water reefs and publishes the
+bundle of `/pulse/reefs`. The first run fetches about 660 MB and keeps only the values at the reefs, in
+`$OCEAN_DATA_DIR/crw/values/`, and the newest day's two files in `$OCEAN_DATA_DIR/raw/crw/`. Nothing is served until
+`dataset-show` says the dataset may be (RFC-014, "The reef heat terms").
+
+```bash
+.venv/bin/python -m podcast_scraper.cli reef-heat
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset noaa-crw-5km-v3.1 --show yes --basis "RFC-014"
+```
+
+The relief picture under its map is drawn once from NOAA ETOPO1 by `scripts/paint_reef_relief.py` and kept with the
+site's pictures.
+
+## Slow changes
+
+`sea-slices`, `sea-this-month` and `slow-records` publish the bundles of `/pulse/slow-changes` (RFC-023). The first
+run of `sea-slices` fetches about 250 MB and takes as long as the atlas's server takes; the first run of
+`sea-this-month` fetches the record of 2004 to 2018, 695 MB, and needs about 3 GB of free disk while it reduces it.
+Later runs fetch only what is new. A record is served only once its dataset is cleared.
+
+```bash
+.venv/bin/python -m podcast_scraper.cli sea-slices
+.venv/bin/python -m podcast_scraper.cli sea-this-month
+.venv/bin/python -m podcast_scraper.cli slow-records
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset noaa-woa23 --show yes --basis "why"
+```
+
+The datasets are `noaa-woa23`, `scripps-rg-argo`, `noaa-ncei-ocean-heat`, `cu-gmsl` and `hot-surface-co2`.
+
+## Under the surface
+
+`sea-under` fetches the monthly maps of the Argo floats that it does not hold into `$OCEAN_DATA_DIR/raw/argo-rg/`
+and publishes the cut along the Equator drawn on `/pulse`. The first run of any view of these maps also fetches the
+record of 2004 to 2018, about 695 MB, keeps what it counts from it in `$OCEAN_DATA_DIR/argo-rg/` and removes it.
+Nothing is served until the dataset is cleared (RFC-014, "The terms of the slow changes").
+
+```bash
+.venv/bin/python -m podcast_scraper.cli sea-under
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset scripps-rg-argo --show yes --basis "why"
+```
 
 ## Argo floats
 
@@ -269,7 +391,8 @@ share's), `/events?status=&baseline=` (route 4, the strong heatwave areas), `/pl
 `/release` (route 17), `/protected-areas/at?lat=&lon=` (route 14), the datasets and their freshness (`/datasets`,
 route 21), the day file (`/day-files/{day}?rev=`), the days held (`/days?from=&to=`, route 26), one day's revision
 and evidence (`/days/{day}`, route 27) and the Argo floats in a box
-(`/layers/floats?bbox=west,south,east,north`, route 10).
+(`/layers/floats?bbox=west,south,east,north`, route 10), and the data products' answers (`/watch`, `/watch/{id}` and
+`/watch/{id}/map?rev=`, routes 31 to 33; RFC-023).
 A value's `state` is `late` when its day is more than 3 days old, or when the job that writes what is served has not
 succeeded for more than 2 days (RFC-001 §6): `series-build` (`oisst.aggregate`) for `/today` and `/series`;
 `days-load` (`oisst.daily`) or `day-file` (`dayfile.write`) for `/days`; `argo-index` (`argo.index`) for

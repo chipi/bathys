@@ -10,6 +10,7 @@ describe('catalogue', () => {
 		expect(listEntries('asset').map((e) => e.id)).toEqual([
 			'test-auv',
 			'test-habitat',
+			'test-house',
 			'test-rov',
 			'test-ship',
 			'test-sub',

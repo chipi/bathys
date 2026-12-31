@@ -131,14 +131,14 @@
 	<h2 {id}>{front.where.title}</h2>
 
 	{#if asked.phase === 'before'}
-		<p class="stamp"><StateMark state="unavailable" /> {pulse.source}</p>
+		<p class="ground"><StateMark state="unavailable" /> {pulse.source}</p>
 	{:else if asked.phase === 'asking'}
 		<p class="stamp" aria-busy="true">{live.loading}</p>
 	{:else if asked.phase === 'failed'}
-		<p class="stamp"><StateMark state="unavailable" /> {live.failed}</p>
+		<p class="ground"><StateMark state="unavailable" /> {live.failed}</p>
 		<button type="button" class="retry" onclick={() => attempt++}>{live.retry}</button>
 	{:else if !shown}
-		<p class="stamp"><StateMark state="unavailable" /> {words.unavailable}</p>
+		<p class="ground"><StateMark state="unavailable" /> {words.unavailable}</p>
 	{:else}
 		<p class="stamp">
 			<StateMark state={shown.state} />
@@ -167,6 +167,23 @@
 </div>
 
 <style>
+	/* Nothing to list is said on a ground of its own, never as a machine's mark. */
+	/* The mark is for who hears the page; who sees it has the sentence on its own ground. */
+	.ground :global(.st) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.ground {
+		margin: 0 0 8px;
+		padding: 28px 20px;
+		border: 1px solid rgb(170 215 235 / 0.16);
+		border-radius: 14px;
+		background: rgb(170 215 235 / 0.05);
+	}
 	/* The room of the list's first rows, held while it is asked, so that the page does not move. */
 	@media (scripting: enabled) {
 		.areas-block {

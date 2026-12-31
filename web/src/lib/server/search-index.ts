@@ -10,11 +10,13 @@ import {
 	modelApartAddress,
 	modelBlueprintAddress,
 	modelDiveAddress,
+	visitAddress,
 	modelHowAddress,
 	modelSizeAddress,
 	modelSourcesAddress,
 	lineUpAddress,
 	figureAddress,
+	listAddress,
 	sectionAddress,
 	storyAddress,
 	termAddress
@@ -29,11 +31,19 @@ import { atlas } from '#lib/strings/atlas.ts';
 import { data } from '#lib/strings/data.ts';
 import { globe } from '#lib/strings/globe.ts';
 import { home } from '#lib/strings/home.ts';
+import { lists as listWords } from '#lib/strings/lists.ts';
 import { model } from '#lib/strings/model.ts';
 import { pulse } from '#lib/strings/pulse.ts';
+import { ice as iceWords } from '#lib/strings/pulse-ice.ts';
+import { reefs as reefWords } from '#lib/strings/pulse-reefs.ts';
+import { slow as slowWords } from '#lib/strings/pulse-slow.ts';
+import { watch as watchWords, watched } from '#lib/strings/watch.ts';
+import { WATCH_IDS } from '#lib/watch/types.ts';
 import { science } from '#lib/strings/science.ts';
 import { shell } from '#lib/strings/shell.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
+import { site as visitWords } from '#lib/strings/site.ts';
+import { publishedSites } from './sites';
 import { entries as features } from '../../routes/atlas/[kind]/[id]/story/+page.server';
 import { fullArticles, sectionView } from '../../routes/science/views.server';
 import { load as sources } from '../../routes/data/+page.server';
@@ -50,6 +60,7 @@ import {
 } from './editorial';
 import { files } from './files';
 import { glossary } from './glossary';
+import { LIST_IDS, listSections } from './lists';
 import {
 	apartModels,
 	blueprintModels,
@@ -60,7 +71,7 @@ import {
 	toldSteps
 } from './models';
 import { publishedFigures, type FigureFile } from './interactive';
-import { dated } from '#lib/components/interactive/years.ts';
+import { dated, sentence } from '#lib/components/interactive/years.ts';
 import { parseInline } from './refs';
 
 export const WORD_FILES = 8;
@@ -263,7 +274,7 @@ function figureText(figure: FigureFile): (string | undefined)[] {
 	if (figure.type === 'years') {
 		return figure.seas.flatMap((sea) => [
 			`${sea.heading}.`,
-			...sea.says.map((said) => dated(said.text, figure.to))
+			...sea.says.map((said) => sentence(said, undefined, figure.to))
 		]);
 	}
 	if (figure.type === 'section') {
@@ -307,6 +318,22 @@ function termDocuments(): Document[] {
 			passages: text(term.d)
 		};
 	});
+}
+
+function listDocuments(): Document[] {
+	return LIST_IDS.map((id) => ({
+		g: 'page',
+		t: listWords[id].name,
+		l: 'Page',
+		h: listAddress(id),
+		passages: text(
+			listWords[id].line,
+			...listSections(id).flatMap((section) => [
+				`${section.title}. ${section.line}`,
+				...section.entries.map((entry) => `${entry.title}, ${entry.by}. ${entry.about}`)
+			])
+		)
+	}));
 }
 
 const written = (sections: readonly { name: string; paragraphs: readonly string[] }[]) =>
@@ -388,6 +415,16 @@ function diveDocuments(): Document[] {
 	}));
 }
 
+function visitDocuments(): Document[] {
+	return publishedSites().map((found) => ({
+		g: 'page',
+		t: found.full_name,
+		l: visitWords.visit,
+		h: visitAddress(found.mission),
+		passages: text(found.line, ...found.stops.map((stop) => stop.text))
+	}));
+}
+
 // The pages that are no record's. An event's page is one shell for addresses that no record names.
 function pageDocuments(): Document[] {
 	const colophon = data.colophon;
@@ -396,14 +433,16 @@ function pageDocuments(): Document[] {
 		colophon.diagrams,
 		colophon.depth,
 		colophon.font,
-		colophon.code,
-		colophon.writing
+		colophon.code
 	].flatMap((item) => [item.what, item.made]);
 	const said = privacyFor({ errors: __BATHYS_ERRORS__, stats: !!__BATHYS_STATS_SITE__ });
 	const pages: [string, string, (string | undefined)[]][] = [
 		['/', 'Home', [home.headline, home.line]],
 		['/globe', shell.nav.globe, [globe.about]],
 		['/pulse', shell.nav.pulse, [pulse.orbit, pulse.line]],
+		['/pulse/ice', iceWords.title, [iceWords.line]],
+		['/pulse/reefs', reefWords.title, [reefWords.line]],
+		['/pulse/slow-changes', slowWords.title, [slowWords.line]],
 		['/stories', storyWords.name, [storyWords.line]],
 		['/atlas', atlas.name, [atlas.line]],
 		['/atlas/articles', atlas.articles.title, [atlas.articles.line]],
@@ -419,6 +458,12 @@ function pageDocuments(): Document[] {
 		['/science/glossary', science.glossary, [science.glossaryLine]],
 		['/science/articles', science.index.title, [science.index.line]],
 		['/data', data.pages.sources, [sourcesLine(sources().snapshot)]],
+		['/data/watch', watchWords.name, [watchWords.line]],
+		...WATCH_IDS.map((id): [string, string, string[]] => [
+			`/data/watch/${id}`,
+			watched[id].name,
+			[watched[id].question, watched[id].line]
+		]),
 		['/credits', data.pages.credits, [data.credits.line, data.credits.endorsement]],
 		['/colophon', data.pages.colophon, [colophon.line, colophon.summary, ...made]],
 		['/library', data.pages.library, [data.library.line, data.library.original]],
@@ -453,11 +498,13 @@ export function documents(): Document[] {
 		...modelHowDocuments(),
 		...modelSourceDocuments(),
 		...diveDocuments(),
+		...visitDocuments(),
 		...storyDocuments(),
 		...sectionDocuments(),
 		...articleDocuments(),
 		...figureDocuments(),
 		...termDocuments(),
+		...listDocuments(),
 		...pageDocuments()
 	];
 }

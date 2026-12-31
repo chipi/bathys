@@ -21,6 +21,7 @@
 		{text.reused} <a href="/credits">{words.pages.credits}</a>; {text.cited}
 		<a href="/library">{words.pages.library}</a>.
 	</p>
+	<p class="pv-sum">{text.ai}</p>
 	<Contents sections={data.sections} />
 	{#each data.sections as section (section.id)}
 		<section class="pv-src" id={section.id} aria-labelledby="{section.id}-h">

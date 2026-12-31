@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Latin from '#lib/components/model/Latin.svelte';
+	import { markLatin } from '#lib/latin.ts';
 	import { imageAttrs } from '#lib/pictures.ts';
 	import { feature } from '#lib/strings/index.ts';
 	import Made from './Made.svelte';
@@ -22,7 +24,7 @@
 	/>
 	<figcaption>
 		<span class="pl-name">{plate.name}</span>
-		{#if plate.sci}<i class="latin">{plate.sci}</i>{/if}
+		{#if plate.sci}<Latin text={markLatin(plate.sci)} />{/if}
 		{#if plate.look}<span class="pl-look">{plate.look}</span>{/if}
 		<span class="stamp">
 			{feature.checkedAgainst(plate.reference)}

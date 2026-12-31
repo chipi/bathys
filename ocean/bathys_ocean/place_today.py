@@ -89,7 +89,7 @@ def _today() -> date:
 # A revision's name is the hash of its content, so a path never changes what it holds.
 @lru_cache(maxsize=2)
 def _decoded(path: Path) -> dayfile.Day:
-    return dayfile.decode(path.read_bytes())
+    return dayfile.read_valid(path.read_bytes())
 
 
 def _nearest_sea(mask: np.ndarray, lon: float, lat: float) -> tuple[int, int, float | None] | None:

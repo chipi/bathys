@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { sectionAddress, termAddress } from '#lib/address.ts';
+	import { listAddress, sectionAddress, termAddress } from '#lib/address.ts';
 	import FigureCard from '#lib/components/interactive/FigureCard.svelte';
 	import type { FigureCard as Card } from '#lib/components/interactive/types.ts';
-	import { interactive, science as words } from '#lib/strings/index.ts';
+	import { interactive, lists, science as words } from '#lib/strings/index.ts';
 	import type { Address } from './types.ts';
 
 	interface Props {
@@ -64,6 +64,8 @@
 	<h2 id="also-h" class="sci-h">{words.alsoHere}</h2>
 	<ul role="list">
 		<li><a href="/science/articles">{words.index.link}</a></li>
+		<li><a href={listAddress('reading')}>{lists.reading.name}</a></li>
+		<li><a href={listAddress('watching')}>{lists.watching.name}</a></li>
 		<li>
 			<a href="/science/glossary">{words.glossary}</a>
 			<nav class="letters mono" aria-label={words.letters}>

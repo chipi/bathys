@@ -2,6 +2,7 @@
 	"id": "sample-deep",
 	"name": "Sample Deep",
 	"kind": "deep",
+	"warm_water_corals": false,
 	"curio": "A made-up curiosity about Sample Deep.",
 	"lede": "The deepest made-up spot, deeper than any line.",
 	"facts": [

@@ -298,7 +298,7 @@ def test_the_global_band_is_the_one_region_of_a_new_database(database: None) -> 
 
 
 @pytest.mark.parametrize(
-    "name,value", [("METHOD_VERSION", "region-mean-v2"), ("SEA_CELLS", 4), ("NORTH", 59.0)]
+    "name,value", [("METHOD_VERSION", "region-mean-v3"), ("SEA_CELLS", 4), ("NORTH", 59.0)]
 )
 def test_another_definition_of_the_band_redoes_the_days_of_its_months(
     root: Path,

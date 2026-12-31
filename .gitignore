@@ -40,6 +40,11 @@ dist/
 __pycache__/
 .build/
 .venv-docs/
+# A symbolic link to one of these folders is a file to git, which the lines above do not match:
+# without these, `git add -A` commits the link and the local path it points to.
+.venv
+node_modules
+.venv-docs
 .uv-cache/
 *.egg-info/
 web/build/

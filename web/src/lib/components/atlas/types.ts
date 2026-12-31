@@ -172,6 +172,8 @@ export interface EntryView {
 	};
 	// A mission whose day a craft's dive shows.
 	dive?: string;
+	// The site this entry is part of, walked round in three dimensions.
+	visit?: string;
 	missions: MissionRow[];
 	looseMissions: string[];
 	video?: VideoLink;

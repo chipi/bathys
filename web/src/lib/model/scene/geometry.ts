@@ -13,6 +13,7 @@ import type {
 	Span,
 	Station
 } from '../types.ts';
+import { faceted, gores, prism, sweep } from './built.ts';
 
 type Geometry = THREE.BufferGeometry;
 type Strip = [number, number, number, number][];
@@ -196,7 +197,8 @@ const roundedBox = ([x, y, z]: Point) =>
 	new RoundedBoxGeometry(x, y, z, 2, Math.min(0.012, Math.min(x, y, z) * 0.3));
 
 function torus(p: Params) {
-	return new THREE.TorusGeometry(p.diameter! / 2, p.tube! / 2, 14, 72);
+	// `sides` and `samples` draw a small ring coarsely, where the eye cannot tell.
+	return new THREE.TorusGeometry(p.diameter! / 2, p.tube! / 2, p.sides ?? 14, p.samples ?? 72);
 }
 
 function tubePaths(p: Params): Point[][] {
@@ -1137,6 +1139,70 @@ function limb(p: Params) {
 	});
 }
 
+// A sheet through a grid of points, row by row, as a hull, a deck or a wall is: every row holds the
+// same number of points. Where two faces meet at more than `crease` degrees the edge stays sharp.
+// With `ribbons`, only thin strips of that width are made, along the grid's columns, as seams are.
+function skin(p: Params): Geometry {
+	const rows = p.rows!.map((row) => row.map(vec));
+	const [n, m] = [rows.length, rows[0].length];
+	const points: THREE.Vector3[] = [];
+	const quad = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3) =>
+		points.push(a, b, c, c, b, d);
+	for (let i = 1; i < n; i++) {
+		for (let j = p.ribbons ? 1 : 0; j < m - 1; j++) {
+			const [a, b] = [rows[i - 1][j], rows[i][j]];
+			const [c, d] = [rows[i - 1][j + 1], rows[i][j + 1]];
+			if (!p.ribbons) {
+				quad(a, b, c, d);
+				continue;
+			}
+			const across = new THREE.Vector3().subVectors(c, a);
+			const out = new THREE.Vector3().subVectors(b, a).cross(across).normalize();
+			// Lifted clear of the surface it is drawn on, on the side away from the ship's middle.
+			if (out.y * (a.y - (p.centre ?? 0)) + out.z * a.z < 0) out.negate();
+			out.multiplyScalar(0.008);
+			const wide = across.setLength(p.ribbons);
+			const [e, f] = [a.clone().add(out), b.clone().add(out)];
+			quad(e, f, e.clone().add(wide), f.clone().add(wide));
+		}
+	}
+	const g = new THREE.BufferGeometry().setFromPoints(points);
+	g.computeVertexNormals();
+	return toCreasedNormals(g, THREE.MathUtils.degToRad(p.crease ?? 35));
+}
+
+// Posts evenly along a line of points, `every` metres apart, with `bars` runs between them up to
+// `height`: a ship's rail, said once and not post by post.
+function rail(p: Params): Geometry {
+	const path = p.path!.map(vec);
+	const r = p.diameter! / 2;
+	const out: Geometry[] = [];
+	const stick = (a: THREE.Vector3, b: THREE.Vector3) => {
+		const along = new THREE.Vector3().subVectors(b, a);
+		const g = new THREE.CylinderGeometry(r, r, along.length(), 4, 1, true);
+		g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, along.normalize()));
+		g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
+		out.push(g);
+	};
+	const post = (at: THREE.Vector3) => stick(at, at.clone().add(new THREE.Vector3(0, p.height!, 0)));
+	const lengths = path.slice(1).map((q, i) => q.distanceTo(path[i]));
+	const total = lengths.reduce((a, b) => a + b, 0);
+	const posts = Math.max(1, Math.round(total / p.every!));
+	for (let i = 0; i <= posts; i++) {
+		let s = (total * i) / posts;
+		let k = 0;
+		while (k < lengths.length - 1 && s > lengths[k]) s -= lengths[k++];
+		post(path[k].clone().lerp(path[k + 1], Math.min(1, s / lengths[k])));
+	}
+	for (let bar = 1; bar <= p.bars!; bar++) {
+		const up = new THREE.Vector3(0, (p.height! * bar) / p.bars!, 0);
+		for (let i = 1; i < path.length; i++) {
+			stick(path[i - 1].clone().add(up), path[i].clone().add(up));
+		}
+	}
+	return merge(out);
+}
+
 // The other side of the centre plane: reflected in z, with each triangle wound the right way again.
 export function mirrored(geometry: Geometry) {
 	const g = (geometry.index ? geometry.toNonIndexed() : geometry.clone()).applyMatrix4(
@@ -1220,7 +1286,8 @@ function oneSide(part: ShapedPart, parts: ScenePart[]): Copy[] {
 					)
 				);
 			if (p.groups) return p.groups.map((elements) => ({ geometry: build(elements), side: 0 }));
-			if (!part.at) return whole(build());
+			// `move` sets the whole elsewhere, as when one model's pieces stand in another.
+			if (!part.at) return whole(p.move ? build().translate(...p.move) : build());
 			return part.at.map((at) => {
 				const g = build();
 				g.applyQuaternion(
@@ -1234,6 +1301,10 @@ function oneSide(part: ShapedPart, parts: ScenePart[]): Copy[] {
 		}
 		case 'loft':
 			return whole(loft(p));
+		case 'skin':
+			return whole(skin(p));
+		case 'rail':
+			return whole(rail(p));
 		case 'plan_loft':
 			return whole(planLoft(p));
 		case 'plate': {
@@ -1269,6 +1340,17 @@ function oneSide(part: ShapedPart, parts: ScenePart[]): Copy[] {
 			}));
 		case 'sphere_strap':
 			return whole(place(sphereStrap(p), position));
+		// A building's shapes: a sweep, a slab and bare faces stand where their own points say.
+		case 'sweep':
+			return whole(sweep(p as unknown as Parameters<typeof sweep>[0]));
+		case 'prism':
+			return whole(prism(p as unknown as Parameters<typeof prism>[0]));
+		case 'faces': {
+			const { points, faces } = p as unknown as { points: Point[]; faces: number[][] };
+			return whole(faceted(points, faces));
+		}
+		case 'gores':
+			return whole(gores(p as unknown as Parameters<typeof gores>[0], position));
 		case 'line':
 			return whole(tubes(p, 0.022));
 		default:

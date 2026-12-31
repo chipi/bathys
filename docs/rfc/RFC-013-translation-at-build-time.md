@@ -1,6 +1,6 @@
 # RFC-013 — Translation at build time: what is translated, when, and how a page falls back
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §components/translation-step · TA §components/web-app · TA §components/search-index · TA §constraints/rtl-from-day-one · TA §constraints/no-browser-storage  
 > **Related** · [ADR-002](../adr/ADR-002-machine-translation-and-drafted-text.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [ADR-009](../adr/ADR-009-feature-article-length-and-review.md), [RFC-004](RFC-004-content-model.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), PA §promises/in-your-language  
 > **Closes into** · ADR (pending)  
@@ -239,6 +239,8 @@ and output size for the pages copied per language; and the translation times.
 
 ## Changelog
 
+- v0.6 · 2026-12-31 · [ADR-031](../adr/ADR-031-ai-made-is-disclosed-once-on-the-colophon.md) removes from this plan
+  the line on a page saying that its language is unreviewed: disclosure stands on the Colophon alone.
 - v0.5 · 2026-12-25 · Consolidation (D60): "science article" and "science
   section" replace "chapter".
 - v0.4 · 2026-12-25 · The language in the address with English unprefixed,

@@ -1,0 +1,1086 @@
+{
+  "id": "test-bare-site",
+  "name": "Bare station",
+  "full_name": "The made-up bare station",
+  "mission": "test-survey",
+  "place": "test-reef",
+  "assets": [
+    "test-habitat"
+  ],
+  "species": [
+    "test-fish"
+  ],
+  "title": "Visit the test station",
+  "line": "A made-up station on a made-up reef.",
+  "moment": "An evening that never was.",
+  "still": "test-habitat-model",
+  "reviewed": {
+    "on": "2026-01-02",
+    "file": "test-review.md"
+  },
+  "note": "Made up from end to end.",
+  "about": [
+    "Nothing here is real."
+  ],
+  "things": [
+    {
+      "name": "Test hut",
+      "asset": "test-habitat",
+      "how": "Invented.",
+      "citations": [
+        {
+          "key": "s1"
+        }
+      ]
+    },
+    {
+      "name": "Test frame",
+      "how": "Invented too.",
+      "citations": [
+        {
+          "key": "s1"
+        }
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "far",
+      "title": "From afar",
+      "text": "A made-up hut stands on a made-up ledge.",
+      "citations": [
+        {
+          "key": "s1"
+        }
+      ],
+      "eye": [
+        -12,
+        -6,
+        8
+      ],
+      "look": [
+        0,
+        -11,
+        0
+      ],
+      "eye_narrow": [
+        -18,
+        -6,
+        8
+      ],
+      "look_narrow": [
+        0,
+        -12,
+        0
+      ]
+    },
+    {
+      "id": "inside",
+      "title": "Inside",
+      "text": "The made-up roof is taken off.",
+      "citations": [
+        {
+          "key": "s1"
+        }
+      ],
+      "eye": [
+        -4,
+        -7,
+        3
+      ],
+      "look": [
+        0,
+        -11,
+        0
+      ],
+      "hide": [
+        "roof"
+      ],
+      "wide": true,
+      "ours": "The made-up roof is taken off."
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "short": "Sample log",
+      "label": "A made-up log. Nobody, 1965.",
+      "url": "https://example.org/habitat-log"
+    }
+  ],
+  "finishes": {
+    "bare-steel": {
+      "color": "#c4c1b8",
+      "roughness": 0.6,
+      "metalness": 0.2,
+      "chalk": 0.3,
+      "mottle": 0.2,
+      "streak": 0.2,
+      "rust": 0.2,
+      "chip": 0.2,
+      "under": "#6f231a",
+      "bump": 0.002,
+      "label": "Bare steel",
+      "evidence_words": "made up: invented values"
+    },
+    "clear-cover": {
+      "color": "#cfe2da",
+      "roughness": 0.6,
+      "metalness": 0.2,
+      "chalk": 0,
+      "mottle": 0.2,
+      "streak": 0,
+      "rust": 0,
+      "chip": 0,
+      "under": "#cfe2da",
+      "bump": 0.002,
+      "label": "Clear cover",
+      "evidence_words": "made up: invented values",
+      "see_through": {
+        "opacity": 0.15,
+        "writes_depth": false
+      }
+    }
+  },
+  "glow": {
+    "bare-steel": 0.2
+  },
+  "parts": [
+    {
+      "id": "test-part-1",
+      "group": "hut",
+      "finish": "bare-steel",
+      "shape": "box",
+      "params": {
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      "position": [
+        0,
+        -11,
+        0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "at": [
+        [
+          0,
+          -11,
+          0
+        ],
+        [
+          0,
+          -11,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "test-part-2",
+      "group": "hut",
+      "finish": "bare-steel",
+      "shape": "cylinder",
+      "params": {
+        "diameter": 1,
+        "length": 1
+      },
+      "position": [
+        2,
+        -11,
+        0
+      ],
+      "layer": "roof"
+    },
+    {
+      "id": "test-part-3",
+      "group": "hut",
+      "finish": "bare-steel",
+      "shape": "torus",
+      "params": {
+        "diameter": 1,
+        "tube": 0.1
+      },
+      "position": [
+        3,
+        -11,
+        0
+      ]
+    },
+    {
+      "id": "test-part-4",
+      "group": "hut",
+      "finish": "bare-steel",
+      "shape": "tube",
+      "params": {
+        "path": [
+          [
+            0,
+            -12,
+            1
+          ],
+          [
+            0,
+            -10,
+            1
+          ]
+        ],
+        "diameter": 0.1
+      },
+      "position": [
+        0,
+        -12,
+        1
+      ]
+    },
+    {
+      "id": "test-part-5",
+      "group": "hut",
+      "finish": "bare-steel",
+      "shape": "lathe",
+      "params": {
+        "profile": [
+          [
+            0.5,
+            0
+          ],
+          [
+            0.3,
+            1
+          ]
+        ]
+      },
+      "position": [
+        4,
+        -12,
+        0
+      ]
+    },
+    {
+      "id": "test-part-6",
+      "group": "hut",
+      "finish": "bare-steel",
+      "shape": "sweep",
+      "params": {
+        "section": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "from": [
+          0,
+          -12,
+          4
+        ],
+        "to": [
+          3,
+          -12,
+          4
+        ],
+        "closed": true,
+        "caps": "end",
+        "round_end": 0.4
+      },
+      "position": [
+        0,
+        -12,
+        4
+      ]
+    },
+    {
+      "id": "test-part-7",
+      "group": "hut",
+      "finish": "bare-steel",
+      "shape": "prism",
+      "params": {
+        "outline": [
+          [
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "from": -12,
+        "to": -11.8
+      },
+      "position": [
+        0,
+        -12,
+        0
+      ]
+    },
+    {
+      "id": "test-part-8",
+      "group": "hut",
+      "finish": "bare-steel",
+      "shape": "gores",
+      "params": {
+        "profile": [
+          [
+            1,
+            0
+          ],
+          [
+            0.1,
+            1.5
+          ]
+        ],
+        "count": 6,
+        "bulge": 0.05,
+        "open": null
+      },
+      "position": [
+        -4,
+        -12,
+        0
+      ]
+    },
+    {
+      "id": "test-part-9",
+      "group": "hut",
+      "finish": "bare-steel",
+      "shape": "faces",
+      "params": {
+        "points": [
+          [
+            0,
+            -10,
+            0
+          ],
+          [
+            1,
+            -10,
+            0
+          ],
+          [
+            0,
+            -10,
+            1
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "position": [
+        0,
+        -10,
+        0
+      ]
+    },
+    {
+      "id": "test-extra-plate",
+      "group": "ship",
+      "finish": "bare-steel",
+      "shape": "plate",
+      "params": {
+        "outline_x_y": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "thickness": 0.1
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "test-extra-propeller",
+      "group": "ship",
+      "finish": "bare-steel",
+      "shape": "propeller",
+      "params": {
+        "diameter": 1,
+        "blades": 3,
+        "hub_diameter": 0.2,
+        "blade_width": 0.2
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "test-extra-compound",
+      "group": "ship",
+      "finish": "bare-steel",
+      "shape": "compound",
+      "params": {
+        "elements": [
+          {
+            "shape": "box",
+            "params": {
+              "size": [
+                1,
+                1,
+                1
+              ]
+            },
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "group": "people",
+      "pose": "sit",
+      "suit": "plain",
+      "at": [
+        0,
+        -12,
+        2
+      ],
+      "turn": 0
+    },
+    {
+      "group": "people",
+      "pose": "stand",
+      "suit": "silver",
+      "at": [
+        1,
+        -12,
+        2
+      ],
+      "turn": 0
+    },
+    {
+      "group": "people",
+      "pose": "swim",
+      "suit": "black",
+      "at": [
+        2,
+        -12,
+        2
+      ],
+      "turn": 0
+    }
+  ],
+  "reef": {
+    "seed": 5,
+    "profile": [
+      [
+        20,
+        -4
+      ],
+      [
+        8,
+        -12
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        -8,
+        -30
+      ],
+      [
+        -20,
+        -55
+      ]
+    ],
+    "width": [
+      -15,
+      15
+    ],
+    "clear": [
+      [
+        0,
+        0,
+        5,
+        5
+      ]
+    ],
+    "corals": {
+      "table": 4,
+      "branching": 4,
+      "soft": 4,
+      "brain": 4,
+      "fan": 4,
+      "fire": 4,
+      "black": 4,
+      "crust": 4,
+      "sponge": 4,
+      "whip": 4
+    },
+    "grottoes": [
+      [
+        9,
+        -11,
+        6
+      ]
+    ],
+    "close": [
+      [
+        -7,
+        -24,
+        0
+      ]
+    ],
+    "placed": [
+      {
+        "kind": "table",
+        "at": [
+          0,
+          -12,
+          8
+        ],
+        "size": 1
+      },
+      {
+        "kind": "branching",
+        "at": [
+          0,
+          -12,
+          8
+        ],
+        "size": 1
+      },
+      {
+        "kind": "soft",
+        "at": [
+          0,
+          -12,
+          8
+        ],
+        "size": 1
+      },
+      {
+        "kind": "brain",
+        "at": [
+          0,
+          -12,
+          8
+        ],
+        "size": 1
+      },
+      {
+        "kind": "fan",
+        "at": [
+          0,
+          -12,
+          8
+        ],
+        "size": 1
+      },
+      {
+        "kind": "fire",
+        "at": [
+          0,
+          -12,
+          8
+        ],
+        "size": 1
+      },
+      {
+        "kind": "black",
+        "at": [
+          0,
+          -12,
+          8
+        ],
+        "size": 1
+      },
+      {
+        "kind": "crust",
+        "at": [
+          0,
+          -12,
+          8
+        ],
+        "size": 1
+      },
+      {
+        "kind": "sponge",
+        "at": [
+          0,
+          -12,
+          8
+        ],
+        "size": 1
+      },
+      {
+        "kind": "whip",
+        "at": [
+          0,
+          -12,
+          8
+        ],
+        "size": 1
+      }
+    ],
+    "trigger": [
+      5,
+      -11,
+      -4
+    ]
+  },
+  "life": [
+    {
+      "kind": "fusilier",
+      "at": [
+        -7,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3,
+      "size_to": 0.4,
+      "heading": 1,
+      "tilt": 20
+    },
+    {
+      "kind": "goldie",
+      "at": [
+        -6,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "butterflyfish",
+      "at": [
+        -5,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "soldierfish",
+      "at": [
+        -4,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "sardine",
+      "at": [
+        -3,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "sleeper",
+      "at": [
+        -2,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "trigger",
+      "at": [
+        -1,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "barracuda",
+      "at": [
+        0,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "grouper",
+      "at": [
+        1,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "lionfish",
+      "at": [
+        2,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "shark",
+      "at": [
+        3,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "moray",
+      "at": [
+        4,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "basketstar",
+      "at": [
+        5,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "parrot",
+      "at": [
+        6,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "eggs",
+      "at": [
+        7,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    }
+  ],
+  "bubbles": [
+    {
+      "at": [
+        0,
+        -10,
+        0
+      ],
+      "count": 10,
+      "spread": 0.3
+    }
+  ],
+  "lights": [
+    {
+      "at": [
+        0,
+        -10,
+        0
+      ],
+      "colour": "#ffcf87",
+      "intensity": 6,
+      "reach": 6,
+      "halo": 2
+    },
+    {
+      "at": [
+        2,
+        -10,
+        0
+      ],
+      "colour": "#ffcf87",
+      "intensity": 6,
+      "reach": 6
+    }
+  ],
+  "water": {
+    "colours": [
+      [
+        0,
+        "#4a72ae",
+        0.55
+      ],
+      [
+        60,
+        "#04132e",
+        0.05
+      ]
+    ],
+    "fog": 0.02,
+    "air": [
+      [
+        0,
+        0,
+        2,
+        -11,
+        -9
+      ]
+    ]
+  },
+  "ships": [
+    {
+      "finishes": {
+        "bare-steel": {
+          "color": "#c4c1b8",
+          "roughness": 0.6,
+          "metalness": 0.2,
+          "chalk": 0.3,
+          "mottle": 0.2,
+          "streak": 0.2,
+          "rust": 0.2,
+          "chip": 0.2,
+          "under": "#6f231a",
+          "bump": 0.002,
+          "label": "Bare steel",
+          "evidence_words": "made up: invented values"
+        },
+        "clear-cover": {
+          "color": "#cfe2da",
+          "roughness": 0.6,
+          "metalness": 0.2,
+          "chalk": 0,
+          "mottle": 0.2,
+          "streak": 0,
+          "rust": 0,
+          "chip": 0,
+          "under": "#cfe2da",
+          "bump": 0.002,
+          "label": "Clear cover",
+          "evidence_words": "made up: invented values",
+          "see_through": {
+            "opacity": 0.15,
+            "writes_depth": false
+          }
+        }
+      },
+      "level": 1,
+      "position": [
+        -10,
+        0,
+        0
+      ],
+      "turn": 0,
+      "parts": [
+        {
+          "id": "test-hull",
+          "group": "ship",
+          "finish": "bare-steel",
+          "shape": "skin",
+          "params": {
+            "rows": [
+              [
+                [
+                  -2,
+                  0,
+                  -1
+                ],
+                [
+                  -2,
+                  1,
+                  -1
+                ]
+              ],
+              [
+                [
+                  2,
+                  0,
+                  -1
+                ],
+                [
+                  2,
+                  1,
+                  -1
+                ]
+              ]
+            ]
+          },
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "at": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "mirror": true
+        }
+      ]
+    }
+  ],
+  "saucer": {
+    "model": "test-sub",
+    "position": [
+      -4,
+      -11,
+      0
+    ],
+    "turn": 0
+  },
+  "places": [
+    {
+      "name": "Test hut",
+      "at": [
+        0,
+        -9,
+        0
+      ]
+    }
+  ],
+  "buildings": []
+}

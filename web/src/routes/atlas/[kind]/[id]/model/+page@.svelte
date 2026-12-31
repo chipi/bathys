@@ -28,7 +28,7 @@
 					part.name,
 					parts.indexOf(part) + 1,
 					parts.length,
-					words.confidence[part.confidence],
+					part.how ?? words.confidence[part.confidence],
 					part.size,
 					part.does
 				)
@@ -73,9 +73,6 @@
 		<ViewLinks links={data.views} />
 		<p class="mv-config">{view.fullName}. {view.configuration}.</p>
 		<p class="mv-note">{view.note}</p>
-		<p class="stamp mv-review">
-			{view.reviewed ? words.reviewed(view.reviewed) : words.unreviewed}
-		</p>
 	</header>
 
 	<div bind:this={drawn} class="mv-drawn">
@@ -165,7 +162,6 @@
 	.mv-config {
 		color: var(--muted);
 	}
-	.mv-review,
 	.mv-back {
 		font-size: 0.75rem;
 		color: var(--muted);

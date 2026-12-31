@@ -36,6 +36,7 @@ export const globe = {
 		sst: 'Sea surface temperature',
 		anom: 'Difference from normal (1971–2000)',
 		ice: (percent: number) => `Ice cover ${percent}%`,
+		noValid: 'no valid value',
 		square: 'For the sea surface over a square about 25 km across.'
 	},
 	time: {

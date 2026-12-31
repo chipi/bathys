@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Latin from '#lib/components/model/Latin.svelte';
+	import { markLatin } from '#lib/latin.ts';
 	import { inkOn } from './ink.ts';
 	import { imageAttrs, position } from '#lib/pictures.ts';
 	import { getContext, onMount, type Snippet } from 'svelte';
@@ -10,6 +12,7 @@
 	import { pageHref } from '#lib/components/shell/links.ts';
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { atlas, here, model } from '#lib/strings/index.ts';
+	import { site } from '#lib/strings/site.ts';
 	import DrawnTag from './DrawnTag.svelte';
 	import FigureCard from '../interactive/FigureCard.svelte';
 	import EntryMaps from './EntryMaps.svelte';
@@ -237,13 +240,22 @@
 				</a>
 			</p>
 		{/if}
+		{#if entry.visit}
+			<p>
+				<a class="btn primary" href={entry.visit} data-sveltekit-replacestate="false">
+					{site.visit}
+				</a>
+			</p>
+		{/if}
 		{#if entry.tiles.length}
 			<dl class="cp-specs">
 				{#each entry.tiles as [label, value], index (index)}
 					<div>
 						<dt>{label}</dt>
 						<dd>
-							{#if label === words.scientificName}<i class="latin">{value}</i>{:else}{value}{/if}
+							{#if label === words.scientificName}<Latin
+									text={markLatin(value)}
+								/>{:else}{value}{/if}
 						</dd>
 					</div>
 				{/each}
@@ -417,8 +429,9 @@
 				{#each entry.table as [label, value], index (index)}
 					<tr
 						><th>{label}</th><td
-							>{#if label === words.scientificName}<i class="latin">{value}</i
-								>{:else}{value}{/if}</td
+							>{#if label === words.scientificName}<Latin
+									text={markLatin(value)}
+								/>{:else}{value}{/if}</td
 						></tr
 					>
 				{/each}
