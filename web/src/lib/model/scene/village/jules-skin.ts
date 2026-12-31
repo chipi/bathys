@@ -9,8 +9,16 @@ import { BARS, BLOTCHES, BODY, CORNER, FINS, gillAt, lineAt, outline } from './j
 type Paint = [number, number, number, number];
 type Rgb = [number, number, number];
 
-const rgb = (hex: string): Rgb =>
-	[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as Rgb;
+// A colour is asked for at every point of a skin: each is read from its letters once.
+const read = new Map<string, Rgb>();
+const rgb = (hex: string): Rgb => {
+	let found = read.get(hex);
+	if (!found) {
+		found = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as Rgb;
+		read.set(hex, found);
+	}
+	return found;
+};
 // Spelt out, not mapped: these run for every point of every picture.
 const mix = (a: Rgb, b: Rgb, t: number): Rgb => [
 	a[0] + (b[0] - a[0]) * t,

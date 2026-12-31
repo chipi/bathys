@@ -90,6 +90,7 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 							<div>
 								<dt class="vh">{one.length.measure}</dt>
 								<dd>
+									{one.length.about ? text.rough : ''}
 									{(one.building ? text.roughMetres : text.metres)(one.length.metres)}
 									{one.length.measure}
 								</dd>

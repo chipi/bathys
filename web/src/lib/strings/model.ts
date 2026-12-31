@@ -175,6 +175,7 @@ export const model = {
 		year: 'Year',
 		reached: 'Reached',
 		stood: 'Stood at',
+		rough: 'about',
 		silverLarger: 'Here he is again, drawn larger.'
 	},
 	blueprintView: {

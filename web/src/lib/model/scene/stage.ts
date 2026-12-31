@@ -72,6 +72,7 @@ export function createStage(data: SceneData, options: { small: boolean; reducedM
 		alpha: true,
 		powerPreference: 'high-performance'
 	});
+	renderer.debug.checkShaderErrors = import.meta.env?.DEV ?? false;
 	let pixelRatio = Math.min(window.devicePixelRatio, small ? 1.5 : 2);
 	renderer.setPixelRatio(pixelRatio);
 	renderer.toneMapping = THREE.ACESFilmicToneMapping;

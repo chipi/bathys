@@ -18,48 +18,61 @@ function mulberry(seed: number) {
 	};
 }
 
+// A tiling lattice of random values, read at every point of a square picture of `size`. Which two
+// values a column or a row lies between, and how far, is worked out once for each.
 function lattice(size: number, cells: number, random: () => number) {
-	const g = Array.from({ length: cells * cells }, random);
-	const smooth = (t: number) => t * t * (3 - 2 * t);
-	return (x: number, y: number) => {
-		const fx = (x / size) * cells;
-		const fy = (y / size) * cells;
-		const x0 = Math.floor(fx) % cells;
-		const y0 = Math.floor(fy) % cells;
-		const x1 = (x0 + 1) % cells;
-		const y1 = (y0 + 1) % cells;
-		const tx = smooth(fx % 1);
-		const ty = smooth(fy % 1);
-		const a = g[y0 * cells + x0] + (g[y0 * cells + x1] - g[y0 * cells + x0]) * tx;
-		const b = g[y1 * cells + x0] + (g[y1 * cells + x1] - g[y1 * cells + x0]) * tx;
-		return a + (b - a) * ty;
-	};
+	const g = Float64Array.from({ length: cells * cells }, random);
+	const from = new Int32Array(size);
+	const to = new Int32Array(size);
+	const share = new Float64Array(size);
+	for (let i = 0; i < size; i++) {
+		const f = (i / size) * cells;
+		from[i] = Math.floor(f) % cells;
+		to[i] = (from[i] + 1) % cells;
+		const t = f % 1;
+		share[i] = t * t * (3 - 2 * t);
+	}
+	return { g, cells, from, to, share };
 }
 
 // R: soft clouds, G: fine grain, B: flakes (ragged blobs), A: medium blotches.
 function noiseTexture(size = 512) {
 	const random = mulberry(1960);
-	const fbm = (base: number, octaves: number) => {
-		const layers = Array.from({ length: octaves }, (_, i) => lattice(size, base << i, random));
-		return (x: number, y: number) => {
-			let sum = 0;
+	const channels = (
+		[
+			[4, 5],
+			[64, 3],
+			[24, 4],
+			[12, 4]
+		] as const
+	).map(([base, octaves]) =>
+		Array.from({ length: octaves }, (_, i) => lattice(size, base << i, random))
+	);
+	const data = new Uint8Array(size * size * 4);
+	const sum = new Float64Array(size);
+	for (let y = 0; y < size; y++) {
+		for (let k = 0; k < channels.length; k++) {
+			sum.fill(0);
 			let weight = 0;
-			for (let i = 0; i < octaves; i++) {
+			for (let i = 0; i < channels[k].length; i++) {
 				const w = 0.55 ** i;
-				sum += w * layers[i](x, y);
+				const { g, cells, from, to, share } = channels[k][i];
+				const above = from[y] * cells;
+				const below = to[y] * cells;
+				const ty = share[y];
+				for (let x = 0; x < size; x++) {
+					const x0 = from[x];
+					const x1 = to[x];
+					const a = g[above + x0] + (g[above + x1] - g[above + x0]) * share[x];
+					const b = g[below + x0] + (g[below + x1] - g[below + x0]) * share[x];
+					sum[x] += w * (a + (b - a) * ty);
+				}
 				weight += w;
 			}
-			return sum / weight;
-		};
-	};
-	const channels = [fbm(4, 5), fbm(64, 3), fbm(24, 4), fbm(12, 4)];
-	const data = new Uint8Array(size * size * 4);
-	for (let y = 0; y < size; y++) {
-		for (let x = 0; x < size; x++) {
-			channels.forEach((c, k) => {
-				data[(y * size + x) * 4 + k] =
-					THREE.MathUtils.clamp((c(x, y) - 0.5) * 1.7 + 0.5, 0, 1) * 255;
-			});
+			for (let x = 0; x < size; x++) {
+				const v = (sum[x] / weight - 0.5) * 1.7 + 0.5;
+				data[(y * size + x) * 4 + k] = (v < 0 ? 0 : v > 1 ? 1 : v) * 255;
+			}
 		}
 	}
 	const t = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);

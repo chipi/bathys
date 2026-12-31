@@ -94,18 +94,60 @@ export function laid({ position, normal, size, turn }: Decal, target: THREE.Mesh
 	const ray = new THREE.Raycaster();
 	const down = n.clone().negate();
 	target.updateMatrixWorld();
+	const reached = beneath(target, vec(position), x, y, [size[0] / 2, size[1] / 2]);
 	for (let i = 0; i < P.count; i++) {
 		const from = vec(position)
 			.addScaledVector(x, P.getX(i))
 			.addScaledVector(y, P.getY(i))
 			.addScaledVector(n, 0.25);
 		ray.set(from, down);
-		const hit = ray.intersectObject(target, false)[0];
+		const hit = ray.intersectObject(reached, false)[0];
 		const at = hit ? hit.point.addScaledVector(n, 0.0025) : from.addScaledVector(n, -0.25);
 		P.setXYZ(i, at.x - target.position.x, at.y - target.position.y, at.z - target.position.z);
 	}
 	g.computeVertexNormals();
+	reached.geometry.dispose();
 	return g;
+}
+
+// The triangles of a mesh that a sheet's rays can meet: all run one way, so a triangle whose shadow on
+// the sheet lies wholly beside it is met by none.
+function beneath(
+	target: THREE.Mesh,
+	centre: THREE.Vector3,
+	x: THREE.Vector3,
+	y: THREE.Vector3,
+	half: [number, number]
+) {
+	const from = target.geometry;
+	const P = from.attributes.position;
+	const index = from.index;
+	const count = index ? index.count : P.count;
+	const at = new THREE.Vector3();
+	const along = new Float32Array(P.count);
+	const across = new Float32Array(P.count);
+	for (let i = 0; i < P.count; i++) {
+		at.fromBufferAttribute(P, i).applyMatrix4(target.matrixWorld).sub(centre);
+		along[i] = at.dot(x);
+		across[i] = at.dot(y);
+	}
+	const kept: number[] = [];
+	const beside = (side: Float32Array, a: number, b: number, c: number, reach: number) =>
+		Math.min(side[a], side[b], side[c]) > reach + 1e-3 ||
+		Math.max(side[a], side[b], side[c]) < -reach - 1e-3;
+	for (let i = 0; i < count; i += 3) {
+		const [a, b, c] = index
+			? [index.getX(i), index.getX(i + 1), index.getX(i + 2)]
+			: [i, i + 1, i + 2];
+		if (!beside(along, a, b, c, half[0]) && !beside(across, a, b, c, half[1])) kept.push(a, b, c);
+	}
+	const geometry = new THREE.BufferGeometry();
+	geometry.setAttribute('position', P);
+	geometry.setIndex(kept);
+	const mesh = new THREE.Mesh(geometry, target.material);
+	mesh.matrixAutoUpdate = false;
+	mesh.matrixWorld.copy(target.matrixWorld);
+	return mesh;
 }
 
 const face = (geometry: THREE.BufferGeometry, decal: Decal, roughness: number) => {

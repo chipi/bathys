@@ -19,7 +19,8 @@ export interface LineCraft {
 	picture?: { src: string; alt: string; credit: string };
 	ship: boolean;
 	building: boolean;
-	length?: { metres: number; measure: string };
+	// `about`: the size is a rough one, and is said so before it.
+	length?: { metres: number; measure: string; about?: boolean };
 	year?: string;
 	depth?: { metres: number; note: string };
 }
@@ -53,6 +54,13 @@ function outlineOf(model: ModelFile) {
 	return found;
 }
 
+// A record writes "tall, about" where the size is a rough one. Read after the number that leaves
+// "about" standing alone, so it is taken to the front: "about 2 m tall".
+export function measureOf(written: string) {
+	const measure = written.replace(/, about\b/, '');
+	return measure === written ? { measure } : { measure, about: true };
+}
+
 function craft(model: ModelFile): LineCraft[] {
 	const outline = outlineOf(model);
 	if (!outline) return [];
@@ -78,7 +86,7 @@ function craft(model: ModelFile): LineCraft[] {
 			width,
 			height,
 			...(picture && { picture }),
-			...(said && { length: { metres: said.length_m, measure: said.measure } }),
+			...(said && { length: { metres: said.length_m, ...measureOf(said.measure) } }),
 			year: said ? String(said.year) : asset?.years,
 			...(depth && { depth })
 		}
