@@ -12,7 +12,6 @@ import { createRooms, ROOMS, WELL } from './rooms.ts';
 const HOLD: [number, number] = [-17.2, -13.6];
 // The stop seen from inside the chamber, where nothing of the ship is drawn but what stands in it.
 const INSIDE = 'chamber';
-const IN_CHAMBER = ['nose-ladder', 'nose-couch'];
 
 // The chamber from inside: a steel ball with five round windows ahead, the sea through them.
 function chamber(kit: TourKit, centre: T.Vector3) {
@@ -121,7 +120,10 @@ export function tour(
 	// A warm lamp in the room a stop looks into.
 	const lamp = new three.PointLight('#ffdcae', 0, 9, 1.4);
 	scene.add(lamp);
-	const nose = drawn.parts.find((part) => part.id === 'nose-chamber');
+	// The chamber itself is the round part of the nose's shell.
+	const nose = drawn.parts.find(
+		(part) => drawn.shells?.nose?.includes(part.id) && part.shape === 'lathe'
+	);
 	const inside = chamber(kit, new three.Vector3(...(nose?.position ?? [0, 0, 0])));
 	scene.add(inside.mesh);
 
@@ -182,7 +184,8 @@ export function tour(
 		for (const [mesh, was] of shown) {
 			const { part } = mesh.userData;
 			// Inside a room only what is drawn for it stands: the plan's blocks would pass through it.
-			mesh.visible = was && (within ? IN_CHAMBER.includes(part.id) : !(room && part.hidden_inside));
+			mesh.visible =
+				was && (within ? part.hidden_inside === 'nose' : !(room && part.hidden_inside));
 		}
 		for (const [name, group] of furnished.rooms) {
 			group.visible = well ? name === 'galley' || name === 'well' : name === stop.id;

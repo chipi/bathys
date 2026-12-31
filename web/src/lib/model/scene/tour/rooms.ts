@@ -1,5 +1,5 @@
 // The rooms the tour looks into, furnished. The navy's plan says where a room is; what a source shows or
-// names in it for Calypso is drawn as told, and the plain fittings any ship of her time had are ours.
+// names in it for this ship is drawn as told, and the plain fittings any ship of her time had are ours.
 // Every room is a floor with thickness, three walls and what stands in it: nothing stands on nothing.
 import type * as T from 'three';
 import type { TourKit } from './kit.ts';
@@ -18,7 +18,7 @@ export interface Room {
 
 export const ROOMS: Record<string, Room> = {
 	wheelhouse: { x: [6.75, 9.75], floor: 6.44, half: 1.95, height: 2.3, windows: true },
-	'chart-room': { x: [0.8, 4.2], floor: 6.44, half: 2.3, height: 2.25 },
+	charts: { x: [0.8, 4.2], floor: 6.44, half: 2.3, height: 2.25 },
 	mess: { x: [8.7, 11.9], floor: 4.66, half: 2.85, height: 2.05 },
 	galley: { x: [5.4, 8.5], floor: 4.55, half: 2.7, height: 2.05 },
 	engines: { x: [-9.4, -3.4], floor: 1.15, half: 2.3, height: 2.7 }
@@ -360,7 +360,7 @@ export function createRooms(kit: TourKit) {
 	}
 
 	function chartRoom() {
-		const { t, y, w } = shell('chart-room', ROOMS['chart-room'], 'plank');
+		const { t, y, w } = shell('charts', ROOMS.charts, 'plank');
 		// The chart table, with its chart, dividers and drawers under it.
 		t.box([1.5, 0.05, 0.95], 'wood', [2.0, y + 0.95, 0.35]);
 		t.box([1.4, 0.55, 0.85], 'trim', [2.0, y + 0.65, 0.35]);
