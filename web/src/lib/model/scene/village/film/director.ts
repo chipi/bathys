@@ -11,8 +11,7 @@ import {
 	createBreath,
 	createDrops,
 	createGleam,
-	createShaft,
-	createSkin
+	createShaft
 } from './fx.ts';
 import type { Parted } from '../parted.ts';
 import type { Kit } from './kit.ts';
@@ -46,8 +45,7 @@ export interface Stage {
 	lamp?: { at: { value: THREE.Vector4 }; to: { value: THREE.Vector3 } };
 	lamps: { light: THREE.PointLight; glow: THREE.Sprite }[];
 	water: { fog: THREE.FogExp2; time: { value: number } };
-	// What lives here and the standing bubbles, once they are built.
-	animals?: THREE.Group;
+	// The standing bubbles, once they are built.
 	bubbles?: THREE.Points;
 	wetten: (material: THREE.MeshStandardMaterial) => void;
 	hide(layers: string[]): void;
@@ -184,17 +182,6 @@ export function createDirector(
 		}
 		standing.needsUpdate = true;
 	}
-	// The water in each opening.
-	const openings = stage.built.filter((mesh) => mesh.userData.finish === 'water');
-	const surfaces: Point[] = [];
-	for (const mesh of openings) {
-		mesh.geometry.computeBoundingBox();
-		const box = mesh.geometry.boundingBox!;
-		const at: Point = [(box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2];
-		surfaces.push(at);
-		add(createSkin(kit, at, (box.max.x - box.min.x) / 2, stage.water.time));
-		mesh.visible = false;
-	}
 	type Placed = { prop: Prop; object: THREE.Object3D; lit: { value: number } | null };
 	const props = (film.props ?? []).flatMap((prop): Placed[] => {
 		if (prop.kind === 'stream') return [];
@@ -219,14 +206,6 @@ export function createDirector(
 			? [{ ...lamp, bright: lamp.light.intensity, shine: lamp.glow.material.opacity }]
 			: [];
 	});
-	const trigger = stage.animals?.children.find((one, i) => {
-		const life = data.life[i];
-		return (
-			life?.kind === 'trigger' &&
-			surfaces.some(([x, , z]) => Math.hypot(life.at[0] - x, life.at[2] - z) < 0.8)
-		);
-	});
-
 	// The seconds at which the eye comes up through the water's floor of a house or a hangar, into its air.
 	const surfacings = surfacingsOf(film, air);
 
@@ -295,7 +274,6 @@ export function createDirector(
 		const shaft = props.find(({ prop }) => prop.kind === 'shaft' && t >= prop.from && t <= prop.to);
 		rim.intensity = shaft ? 5 : 0;
 		if (shaft) rim.position.set(shaft.prop.at[0], shaft.prop.at[1] - 0.25, shaft.prop.at[2] + 0.2);
-		if (trigger) trigger.position.y = track(film.tracks?.trigger, t, 0);
 		const since = surfacings
 			.filter((s) => s <= t && s >= startOf(film, shotAt(film, t).index))
 			.pop();
@@ -319,7 +297,6 @@ export function createDirector(
 		if (now.index === shot) return;
 		shot = now.index;
 		stage.hide(now.shot.hide ?? []);
-		for (const mesh of openings) mesh.visible = false;
 	}
 
 	return {
@@ -361,13 +338,6 @@ export function createDirector(
 			const { fog } = stage.water;
 			fog.density = dry ? 0.004 : data.water.fog;
 			if (dry) fog.color.set('#1d180f');
-			// The wide glow that finds a lit place from afar is thinned close by, where it would veil it.
-			for (const { glow } of stage.lamps) {
-				if (glow.scale.x < 3) continue;
-				const far = camera.position.distanceTo(glow.position);
-				const share = Math.max(0, Math.min(1, (far - 8) / 17));
-				glow.material.opacity = 0.1 + 0.65 * share * share * (3 - 2 * share);
-			}
 			breath.scale.value = stage.height() * 0.9;
 			for (const craft of crafts) {
 				craft.scale.value = stage.height() * 0.9;
@@ -431,14 +401,11 @@ export function createDirector(
 				standing.array.set(before);
 				standing.needsUpdate = true;
 			}
-			for (const mesh of openings) mesh.visible = true;
 			for (const lamp of lamps) {
 				lamp.light.intensity = lamp.bright;
 				lamp.glow.material.opacity = lamp.shine;
 			}
-			if (trigger) trigger.position.y = 0;
 			stage.water.fog.density = data.water.fog;
-			for (const { glow } of stage.lamps) if (glow.scale.x >= 3) glow.material.opacity = 0.75;
 		}
 	};
 }

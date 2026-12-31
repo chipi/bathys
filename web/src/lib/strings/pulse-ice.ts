@@ -1,6 +1,17 @@
+import { MISSING } from '../components/pulse/ice/missing.ts';
 // The words of the Ice view of Pulse. Every number, day and year in them comes from the data.
+import { dataLate } from './pulse-shared.ts';
+
+const gone = MISSING.name;
+
 export const ice = {
-	switcher: { name: 'What Pulse shows', heat: 'Heat', ice: 'Ice' },
+	switcher: {
+		name: 'What Pulse shows',
+		heat: 'Heat',
+		ice: 'Ice',
+		reefs: 'Reefs',
+		slow: 'Slow changes'
+	},
 	title: 'Sea ice',
 	shows: (pole: string, day: string, extent: string, usual: string) =>
 		`${pole}, ${day}: ${extent} million km², against a usual of ${usual}.`,
@@ -82,7 +93,7 @@ export const ice = {
 		ice: 'sea ice',
 		missing: 'usually ice on this day, now open water',
 		alt: (pole: string, day: string, extent: string, usual: string) =>
-			`A map of the ${pole} seen from above the pole: the sea ice of ${day}, ${extent} million km² against a usual of ${usual}, and in orange where there is usually ice on this day and now open water.`
+			`A map of the ${pole} seen from above the pole: the sea ice of ${day}, ${extent} million km² against a usual of ${usual}, and in ${gone} where there is usually ice on this day and now open water.`
 	},
 	views: { name: 'What the display shows', season: 'Season', ring: 'Both poles' },
 	season: {
@@ -106,11 +117,11 @@ export const ice = {
 		around: (usual: string) => `million km² against the usual of ${usual} around Antarctica`,
 		larger: (country: string) => `: an area larger than ${country}`,
 		basis: (day: string, date: string, first: number, last: number) =>
-			`The ice of ${day} alone, beside the average of ${date} alone in ${first} to ${last}. The seas, on the map and below, are five-day averages. The newest days are preliminary.`,
-		record:
-			'On record means since 1979. Ice is counted where at least 15% of a 25 km square is frozen.',
+			`The ice of ${day} alone is set beside the average of ${date} alone in ${first} to ${last}. The seas, on the map and below, are five-day averages.`,
+		record: 'On record means since 1979.',
+		counted: 'Ice is counted where at least 15% of a 25 km square is frozen.',
 		beyond: (pole: string, value: string) =>
-			`The orange counts only what is missing: the ${pole} also has ${value} million km² of ice where there usually is none.`
+			`The ${gone} counts only what is missing: the ${pole} also has ${value} million km² of ice where there usually is none.`
 	},
 	years: {
 		falling: 'Less ice, decade by decade',
@@ -133,14 +144,31 @@ export const ice = {
 		title: 'Where the ice is missing',
 		titlePlain: 'Six seas through the year',
 		lead: (to: string, day: string) =>
-			`Six seas over the twelve months to ${to}. White is the ice that was there, orange what was missing to the usual for that day. At the right, the ice of ${day} as a share of its usual.`,
+			`Six seas over the twelve months to ${to}. White is the ice that was there, ${gone} what was missing to the usual for that day. At the right, the ice of ${day} as a share of its usual.`,
 		noUsual: 'none usual',
 		day: 'Day',
 		now: 'Ice, million km²',
 		usual: 'Usual, million km²',
 		foot: (first: number, last: number) =>
 			`Each sea is drawn to its own largest usual ice, each day the average of the five days to it. NSIDC Sea Ice Index, version 4; the newest days are preliminary. Usual: the average of ${first} to ${last}. Six of the regions NSIDC reports; the Indian Ocean sector of Antarctica is among those not drawn.`,
-		late: (day: string) => `The data is late: it ends on ${day}.`
+		late: dataLate
 	},
-	failed: 'The day’s data could not be loaded.'
+	failed: 'The day’s data could not be loaded.',
+	// What a finger, the pointer or the arrow keys read from the drawings.
+	read: {
+		hint: 'Touch or point at a chart to read it; the arrow keys do the same.',
+		season: (pole: string) => `${pole} ice through the year: arrow keys read one day`,
+		summers: (pole: string) => `The smallest ${pole} ice of each summer: arrow keys read one year`,
+		years: (pole: string) => `${pole} ice, every year: arrow keys read one day`,
+		seas: 'Six seas over twelve months: arrow keys read one day in all six',
+		km: (value: string) => `${value} million km²`,
+		year: (year: number | string, value: string) => `${year}: ${value} million km²`,
+		none: (year: number | string) => `${year}: no value for this day`,
+		usual: (mean: string) => `usual: ${mean} million km²`,
+		band: (low: string, high: string) => `eight usual years in ten: ${low} to ${high}`,
+		least: (year: string, value: string) => `least, ${year}: ${value}`,
+		most: (year: string, value: string) => `most, ${year}: ${value}`,
+		sea: (name: string, now: string, usual: string) => `${name}: ${now}, usual ${usual}`,
+		seasUnit: 'million km²'
+	}
 } as const;

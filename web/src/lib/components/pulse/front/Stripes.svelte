@@ -1,5 +1,5 @@
 <!-- A quiet band between two parts of the page: one stripe a year, its colour the year's average up
-to today's day of the year. -->
+to today's day of the year, or of the whole year while the newest has too few days for a stripe. -->
 <script lang="ts">
 	import { front as words } from '#lib/strings/pulse-front.ts';
 	import type { PulseData } from './front.ts';
@@ -14,6 +14,7 @@ to today's day of the year. -->
 		[0.85, [214, 92, 58]],
 		[1, [158, 38, 66]]
 	];
+	const whole = $derived(data.stripes.at(-1)![0] < Number(data.last.slice(0, 4)));
 	const values = $derived(data.stripes.map(([, v]) => v));
 	const low = $derived(Math.min(...values));
 	const high = $derived(Math.max(...values));
@@ -36,7 +37,7 @@ to today's day of the year. -->
 	</div>
 	<p>
 		<span>{data.stripes[0][0]}</span>
-		<span>{words.stripes.line}</span>
+		<span>{whole ? words.stripes.whole : words.stripes.line}</span>
 		<span>{data.stripes.at(-1)![0]}</span>
 	</p>
 	<div class="vh">

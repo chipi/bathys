@@ -32,9 +32,11 @@ interface Sweep {
 	round_end: number;
 	// Or closed by a dome that runs this far beyond `to`, in one curve with the sides.
 	dome?: number;
+	// Or closed by two flat faces that run this far beyond `to` and meet in an upright ridge.
+	wedge?: number;
 }
 
-export function sweep({ section, from, to, closed, caps, round_end, dome }: Sweep) {
+export function sweep({ section, from, to, closed, caps, round_end, dome, wedge }: Sweep) {
 	const start = new THREE.Vector3(...from);
 	const along = new THREE.Vector3(...to).sub(start);
 	const length = along.length();
@@ -76,7 +78,26 @@ export function sweep({ section, from, to, closed, caps, round_end, dome }: Swee
 		}
 		if (s) join(index, (s - 1) * n, s * n, n, closed);
 	});
-	if (caps === 'end') {
+	if (wedge) {
+		// Each point runs on to the two planes, and from there the planes run flat to the ridge.
+		const first = points.length;
+		const reach = (u: number) => length + wedge * (1 - Math.abs(u) / half);
+		for (const [ridge, v] of [false, true].flatMap((r) => section.map((_, i) => [r, i] as const))) {
+			const [u, up] = section[v];
+			const across_ = ridge ? 0 : u;
+			points.push(
+				start
+					.clone()
+					.addScaledVector(along, reach(across_))
+					.addScaledVector(across, across_)
+					.setY(start.y + up)
+					.toArray() as V
+			);
+		}
+		join(index, (steps.length - 1) * n, first, n, closed);
+		join(index, first, first + n, n, closed);
+	}
+	if (caps === 'end' && !wedge) {
 		const last = (steps.length - 1) * n;
 		const middle = points
 			.slice(last)

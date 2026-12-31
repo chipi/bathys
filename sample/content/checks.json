@@ -113,6 +113,7 @@
 			"/library",
 			"/privacy",
 			"/pulse/ice",
+			"/pulse/slow-changes",
 			"/stories/test-story"
 		],
 		"lens_behind_only": [],

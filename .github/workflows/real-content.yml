@@ -73,11 +73,17 @@ jobs:
       - if: matrix.part == 'build'
         run: python3 scripts/silent_run.py --label "site build" -- make web-build
       - if: matrix.part == 'tests-1'
-        run: python3 scripts/silent_run.py --label "web tests 1 of 3" -- make web-test VITEST_ARGS=--shard=1/3
+        env:
+          BATHYS_FAILED_TESTS: ${{ runner.temp }}/failed-tests
+        run: python3 scripts/silent_run.py --label "web tests 1 of 3" --places "$BATHYS_FAILED_TESTS" -- make web-test VITEST_ARGS="--shard=1/3 --reporter=default --reporter=./tests/failed-reporter.mjs --includeTaskLocation"
       - if: matrix.part == 'tests-2'
-        run: python3 scripts/silent_run.py --label "web tests 2 of 3" -- make web-test VITEST_ARGS=--shard=2/3
+        env:
+          BATHYS_FAILED_TESTS: ${{ runner.temp }}/failed-tests
+        run: python3 scripts/silent_run.py --label "web tests 2 of 3" --places "$BATHYS_FAILED_TESTS" -- make web-test VITEST_ARGS="--shard=2/3 --reporter=default --reporter=./tests/failed-reporter.mjs --includeTaskLocation"
       - if: matrix.part == 'tests-3'
-        run: python3 scripts/silent_run.py --label "web tests 3 of 3" -- make web-test VITEST_ARGS=--shard=3/3
+        env:
+          BATHYS_FAILED_TESTS: ${{ runner.temp }}/failed-tests
+        run: python3 scripts/silent_run.py --label "web tests 3 of 3" --places "$BATHYS_FAILED_TESTS" -- make web-test VITEST_ARGS="--shard=3/3 --reporter=default --reporter=./tests/failed-reporter.mjs --includeTaskLocation"
 
   real-content:
     name: real-content

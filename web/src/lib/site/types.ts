@@ -113,6 +113,7 @@ export interface Ship {
 
 /** A building drawn from its own model. */
 export interface SiteBuilding {
+	leave?: string[];
 	model: string;
 	// The name its parts go by, as `house` in `house-lid`.
 	group: string;

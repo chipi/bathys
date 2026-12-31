@@ -1,6 +1,7 @@
 // The day's ice painted from the bundle's grids, in the provider's own projection, to lie on the
 // relief picture of the pole (scripts/paint_polar_relief.py, whose frame these constants are).
 import type { GridData, Pole } from './ice.ts';
+import { EDGE_RGB, MISSING_RGB } from './missing.ts';
 
 export const FRAME = { width: 1440, height: 680 };
 // Where the pole stands in the frame, and how many km one pixel of it covers.
@@ -104,10 +105,10 @@ export function paintIce(
 				b = (cb * ca + b * a * (1 - ca)) / whole;
 				a = whole;
 			};
-			over(236, 136, 54, missing * 0.82);
+			over(...MISSING_RGB, missing * 0.82);
 			const white = 0.8 + 0.2 * C;
 			over(221 * white + speck * 3, 236 * white + speck * 3, 244 * white + speck * 3, ice * 0.975);
-			over(255, 206, 140, line * 0.9);
+			over(...EDGE_RGB, line * 0.9);
 			over(46, 56, 65, shelf);
 			if (a === 0) continue;
 			const latitude = 90 - (2 * Math.atan(Math.hypot(x, y) / 12510) * 180) / Math.PI;

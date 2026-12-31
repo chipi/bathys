@@ -214,7 +214,8 @@ export function underwater(
             if (its > lamp) { lamp = its; way = d; }
           }
           // The way to the eye counts for half: the water is drawn about twice as clear as it is.
-          vec3 sun = exp(-max(max(-vWet.y, 0.0) + eye * 0.5 - 6.0, 0.0) * vec3(0.07, 0.034, 0.015));
+          // Daylight alone loses its red sooner than a lamp's light does here, and keeps its blue longest.
+          vec3 sun = exp(-max(max(-vWet.y, 0.0) + eye * 0.5 - 6.0, 0.0) * vec3(0.12, 0.035, 0.015));
           vec3 lit = exp(-max(way + eye * 0.35 - 6.0, 0.0) * rate);
           diffuseColor.rgb *= mix(vec3(1.0), mix(sun, lit, lamp), uWet);
           ${grain ? 'diffuseColor.rgb *= 0.55 + 0.6 * n3(vWet * 2.3) + 0.3 * n3(vWet * 9.0);' : ''}
@@ -338,12 +339,13 @@ function shapes(make: Make): Record<CoralKind, THREE.BufferGeometry> {
 	// A table of fine twigs: a thin wavy plate on a short stalk, bristling on top.
 	const plate = lumpy(new THREE.CylinderGeometry(0.62, 0.5, 0.035, 22, 1), 0.45, 5);
 	const table = [
-		shaded(branch(v(0, -0.05, 0), v(0.03, 0.29, 0), 0.1, 0.8, 7), 0.55),
-		shaded(plate.translate(0, 0.3, 0), 0.8),
+		// Lifted on its foot, so that the fish have room to stand under the rim.
+		shaded(branch(v(0, -0.05, 0), v(0.03, 0.39, 0), 0.11, 0.65, 7), 0.55),
+		shaded(plate.translate(0, 0.4, 0), 0.8),
 		...Array.from({ length: far ? 6 : 30 }, () => {
 			const a = random() * Math.PI * 2;
 			const r = Math.sqrt(random()) * 0.56;
-			const from = v(Math.cos(a) * r, 0.31, Math.sin(a) * r);
+			const from = v(Math.cos(a) * r, 0.41, Math.sin(a) * r);
 			const to = from.clone().add(v(off(0.05), 0.04 + random() * 0.035, off(0.05)));
 			return shaded(branch(from, to, 0.014, 0.45, 3), 1.2);
 		})
@@ -363,12 +365,21 @@ function shapes(make: Make): Record<CoralKind, THREE.BufferGeometry> {
 		for (let k = 0; k < 2; k++) {
 			const tip = mid.clone().add(v(off(0.2), 0.1 + random() * 0.16, off(0.2)));
 			branching.push(shaded(branch(mid, tip, 0.038 * slim, 0.6, close ? 4 : 3), 1.15));
-			if (close) {
-				for (const side of [-1, 1]) {
+			if (!far) {
+				// Each ends in two points, paler than the stem; close by each forks once more before them.
+				for (const side of close ? [-1, 1] : [1]) {
 					const end = tip
 						.clone()
 						.add(v(off(0.12) + side * 0.03, 0.06 + random() * 0.07, off(0.12)));
-					branching.push(shaded(branch(tip, end, 0.018, 0.55, 3), 1.35));
+					branching.push(
+						shaded(branch(tip, end, 0.02 * slim + 0.004, close ? 0.55 : 0.08, 3), 1.35)
+					);
+					for (const last of close ? [-1, 1] : []) {
+						const point = end
+							.clone()
+							.add(v(off(0.06) + last * 0.022, 0.03 + random() * 0.035, off(0.06)));
+						branching.push(shaded(branch(end, point, 0.01, 0.08, 3), 1.6));
+					}
 				}
 			}
 		}
@@ -491,22 +502,24 @@ function shapes(make: Make): Record<CoralKind, THREE.BufferGeometry> {
 
 // Muted: what a photograph in the sea's own light shows, not what a lamp shows close up.
 const COLOURS: Record<CoralKind, string[]> = {
-	table: ['#b3ab84', '#a29270', '#bdb592', '#98a37c'],
+	table: ['#b8864e', '#a06c40', '#c29860', '#977a46'],
 	branching: [
-		'#b99a6c',
-		'#a89d63',
-		'#cdbc91',
-		'#8f7452',
-		'#b08f60',
-		'#9aa06c',
+		'#bd8a4c',
+		'#9c8a3e',
+		'#c89a5c',
+		'#8f6438',
+		'#b07a40',
+		'#858c40',
+		'#7a5a30',
+		'#96782f',
 		'#8a80a6',
 		'#bd8b86'
 	],
 	soft: ['#cf8a94', '#c97d64', '#cfa8b6', '#a283ae', '#cfae7e'],
 	brain: ['#a9aa78', '#b0946f', '#93a292'],
-	fan: ['#c95a4c', '#b25c87', '#d4824c'],
+	fan: ['#e0705a', '#cc6c9c', '#e89a58'],
 	fire: ['#cfa255', '#b99043', '#dcb366'],
-	black: ['#3d443a', '#525640'],
+	black: ['#3d443a', '#525640', '#66503a'],
 	crust: ['#7d626a', '#736650', '#667058', '#7d7566', '#6c5a70', '#7f6450'],
 	sponge: ['#a8704e', '#8d6a86', '#b09a5c', '#9a5a50'],
 	whip: ['#b0643f', '#c0a25c', '#8f5a70']
@@ -723,12 +736,35 @@ export function seats(reef: Reef, surface: Ground, small: boolean): Seat[] {
 	for (const { kind, at, size } of reef.placed) {
 		out.push({ kind, ...nearest(surface, at), size, set: true });
 	}
-	// Flat thin plates, where the wall reaches forty metres.
-	choose(
-		'table',
-		{ from: -46, to: -34, up: [0.2, 1], lean: 0.1, size: [0.5, 1.2] },
-		small ? 16 : 30
-	);
+	// Fans stand together off the wall close by, broad against the blue.
+	for (const spot of reef.close) {
+		const at = new THREE.Vector3(...spot);
+		const by = triangles.filter(
+			(t) => Math.hypot(t.x - at.x, t.y - at.y, t.z - at.z) < 9 && t.up > -0.3 && t.up < 0.5
+		);
+		for (let k = 0; by.length && k < (small ? 9 : 16); k++) {
+			set('fan', by[Math.floor(random() * by.length)].i, 1.3 + random());
+		}
+	}
+	// The wall is grown over at eighteen metres and at forty, where the views pass along it.
+	for (const [from, to] of [
+		[-23, -14],
+		[-46, -33]
+	]) {
+		for (const [kind, count, lean, size] of [
+			['crust', 130, 1, [0.7, 1.7]],
+			['sponge', 45, 0.75, [0.8, 1.5]],
+			['soft', 20, 0.6, [0.6, 1.3]],
+			['fan', 18, 0.35, [1.4, 2.6]],
+			['whip', 24, 0.7, [0.8, 1.5]]
+		] as const) {
+			choose(
+				kind,
+				{ from, to, up: [-0.4, 0.7], lean, size: [size[0], size[1]] },
+				Math.round(count * (small ? 0.5 : 1))
+			);
+		}
+	}
 	// Rocks heaped where the parrotfish sleep, each on the ground's nearest point.
 	for (const [x, , z] of reef.grottoes) {
 		for (let k = 0; k < 7; k++) {
@@ -844,8 +880,17 @@ export function corals(
 			} else {
 				dummy.position.copy(at).addScaledVector(normal, -0.035 * size);
 				const up = UP.clone().lerp(normal, HOME[kind].lean).normalize();
-				dummy.quaternion.setFromUnitVectors(UP, up);
-				dummy.rotateY(kind === 'fan' ? (random() - 0.5) * 0.5 : random() * Math.PI * 2);
+				if (kind === 'fan') {
+					// A fan spreads across the current: broad to whoever looks at the wall.
+					const out = normal.clone().addScaledVector(up, -normal.dot(up)).normalize();
+					dummy.quaternion.setFromRotationMatrix(
+						new THREE.Matrix4().makeBasis(up.clone().cross(out), up, out)
+					);
+					dummy.rotateY((random() - 0.5) * 0.7);
+				} else {
+					dummy.quaternion.setFromUnitVectors(UP, up);
+					dummy.rotateY(random() * Math.PI * 2);
+				}
 				dummy.scale.setScalar(size);
 				const tints = COLOURS[kind];
 				mesh.setColorAt(i, new THREE.Color(tints[Math.floor(random() * tints.length)]));

@@ -56,6 +56,8 @@ nav:
       - "UXS-016 The craft side by side": uxs/UXS-016-the-craft-side-by-side.md
       - "UXS-017 The sea week by week": uxs/UXS-017-the-sea-week-by-week.md
       - "UXS-018 Pulse, sea ice": uxs/UXS-018-pulse-ice.md
+      - "UXS-019 Pulse, reefs": uxs/UXS-019-pulse-reefs.md
+      - "UXS-020 Pulse, slow changes": uxs/UXS-020-pulse-slow-changes.md
   - Open questions (RFCs):
       - rfc/index.md
       - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md
@@ -81,6 +83,7 @@ nav:
       - "RFC-022 Data for interactive figures": rfc/RFC-022-data-for-interactive-figures.md
       - "RFC-023 Data products": rfc/RFC-023-data-products.md
       - "RFC-024 A site is visited": rfc/RFC-024-a-site-is-visited-in-three-dimensions.md
+      - "RFC-025 Ship models": rfc/RFC-025-ship-models.md
       - "RFC template": rfc/RFC_TEMPLATE.md
   - Decisions (ADRs):
       - adr/index.md
@@ -113,6 +116,7 @@ nav:
       - "ADR-027 V1 scope: plates, figures, models": adr/ADR-027-v1-holds-map-plates-interactive-figures-and-craft-models.md
       - "ADR-028 A narrow file for phones": adr/ADR-028-a-map-may-hold-a-narrow-file-for-phones.md
       - "ADR-029 Alvin, the fourth craft model": adr/ADR-029-alvin-is-the-fourth-craft-model.md
+      - "ADR-030 Shinkai 6500, the fifth craft model": adr/ADR-030-shinkai-6500-is-the-fifth-craft-model.md
   - Recipes:
       - recipes/index.md
       - "Working here": recipes/working-here.md
@@ -125,9 +129,11 @@ nav:
       - "Map plates": recipes/map-plates.md
       - "Plate charts": recipes/plate-charts.md
       - "Catalogue entry": recipes/catalogue-entry.md
+      - "Ship model": recipes/ship-model.md
       - "Picking pictures": recipes/picking-pictures.md
       - "Glossary term": recipes/glossary-term.md
       - "Connecting content": recipes/connecting-content.md
+      - "Underwater scene": recipes/underwater-scene.md
   - Prototypes: prototypes.md
   - Research:
       - research/README.md

@@ -83,7 +83,7 @@ export interface FilmData {
 	id: string;
 	// The lamps of the site that the film brings up, by their number, and how bright over time.
 	lamps?: { which: number[]; level: Track };
-	// Other things of the scene that move, by name: `trigger`, the height of the fish in the hatch.
+	// Other things of the scene that move, by name: `cable`, the winch's.
 	tracks?: Record<string, Track>;
 	cues?: Cue[];
 	// The craft whose depth stands in a corner all through.

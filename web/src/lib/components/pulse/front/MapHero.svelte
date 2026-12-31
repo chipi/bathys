@@ -39,6 +39,18 @@ headline, the largest two named where they are, and the display. -->
 
 	const STRENGTHS = ['#deaa58', '#e77034', '#cd3034', '#8e164a'];
 
+	// On a desktop narrower than the picture, the map keeps its shape and is cut at the sides, mostly
+	// at the west, so that the eastern Pacific stays in view. `cut` and `clear` bound what a reader
+	// sees of it left of the display, in the picture's own units, which are then pixels.
+	let width = $state(0);
+	let hud = $state<HTMLElement>();
+	const narrowed = $derived(width > 0 && width < W);
+	const cut = $derived(narrowed ? (W - width) * 0.8 : 0);
+	const clear = $derived(narrowed && hud ? cut + hud.offsetLeft : W);
+	// The room a name takes, and the space kept beside it.
+	const NAME = 250;
+	const EDGE = 16;
+
 	let canvas = $state<HTMLCanvasElement>();
 
 	// Drawn at twice the grid, so that a dense screen shows no steps.
@@ -49,16 +61,40 @@ headline, the largest two named where they are, and the display. -->
 		paint.putImageData(new ImageData(heat(grid, columns, rows, 2), columns * 2, rows * 2), 0, 0);
 	});
 
+	// Whether the line from `a` to `b` passes through a box.
+	const crosses = (a: number[], b: number[], box: number[]) =>
+		Array.from({ length: 41 }, (_, i) => i / 40).some((t) => {
+			const [px, py] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+			return px > box[0] && px < box[2] && py > box[1] && py < box[3];
+		});
+	// The line from a heatwave to its name, never through either line of the name's words: under
+	// the name where that is clear, otherwise past the words to the end of an outer rule.
+	function leader(x0: number, y0: number, bx: number, by: number): string {
+		const through = (to: number[]) =>
+			[
+				[bx, by - 27, bx + 165, by - 9],
+				[bx, by - 1, bx + NAME, by + 15]
+			].some((box) => crosses([x0, y0], to, box));
+		if (!through([bx + 200, by - 6])) return `M${x0} ${y0}L${bx + 200} ${by - 6}H${bx}`;
+		const rule = y0 > by ? by + 19 : by - 31;
+		const near = x0 > bx + NAME / 2 ? bx + NAME : bx;
+		const far = near === bx ? bx + NAME : bx;
+		return `M${x0} ${y0}L${near} ${rule}H${far}`;
+	}
+	// Where the headline stands over a map that is cut, from the top of the frame.
+	const HEADLINE_FOOT = 260;
+
 	// The two to name: the largest, and the largest whose centre stands well away from it.
 	const callouts = $derived.by(() => {
 		if (!data) return [];
-		const big = [...data.events].sort((a, b) => b.area - a.area);
+		const big = [...data.events]
+			.sort((a, b) => b.area - a.area)
+			.filter((one) => !narrowed || (x(one.lon) > cut && x(one.lon) < clear));
 		// Named only where the display on the right does not lie over it.
 		const away = big.find(
 			(one) =>
 				one !== big[0] &&
-				x(one.lon) > 200 &&
-				x(one.lon) < 900 &&
+				(narrowed || (x(one.lon) > 200 && x(one.lon) < 900)) &&
 				Math.hypot(x(one.lon) - x(big[0].lon), y(one.lat) - y(big[0].lat)) > 150
 		);
 		return [big[0], away]
@@ -66,8 +102,12 @@ headline, the largest two named where they are, and the display. -->
 			.map((event, k) => {
 				const x0 = x(event.lon);
 				const y0 = y(event.lat);
-				const bx = Math.max(150, Math.min(720, x0 - (k ? 230 : 290)));
-				const by = k ? 545 : 455;
+				const from = x0 - (k ? 230 : 290);
+				const bx = narrowed
+					? Math.max(cut + EDGE, Math.min(clear - NAME - EDGE, from))
+					: Math.max(150, Math.min(720, from));
+				// Where the map is cut, the key lies under more of it: the second name stands higher.
+				const by = k ? (narrowed ? 515 : 545) : 455;
 				return { event, x0, y0, bx, by };
 			});
 	});
@@ -78,55 +118,65 @@ headline, the largest two named where they are, and the display. -->
 		<ViewSwitch current="heat" />
 		<h1 id="pf-head">{headline}</h1>
 	</div>
-	<div class="frame">
+	<div class="frame" bind:clientWidth={width}>
 		<div class="layers">
-			{#if data && grid}
+			<!-- The still is a picture of an older day: under the words of a known day stands the ground
+			     alone until that day's map is there. -->
+			{#if data}
 				{#if relief}<img
 						class="relief"
-						{...imageAttrs(relief, '(max-width: 899px) 200vw, 100vw')}
+						{...imageAttrs(relief, '(max-width: 899px) 200vw, (max-width: 1439px) 1440px, 100vw')}
 						src={relief}
 						alt=""
 						fetchpriority="high"
 					/>{/if}
-				<canvas
-					bind:this={canvas}
-					width={data.map.columns * 2}
-					height={data.map.rows * 2}
-					style:top="{((NORTH - data.map.north) / (NORTH - SOUTH)) * 100}%"
-					style:height="{((data.map.north - data.map.south) / (NORTH - SOUTH)) * 100}%"
-				></canvas>
-				<svg
-					viewBox="0 0 {W} {H}"
-					preserveAspectRatio="none"
-					role="img"
-					aria-label={words.map(shareWords(data.share.all), longDay(data.shown))}
-				>
-					{#each [60, 30, 0, -30, -60] as lat (lat)}
-						<path class={['line', { equator: !lat }]} d="M0 {y(lat)}H{W}" />
-						<text x="12" y={y(lat) - 5}
-							>{lat ? `${Math.abs(lat)}° ${lat > 0 ? 'N' : 'S'}` : words.equator}</text
-						>
-					{/each}
-					{#each [90, 120, 150, 180, 210, 240, 270, 300, 330, 0, 30, 60] as lon (lon)}
-						<path class="line faint" d="M{x(lon)} 0V{H}" />
-						<path class="tick" d="M{x(lon)} {H - 8}v8" />
-						<text x={x(lon) + 5} y={H - 6}>{degrees(lon)}</text>
-					{/each}
-					{#each callouts as { event, x0, y0, bx, by } (event.id)}
-						<g class="callout">
-							<path d="M{x0} {y0}L{bx + 200} {by - 6}H{bx}" />
-							<circle cx={x0} cy={y0} r="3.4" />
-							<text class="ca" x={bx} y={by - 13}>{areaName(event.name ?? '')}</text>
-							<text class="cb" x={bx} y={by + 11}
-								>{words.callout(
-									words.strength[event.severity - 1] ?? '',
-									event.days,
-									million(event.area)
-								)}</text
-							>
-						</g>
-					{/each}
-				</svg>
+				{#if grid}
+					<canvas
+						bind:this={canvas}
+						width={data.map.columns * 2}
+						height={data.map.rows * 2}
+						style:top="{((NORTH - data.map.north) / (NORTH - SOUTH)) * 100}%"
+						style:height="{((data.map.north - data.map.south) / (NORTH - SOUTH)) * 100}%"
+					></canvas>
+					<svg
+						viewBox="0 0 {W} {H}"
+						preserveAspectRatio="none"
+						role="img"
+						aria-label={words.map(shareWords(data.share.all), longDay(data.shown))}
+					>
+						{#each [60, 30, 0, -30, -60] as lat (lat)}
+							<path class={['line', { equator: !lat }]} d="M0 {y(lat)}H{W}" />
+							<!-- On a narrower desktop the headline stands where the upper degrees would. -->
+							{#if !narrowed || width < 900 || y(lat) > HEADLINE_FOOT}
+								<text x={cut + 12} y={y(lat) - 5}
+									>{lat ? `${Math.abs(lat)}° ${lat > 0 ? 'N' : 'S'}` : words.equator}</text
+								>
+							{/if}
+						{/each}
+						{#each [90, 120, 150, 180, 210, 240, 270, 300, 330, 0, 30, 60] as lon (lon)}
+							<path class="line faint" d="M{x(lon)} 0V{H}" />
+							<path class="tick" d="M{x(lon)} {H - 8}v8" />
+							<!-- A degree that the cut would halve is left out. -->
+							{#if !narrowed || (x(lon) >= cut && x(lon) + 45 <= cut + width)}
+								<text x={x(lon) + 5} y={H - 6}>{degrees(lon)}</text>
+							{/if}
+						{/each}
+						{#each callouts as { event, x0, y0, bx, by } (event.id)}
+							<g class="callout">
+								<path d={leader(x0, y0, bx, by)} />
+								<circle cx={x0} cy={y0} r="3.4" />
+								<text class="ca" x={bx} y={by - 13}>{areaName(event.name ?? '')}</text>
+								<text class="cb" x={bx} y={by + 11}
+									>{words.callout(
+										words.strength[event.severity - 1] ?? '',
+										event.days,
+										million(event.area)
+									)}</text
+								>
+							</g>
+						{/each}
+					</svg>
+				{/if}
 			{:else if still}
 				<img class="still" {...imageAttrs(still.src, '100vw')} src={still.src} alt={still.alt} />
 			{/if}
@@ -140,7 +190,7 @@ headline, the largest two named where they are, and the display. -->
 		</ul>
 	{/if}
 	<p class="state" role="status">{failed ? words.failed : ''}</p>
-	<div class={['hud', { waiting: !data && !failed }]}>
+	<div bind:this={hud} class={['hud', { waiting: !data && !failed }]}>
 		{#if data}<Display {data} />{/if}
 	</div>
 </section>
@@ -154,11 +204,15 @@ headline, the largest two named where they are, and the display. -->
 		overflow: hidden;
 		aspect-ratio: 1440 / 600;
 		min-block-size: 600px;
+		/* A stated width, or the least height widens the frame past the page. */
+		inline-size: 100%;
 		background: #06131f;
 	}
 	.layers {
 		position: absolute;
 		inset: 0;
+		inline-size: max(100%, 1440px);
+		left: min(0px, (100% - 1440px) * 0.8);
 	}
 	.layers > img,
 	.layers > svg {

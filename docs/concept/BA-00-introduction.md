@@ -972,7 +972,7 @@ A running sum of recent heat at a reef. Coral Reef Watch counts
 every HotSpot of 1 °C or more over the last 12 weeks, each day
 as a seventh of a week. One week at 1 °C above the hottest usual
 month makes 1 degree heating week. Alert Level 2 starts at 8
-(BA-02 §5).
+(BA-02 §5). Pulse calls one a heat week.
 
 **Diel vertical migration**
 A daily journey that many sea animals make, up towards the surface

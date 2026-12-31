@@ -78,8 +78,9 @@ are ordinary git working copies; write there and commit there.
 ## Changing code that reads content
 
 A code change is checked in public on the sample only. After it lands, the Real content job checks it against the
-real content and shows only pass or fail. When that job fails, run the same pair here: `make content-pull`, then
-the failing check; the log on the host holds no detail by design.
+real content and shows only pass or fail, and for a failed web test its file, line, kind and time. When that job
+fails, run the same pair here: `make content-pull`, then the failing check; the log on the host holds nothing the
+check said, by design.
 
 A change that needs both sides goes branch first: push the code on a branch, check the content against it here,
 land the code unchanged, then push the content.
@@ -122,7 +123,7 @@ share cards and needs Pillow, in `ocean/.venv` or the system's Python.
 | `content-push` refuses a picture | it has no record, or its sizes are missing or stale | add the record; run `make pictures-sizes` |
 | `content-push` stops at the masters | a master a record names is not on the host | push the master; never drop the check |
 | `release-build` refuses | the content is the sample, or the clone has unpushed work | commit, `make content-push`, build again |
-| The Real content job is red and its log says nothing | it is silent on purpose | run the pair locally |
+| The Real content job is red and its log says nothing of why | it is silent on purpose; a failed web test shows its file and line | run the pair locally |
 | A pictures repository grows heavy | every re-made picture stays in its history | `make pictures-remake`, which replaces that history |
 
 ## What never goes in this repository

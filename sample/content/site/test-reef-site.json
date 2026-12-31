@@ -636,7 +636,10 @@
       "position": [4, -12, 2],
       "turn": 0,
       "dry": true,
-      "near": 15
+      "near": 15,
+      "leave": [
+        "window"
+      ]
     },
     {
       "model": "test-house",

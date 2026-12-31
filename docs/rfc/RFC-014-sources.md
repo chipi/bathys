@@ -83,9 +83,15 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 |---|---|---|---|---|---|---|---|
 | Sea surface temperature, NOAA OISST v2.1 | NCEI daily NetCDF files | Daily; preliminary after about 2 days, final after about 2.5 weeks | `oisst.daily`, then `oisst.aggregate` | `ocean_observation`, `ocean_region_value`; the day files | 1, 2, 7, 22, 25 | Show: yes, with the NOAA CDR credit | Yes, from 2020 (D93); the baseline years read once (D94) |
 | Marine heatwaves, derived from OISST | Nothing fetched | Daily | `heatwave.climatology` once, then `heatwave.detect` | `ocean_climatology`, `ocean_detection_day`, `ocean_event`, `ocean_event_day`, `ocean_event_status`, `ocean_region_value` | 1, 4, 5, 6, 7, 8 | "Follows the inputs: to verify" (§4.3); the one input is read and showable | Yes, from 2020 (D93, D94), under both baselines (D37), once the method's open numbers are settled |
-| Bleaching heat stress, NOAA Coral Reef Watch 5 km v3.1 | NOAA STAR NetCDF files | Daily | `crw.daily` | `ocean_region_value`, `ocean_event` | 1, 4, 5, 6 | Show: yes, "NOAA Coral Reef Watch" | Yes, once reef regions are chosen |
+| Bleaching heat stress, NOAA Coral Reef Watch 5 km v3.1 | NOAA STAR NetCDF files: daily, monthly and annual | Daily | `reef-heat` | Files and a published bundle | 28, 29 | Show: yes, "NOAA Coral Reef Watch" (read again 30 December 2026, below) | Built for our reefs; alerts by region are not |
 | Tropical cyclones, NOAA IBTrACS | NCEI files; access to verify | To verify; the mock-up says weekly | `ibtracs.update` | `ocean_event` | 4, 5 | To verify (terms unclear) | Absent until the terms are read (D19) |
 | Sea ice of both poles, NSIDC Sea Ice Index version 4 (G02135) | The provider's HTTPS tree of daily tables, regional tables and daily GeoTIFF maps | Daily | `sea-ice` | Files and a published bundle | 28, 29 | Show: yes, with the citation the provider asks (read and decided 30 December 2026, below) | Yes |
+| Ocean climatology, NOAA World Ocean Atlas 2023 | NCEI's data server, one field at a time | With a new edition | `sea-slices` | Files and a published bundle | 28, 30 | "Openly available to the public", acknowledgement asked (below) | Built |
+| Relief for the cuts, NOAA ETOPO1 | An ERDDAP server of NOAA | Once | `sea-slices` | The same | 28, 30 | Public domain | Built |
+| Argo mapped by Roemmich and Gilson | The files of the Scripps site | Monthly | `sea-this-month`, `sea-under` | Files and a published bundle | 28, 30 | Argo data free without restriction, acknowledgement asked (below) | Built; shown only where `dataset-show` says yes |
+| Ocean heat content, NOAA NCEI | The basin series files | Quarterly and yearly | `slow-records` | Files and a published bundle | 28 | No licence named. To verify | Built; shown only where `dataset-show` says yes |
+| Global mean sea level, University of Colorado | The newest release's file named on its home page | A few times a year | `slow-records` | The same | 28 | No licence named. To verify | The same |
+| Surface carbon at station ALOHA, Hawaii Ocean Time-series | The data product file | Yearly | `slow-records` | The same | 28 | No licence named, citation asked. To verify | The same |
 | Named seas, Marine Regions IHO sea areas | One load of the provider's file | Rarely | `regions.load` | `ocean_region` | 4, 5, 6 (names) | Derived values with credit; the shapes are not offered | Yes |
 | Argo float positions | Global profile index, Ifremer GDAC | Daily | `argo.index` | `ocean_float` | 10 | Show: yes, CC BY 4.0, with the programme's sentence and the DOI (below) | Yes; on the Globe a layer off by default (D105) |
 | Species occurrences, OBIS | OBIS API v3 | Weekly in the mock-up; "on demand" in BA-03 | `obis.occurrences` | `ocean_sighting`, `ocean_place_record` | 9, 11 | Conditional, per dataset. Non-commercial records are shown with the licence named (D16; BA-04 OQ-47) | Yes, licence stored per dataset |
@@ -128,6 +134,60 @@ asks: Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & St
 The provider's help page shows scripted download with `wget` and tells it to set `robots=off`, while the file server's
 `robots.txt` disallows all crawling. The job is no crawler: it asks by name for eight files a day, and once for each
 day's maps of the baseline, with a pause between requests.
+
+### The reef heat terms
+
+Read on 30 December 2026.
+
+| Page | What it says |
+|---|---|
+| [How to cite](https://coralreefwatch.noaa.gov/satellite/docs/recommendations_crw_citation.php) | "All content on this website is considered to be in the public domain and may be distributed freely"; "Credit and courtesy should be given to \"NOAA Coral Reef Watch\"" |
+| The files' own `license` attribute | Available for use without restriction, relying on the ethics of the user to cite |
+
+The credit is the provider's recommended form for the product: NOAA Coral Reef Watch. 2018, updated daily. NOAA Coral
+Reef Watch Version 3.1 Daily Global 5km Satellite Coral Bleaching Degree Heating Week Product. College Park, Maryland,
+USA: NOAA Coral Reef Watch. <https://coralreefwatch.noaa.gov/product/5km/index.php>. The dataset's row
+(`noaa-crw-5km-v3.1`) starts as `to_verify` like every other, and `dataset-show` is run at the release.
+
+### The terms of the slow changes
+
+Read on 30 December 2026.
+
+| Source | Page | What it says |
+|---|---|---|
+| World Ocean Atlas 2023 | The files' own `license` attribute | "These data are openly available to the public. Please acknowledge the use of these data" |
+| ETOPO1 | [The record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem:316) | Not subject to copyright within the United States; not for navigation; citation given |
+| Roemmich and Gilson | [The climatology](https://sio-argo.ucsd.edu/RG_Climatology.html) and [Acknowledging Argo](https://argo.ucsd.edu/data/acknowledging-argo/) | Cite the 2009 paper and the Argo statement and DOI; Argo data are free without restriction. No licence of the mapped product itself was found |
+| NCEI ocean heat | [The product](https://www.ncei.noaa.gov/access/global-ocean-heat-content/) | No licence or citation terms found |
+| University of Colorado sea level | [The home page](https://sealevel.colorado.edu/) | No licence or terms found; "© Regents of the University of Colorado" |
+| Hawaii Ocean Time-series | [The product's readme](https://hahana.soest.hawaii.edu/hot/hotco2/HOT_surface_CO2_readme.pdf) | "please cite as adapted from" Dore and others (2009); no licence named |
+
+The operator accepted on 30 December 2026 that the four records without a named licence, NCEI ocean heat, the
+Colorado sea level, station ALOHA and the mapped Argo floats, are shown with their citations on the page. The datasets of NCEI ocean heat, of the Colorado sea level and of station ALOHA start as `to_verify`, as every
+dataset does, and their rows and figures are absent until `dataset-show` says yes. The NOAA altimetry laboratory's
+series has clear terms but ends in February 2025, so the Colorado series, which reaches December 2026, is read.
+
+What the view says beside its numbers, and where it rests: the deep water sinks in the far North Atlantic, flows
+south and east round Antarctica and rises in the Indian and Pacific oceans
+([NOAA](https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor2.html)); it carries oxygen down, which
+is used on the way, so that the Pacific's deep water holds much less than the Atlantic's
+([Webb, Introduction to Oceanography 9.8](https://rwu.pressbooks.pub/webboceanography/chapter/9-8-thermohaline-circulation/));
+the Arabian Sea holds one of the largest low-oxygen waters
+([doi:10.1038/s43247-025-03112-4](https://doi.org/10.1038/s43247-025-03112-4)); tuna and sharks are sensitive to low
+oxygen and some squid cope with it, warmer water holds less and mixes less, and about 2% has been lost since the
+1950s ([IUCN](https://www.iucn.org/resources/issues-brief/ocean-deoxygenation)); below about 60 µmol/kg, near 2 mg a
+litre, many fish cannot live ([Vaquer-Sunyer and Duarte 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2556360/));
+higher seas push storm surges inland ([NOAA](https://oceanservice.noaa.gov/facts/sealevel.html)); more acid water
+makes shells harder to build ([NOAA](https://oceanservice.noaa.gov/facts/acidification.html)).
+
+The heat of the sea is said beside all the energy supplied to people in 2025, a little over 0.6 × 10²¹ J by the
+Energy Institute's Statistical Review of World Energy 2026, taken as 0.6 and said to one figure. The loss of oxygen
+drawn from 1960 to 2010, with a margin of about 1 to 3 per cent, is Schmidtko, Stramma and Visbeck (2017, the
+abstract read at Europe PMC, <https://europepmc.org/article/MED/28202958>). The two marks on the sea level rest on NASA's accounts of
+[2023](https://www.nasa.gov/missions/jason-cs-sentinel-6/sentinel-6/nasa-analysis-sees-spike-in-2023-global-sea-level-due-to-el-nino/)
+and of [2025](https://science.nasa.gov/photojournal/nasa-analysis-shows-la-nina-limited-sea-level-rise-in-2025/). That
+91 per cent of the extra heating went into the sea from 1971 to 2018 is the IPCC's Sixth Assessment, Working Group I,
+chapter 7 (by the science article on the ocean’s heat).
 
 ### The Argo credit
 
@@ -593,7 +653,9 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
-- v0.19 · 2026-12-30 · Sea ice: the source, its terms as read, and the job `sea-ice`.
+- v0.19 · 2026-12-30 · Sea ice: the source, its terms as read, and the job `sea-ice`. Reef heat: the files read, the job
+  `reef-heat` in place of `crw.daily` for our reefs, the terms read. Slow changes: their sources, the terms as read, and
+  what the view's words rest on. The job `sea-under` reads the mapped floats too.
 - v0.18 · 2026-12-30 · §2 and the open questions: heatwaves are detected from 2016 and shown from 2020, as the
   code does.
 - v0.17 · 2026-12-30 · Of the baseline years, the server keeps the raw files from 2016 and a comparison record of 1982

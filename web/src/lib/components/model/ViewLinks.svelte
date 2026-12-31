@@ -15,10 +15,7 @@
 		{/each}
 	</nav>
 {/if}
-<!-- A building of a site is no craft, and does not stand in their row. -->
-{#if links[0]?.label !== words.views.building}
-	<p class="mv-all"><a href={lineUpAddress}>{words.lineUp.title}</a></p>
-{/if}
+<p class="mv-all"><a href={lineUpAddress}>{words.lineUp.title}</a></p>
 
 <style>
 	.mv-views {
