@@ -9,7 +9,7 @@ import { contentDir } from '#roots';
 import { shaped } from '../src/lib/model/scene/craft.ts';
 import { buildCopies } from '../src/lib/model/scene/geometry.ts';
 import { posed } from '../src/lib/model/scene/tour/figures.ts';
-import { createRooms, ROOMS } from '../src/lib/model/scene/tour/rooms.ts';
+import { createRooms, ROOMS, WELL } from '../src/lib/model/scene/tour/rooms.ts';
 import type { TourKit } from '../src/lib/model/scene/tour/kit.ts';
 import { createPeople } from '../src/lib/model/scene/village/people.ts';
 import type { SceneData } from '../src/lib/model/types.ts';
@@ -130,12 +130,26 @@ describe.each(tours)('the people aboard on $id', (site) => {
 	it.each(site.stops.map((stop) => stop.id))(
 		'stand, sit or lie on something and pass through nothing: %s',
 		(stop) => {
-			const here = all.filter(({ one }) => one.group === stop);
+			// The well is seen with the galley over it: the two stand together.
+			const with_ = stop === 'galley' || stop === 'well' ? ['galley', 'well'] : [stop];
+			const here = all.filter(({ one }) => with_.includes(one.group));
 			if (!here.length) return;
-			const room = ROOMS[stop];
-			const lies = here.every(({ one }) => one.pose === 'swim');
+			const room = ROOMS[with_[0]];
+			const lies = here.every(({ one }) => one.pose === 'swim' && one.suit !== 'black');
 			const things = [
-				...(room ? meshesOf(furnished.rooms.get(stop)!, stop) : []),
+				...(room
+					? with_.flatMap((name) => {
+							const group = furnished.rooms.get(name)!;
+							// Water is no solid; the ladder is what a diver's hands and feet are on.
+							const solid = group.children.filter(
+								(mesh) => !mesh.userData.water && !mesh.userData.ladder
+							);
+							return meshesOf(
+								Object.assign(new THREE.Group(), { children: solid }),
+								`room ${name}`
+							);
+						})
+					: []),
 				...ship(site, (id, inside) =>
 					lies ? id === 'nose-ladder' || id === 'nose-couch' : !(room && inside)
 				)
@@ -143,10 +157,18 @@ describe.each(tours)('the people aboard on $id', (site) => {
 			// A room's cut takes the ship away above its floor.
 			const standing = room
 				? things.filter(
-						(t) => t.id.startsWith(stop) || t.box.max.x < room.x[0] || t.box.min.x > room.x[1]
+						(t) => t.id.startsWith('room ') || t.box.max.x < room.x[0] || t.box.min.x > room.x[1]
 					)
 				: things;
 			const faults: string[] = [];
+			const rungs = room
+				? with_.flatMap((name) => {
+						const found = furnished.rooms
+							.get(name)!
+							.children.filter((mesh) => mesh.userData.ladder);
+						return meshesOf(Object.assign(new THREE.Group(), { children: found }), 'ladder');
+					})
+				: [];
 			const bodies = here.map(({ one, who, person }) => {
 				const parts = meshesOf(person.group, who);
 				const box = parts.reduce((sum, p) => sum.union(p.box), new THREE.Box3());
@@ -185,7 +207,7 @@ describe.each(tours)('the people aboard on $id', (site) => {
 					if (box.min.y - y > 0.12) faults.push(`${who} has the feet in the air`);
 				}
 				// In a room each is turned to what they are at: a table, a stove, a wheel is within reach ahead.
-				if (room && one.pose !== 'swim') {
+				if (room && one.pose !== 'swim' && one.group !== 'well') {
 					const ahead = new THREE.Vector3(Math.cos(-one.turn), 0, -Math.sin(-one.turn));
 					const facing = [0.6, 0.7, 0.75, 0.8, 0.9, 0.95].some((high) => {
 						ray.set(new THREE.Vector3(x, y + high, z), ahead);
@@ -199,7 +221,13 @@ describe.each(tours)('the people aboard on $id', (site) => {
 					});
 					if (!facing) faults.push(`${who} is turned to nothing`);
 				}
-				if (one.pose === 'swim') {
+				// The diver holds to the ladder, on a rung.
+				if (one.pose === 'swim' && one.suit === 'black') {
+					const rung = under(new THREE.Vector3(x, box.min.y + 0.35, WELL.z[0] + 0.08), rungs);
+					if (!Number.isFinite(rung) || box.min.y + 0.35 - rung > 0.4)
+						faults.push(`${who} is on no ladder`);
+				}
+				if (one.pose === 'swim' && one.suit !== 'black') {
 					const couch = under(new THREE.Vector3(x, y + 0.02, z), standing);
 					if (y - couch > 0.16) faults.push(`${who} lies on nothing`);
 				}

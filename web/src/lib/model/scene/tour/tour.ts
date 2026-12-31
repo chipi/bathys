@@ -6,7 +6,7 @@ import type { SceneData } from '../../types.ts';
 import type { Visit, VisitOptions } from '../village/visit.ts';
 import { posed } from './figures.ts';
 import type { TourKit } from './kit.ts';
-import { createRooms, ROOMS } from './rooms.ts';
+import { createRooms, ROOMS, WELL } from './rooms.ts';
 
 // The after deck is opened on its near side, over the hold, from and to along the ship in metres.
 const HOLD: [number, number] = [-17.2, -13.6];
@@ -151,7 +151,14 @@ export function tour(
 		const { clientWidth: width, clientHeight: height } = container;
 		// The words take the foot of the stage: the picture is lifted clear of them.
 		if (width && height)
-			camera.setViewOffset(width, height, 0, height * (narrow ? 0.17 : 0.2), width, height);
+			camera.setViewOffset(
+				width,
+				height,
+				0, // The well is tall: it is lifted less, to keep the galley over it in the picture.
+				height * (stop.id === 'well' ? 0.1 : narrow ? 0.17 : 0.2),
+				width,
+				height
+			);
 		controls.minDistance = within ? 0.05 : 2;
 		controls.maxDistance = within ? 1.4 : 90;
 		stage.fly({ position: new three.Vector3(...eye), target: new three.Vector3(...look) }, flight);
@@ -159,27 +166,44 @@ export function tour(
 
 	function arrange() {
 		const within = stop.id === INSIDE;
-		const room = ROOMS[stop.id];
+		// The diving well is seen with the galley over it, the ship opened down to her bottom.
+		const well = stop.id === 'well';
+		const room = ROOMS[well ? 'galley' : stop.id];
 		const hold = stop.id === 'after-deck';
 		// A room is opened right across and down to its floor; the hold on the near side only.
-		const [from, to] = room ? room.x : HOLD;
+		// Over the well the opening is wider than the galley, so that the eye sees past its ends.
+		const [from, to] = well ? [4.2, 10.8] : room ? room.x : HOLD;
 		const open = !!room || hold;
 		// With nothing to open the first plane keeps everything.
-		planes[0].constant = room ? -100 : open ? 0 : 100;
+		planes[0].constant = well ? WELL.z[1] : room ? -100 : open ? 0 : 100;
 		planes[1].constant = open ? from : -100;
 		planes[2].constant = open ? -to : -100;
-		planes[3].constant = room ? room.floor - 0.02 : -100;
+		planes[3].constant = room && !well ? room.floor - 0.02 : -100;
 		for (const [mesh, was] of shown) {
 			const { part } = mesh.userData;
 			// Inside a room only what is drawn for it stands: the plan's blocks would pass through it.
 			mesh.visible = was && (within ? IN_CHAMBER.includes(part.id) : !(room && part.hidden_inside));
 		}
-		for (const [name, group] of furnished.rooms) group.visible = name === stop.id;
+		for (const [name, group] of furnished.rooms) {
+			group.visible = well ? name === 'galley' || name === 'well' : name === stop.id;
+			if (name === 'galley' && stop.id === 'galley') group.visible = true;
+		}
+		const shaft = furnished.rooms.get('well')!;
+		shaft.visible = well || stop.id === 'galley';
+		// Over the well the galley's near half is taken away, to look down the shaft.
+		for (const piece of furnished.rooms.get('galley')!.children) {
+			piece.visible = !well || piece.position.z <= WELL.z[1];
+		}
 		inside.mesh.visible = within;
 		if (held) held.group.visible = !within;
-		for (const [group, figures] of people) figures.visible = group === stop.id;
+		for (const [group, figures] of people) {
+			figures.visible =
+				group === stop.id ||
+				(well && group === 'galley') ||
+				(stop.id === 'galley' && group === 'well');
+		}
 		const below = !!room && room.floor < (ship.water?.level ?? 0);
-		if (sea) sea.mesh.visible = !within && !below;
+		if (sea) sea.mesh.visible = !within && (!below || well);
 		scene.background = within || below ? deep : sky;
 		const [x, y] = stop.look;
 		lamp.intensity = within ? 1.2 : room ? 6 : 0;

@@ -24,6 +24,11 @@ export const ROOMS: Record<string, Room> = {
 	engines: { x: [-9.4, -3.4], floor: 1.15, half: 2.3, height: 2.7 }
 };
 
+/** The diving well, cut in the galley's floor a little to port of the keel: a square about 1 m each way,
+ * a closed shaft to the bottom planking, the sea standing in it as high as outside. A source of 1950
+ * tells of it; its place, size and shape are ours. */
+export const WELL = { x: [6.95, 7.95], z: [-1.15, -0.15], bottom: 0.55, sea: 2.8, rim: 0.3 };
+
 const COLOURS = {
 	wall: '#d8cfb8',
 	trim: '#6d5238',
@@ -220,7 +225,8 @@ export function createRooms(kit: TourKit) {
 	}
 
 	// The floor with its thickness and drawn edge, the far wall, the two end walls and the deckhead's runs.
-	function shell(name: string, room: Room, floor: 'plank' | 'steel') {
+	// A floor with an opening in it is laid in four pieces round it.
+	function shell(name: string, room: Room, floor: 'plank' | 'steel', hole?: typeof WELL) {
 		const group = new three.Group();
 		const t = tools(group);
 		const [a, b] = room.x;
@@ -229,11 +235,24 @@ export function createRooms(kit: TourKit) {
 		const y = room.floor;
 		const h = room.height;
 		const w = room.half;
-		t.box([long, 0.16, w * 2], floor, [middle, y - 0.08, 0]);
+		const laid = (from: number, to: number, near: number, far: number) =>
+			t.box([to - from, 0.16, far - near], floor, [(from + to) / 2, y - 0.08, (near + far) / 2]);
+		if (!hole) laid(a, b, -w, w);
+		else {
+			laid(a, hole.x[0], -w, hole.z[1]);
+			laid(hole.x[1], b, -w, hole.z[1]);
+			laid(hole.x[0], hole.x[1], -w, hole.z[0]);
+			laid(a, b, hole.z[1], w);
+		}
 		t.box([long, 0.19, 0.05], 'trim', [middle, y - 0.085, w]);
 		if (floor === 'plank') {
+			const seam = (from: number, to: number, z: number) =>
+				t.box([to - from, 0.004, 0.012], 'trim', [(from + to) / 2, y + 0.001, z]);
 			for (let z = -w + 0.22; z < w; z += 0.22) {
-				t.box([long - 0.04, 0.004, 0.012], 'trim', [middle, y + 0.001, z]);
+				if (hole && z > hole.z[0] && z < hole.z[1]) {
+					seam(a + 0.02, hole.x[0], z);
+					seam(hole.x[1], b - 0.02, z);
+				} else seam(a + 0.02, b - 0.02, z);
 			}
 		}
 		t.box([long, h, 0.08], 'wall', [middle, y + h / 2, -w - 0.04]);
@@ -465,7 +484,7 @@ export function createRooms(kit: TourKit) {
 	}
 
 	function galley() {
-		const { t, y, w, a } = shell('galley', ROOMS.galley, 'plank');
+		const { t, y, w, a } = shell('galley', ROOMS.galley, 'plank', WELL);
 		// The stove against the far wall: rings, a rail round it, an oven door, its pans.
 		const z = -w + 0.42;
 		t.box([1.4, 0.82, 0.72], 'dark', [6.85, y + 0.41, z], 0.4);
@@ -620,7 +639,88 @@ export function createRooms(kit: TourKit) {
 		t.extinguisher(-3.55, y, -0.2);
 	}
 
+	function well() {
+		const group = new three.Group();
+		const t = tools(group);
+		const [a, b] = WELL.x;
+		const [c, d] = WELL.z;
+		const x = (a + b) / 2;
+		const z = (c + d) / 2;
+		const top = ROOMS.galley.floor;
+		const deep = top - 0.16 - WELL.bottom;
+		// The shaft: its far wall and its two sides, watertight; the near one is taken off to see in.
+		t.box([b - a + 0.1, deep, 0.05], 'paint', [x, WELL.bottom + deep / 2, c - 0.025], 0.3);
+		for (const [side, out] of [
+			[a, -1],
+			[b, 1]
+		]) {
+			t.box([0.05, deep, d - c], 'paint', [side + out * 0.025, WELL.bottom + deep / 2, z], 0.3);
+			for (let k = 0; k < 4; k++) {
+				t.box([0.09, 0.05, d - c + 0.02], 'dark', [
+					side + out * 0.025,
+					WELL.bottom + 0.5 + k * 0.95,
+					z
+				]);
+			}
+		}
+		// The frame of the opening in the bottom planking.
+		for (const side of [a, b]) t.box([0.09, 0.09, d - c], 'dark', [side, WELL.bottom + 0.02, z]);
+		t.box([b - a, 0.09, 0.09], 'dark', [x, WELL.bottom + 0.02, c]);
+		// The raised rim, and the lid standing open on its hinge with a chain.
+		const rim = WELL.rim;
+		for (const side of [c - 0.04, d + 0.04]) {
+			t.box([b - a + 0.16, rim, 0.08], 'trim', [x, top + rim / 2, side]);
+		}
+		for (const side of [a - 0.04, b + 0.04]) {
+			t.box([0.08, rim, d - c], 'trim', [side, top + rim / 2, z]);
+		}
+		t.box([0.07, 1.0, d - c + 0.04], 'wood', [b + 0.14, top + rim + 0.5, z]);
+		for (const up of [0.2, 0.8])
+			t.box([0.09, 0.07, d - c + 0.06], 'dark', [b + 0.14, top + rim + up, z]);
+		for (let k = 0; k < 7; k++)
+			t.ring(
+				0.025,
+				0.006,
+				'steel',
+				[b + 0.09 - k * 0.012, top + rim + 0.85 - k * 0.13, d - 0.05],
+				'x',
+				0.8
+			);
+		// The steel ladder down the far wall, into the water.
+		const ladder = (...args: Parameters<typeof t.rod>) => (t.rod(...args).userData.ladder = true);
+		for (const side of [-0.22, 0.22]) {
+			ladder(
+				0.024,
+				top + 0.75 - 1.0,
+				'steel',
+				[x + side, (top + 0.75 + 1.0) / 2, c + 0.08],
+				'y',
+				0.8
+			);
+		}
+		for (let k = 0; k < 12; k++)
+			ladder(0.018, 0.44, 'steel', [x, 1.15 + k * 0.3, c + 0.08], 'x', 0.8);
+		// The sea in the shaft, as high as the sea outside.
+		const water = t.box([b - a - 0.02, WELL.sea - WELL.bottom, d - c - 0.02], 'blue', [
+			x,
+			(WELL.sea + WELL.bottom) / 2,
+			z
+		]);
+		const see = material('blue', 0.08).clone();
+		see.transparent = true;
+		see.opacity = 0.42;
+		see.depthWrite = false;
+		materials.set(`sea ${materials.size}`, see);
+		water.material = see;
+		water.castShadow = false;
+		water.userData.water = true;
+		t.box([b - a - 0.02, 0.012, d - c - 0.02], 'glass', [x, WELL.sea, z]).userData.water = true;
+		t.lamp(x, top + 1.95, z);
+		made.set('well', group);
+	}
+
 	wheelhouse();
+	well();
 	chartRoom();
 	mess();
 	galley();
