@@ -39,7 +39,8 @@ export const load: PageServerLoad = ({ params }) => {
 		dataHref: siteDataAddress(site.id),
 		shipHref: modelDataAddress(model.id),
 		// The craft that stands on deck comes from its own model; with none, the tour goes without it.
-		craftHref: modelOf(site.saucer.model) ? modelDataAddress(site.saucer.model) : null,
+		craftHref:
+			site.saucer && modelOf(site.saucer.model) ? modelDataAddress(site.saucer.model) : null,
 		stops: told.stops,
 		where,
 		sources: told.sources,

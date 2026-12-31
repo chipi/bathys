@@ -17,12 +17,8 @@ export function publishedSites(): SiteFile[] {
 export const siteOf = (id: string): SiteFile | undefined =>
 	publishedSites().find((found) => found.id === id);
 
-/** A tour is a site of one craft, drawn from that craft's model: it is walked through, not round, and
- * it stands as a view of that model. */
-export const tourOf = (site: SiteFile): string | undefined =>
-	site.assets.length === 1 && site.buildings[0]?.model === site.assets[0]
-		? site.assets[0]
-		: undefined;
+/** A tour is walked through one craft, not round a place, and stands as a view of that craft's model. */
+export const tourOf = (site: SiteFile): string | undefined => site.tour;
 
 export const tourFor = (asset: string): SiteFile | undefined =>
 	publishedSites().find((site) => tourOf(site) === asset);
@@ -180,7 +176,7 @@ export function siteView(site: SiteFile) {
 			ours: stop.ours,
 			sources: cite.grouped(stop.citations)
 		})),
-		things: site.things.map((thing) => ({
+		things: (site.things ?? []).map((thing) => ({
 			name: thing.name,
 			asset: thing.asset,
 			how: thing.how,

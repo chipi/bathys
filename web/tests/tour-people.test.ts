@@ -20,7 +20,8 @@ const tours = existsSync(folder)
 	? readdirSync(folder)
 			.filter((file) => file.endsWith('.json'))
 			.map((file) => JSON.parse(readFileSync(join(folder, file), 'utf8')) as SiteFile)
-			.filter((site) => site.assets.length === 1 && site.buildings[0]?.model === site.assets[0])
+			// A tour with nobody aboard has nothing to hold to this.
+			.filter((site) => site.tour && site.figures.length)
 	: [];
 
 const kit = { three: { ...THREE, mergeGeometries } } as unknown as TourKit;
@@ -63,7 +64,7 @@ function meshesOf(group: THREE.Object3D, name: string): Thing[] {
 
 // The ship's own parts that stand at a stop, but for those the stop takes away or cuts.
 function ship(site: SiteFile, keep: (id: string, inside: boolean) => boolean): Thing[] {
-	const model = site.buildings[0].model;
+	const model = site.tour!;
 	const data = JSON.parse(
 		readFileSync(join(contentDir(), 'model', `${model}.json`), 'utf8')
 	) as SceneData;

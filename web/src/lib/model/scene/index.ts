@@ -327,9 +327,10 @@ export { createVisit, type Visit } from './village/visit.ts';
 export async function createTour(
 	container: HTMLElement,
 	data: SiteData,
+	ship: SceneData,
 	saucer: SceneData | null,
 	options: VisitOptions
 ): Promise<Visit> {
 	const { tour } = await import('./tour/tour.ts');
-	return tour(tourKit, container, data, saucer, options);
+	return tour(tourKit, container, data, ship, saucer, options);
 }

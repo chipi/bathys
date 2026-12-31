@@ -85,10 +85,9 @@ at its edge, one caption and the line of stops lie over its foot. -->
 				craftHref ? read<SceneData>(craftHref) : null,
 				import('#lib/model/scene/index.ts')
 			]);
-			data.buildings[0].data = ship;
 			await new Promise(requestAnimationFrame);
 			if (gone) return;
-			const made = await scene.createTour(host!, data, craft, {
+			const made = await scene.createTour(host!, data, ship, craft, {
 				reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
 				small: matchMedia('(pointer: coarse), (max-width: 599px), (max-height: 599px)').matches,
 				onReady: () => (phase = 'ready'),

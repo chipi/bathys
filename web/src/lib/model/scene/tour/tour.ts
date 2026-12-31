@@ -61,11 +61,11 @@ export function tour(
 	kit: TourKit,
 	container: HTMLElement,
 	data: SiteData,
+	ship: SceneData,
 	saucer: SceneData | null,
 	options: VisitOptions
 ): Visit {
 	const { three } = kit;
-	const ship = data.buildings[0].data!;
 	// What lies inside the hull stays whole; the hull, its decks and its houses are what is cut.
 	const drawn: SceneData = {
 		...ship,
@@ -87,7 +87,7 @@ export function tour(
 	const craft = kit.buildCraft(drawn, materials, renderer, options.small);
 	craft.mounts(null);
 	scene.add(craft.group);
-	const leave = new Set(data.buildings[0].leave ?? []);
+	const leave = new Set(data.buildings?.[0]?.leave ?? []);
 	for (const mesh of craft.meshes) {
 		if (leave.has(mesh.userData.part.id)) mesh.visible = false;
 		const material = mesh.material as T.Material;
@@ -98,10 +98,13 @@ export function tour(
 	}
 	const shown = craft.meshes.map((mesh) => [mesh, mesh.visible] as const);
 
-	const held = saucer && kit.heldCraft(saucer, data.saucer.leave ?? [], renderer, options.small);
+	const held =
+		saucer &&
+		data.saucer &&
+		kit.heldCraft(saucer, data.saucer!.leave ?? [], renderer, options.small);
 	if (held) {
-		held.group.position.set(...data.saucer.position);
-		held.group.rotation.y = data.saucer.turn;
+		held.group.position.set(...data.saucer!.position);
+		held.group.rotation.y = data.saucer!.turn;
 		scene.add(held.group);
 	}
 	const maker = kit.createPeople(three as unknown as Parameters<TourKit['createPeople']>[0]);
