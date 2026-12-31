@@ -1,6 +1,7 @@
 <!-- The stage of a visit: the village fills it, one caption and the way from stop to stop lie over its
 foot. Until it runs, and where it cannot, the still stands there and the page's words tell the visit. -->
 <script lang="ts">
+	import { clearOf } from '#lib/site/clear-labels.ts';
 	import { modelDataAddress } from '#lib/address.ts';
 	import { onMount } from 'svelte';
 	import type { Label, Visit } from '#lib/model/scene/village/visit.ts';
@@ -33,6 +34,7 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 	let host = $state<HTMLElement>();
 	let visit = $state.raw<Visit>();
 	let labels = $state.raw<Label[]>([]);
+	let stage = $state<HTMLElement>();
 	let watching = $state(false);
 
 	function leaveFilm(stopId?: string) {
@@ -46,6 +48,33 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 	}
 	const stop = $derived(stops[at]);
 	const line = $derived(firstSentence(stop.text));
+
+	// The names give way to what lies over the view. They are settled when drawn and again a frame
+	// later, when whatever came with them has its place.
+	function settle() {
+		if (!stage) return;
+		const names = [...stage.querySelectorAll<HTMLElement>('.mv-label')];
+		for (const name of names) {
+			name.style.marginBlockStart = '';
+			name.style.visibility = '';
+		}
+		// A rectangle's sides are read one by one: a copy of the browser's own would carry none of them.
+		const box = (one: Element) => {
+			const { left, top, right, bottom } = one.getBoundingClientRect();
+			return { left, top, right, bottom };
+		};
+		const taken = [...stage.querySelectorAll('button, .mv-caption, .mv-choose p')].map(box);
+		clearOf(names.map(box), taken, box(stage)).forEach((by, i) => {
+			if (by === null) names[i].style.visibility = 'hidden';
+			else names[i].style.marginBlockStart = `${by}px`;
+		});
+	}
+	$effect(() => {
+		void labels;
+		void phase;
+		settle();
+		requestAnimationFrame(() => requestAnimationFrame(settle));
+	});
 
 	let gone = false;
 
@@ -141,7 +170,13 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 	}
 </script>
 
-<div class="mv-stage mv-visit" data-state={phase} role="group" aria-label={words.sceneLabel(name)}>
+<div
+	class="mv-stage mv-visit"
+	bind:this={stage}
+	data-state={phase}
+	role="group"
+	aria-label={words.sceneLabel(name)}
+>
 	{#if still && phase !== 'ready'}<img class="mv-still" src={still.src} alt={still.alt} />{/if}
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 	<div
@@ -293,7 +328,8 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 		justify-content: space-between;
 		gap: 16px;
 		padding: 56px 28px 18px;
-		background: linear-gradient(transparent, rgb(2 6 12 / 0.84));
+		/* Full under the words at every stop: only the room above them fades. */
+		background: linear-gradient(transparent, rgb(2 6 12 / 0.84) 56px);
 		pointer-events: none;
 	}
 	.mv-caption,
@@ -376,6 +412,7 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 			align-items: stretch;
 			gap: 8px;
 			padding: 40px 12px 10px;
+			background: linear-gradient(transparent, rgb(2 6 12 / 0.84) 40px);
 		}
 		.mv-way {
 			justify-content: space-between;

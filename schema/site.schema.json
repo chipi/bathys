@@ -280,7 +280,6 @@
           "beanie": {
             "type": "boolean"
           },
-          "beanie": { "type": "boolean" },
           "suit": {
             "enum": ["plain", "silver", "black"]
           },

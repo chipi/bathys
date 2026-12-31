@@ -172,7 +172,7 @@ const PAINT = `
     col *= mix(vec3(1.0), vec3(0.87, 0.87, 0.72), clamp(smoothstep(0.55, 0.95, n1 * 0.6 + n2 * 0.4) * 0.3 + shade * 0.3, 0.0, 1.0));
     col *= 0.95 + 0.1 * wNoise(floor(p * 1.15) + 0.5);
   } else if (steel) {
-    col = mix(col, vec3(0.06, 0.062, 0.06), 0.35);
+    col = mix(col, vec3(0.13, 0.058, 0.018), 0.65);
   } else if (lead) {
     // Dull grey with a pale bloom.
     col = mix(col, vec3(0.2, 0.22, 0.22), 0.4);
@@ -225,8 +225,10 @@ const PAINT = `
   col = mix(col, vec3(0.55, 0.52, 0.42), speck * 0.6 * near);
   if (pane) col = mix(was, vec3(0.3, 0.34, 0.24), smoothstep(0.4, 0.95, hold + (n3 - 0.5) * 0.5) * 0.45);
   diffuseColor.rgb = col;
-  // Rust and bare paint give off none of the paint's own dusk blue.
-  totalEmissiveRadiance *= 1.0 - 0.75 * max(wChip, wRust);
+  // In the dusk the paint's own blue is all that shows on anything dark: rust, bare steel and what grows
+  // give off a little of their own colour instead, and read brown.
+  float warm = max(max(max(wChip, wRust), steel ? 1.0 : 0.0), min(1.0, wLive + pink + lace + worm));
+  totalEmissiveRadiance = mix(totalEmissiveRadiance, col * 0.3, warm);
   wSkin = 1.0;
   wTouch = contact;
   // The relief: a bead along each seam, plates a little dented at their edges, blisters, the skin's fur,
@@ -269,10 +271,10 @@ const RELIEF = `
 type Room = [number, number, number, number, number, number, number, number];
 
 /**
- * Whether a face stands in a dry room: well inside it, or at its wall and looking in. Steel there has
+ * Whether a face stands in a dry room: well inside it, or at or just past its wall and looking in. Steel there has
  * not stood in the sea.
  */
-export function indoors(rooms: Room[], at: THREE.Vector3, normal: THREE.Vector3) {
+export function indoors(rooms: Room[], at: THREE.Vector3, normal: THREE.Vector3 | null) {
 	return rooms.some(([ax, az, bx, bz, radius, y, half, power]) => {
 		const [dx, dz] = [bx - ax, bz - az];
 		const along = THREE.MathUtils.clamp(
@@ -285,10 +287,12 @@ export function indoors(rooms: Room[], at: THREE.Vector3, normal: THREE.Vector3)
 			((Math.hypot(at.x - cx, at.z - cz) / radius) ** power +
 				(Math.abs(at.y - y) / half) ** power) **
 			(1 / power);
-		if (out > 1.02) return false;
-		return (
-			out < 0.75 || (cx - at.x) * normal.x + (y - at.y) * normal.y + (cz - at.z) * normal.z > 0
-		);
+		if (out > 1.1) return false;
+		if (out < 0.75) return true;
+		if (!normal) return false;
+		// Only a face that clearly looks in: a rivet's side outside the wall is wet steel.
+		const [vx, vy, vz] = [cx - at.x, y - at.y, cz - at.z];
+		return vx * normal.x + vy * normal.y + vz * normal.z > 0.3 * Math.hypot(vx, vy, vz);
 	});
 }
 
@@ -302,7 +306,8 @@ bool indoors(vec3 at, vec3 n) {
     float along = clamp(dot(at.xz - axis.xy, d) / max(dot(d, d), 1.0e-6), 0.0, 1.0);
     vec2 c = axis.xy + d * along;
     float out_ = pow(pow(length(at.xz - c) / form.x, form.w) + pow(abs(at.y - form.y) / form.z, form.w), 1.0 / form.w);
-    if (out_ <= 1.02 && (out_ < 0.75 || dot(vec3(c.x, form.y, c.y) - at, n) > 0.0)) return true;
+    vec3 in_ = vec3(c.x, form.y, c.y) - at;
+    if (out_ <= 1.1 && (out_ < 0.75 || dot(in_, n) > 0.3 * length(in_))) return true;
   }
   return false;
 }
@@ -526,14 +531,8 @@ export function growth(
 		}
 		if (!painted) return;
 		edges(geometry, (at) => {
-			// No seam in a dry room gathers rust.
-			if (
-				!rooms.some((room) =>
-					indoors([room], at, v(0, 0, 0).set(room[0] - at.x, room[5] - at.y, room[1] - at.z))
-				)
-			) {
-				all.push({ at, channel: 0 });
-			}
+			// No seam deep in a dry room gathers rust. A seam's point has no face: only its place counts.
+			if (!indoors(rooms, at, null)) all.push({ at, channel: 0 });
 		});
 		const holds = SEAM.test(id) || /leg|lead|shell|dome|hull|join/.test(id);
 		points(geometry, holds ? 14 : 0, random, (at, normal) => {
@@ -604,6 +603,8 @@ export function growth(
 	const material = new THREE.MeshStandardMaterial({
 		roughness: 0.9,
 		vertexColors: true,
+		// A little warmth of their own, or in the dusk the small bodies read navy.
+		emissive: '#1c0e06',
 		side: THREE.DoubleSide
 	});
 	underwater(material, lamps);
