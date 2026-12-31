@@ -251,17 +251,71 @@ export function crab(span: number, thick: number, spread = 1, round = 0.19, drop
 	return { body, legs };
 }
 
-/** The small pale crab's body, broad and flat, about 9 cm across, with its two claws held forward. */
-export function broadBody(colour: T.Color) {
-	const parts: T.BufferGeometry[] = [new K.SphereGeometry(0.045, 14, 9).scale(0.85, 0.4, 1.08)];
+/** The small pale crab: a shell wider than it is long, two heavy claws held up in front, four short
+ * legs a side that go out and down. It faces along x, about 20 cm from leg tip to leg tip. */
+export function paleCrab(colour: T.Color) {
+	const dark = colour.clone().multiplyScalar(0.62);
+	const shell = [
+		paint(new K.SphereGeometry(0.058, 18, 10).scale(0.8, 0.46, 1.18), colour),
+		// its rim, a shade darker, so that the shell reads against pale sediment
+		paint(new K.TorusGeometry(0.056, 0.004, 5, 24).rotateX(Math.PI / 2).scale(0.8, 1, 1.18), dark)
+	];
 	for (const side of [-1, 1]) {
-		const elbow = new K.Vector3(0.062, -0.004, side * 0.046);
-		const hand = new K.Vector3(0.086, -0.012, side * 0.018);
-		parts.push(limb(new K.Vector3(0.025, 0, side * 0.032), elbow, 0.01, 0.009, 6));
-		parts.push(limb(elbow, hand, 0.012, 0.006, 6));
-		parts.push(new K.SphereGeometry(0.006, 6, 4).translate(0.04, 0.016, side * 0.016));
+		const elbow = new K.Vector3(0.058, 0.004, side * 0.075);
+		const wrist = new K.Vector3(0.082, 0.008, side * 0.052);
+		shell.push(
+			paint(limb(new K.Vector3(0.024, 0, side * 0.045), elbow, 0.012, 0.01, 7), colour),
+			paint(limb(elbow, wrist, 0.01, 0.012, 7), colour),
+			paint(
+				new K.SphereGeometry(0.019, 10, 7)
+					.scale(1.45, 0.85, 0.9)
+					.translate(0.098, 0.008, side * 0.043),
+				colour
+			)
+		);
+		// the two halves of the pincer
+		for (const lift of [1, -1]) {
+			shell.push(
+				paint(
+					limb(
+						new K.Vector3(0.112, 0.008 + lift * 0.008, side * 0.04),
+						new K.Vector3(0.14, 0.008 + lift * 0.003, side * 0.026),
+						0.0065,
+						0.0015,
+						5
+					),
+					dark
+				)
+			);
+		}
+		// an eye on its short stalk
+		const eye = new K.Vector3(0.056, 0.034, side * 0.022);
+		shell.push(
+			paint(limb(new K.Vector3(0.04, 0.012, side * 0.018), eye, 0.004, 0.004, 5), colour),
+			paint(
+				new K.SphereGeometry(0.0062, 8, 6).translate(eye.x, eye.y, eye.z),
+				new K.Color('#14100c')
+			)
+		);
 	}
-	return K.mergeGeometries(parts.map((g) => paint(g, colour)));
+	const legs: { geometry: T.BufferGeometry; hip: T.Vector3 }[] = [];
+	for (const side of [-1, 1]) {
+		for (let i = 0; i < 4; i++) {
+			const hip = new K.Vector3(0.014 - i * 0.02, -0.006, side * 0.055);
+			// the first pair reaches forward, the last back
+			const lean = 0.028 - i * 0.022;
+			const knee = new K.Vector3(lean * 0.6, 0.016, side * 0.036);
+			const toe = new K.Vector3(lean, -0.038, side * 0.062);
+			legs.push({
+				hip,
+				geometry: K.mergeGeometries([
+					paint(limb(new K.Vector3(), knee, 0.0085, 0.007, 6), colour),
+					paint(limb(knee, toe, 0.007, 0.0022, 6), dark)
+				])
+			});
+		}
+	}
+	return { body: K.mergeGeometries(shell), legs };
 }
 
 // A fish's body along x, nose forward, from a row of [along, half height] in shares of its length.

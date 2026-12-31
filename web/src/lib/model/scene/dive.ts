@@ -391,6 +391,14 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		const lowest = (found as { floor?: number }).floor ?? -Infinity;
 		const down = (lowest - found.aim.y) / found.eye.distanceTo(found.aim);
 		controls.maxPolarAngle = Math.min(1.9, Math.acos(THREE.MathUtils.clamp(down, -1, 1)));
+		// Among things that stand close, a walk says how far the picture may be turned.
+		const held = walk?.limits(moment.stop, found.eye, found.aim, width < 700);
+		if (held) {
+			controls.minAzimuthAngle = azimuth + held.azimuth[0];
+			controls.maxAzimuthAngle = azimuth + held.azimuth[1];
+			[controls.minPolarAngle, controls.maxPolarAngle] = held.polar;
+			controls.update();
+		}
 		return true;
 	}
 
@@ -448,8 +456,19 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		return true;
 	}
 
+	// A walk’s water moves for minutes: scrolled out of sight, only its first frame is drawn.
+	let offstage = false;
+	const watched = world.coral
+		? new IntersectionObserver(([entry]) => {
+				offstage = !entry.isIntersecting;
+				previous = 0;
+				if (!offstage) invalidate();
+			})
+		: null;
+
 	function invalidate() {
-		if (frame || dead || document.hidden || (world.coral && !walk)) return;
+		if (frame || dead || (offstage && frames > 0) || document.hidden || (world.coral && !walk))
+			return;
 		frame = requestAnimationFrame(draw);
 		container.dataset.rest = 'false';
 	}
@@ -539,12 +558,24 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	document.addEventListener('visibilitychange', invalidate);
 	const sized = new ResizeObserver(invalidate);
 	sized.observe(container);
+	watched?.observe(container);
 	invalidate();
 	if (world.coral) {
 		void import('./walk/index.ts').then(({ createWalk }) => {
 			if (dead) return;
 			walk = createWalk(kit, world, stage.small, options.reducedMotion);
 			scene.add(walk.group);
+			// The arm on the near side of the stalk, from its elbow out, is the one that reaches for it.
+			const near = craft.meshes.filter((mesh) => mesh.userData.side > 0);
+			const named = (which: RegExp) => near.filter((mesh) => which.test(mesh.userData.part.id));
+			const [elbow] = named(/^elbow$/);
+			if (elbow) {
+				walk.reach({
+					meshes: named(/^(forearm|wrist|jaw|t-handle)/),
+					jaws: named(/^jaws$/),
+					elbow: elbow.position
+				});
+			}
 			place();
 			invalidate();
 		}, options.onFail);
@@ -643,6 +674,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 			dead = true;
 			cancelAnimationFrame(frame);
 			sized.disconnect();
+			watched?.disconnect();
 			document.removeEventListener('visibilitychange', invalidate);
 			canvas.removeEventListener('webglcontextlost', lost);
 			canvas.removeEventListener('pointerdown', wake);
