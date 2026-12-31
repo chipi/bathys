@@ -43,7 +43,7 @@ export const SPOTS: Record<string, Spot> = {
 		heading: 5,
 		eye: [3.3, 0.48, 1.05],
 		aim: [2.65, 0.03, 0.5],
-		phone: { eye: [3.45, 0.7, 1.22], aim: [2.66, 0.03, 0.52] }
+		phone: { eye: [3.28, 0.56, 1.09], aim: [2.66, 0.03, 0.54] }
 	},
 	weights: {
 		at: ACROSS,
