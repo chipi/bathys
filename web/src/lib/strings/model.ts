@@ -78,6 +78,8 @@ export const model = {
 		failed: 'The tour could not be drawn here. The picture and the words below tell it.',
 		where: 'Where on the ship',
 		fromBow: (metres: string, feet: string) => `about ${metres} m (${feet} ft) from the bow`,
+		bow: 'bow',
+		deck: { upper: 'Upper deck', main: 'Main deck', below: 'Below deck' },
 		stops: 'The tour in words',
 		line: 'The stop',
 		previous: 'Previous stop',

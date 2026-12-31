@@ -8,6 +8,10 @@ import type { EntryGenerator, PageServerLoad } from './$types';
 
 const tours = () => publishedSites().filter((site) => tourOf(site) && modelOf(tourOf(site)!));
 
+// Heights over the keel, in metres, above which a stop looks into the upper deck and the main deck.
+const UPPER = 6;
+const MAIN = 2.6;
+
 export const prerender = tours().length > 0;
 
 export const entries: EntryGenerator = () =>
@@ -19,12 +23,22 @@ export const load: PageServerLoad = ({ params }) => {
 	if (!site || !model) error(404, 'No tour of this craft');
 	const view = modelView(model);
 	const told = siteView(site);
-	// Where along the ship each stop looks, as a share from the stern, and the metres from the bow.
+	// Where each stop looks: along the ship as a share from the stern, the metres from the bow, and
+	// the deck by its height over the keel.
 	const [aft, fore] = model.overall_box.x;
 	const where = Object.fromEntries(
 		site.stops.map(({ id, look }) => [
 			id,
-			{ along: (look[0] - aft) / (fore - aft), fromBow: Math.round(fore - look[0]) }
+			{
+				along: (look[0] - aft) / (fore - aft),
+				fromBow: Math.round(fore - look[0]),
+				deck:
+					look[1] > UPPER
+						? ('upper' as const)
+						: look[1] > MAIN
+							? ('main' as const)
+							: ('below' as const)
+			}
 		])
 	);
 	return {

@@ -9,7 +9,7 @@ import { contentDir } from '#roots';
 import { shaped } from '../src/lib/model/scene/craft.ts';
 import { buildCopies } from '../src/lib/model/scene/geometry.ts';
 import { posed } from '../src/lib/model/scene/tour/figures.ts';
-import { createRooms, ROOMS, WELL } from '../src/lib/model/scene/tour/rooms.ts';
+import { createRooms, openingOf, ROOMS } from '../src/lib/model/scene/tour/rooms.ts';
 import type { TourKit } from '../src/lib/model/scene/tour/kit.ts';
 import { createPeople } from '../src/lib/model/scene/village/people.ts';
 import type { SceneData } from '../src/lib/model/types.ts';
@@ -44,6 +44,10 @@ function trianglesOf(geometry: THREE.BufferGeometry, matrix?: THREE.Matrix4) {
 	return out;
 }
 
+// The ladder of the diving well, and how far across the ship it stands.
+const LADDER = 'diving-well-ladder';
+const LADDER_AT = -0.89;
+
 const thing = (id: string, triangles: THREE.Triangle[]): Thing => ({
 	id,
 	triangles,
@@ -63,14 +67,14 @@ function meshesOf(group: THREE.Object3D, name: string): Thing[] {
 }
 
 // The ship's own parts that stand at a stop, but for those the stop takes away or cuts.
-function ship(site: SiteFile, keep: (id: string, inside: boolean) => boolean): Thing[] {
+function ship(site: SiteFile, keep: (part: SceneData['parts'][number]) => boolean): Thing[] {
 	const model = site.tour!;
 	const data = JSON.parse(
 		readFileSync(join(contentDir(), 'model', `${model}.json`), 'utf8')
 	) as SceneData;
 	return data.parts.flatMap((part) => {
 		if (!shaped(part) || part.mount || part.aside) return [];
-		if (!keep(part.id, !!part.hidden_inside)) return [];
+		if (!keep(part)) return [];
 		return buildCopies(part, data.parts).map((copy) => thing(part.id, trianglesOf(copy.geometry)));
 	});
 }
@@ -116,7 +120,11 @@ if (!tours.length) describe.skip('the people aboard', () => it('have no tour to 
 
 describe.each(tours)('the people aboard on $id', (site) => {
 	const maker = createPeople(kit.three as never);
-	const furnished = createRooms(kit);
+	const model = JSON.parse(
+		readFileSync(join(contentDir(), 'model', `${site.tour}.json`), 'utf8')
+	) as SceneData;
+	const well = openingOf(model);
+	const furnished = createRooms(kit, well);
 	const all = site.figures.map((one, i) => ({
 		one,
 		who: `${one.group} ${i}`,
@@ -131,45 +139,35 @@ describe.each(tours)('the people aboard on $id', (site) => {
 	it.each(site.stops.map((stop) => stop.id))(
 		'stand, sit or lie on something and pass through nothing: %s',
 		(stop) => {
-			// The well is seen with the galley over it: the two stand together.
-			const with_ = stop === 'galley' || stop === 'well' ? ['galley', 'well'] : [stop];
+			// The well is seen with the galley over it: who stands in either stands in both.
+			const shaft = stop === 'galley' || stop === 'well';
+			const with_ = shaft ? ['galley', 'well'] : [stop];
 			const here = all.filter(({ one }) => with_.includes(one.group));
 			if (!here.length) return;
-			const room = ROOMS[with_[0]];
+			const room = ROOMS[shaft ? 'galley' : stop];
 			const lies = here.every(({ one }) => one.pose === 'swim' && one.suit !== 'black');
 			const things = [
-				...(room
-					? with_.flatMap((name) => {
-							const group = furnished.rooms.get(name)!;
-							// Water is no solid; the ladder is what a diver's hands and feet are on.
-							const solid = group.children.filter(
-								(mesh) => !mesh.userData.water && !mesh.userData.ladder
-							);
-							return meshesOf(
-								Object.assign(new THREE.Group(), { children: solid }),
-								`room ${name}`
-							);
-						})
-					: []),
-				...ship(site, (id, inside) =>
-					lies ? id === 'nose-ladder' || id === 'nose-couch' : !(room && inside)
+				...(room ? meshesOf(furnished.rooms.get(shaft ? 'galley' : stop)!, `room ${stop}`) : []),
+				// The water is no solid, and the ladder is what a diver's hands and feet are on.
+				...ship(site, (part) =>
+					lies
+						? part.hidden_inside === 'nose'
+						: !(room && part.hidden_inside) ||
+							(shaft && part.cut === 'well' && part.finish !== 'sea' && part.id !== LADDER)
 				)
 			];
 			// A room's cut takes the ship away above its floor.
 			const standing = room
 				? things.filter(
-						(t) => t.id.startsWith('room ') || t.box.max.x < room.x[0] || t.box.min.x > room.x[1]
+						(t) =>
+							t.id.startsWith('room ') ||
+							t.id.startsWith('diving-well') ||
+							t.box.max.x < room.x[0] ||
+							t.box.min.x > room.x[1]
 					)
 				: things;
 			const faults: string[] = [];
-			const rungs = room
-				? with_.flatMap((name) => {
-						const found = furnished.rooms
-							.get(name)!
-							.children.filter((mesh) => mesh.userData.ladder);
-						return meshesOf(Object.assign(new THREE.Group(), { children: found }), 'ladder');
-					})
-				: [];
+			const rungs = shaft ? ship(site, (part) => part.id === LADDER) : [];
 			const bodies = here.map(({ one, who, person }) => {
 				const parts = meshesOf(person.group, who);
 				const box = parts.reduce((sum, p) => sum.union(p.box), new THREE.Box3());
@@ -224,7 +222,7 @@ describe.each(tours)('the people aboard on $id', (site) => {
 				}
 				// The diver holds to the ladder, on a rung.
 				if (one.pose === 'swim' && one.suit === 'black') {
-					const rung = under(new THREE.Vector3(x, box.min.y + 0.35, WELL.z[0] + 0.08), rungs);
+					const rung = under(new THREE.Vector3(x, box.min.y + 0.35, LADDER_AT), rungs);
 					if (!Number.isFinite(rung) || box.min.y + 0.35 - rung > 0.4)
 						faults.push(`${who} is on no ladder`);
 				}

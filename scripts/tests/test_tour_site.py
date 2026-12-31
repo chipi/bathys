@@ -3,7 +3,11 @@
 from pathlib import Path
 
 import pytest
-from test_content_check import content, edit, faults_of  # noqa: F401
+import test_content_check as checker
+
+# The made-up content, copied for each test to edit.
+content = checker.content
+edit, faults_of = checker.edit, checker.faults_of
 
 VILLAGE_ONLY = [
     "mission",

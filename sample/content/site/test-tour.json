@@ -21,7 +21,7 @@
     {
       "id": "aft",
       "title": "Aft",
-      "text": "A made-up after end.",
+      "text": "A made-up after end. A second sentence of made-up words stands behind the button, long enough to fill a few lines on a narrow screen.",
       "citations": [
         {
           "key": "s1"
@@ -36,12 +36,13 @@
         0,
         0,
         0
-      ]
+      ],
+      "ours": "Made up for the sample: the place of this stop and all that is drawn in it."
     },
     {
       "id": "fore",
       "title": "Forward",
-      "text": "A made-up forward end.",
+      "text": "A made-up forward end. A second sentence of made-up words stands behind the button, long enough to fill a few lines on a narrow screen.",
       "citations": [
         {
           "key": "s1"
@@ -56,7 +57,8 @@
         1,
         0,
         0
-      ]
+      ],
+      "ours": "Made up for the sample: the place of this stop and all that is drawn in it."
     }
   ],
   "sources": [

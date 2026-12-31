@@ -19,7 +19,7 @@ at its edge, one caption and the line of stops lie over its foot. -->
 		// The ship seen from her side, for the mark of where the stop is.
 		outline?: string;
 		stops: { id: string; title: string; text: string; ours?: string }[];
-		where: Record<string, { along: number; fromBow: number }>;
+		where: Record<string, { along: number; fromBow: number; deck: 'upper' | 'main' | 'below' }>;
 	}
 
 	let { name, dataHref, shipHref, craftHref, still, outline, stops, where }: Props = $props();
@@ -144,8 +144,11 @@ at its edge, one caption and the line of stops lie over its foot. -->
 					<div class="mv-outline">
 						<img src={rung(outline, 480)} alt="" />
 						<i style:left="{here.along * 100}%"></i>
+						<!-- She is seen from her right side: her bow is at the right. -->
+						<b>{words.tour.bow} →</b>
 					</div>
 				{/if}
+				<span>{words.tour.deck[here.deck]}</span>
 				<span>
 					{words.tour.fromBow(
 						number.format(here.fromBow),
@@ -155,10 +158,19 @@ at its edge, one caption and the line of stops lie over its foot. -->
 			</div>
 		{/if}
 		<div class="mv-foot">
-			{#if stop.ours}<p class="mv-side">{stop.ours}</p>{/if}
+			<!-- Closed, the foot shows what the stop rests on and its first sentence; opened, the whole of
+			     it stands in a panel of its own, so that no line lies over another. -->
+			{#if !more && stop.ours}<p class="mv-side">{stop.ours}</p>{/if}
 			<div class="mv-caption" aria-live="polite">
-				<p>{more ? stop.text : line}</p>
-				{#if line !== stop.text}
+				{#if !more}<p>{line}</p>{/if}
+				{#if more}
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+					<div class="mv-full" id="tour-full" tabindex="0" role="region" aria-label={stop.title}>
+						<p>{stop.text}</p>
+						{#if stop.ours}<p class="mv-rests">{stop.ours}</p>{/if}
+					</div>
+				{/if}
+				{#if line !== stop.text || stop.ours}
 					<button type="button" aria-expanded={more} onclick={() => (more = !more)}>
 						{more ? words.dive.less : words.dive.more}
 					</button>
@@ -242,9 +254,17 @@ at its edge, one caption and the line of stops lie over its foot. -->
 		inline-size: 100%;
 		filter: brightness(0) invert(0.82);
 	}
+	.mv-outline b {
+		display: block;
+		text-align: end;
+		font-size: 0.65rem;
+		font-weight: 400;
+		line-height: 1;
+		color: var(--muted);
+	}
 	.mv-outline i {
 		position: absolute;
-		inset-block: -3px;
+		inset-block: -3px 0.6rem;
 		inline-size: 3px;
 		translate: -50% 0;
 		border-radius: 2px;
@@ -257,6 +277,15 @@ at its edge, one caption and the line of stops lie over its foot. -->
 		padding: 56px 28px 18px;
 		background: linear-gradient(transparent, rgb(2 6 12 / 0.84) 56px);
 		pointer-events: none;
+	}
+	/* On a wide screen the words stand at the left: the dark lies behind them and under the player,
+	   and leaves the right of the picture clear. */
+	@media (min-width: 761px) {
+		.mv-foot {
+			background:
+				linear-gradient(transparent, rgb(2 6 12 / 0.84)) bottom / 100% 120px no-repeat,
+				radial-gradient(120% 130% at 0 100%, rgb(2 6 12 / 0.9) 38%, transparent 64%);
+		}
 	}
 	.mv-foot :global(.dl-player) {
 		pointer-events: auto;
@@ -271,17 +300,38 @@ at its edge, one caption and the line of stops lie over its foot. -->
 	.mv-caption {
 		margin: 0 0 34px;
 		max-inline-size: 58ch;
-		max-block-size: 30vh;
-		overflow-y: auto;
 		pointer-events: auto;
 		font-family: 'Source Serif 4', serif;
 		font-size: 1.1rem;
 		line-height: 1.45;
 		text-shadow: 0 1px 8px #000;
 	}
-	.mv-caption p {
+	.mv-caption > p {
 		display: inline;
 		margin: 0;
+	}
+	.mv-full {
+		max-block-size: min(15rem, 34vh);
+		overflow-y: auto;
+		margin-block-end: 14px;
+		padding: 12px 14px;
+		border-radius: 8px;
+		background: rgb(2 6 12 / 0.92);
+		font-size: 0.98rem;
+		text-shadow: none;
+	}
+	.mv-full p {
+		margin: 0;
+	}
+	.mv-full .mv-rests {
+		margin-block-start: 8px;
+		font: 0.75rem var(--text-font);
+		color: var(--muted);
+	}
+	.mv-full:focus-visible,
+	.mv-caption button:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
 	}
 	.mv-caption button {
 		min-block-size: 44px;
@@ -317,6 +367,10 @@ at its edge, one caption and the line of stops lie over its foot. -->
 		.mv-caption {
 			margin: 0 6px 30px;
 			font-size: 0.95rem;
+		}
+		.mv-full {
+			max-block-size: min(12rem, 30vh);
+			font-size: 0.9rem;
 		}
 		.mv-side {
 			margin-inline: 6px;
