@@ -62,6 +62,16 @@ function glowTexture() {
 	return new THREE.CanvasTexture(canvas);
 }
 
+// What the water's skin takes of the drawing library, named one by one: handing over the whole of it
+// would put all of it into the viewer.
+const SKIN = {
+	CircleGeometry: THREE.CircleGeometry,
+	ShaderMaterial: THREE.ShaderMaterial,
+	DoubleSide: THREE.DoubleSide,
+	Mesh: THREE.Mesh,
+	Vector3: THREE.Vector3
+};
+
 // Rooms held dry by air: they keep their colours, and their lamps make them warm.
 const DRY = ['house-inside', 'cabin-inside'];
 
@@ -144,7 +154,7 @@ function buildings(
 			geometry.computeBoundingBox();
 			const box = geometry.boundingBox!;
 			const at = box.getCenter(new THREE.Vector3());
-			const skin = createSkin(kit, [at.x, box.max.y, at.z], (box.max.x - box.min.x) / 2, time);
+			const skin = createSkin(SKIN, [at.x, box.max.y, at.z], (box.max.x - box.min.x) / 2, time);
 			skin.userData = { group: part.group, layer: part.layer, fine: part.fine };
 			geometry.dispose();
 			return skin;
