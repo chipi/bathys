@@ -223,7 +223,7 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 				</button>
 			{/if}
 		</div>
-		{#if films.length && !less}
+		{#if films.length}
 			<FilmPlayer site={id} {films} visit={visit!} bind:watching onleave={leaveFilm} />
 		{/if}
 		<div class="mv-foot" hidden={watching}>

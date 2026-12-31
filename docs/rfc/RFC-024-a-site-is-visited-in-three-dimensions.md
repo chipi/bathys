@@ -1,6 +1,6 @@
 # RFC-024 — A site is visited: its shape, loading and views
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §components/craft-model · TA §contracts/curated-files · TA §constraints/performance-gate ·
 > TA §constraints/webgl2-with-fallback  
 > **Related** · [RFC-021](RFC-021-craft-models-data-loading-and-views.md),
@@ -62,12 +62,13 @@ is on the screen. The mission's, the place's and each asset's panel link to the 
 the same at every visit. Each coral and rock is set on a triangle of the surface that is drawn, which a test holds.
 
 **States.** As RFC-021: `still`, `loading`, `ready`, `failed`. With reduced motion the still stands until the reader
-opens the scene, and then nothing moves by itself. The water can be held still at any time.
+opens the scene, and then nothing moves by itself: the walk goes from stop to stop without flying, and a film plays
+only once the reader presses its button. The water can be held still at any time.
 
 ## Films
 
 A visit holds films: short runs inside the same scene that a reader takes hold of at any moment. A film starts with
-a press, never by itself.
+a press, never by itself, and so it is offered with reduced motion too, with the same pause and way out.
 
 **One clock.** A film is shots in a row, each with its seconds, the way the eye goes and what it looks at, a second
 framing for a picture held upright, what is taken off, the nearest stop, its sounds, one sentence with its sources
@@ -86,13 +87,15 @@ stays on the screen all through. Off screen or in a hidden tab it stands still, 
 
 **Where it is kept.** `films` in the site's file, checked by the site's schema and the content check. The page is
 prerendered with every film's sentences, sources and one still picture for each shot: that is what a reader has
-with reduced motion or without WebGL 2, where no film is offered.
+without WebGL 2, where no film is offered, and beside the films everywhere else.
 
 **Loading.** A film's run is a second data file, `/site/{site}/{film}.json`, and its code a chunk of its own that
 takes the drawing library from the viewer. Both are fetched when the film is started.
 
 **Sound.** Off until a button is pressed. Every sound is synthesised in the browser from noise and plain tones
-(Web Audio): no file, no recording and no one else's rights. The screen says that we made them.
+(Web Audio): no file, no recording and no one else's rights. The screen says that we made them. A page holds one
+sound context at most; it rests while no sound is wanted (the button off, the film paused, held or ended, the page
+hidden or scrolled away) and is closed when the page is left.
 
 **Set aside:** a rendered video (it cannot be taken hold of, weighs tens of megabytes and cannot be translated);
 an animation format inside a model file (it carries no sources); recorded or licensed sounds (rights to check,
@@ -105,16 +108,20 @@ and none from the village exists for us to use).
 - **A scene on the mission's own file:** a mission is a catalogue card; a thousand parts do not belong in it.
 - **A mesh file (glTF):** carries no sources and no confidence, and adds a binary to a content store made of text.
 - **A viewer module of its own, fetched by the visit page alone:** the build refuses any second door to Three.js
-  (`web/scripts/model-chunks.mjs`), and the village's code costs about 10 KB gzipped inside the one module.
+  (`web/scripts/model-chunks.mjs`). This was set aside when the village cost about 10 KB gzipped; it now costs far
+  more (see Trade-offs), and the question is open again.
 
 ## Trade-offs
 
-Every craft page fetches the village's code with the viewer. A reef built in the browser costs time on a phone at
+Every craft page fetches the village's code with the viewer: about 48 KB gzipped of the viewer's 242 KB, against a
+limit of 250 KB (measured on 2026-12-31 by building with and without it). A reef built in the browser costs time on a phone at
 each visit. Shapes from parameters are coarser than sculpted ones.
 
 ## Open questions
 
 - What a visit costs on a mid-range phone.
+- The village has to leave the viewer's module for one of its own, fetched when a visit is opened, as the tour's code
+  is. With 8 KB left under the limit, the next shared change or the next animal can break the build.
 
 ## Closing evidence
 
@@ -132,4 +139,7 @@ Into an ADR: the kind, the loading, the fallback and the measured budget.
 
 ## Changelog
 
+- 2026-12-31, v0.3: films are offered with reduced motion, started by a press; the sound context rests and there is
+  one at most; the village's share of the viewer is corrected from about 10 KB to about 48 KB, and moving it out is an
+  open question.
 - 2026-12-31: the frame limits are for what one frame draws.
