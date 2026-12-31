@@ -14,6 +14,7 @@ import { haze, shimmer } from './water.ts';
 
 // The lamps of 1977 are not recorded: a warm white, as of bulbs of that day. Our choice.
 const LAMP = '#ffe9c4';
+const NEARER = 2.2;
 const FOOT = 0.3048;
 const turnOf = (heading: number) => T.MathUtils.degToRad(90 - heading);
 // Where the one octopus creeps and the puffballs hang, east and north of the site's middle.
@@ -109,7 +110,30 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 	const ground = createRiftGround(rift.step_m, rift.radius_m, sat, (k, u, v) => tops[k](u, v));
 	const light = T.createLight(lamps);
 	light.shared.lampColour.value.set(LAMP);
-	const surface = light.surface();
+	// The animals' stuff: through the port, what is near keeps more of its red than what is far.
+	const colourKept = (material: THREE.ShaderMaterial) => {
+		material.fragmentShader = material.fragmentShader.replace(
+			'vec3(1.65, 1.0, 0.92)',
+			'mix(vec3(1.65, 1.0, 0.92), vec3(5.0, 1.0, 0.85), trueEye * (1.0 - smoothstep(2.0, 6.5, distance(cameraPosition, vP))))'
+		);
+		return material;
+	};
+	const surface = colourKept(light.surface());
+	// A clam's shell: fine growth ridges from the hinge, and brown round its low edge.
+	const shell = colourKept(light.surface());
+	shell.vertexShader = shell.vertexShader
+		.replace('varying vec3 vP, vN, vC;', 'varying vec3 vP, vN, vC, vO;')
+		.replace('vC = tint;', 'vC = tint;\n          vO = position;');
+	shell.fragmentShader = shell.fragmentShader
+		.replace('varying vec3 vP, vN, vC;', 'varying vec3 vP, vN, vC, vO;')
+		.replace(
+			'vec3 colour = vC;',
+			`vec3 colour = vC;
+          float ring = sin(length(vec2(vO.x + 0.38, vO.y * 1.7)) * 95.0);
+          colour *= 1.0 - 0.13 * smoothstep(0.55, 1.0, ring);
+          float rim = max(smoothstep(0.84, 1.02, length(vec2(vO.x * 2.0, vO.y * 4.2))), smoothstep(-0.04, -0.16, vO.y));
+          colour = mix(colour, vec3(0.13, 0.065, 0.025), rim * 0.85);`
+		);
 	const rock = lava(light);
 	const group = new T.Group();
 	const site = new T.Group();
@@ -226,10 +250,11 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 		sunk: number,
 		tilt: number,
 		apart: number,
+		stuff: THREE.ShaderMaterial,
 		laidAt?: typeof shells
 	) {
 		const meshes = kinds.map((geometry) => {
-			const mesh = new T.InstancedMesh(geometry, surface, count);
+			const mesh = new T.InstancedMesh(geometry, stuff, count);
 			mesh.frustumCulled = false;
 			mesh.count = 0;
 			site.add(mesh);
@@ -245,9 +270,11 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 			if (ground.above(e, n) > high || ground.under(e, n) > 0.5) continue;
 			const size = sizes[0] + random() * (sizes[1] - sizes[0]);
 			if (taken.some(([te, tn, ts]) => Math.hypot(e - te, n - tn) < (size + ts) * apart)) continue;
+			// Those of one crack lie much the same way; a few have rolled onto a side.
+			const rolled = laidAt && random() < 0.3;
 			euler.set(
-				(random() - 0.5) * tilt,
-				random() * Math.PI * 2,
+				(rolled ? Math.PI / 2 - 0.45 : 0) + (random() - 0.5) * tilt,
+				(laidAt ? o.e * 2.3 + o.n * 3.1 : random() * Math.PI * 2) + (random() - 0.5) * 1.1,
 				(random() - 0.5) * tilt * 0.6,
 				'YXZ'
 			);
@@ -267,8 +294,18 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 	}
 	// 15 to 30 cm, and 10 to 15 cm, as the cruise measured; how many is our drawing.
 	const whites = ['#c2beae', '#8d846d', '#a9a89c'].map((white) => shapes.clam(white));
-	beds(whites, Math.round(400 * share), [0.16, 0.29], 0.65, 0.13, 0.05, 0.7, 0.22, shells);
-	beds([shapes.mussel()], Math.round(340 * share), [0.1, 0.15], 0.85, 0.22, 0.02, 0.45, 0.2);
+	beds(whites, Math.round(400 * share), [0.16, 0.29], 0.55, 0.13, 0.04, 0.5, 0.18, shell, shells);
+	beds(
+		[shapes.mussel()],
+		Math.round(340 * share),
+		[0.1, 0.15],
+		0.85,
+		0.22,
+		0.02,
+		0.45,
+		0.2,
+		surface
+	);
 
 	// --- the crabs ------------------------------------------------------------------------------------
 	const homes = Array.from({ length: 26 }, (_, i) => {
@@ -308,7 +345,8 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 		}
 		return sum / weight;
 	};
-	const HEADING = 2.5;
+	// Its eyes are turned to where it is looked at from, to the south-west.
+	const HEADING = -2.45;
 	const seat = rest(near.e, near.n);
 	// Bends a part of it, turned by `turn` about its own middle, down or up to what lies under it.
 	function drape(geometry: THREE.BufferGeometry, turn: number) {
@@ -326,13 +364,16 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 	const octopus = new T.Group();
 	octopus.position.set(near.e, seat - 0.008, -near.n);
 	octopus.rotation.y = HEADING;
-	for (let i = 0; i < 8; i++) {
-		const turn = (i / 8) * Math.PI * 2 + 0.3;
-		const one = new T.Mesh(shapes.arm((i % 2 ? 1 : -1) * (0.5 + random() * 0.6)), surface);
-		one.geometry.rotateY(turn);
-		drape(one.geometry, HEADING);
-		octopus.add(one);
-	}
+	// Eight arms spread to the sides and back, none across its face.
+	[40, 78, 118, 158].forEach((deg, i) => {
+		for (const side of [-1, 1]) {
+			const turn = side * T.MathUtils.degToRad(deg + (random() - 0.5) * 12);
+			const one = new T.Mesh(shapes.arm(side * (i % 2 ? -0.5 : 0.7)), surface);
+			one.geometry.rotateY(turn);
+			drape(one.geometry, HEADING);
+			octopus.add(one);
+		}
+	});
 	const head = new T.Mesh(shapes.mantle(), surface);
 	octopus.add(head);
 	site.add(octopus);
@@ -385,7 +426,8 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 	// --- the water ------------------------------------------------------------------------------------
 	const flakeCount = Math.round(1800 * share);
 	const flakes = T.snow(light, flakeCount);
-	site.add(haze(light, ground.openings));
+	const milk = haze(light, ground.openings);
+	site.add(milk);
 	group.add(flakes.object);
 	// None stands round the octopus, which it would pull out of shape.
 	const wavering = shimmer(
@@ -412,7 +454,7 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 	const feet = new Map(stops.map((stop) => [stop.id, stop.feet]));
 	const stopFeet = (id: string) => feet.get(id) ?? 0;
 
-	function pose(where: Where) {
+	function pose(where: Where & { window?: boolean }) {
 		const a = stopOf(where.stop);
 		const b = stopOf(where.next) ?? a;
 		const from = a ?? b;
@@ -424,6 +466,11 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 		turn = turnOf(T.MathUtils.lerp(from.heading, to.heading, k));
 		const up = T.MathUtils.lerp(from.up, to.up, k);
 		craftAt.set(e, rift.datum_m - where.feet * FOOT + up, -n);
+		// To look through the port at the clams the pilot brings her nearer to them.
+		if (where.window) {
+			const close = (where.stop === 'animals' ? 1 - k : 0) + (where.next === 'animals' ? k : 0);
+			craftAt.x += NEARER * close;
+		}
 		return true;
 	}
 
@@ -454,8 +501,12 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 		// The eye at the port is used to the dark: it is given more of the little that comes back.
 		uniforms.power.value = (now.window ? 34 : 11) / Math.max(1, lamps.length);
 		// Outside, more of the floor than her one lamp would show.
-		uniforms.fill.value.setRGB(0.42, 0.5, 0.58).multiplyScalar(now.window ? 0 : 1);
+		uniforms.fill.value.setRGB(0.95, 1.12, 1.3).multiplyScalar(now.window ? 0 : 1);
 		uniforms.time.value = now.clock;
+		// At the stop that tells of the warm water it is drawn a little stronger.
+		const told = (now.stop === 'water' ? 1 - now.k : 0) + (now.next === 'water' ? now.k : 0);
+		milk.material.uniforms.thick.value = 0.026 + 0.006 * told;
+		wavering.uniforms.told.value = told;
 		// Fewer flakes through the port, where each near one would stand out as a star.
 		flakes.object.geometry.setDrawRange(0, now.window ? Math.round(flakeCount * 0.12) : flakeCount);
 		uniforms.current.value.set(0.035, 0, 0.012).applyAxisAngle(UP, -turn);
@@ -472,7 +523,7 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 		group,
 		set,
 		// The eye at the forward port looks down at the floor: degrees from level.
-		tilt: -17,
+		tilt: -24,
 		// No sampler is drawn: her arm stays as the model has it.
 		arm: { pivot: new T.Vector3(), turn: new T.Quaternion() },
 		/** The outside camera of the moment, in the craft frame; none above the floor's stops. */

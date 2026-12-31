@@ -5,7 +5,7 @@ import type { Light } from '../abyss/light.ts';
 import { T } from './held.ts';
 import type { Opening } from './ground.ts';
 
-const PUFFS = 7;
+const PUFFS = 5;
 
 /** Very faint pale puffs that form 0.2 m up, drift with the current and are gone by about 1 m. */
 export function haze(light: Light, openings: Opening[]) {
@@ -30,8 +30,8 @@ export function haze(light: Light, openings: Opening[]) {
 	const material = new T.ShaderMaterial({
 		transparent: true,
 		depthWrite: false,
-		uniforms: light.uniforms(),
-		vertexShader: `attribute vec4 a; attribute vec2 b; uniform float time; uniform vec3 current;
+		uniforms: { ...light.uniforms(), thick: { value: 0.026 } },
+		vertexShader: `attribute vec4 a; attribute vec2 b; uniform float time, thick; uniform vec3 current;
       varying vec2 vUv; varying float vA, vSeed; varying vec3 vC;
       ${light.glsl}
       void main() {
@@ -45,7 +45,7 @@ export function haze(light: Light, openings: Opening[]) {
         float size = (0.2 + 0.45 * age) * b.y;
         mv.xy += position.xy * size * vec2(1.0, 0.85);
         vUv = uv; vSeed = a.w + b.x;
-        vA = 0.026 * smoothstep(0.0, 0.25, age) * (1.0 - smoothstep(0.55, 1.0, age)) * smoothstep(0.5, 1.6, -mv.z);
+        vA = thick * smoothstep(0.0, 0.25, age) * (1.0 - smoothstep(0.55, 1.0, age)) * smoothstep(0.5, 1.6, -mv.z);
         vC = vec3(0.5, 0.62, 0.72) * lit(p, vec3(0.0));
         gl_Position = projectionMatrix * mv;
       }`,
@@ -80,7 +80,9 @@ export function shimmer(openings: Opening[], time: THREE.IUniform<number>) {
 		picture: { value: null as THREE.Texture | null },
 		size: { value: new T.Vector2(1, 1) },
 		ratio: { value: 1 },
-		time
+		time,
+		// How strongly the threads of bent light show: more where the warm water is the thing told.
+		told: { value: 0 }
 	};
 	const material = new T.ShaderMaterial({
 		transparent: true,
@@ -96,7 +98,7 @@ export function shimmer(openings: Opening[], time: THREE.IUniform<number>) {
         vD = -mv.z;
         gl_Position = projectionMatrix * mv;
       }`,
-		fragmentShader: `uniform sampler2D picture; uniform vec2 size; uniform float ratio, time;
+		fragmentShader: `uniform sampler2D picture; uniform vec2 size; uniform float ratio, time, told;
       varying vec3 vP, vN; varying float vD, vH;
       float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
       float noise(vec3 p) {
@@ -107,17 +109,17 @@ export function shimmer(openings: Opening[], time: THREE.IUniform<number>) {
       }
       void main() {
         // Rising about a quarter of a metre a second.
-        vec3 q = vP * vec3(13.0, 3.0, 13.0) - vec3(0.0, time * 0.75, 0.0);
+        vec3 q = vP * vec3(13.0, 7.0, 13.0) - vec3(0.0, time * 1.75, 0.0);
         vec2 wave = vec2(noise(q), noise(q + 17.0)) - 0.5;
         float facing = abs(dot(vN, normalize(cameraPosition - vP)));
-        float strength = smoothstep(0.1, 0.8, facing) * smoothstep(0.0, 0.08, vH) * (1.0 - smoothstep(0.45, 1.0, vH)) * (1.0 - smoothstep(7.0, 12.0, vD));
+        float strength = smoothstep(0.3, 1.0, facing) * smoothstep(0.0, 0.3, vH) * (1.0 - smoothstep(0.35, 1.0, vH)) * (1.0 - smoothstep(7.0, 12.0, vD));
         // At most about two and a half pixels at two metres.
         vec2 move = wave * clamp(10.0 / vD, 2.0, 5.0) * ratio;
         vec3 seen = texture2D(picture, (gl_FragCoord.xy + move) / size).rgb;
         // The bent light gathers and parts in thin wavering threads, which show on dark rock too.
-        float thread = 1.0 - smoothstep(0.0, 0.2, abs(noise(q * 1.2 + vec3(wave.x, 0.0, wave.y) * 1.2) - 0.5));
+        float thread = strength * (1.0 - smoothstep(0.0, 0.19, abs(noise(q * 1.2 + vec3(wave.x, 0.0, wave.y) * 2.4) - 0.5)));
         float near = 1.0 - smoothstep(4.0, 9.0, vD);
-        seen = seen * (1.0 + 0.24 * thread * near) + vec3(0.007, 0.01, 0.013) * thread * near;
+        seen = seen * (1.0 + (0.22 + 0.3 * told) * thread * near) + vec3(0.008, 0.011, 0.014) * (1.0 + 1.6 * told) * thread * near;
         // Where there is nothing of it, what another column drew stays.
         gl_FragColor = vec4(seen, smoothstep(0.0, 0.5, strength));
       }`

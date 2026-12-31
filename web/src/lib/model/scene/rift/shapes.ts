@@ -89,26 +89,26 @@ export function clam(white: string) {
 	const stain = new T.Color('#57391f');
 	for (const side of [-1, 1]) {
 		const shell = new T.SphereGeometry(0.5, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2);
-		shell.rotateX((side * Math.PI) / 2).scale(1, 0.46, 0.3);
+		shell.rotateX((side * Math.PI) / 2).scale(1, 0.58, 0.3);
 		const p = shell.attributes.position;
 		for (let i = 0; i < p.count; i++) {
 			// The hinge end fuller, the far end drawn out.
 			p.setY(i, p.getY(i) * (1 - 0.35 * Math.max(0, p.getX(i))));
 		}
-		shell.translate(0, 0, side * 0.005).rotateX(-side * 0.02);
+		shell.translate(0, 0, side * 0.012).rotateX(-side * 0.07);
 		shell.computeVertexNormals();
 		list.push(
 			paint(T.tinted(shell, white), (x, y, z, out) => {
 				// Growth lines, blotches, and the stain from below.
 				const r = Math.hypot(x + 0.3, y);
-				out.set(white).multiplyScalar(0.72 + 0.28 * Math.abs(Math.sin(r * 23)));
+				out.set(white).multiplyScalar(0.92 + 0.08 * Math.abs(Math.sin(r * 23)));
 				out.multiplyScalar(0.8 + 0.4 * T.noise(x * 6, y * 9, z * 11));
-				out.lerp(stain, T.MathUtils.clamp((0.07 - y) * 7, 0, 0.9));
+				out.lerp(stain, T.MathUtils.clamp((-0.02 - y) * 7, 0, 0.85));
 			})
 		);
 	}
 	// The dull red of the flesh in the gape.
-	list.push(T.tinted(new T.CircleGeometry(0.4, 12).scale(1, 0.45, 1), '#6a574a'));
+	list.push(T.tinted(new T.CircleGeometry(0.4, 12).scale(1, 0.45, 1), '#3f342c'));
 	return T.mergeGeometries(list);
 }
 
@@ -199,7 +199,7 @@ const mottle = (geometry: THREE.BufferGeometry) =>
 export function arm(curl: number) {
 	const points = Array.from({ length: 9 }, (_, i) => {
 		const t = i / 8;
-		const turn = curl * t ** 3 * 4.2;
+		const turn = curl * t ** 3 * 2.2;
 		const r = 0.29 * t - 0.08 * t ** 3;
 		return new T.Vector3(
 			Math.cos(turn * 0.45) * r + 0.02,
@@ -228,28 +228,22 @@ export function arm(curl: number) {
 	return mottle(T.tinted(tube, '#72627a'));
 }
 
-/** The octopus's mantle and head, facing +x, with its two eyes. */
+/** The octopus's mantle and head, facing +x: a rounded sack held well up behind, two dark eyes on
+ * pale mounds before it. */
 export function mantle() {
-	const list = [
+	const skin = (rx: number, ry: number, rz: number, x: number, y: number, z = 0) =>
 		mottle(
-			T.tinted(
-				new T.SphereGeometry(1, 16, 12).scale(0.095, 0.058, 0.066).translate(-0.075, 0.072, 0),
-				'#72627a'
-			)
-		),
-		mottle(
-			T.tinted(
-				new T.SphereGeometry(1, 14, 10).scale(0.056, 0.042, 0.06).translate(0.008, 0.05, 0),
-				'#72627a'
-			)
-		)
-	];
+			T.tinted(new T.SphereGeometry(1, 16, 12).scale(rx, ry, rz).translate(x, y, z), '#72627a')
+		);
+	const list = [skin(0.092, 0.078, 0.08, -0.07, 0.14), skin(0.055, 0.052, 0.058, 0.005, 0.08)];
 	for (const s of [-1, 1]) {
+		// Each eye on a mound of its own skin: dark, and half closed by it.
 		list.push(
-			mottle(
-				T.tinted(new T.SphereGeometry(0.02, 8, 6).translate(0.026, 0.076, s * 0.036), '#72627a')
-			),
-			T.tinted(new T.SphereGeometry(0.007, 6, 5).translate(0.042, 0.081, s * 0.043), '#120d10')
+			skin(0.021, 0.021, 0.021, 0.032, 0.116, s * 0.036),
+			T.tinted(
+				new T.SphereGeometry(0.0115, 8, 6).scale(1, 0.65, 1).translate(0.05, 0.12, s * 0.042),
+				'#0b080c'
+			)
 		);
 	}
 	return T.mergeGeometries(list);
