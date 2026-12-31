@@ -403,6 +403,23 @@ export function createVisit(
 		invalidate();
 	}
 
+	// Below the ledge the eye stays out over the drop: turned further toward the reef it would be lifted
+	// onto the sand above.
+	function turnLimit() {
+		if (flight || !stop || camera.position.y >= -12.4 || controls.target.x >= -10) {
+			controls.minAzimuthAngle = -Infinity;
+			controls.maxAzimuthAngle = Infinity;
+			return;
+		}
+		const round = new THREE.Spherical().setFromVector3(
+			camera.position.clone().sub(controls.target)
+		);
+		const across = round.radius * Math.sin(round.phi);
+		const most = Math.asin(THREE.MathUtils.clamp((-15 - controls.target.x) / across, -0.98, 1));
+		controls.minAzimuthAngle = -Math.PI - most;
+		controls.maxAzimuthAngle = most;
+	}
+
 	// The ground's height in the cut through the reef.
 	function floorAt(x: number) {
 		const p = data.reef.profile;
@@ -471,6 +488,7 @@ export function createVisit(
 			if (flight.t === 1) flight = null;
 		}
 		controls.maxPolarAngle = flight ? Math.PI - 0.15 : tilt;
+		turnLimit();
 		const turning = controls.update();
 		if (!flight) hold();
 		camera.lookAt(controls.target);

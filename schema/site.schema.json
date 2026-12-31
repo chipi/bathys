@@ -648,6 +648,11 @@
           "turn": { "type": "number" },
           "dry": { "type": "boolean" },
           "near": { "type": "number", "exclusiveMinimum": 0 },
+          "rooms": {
+            "description": "Its dry rooms: axis x, z, x, z, reach from it, middle height, half height, power of the cross-section.",
+            "type": "array",
+            "items": { "type": "array", "items": { "type": "number" }, "minItems": 8, "maxItems": 8 }
+          },
           "leave": {
             "description": "Parts of the model the village does not draw, as something else stands in their place.",
             "$ref": "bathys:model#/$defs/ids"

@@ -112,6 +112,9 @@ export interface Ship {
 
 /** A building drawn from its own model. */
 export interface SiteBuilding {
+	// Its dry rooms, in the site's own frame: axis (x, z, x, z), reach, middle height, half height and
+	// the power of the cross-section's curve. Nothing weathers or grows in them.
+	rooms?: [number, number, number, number, number, number, number, number][];
 	leave?: string[];
 	model: string;
 	// The name its parts go by, as `house` in `house-lid`.
