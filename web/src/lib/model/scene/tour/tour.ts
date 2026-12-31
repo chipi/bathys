@@ -4,18 +4,12 @@ import type * as T from 'three';
 import type { SiteData, SiteStop } from '#lib/site/types.ts';
 import type { SceneData } from '../../types.ts';
 import type { Visit, VisitOptions } from '../village/visit.ts';
-import { dressing } from './dressing.ts';
+import { posed } from './figures.ts';
 import type { TourKit } from './kit.ts';
+import { createRooms, ROOMS } from './rooms.ts';
 
-// Where the near side of the hull is taken away at a stop, from and to along the ship, in metres.
-const CUTS: Record<string, [number, number]> = {
-	'after-deck': [-17.2, -13.6],
-	wheelhouse: [5.6, 10.4],
-	'chart-room': [0.2, 4.4],
-	mess: [8.2, 12.2],
-	galley: [4.6, 8.8],
-	engines: [-9.6, 4.6]
-};
+// The after deck is opened on its near side, over the hold, from and to along the ship in metres.
+const HOLD: [number, number] = [-17.2, -13.6];
 // The stop seen from inside the chamber, where nothing of the ship is drawn but what stands in it.
 const INSIDE = 'chamber';
 const IN_CHAMBER = ['nose-ladder', 'nose-couch'];
@@ -82,11 +76,13 @@ export function tour(
 	const { renderer, scene, camera, controls } = stage;
 	stage.floor.visible = false;
 	renderer.localClippingEnabled = true;
-	// A fragment goes only where all three say so: on the near side, and between the two ends.
+	// A fragment goes only where all four say so: on the near side, between the two ends and above the
+	// floor. Below the floor of a room the ship stays whole, so that no other deck shows.
 	const planes = [
 		new three.Plane(new three.Vector3(0, 0, -1), 0),
 		new three.Plane(new three.Vector3(-1, 0, 0), 0),
-		new three.Plane(new three.Vector3(1, 0, 0), 0)
+		new three.Plane(new three.Vector3(1, 0, 0), 0),
+		new three.Plane(new three.Vector3(0, -1, 0), 0)
 	];
 	const materials = kit.createMaterials(drawn, { shell: planes[0] });
 	const craft = kit.buildCraft(drawn, materials, renderer, options.small);
@@ -110,28 +106,18 @@ export function tour(
 		scene.add(held.group);
 	}
 	const maker = kit.createPeople(three as unknown as Parameters<TourKit['createPeople']>[0]);
-	// The one who lies under the bow is in air: stretched out as a swimmer is, with no diving gear.
-	const lying = data.figures.filter((one) => one.group === INSIDE);
-	const people = maker.still(
-		data.figures.filter((one) => one.group !== INSIDE),
-		{}
-	);
-	const watchers = lying.map((one, i) => {
-		const person = maker.make({ suit: one.suit, beanie: one.beanie, who: i + 3 });
-		person.set({ pose: 'swim', speed: 0 }, 0, false);
-		person.group.position.set(...one.at);
-		person.group.rotation.y = -one.turn;
-		person.group.scale.setScalar(0.85);
-		return person;
+	const figures = data.figures.map((one, i) => posed(maker, one, i));
+	const people = new Map<string, T.Group>();
+	data.figures.forEach(({ group }, i) => {
+		const together = people.get(group) ?? new three.Group();
+		together.add(figures[i].group);
+		people.set(group, together);
 	});
-	const watch = new three.Group();
-	watch.add(...watchers.map((person) => person.group));
-	people.set(INSIDE, watch);
 	for (const figures of people.values()) scene.add(figures);
 	const sea = ship.water ? kit.createSurface(ship.water, ship.overall_box) : null;
 	if (sea) scene.add(sea.mesh);
-	const small = dressing(kit);
-	scene.add(small.group);
+	const furnished = createRooms(kit);
+	for (const group of furnished.rooms.values()) scene.add(group);
 	// A warm lamp in the room a stop looks into.
 	const lamp = new three.PointLight('#ffdcae', 0, 9, 1.4);
 	scene.add(lamp);
@@ -142,8 +128,8 @@ export function tour(
 	const canvas = renderer.domElement;
 	canvas.setAttribute('aria-hidden', 'true');
 	container.append(canvas);
-	const open = new three.Color('#9cc3dd');
-	const room = new three.Color('#0c1822');
+	const sky = new three.Color('#9cc3dd');
+	const deep = new three.Color('#10283a');
 
 	let stop: SiteStop = data.stops[0];
 	let moving = !options.reducedMotion;
@@ -165,7 +151,7 @@ export function tour(
 		const { clientWidth: width, clientHeight: height } = container;
 		// The words take the foot of the stage: the picture is lifted clear of them.
 		if (width && height)
-			camera.setViewOffset(width, height, 0, height * (narrow ? 0.14 : 0.12), width, height);
+			camera.setViewOffset(width, height, 0, height * (narrow ? 0.17 : 0.2), width, height);
 		controls.minDistance = within ? 0.05 : 2;
 		controls.maxDistance = within ? 1.4 : 90;
 		stage.fly({ position: new three.Vector3(...eye), target: new three.Vector3(...look) }, flight);
@@ -173,25 +159,31 @@ export function tour(
 
 	function arrange() {
 		const within = stop.id === INSIDE;
-		const cut = CUTS[stop.id];
-		// With no cut the near side stands: the first plane keeps everything.
-		planes[0].constant = cut ? 0 : 100;
-		planes[1].constant = cut ? cut[0] : -100;
-		planes[2].constant = cut ? -cut[1] : -100;
+		const room = ROOMS[stop.id];
+		const hold = stop.id === 'after-deck';
+		// A room is opened right across and down to its floor; the hold on the near side only.
+		const [from, to] = room ? room.x : HOLD;
+		const open = !!room || hold;
+		// With nothing to open the first plane keeps everything.
+		planes[0].constant = room ? -100 : open ? 0 : 100;
+		planes[1].constant = open ? from : -100;
+		planes[2].constant = open ? -to : -100;
+		planes[3].constant = room ? room.floor - 0.02 : -100;
 		for (const [mesh, was] of shown) {
-			mesh.visible = was && (!within || IN_CHAMBER.includes(mesh.userData.part.id));
+			const { part } = mesh.userData;
+			// Inside a room only what is drawn for it stands: the plan's blocks would pass through it.
+			mesh.visible = was && (within ? IN_CHAMBER.includes(part.id) : !(room && part.hidden_inside));
 		}
+		for (const [name, group] of furnished.rooms) group.visible = name === stop.id;
 		inside.mesh.visible = within;
-		craft.group.visible = true;
 		if (held) held.group.visible = !within;
-		small.group.visible = !within;
-		for (const [group, figures] of people) figures.visible = within === (group === INSIDE);
-		const below = !within && !!cut && stop.id !== 'after-deck';
+		for (const [group, figures] of people) figures.visible = group === stop.id;
+		const below = !!room && room.floor < (ship.water?.level ?? 0);
 		if (sea) sea.mesh.visible = !within && !below;
-		scene.background = within || below ? room : open;
+		scene.background = within || below ? deep : sky;
 		const [x, y] = stop.look;
-		lamp.intensity = within ? 1.2 : below ? 14 : 0;
-		lamp.position.set(within ? x - 1 : x, within ? y + 0.45 : y + 1.4, within ? 0 : 0.6);
+		lamp.intensity = within ? 1.2 : room ? 6 : 0;
+		lamp.position.set(within ? x - 1 : x, within ? y + 0.45 : y + 0.9, within ? 0 : 0.6);
 		renderer.shadowMap.needsUpdate = true;
 	}
 
@@ -296,8 +288,8 @@ export function tour(
 			held?.dispose();
 			craft.dispose();
 			materials.dispose();
-			small.dispose();
-			for (const person of watchers) person.dispose();
+			furnished.dispose();
+			for (const person of figures) person.dispose();
 			inside.mesh.geometry.dispose();
 			(inside.mesh.material as T.Material).dispose();
 			stage.dispose();
