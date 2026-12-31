@@ -446,6 +446,7 @@ function citing(): { page: Page; sources: Source[] }[] {
 	}
 	for (const found of publishedSites()) {
 		add(page(found.full_name, visitAddress(found.mission)), found.sources);
+	}
 	for (const id of LIST_IDS) {
 		const listed = listSections(id).flatMap((section) => section.entries);
 		add(
