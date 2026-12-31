@@ -1,0 +1,71 @@
+{
+  "id": "test-tour",
+  "tour": "test-auv",
+  "name": "Made-up vehicle",
+  "full_name": "The made-up vehicle, a tour",
+  "assets": [
+    "test-auv"
+  ],
+  "title": "Tour the made-up vehicle",
+  "line": "A made-up walk through a made-up vehicle.",
+  "still": "test-habitat-model",
+  "reviewed": {
+    "on": "2026-01-02",
+    "file": "test-review.md"
+  },
+  "note": "Made up from end to end.",
+  "about": [
+    "Nothing here is real."
+  ],
+  "stops": [
+    {
+      "id": "aft",
+      "title": "Aft",
+      "text": "A made-up after end.",
+      "citations": [
+        {
+          "key": "s1"
+        }
+      ],
+      "eye": [
+        6,
+        3,
+        6
+      ],
+      "look": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fore",
+      "title": "Forward",
+      "text": "A made-up forward end.",
+      "citations": [
+        {
+          "key": "s1"
+        }
+      ],
+      "eye": [
+        6,
+        3,
+        -6
+      ],
+      "look": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "short": "Sample log",
+      "label": "A made-up log. Nobody, 1965.",
+      "url": "https://example.org/habitat-log"
+    }
+  ],
+  "figures": []
+}
