@@ -5,7 +5,7 @@ import type { Light } from '../abyss/light.ts';
 import { T } from './held.ts';
 import type { Opening } from './ground.ts';
 
-const PUFFS = 9;
+const PUFFS = 7;
 
 /** Very faint pale puffs that form 0.2 m up, drift with the current and are gone by about 1 m. */
 export function haze(light: Light, openings: Opening[]) {
@@ -45,7 +45,7 @@ export function haze(light: Light, openings: Opening[]) {
         float size = (0.2 + 0.45 * age) * b.y;
         mv.xy += position.xy * size * vec2(1.0, 0.85);
         vUv = uv; vSeed = a.w + b.x;
-        vA = 0.085 * smoothstep(0.0, 0.25, age) * (1.0 - smoothstep(0.55, 1.0, age)) * smoothstep(0.5, 1.6, -mv.z);
+        vA = 0.026 * smoothstep(0.0, 0.25, age) * (1.0 - smoothstep(0.55, 1.0, age)) * smoothstep(0.5, 1.6, -mv.z);
         vC = vec3(0.5, 0.62, 0.72) * lit(p, vec3(0.0));
         gl_Position = projectionMatrix * mv;
       }`,
@@ -107,12 +107,19 @@ export function shimmer(openings: Opening[], time: THREE.IUniform<number>) {
       }
       void main() {
         // Rising about a quarter of a metre a second.
-        vec3 q = vP * vec3(11.0, 7.0, 11.0) - vec3(0.0, time * 1.75, 0.0);
+        vec3 q = vP * vec3(13.0, 3.0, 13.0) - vec3(0.0, time * 0.75, 0.0);
         vec2 wave = vec2(noise(q), noise(q + 17.0)) - 0.5;
         float facing = abs(dot(vN, normalize(cameraPosition - vP)));
-        float strength = smoothstep(0.1, 0.8, facing) * (1.0 - smoothstep(0.5, 1.0, vH)) * (1.0 - smoothstep(7.0, 12.0, vD));
-        vec2 move = wave * clamp(9.0 / vD, 1.5, 5.0) * ratio * strength;
-        gl_FragColor = vec4(texture2D(picture, (gl_FragCoord.xy + move) / size).rgb, 1.0);
+        float strength = smoothstep(0.1, 0.8, facing) * smoothstep(0.0, 0.08, vH) * (1.0 - smoothstep(0.45, 1.0, vH)) * (1.0 - smoothstep(7.0, 12.0, vD));
+        // At most about two and a half pixels at two metres.
+        vec2 move = wave * clamp(10.0 / vD, 2.0, 5.0) * ratio;
+        vec3 seen = texture2D(picture, (gl_FragCoord.xy + move) / size).rgb;
+        // The bent light gathers and parts in thin wavering threads, which show on dark rock too.
+        float thread = 1.0 - smoothstep(0.0, 0.2, abs(noise(q * 1.2 + vec3(wave.x, 0.0, wave.y) * 1.2) - 0.5));
+        float near = 1.0 - smoothstep(4.0, 9.0, vD);
+        seen = seen * (1.0 + 0.24 * thread * near) + vec3(0.007, 0.01, 0.013) * thread * near;
+        // Where there is nothing of it, what another column drew stays.
+        gl_FragColor = vec4(seen, smoothstep(0.0, 0.5, strength));
       }`
 	});
 	const mesh = new T.Mesh(T.mergeGeometries(columns), material);

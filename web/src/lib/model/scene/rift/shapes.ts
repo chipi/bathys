@@ -12,55 +12,107 @@ function faces(points: V[], colour: string) {
 	return T.tinted(geometry, colour);
 }
 
-/** A lump of pillow lava, one unit in half length, half width and height. */
-export function pillow(detail: number) {
+/** A lump of pillow lava, one unit in half length, half width and height; a few shapes of it. */
+export function pillow(detail: number, shape: number) {
 	const ball = new T.IcosahedronGeometry(1, detail);
 	ball.deleteAttribute('normal');
 	ball.deleteAttribute('uv');
 	const geometry = T.mergeVertices(ball);
 	const p = geometry.attributes.position;
+	// Full-sided, flat-topped, or humped towards one end.
+	const sides = [0.82, 0.68, 0.9][shape];
 	for (let i = 0; i < p.count; i++) {
 		const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
-		// Fuller than a ball at the sides, with slow lumps.
-		const full = (v: number) => Math.sign(v) * Math.abs(v) ** 0.82;
-		const k = 0.9 + T.noise(x * 1.7, y * 1.7, z * 1.7) * 0.22;
-		p.setXYZ(i, full(x) * k, full(y) * k, full(z) * k);
+		const full = (v: number) => Math.sign(v) * Math.abs(v) ** sides;
+		const k = 0.86 + T.noise(x * 1.7 + shape * 7, y * 1.7, z * 1.7) * 0.3;
+		const hump = shape === 2 ? 1 + 0.3 * x : 1;
+		const top = shape === 1 && y > 0 ? 0.8 : 1;
+		p.setXYZ(i, full(x) * k, full(y) * k * hump * top, full(z) * k * hump);
 	}
 	geometry.computeVertexNormals();
 	return T.tinted(geometry, '#232528');
 }
 
-/** A large white clam, one unit long: two cupped shells a little open, lying along x, lips up. */
-export function clam() {
+/** The top of a drawn lump, read from its own triangles, so that what lies on it lies on what is seen. */
+export function topsOf(geometry: THREE.BufferGeometry) {
+	const p = geometry.attributes.position;
+	const BINS = 16;
+	const HALF = 1.6;
+	const bin = (v: number) =>
+		Math.max(0, Math.min(BINS - 1, Math.floor(((v + HALF) / (2 * HALF)) * BINS)));
+	const held: number[][] = Array.from({ length: BINS * BINS }, () => []);
+	for (let t = 0; t + 2 < p.count; t += 3) {
+		const us = [p.getX(t), p.getX(t + 1), p.getX(t + 2)];
+		const vs = [p.getZ(t), p.getZ(t + 1), p.getZ(t + 2)];
+		for (let i = bin(Math.min(...us)); i <= bin(Math.max(...us)); i++) {
+			for (let j = bin(Math.min(...vs)); j <= bin(Math.max(...vs)); j++) held[i * BINS + j].push(t);
+		}
+	}
+	return (u: number, v: number) => {
+		if (Math.abs(u) > HALF || Math.abs(v) > HALF) return null;
+		let top: number | null = null;
+		for (const t of held[bin(u) * BINS + bin(v)]) {
+			const [ax, az] = [p.getX(t), p.getZ(t)];
+			const [bx, bz] = [p.getX(t + 1) - ax, p.getZ(t + 1) - az];
+			const [cx, cz] = [p.getX(t + 2) - ax, p.getZ(t + 2) - az];
+			const d = bx * cz - cx * bz;
+			if (Math.abs(d) < 1e-9) continue;
+			const s = ((u - ax) * cz - cx * (v - az)) / d;
+			const w = (bx * (v - az) - (u - ax) * bz) / d;
+			if (s < -1e-6 || w < -1e-6 || s + w > 1 + 1e-6) continue;
+			const y = p.getY(t) * (1 - s - w) + p.getY(t + 1) * s + p.getY(t + 2) * w;
+			if (top === null || y > top) top = y;
+		}
+		return top;
+	};
+}
+
+// Paints a shape point by point.
+function paint(
+	geometry: THREE.BufferGeometry,
+	colour: (x: number, y: number, z: number, out: THREE.Color) => void
+) {
+	const at = geometry.attributes.position;
+	const c = geometry.attributes.tint;
+	const out = new T.Color();
+	for (let i = 0; i < at.count; i++) {
+		colour(at.getX(i), at.getY(i), at.getZ(i), out);
+		c.setXYZ(i, out.r, out.g, out.b);
+	}
+	return geometry;
+}
+
+/** A large white clam, one unit long: two cupped shells a little open, lying along x, lips up. Each
+ * `white` is a shell's own; the lower part is stained brown. */
+export function clam(white: string) {
 	const list: THREE.BufferGeometry[] = [];
-	const colour = new T.Color();
+	const stain = new T.Color('#57391f');
 	for (const side of [-1, 1]) {
-		const shell = new T.SphereGeometry(0.5, 12, 4, 0, Math.PI * 2, 0, Math.PI / 2);
-		shell.rotateX((side * Math.PI) / 2).scale(1, 0.56, 0.32);
+		const shell = new T.SphereGeometry(0.5, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2);
+		shell.rotateX((side * Math.PI) / 2).scale(1, 0.46, 0.3);
 		const p = shell.attributes.position;
 		for (let i = 0; i < p.count; i++) {
 			// The hinge end fuller, the far end drawn out.
 			p.setY(i, p.getY(i) * (1 - 0.35 * Math.max(0, p.getX(i))));
 		}
-		shell.translate(0, 0, side * 0.025).rotateX(-side * 0.07);
+		shell.translate(0, 0, side * 0.005).rotateX(-side * 0.02);
 		shell.computeVertexNormals();
-		const painted = T.tinted(shell, '#d9d6c8');
-		const at = painted.attributes.position;
-		const c = painted.attributes.tint;
-		for (let i = 0; i < at.count; i++) {
-			// Growth lines.
-			const r = Math.hypot(at.getX(i) + 0.3, at.getY(i));
-			colour.set('#c6c2b2').multiplyScalar(0.62 + 0.38 * Math.abs(Math.sin(r * 23)));
-			c.setXYZ(i, colour.r, colour.g, colour.b);
-		}
-		list.push(painted);
+		list.push(
+			paint(T.tinted(shell, white), (x, y, z, out) => {
+				// Growth lines, blotches, and the stain from below.
+				const r = Math.hypot(x + 0.3, y);
+				out.set(white).multiplyScalar(0.72 + 0.28 * Math.abs(Math.sin(r * 23)));
+				out.multiplyScalar(0.8 + 0.4 * T.noise(x * 6, y * 9, z * 11));
+				out.lerp(stain, T.MathUtils.clamp((0.07 - y) * 7, 0, 0.9));
+			})
+		);
 	}
-	// The dark of the gape.
-	list.push(T.tinted(new T.CircleGeometry(0.46, 12).scale(1, 0.6, 1), '#6e3a30'));
+	// The dull red of the flesh in the gape.
+	list.push(T.tinted(new T.CircleGeometry(0.4, 12).scale(1, 0.45, 1), '#6a574a'));
 	return T.mergeGeometries(list);
 }
 
-/** A brown mussel, one unit long, pointed at one end. */
+/** A dark brown mussel, one unit long, pointed at one end, paler along its seam. */
 export function mussel() {
 	const geometry = new T.SphereGeometry(0.5, 8, 6);
 	const p = geometry.attributes.position;
@@ -70,59 +122,78 @@ export function mussel() {
 		p.setXYZ(i, x, p.getY(i) * 0.52 * taper, p.getZ(i) * 0.42 * taper);
 	}
 	geometry.computeVertexNormals();
-	return T.tinted(geometry, '#8a6228');
+	return paint(T.tinted(geometry, '#3b2a1a'), (_, y, z, out) =>
+		out.set(Math.abs(z) < 0.04 && y > 0 ? '#5c462e' : '#322216')
+	);
 }
 
-// A thin leg of two joints.
+// A leg of two joints, three-sided.
 function leg(a: V, b: V, c: V, thick: number, colour: string) {
 	const list: V[] = [];
-	for (const [from, to] of [
-		[a, b],
-		[b, c]
-	]) {
-		const up: V = [from[0], from[1] + thick, from[2]];
-		const side: V = [from[0] + thick, from[1], from[2]];
-		list.push(up, side, to, side, from, to, from, up, to);
+	for (const [from, to, end] of [
+		[a, b, 0.8],
+		[b, c, 0.25]
+	] as [V, V, number][]) {
+		const t = thick / 2;
+		const up: V = [from[0], from[1] + t, from[2]];
+		const fore: V = [from[0] + t, from[1] - t * 0.6, from[2]];
+		const aft: V = [from[0] - t, from[1] - t * 0.6, from[2]];
+		const small = (v: V): V => [
+			to[0] + (v[0] - from[0]) * end,
+			to[1] + (v[1] - from[1]) * end,
+			to[2] + (v[2] - from[2]) * end
+		];
+		const [u1, f1, a1] = [small(up), small(fore), small(aft)];
+		list.push(up, fore, f1, up, f1, u1, fore, aft, a1, fore, a1, f1, aft, up, u1, aft, u1, a1);
 	}
 	return faces(list, colour);
 }
 
-/** A white crab: a carapace 10 cm across (an estimate), eight legs and two claws; it faces +x. */
+/** A white crab: a wide, flat carapace some 10 cm across (an estimate), eight stout legs and two
+ * claws, no more than 20 cm from tip to tip; it faces +x. */
 export function crab() {
 	const list: THREE.BufferGeometry[] = [];
-	const body = new T.SphereGeometry(1, 10, 6).scale(0.038, 0.022, 0.05).translate(0, 0.038, 0);
-	list.push(T.tinted(body, '#d8d4c6'));
+	const body = new T.SphereGeometry(1, 12, 6).scale(0.038, 0.017, 0.054).translate(0, 0.027, 0);
+	list.push(T.tinted(body, '#cbc6b6'));
 	for (const s of [-1, 1]) {
 		for (let k = 0; k < 4; k++) {
-			const x = 0.02 - k * 0.017;
-			const out = 0.085 - Math.abs(k - 1) * 0.006;
+			const x = 0.016 - k * 0.015;
+			const out = 0.078 - Math.abs(k - 1) * 0.005;
 			list.push(
 				leg(
-					[x, 0.036, s * 0.035],
-					[x - k * 0.006, 0.058, s * out],
-					[x - k * 0.012, 0, s * (out + 0.03)],
-					0.007,
-					'#c9c4b4'
+					[x, 0.024, s * 0.045],
+					[x - k * 0.005, 0.032, s * out],
+					[x - k * 0.009, 0, s * (out + 0.015)],
+					0.015,
+					'#b4ad9b'
 				)
 			);
 		}
 		list.push(
 			leg(
-				[0.025, 0.034, s * 0.03],
-				[0.055, 0.04, s * 0.055],
-				[0.07, 0.022, s * 0.025],
-				0.011,
-				'#cfcabb'
+				[0.024, 0.024, s * 0.038],
+				[0.052, 0.027, s * 0.054],
+				[0.066, 0.014, s * 0.028],
+				0.017,
+				'#bfb9a8'
 			),
 			T.tinted(
-				new T.SphereGeometry(1, 6, 4).scale(0.017, 0.011, 0.012).translate(0.074, 0.022, s * 0.022),
-				'#e3dfd2'
+				new T.SphereGeometry(1, 6, 4).scale(0.018, 0.012, 0.013).translate(0.062, 0.016, s * 0.031),
+				'#d2cdbd'
 			),
-			T.tinted(new T.SphereGeometry(0.006, 5, 4).translate(0.037, 0.05, s * 0.016), '#2a2420')
+			T.tinted(new T.SphereGeometry(0.005, 5, 4).translate(0.037, 0.035, s * 0.015), '#2a2420')
 		);
 	}
 	return T.mergeGeometries(list);
 }
+
+// Greyed purple, blotched.
+const mottle = (geometry: THREE.BufferGeometry) =>
+	paint(geometry, (x, y, z, out) => {
+		const blot = T.noise(x * 55, y * 55, z * 55);
+		out.set('#72627a').lerp(new T.Color('#a39aa0'), T.MathUtils.smoothstep(blot, 0.45, 0.75));
+		out.multiplyScalar(0.55 + 0.45 * T.noise(x * 23 + 4, y * 23, z * 23));
+	});
 
 /** One arm of the octopus, from its root along +x over the rock, curling at the tip. */
 export function arm(curl: number) {
@@ -154,25 +225,31 @@ export function arm(curl: number) {
 		}
 	}
 	tube.computeVertexNormals();
-	return T.tinted(tube, '#62356f');
+	return mottle(T.tinted(tube, '#72627a'));
 }
 
 /** The octopus's mantle and head, facing +x, with its two eyes. */
 export function mantle() {
 	const list = [
-		T.tinted(
-			new T.SphereGeometry(1, 16, 12).scale(0.095, 0.075, 0.07).translate(-0.075, 0.115, 0),
-			'#6b3a7c'
+		mottle(
+			T.tinted(
+				new T.SphereGeometry(1, 16, 12).scale(0.095, 0.058, 0.066).translate(-0.075, 0.072, 0),
+				'#72627a'
+			)
 		),
-		T.tinted(
-			new T.SphereGeometry(1, 14, 10).scale(0.058, 0.055, 0.062).translate(0.01, 0.075, 0),
-			'#62356f'
+		mottle(
+			T.tinted(
+				new T.SphereGeometry(1, 14, 10).scale(0.056, 0.042, 0.06).translate(0.008, 0.05, 0),
+				'#72627a'
+			)
 		)
 	];
 	for (const s of [-1, 1]) {
 		list.push(
-			T.tinted(new T.SphereGeometry(0.022, 8, 6).translate(0.028, 0.11, s * 0.04), '#7d5290'),
-			T.tinted(new T.SphereGeometry(0.009, 6, 5).translate(0.046, 0.116, s * 0.048), '#120d10')
+			mottle(
+				T.tinted(new T.SphereGeometry(0.02, 8, 6).translate(0.026, 0.076, s * 0.036), '#72627a')
+			),
+			T.tinted(new T.SphereGeometry(0.007, 6, 5).translate(0.042, 0.081, s * 0.043), '#120d10')
 		);
 	}
 	return T.mergeGeometries(list);

@@ -14,6 +14,8 @@ export interface Pillow {
 	wide: number;
 	high: number;
 	turn: number;
+	// Which of the few shapes of lava it is drawn with.
+	shape: number;
 }
 
 /** A place on the floor where warm water comes out. */
@@ -62,7 +64,18 @@ const LINES: Spot[][] = [
 // Flat ground under a craft that sits on it: full within the first, gone past the second.
 const PAD: [number, number] = [3.4, 4.6];
 
-export function createRiftGround(stepM: number, radius: number, pads: Spot[]) {
+/** How high a shape of lava stands over its own middle at a place, in units of its half sizes; none
+ * where it is not there. */
+export type Lump = (shape: number, u: number, v: number) => number | null;
+
+export const SHAPES = 3;
+
+const ball: Lump = (_, u, v) => {
+	const q = Math.hypot(u, v);
+	return q < 1 ? Math.sqrt(1 - q * q) : null;
+};
+
+export function createRiftGround(stepM: number, radius: number, pads: Spot[], lump: Lump = ball) {
 	// How far inside a place she sits a point lies, counting her length as half again her width. She
 	// heads east at every place.
 	const under = (e: number, n: number) => {
@@ -87,20 +100,27 @@ export function createRiftGround(stepM: number, radius: number, pads: Spot[]) {
 		let found = laid.get(key);
 		if (found) return found;
 		const random = (k: number) => T.noise(i * 7.31 + k * 13.1, j * 5.77, k * 3.3 + 0.5);
-		const e = (i + (j & 1) * 0.5 + (random(1) - 0.5) * 0.5) * CELL;
-		const n = (j + (random(2) - 0.5) * 0.5) * CELL;
+		const e = (i + (j & 1) * 0.5 + (random(1) - 0.5) * 0.85) * CELL;
+		const n = (j + (random(2) - 0.5) * 0.85) * CELL;
+		// Many small lobes, some large pillows, and here and there a long tube.
 		const big = random(3) ** 2;
-		const long = 0.44 + big * 0.55;
+		const tube = random(8) > 0.86;
+		const long = tube ? 0.9 + random(3) * 0.45 : 0.3 + big * 0.8;
 		const low = under(e, n);
 		found = {
 			e,
 			n,
 			y: base(e, n) - 0.04,
 			long,
-			wide: long * (0.55 + random(4) * 0.3),
-			high: (0.2 + big * 0.36 + random(5) * 0.1) * (1 - low) + 0.09 * low,
+			wide: long * (tube ? 0.3 + random(4) * 0.15 : 0.55 + random(4) * 0.4),
+			high: (0.1 + long * (0.22 + random(5) * 0.36)) * (1 - low) + 0.09 * low,
 			// Lava tubes lie roughly one way, down the slope of the ridge.
-			turn: (T.noise(e * 0.09, 4.4, n * 0.09) - 0.5) * 3 + (random(6) - 0.5) * 1.1
+			turn:
+				(T.noise(e * 0.09, 4.4, n * 0.09) - 0.5) * 3 +
+				(random(6) - 0.5) * 1.8 +
+				(random(9) > 0.5 ? Math.PI : 0),
+			// Each cell's own shape, evenly spread: the noise gathers about its middle.
+			shape: Math.abs(i * 7 + j * 13 + Math.floor(random(7) * 97)) % SHAPES
 		};
 		laid.set(key, found);
 		return found;
@@ -112,14 +132,15 @@ export function createRiftGround(stepM: number, radius: number, pads: Spot[]) {
 		const i = Math.round(e / CELL);
 		const j = Math.round(n / CELL);
 		for (let di = -2; di <= 2; di++) {
-			for (let dj = -1; dj <= 1; dj++) {
+			for (let dj = -2; dj <= 2; dj++) {
 				const p = pillow(i + di, j + dj);
-				const cos = Math.cos(p.turn);
-				const sin = Math.sin(p.turn);
 				const de = e - p.e;
 				const dn = n - p.n;
-				const q = Math.hypot((de * cos + dn * sin) / p.long, (dn * cos - de * sin) / p.wide);
-				if (q < 1) top = Math.max(top, p.y + p.high * Math.sqrt(1 - q * q));
+				if (Math.abs(de) > p.long * 1.3 || Math.abs(dn) > p.long * 1.3) continue;
+				const cos = Math.cos(p.turn);
+				const sin = Math.sin(p.turn);
+				const high = lump(p.shape, (de * cos + dn * sin) / p.long, (de * sin - dn * cos) / p.wide);
+				if (high !== null) top = Math.max(top, p.y + p.high * high);
 			}
 		}
 		return top;

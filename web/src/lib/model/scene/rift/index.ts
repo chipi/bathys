@@ -6,7 +6,7 @@ import type { BottomStop, Rift } from '../../types.ts';
 import type { AbyssOptions, Now, Where } from '../abyss/index.ts';
 import type { createLight } from '../abyss/light.ts';
 import type { Lamp } from '../sea.ts';
-import { CELL, createRiftGround, type Spot } from './ground.ts';
+import { CELL, createRiftGround, SHAPES, type Spot } from './ground.ts';
 import { hold, T } from './held.ts';
 import type { Kit } from './kit.ts';
 import * as shapes from './shapes.ts';
@@ -84,7 +84,7 @@ function lava(light: ReturnType<typeof createLight>) {
         vec3 halfway = normalize(normalize(cameraPosition - vP) + normalize(lampAt[0] - vP));
         float glint = pow(max(dot(n, halfway), 0.0), 36.0) * 0.034 * (1.0 - stain * 0.7);
         // Grey-black glass: what the lamps' warm light would tint is taken back, as a camera set for them would.
-        gl_FragColor = vec4((colour * 1.6 + glint) * got * vec3(1.03, 1.0, 0.98), 1.0);
+        gl_FragColor = vec4((colour * 1.6 + glint) * got * mix(vec3(1.03, 1.0, 0.98), vec3(2.6, 1.0, 0.95), trueEye), 1.0);
         #include <tonemapping_fragment>
         gl_FragColor.rgb += dark;
         #include <colorspace_fragment>
@@ -101,9 +101,12 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 	const stopOf = (id: string): BottomStop | undefined => rift.stops[id];
 	const sat = stops.flatMap(({ id }) => {
 		const stop = stopOf(id);
-		return stop && stop.up < 2 ? [stop.at] : [];
+		return stop && stop.up < 1 ? [stop.at] : [];
 	});
-	const ground = createRiftGround(rift.step_m, rift.radius_m, sat);
+	// The lava near her, and the tops read from it, on which everything is seated.
+	const closeShapes = Array.from({ length: SHAPES }, (_, k) => shapes.pillow(small ? 2 : 3, k));
+	const tops = closeShapes.map((one) => shapes.topsOf(one.index ? one.toNonIndexed() : one));
+	const ground = createRiftGround(rift.step_m, rift.radius_m, sat, (k, u, v) => tops[k](u, v));
 	const light = T.createLight(lamps);
 	light.shared.lampColour.value.set(LAMP);
 	const surface = light.surface();
@@ -116,8 +119,7 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 	const NEAR = small ? 7 : 9;
 	const FAR = small ? 13 : 18;
 	const room = (radius: number) => Math.ceil((Math.PI * (radius + CELL) ** 2) / (CELL * CELL));
-	const lumps = (detail: number, count: number) => {
-		const geometry = shapes.pillow(detail);
+	const lumps = (geometry: THREE.BufferGeometry, count: number) => {
 		const warm = new T.InstancedBufferAttribute(new Float32Array(count), 1);
 		geometry.setAttribute('warm', warm);
 		const mesh = new T.InstancedMesh(geometry, rock, count);
@@ -125,8 +127,10 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 		site.add(mesh);
 		return { mesh, warm };
 	};
-	const close = lumps(small ? 2 : 4, room(NEAR));
-	const beyond = lumps(1, room(FAR));
+	const close = closeShapes.map((one) => lumps(one, room(NEAR)));
+	const beyond = Array.from({ length: SHAPES }, (_, k) =>
+		lumps(shapes.pillow(small ? 1 : 2, k), room(FAR))
+	);
 
 	const STEP = 0.5;
 	const SIDE = FAR * 2 + 4;
@@ -166,15 +170,16 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 		}
 		p.needsUpdate = warmed.needsUpdate = true;
 		floor.computeVertexNormals();
-		const counts = [0, 0];
+		const counts = new Array<number>(SHAPES * 2).fill(0);
 		const reach = Math.ceil(FAR / CELL);
 		for (let di = -reach; di <= reach; di++) {
 			for (let dj = -reach; dj <= reach; dj++) {
 				const off = (di * di + dj * dj) * CELL * CELL;
 				if (off > FAR * FAR) continue;
 				const one = ground.pillow(ci + di, cj + dj);
-				const which = off < NEAR * NEAR ? 0 : 1;
-				const into = which ? beyond : close;
+				const far = off < NEAR * NEAR ? 0 : 1;
+				const which = far * SHAPES + one.shape;
+				const into = (far ? beyond : close)[one.shape];
 				const at = counts[which];
 				if (at >= into.mesh.instanceMatrix.count) continue;
 				spin.setFromAxisAngle(UP, one.turn);
@@ -188,7 +193,7 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 				counts[which] = at + 1;
 			}
 		}
-		[close, beyond].forEach(({ mesh, warm }, k) => {
+		[...close, ...beyond].forEach(({ mesh, warm }, k) => {
 			mesh.count = counts[k];
 			mesh.instanceMatrix.needsUpdate = true;
 			warm.needsUpdate = true;
@@ -199,20 +204,39 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 	const random = T.seeded(1977);
 	const anyOpening = () => ground.openings[Math.floor(random() * ground.openings.length)];
 	const bed = ground.openings.filter((o) => Math.hypot(o.e - 7, o.n + 3.5) < 4);
+	// Which way the lava faces at a place, over the width of what lies there.
+	function facing(e: number, n: number, wide: number, out: THREE.Vector3) {
+		const d = Math.max(0.03, wide / 3);
+		const east = (ground.surface(e + d, n) - ground.surface(e - d, n)) / (2 * d);
+		const north = (ground.surface(e, n + d) - ground.surface(e, n - d)) / (2 * d);
+		return out.set(-steep(east), 1, steep(north)).normalize();
+	}
+	const steep = (v: number) => Math.max(-1.2, Math.min(1.2, v));
+	const lean = new T.Quaternion();
+	const normal = new T.Vector3();
+	const euler = new T.Euler();
+	// The clams laid, by which the octopus finds what to rest on.
+	const shells: { e: number; n: number; y: number; size: number }[] = [];
 	function beds(
-		geometry: THREE.BufferGeometry,
+		kinds: THREE.BufferGeometry[],
 		count: number,
 		sizes: Spot,
 		reach: number,
 		high: number,
 		sunk: number,
-		tilt: number
+		tilt: number,
+		apart: number,
+		laidAt?: typeof shells
 	) {
-		const mesh = new T.InstancedMesh(geometry, surface, count);
-		mesh.frustumCulled = false;
-		const euler = new T.Euler();
-		let laid = 0;
-		for (let tries = 0; laid < count && tries < count * 60; tries++) {
+		const meshes = kinds.map((geometry) => {
+			const mesh = new T.InstancedMesh(geometry, surface, count);
+			mesh.frustumCulled = false;
+			mesh.count = 0;
+			site.add(mesh);
+			return mesh;
+		});
+		const taken: [number, number, number][] = [];
+		for (let tries = 0; taken.length < count && tries < count * 60; tries++) {
 			// More by the openings near where she comes to them.
 			const o = random() < 0.4 ? bed[Math.floor(random() * bed.length)] : anyOpening();
 			const a = random() * Math.PI * 2;
@@ -220,25 +244,31 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 			const [e, n] = [o.e + Math.cos(a) * r, o.n + Math.sin(a) * r];
 			if (ground.above(e, n) > high || ground.under(e, n) > 0.5) continue;
 			const size = sizes[0] + random() * (sizes[1] - sizes[0]);
+			if (taken.some(([te, tn, ts]) => Math.hypot(e - te, n - tn) < (size + ts) * apart)) continue;
 			euler.set(
 				(random() - 0.5) * tilt,
 				random() * Math.PI * 2,
-				0.25 + (random() - 0.5) * tilt,
+				(random() - 0.5) * tilt * 0.6,
 				'YXZ'
 			);
+			facing(e, n, size, normal);
+			lean.setFromUnitVectors(UP, normal);
+			const y = ground.surface(e, n);
 			matrix.compose(
-				position.set(e, ground.surface(e, n) + size * sunk, -n),
-				spin.setFromEuler(euler),
+				position.set(e, y, -n).addScaledVector(normal, size * sunk),
+				spin.setFromEuler(euler).premultiply(lean),
 				scale.setScalar(size)
 			);
-			mesh.setMatrixAt(laid++, matrix);
+			const mesh = meshes[taken.length % meshes.length];
+			mesh.setMatrixAt(mesh.count++, matrix);
+			taken.push([e, n, size]);
+			laidAt?.push({ e, n, y: y + size * (sunk + 0.16), size });
 		}
-		mesh.count = laid;
-		site.add(mesh);
 	}
 	// 15 to 30 cm, and 10 to 15 cm, as the cruise measured; how many is our drawing.
-	beds(shapes.clam(), Math.round(520 * share), [0.16, 0.29], 0.6, 0.15, 0.24, 0.7);
-	beds(shapes.mussel(), Math.round(340 * share), [0.1, 0.15], 0.8, 0.24, 0.24, 0.9);
+	const whites = ['#c2beae', '#8d846d', '#a9a89c'].map((white) => shapes.clam(white));
+	beds(whites, Math.round(400 * share), [0.16, 0.29], 0.65, 0.13, 0.05, 0.7, 0.22, shells);
+	beds([shapes.mussel()], Math.round(340 * share), [0.1, 0.15], 0.85, 0.22, 0.02, 0.45, 0.2);
 
 	// --- the crabs ------------------------------------------------------------------------------------
 	const homes = Array.from({ length: 26 }, (_, i) => {
@@ -249,21 +279,62 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 			n: (by ? by[1] : any.n) + (random() - 0.5) * 1.2,
 			turn: random() * Math.PI * 2,
 			seed: random() * 40,
-			size: 0.8 + random() * 0.35
+			size: 0.85 + random() * 0.15
 		};
 	});
 	const crabs = new T.InstancedMesh(shapes.crab(), surface, homes.length);
 	crabs.frustumCulled = false;
 	site.add(crabs);
 
-	// --- the one octopus ------------------------------------------------------------------------------
+	// --- the one octopus, on the clams ----------------------------------------------------------------
+	const near = shells.reduce(
+		(best, one) =>
+			Math.hypot(one.e - OCTOPUS[0], one.n - OCTOPUS[1]) <
+			Math.hypot(best.e - OCTOPUS[0], best.n - OCTOPUS[1])
+				? one
+				: best,
+		shells[0]
+	);
+	// What it lies on at a place: the tops of the clams near it and the lava between, evened out, so
+	// that its arms bend gently over them.
+	const beneath = shells.filter((one) => Math.hypot(one.e - near.e, one.n - near.n) < 0.6);
+	const rest = (e: number, n: number) => {
+		let weight = 0.25;
+		let sum = ground.surface(e, n) * weight;
+		for (const one of beneath) {
+			const w = Math.exp(-((Math.hypot(e - one.e, n - one.n) / 0.09) ** 2));
+			weight += w;
+			sum += w * one.y;
+		}
+		return sum / weight;
+	};
+	const HEADING = 2.5;
+	const seat = rest(near.e, near.n);
+	// Bends a part of it, turned by `turn` about its own middle, down or up to what lies under it.
+	function drape(geometry: THREE.BufferGeometry, turn: number) {
+		const p = geometry.attributes.position;
+		for (let i = 0; i < p.count; i++) {
+			const [x, z] = [p.getX(i), p.getZ(i)];
+			const e = near.e + x * Math.cos(turn) + z * Math.sin(turn);
+			const n = near.n + x * Math.sin(turn) - z * Math.cos(turn);
+			const far = Math.min(1, Math.hypot(x, z) / 0.08);
+			p.setY(i, p.getY(i) + T.MathUtils.clamp(rest(e, n) - seat, -0.07, 0.05) * far);
+		}
+		geometry.computeVertexNormals();
+		return geometry;
+	}
 	const octopus = new T.Group();
-	const arms = Array.from({ length: 8 }, (_, i) => {
+	octopus.position.set(near.e, seat - 0.008, -near.n);
+	octopus.rotation.y = HEADING;
+	for (let i = 0; i < 8; i++) {
+		const turn = (i / 8) * Math.PI * 2 + 0.3;
 		const one = new T.Mesh(shapes.arm((i % 2 ? 1 : -1) * (0.5 + random() * 0.6)), surface);
+		one.geometry.rotateY(turn);
+		drape(one.geometry, HEADING);
 		octopus.add(one);
-		return one;
-	});
-	octopus.add(new T.Mesh(shapes.mantle(), surface));
+	}
+	const head = new T.Mesh(shapes.mantle(), surface);
+	octopus.add(head);
 	site.add(octopus);
 
 	// --- the puffballs, each just off the rock on fine threads ----------------------------------------
@@ -292,20 +363,18 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 			const along = Math.sin(gone * 1.7) * 0.28;
 			const e = crab.e + Math.sin(crab.turn) * along;
 			const n = crab.n + Math.cos(crab.turn) * along;
-			dummy.position.set(e, ground.surface(e, n) - 0.004, -n);
-			dummy.rotation.set(0, crab.turn, 0);
+			facing(e, n, 0.14, normal);
+			dummy.position.set(e, ground.surface(e, n), -n).addScaledVector(normal, -0.002);
+			dummy.quaternion
+				.setFromUnitVectors(UP, normal)
+				.multiply(spin.setFromAxisAngle(UP, crab.turn));
 			dummy.scale.setScalar(crab.size);
 			dummy.updateMatrix();
 			crabs.setMatrixAt(i, dummy.matrix);
 		});
 		crabs.instanceMatrix.needsUpdate = true;
-		const e = OCTOPUS[0] + Math.sin(time * 0.05) * 0.3;
-		const n = OCTOPUS[1] + Math.sin(time * 0.037) * 0.2;
-		octopus.position.set(e, ground.surface(e, n) - 0.01, -n);
-		octopus.rotation.y = 2.5 + Math.sin(time * 0.08) * 0.25;
-		arms.forEach((one, i) => {
-			one.rotation.y = (i / 8) * Math.PI * 2 + 0.3 + Math.sin(time * 0.5 + i * 1.9) * 0.16;
-		});
+		// It breathes; its arms lie where they are.
+		head.scale.y = 1 + Math.sin(time * 0.9) * 0.05;
 		puffs.forEach((head, i) => {
 			head.position.y = Math.sin(time * 0.7 + i * 2) * 0.012;
 			head.rotation.y = time * 0.05 + i;
@@ -314,10 +383,15 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 	live(0);
 
 	// --- the water ------------------------------------------------------------------------------------
-	const flakes = T.snow(light, Math.round(1800 * share));
+	const flakeCount = Math.round(1800 * share);
+	const flakes = T.snow(light, flakeCount);
 	site.add(haze(light, ground.openings));
 	group.add(flakes.object);
-	const wavering = shimmer(ground.openings, light.shared.time);
+	// None stands round the octopus, which it would pull out of shape.
+	const wavering = shimmer(
+		ground.openings.filter((o) => Math.hypot(o.e - near.e, o.n - near.n) > 0.7),
+		light.shared.time
+	);
 	const over = new T.Scene();
 	over.add(wavering.mesh);
 	let picture: THREE.FramebufferTexture | null = null;
@@ -382,6 +456,8 @@ export function createRift(rift: Rift, lamps: Lamp[], options: AbyssOptions, kit
 		// Outside, more of the floor than her one lamp would show.
 		uniforms.fill.value.setRGB(0.42, 0.5, 0.58).multiplyScalar(now.window ? 0 : 1);
 		uniforms.time.value = now.clock;
+		// Fewer flakes through the port, where each near one would stand out as a star.
+		flakes.object.geometry.setDrawRange(0, now.window ? Math.round(flakeCount * 0.12) : flakeCount);
 		uniforms.current.value.set(0.035, 0, 0.012).applyAxisAngle(UP, -turn);
 
 		// Flakes stream up past her as she sinks, and drift while she holds.
