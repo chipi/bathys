@@ -131,8 +131,8 @@ export function createDirector(
 	const cable = film.tracks?.cable
 		? add(
 				new kit.Mesh(
-					new kit.CylinderGeometry(0.018, 0.018, 1, 6).translate(0, -0.5, 0),
-					new kit.MeshStandardMaterial({ color: '#1b2024', roughness: 0.8 })
+					new kit.CylinderGeometry(0.028, 0.028, 1, 8).translate(0, -0.5, 0),
+					new kit.MeshStandardMaterial({ color: '#c4ccd2', roughness: 0.6 })
 				)
 			)
 		: null;
