@@ -69,7 +69,11 @@ describe.each(PAGES)('the %s list', (name, other, page, load) => {
 
 	it('says nothing about how it was drafted or reviewed', () => {
 		expect(html).not.toMatch(/language model|drafted|reviewed by|reviewer|a draft/i);
-		if (found.reviewed) expect(html).toContain(science.checked(found.reviewed.on));
+		if (found.reviewed) {
+			const on = new Date(found.reviewed.on);
+			const long = on.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+			expect(html).toContain(science.checked(long));
+		}
 	});
 
 	it('is in the search and its sources are in the Library', () => {
