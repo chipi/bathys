@@ -33,10 +33,9 @@ export type Kit = Pick<
 	| 'Vector3'
 >;
 
-export type Helpers = Pick<typeof sea, 'beam' | 'glowTexture' | 'lampsOf'>;
+export type Helpers = Pick<typeof sea, 'glowTexture' | 'lampsOf'>;
 
 let THREE: Kit;
-let beam: Helpers['beam'];
 let glowTexture: Helpers['glowTexture'];
 let lampsOf: Helpers['lampsOf'];
 
@@ -191,7 +190,7 @@ function cloud(light: Uniforms, silt: ShippedScene['silt'], count: number) {
       ${LIGHT}
       void main() {
         vec3 p = vec3(centre.x, floorY, centre.z) + offset * vec3(mix(0.1, 1.0, grow), grow, mix(0.1, 1.0, grow));
-        p += 0.12 * vec3(sin(clock * 0.11 + look.z * 40.0), sin(clock * 0.07 + look.z * 17.0), cos(clock * 0.09 + look.z * 29.0));
+        p += 0.22 * vec3(sin(clock * 0.34 + look.z * 40.0), sin(clock * 0.23 + look.z * 17.0), cos(clock * 0.29 + look.z * 29.0));
         float size = look.x * mix(0.3, 1.2, grow);
         vec4 mv = viewMatrix * vec4(p, 1.0);
         mv.xy += position.xy * size;
@@ -202,11 +201,12 @@ function cloud(light: Uniforms, silt: ShippedScene['silt'], count: number) {
         vL = lit(p, vec3(0.0, 1.0, 0.0), 1.0) * 1.7 * shine + 0.03 * shine * lampsOn;
         gl_Position = projectionMatrix * mv;
       }`,
-			`uniform vec3 colour; uniform float floorY; varying vec2 vUv; varying vec3 vL; varying float vA, vY, vSeed;
+			`uniform vec3 colour; uniform float floorY, clock; varying vec2 vUv; varying vec3 vL; varying float vA, vY, vSeed;
       ${NOISE}
       void main() {
         float d = length(vUv - 0.5) * 2.0;
-        float ragged = 0.55 + 0.9 * noise(vUv * 4.0 + vSeed * 30.0);
+        // Each puff turns over slowly in itself.
+        float ragged = 0.55 + 0.9 * noise(vUv * 4.0 + vSeed * 30.0 + clock * vec2(0.09, -0.06));
         float a = vA * smoothstep(1.0, 0.1, d / ragged) * smoothstep(floorY - 0.02, floorY + 0.35, vY);
         gl_FragColor = vec4(colour * vL, a);
         ${OUT}
@@ -235,7 +235,7 @@ function milk(colour: string) {
       void main() {
         vec3 d = normalize(vD);
         vec2 p = vec2(atan(d.z, d.x), d.y) * 3.2;
-        float n = noise(p + clock * 0.03) * 0.6 + noise(p * 2.7 - clock * 0.02) * 0.4;
+        float n = noise(p + clock * vec2(0.13, 0.05)) * 0.6 + noise(p * 2.7 - clock * vec2(0.09, 0.11)) * 0.4;
         // Thinner downward, where the floor beside her shows again.
         float below = smoothstep(-0.2, -0.6, d.y);
         float a = amount * (0.82 + 0.3 * n) * (1.0 - clear * below);
@@ -423,19 +423,20 @@ function shrimp(light: Uniforms) {
 		);
 		for (let k = 0; k < 5; k++) {
 			const x = 0.008 - k * 0.005;
-			group.add(
-				new THREE.Mesh(
-					line(
-						[
-							[x, -0.004, s * 0.002],
-							[x + 0.002, -0.011, s * 0.005],
-							[x - 0.001, -0.016, s * 0.006]
-						],
-						0.00028
-					),
-					thin
-				)
+			const leg = new THREE.Mesh(
+				line(
+					[
+						[x, -0.004, s * 0.002],
+						[x + 0.002, -0.011, s * 0.005],
+						[x - 0.001, -0.016, s * 0.006]
+					],
+					0.00028
+				),
+				thin
 			);
+			// The legs beat one after another as it swims.
+			leg.userData.beat = k * 1.3 + s;
+			group.add(leg);
 		}
 	}
 	return group;
@@ -595,7 +596,7 @@ export function createPlain(
 	{ small, reducedMotion }: { small: boolean; reducedMotion: boolean }
 ) {
 	THREE = kit;
-	({ beam, glowTexture, lampsOf } = helpers);
+	({ glowTexture, lampsOf } = helpers);
 	const plain = world.plain!;
 	const group = new THREE.Group();
 	const lamps = lampsOf(data);
@@ -647,9 +648,6 @@ export function createPlain(
 		spot.target.position.copy(lamp.position).addScaledVector(lamp.direction, 5);
 		const spill = new THREE.PointLight(plain.lamp, 0, 6, 1.5);
 		spill.position.copy(lamp.position).addScaledVector(lamp.direction, 0.8);
-		const cone = beam(lamp.cone, depth);
-		cone.position.copy(lamp.position);
-		cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), lamp.direction);
 		const glows = lamp.glass.map((at) => {
 			const glow = new THREE.Sprite(
 				new THREE.SpriteMaterial({
@@ -663,8 +661,9 @@ export function createPlain(
 			glow.scale.setScalar(0.9);
 			return glow;
 		});
-		group.add(spot, spot.target, spill, cone, ...glows);
-		return { spot, spill, cone, glows, power: spot.intensity };
+		// No shaft is drawn: clear water shows a beam only where it lands and on what drifts in it.
+		group.add(spot, spot.target, spill, ...glows);
+		return { spot, spill, glows, power: spot.intensity };
 	});
 
 	const uniforms = (object: T.Mesh | T.Points) => (object.material as T.ShaderMaterial).uniforms;
@@ -672,6 +671,9 @@ export function createPlain(
 	let stop = '';
 	let since = 0;
 	let inside = false;
+	// How far below the floor is drawn, and the clock when it was.
+	let below = 0;
+	let drawn = 0;
 
 	return {
 		group,
@@ -680,6 +682,7 @@ export function createPlain(
 			const sight: Sight | undefined = plain.sights[now.stop];
 			// Begun again when the reader comes to the window.
 			if (now.stop !== stop || (near && !inside)) since = clock;
+			const stayed = now.stop === stop;
 			stop = now.stop;
 			inside = near;
 			const passed = reducedMotion ? 0 : clock - since;
@@ -688,16 +691,21 @@ export function createPlain(
 			// Close above the floor a jellyfish was seen: there she is drawn still coming down to it.
 			const closing = sight === 'jellies' && height < 60;
 			const above = sight === 'pale-shape' ? Math.min(height, 0.1) : closing ? 2 : height;
-			const floorY = depth - above;
+			// The day runs far faster than she rose: so that the floor and its cloud do not vanish between
+			// two frames, they sink away from her by no more than 9 m in a second while a stop lasts.
+			const eased = stayed && !reducedMotion && above > below;
+			below = eased ? Math.min(above, below + 9 * Math.max(0, clock - drawn)) : above;
+			drawn = clock;
+			const floorY = depth - below;
 			light.lampsOn.value = on ? 1 : 0;
 			light.longest.value = near ? 100 : OUTSIDE_PATH;
 			ground.position.y = floorY;
-			ground.visible = depth - floorY < 40;
+			ground.visible = below < 40;
 
 			// Ten minutes on, the floor shows again beside her.
 			const thinning = sight === 'thinning' || sight === 'shrimp';
 			const leaving = now.shot && height < 1;
-			silt.visible = grown > 0.01 && height < 40;
+			silt.visible = grown > 0.01 && below < 40;
 			const puffs = uniforms(silt);
 			puffs.floorY.value = floorY;
 			puffs.grow.value = grown;
@@ -705,8 +713,10 @@ export function createPlain(
 			// The ooze shines in the lamps: from outside that is all that shows it.
 			puffs.shine.value = near ? 1 : 2.6;
 			// From outside she is left to be seen through it.
-			puffs.thick.value = (thinning ? 0.6 : 1) * (near ? 1 : leaving ? 1.15 : 1);
-			veil.visible = near && on && grown > 0.01 && depth - floorY < 4;
+			// Rising, she leaves it behind.
+			const left = 1 - Math.min(1, Math.max(0, (below - 4) / 20));
+			puffs.thick.value = (thinning ? 0.6 : 1) * (near ? 1 : leaving ? 1.15 : 1) * left;
+			veil.visible = near && on && grown > 0.01 && below < 4;
 			const milky = uniforms(veil);
 			milky.amount.value = grown * (thinning ? 0.75 : 0.8);
 			milky.clear.value = thinning ? 0.6 : 0;
@@ -764,6 +774,12 @@ export function createPlain(
 				.addScaledVector(side, (way - 0.5) * 0.75);
 			swimmer.position.y -= 0.07 - 0.012 * Math.sin(clock * 1.3);
 			swimmer.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), side);
+			swimmer.rotateZ(0.09 * Math.sin(clock * 0.7));
+			swimmer.rotateY(0.16 * Math.sin(clock * 1.1));
+			for (const leg of swimmer.children) {
+				const { beat } = leg.userData;
+				if (beat !== undefined) leg.scale.y = 1 + 0.35 * Math.sin(clock * 9 + beat);
+			}
 
 			// Held still, there is the cloud and the words, and no sharper shape.
 			pale.visible = near && on && sight === 'pale-shape' && !reducedMotion;
@@ -774,13 +790,23 @@ export function createPlain(
 			uniforms(pale).fade.value = 1 - gone;
 			pale.visible &&= gone < 1;
 
-			for (const { spot, spill, cone, glows, power } of lights) {
+			for (const { spot, spill, glows, power } of lights) {
 				spot.intensity = on ? power : 0;
 				spill.intensity = on ? 2.4 : 0;
-				cone.visible = on;
 				for (const glow of glows) glow.visible = on;
-				(cone.material as T.ShaderMaterial).uniforms.floorY.value = floorY;
 			}
+		},
+		/** Turned by hand, the eye slides round the craft and never into her: the float and the deck
+		 * on it, taken as one round length along her keel. */
+		clear(eye: T.Vector3) {
+			const { x, y, z } = data.overall_box;
+			const along = eye.x > x[0] - 1 && eye.x < x[1] + 1;
+			const middle = 0.6;
+			const out = Math.hypot(eye.y - middle, eye.z);
+			const room = Math.max(z[1], y[1] / 2) + 2.2;
+			if (!along || out >= room || out === 0) return;
+			eye.y = middle + ((eye.y - middle) * room) / out;
+			eye.z = (eye.z * room) / out;
 		},
 		/** Where the reader outside looks from at a stop. */
 		view(now: { stop: string; feet: number; full: number }, aspect: number) {

@@ -9,10 +9,12 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	import Gauge from '#lib/components/model/Gauge.svelte';
 	import Latin from '#lib/components/model/Latin.svelte';
 	import type { Diver, Label, View } from '#lib/model/scene/index.ts';
+	import { floorOf, linksStops, sideAt, windowNoteAt } from '#lib/model/floors.ts';
 	import { firstSentence } from '#lib/model/sentence.ts';
 	import type { SceneData } from '#lib/model/types.ts';
 	import { feetAt } from '#lib/model/water.ts';
 	import { interactive } from '#lib/strings/interactive.ts';
+	import { rung } from '#lib/pictures.ts';
 	import { model as words } from '#lib/strings/model.ts';
 
 	interface Props {
@@ -88,13 +90,14 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	let diver = $state.raw<Diver>();
 	let play: Play | undefined;
 	let dwell = 0;
+	// A figure's drawing of the craft is large and stands here a few pixels wide: its narrow copy is
+	// taken. A scene with its own stops names the model's side view, which is small already.
+	const mark = $derived(dive.craft && !dive.own ? rung(dive.craft, 320) : dive.craft);
 	// What the model says of its own views and of each stop; read with the geometry.
 	let world = $state.raw<SceneData['scene']>();
 	let chosen = $state<'out' | 'sphere'>();
-	// The plain floor where a pale shape was reported: its rules are its own, not those of another plain.
-	const oval = $derived(Object.values(world?.plain?.sights ?? {}).includes('pale-shape'));
-	// There, a stop that shows something at the window opens there, until the reader has chosen a side.
-	const side = $derived(chosen ?? (oval && world?.plain?.sights[stop.id] ? 'sphere' : 'out'));
+	// A stop may open from the sphere, until the reader has chosen a side.
+	const side = $derived(chosen ?? sideAt(world, stop.id));
 	let inner = $state<'window' | 'cabin'>('window');
 	let labels = $state.raw<Label[]>([]);
 	const moment = $derived(world?.moments?.[stop.id]);
@@ -103,12 +106,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	const view = $derived<View | 'hatch'>(
 		side === 'out' ? 'out' : moment?.view === 'hatch' && world?.hatch ? 'hatch' : inner
 	);
-	// The window's note says what it is; the rest of it is of the pale shape, at that stop alone.
-	const windowNote = $derived(
-		oval && world?.plain?.sights[stop.id] !== 'pale-shape'
-			? world?.window && firstSentence(world.window.note)
-			: world?.window?.note
-	);
+	const windowNote = $derived(windowNoteAt(world, stop.id));
 	const sideNote = $derived(
 		view === 'window'
 			? windowNote
@@ -204,11 +202,14 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 				if (!response.ok) throw new Error(`${dataHref}: ${response.status}`);
 				return response.json() as Promise<SceneData>;
 			});
-			// A rift floor's code is asked for as soon as the scene is read, while the viewer is still
-			// coming.
-			const floor = read.then((data) =>
-				data.scene?.rift ? import('#lib/model/scene/rift/index.ts') : undefined
-			);
+			// A floor's own code is asked for as soon as the scene is read, while the viewer is still
+			// coming. The reported floor's the viewer asks for again, and has it or says what failed.
+			const floor = read.then((data) => {
+				if (data.scene && floorOf(data.scene) === 'reported') {
+					void import('#lib/model/scene/plain/index.ts').catch(() => {});
+				}
+				return data.scene?.rift ? import('#lib/model/scene/rift/index.ts') : undefined;
+			});
 			const [data, scene, rift] = await Promise.all([
 				read,
 				import('#lib/model/scene/index.ts'),
@@ -335,7 +336,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			</div>
 		{/if}
 		<div class="mv-gauge">
-			<Gauge {feet} {full} craft={dive.craft} metres={words.dive.metres(metres)} small={under} />
+			<Gauge {feet} {full} craft={mark} metres={words.dive.metres(metres)} small={under} />
 		</div>
 		<div class="mv-foot">
 			<!-- One line about the picture: what the view from inside is, or what of a drawn bottom is ours. -->
@@ -353,7 +354,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 							<p>{stop.text}</p>
 							{#if seen}<p><Latin text={seen} /></p>{/if}
 							{#if drawn?.outside}<p>{drawn.outside}</p>{/if}
-							{#if oval}
+							{#if linksStops(world)}
 								{#each stop.told as one (one.label)}
 									{#if one.href}<p><a href={one.href}>{one.label}</a></p>{/if}
 								{/each}

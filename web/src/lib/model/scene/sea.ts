@@ -192,7 +192,7 @@ function silt(
 }
 
 // What a beam scatters back: faint, cold, and gone within a few metres.
-export function beam([length, angle]: [number, number], floorY: number) {
+function beam([length, angle]: [number, number], floorY: number) {
 	const geometry = new THREE.ConeGeometry(Math.tan(angle) * length, length, 40, 1, true);
 	geometry.translate(0, -length / 2, 0);
 	const material = new THREE.ShaderMaterial({

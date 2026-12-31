@@ -55,5 +55,6 @@ export function lookAt(
 	const aim = new Vector3(...found.aim);
 	const eye = new Vector3(...found.from).normalize().multiplyScalar(distance).add(aim);
 	eye.y = Math.max(eye.y, floorY + 0.5);
-	return { eye, aim };
+	// Turned by hand, no eye goes down to the floor.
+	return { eye, aim, floor: floorY + 1 };
 }
