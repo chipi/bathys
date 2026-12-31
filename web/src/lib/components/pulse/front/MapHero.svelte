@@ -6,7 +6,7 @@ headline, the largest two named where they are, and the display. -->
 	import ViewSwitch from '../ViewSwitch.svelte';
 	import Display from './Display.svelte';
 	import { heat } from './paint.ts';
-	import { areaName, longDay, million, shareWords, type PulseData } from './front.ts';
+	import { areaName, longDay, million, RELIEF_SIZES, shareWords, type PulseData } from './front.ts';
 
 	let {
 		data,
@@ -125,7 +125,7 @@ headline, the largest two named where they are, and the display. -->
 			{#if data}
 				{#if relief}<img
 						class="relief"
-						{...imageAttrs(relief, '(max-width: 899px) 200vw, (max-width: 1439px) 1440px, 100vw')}
+						{...imageAttrs(relief, RELIEF_SIZES)}
 						src={relief}
 						alt=""
 						fetchpriority="high"
@@ -357,7 +357,7 @@ headline, the largest two named where they are, and the display. -->
 		}
 		@media (scripting: enabled) {
 			.hud.waiting {
-				min-block-size: 520px;
+				min-block-size: 555px;
 			}
 			h1 {
 				min-block-size: 3.2em;

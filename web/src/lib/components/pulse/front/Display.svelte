@@ -442,7 +442,9 @@
 		outline-offset: 2px;
 	}
 	.view {
-		block-size: 236px;
+		/* A least height, not a fixed one: a drawing that is read has the line of what is read above
+		   it, and in a fixed box its foot lands on the caption. */
+		min-block-size: 236px;
 		display: grid;
 		align-items: center;
 	}
