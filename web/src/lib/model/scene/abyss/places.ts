@@ -349,6 +349,18 @@ export function onBone(
 }
 
 export function placesOf(ground: Ground, small: boolean): Record<Kind, Animal[]> {
+	const steps = placing(ground, small);
+	for (;;) {
+		const step = steps.next();
+		if (step.done) return step.value;
+	}
+}
+
+/** The same, a chimney at a time, so that a page may answer between them. */
+export function* placing(
+	ground: Ground,
+	small: boolean
+): Generator<void, Record<Kind, Animal[]>, void> {
 	const { bottom, chimneys } = ground;
 	const share = small ? 0.6 : 1;
 	const random = seeded(101);
@@ -358,11 +370,14 @@ export function placesOf(ground: Ground, small: boolean): Record<Kind, Animal[]>
 	const anemone: Animal[] = [];
 	const snail: Animal[] = [];
 	for (const chimney of chimneys) {
+		yield;
 		const count = Math.round(chimney.shrimp * share);
 		if (chimney.index === 0) {
 			near.push(...swarm(ground, chimney, count));
+			yield;
 			swim.push(...swimmers(ground, chimney, Math.round(250 * share)));
 		} else far.push(...patches(ground, chimney, count));
+		yield;
 		const seeping =
 			chimney.index === 0
 				? CRACKS
@@ -391,6 +406,7 @@ export function placesOf(ground: Ground, small: boolean): Record<Kind, Animal[]>
 			)
 		);
 	}
+	yield;
 	// They part where the sampler's nozzle goes in among them.
 	const stop = bottom.stops[SAMPLED];
 	if (stop?.reach) {
