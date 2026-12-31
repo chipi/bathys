@@ -298,8 +298,29 @@ def pressure(rule, feet):
     return round(value) if value < 100 else 5 * round(value / 5)
 
 
+# What stands between the two ends of a range.
+TO = r"(?:\s*[–-]\s*|\s+to\s+)"
+# A metric range and, in brackets right after it, the same range in the account's own unit.
+RANGE_DEGREES = re.compile(
+    rf"({NUMBER}){TO}({NUMBER})\s*°C(?=\s*\(({NUMBER}){TO}({NUMBER})\s*°F\))"
+)
+RANGE_LENGTHS = re.compile(
+    rf"({NUMBER}){TO}({NUMBER})\s*(m|cm)\b"
+    rf"(?=\s*\(({NUMBER}){TO}({NUMBER})\s*(ft|feet|inches)\b)"
+)
+
+
 def converted(text, words):
     """The text without each Celsius figure that is a Fahrenheit figure of the words, rounded."""
+    given = figures(" ".join(words))
+
+    def drop_range(found):
+        metric = [float(value.replace(",", "")) for value in found.group(1, 2)]
+        theirs = [float(value.replace(",", "")) for value in found.group(3, 4)]
+        same = all(a in given and round((a - 32) * 5 / 9) == c for c, a in zip(metric, theirs))
+        return " " if same else found[0]
+
+    text = RANGE_DEGREES.sub(drop_range, text)
     found = re.findall(rf"({NUMBER})\s*°F", " ".join([*words, text]))
     held = {round((float(value) - 32) * 5 / 9) for value in found}
     return re.sub(rf"({NUMBER})\s*°C", lambda m: " " if float(m[1]) in held else m[0], text)
@@ -323,7 +344,17 @@ def metric_first(text, words):
         exact = original * (0.0254 if found[4] == "inches" else 0.3048)
         return " " if original in given and abs(metres - exact) <= 0.04 * exact else found[0]
 
-    return BRACKETED.sub(drop, text)
+    def drop_range(found):
+        scale, unit = 0.01 if found[3] == "cm" else 1, 0.0254 if found[6] == "inches" else 0.3048
+        for metric, theirs in ((found[1], found[4]), (found[2], found[5])):
+            original = float(theirs.replace(",", ""))
+            exact = original * unit
+            metres = float(metric.replace(",", "")) * scale
+            if original not in given or abs(metres - exact) > 0.04 * exact:
+                return found[0]
+        return " "
+
+    return BRACKETED.sub(drop, RANGE_LENGTHS.sub(drop_range, text))
 
 
 def unclocked(text):
@@ -868,14 +899,13 @@ class Check:
         if "stops" in document.get("scene", {}):
             sources = {source["id"] for source in document["sources"]}
             self.own_stops(where, document["scene"]["stops"], sources)
-        seen = document.get("scene", {}).get("bottom", {}).get("stops", {})
-        for stop, shown in seen.items():
-            for citation in shown["seen"]["citations"]:
-                if citation["key"] not in sources_of(document):
-                    message = (
-                        f"what '{stop}' shows cites '{citation['key']}', no source of the model"
-                    )
-                    self.fault(where, message, "source")
+        for floor in ("bottom", "rift"):
+            seen = document.get("scene", {}).get(floor, {}).get("stops", {})
+            for stop, shown in seen.items():
+                for key in [c["key"] for c in shown["seen"]["citations"]] or [None]:
+                    if key not in sources_of(document):
+                        message = f"what '{stop}' shows cites '{key}', no source of the model"
+                        self.fault(where, message, "source")
         for source in document["sources"]:
             for text in (source["short"], source["label"]):
                 if OWN_FILE.search(text):
@@ -979,6 +1009,7 @@ class Check:
                 message = f"the scene marks '{stop}', no stop of its figure or day"
                 self.fault(where, message, "relation")
         self.bottom(where, scene.get("bottom"), stops)
+        self.floors(where, scene, stops, figure)
         deeper = [feet for feet, _, _ in scene["water"]]
         if deeper != sorted(deeper):
             self.fault(where, "the scene's water is not listed from the surface down", "relation")
@@ -993,6 +1024,30 @@ class Check:
             self.fault(where, f"the bottom names '{stop}', no stop of the day", "relation")
         if sum(chimney["breaks"] for chimney in bottom["chimneys"]) != 1:
             self.fault(where, "the bottom has not the one chimney that breaks", "relation")
+
+    def floors(self, where, scene, stops, figure):
+        """A rift or plain floor names stops of the day, each of them told from a source."""
+        sights = scene.get("plain", {}).get("sights", {})
+        rift = scene.get("rift", {}).get("stops", {})
+        for floor, named in (("rift", rift), ("plain", sights)):
+            for stop in sorted(set(named) - stops):
+                self.fault(where, f"the {floor} names '{stop}', no stop of the day", "relation")
+        # own_stops holds a scene's own stops, and what a rift stop shows holds that.
+        if "stops" in scene or figure is None:
+            return
+        sources = {source["id"] for source in figure.get("sources", [])}
+        for stop in figure.get("stops", []):
+            told = any(
+                (
+                    held["source"] in sources
+                    if "source" in held
+                    else self.exists(held["ref"]["kind"], held["ref"]["id"])
+                )
+                for held in stop["held"]
+            )
+            if stop["id"] in sights and not told:
+                message = f"the plain's '{stop['id']}' cites no source that is there"
+                self.fault(where, message, "source")
 
     def own_stops(self, where, stops, sources):
         """A scene's own day: each stop cites the model's sources, and times are all or none."""
