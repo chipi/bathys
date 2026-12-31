@@ -863,6 +863,14 @@ def test_a_bottom_that_cites_no_source_of_the_model_is_refused(content: Path) ->
     assert "what 'floor' shows cites 'nobody', no source of the model" in done.stdout
 
 
+def test_a_rift_floor_is_read_and_one_short_of_a_field_is_refused(content: Path) -> None:
+    assert run(content, "--no-source-check").returncode == 0
+    edit(content, OWN_DAY, lambda d: d["scene"]["rift"].pop("radius_m"))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1
+    assert "radius_m" in done.stdout
+
+
 FIGURE = "interactive/test-column.json"
 
 
