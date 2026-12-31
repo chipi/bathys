@@ -275,6 +275,139 @@ def unquoted(said, quoted):
                 yield f"{value:g}"
 
 
+# Metric first (AGENTS.md, "Voice"): in a text the site shows, an imperial or nautical figure
+# stands only in brackets right after its metric figure.
+_WORD = (
+    r"(?:(?:half |quarter of )?an?(?: few| couple of)?|few|several|"
+    r"(?:tens|dozens|hundreds|thousands) of|one|two|three|four|five|six|seven|eight|nine|ten|"
+    r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|"
+    r"forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million)"
+)
+_AMOUNT = (
+    rf"(?:(?:{NUMBER}|\b{_WORD}\b(?:[\s-](?:hundred|thousand|million|billion))?)"
+    r"(?:\s+and\s+a\s+(?:half|quarter))?)"
+)
+_JOINT = r"(?:\s*[–-]\s*|\s+(?:to|and|or)\s+)"
+_SIZE = r"(?:(?:million|thousand|billion)[\s-]+)?"
+# Each kind of measure: what is refused alone, and the metric units that may stand before it.
+MEASURES = {
+    "length": (
+        r"feet|foot|ft|inches|inch|yards?|yd|nautical[\s-]+miles?|miles?|fathoms?|"
+        r"in(?=\)|[.,;]?$|\s+(?:long|wide|high|tall|thick|deep|across)(?:\)|[.,;]|$))",
+        r"mm|cm|m(?![²³])|km(?![²³/])|millimetres?|centimetres?|metres?|kilometres?",
+    ),
+    "speed": (
+        r"knots?|kn|mph|miles?\s+(?:an|per)\s+hour",
+        r"km/h|m/s|(?:km|(?:kilo)?metres?)\s+(?:an|a|per)\s+(?:hour|minute|second)",
+    ),
+    "weight": (
+        r"(?:pounds?(?![\s-]+(?:of\s+force\s+)?(?:\w+\s+){0,3}square\s+inch)|lbs?|ounces?|oz|"
+        r"(?:long|short)[\s-]+tons?|tons?)",
+        r"mg|g|kg|t|grams?|kilograms?|kilos?|tonnes?",
+    ),
+    "heat": (r"°\s?F|degrees?\s+Fahrenheit|Fahrenheit", r"°\s?C|degrees?\s+Celsius"),
+    "pressure": (
+        r"psi|pounds(?:[\s-]+of\s+force)?\s+(?:per|a|to\s+the|on\s+(?:every|each))\s+square\s+inch",
+        r"bar|kPa|MPa|atmospheres?",
+    ),
+    "volume": (
+        r"gallons?|gal|pints?|cubic[\s-]+(?:feet|foot|yards?|inches)",
+        r"ml|l|litres?|m³|cubic\s+(?:centi|kilo)?metres?",
+    ),
+    "area": (
+        r"acres?|(?:square|sq)[\s-]+(?:nautical[\s-]+)?(?:feet|foot|ft|miles?|yards?|inches)",
+        r"ha|hectares?|m²|km²|cm²|square\s+(?:centi|kilo)?metres?",
+    ),
+}
+IMPERIAL = {
+    kind: re.compile(
+        rf"(?<![\w.,])(?P<amount>{_AMOUNT}(?P<range>{_JOINT}{_AMOUNT})?)[\s -]*"
+        rf"{_SIZE}(?P<unit>{theirs})(?!\w)",
+        re.I,
+    )
+    for kind, (theirs, _) in MEASURES.items()
+}
+# A metric figure, or range, at the very end of what stands before a bracket.
+TWIN = {
+    kind: re.compile(
+        rf"(?<![\w.,])(?:{_AMOUNT}(?:\s*(?:{ours}))?(?P<range>{_JOINT}{_AMOUNT}))?"
+        rf"(?(range)|{_AMOUNT})[\s -]*{_SIZE}(?:{ours})(?:\s+or\s+(?:so|more))?\s*$",
+        re.I,
+    )
+    for kind, (_, ours) in MEASURES.items()
+}
+QUOTATION = re.compile(r"“[^”]*”|\"[^\"]*\"|(?<!\w)‘.*?’(?!\w)")
+BRACKETS = re.compile(r"\(([^()]*)\)")
+# Fields that hold another's words, a source's name, or nothing a page shows.
+NOT_OURS = frozenset("quoted quote sources source-names citations url id page reviewed".split())
+# Of the records of pictures and drawings only these are words a page shows about the subject.
+RECORD_WORDS = frozenset("alt caption name look note".split())
+NOT_SHOWN = frozenset("checks.json lens.json order.json pictures.exempt.json".split())
+
+
+def imperial_alone(text):
+    """The imperial figures of a text that do not stand in brackets after their metric figure."""
+    # Blanked, not cut: every place in the text stays where it was.
+    text = QUOTATION.sub(lambda m: " " * len(m[0]), text)
+    brackets = [(m.start(), m.end(), text[: m.start()]) for m in BRACKETS.finditer(text)]
+    found = {}
+    for kind, pattern in IMPERIAL.items():
+        for match in pattern.finditer(text):
+            amount, unit = match["amount"], match["unit"]
+            # A name, as Fifty Fathoms or Half Mile Down, keeps its own.
+            if amount[0].isupper() and unit[0].isupper():
+                continue
+            # A shipyard and the foot of a thing are no measure.
+            if re.fullmatch(r"(?i)an?", amount) and re.match(
+                r"(?i)yards?(?!\s+(?:square|long|wide|high|deep))|foot\s+of\b",
+                text[match.start("unit") :],
+            ):
+                continue
+            beside = any(
+                start < match.start() < end
+                and (twin := TWIN[kind].search(before))
+                and (twin["range"] or not match["range"])
+                for start, end, before in brackets
+            )
+            if not beside:
+                found.setdefault(match.start(), match[0].strip())
+    return [found[at] for at in sorted(found)]
+
+
+def shown_strings(node, path=(), record=False):
+    """Each string of ours that a page shows, with the field that holds it."""
+    if isinstance(node, dict):
+        if node.get("type") == "quote":
+            return
+        for key, value in node.items():
+            if key not in NOT_OURS:
+                yield from shown_strings(value, (*path, key), record)
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            yield from shown_strings(value, (*path, str(index)), record)
+    elif isinstance(node, str):
+        # A slug is a name in the files, not words.
+        if re.fullmatch(r"[a-z0-9_-]+", node):
+            return
+        if record and not RECORD_WORDS & set(path):
+            return
+        yield ".".join(path), re.sub(r"<[^>]+>", " ", node)
+
+
+def imperial_faults(name, document):
+    """Each shown text of a file with a figure that is not metric first: field, figure, sentence."""
+    if name in NOT_SHOWN:
+        return
+    record = name in ("pictures.json", "graphics.json")
+    # A work's own title on the two lists keeps its units.
+    for field, text in shown_strings(document, record=record):
+        if name == "lists.json" and field.endswith(".title"):
+            continue
+        for sentence in sentences(text):
+            for figure in imperial_alone(sentence):
+                yield field, figure, sentence
+
+
 def clocks(text):
     """The times of day in the text, in minutes after midnight."""
     found = set()
@@ -1448,6 +1581,11 @@ class Check:
     def data_views(self, where, document):
         self.repeated(where, "view id", [view["id"] for view in document])
 
+    def metric_first(self, where, name, document):
+        for field, figure, sentence in imperial_faults(name, document):
+            message = f"{field}: '{figure}' has no metric figure before it: {sentence}"
+            self.fault(where, message, "figure")
+
     def promises(self):
         """A text that says a piece is still to come, when that piece is there in full."""
         titles = {
@@ -1571,9 +1709,11 @@ class Check:
                 self.entry(where, kind, document)
             else:
                 self.piece(where, kind, document)
+            self.metric_first(where, f"{stem}.json", document)
         for name, document in self.singles.items():
             if document is not None:
                 getattr(self, name.replace("-", "_"))(f"content/{name}.json", document)
+                self.metric_first(f"content/{name}.json", f"{name}.json", document)
         self.promises()
         self.declared()
 
