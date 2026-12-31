@@ -15,6 +15,19 @@ const HOLD: [number, number] = [-17.2, -13.6];
 // The stop seen from inside the chamber, where nothing of the ship is drawn but what stands in it.
 const INSIDE = 'chamber';
 
+// On a slow phone the saucer is a prop on the deck, a few millimetres of the screen: its lofted shells
+// are drawn with few rings and without their recesses, which spares the better part of a second.
+function coarser(model: SceneData): SceneData {
+	return {
+		...model,
+		parts: model.parts.map((part) => {
+			if (part.shape !== 'plan_loft') return part;
+			const step = (part.params!.step ?? 0.05) * 5;
+			return { ...part, params: { ...part.params, step, samples: 24, recesses: [] } };
+		})
+	};
+}
+
 export function tour(
 	kit: TourKit,
 	container: HTMLElement,
@@ -66,7 +79,12 @@ export function tour(
 	const held =
 		saucer &&
 		data.saucer &&
-		kit.heldCraft(saucer, data.saucer!.leave ?? [], renderer, options.small);
+		kit.heldCraft(
+			options.small ? coarser(saucer) : saucer,
+			data.saucer!.leave ?? [],
+			renderer,
+			options.small
+		);
 	if (held) {
 		held.group.position.set(...data.saucer!.position);
 		held.group.rotation.y = data.saucer!.turn;
