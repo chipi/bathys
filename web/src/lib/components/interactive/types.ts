@@ -91,7 +91,6 @@ export interface FigureView {
 	intro: string[];
 	notes: { h: string; text: string }[];
 	sources: { label: string; url: string }[];
-	reviewed: string | null;
 	// One of the two, by the figure's type.
 	column?: ColumnView;
 	section?: SectionView;

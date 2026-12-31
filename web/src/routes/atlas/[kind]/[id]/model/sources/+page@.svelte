@@ -47,7 +47,7 @@
 		</ul>
 	</section>
 
-	<Cite title={data.fullName} path={modelSourcesAddress(data.id)} date={data.reviewed} />
+	<Cite title={data.fullName} path={modelSourcesAddress(data.id)} />
 </main>
 
 <style>

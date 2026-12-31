@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.23 · 2026-12-30  
+> **Status** · Draft v0.24 · 2026-12-31  
 > **Visual fidelity** · Drafted from textual descriptions: the search and filter section, and the first views of
 > places, species and organizations, have no drawing. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -43,7 +43,7 @@ are fetched and when they count as unavailable are RFC-015 content; what a place
 routes are in TA §contracts/route-table.
 
 Not in V1 until it has a real source, so not specified: the "Where it has been" picture the mock-up draws with a
-sample track (D19). Not drawn: a timeline that is loading or unavailable; the date the entry was last checked (D42);
+sample track (D19). Not drawn: a timeline that is loading or unavailable;
 a late value in "Here today".
 
 ## Theme
@@ -130,7 +130,7 @@ counts and every reference line in the mono family, upper case where they are la
 | Video tile | Under the thumbnails, the width of the panel at 16:9, at least 180px high, radius 12px, one hairline border: a picture of ours dimmed (the one the video names, else the entry's own), or the plain card ground where there is none; never a still or thumbnail of the video. The play sign in its round, and at the foot the title, then the channel and the length. Under it, in the reference style: title, channel, date, licence. The tile is a link that opens the video at its own site in a new tab. No player is embedded and nothing is loaded from the video's host, before the press or after it. Its name is "Watch: {title}, {channel}, opens in a new tab". |
 | Timeline | Dated lines on a 2px rule, each with an amber 10px dot: the date in mono capitals `--muted`, one sentence under it, 2px apart. A line for a mission or an asset shows its year or years and no day (D91); whether it is one line or two is open (O107). A stamp at the foot, in the reference style, says where the lines come from. A heatwave's line is dated by the day its area began, and says how strong it was at its warmest, how long it lasted or that it is still on, and how warm the area was against the baseline's years. It says "began here" only where the area was over the place that day; else that it began elsewhere and when it reached the place, or that it began in the region. |
 | Data | A table of every figure, label left and value right. |
-| Sources | The pages the facts were read on, as links, then a note on how they were read, then links to the Library and Credits. There is no error-report link (D9) and no list of corrections: an entry shows only the date it was last checked (D42), whose place in the panel is not drawn. |
+| Sources | The pages the facts were read on, as links, then a note on how they were read, then links to the Library and Credits. There is no error-report link (D9), no list of corrections and no date of checking. |
 | Reference style | Every credit, caption source and note on sources is one style wherever it sits: mono, 0.72rem, `--muted`, breaking anywhere. |
 
 ### The first view of each catalogue
@@ -220,7 +220,7 @@ verify" and
 - [ ] A tile exists for every kind that has an entry and for no other; "All" shows four pictures.
 - [ ] "Here today" shows a state mark, a date and a source under every dated value (D35), and has its loading and
   unavailable states.
-- [ ] An entry shows the date it was last checked, and no list of corrections (D42).
+- [ ] An entry shows no date of checking and no list of corrections.
 - [ ] A map is shown whole at every width, and can be opened at full size by a tap, a click or the keyboard.
 - [ ] Every organization's operator chip leads to an entry (D40); a person's chip is a name with no link, and no person
   is in the Organizations register (D263).
@@ -242,6 +242,7 @@ verify" and
 
 ## Changelog
 
+- v0.24 · 2026-12-31 · An entry shows no date of checking, in the panel or in "Cite this page" (owner).
 - v0.23 · 2026-12-30 · Names are upright; the catalogues are headed Expeditions and Ships and machines.
 - v0.22 · 2026-12-29 · A place with no position says that nothing is measured for it.
 - v0.20 · 2026-12-29 · A picture record's `alt` is read where the picture is looked at.

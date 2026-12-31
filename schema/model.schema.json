@@ -819,6 +819,8 @@
       "type": "object",
       "required": ["length_m", "measure", "year", "citations"],
       "additionalProperties": false,
+      "if": { "required": ["kind"] },
+      "else": { "required": ["depth_m", "depth_note"] },
       "properties": {
         "kind": { "enum": ["ship"] },
         "length_m": { "type": "number", "exclusiveMinimum": 0 },

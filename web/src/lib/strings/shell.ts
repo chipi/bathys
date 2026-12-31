@@ -53,8 +53,7 @@ export const shell = {
 		source: 'Source code'
 	},
 	cite: {
-		name: 'Cite this page',
-		checked: (date: string) => `Checked ${date}.`
+		name: 'Cite this page'
 	},
 	state: {
 		current: 'current',

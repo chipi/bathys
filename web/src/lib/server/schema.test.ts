@@ -121,3 +121,25 @@ describe('conditional schemas', () => {
 		expect(() => schemaCheck().check(name, name, document)).toThrowError('schema:');
 	});
 });
+
+describe('the depth a model brings to side by side', () => {
+	const read = (name: string) =>
+		JSON.parse(readFileSync(`../sample/content/model/${name}.json`, 'utf8'));
+	const without = (field: string) => {
+		const model = read('test-sub');
+		delete model.lineup[field];
+		return model;
+	};
+
+	it.each(['depth_m', 'depth_note'])('is refused when what is no ship lacks %s', (field) => {
+		expect(() => schemaCheck().check('model', 'model', without(field))).toThrowError(field);
+	});
+
+	it('is not asked of a ship, which does not dive', () => {
+		const ship = read('test-ship');
+
+		expect(ship.lineup.kind).toBe('ship');
+		expect(ship.lineup).not.toHaveProperty('depth_m');
+		expect(() => schemaCheck().check('model', 'model', ship)).not.toThrow();
+	});
+});

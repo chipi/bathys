@@ -22,9 +22,9 @@ RFC-005 is not used.
 | [RFC-001](RFC-001-scheduled-jobs-and-run-record.md) | Scheduled jobs of the extension and their run record | Draft v0.16 |
 | [RFC-002](RFC-002-pages-api-conventions.md) | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.10 |
 | [RFC-003](RFC-003-observation-uncertainty.md) | Observation uncertainty: stored and shown | Draft v0.8 |
-| [RFC-004](RFC-004-content-model.md) | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.13 |
+| [RFC-004](RFC-004-content-model.md) | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.14 |
 | [RFC-006](RFC-006-mcp.md) | MCP: explain, not export (deferred) | Draft v0.2 |
-| [RFC-007](RFC-007-provenance-manifests-and-credits.md) | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.13 |
+| [RFC-007](RFC-007-provenance-manifests-and-credits.md) | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.14 |
 | [RFC-008](RFC-008-guided-tours-and-narration.md) | Guided tours and narration | Draft v0.7 |
 | [RFC-009](RFC-009-usage-analytics.md) | Usage analytics | Draft v0.7 |
 | [RFC-010](RFC-010-map-places-of-interest.md) | Places of interest on the Globe | Draft v0.10 |

@@ -72,7 +72,6 @@ export const science = {
 	words: 'Words used here',
 	goOn: 'Go on in Science',
 	sources: 'Sources',
-	checked: (date: string) => `Checked ${date}.`,
 	light: {
 		colours: [
 			{ name: 'red', colour: '#ff5a4a', bar: '5%', gone: 15 },

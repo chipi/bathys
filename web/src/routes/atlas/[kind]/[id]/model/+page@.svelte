@@ -121,7 +121,7 @@
 		sources={view.sources.length}
 		sourcesHref={modelSourcesAddress(view.id)}
 	/>
-	<Cite title={view.fullName} path={modelAddress(view.id)} date={view.reviewed} />
+	<Cite title={view.fullName} path={modelAddress(view.id)} />
 </main>
 
 <style>

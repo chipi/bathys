@@ -200,12 +200,6 @@ function partOf(article: ScienceArticle, part: Part) {
 	};
 }
 
-function day(iso: string): string {
-	return new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(
-		new Date(`${iso}T00:00:00Z`)
-	);
-}
-
 export function articleView(sectionId: string, id: string): ArticleView | undefined {
 	const article = scienceArticle(id);
 	if (article?.state !== 'full' || article.section !== sectionId || !shown(article)) {
@@ -259,7 +253,6 @@ export function articleView(sectionId: string, id: string): ArticleView | undefi
 			return { label, href: next.state === 'full' ? href : null };
 		}),
 		sources: (article.sources ?? []).map(({ label, url }) => ({ label, url })),
-		reviewed: article.reviewed ? day(article.reviewed.on) : null,
 		previous: written(siblings.slice(0, at).reverse()),
 		next: written(siblings.slice(at + 1))
 	};

@@ -2,7 +2,8 @@
 
 ## BA-02 · Project Concept
 
-> v0.13 · Draft · December 2026
+> v0.14 · Draft · December 2026
+> What changed in v0.14 (2026-12-31): no page says when it was checked.
 > What changed in v0.13 (2026-12-26): the coral reef section
 > (D173, D177).
 > What changed in v0.12 (2026-12-26): what Bathys passes on (D95).
@@ -1024,8 +1025,8 @@ transition. The effect is a descent, not a page change.
 from any surface. After V1 (D18).
 
 **Corrections** — a correction or retraction updates the record and
-stays visible, instead of being replaced silently. An Atlas entry shows when
-it was last checked and no list of corrections; the history is in the public
+stays visible, instead of being replaced silently. No page says when it was
+checked, and an Atlas entry has no list of corrections; the history is in the public
 repository (D42). V1 has no way for a reader to report an
 error (D9).
 
@@ -1133,6 +1134,7 @@ assistants comes later and explains with citations (BA-04 section 16).
 
 ## Changelog
 
+- v0.14 · 2026-12-31 · No page says when it was checked (owner).
 - v0.13 · 2026-12-26 · Section 7: eleven science sections, Coral reefs added, and some sixty science articles (D173,
   D177).
 - v0.12 · 2026-12-26 · "Redistributes no provider data" corrected to what D95 and ADR-016 allow.

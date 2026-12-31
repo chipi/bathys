@@ -54,9 +54,8 @@
 				{/each}
 			</ol>
 		</details>
-		{#if figure.reviewed}<p class="stamp">{words.checked(figure.reviewed)}</p>{/if}
 	</section>
-	<Cite title={figure.title} path={figure.address} date={figure.reviewed} />
+	<Cite title={figure.title} path={figure.address} />
 </article>
 
 <style>

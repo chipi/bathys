@@ -34,8 +34,6 @@ export type FeaturePlace = Entry &
 		size?: [number, string] | [number, string, string];
 	};
 
-const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
-
 export function photo(id: string, alt?: string): Photo | null {
 	const found = picture(id);
 	if (found?.src) {
@@ -209,14 +207,13 @@ function related(id: string): Pick<ArticleView, 'science' | 'related'> {
 
 export function articleView(article: FeatureArticle, place: FeaturePlace): ArticleView {
 	const drawn = route(place);
-	const { id, kicker, title, dek, reviewed } = article;
+	const { id, kicker, title, dek } = article;
 	return {
 		id,
 		kicker,
 		title,
 		dek,
 		hero: article.hero ? photo(article.hero) : null,
-		reviewed: reviewed ? day.format(new Date(reviewed.on)) : null,
 		place: { name: place.name, href: entryAddress('place', place.id) },
 		facts: place.facts.map(({ label, value }) => ({ label, value })),
 		globeHref: served(`/globe?place=${place.id}`),

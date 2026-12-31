@@ -108,8 +108,8 @@ a heatwave figure names the baseline it is measured against (D37). (BA-01
 
 **What Bathys calculates, you can check, and what it gets wrong, you can
 see corrected.** A method is stated with its thresholds, and a
-correction or retraction of an event stays visible. An Atlas entry shows
-when it was last checked and carries no list of corrections on the page;
+correction or retraction of an event stays visible. No page says when
+it was checked, and an Atlas entry carries no list of corrections on the page;
 the history is in the public repository (D42). V1 has no way to report an
 error from a page (D9). A decompression calculation runs published
 algorithms and appears only once its engine is validated, after V1, when
@@ -249,7 +249,8 @@ no source at all is absent (D19), and neither shows a stand-in. (BA-02 §11; BA-
 
 ## Changelog
 
-- v0.11 · 2026-12-31 · §promises/drafting-is-disclosed: said once, on the Colophon; reviews are internal.
+- v0.11 · 2026-12-31 · §promises/drafting-is-disclosed: said once, on the Colophon; reviews are internal. No page
+  says when it was checked.
 - v0.10 · 2026-12-28 · §promises/open-to-everyone: the one choice stops fault reports too (D238; ADR-023).
 - v0.9 · 2026-12-27 · §promises/open-to-everyone: the opt-out flag of the visit counter (D190; ADR-021).
 - v0.8 · 2026-12-26 · §promises/open-to-everyone says what the one stored thing is: the open tab's scroll position

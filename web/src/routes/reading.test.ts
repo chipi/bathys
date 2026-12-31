@@ -259,18 +259,15 @@ describe('the thanks on Credits', () => {
 describe('cite this page', () => {
 	const cited = (html: string) => plain(html.slice(html.indexOf('class="cite')));
 
-	it('stands on a science article with its title, address and the day it was checked', async () => {
+	it('stands on a science article with its title and address, and no day of checking', async () => {
 		const params = await first(articleRoute);
-		const data = load<{ article: { title: string; reviewed: string | null } }>(
-			articleRoute,
-			params
-		);
+		const data = load<{ article: { title: string } }>(articleRoute, params);
 		const said = cited(await drawn('./science/[section]/[article]/+page.svelte', data));
 
 		expect(said).toContain(shell.cite.name);
 		expect(said).toContain(`/science/${params.section}/${params.article}`);
 		expect(said).toContain('Bathys');
-		if (data.article.reviewed) expect(said).toContain(data.article.reviewed);
+		expect(said).not.toMatch(/checked/i);
 	});
 
 	it('stands on a story', async () => {
@@ -291,14 +288,13 @@ describe('cite this page', () => {
 		);
 	});
 
-	it('stands on an Atlas entry, with a date only where its record holds one', async () => {
+	it('stands on an Atlas entry, with no day of checking', async () => {
 		const params = await first(entryRoute);
-		const data = load<{ entry: { checked?: string } }>(entryRoute, params);
+		const data = load<object>(entryRoute, params);
 		const said = cited(await drawn('./atlas/[kind]/[id]/+page.svelte', data));
 
 		expect(said).toContain(`/atlas/${params.kind}/${params.id}`);
-		if (data.entry.checked) expect(said).toContain(data.entry.checked);
-		else expect(said).not.toMatch(/checked/i);
+		expect(said).not.toMatch(/checked/i);
 	});
 });
 

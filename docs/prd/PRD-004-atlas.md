@@ -53,7 +53,7 @@ photograph of a machine, it shows its own drawing of that kind and says it is no
 
 Every organization that operates has an entry of its own to lead to, a partnership as much as an institute. A person
 who ran a vehicle or a mission is named on it where a source says so, and has no page. An entry
-says when it was last checked. It keeps no list of its corrections on the page; the history is in Bathys's public
+does not say when it was checked, and keeps no list of its corrections on the page; the history is in Bathys's public
 repository. An address does not change: the one Amir sends today still opens the Trieste later.
 
 Some subjects have more to tell than a panel holds. The sardine run, the gray whales and the marine iguanas each have
@@ -118,7 +118,6 @@ entries it has.
   page's seafloor profile and the animals of the vents go is not decided (open, not in the register).
 - Where the evidence marker sits on an entry is not drawn.
 - Open: whether a heatwave, a float and an institute are places, which the mock-up's places catalogue holds (O50).
-- The checked date on an entry is not drawn in the mock-up.
 - Open: whether stories and articles keep two forms after the first six of each (O42).
 - Whether people join the Atlas after V1.
 - RFC-004 covers kinds and links; UXS-002 is the visual contract of the catalogues and the panel, UXS-010 of the
@@ -135,7 +134,8 @@ entries it has.
 
 ## Changelog
 
-- v0.11 · 2026-12-30 · Shinkai 6500 is the fifth, in version 1.1 (ADR-030).
+- v0.11 · 2026-12-30 · Shinkai 6500 is the fifth, in version 1.1 (ADR-030). An entry does not say when it was
+  checked (owner).
 - v0.10 · 2026-12-30 · Alvin is the fourth craft with a model (ADR-029).
 - v0.9 · 2026-12-29 · A video in a gallery is a link to its own site (owner).
 - v0.8 · 2026-12-29 · Missions and research assets open on their cards, with a search and filters (owner).

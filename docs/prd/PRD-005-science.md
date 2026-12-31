@@ -41,8 +41,7 @@ sentence that says what the thing is. A picture of the idea. "The short version"
 and that are still true. Then plain headings: what it is, why it happens, what it does, cases with their dates and
 figures, whether it is changing, how we know and what we cannot see, what is still argued. A diagram where a picture
 explains better than a sentence, an instrument where changing one thing shows what follows. Beside the text: where to
-see it now, the entries of the Atlas that show it, the words used, where to go on. Below it, its sources and the date
-it was checked.
+see it now, the entries of the Atlas that show it, the words used, where to go on. Below it, its sources.
 
 **Some sixty of them.** V1 holds eleven science sections and some sixty science articles, working out the key ideas of
 the ocean from physics down to life in it (D61, D177). Coral reefs have a section of their own (D173).
@@ -143,7 +142,8 @@ review found claims that each sounded right.
 ## Changelog
 
 - v0.6 · 2026-12-30 · A reading list and a watch list: other people's books, magazines, films, podcasts and live
-  dives, each in an order from first to furthest, with our own pages beside them.
+  dives, each in an order from first to furthest, with our own pages beside them. No page says when a text was
+  checked.
 - v0.5 · 2026-12-26 · An eleventh science section, Coral reefs; "journeys and reefs" is "journeys and dives"; some
   sixty science articles in place of D61's 30 to 50 (D173, D177).
 - v0.4 · 2026-12-25 · Science is an encyclopedia of ten science sections, each opened by its 101, and 30 to 50 science

@@ -69,8 +69,8 @@ databases, or operators' own pages. Each comes with its language, the pages it s
 checked. The sources are sorted before the page goes public, and none carries a working code from the check of
 links.
 
-**When something was wrong.** A corrected or retracted event says so where it stands, with what changed. An Atlas
-entry says when it was last checked; no page lists its corrections, and the history is in Bathys's public repository.
+**When something was wrong.** A corrected or retracted event says so where it stands, with what changed. No
+page says when it was checked, none lists its corrections, and the history is in Bathys's public repository.
 V1 takes no report from a page: there is no form and no link for one.
 
 ## Why now
@@ -134,7 +134,7 @@ so.
 
 ## Changelog
 
-- v0.10 · 2026-12-31 · The Colophon alone says that Bathys is made with AI.
+- v0.10 · 2026-12-31 · The Colophon alone says that Bathys is made with AI. No page says when it was checked.
 - v0.9 · 2026-12-30 · Small covers on the two lists, shown to identify a work and credited as such. The owner has decided for a reading list and a watch list, which v0.8 left out of scope: they
   are pages of Science from version 1.1. The Library is unchanged, the sources of our pages.
 - v0.8 · 2026-12-30 · Links PRD-009, the data products under the same surface.

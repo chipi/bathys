@@ -1,6 +1,6 @@
 # RFC-007 — Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages
 
-> **Status** · Draft v0.13
+> **Status** · Draft v0.14
 > **TA anchor** · TA §contracts/curated-files · TA §contracts/curated-json · TA §contracts/dataset-snapshot · TA §components/rendered-assets · TA §constraints/every-fact-has-a-source · TA §constraints/rights-never-inferred · TA §constraints/no-provider-data-in-repo · TA §constraints/no-machine-made-text
 > **Related** · BA-06 (the provenance principle and record shapes), BA-04 §10.3, ADR-004, ADR-007, ADR-008, PRD-007, RFC-004 (verification status), the mock-up's Credits, Colophon and Library pages
 > **Closes into** · ADR-NNN (pending): provenance manifests and the build gate; ADR-NNN (pending): the Credits and Colophon pages
@@ -374,7 +374,7 @@ and are not printed on the page (D47).
   page; where the operator publishes in its own language, that link is
   added too. A primary source is preferred; where an encyclopedia is the
   only source there is, it stands (D11).
-- **Under every link** a short credit: source, language, last checked.
+- **Under every link** a short credit: source and language. The day a link was checked stays in the record.
 - **Normalised**: tracking parameters and mobile prefixes are stripped
   before a link is stored.
 - **Checked offline**: a link checker probes every link outside the build,
@@ -435,8 +435,8 @@ badge. The no-endorsement line covers every logo shown.
    tile set).
 2. Whether facts on Atlas cards are text entries in `texts.json` or
    fields of the curated entry with a source (overlaps RFC-004's
-   verification status and correction history). A reader sees the date an
-   entry was checked and no list of corrections (D42).
+   verification status and correction history). A reader sees no date
+   of checking and no list of corrections.
 3. Where the review page for staged images lives (a dev-only route, as
    in Orrery, or a pull-request comment).
 4. Whether the Colophon names the language model that drafted text.
@@ -478,6 +478,7 @@ visual reference, not the evidence.
 
 ## Changelog
 
+- v0.14 · 2026-12-31 · No page says when an entry or a link was checked (owner).
 - v0.13 · 2026-12-26 · The owner's photographs are all rights reserved: display only, not reuse (D202).
 - v0.12 · 2026-12-26 · A twelfth kind, `press`, for a news agency's report (first used by the Raja Ampat entry).
 - v0.11 · 2026-12-26 · Every cited source has a kind, so none is unsorted; §9 names the content's eleven kinds; the

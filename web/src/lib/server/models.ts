@@ -349,7 +349,6 @@ export interface ModelView {
 	counts: string;
 	still?: { src: string; alt: string; credit: string };
 	stillId: string;
-	reviewed: string | null;
 	presets: { id: string; label: string }[];
 	// Each confidence word in use, with the number of drawn parts it holds for.
 	legend: { confidence: Confidence; parts: number }[];
@@ -361,7 +360,6 @@ export interface ModelView {
 }
 
 const CONFIDENCE: Confidence[] = ['measured', 'maker', 'drawn', 'seen', 'eye', 'unknown'];
-const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
 function partViews(model: ModelFile): { system: string; view: PartView }[] {
 	const cite = citer(model.sources);
@@ -432,7 +430,6 @@ export function modelView(model: ModelFile): ModelView {
 		counts: model.disclosure.counts.replace(/\{(\w+)\}/g, (_, key: string) => String(counts[key])),
 		still: stillOf(model),
 		stillId: model.still,
-		reviewed: model.reviewed ? day.format(new Date(model.reviewed.on)) : null,
 		presets: model.presets.map(({ id, label }) => ({ id, label })),
 		legend: CONFIDENCE.filter((confidence) => counts[confidence]).map((confidence) => ({
 			confidence,

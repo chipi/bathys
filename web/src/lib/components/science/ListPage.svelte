@@ -177,9 +177,6 @@ time, under an address of its own. Without script every text is there to read. -
 		<p>{words.from} <a href="/library">{words.library}</a>.</p>
 		<p>{words.pictures} <a href="/credits#covers">{words.rights}</a></p>
 		<p>{words.also} <a href={listAddress(other)}>{words[other].name.toLowerCase()}</a>.</p>
-		{#if data.sections.length}
-			{#if data.reviewed}<p>{science.checked(data.reviewed)}</p>{/if}
-		{/if}
 	</footer>
 </main>
 

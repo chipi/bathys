@@ -83,7 +83,6 @@ export interface ArticleView {
 	title: string;
 	dek: string;
 	hero: Photo | null;
-	reviewed: string | null;
 	place: { name: string; href: string };
 	facts: { label: string; value: string }[];
 	globeHref: string | null;

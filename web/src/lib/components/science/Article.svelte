@@ -114,9 +114,8 @@
 				</li>
 			{/each}
 		</ol>
-		{#if article.reviewed}<p class="stamp">{words.checked(article.reviewed)}</p>{/if}
 	</section>
-	<Cite title={article.title} path={article.address} date={article.reviewed} />
+	<Cite title={article.title} path={article.address} />
 </article>
 <Neighbours
 	label={words.moreIn(article.section.label)}

@@ -372,8 +372,6 @@ function sectionView(figure: SectionFile): SectionView {
 	};
 }
 
-const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
-
 export function figureView(id: string): FigureView | undefined {
 	const figure = figureOf(id);
 	if (!figure) return undefined;
@@ -383,8 +381,7 @@ export function figureView(id: string): FigureView | undefined {
 		title: figure.title,
 		line: figure.line,
 		intro: figure.intro,
-		sources: figure.sources.map(({ label, url }) => ({ label, url })),
-		reviewed: figure.reviewed ? day.format(new Date(`${figure.reviewed.on}T00:00:00Z`)) : null
+		sources: figure.sources.map(({ label, url }) => ({ label, url }))
 	};
 	if (figure.type === 'map') {
 		const { src, alt } = stillOf(figure);

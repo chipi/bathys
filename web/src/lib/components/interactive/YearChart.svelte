@@ -318,6 +318,8 @@ still and the sentences stand. -->
 			{words.evidence(held.evidence[0].credit_text, longDay.format(new Date(held.data.last)))}
 			{#if held.data.preliminary.length}{words.preliminary}{/if}
 			<a href={held.evidence[0].source_url} target="_blank" rel="noopener">{words.source}</a>
+		{:else}
+			{interactive.dataTo(longDay.format(new Date(figure.to)))}
 		{/if}
 	</p>
 </div>

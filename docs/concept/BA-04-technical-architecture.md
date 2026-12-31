@@ -2,7 +2,8 @@
 
 ## BA-04 · Technical Architecture
 
-> v0.15 · Draft · December 2026
+> v0.16 · Draft · December 2026
+> What changed in v0.16 (2026-12-31): OQ-50, no page shows a date of checking.
 > What changed in v0.14 (2026-12-26): the owner's photographs are all
 > rights reserved (D202; §10.3, §21).
 >
@@ -1586,7 +1587,7 @@ closing point marked "mock-up" is the clickable mock-up in
 | OQ-43 | A relationship vocabulary for the Atlas "related objects" and the knowledge graph: which relations exist, and their names and directions | The content-model RFC | RFC-004 | BA-02 §6 |
 | OQ-48 | Whether an Observation's evidence (dataset, variable, time, area) carries the licence of its source. The review of RFC-141 records licence, credit and a `show` field on the dataset record that evidence points to; whether the extension tables do the same is open | RFC-007 (provenance) with RFC-014 (sources) | RFC-007, RFC-014 | BA-03 §10 |
 | OQ-49 | The platform's RFC-141 on non-text content types (requirements: `docs/research/findings/2026-12-23-platform-data-types-requirements.md`): accepted on 2026-12-23, not built. The extension tables are shaped to it meanwhile (owner, 2026-12-24). Its data jobs, phase 1a, are being built (D77). Open: when the other phases are built and Bathys's rows move onto them | The platform maintainers, with the owner. The RFC lives in the platform repo | External: the platform's phases; RFC-004 for Bathys's side | §13.4, §19A, BA-06 §11 |
-| OQ-50 | Where event verification status and correction history live: extension tables, or a platform change (BA-06 §3.11). For curated entries D42 closes it: a reader sees the checked date only, and the history is in the public repository | An ADR, with OQ-49 | RFC-004 | BA-06 §11 |
+| OQ-50 | Where event verification status and correction history live: extension tables, or a platform change (BA-06 §3.11). For curated entries D42 closes it: no page shows a date of checking, and the history is in the public repository | An ADR, with OQ-49 | RFC-004 | BA-06 §11 |
 
 ### 21.2 Owner decision
 
@@ -1686,6 +1687,7 @@ public platform first, and Bathys uses them only after that (§16.2).
 
 ## Changelog
 
+- v0.16 · 2026-12-31 · OQ-50: no page shows a date of checking (owner).
 - v0.15 · 2026-12-30 · §14.3: the server keeps the raw files from 2016 and a comparison record of 1982 to 2019 is kept.
 - v0.14 · 2026-12-26 · The owner's own photographs are all rights reserved, shown with the photographer's permission
   (D202; §10.3, OQ-54).

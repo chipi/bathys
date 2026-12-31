@@ -1203,7 +1203,7 @@ rejects a field it does not list.
 | `relations` | required list of `{relation, to_kind, to_id, on?, note?}`, stored on one side and derived on the other |
 | `checked`, replacing `v` | optional `{on, by}` |
 | `aliases` | optional string[] |
-| `corrections` | optional list of `{at, field, reason}`; a reader sees only when the entry was last checked (D42) |
+| `corrections` | optional list of `{at, field, reason}`; no page shows them, or when the entry was checked |
 | `platform_id` | optional string: the platform's id, a second key beside the file's slug (D41) |
 
 | Kind | Required besides | Optional besides |
@@ -2106,9 +2106,9 @@ used.
 | RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.16 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.10 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.8 | ADR (pending) | Part 2, the data side | OQ-40 |
-| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.13 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
+| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.14 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
-| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.13 | ADRs (pending) | Part 1, the static site | none |
+| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.14 | ADRs (pending) | Part 1, the static site | none |
 | RFC-008 | Guided tours and narration | Draft v0.7 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.7 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.10 | ADRs (pending) | Part 3, the Globe | none |
@@ -2195,7 +2195,8 @@ RFC row here.
 
 ## Changelog
 
-- v0.95 · 2026-12-31 · §components/craft-model: a site's films; `map`: RFC-024 v0.2.
+- v0.95 · 2026-12-31 · §components/craft-model: a site's films; `map`: RFC-024 v0.2. No page shows when an entry was
+  checked; `map`: RFC-004 v0.14, RFC-007 v0.14.
 - v0.94 · 2026-12-31 · §components/craft-model: a site that is visited; `map`: RFC-024 v0.1.
 - v0.93 · 2026-12-31 · ADR-031: §constraints/no-machine-made-text and §components say that disclosure stands on the
   Colophon alone. `map`: ADR-031, RFC-008 v0.7, RFC-013 v0.6.

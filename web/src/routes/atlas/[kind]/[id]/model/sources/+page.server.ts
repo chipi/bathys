@@ -18,7 +18,6 @@ export const load: PageServerLoad = ({ params }) => {
 	return {
 		id: view.id,
 		fullName: view.fullName,
-		reviewed: view.reviewed,
 		sources: view.sources,
 		counts: view.counts,
 		finishes: view.finishes,
