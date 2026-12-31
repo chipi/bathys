@@ -7,6 +7,7 @@ the line that says whose it is. The film's run is fetched when it is first start
 	import type { Director, FilmState } from '#lib/model/scene/village/film/director.ts';
 	import type { Visit } from '#lib/model/scene/village/visit.ts';
 	import type { FilmData, FilmView } from '#lib/site/film.ts';
+	import { createSpeaker } from '#lib/site/speaker.ts';
 	import { film as words } from '#lib/strings/film.ts';
 
 	interface Props {
@@ -39,28 +40,18 @@ the line that says whose it is. The film's run is fetched when it is first start
 	let run: FilmData | undefined;
 	// Off until a reader turns it on; made by us as it plays.
 	let sounding = $state(false);
-	let speaker: { close(): void } | undefined;
-	function hush() {
-		director?.sound(null);
-		speaker?.close();
-		speaker = undefined;
-		sounding = false;
-	}
-	async function sound() {
-		if (sounding) return hush();
-		// A browser lets sound start only within the press itself.
-		const context = new AudioContext();
-		sounding = true;
-		const code = await import('#lib/model/scene/village/film/sound.ts');
-		if (gone || !director) return void context.close();
-		const made = code.createSound(context, run?.cues);
-		speaker = made;
-		director.sound(made);
-		visit.redraw();
+	const speaker = createSpeaker(
+		() => new AudioContext(),
+		() => import('#lib/model/scene/village/film/sound.ts'),
+		(on) => (sounding = on)
+	);
+	function sound() {
+		if (!director) return;
+		speaker.press(director, run?.cues, () => visit.redraw());
 	}
 	onMount(() => () => {
 		gone = true;
-		hush();
+		speaker.end();
 	});
 
 	async function watch(chosen: FilmView) {
@@ -90,7 +81,7 @@ the line that says whose it is. The film's run is fetched when it is first start
 	async function leave() {
 		const stop = shot?.stop;
 		const left = film?.id;
-		hush();
+		speaker.drop();
 		director = null;
 		watching = false;
 		onleave(stop);

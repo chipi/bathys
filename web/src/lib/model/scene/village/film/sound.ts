@@ -28,6 +28,22 @@ export function createSound(
 	into: AudioNode = context.destination
 ): FilmSound & { close(): void } {
 	const hiss = noise(context);
+	// Everything that runs on by itself, to be stopped when this sound is done with.
+	const running: AudioScheduledSourceNode[] = [];
+	// A silent film asks nothing of the machine: the context rests once the fade is over.
+	let resting: ReturnType<typeof setTimeout> | undefined;
+	let closed = false;
+	function rest(playing: boolean) {
+		if (!playing) {
+			resting ??= setTimeout(() => {
+				if (context.state === 'running') void context.suspend();
+			}, 400);
+			return;
+		}
+		clearTimeout(resting);
+		resting = undefined;
+		if (context.state === 'suspended') void context.resume();
+	}
 	const master = context.createGain();
 	master.gain.value = 0;
 	// Under water the high notes are lost; in air they come back.
@@ -57,6 +73,7 @@ export function createSound(
 		gain.gain.value = 0;
 		source.connect(filter).connect(gain).connect(muffle);
 		source.start();
+		running.push(source);
 		return { filter, gain };
 	};
 	const tone = (type: OscillatorType, frequency: number) => {
@@ -67,6 +84,7 @@ export function createSound(
 		gain.gain.value = 0;
 		source.connect(gain).connect(muffle);
 		source.start();
+		running.push(source);
 		return { source, gain };
 	};
 	const beds = {
@@ -118,6 +136,8 @@ export function createSound(
 
 	return {
 		set(on: Sound[], t: number, air: number, playing: boolean, surfaced = false) {
+			if (closed) return;
+			rest(playing);
 			const has = (name: Sound) => playing && on.includes(name);
 			ease(master.gain, playing ? 1.8 : 0);
 			ease(muffle.frequency, air ? 6000 : 950);
@@ -157,7 +177,12 @@ export function createSound(
 			const now = context.currentTime;
 			trim.gain.setValueAtTime(trim.gain.value, now);
 			trim.gain.linearRampToValueAtTime(0, now + 0.12);
-			setTimeout(() => void context.close(), 200);
+			closed = true;
+			clearTimeout(resting);
+			setTimeout(() => {
+				for (const source of running) source.stop();
+				trim.disconnect();
+			}, 200);
 		}
 	};
 }
