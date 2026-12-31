@@ -5,7 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { SiteData, SitePart, SiteStop } from '#lib/site/types.ts';
 import type { SceneData, ScenePart } from '../../types.ts';
-import { heldCraft } from '../held.ts';
+import { heldCraft, sealedIn } from '../held.ts';
 import { createMaterials } from '../materials.ts';
 import { finishesOf, piecesOf } from './built-from.ts';
 import { painting, paintLater } from './beast.ts';
@@ -200,10 +200,6 @@ const perched = (building: SiteData['buildings'][number]) =>
 				}
 			}
 		: building;
-
-// The saucer stands closed here: what its own model keeps inside the hull is never seen.
-const sealedIn = (craft: SceneData) =>
-	craft.parts.filter((one) => one.hidden_inside).map((one) => one.id);
 
 // Every picture the materials under `thing` hold.
 function picturesOf(thing: THREE.Object3D) {

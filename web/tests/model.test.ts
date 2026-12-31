@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REPO } from '#roots';
 import { buildCopies, halfOf, type ShapedPart } from '#lib/model/scene/geometry.ts';
+import { asHeld } from '#lib/model/scene/held.ts';
 import { PASSES_AT_MOST } from '#lib/model/scene/plan.ts';
 import type { ModelFile } from '#lib/model/types.ts';
 import { chunkFaults, listed } from '../scripts/model-chunks.mjs';
@@ -62,6 +63,11 @@ function dearestFrame(model: ModelFile): Cost {
 	// Lettering is seen through and two-sided, so it is drawn twice: a flat sheet of two triangles,
 	// or one of 16 by 16 squares bent to a surface.
 	for (const decal of model.decals ?? []) add(scene, 2, 2 * (decal.surface ? 512 : 2));
+	// What the page stands in it: another model's craft, closed, drawn with the scene in every pass.
+	const held = heldBy(model);
+	add(scene, held.calls, held.triangles);
+	// The sea round a ship: its surface, and the wet edge down both sides of the hull.
+	if (model.water) add(scene, 2, 72 + 4 * ((model.water.line?.length ?? 1) - 1));
 	// The floor and the contact shadow's plane.
 	add(scene, 2, 4);
 
@@ -81,6 +87,27 @@ function dearestFrame(model: ModelFile): Cost {
 		calls: PASSES_AT_MOST * scene.calls + ghost.calls + 6,
 		triangles: PASSES_AT_MOST * scene.triangles + ghost.triangles + 12
 	};
+}
+
+/** A craft another model holds, piece by piece: more calls than the page makes, which draws them
+ * gathered by surface, and every triangle it draws. */
+function heldBy({ holds }: ModelFile): Cost {
+	const cost: Cost = { calls: 0, triangles: 0 };
+	if (!holds) return cost;
+	const own = models.find((one) => one.id === holds.model)!;
+	const [craft, leave] = asHeld(own as never, holds.leave ?? []);
+	const left = new Set(leave);
+	for (const part of (craft.parts as ModelFile['parts']).filter(shaped)) {
+		if (left.has(part.id) || part.mount || part.aside) continue;
+		for (const { geometry } of buildCopies(part, craft.parts as ModelFile['parts'])) {
+			add(cost, 1, (geometry.index?.count ?? geometry.attributes.position.count) / 3);
+			if (part.lamp) add(cost, 1, 32);
+		}
+		for (const decal of (own.decals ?? []).filter((one) => one.part === part.id)) {
+			add(cost, 2, 2 * (decal.surface ? 512 : 2));
+		}
+	}
+	return cost;
 }
 
 describe('the geometry of every model', () => {

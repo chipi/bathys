@@ -4,6 +4,24 @@ import type { SceneData } from '../types.ts';
 import { buildCraft } from './craft.ts';
 import { createMaterials } from './materials.ts';
 
+// A held craft stands closed: what its own model keeps inside the hull is never seen, and is not drawn.
+export const sealedIn = (craft: Pick<SceneData, 'parts'>) =>
+	craft.parts.filter((one) => one.hidden_inside).map((one) => one.id);
+
+// The sides of a small round thing that stands in another model's picture, seen whole and from across a
+// room: at half the count its outline moves by less than a picture's point.
+const HELD_SIDES = 32;
+
+/** The model as a page draws it inside another: closed, and its plain cylinders with fewer sides. */
+export function asHeld(model: SceneData, leave: string[]): [SceneData, string[]] {
+	const parts = model.parts.map((part) =>
+		part.shape === 'cylinder' && !part.params?.sides
+			? { ...part, params: { ...part.params, sides: HELD_SIDES } }
+			: part
+	);
+	return [{ ...model, parts }, [...leave, ...sealedIn(model)]];
+}
+
 // Another craft as its own model has it, standing in a scene: its pieces gathered by surface. Nothing of the
 // model is changed, and none of its pieces can be chosen.
 export function heldCraft(
@@ -80,7 +98,7 @@ export function holdIn(
 			.then((response) => response.json() as Promise<SceneData>)
 			.then((model) => {
 				if (gone) return;
-				held = heldCraft(model, holds.leave ?? [], renderer, small);
+				held = heldCraft(...asHeld(model, holds.leave ?? []), renderer, small);
 				held.group.position.set(...holds.position);
 				held.group.rotation.y = holds.turn;
 				scene.add(held.group);
