@@ -142,6 +142,8 @@ function floor(light: Uniforms, colour: string, small: boolean) {
           + 0.07 * (noise(vP.xz * 55.0) - 0.5) * near;
         gl_FragColor = vec4(colour * grain * lit(vP, vN, 0.25) * 4.2, 1.0);
         ${OUT}
+        // Where no lamp reaches, the floor is as dark as the water behind it and no darker.
+        gl_FragColor.rgb += vec3(1.0, 4.0, 10.0) / 255.0;
       }`,
 			{ side: THREE.DoubleSide }
 		)
@@ -706,7 +708,7 @@ export function createPlain(
 			puffs.thick.value = (thinning ? 0.6 : 1) * (near ? 1 : leaving ? 1.15 : 1);
 			veil.visible = near && on && grown > 0.01 && depth - floorY < 4;
 			const milky = uniforms(veil);
-			milky.amount.value = grown * (thinning ? 0.85 : 0.8);
+			milky.amount.value = grown * (thinning ? 0.75 : 0.8);
 			milky.clear.value = thinning ? 0.6 : 0;
 			milky.clock.value = clock;
 
