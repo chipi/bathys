@@ -32,12 +32,9 @@ export const feature = {
 	sources: 'Sources',
 	readingTime: (n: number) => `about ${n} min`,
 	partsNav: 'Kinds of place',
-	notReviewed: 'This article is a draft.',
-	reviewedOn: (date: string) => `Reviewed on ${date}.`,
 	photos: (list: string) => `Photos: ${list}.`,
 	ourMap: 'Map: our render.',
 	sketches: 'Sketches: drawn for Bathys from the sources.',
-	drafted: 'Text drafted with a language model from these sources (ADR-002).',
 	credits: 'Credits',
 	more: 'More journeys',
 	journeys: 'Journeys in the Atlas'

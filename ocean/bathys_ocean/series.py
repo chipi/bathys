@@ -3,7 +3,9 @@
 The band is ``global-60``: every sea cell of a day file whose centre lies from 60 S to 60 N,
 weighted by the cosine of its latitude. ``sst`` and ``anom`` are each a row of a day, with mean,
 minimum and maximum over the band. The anomaly is the one the day file carries, the provider's
-against its own climatology; none is computed here.
+against its own climatology; none is computed here. Values outside the range NOAA's file declares
+valid are left out (``dayfile.read_valid``): on 9 February 2026 that is 21 cells off eastern North
+America, whose anomaly the file gives as -12 to -16 degrees.
 
 ``err_mean`` is the area-weighted mean of the cells' error estimates. It is not the error of the
 band's mean: under any correlation between cells that is no larger, so this is an upper bound
@@ -36,18 +38,18 @@ import numpy as np
 from sqlalchemy import func, select
 from sqlalchemy.engine import Connection
 
-from . import dayfile, oisst, runs
+from . import dayfile, named_areas, oisst, runs
 from .tables import ocean_evidence, ocean_region_value
 
 JOB = "oisst.aggregate"
 REGION = "global-60"
-SOUTH, NORTH = -60.0, 60.0
+SOUTH, NORTH = float(named_areas.BAND.south), float(named_areas.BAND.north)
 # The source's sea mask does not change from day to day, and a day file cannot tell a sea cell
 # with no value from land, so coverage needs the count from outside the file.
 SEA_CELLS = 508_178
 VARIABLES = ("sst", "anom")
 CLIMATOLOGY = "1971-2000"
-METHOD_VERSION = "region-mean-v1"
+METHOD_VERSION = "region-mean-v2"
 
 
 @dataclass(frozen=True)
@@ -72,7 +74,9 @@ def band_figures(day: dayfile.Day, sea_cells: int | None = None) -> dict[str, Fi
         if not held.any():
             out[name] = Figures(None, None, None, None, coverage)
             continue
-        values = plane[held] / dayfile.SCALE
+        # In single precision, as the daily files scale their values: the same number, to the
+        # last bit, that the readers of the raw files work out.
+        values = plane[held].astype(np.float32) * np.float32(1 / dayfile.SCALE)
         bounded = held & (err != dayfile.MISSING)
         out[name] = Figures(
             mean=float(np.average(values, weights=weights[held])),
@@ -224,7 +228,7 @@ def _build_day(conn: Connection, root: Path, day: date) -> int:
     maps = dayfile.maps_dir(root)
     pointer = dayfile.current(maps, day)
     content = (dayfile.day_dir(maps, day) / f"{pointer['rev']}.bin.gz").read_bytes()
-    figures = band_figures(dayfile.decode(content))
+    figures = band_figures(dayfile.read_valid(content))
     state = conn.execute(
         select(ocean_evidence.c.product_state).where(ocean_evidence.c.id == pointer["evidence_id"])
     ).one_or_none()

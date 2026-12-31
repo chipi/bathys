@@ -16,6 +16,7 @@ from . import (
     place_today,
     series_routes,
     timeline,
+    watch,
 )
 
 router = APIRouter(prefix="/ocean", tags=["ocean"])
@@ -26,6 +27,7 @@ router.include_router(event_list.router)
 router.include_router(events.router)
 router.include_router(datasets_routes.router)
 router.include_router(series_routes.router)
+router.include_router(watch.router)
 router.include_router(days.router)
 router.include_router(place_today.router)
 router.include_router(floats_routes.router)

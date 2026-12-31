@@ -11,26 +11,15 @@ The mean weighs each cell by the cosine of its latitude, as the global band's do
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 import numpy as np
 from scipy.spatial import cKDTree
 
-from . import dayfile, patches
+from . import dayfile, named_areas, patches
 
+Region = named_areas.Strip
 
-@dataclass(frozen=True)
-class Region:
-    south: float
-    north: float
-    # Degrees east; the box runs eastwards from ``west`` to ``east``.
-    west: float
-    east: float
-    within_km: float
-
-
-NORTHERN_CALIFORNIA = Region(south=38, north=42, west=-130, east=-122.5, within_km=100)
-CENTRAL_PERU = Region(south=-15, north=-10, west=-85, east=-74, within_km=200)
+NORTHERN_CALIFORNIA = named_areas.CALIFORNIA_COAST
+CENTRAL_PERU = named_areas.PERU_COAST
 
 
 def _points(lat: np.ndarray, lon: np.ndarray) -> np.ndarray:

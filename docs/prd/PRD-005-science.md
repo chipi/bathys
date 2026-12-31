@@ -1,6 +1,6 @@
 # PRD-005 — Science
 
-> **Status** · Draft v0.5 · 2026-12-26  
+> **Status** · Draft v0.6 · 2026-12-30  
 > **Sources** · BA-02 §2, §7, §9; the mock-up (`web/mockup/science.html`, `science-section.html`,
 > `science-article.html`, the Lens in `mockup.js`); the owner's decisions D5, D10, D19, D37, D43, D44, D60 to D66;
 > ADR-002, ADR-011  
@@ -76,6 +76,11 @@ the marked link or button still does what it did. The Lens stays on as links are
 on opens with it on, and nothing is stored. On Science itself it marks nothing and says so. Every other page has at
 least one note on the day Bathys goes public.
 
+**Reading list and watch list.** A reader who wants more than we hold finds it on two pages: books from a first
+picture book to a university textbook, films from an evening with a child to a ship's live dive. Each entry says what
+the work is about, who it is for and what to know before trusting it, and leads to our own page on the same thing.
+Nothing there claims that we have read or watched it.
+
 ## Why now
 
 V1 shows temperatures, anomalies, zones, vents and tracked animals, and each invites "why". Science is written around
@@ -84,7 +89,7 @@ first day.
 
 The prose may be drafted with a language model. Each science article is written from a source pack and reviewed by a
 reviewer who did not write it, one is made and reviewed heavily first and the rest follow its recipe, the Colophon says
-how, and no claim or number about the ocean comes from a model (ADR-002).
+how, and no claim or number about the ocean comes from a model (ADR-002, ADR-031).
 
 ## Success looks like
 
@@ -137,6 +142,8 @@ review found claims that each sounded right.
 
 ## Changelog
 
+- v0.6 · 2026-12-30 · A reading list and a watch list: other people's books, magazines, films, podcasts and live
+  dives, each in an order from first to furthest, with our own pages beside them.
 - v0.5 · 2026-12-26 · An eleventh science section, Coral reefs; "journeys and reefs" is "journeys and dives"; some
   sixty science articles in place of D61's 30 to 50 (D173, D177).
 - v0.4 · 2026-12-25 · Science is an encyclopedia of ten science sections, each opened by its 101, and 30 to 50 science

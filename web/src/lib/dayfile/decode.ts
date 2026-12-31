@@ -17,6 +17,8 @@ export interface DayData {
 	err: Int16Array;
 	// `LAND`, else the ice cover in percent.
 	mask: Uint8Array;
+	// Set by `readValid`: the values it took out, as the bits of `OUT_OF_RANGE`.
+	outOfRange?: Uint8Array;
 }
 
 // Route 25 states Content-Encoding, which fetch has already undone; a plain copy of the file has not.

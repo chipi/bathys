@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.89 · 2026-12-30  
+> **Status** · v0.94 · 2026-12-31  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -74,7 +74,7 @@ a layer (BA-04 §1.1, §13.2).
 | Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of fifteen revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Eighteen built |
 | Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Thirteen served |
 | Jobs | Fetch, aggregate, write the day's map file (D95), compute the climatology and detect, per source. `oisst.daily` is the one job registered as a job kind and `argo.index` the one data job; `day-file` records its run as `dayfile.write`, `series-build` as `oisst.aggregate` and `heatwave-climatology` as `heatwave.climatology` and `argo-index` as `argo.index`, and no scheduled job writes day files; the others are named by RFC-014 | `job_kinds` (`extensions.py:219`), `data_jobs` (`extensions.py:261`) | Two registered; nothing is scheduled (D80) |
-| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `heatwave-detect` (the heatwaves of one baseline: the daily share, the strong areas and each place's state), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `sea-ice` (the sea ice product, RFC-023), `reef-heat` (the reef heat product, RFC-023), `sea-slices`, `sea-this-month` and `slow-records` (the products of the view of slow changes, RFC-023), `sea-under` (the cut along the Equator, RFC-023), `argo-index` (the Argo floats' latest positions), `interactive-build` (the bundles of the figures drawn from daily temperature and of the Pulse page, `pulse`, routes 28 and 29, steps of `make refresh`; a figure keeps its current revision and seven before it), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
+| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `heatwave-detect` (the heatwaves of one baseline: the daily share, the strong areas and each place's state), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `sea-ice` (the sea ice product, RFC-023), `reef-heat` (the reef heat product, RFC-023), `sea-slices`, `sea-this-month` and `slow-records` (the products of the view of slow changes, RFC-023), `sea-under` (the cut along the Equator, RFC-023), `comparison-record` (the values of 1982 to 2019 that Pulse and two figures show, built once; RFC-023), `ocean-temperature`, `marine-heatwaves`, `el-nino`, `seas`, `places-today` and `ocean-floats` (the products of those names, read by Pulse and by routes 31 to 33; steps of `make refresh`), `argo-index` (the Argo floats' latest positions), `interactive-build` (the bundles of the figures drawn from daily temperature and of the Pulse page, `pulse`, routes 28 and 29, steps of `make refresh`; a figure keeps its current revision and seven before it), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
 | Credits export | Writes `datasets.json` for the site build (§contracts/dataset-snapshot); the Sources page reads it when a build has one, and none is committed | `cli_commands` | Built |
 
 The jobs are the platform's own job definitions and write its run records
@@ -83,6 +83,9 @@ The jobs are the platform's own job definitions and write its run records
 (`server/app.py:929-934`; run, step 7). The platform's data jobs close that
 gap (D77): a worker of their own runs them. No worker of Bathys's is scheduled
 yet (D80; §contracts/scheduled-jobs).
+
+Every area a number is worked out over, a box, a sea or a coast strip, is defined once in `named_areas.py`, and
+the builders read it from there (RFC-023).
 
 The server and the commands report through the platform's own logging, events,
 error tracking, tracing and metrics, and nothing is sent until a setting names a
@@ -138,6 +141,7 @@ serves, every page prerendered:
 | `/science/figures/{id}` | One page per interactive figure (ADR-027, PRD-008, UXS-012): heading, the figure, source notes, sources and the review line, whole without scripts. Built today: the depth column (UXS-013), whose labels are placed at build (`web/src/lib/components/interactive/layout.ts`), a dive on a section (UXS-014), drawn at build at two widths, the sea year by year (UXS-015) and a map played week by week (UXS-017). A release builds a page, a card, a search record and a credit only for a figure with a recorded review. The figures' own code stays within 120 KB gzipped beyond shared chunks, is fetched only on these pages, and the data of each page, drawings included, within 3 MB (a figure that fetches data counts it per edition, RFC-022); `web/scripts/figure-budget.mjs` holds both after every build |
 | `/stories`, `/stories/{id}` | The index and the written stories: verdicts, charts as SVG, a scorecard built from the verdicts, an evidence note behind each marked claim |
 | `/data` | The Sources page: a table of datasets filled from route 21 in the browser, with licence, cadence and the provider's page from a dataset snapshot when the build has one, and under it each listed dataset's citation, the snapshot's `credit_text`, at `#cite` (§contracts/dataset-snapshot; D236). It is prerendered with the headings and a line saying the list is not available yet |
+| `/data/watch`, `/data/watch/{id}` | What we watch (UXS-021, UXS-022), prerendered with its words and no value; the values, the histories, the drawings of the list and the small maps are asked from routes 31 to 33. A chart is kept as a picture in the browser |
 | `/credits`, `/colophon`, `/library` | Generated from the content at build (`web/src/lib/server/manifests.ts`): every picture and drawing a page shows, what Bathys makes itself, and every cited source once |
 | `/about`, `/privacy` | Fixed text (`web/src/lib/strings/about.ts`, and `privacy.ts` for what a build that reports or counts says): what Bathys is, and what a visit leaves behind. With counting on, `/privacy` holds the button that opts this browser out (ADR-021) |
 | `/search/...` | The search index (§components/search-index) |
@@ -445,8 +449,8 @@ stated in the kind's descriptor. A language's address is `/{locale}/...`,
 with English unprefixed, and "stable" is one month public with no change
 beyond corrections (D52). Names of seas and common names of animals are
 translated where an official one exists, the scientific name always beside
-an animal; names of ships and expeditions are never translated; a page in a
-language nobody has reviewed says so (D53).
+an animal; names of ships and expeditions are never translated; no page says
+whether its translation was reviewed (ADR-031).
 
 ### decompression-engine
 
@@ -700,6 +704,9 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 28 | `/interactive/{id}` | The series of an interactive figure drawn from daily temperature, the Pulse page's numbers (`pulse`, which also says while `sea-under` is served) (RFC-022) or a data product of RFC-023 (`sea-ice`, `reef-heat`, `sea-under`, `sea-slices`, `sea-this-month`, `sea-heat`, `sea-level`, `sea-acidity`) | the figure's bundle, `ocean_evidence`, `ocean_dataset` | when the bundle is built again | Built |
 | 29 | `/interactive/{id}/frames/{year}` | A year of that figure's map frames | the bundle | never under one `rev` | Built |
 | 30 | `/interactive/{id}/layers/{name}` | A layer of a product's slices or maps | the bundle | never under one `rev` | Built |
+| 31 | `/watch` | "What we watch": each product's answer of its newest day (RFC-023) | the products' bundles, `ocean_evidence`, `ocean_dataset`, `ocean_run` | when a product is built again | Built |
+| 32 | `/watch/{id}` | A product's page: its answer, history since 2020, small map, citation and method | as route 31 | when a product is built again | Built |
+| 33 | `/watch/{id}/map` | A product's small map as a grid | the bundle | never under one `rev` | Built |
 
 What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 
@@ -739,6 +746,9 @@ What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 | 27 | path `day` | `day` date, `rev` string, `evidence_id` int, `product_state` string?, `state` string, `evidence[]` (the one record `evidence_id` names) |
 | 28 | path `id` | `rev` string; `data` object: `id`, `first`, `last`, `one-day-in` int, `dates` date[], `series` (name to number?[]), `preliminary` date[] and, for a figure with a map, `map`; `evidence[]` (the one record, the bundle's manifest) |
 | 29 | path `id`, `year`; `rev` | `application/octet-stream`, `Content-Encoding: gzip`: one byte a cell in classes, the year's frames one after the other, rows from the north. No JSON and no evidence |
+| 31 | none | `answers[]` of `Today` (RFC-023, "The answer a product publishes") |
+| 32 | path `id` | `today`, `history`, `map`?, `citation`, `method` (RFC-023) |
+| 33 | path `id`; `rev` | `application/octet-stream`, `Content-Encoding: gzip`: one byte a cell, rows from the north. No JSON and no evidence |
 
 #### The served routes
 
@@ -760,6 +770,9 @@ As the code serves them. A 404 body is `{"detail": ...}`.
 | 27 | Held as for route 26, else 404 with `no-store`. `rev` and `evidence_id` are what one read of `current.json` names, and `product_state` is that record's, so a later record of the day in the database changes nothing until its file is written. A past day is `current`; the newest day held is `current` or `late`. Daily class and never immutable, as a final file replaces a preliminary one; `ETag` and 304; 503 as route 26 |
 | 28 | 404 with `no-store` for an unknown figure, one with no bundle, or a dataset not cleared to show |
 | 29 | As route 28; 404 also for an unknown `rev` or year. Under its `rev` it is `immutable` |
+| 31 | A product not built, or whose dataset is not cleared, is left out |
+| 32 | 404 with `no-store` for a product not built or not cleared |
+| 33 | As route 32; 404 also for another `rev` or a product without a map. Under its `rev` it is `immutable` |
 
 For routes 10 and 11, proposed (RFC-002) and built for neither: below a zoom that
 measurement sets, `cells[]` is given in place of the records, each
@@ -1481,11 +1494,14 @@ come from a route, never from the file; which route is open.
 #### Craft models
 
 A model's `scene` is `{figure | stops, reviewed, still, missions, note, water, floor, silt, snow, view, moments?, window?,
-cabin?, hatch?, lamps?, coral?}` (`lamps` light that is not the craft's, `coral` stalks on the floor whose rings of
+cabin?, hatch?, lamps?, coral?, bottom?}` (`lamps` light that is not the craft's, `coral` stalks on the floor whose rings of
 light run where a moment says `rings`): `figure` an interactive figure of a section; or `stops`, the scene's own day, each
 `{id, title, text, feet, lamps, citations, minute?, clock?, bar?, signs?, quote?}` with `citations` the model's sources
 and times given for every stop or for none (with none the dive shows no clock and is not played); `water` `[feet, colour, daylight]` from the surface down,
-`moments` by stop id. The content check asks that the figure, the still, each mission, each part and each stop named
+`moments` by stop id. `bottom` is a drawn sea floor in place of the flat one: the depth of the landing point, the
+floor's cliff and rises, the chimneys, the things laid on it, the animals by place and number, the camera and the words
+of each stop on it, and the one line that says what is ours. It names stops of the day, has one chimney that breaks
+and cites the model's sources. The content check asks that the figure, the still, each mission, each part and each stop named
 exist and that the water is listed downward; a release asks for the scene's own review.
 
 A craft model is `model/{id}.json`, with `{id}` the id of the asset it shows, and the asset names it:
@@ -1910,7 +1926,9 @@ owner's own service and text drafted with a language model are allowed.
 The release gate for drafted text is the independent scientific review; the
 owner's own review of each piece is not required (D102; ADR-018). Each
 translated or drafted text records how it was made in its provenance
-record and on the Colophon. (BA-04 §15, §17; ADR-002, ADR-018.)
+record, and the Colophon alone says that Bathys is made with AI: no other
+page carries a line about drafting or review. (BA-04 §15, §17; ADR-002,
+ADR-018, ADR-031.)
 
 ### structured-records-no-text-stages
 
@@ -2090,12 +2108,12 @@ used.
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.13 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
 | RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.13 | ADRs (pending) | Part 1, the static site | none |
-| RFC-008 | Guided tours and narration | Draft v0.6 | ADRs (pending) | After V1 | none |
+| RFC-008 | Guided tours and narration | Draft v0.7 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.7 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.10 | ADRs (pending) | Part 3, the Globe | none |
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.10 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.11 | ADR (pending) | Part 1, the static site | none |
-| RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
+| RFC-013 | Translation at build time | Draft v0.6 | ADR (pending) | After V1 | none |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.19 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-016 | Development and operations | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
@@ -2104,8 +2122,8 @@ used.
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
 | RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.10 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
-| RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.5 | ADR (pending) | The time map's gate | none |
-| RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.4 | ADR (pending) | The first chain on a running worker | none |
+| RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.6 | ADR (pending) | The time map's gate | none |
+| RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.5 | ADR (pending) | The first chain on a running worker | none |
 | RFC-024 | A site is visited: its shape, loading and views | Draft v0.1 | ADR (pending) | The review and publication of the first site | none |
 | RFC-025 | Ship models | Draft v0.1 | ADR (pending) | The review and publication of the first ship | Where ships stand; levels of detail |
 
@@ -2130,7 +2148,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR | Title | Status |
 |---|---|---|
 | ADR-001 | CesiumJS renders the globe and the seafloor and water explorer | Accepted |
-| ADR-002 | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted; the owner's review superseded by ADR-018 |
+| ADR-002 | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted; the owner's review superseded by ADR-018, where disclosure stands by ADR-031 |
 | ADR-003 | Pages are prerendered from authored files; the browser calls its own origin only; there are no accounts | Superseded by ADR-013 |
 | ADR-004 | Curated content is written as files in the web repository and reviewed by commit | Accepted; where the files sit amended by ADR-020 |
 | ADR-005 | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Superseded by ADR-014 |
@@ -2157,6 +2175,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-028 | A map may hold a narrow file for phones | Accepted |
 | ADR-029 | Alvin is the fourth craft model of V1 | Accepted |
 | ADR-030 | Shinkai 6500 is the fifth craft model, in version 1.1 | Accepted |
+| ADR-031 | That Bathys is made with AI is said once, on the Colophon | Accepted |
 
 ### External dependencies
 
@@ -2175,9 +2194,15 @@ RFC row here.
 
 ## Changelog
 
-- v0.90 · 2026-12-30 · §components/craft-model: a site that is visited; `map`: RFC-024 v0.1.
-- v0.89 · 2026-12-30 · The command `sea-ice`, the page `/pulse/ice` and route 28 for `sea-ice`; `map`: RFC-014 v0.19 and
-  RFC-023 v0.4.
+- v0.94 · 2026-12-31 · §components/craft-model: a site that is visited; `map`: RFC-024 v0.1.
+- v0.93 · 2026-12-31 · ADR-031: §constraints/no-machine-made-text and §components say that disclosure stands on the
+  Colophon alone. `map`: ADR-031, RFC-008 v0.7, RFC-013 v0.6.
+- v0.92 · 2026-12-30 · §contracts/curated-files: a scene may draw the bottom of its dive (`bottom`).
+- v0.91 · 2026-12-30 · §components/ocean-extension Commands: `el-nino`, `seas`, `places-today` and `ocean-floats`.
+  `map`: RFC-023 v0.5.
+- v0.90 · 2026-12-30 · §components/ocean-extension: one file of named areas and the commands `comparison-record`,
+  `ocean-temperature` and `marine-heatwaves`; routes 31 to 33; the pages `/data/watch` and `/data/watch/{id}`.
+  `map`: RFC-022 v0.6 and RFC-023 v0.4.
 - v0.89 · 2026-12-30 · The commands `sea-ice`, `reef-heat`, `sea-slices`, `sea-this-month`, `sea-under` and
   `slow-records`, the pages `/pulse/ice`, `/pulse/reefs` and `/pulse/slow-changes`, route 28 for their products and
   route 30. The sea year by year: its sentences name whole years from the bundle. §contracts/open-points: the

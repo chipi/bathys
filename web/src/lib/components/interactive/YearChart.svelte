@@ -45,7 +45,9 @@ still and the sentences stand. -->
 	let part = 0;
 
 	const shown = $derived(figure.seas[sea]);
-	const years = $derived(held ? yearsOf(held.data.dates, held.data.series[shown.id]) : []);
+	const years = $derived(
+		held ? yearsOf(held.data.dates, held.data.series[shown.id], held.data.means?.[shown.id]) : []
+	);
 	const index = $derived(Math.min(picked ?? years.length - 1, years.length - 1));
 	const year = $derived(years[index]);
 	const other = $derived(years.find((y) => y.year === compared && y !== year));

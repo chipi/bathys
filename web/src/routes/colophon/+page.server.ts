@@ -171,7 +171,6 @@ const page = () => {
 			name: text.sections.photographs,
 			items: under('all-rights-reserved', { ...text.photographs, made: words.ownPhotographs })
 		},
-		{ id: 'writing', name: text.sections.writing, items: [item(text.writing)] },
 		{
 			id: 'fonts',
 			name: text.sections.fonts,

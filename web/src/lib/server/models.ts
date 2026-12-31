@@ -288,21 +288,36 @@ export function sceneData(model: ModelFile): SceneData {
 	};
 }
 
-export type DiveDay = Day & { craft: { src: string | null }; own: boolean };
+export type DiveDay = Day & {
+	craft: { src: string | null };
+	own: boolean;
+	// What each stop shows on a drawn bottom, by the stop's id.
+	seen: Record<string, string>;
+};
 
 // The scene's own stops, or those of the figure it names; beside the depth, the craft as drawn.
 function dayOf(model: ModelFile): DiveDay | undefined {
-	const { stops, figure, opens } = model.scene!;
+	const { stops, figure, opens, bottom } = model.scene!;
+	const seen = Object.fromEntries(
+		Object.entries(bottom?.stops ?? {}).map(([id, stop]) => [id, stop.seen.text])
+	);
 	if (stops) {
+		// A stop's sources are those of its words and of what it shows.
+		const told = stops.map((stop) => {
+			const own = bottom?.stops[stop.id]?.seen.citations ?? [];
+			const more = own.filter(({ key }) => !stop.citations.some((one) => one.key === key));
+			return { ...stop, citations: [...stop.citations, ...more] };
+		});
 		const drawn = model.side ? stillOf(model, model.side) : undefined;
 		return {
-			...ownDay(stops, model.sources, opens),
+			...ownDay(told, model.sources, opens),
 			craft: { src: drawn?.src ?? null },
-			own: true
+			own: true,
+			seen
 		};
 	}
 	const section = figureView(figure!)?.section;
-	return section && { ...section, own: false };
+	return section && { ...section, own: false, seen };
 }
 
 /** The models whose water is described and whose day can be told. */

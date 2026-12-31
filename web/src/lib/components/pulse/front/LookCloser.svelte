@@ -3,6 +3,7 @@ heatwave, over thirty days, a year or since 2020. -->
 <script lang="ts">
 	import { oceanSeries, type Baseline, type Series, type SeriesPoint } from '#lib/api.ts';
 	import { degrees, percent, shortDay, years } from '#lib/components/ui/format.ts';
+	import { parts } from '../chart/spot.ts';
 	import { keyStep, reading } from '../chart/read.ts';
 	import { pulse, live } from '#lib/strings/index.ts';
 	import { front } from '#lib/strings/pulse-front.ts';
@@ -142,6 +143,23 @@ heatwave, over thirty days, a year or since 2020. -->
 		});
 	});
 
+	// The line at the day read breaks off where it would cross "preliminary" at the right edge.
+	let mark = $state<SVGTextElement>();
+	let marked = $state(72);
+	$effect(() => {
+		if (mark) marked = mark.getComputedTextLength();
+	});
+	const stretches = $derived.by(() => {
+		if (!read) return '';
+		const at_x = x(at);
+		const from = y(read.value);
+		const word = { left: width - marked, top: height - FOOT - 17, width: marked, height: 14 };
+		return parts(at_x, height - FOOT, early >= 0 ? [word] : [])
+			.filter(([top, to]) => to - Math.max(top, from) > 2)
+			.map(([top, to]) => `M${at_x} ${Math.max(top, from)}V${to}`)
+			.join('');
+	});
+
 	// Read as every chart of Pulse is; lifting the finger returns to the newest day.
 	const behaviour = reading({
 		at: (x) => {
@@ -247,7 +265,9 @@ heatwave, over thirty days, a year or since 2020. -->
 				<path class="line" d={line(0, solid)} />
 				{#if early >= 0}
 					<path class="line early" d={line(early, points.length)} />
-					<text class="tk end" x={width} y={height - FOOT - 6}>{words.preliminary}</text>
+					<text bind:this={mark} class="tk end" x={width} y={height - FOOT - 6}
+						>{words.preliminary}</text
+					>
 				{/if}
 				<circle class="top" cx={x(highest)} cy={y(high)} r="4" />
 				<text
@@ -255,7 +275,7 @@ heatwave, over thirty days, a year or since 2020. -->
 					x={x(highest) + (x(highest) > width / 2 ? -10 : 10)}
 					y={TOP - 12}>{words.highest(value(points[highest]), shortDay(points[highest].day))}</text
 				>
-				<path class="now" d="M{x(at)} {y(read.value)}V{height - FOOT}" />
+				<path class="now" d={stretches} />
 				<circle class="dot" cx={x(at)} cy={y(read.value)} r="5" />
 			</svg>
 			<p class="read" aria-live="polite"><b>{value(read)}</b> <span>{shortDay(read.day)}</span></p>
@@ -273,7 +293,7 @@ heatwave, over thirty days, a year or since 2020. -->
 	<p class="note">
 		{words.move}
 		{#if share}
-			{words.less}
+			{baseline === BASELINES[0] ? words.lessInstead : words.less}
 		{:else}
 			{kind === 'sst' ? words.sst : words.anomaly}
 		{/if}

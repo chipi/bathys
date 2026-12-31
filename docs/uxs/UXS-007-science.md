@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.28 · 2026-12-29  
+> **Status** · Draft v0.30 · 2026-12-31  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -8,7 +8,7 @@
 > `science-article-data.js`, `base.css`, `flavors.css`, all read as code).  
 > **IA anchor** · IA §surfaces/science · IA §url-structure · IA §navigation · IA §shared-tokens  
 > **Related PRD** · PRD-005, PRD-006 (the light and pressure instruments)  
-> **Related ADRs** · ADR-002, ADR-008 (the two illustration styles), ADR-011  
+> **Related ADRs** · ADR-002, ADR-008 (the two illustration styles), ADR-011, ADR-031  
 > **Related RFC** · RFC-004 (the files), RFC-012 (search lands on a term), RFC-015 (the web application), RFC-018 (the
 > instruments' figures)
 
@@ -33,7 +33,7 @@ work (D61, D64, D177).
 In scope · the landing (head, ocean in section, "Also here"); the tree of Science; the glossary's page; a science
 section (101 with its instrument, rows of science articles, neighbours); a science article in its one shape, with its
 figures, side column and sources; the "short piece" and "planned" states; the page as it looks on arrival at a term or
-zone.  
+zone; the reading list and the watch list.  
 Non-goals · the top bar, bottom bar, footer and the Science Lens (UXS-003); an instrument's own appearance (UXS-008);
 the writing of a 101, a science article or a term; how a picture is made (the
 [science article recipe](../recipes/science-article.md)).  
@@ -184,7 +184,7 @@ its terms.
 | "In the Atlas" | Links to the entries that show the subject. |
 | "Words used here" | Pills, one per glossary term, each leading to the term on the glossary's page. |
 | "Go on in Science" | Links to other science articles. |
-| Sources | A hairline, 40px above, heading 1.2rem, a numbered list of titles that open the source in a new tab, marked with an arrow. Then the checked line, a stamp: "Checked <date>. Drafted with a language model from these sources and reviewed by an independent scientific reviewer (ADR-002)." An unreviewed draft says "a draft, not yet reviewed" instead. |
+| Sources | A hairline, 40px above, heading 1.2rem, a numbered list of titles that open the source in a new tab, marked with an arrow. Then the checked line, a stamp: "Checked <date>.", the day the record holds; with no day, no line. No page says how a text was drafted or reviewed. |
 | Cite this page | Under the checked line: a small heading, then in mono `--muted` the title, "Bathys", the page's address and "Checked <date>.", as one line of text that a press selects whole. No button. |
 | Neighbours | As on a science section: the science article before and after it in the same science section, by title. |
 
@@ -193,6 +193,34 @@ its terms.
 One page at `/science/articles`: a crumb, the title "Every science article" and one line, then each science section's name as a heading that links to it, over a list of its science articles, each the title as a link and its one line, 68 characters at most, with a hairline between. A planned title is in `--muted` with its TODO note and no link; a release names none.
 
 The page is reached by the link "Every science article": at the foot of the tree, under "Also here" on the landing, and at the foot of every science article after its neighbours. On the landing and the article it is a 44px line in weight 600.
+
+### The reading list and the watch list
+
+Two pages, `/science/reading-list` and `/science/watch-list`, in one shape, with no tree and no drawings. At most
+1200px wide, one left edge for the crumb, the title, the shelves and the foot. A crumb, the title and two lines of
+introduction.
+
+**The shelf.** Each section is a shelf: its name and line, then the works standing on a thin line with much air, 200px
+high (160px below 1024px), each with its title before the colon and its first maker under it. Two sections of one or two
+works that follow each other share a line where there is room. A book keeps its own proportions; on the watch list a
+film stands 2 by 3, a still cut to the same form round its subject and named "Still", a podcast, channel or camera picture square. Where there is no cover, a
+plain cloth binding in one of six calm colours carries the title and the maker in our type; two bindings side by side
+never share a colour.
+
+**The chosen work.** Choosing a work raises it 10px and opens its text: the title, the maker and year and, where there
+is something to say, who it is for; two or three sentences; the link named for what it offers, a free edition as a
+second link, what a visitor needs; and "Goes with". Where 400px are free beside the shelf it stands there, in the
+shelf's height, and nothing below moves; otherwise under the shelf. Nothing is open at first. One stands open on the
+page, under its own address (`#shark-drunk`); Escape or a second press closes it and focus stays. Without script every
+text stands under its shelf.
+
+Below 1024px a shelf scrolls sideways within itself, the next work cut as the hint, snapping, and the arrow keys walk
+it. With reduced motion nothing rises.
+
+**The foot.** Where the facts come from, with the Library; that the small pictures only identify each work, with the
+way to Credits; the other list; and the checked date.
+
+The pages are reached from "Also here" on the Science landing, from the Library and from search.
 
 ### Figures
 
@@ -345,6 +373,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.30 · 2026-12-31 · The stamps say the checked date alone.
+- v0.29 · 2026-12-30 · The reading list and the watch list, as shelves.
 - v0.28 · 2026-12-29 · A third figure: a chart or a map of ours, linked at full size; at most two generated
   explainers.
 - v0.27 · 2026-12-29 · §Figures: the card of an interactive figure; the landing lists the figures (ADR-027).

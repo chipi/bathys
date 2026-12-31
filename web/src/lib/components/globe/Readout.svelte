@@ -31,9 +31,21 @@
 			{:else}
 				<dl>
 					<dt>{words.sst}</dt>
-					<dd>{cell.sst === null ? live.noValue : degrees(cell.sst, 1, false)}</dd>
+					<dd>
+						{cell.sst !== null
+							? degrees(cell.sst, 1, false)
+							: cell.outOfRange?.sst
+								? words.noValid
+								: live.noValue}
+					</dd>
 					<dt>{words.anom}</dt>
-					<dd>{cell.anom === null ? live.noValue : degrees(cell.anom, 1, true)}</dd>
+					<dd>
+						{cell.anom !== null
+							? degrees(cell.anom, 1, true)
+							: cell.outOfRange?.anom
+								? words.noValid
+								: live.noValue}
+					</dd>
 				</dl>
 				{#if cell.ice}<p class="stamp">{words.ice(cell.ice)}</p>{/if}
 				<p class="stamp">

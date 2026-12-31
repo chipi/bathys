@@ -1,6 +1,6 @@
 # UXS-012 — The figure frame
 
-> **Status** · Draft v0.2 · 2026-12-29  
+> **Status** · Draft v0.3 · 2026-12-31  
 > **Visual fidelity** · Verified against prototype (the four prototype figures, read as code and screenshots); the frame
 > itself is read against the built depth column and dive  
 > **IA anchor** · IA §surfaces/science · IA §url-structure · IA §shared-tokens  
@@ -22,7 +22,7 @@ move the next.
 
 ## Scope
 
-In scope · the page of a figure (heading, stage, controls, source notes, sources folded shut, review line), the card a piece shows,
+In scope · the page of a figure (heading, stage, controls, source notes, sources folded shut, checked date), the card a piece shows,
 and the states.  
 Non-goals · the stage of any one figure, which has its own contract.  
 Boundary note · Behaviour rules belong in an RFC.
@@ -52,14 +52,14 @@ column does.
 | Head | The trail back to Science, the title as the page's one `h1`, one or two paragraphs |
 | Stage | The figure |
 | Controls | The scrubber, play or step buttons, the read-out |
-| After the stage | The source notes; the numbered sources, folded shut under their count; the review line; Cite |
+| After the stage | The source notes; the numbered sources, folded shut under their count; the checked date; Cite |
 
 The card a piece shows: the still on a tinted ground, the title, one line and one link. It is one block, never wider
 than the text column.
 
 ## What is shared and what is a figure's own
 
-Shared, for every figure: `Frame.svelte` (head, notes, folded sources, review line, the states), `FigureCard.svelte`
+Shared, for every figure: `Frame.svelte` (head, notes, folded sources, checked date, the states), `FigureCard.svelte`
 (the card that a science article, a mission or a story shows), `play.ts`, the release filter, the address and the
 budget check. `Player.svelte` (the line of a figure's time with its depth drawn, its stops, the step before and after and play; it
 draws and reports, and the figure holds the time and the play) and
@@ -101,6 +101,7 @@ buttons stand where play stood. The decorative marks and lines are hidden from a
 
 ## Changelog
 
+- v0.3 · 2026-12-31 · The review line is the checked date alone.
 - v0.2 · 2026-12-29 · The dive on a section (UXS-014): shared range and folded list, a wider stage, cards on missions and
   stories.
 - v0.1 · 2026-12-29 · First contract, with the depth column.

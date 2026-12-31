@@ -16,8 +16,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content_store  # noqa: E402
 import roots  # noqa: E402
 
-SINGLE_FILES = ("glossary", "pictures", "graphics", "order", "lens", "data-views", "science")
+SINGLE_FILES = (
+    "glossary",
+    "pictures",
+    "graphics",
+    "order",
+    "lens",
+    "data-views",
+    "science",
+    "lists",
+)
 RESERVED = "all-rights-reserved"
+IDENTIFICATION = "identification-thumbnail"
 INLINE_LINK = re.compile(r"\[[^\]]+\]\(([^)]*)\)")
 MARKER = re.compile(r"\{ev:([^}]*)\}")
 # The counts a craft model's disclosure may ask the build to fill in.
@@ -429,6 +439,10 @@ def map_faults(entry, record):
         yield "has no caption to name its data"
     if "no_position" in entry and not record.get("region_only"):
         yield "may mark a point, and the place has no_position (region_only)"
+
+
+def sources_of(document: dict) -> set[str]:
+    return {source["id"] for source in document["sources"]}
 
 
 class Check:
@@ -854,6 +868,14 @@ class Check:
         if "stops" in document.get("scene", {}):
             sources = {source["id"] for source in document["sources"]}
             self.own_stops(where, document["scene"]["stops"], sources)
+        seen = document.get("scene", {}).get("bottom", {}).get("stops", {})
+        for stop, shown in seen.items():
+            for citation in shown["seen"]["citations"]:
+                if citation["key"] not in sources_of(document):
+                    message = (
+                        f"what '{stop}' shows cites '{citation['key']}', no source of the model"
+                    )
+                    self.fault(where, message, "source")
         for source in document["sources"]:
             for text in (source["short"], source["label"]):
                 if OWN_FILE.search(text):
@@ -945,9 +967,21 @@ class Check:
             if stop not in stops:
                 message = f"the scene marks '{stop}', no stop of its figure or day"
                 self.fault(where, message, "relation")
+        self.bottom(where, scene.get("bottom"), stops)
         deeper = [feet for feet, _, _ in scene["water"]]
         if deeper != sorted(deeper):
             self.fault(where, "the scene's water is not listed from the surface down", "relation")
+
+    def bottom(self, where, bottom, stops):
+        """A drawn bottom names stops of the day, and has the one chimney that is broken."""
+        if bottom is None:
+            return
+        named = [*bottom["stops"], bottom["broken_from"]]
+        named += [thing[end] for thing in bottom["things"] for end in ("from", "until")]
+        for stop in sorted(set(named) - stops):
+            self.fault(where, f"the bottom names '{stop}', no stop of the day", "relation")
+        if sum(chimney["breaks"] for chimney in bottom["chimneys"]) != 1:
+            self.fault(where, "the bottom has not the one chimney that breaks", "relation")
 
     def own_stops(self, where, stops, sources):
         """A scene's own day: each stop cites the model's sources, and times are all or none."""
@@ -1289,6 +1323,29 @@ class Check:
     def science(self, where, document):
         self.reviewed_file(where, document)
         self.release(where, review_faults(document))
+
+    def lists(self, where, document):
+        for name in ("reading", "watching"):
+            self.repeated(where, f"{name} section id", [s["id"] for s in document[name]])
+            entries = [entry for section in document[name] for entry in section["entries"]]
+            self.repeated(where, f"{name} entry id", [entry["id"] for entry in entries])
+            for entry in entries:
+                self.repeated(where, "source id", [s["id"] for s in entry["sources"]])
+                if "cover" in entry:
+                    self.cover(where, entry["cover"])
+                for ref in entry.get("goes", []):
+                    self.ref(where, ref)
+        self.reviewed_file(where, document)
+        self.release(where, review_faults(document))
+
+    def cover(self, where, ident):
+        self.picture(where, ident, drawings=False)
+        record = (self.singles.get("pictures") or {}).get(ident)
+        if record is None:
+            return
+        if record["licence_id"] != IDENTIFICATION or "taken" not in record:
+            message = f"cover '{ident}' is recorded as {IDENTIFICATION}, with the day it was taken"
+            self.fault(where, message, "licence")
 
     def pictures(self, where, document):
         for ident, record in document.items():

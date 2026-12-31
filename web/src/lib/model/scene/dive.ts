@@ -2,10 +2,13 @@
 // It holds no time: the page says the minute, and the scene draws it.
 import * as THREE from 'three';
 import type { Particles, SceneData } from '../types.ts';
+import { createAbyss } from './abyss/index.ts';
+import type { Placed } from './abyss/ground.ts';
+import { DARK } from './abyss/light.ts';
 import { waterAt } from '../water.ts';
 import { buildCraft } from './craft.ts';
 import { createMaterials } from './materials.ts';
-import { createSea } from './sea.ts';
+import { createSea, lampsOf } from './sea.ts';
 import { createStage } from './stage.ts';
 
 export interface Moment {
@@ -19,7 +22,14 @@ export interface Moment {
 	glimmer: boolean;
 	// Rings of light run along the coral.
 	rings: boolean;
+	// The stop the day stands at or has left, the one it goes to, and how far of the way it is.
+	stop: string;
+	next: string;
+	k: number;
 }
+
+// How long the water moves on after a stop is reached or the picture is touched, in milliseconds.
+const ALIVE = 12_000;
 
 export type View = 'out' | 'window' | 'cabin';
 
@@ -43,9 +53,27 @@ export interface Diver {
 export interface DiverOptions {
 	reducedMotion: boolean;
 	small: boolean;
+	// The day's stops and their depths, for a bottom that is drawn from them.
+	stops: Placed[];
 	onReady: () => void;
 	onFail: () => void;
 	onLabels?: (labels: Label[]) => void;
+}
+
+// A picture a few pixels high, one colour falling into another.
+function gradient(above: string, below: string) {
+	const canvas = document.createElement('canvas');
+	canvas.width = 4;
+	canvas.height = 64;
+	const g = canvas.getContext('2d')!;
+	const fall = g.createLinearGradient(0, 0, 0, 64);
+	fall.addColorStop(0, above);
+	fall.addColorStop(1, below);
+	g.fillStyle = fall;
+	g.fillRect(0, 0, 4, 64);
+	const texture = new THREE.CanvasTexture(canvas);
+	texture.colorSpace = THREE.SRGBColorSpace;
+	return texture;
 }
 
 export function createDiver(container: HTMLElement, data: SceneData, options: DiverOptions): Diver {
@@ -58,8 +86,22 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	scene.add(craft.group);
 	// The studio's lights and floor are the craft view's: the sea has its own.
 	stage.studio.visible = false;
-	const sea = createSea(data, world, stage.small);
-	scene.add(sea.group);
+	// A dive with a bottom of its own draws that; the others, the water round a flat floor.
+	const abyss = world.bottom
+		? createAbyss(world.bottom, lampsOf(data), {
+				small: stage.small,
+				reducedMotion: options.reducedMotion,
+				stops: options.stops
+			})
+		: null;
+	const sea = abyss ? null : createSea(data, world, stage.small);
+	scene.add((abyss ?? sea!).group);
+	const port = data.parts.find((part) => part.id === world.window?.part);
+	const eye = port?.position && {
+		axis: new THREE.Vector3(...port.axis!).normalize(),
+		at: new THREE.Vector3(...port.position)
+	};
+	eye?.at.addScaledVector(eye.axis, (port!.params?.length ?? 0) / 2 + 0.06);
 
 	const sky = new THREE.HemisphereLight('#a5cde2', '#14283a', 1);
 	const sun = new THREE.DirectionalLight('#c4e2f2', 1);
@@ -72,6 +114,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	scene.add(sky, sun, rim, front);
 	const water = new THREE.Color();
 	const fog = new THREE.FogExp2(0x000000, 0.009);
+	const sky_blue = gradient('#6fb6d6', '#10415f');
 	scene.background = water;
 	scene.fog = fog;
 
@@ -86,8 +129,12 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		full: 1,
 		particles: 'none',
 		glimmer: false,
-		rings: false
+		rings: false,
+		stop: '',
+		next: '',
+		k: 0
 	};
+	let alive = 0;
 	let view: View = 'out';
 	const gaze = { yaw: 0, pitch: 0 };
 	// The cabin: its own two small lamps, and the parts named as standing in it.
@@ -110,7 +157,8 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	const skins = new Map(craft.meshes.map((mesh) => [mesh, mesh.material]));
 	let playing = false;
 	let grown = 0;
-	let clock = 0;
+	// The water starts some way into its own time: the jet and the wisps have risen.
+	let clock = 40;
 	// The coral's rings run on for a while after a stop is reached, then rest where they are.
 	let running = 0;
 	let frame = 0;
@@ -133,8 +181,9 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		// Held still, blinking lamps show lit, save where there is living light to be seen by their being out.
 		const dark = moment.glimmer && view === 'window';
 		const blink = moment.lamps === 'blink' && (playing ? clock % 6 < 3 : !dark);
-		sea.set({
-			lit: moment.lamps === 'on' || blink,
+		const lit = moment.lamps === 'on' || blink;
+		sea?.set({
+			lit,
 			day,
 			height,
 			grown,
@@ -144,15 +193,37 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 			near: view === 'window',
 			clock
 		});
-		sea.group.visible = view !== 'cabin';
+		abyss?.set({ ...moment, lit, day, window: view === 'window', clock });
+		if (abyss) work(abyss.arm);
+		(abyss ?? sea!).group.visible &&= view !== 'cabin';
+		if (abyss && day === 0) {
+			water.set(DARK);
+			fog.color.set(DARK);
+		}
+		// Near the surface the sea in the window is lighter above than below.
+		if (abyss && view === 'window' && day > 0.2) scene.background = sky_blue;
+		else scene.background = water;
 		if (view === 'cabin') water.set('#0b0a09');
 		scene.fog = view === 'cabin' ? null : fog;
 		const outside = view === 'out';
-		sky.intensity = view === 'cabin' ? 0 : outside ? 0.85 + 2 * day : 0.5 * day;
-		sun.intensity = outside ? 0.25 + 2 * day : 0;
-		rim.intensity = outside ? 1.8 : 0;
-		front.intensity = outside ? 0.7 : 0;
-		scene.environmentIntensity = 0.4 + 0.45 * day;
+		// Over a drawn bottom the edge by which she is found is fainter: the light there is her own.
+		const found = abyss ? 0.22 + 0.78 * Math.min(1, day * 4) : 1;
+		sky.intensity = view === 'cabin' ? 0 : outside ? 0.85 * found + 2 * day : 0.5 * day;
+		sun.intensity = outside ? (abyss ? 0.05 : 0.25) + 2 * day : 0;
+		rim.intensity = outside ? 1.8 * found : 0;
+		front.intensity = outside ? 0.7 * found : 0;
+		scene.environmentIntensity = (abyss ? 0.07 : 0.4) + 0.45 * day;
+	}
+
+	// Her starboard forearm, turned about its elbow as the bottom's work asks.
+	const forearm = craft.meshes
+		.filter((mesh) => /^arm-starboard-(fore|reach|wrist|hand|claw)$/.test(mesh.userData.part.id))
+		.map((mesh) => ({ mesh, at: mesh.position.clone() }));
+	function work({ pivot, turn }: { pivot: THREE.Vector3; turn: THREE.Quaternion }) {
+		for (const { mesh, at } of forearm) {
+			mesh.quaternion.copy(turn);
+			mesh.position.copy(at).sub(pivot).applyQuaternion(turn).add(pivot);
+		}
 	}
 
 	// What of the craft is seen from where: all of it outside, only the cabin's parts inside, none of
@@ -166,6 +237,10 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 			mesh.material = view === 'cabin' && part.shape === 'sphere_slice' ? lining : skins.get(mesh)!;
 		}
 		craft.group.visible = view !== 'window';
+		// What lies inside the fairing is not seen from the water: it is not drawn there.
+		if (abyss && view === 'out') {
+			for (const mesh of craft.meshes) if (mesh.userData.part.hidden_inside) mesh.visible = false;
+		}
 		room.visible = view === 'cabin';
 		controls.enabled = view === 'out';
 		controls.enableDamping = view === 'out';
@@ -175,8 +250,8 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	function aimInside() {
 		const { clientWidth: width, clientHeight: height } = container;
 		const cabin = view === 'cabin' ? world.cabin! : null;
-		const eye = cabin ? new THREE.Vector3(...cabin.eye) : sea.eye!.at.clone();
-		const forward = cabin ? new THREE.Vector3(...cabin.look).normalize() : sea.eye!.axis.clone();
+		const from = cabin ? new THREE.Vector3(...cabin.eye) : eye!.at.clone();
+		const forward = cabin ? new THREE.Vector3(...cabin.look).normalize() : eye!.axis.clone();
 		const up = new THREE.Vector3(0, 1, 0);
 		const sideways = new THREE.Vector3().crossVectors(forward, up).normalize();
 		forward
@@ -195,17 +270,46 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 				);
 		camera.near = 0.03;
 		camera.updateProjectionMatrix();
-		camera.position.copy(eye);
-		camera.lookAt(eye.clone().addScaledVector(forward, 0.8));
+		camera.position.copy(from);
+		camera.lookAt(from.clone().addScaledVector(forward, 0.8));
+	}
+
+	// The camera a stop of the bottom gives, free to turn a little each way round what it looks at.
+	function frameBottom() {
+		const { clientWidth: width, clientHeight: height } = container;
+		const found = abyss?.view(moment, width < 700);
+		if (!found || !width || !height) return false;
+		camera.fov = 40;
+		camera.near = 0.05;
+		camera.updateProjectionMatrix();
+		// The words take the foot of the stage: the picture is lifted clear of them.
+		camera.setViewOffset(width, height, 0, height * (width < 700 ? 0.14 : 0.09), width, height);
+		controls.minAzimuthAngle = -Infinity;
+		controls.maxAzimuthAngle = Infinity;
+		controls.minPolarAngle = 0;
+		controls.maxPolarAngle = Math.PI;
+		camera.position.copy(found.eye);
+		controls.target.copy(found.aim);
+		controls.update();
+		const azimuth = controls.getAzimuthalAngle();
+		controls.minAzimuthAngle = azimuth - 0.9;
+		controls.maxAzimuthAngle = azimuth + 0.9;
+		controls.minPolarAngle = 0.55;
+		controls.maxPolarAngle = 1.9;
+		return true;
 	}
 
 	function place() {
-		if (view === 'out') {
-			camera.fov = 28;
-			camera.near = 0.1;
-			camera.updateProjectionMatrix();
-			frameCraft();
-		} else aimInside();
+		if (view !== 'out') return aimInside();
+		if (frameBottom()) return;
+		camera.fov = 28;
+		camera.near = 0.1;
+		camera.updateProjectionMatrix();
+		controls.minAzimuthAngle = -Infinity;
+		controls.maxAzimuthAngle = Infinity;
+		controls.minPolarAngle = 0;
+		controls.maxPolarAngle = Math.PI;
+		frameCraft();
 	}
 
 	function labels() {
@@ -261,17 +365,22 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
 		previous = now;
 		if (sync() && (!moved || view !== 'out')) place();
+		const living = !!abyss && !options.reducedMotion && performance.now() < alive;
 		const rings = moment.rings && running > 0 && !options.reducedMotion;
 		if (rings) running -= dt || 1 / 60;
-		if ((playing || rings) && !options.reducedMotion) clock += dt;
-		if (playing && !options.reducedMotion) sea.drift(dt * 0.35 * sinking);
+		const ease = living && !playing ? Math.min(1, (alive - performance.now()) / 2000) : 1;
+		if ((playing || rings || living) && !options.reducedMotion) clock += dt * ease;
+		if (playing && !options.reducedMotion) sea?.drift(dt * 0.35 * sinking);
 		const moving = view === 'out' && stage.step(dt || 1 / 60);
 		apply(dt);
+		if (view === 'out') abyss?.clear(camera.position);
+		if (view === 'out' && abyss) camera.lookAt(controls.target);
 		renderer.render(scene, camera);
+		if (view !== 'cabin') abyss?.over(renderer, camera);
 		container.dataset.frames = String(++frames);
 		labels();
 		if (frames === 1) options.onReady();
-		if (playing || moving || (rings && running > 0)) return invalidate();
+		if (playing || moving || living || (rings && running > 0)) return invalidate();
 		previous = 0;
 		container.dataset.rest = String(!frame);
 	}
@@ -279,7 +388,14 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	controls.minDistance = 6 * stage.hint;
 	controls.enableZoom = false;
 	controls.addEventListener('change', invalidate);
+	const wake = () => {
+		alive = performance.now() + ALIVE;
+		invalidate();
+	};
 	controls.addEventListener('start', () => (moved = true));
+	controls.addEventListener('start', wake);
+	canvas.addEventListener('pointerdown', wake);
+	if (abyss) controls.minDistance = 0.8;
 	const lost = (event: Event) => {
 		event.preventDefault();
 		options.onFail();
@@ -292,11 +408,12 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 
 	return {
 		see(next) {
-			if (next === view || (next === 'window' && !sea.eye) || (next === 'cabin' && !world.cabin))
+			if (next === view || (next === 'window' && !eye) || (next === 'cabin' && !world.cabin))
 				return;
 			view = next;
 			gaze.yaw = gaze.pitch = 0;
 			moved = false;
+			alive = performance.now() + ALIVE;
 			arrange();
 			place();
 			invalidate();
@@ -311,12 +428,20 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 				Math.min(limit, 40)
 			);
 			aimInside();
+			alive = performance.now() + ALIVE;
 			invalidate();
 		},
 		show(next) {
 			if (next.feet !== moment.feet) sinking = next.feet > moment.feet ? 1 : -1;
 			if (next.rings) running = 8;
+			// A new stop takes the camera back; on the way between two it goes with her.
+			const travels = next.stop !== moment.stop || next.k !== moment.k;
+			if (next.stop !== moment.stop) moved = false;
 			moment = next;
+			if (travels) {
+				alive = performance.now() + ALIVE;
+				if (abyss && view === 'out' && !moved) place();
+			}
 			invalidate();
 		},
 		play(on) {
@@ -329,7 +454,10 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 			sized.disconnect();
 			document.removeEventListener('visibilitychange', invalidate);
 			canvas.removeEventListener('webglcontextlost', lost);
-			sea.dispose();
+			canvas.removeEventListener('pointerdown', wake);
+			sea?.dispose();
+			sky_blue.dispose();
+			abyss?.dispose();
 			lining.dispose();
 			craft.dispose();
 			materials.dispose();

@@ -179,6 +179,8 @@ describe('article pages', () => {
 			'/science',
 			'/science/articles',
 			'/science/glossary',
+			'/science/reading-list',
+			'/science/watch-list',
 			...[...sectionPages.keys()].map((id) => `/science/${id}`),
 			...full.map((a) => `/science/${a.section}/${a.id}`),
 			...figureAddresses

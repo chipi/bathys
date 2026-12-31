@@ -3,6 +3,7 @@ revision, and that nothing of it is served before the dataset's terms are cleare
 
 from __future__ import annotations
 
+import gzip
 import json
 from datetime import date, timedelta
 from pathlib import Path
@@ -11,7 +12,7 @@ import netCDF4
 import numpy as np
 import pytest
 
-from bathys_ocean import interactive_build as built, reef_heat, reef_heat_data as data
+from bathys_ocean import interactive_build as built, reef_heat, reef_heat_data as data, watch
 
 TODAY = date(2026, 2, 4)
 DAY = date(2026, 2, 3)
@@ -242,3 +243,26 @@ def test_the_routes_serve_it_only_once_its_terms_are_cleared(http, tmp_path, mon
     url = f"/api/app/ocean/interactive/reef-heat/frames/2026?rev={answer['rev']}"
     grid = answer["data"]["map"]
     assert len(http.get(url).content) == grid["columns"] * grid["rows"]
+
+
+def test_the_answer_for_what_we_watch_stands_beside_the_views_own_files(tmp_path):
+    bundle, _ = build(tmp_path, Provider())
+
+    said = json.loads((bundle.folder / "watch.json").read_bytes())
+    view = json.loads((bundle.folder / "data.json").read_bytes())
+
+    assert "watch" not in view
+    page = watch.Stored.model_validate(said)
+    hot = [r for r in view["reefs"] if r["now"] >= data.DYING]
+    assert (page.today.value, page.today.of) == (len(hot), len(view["reefs"]))
+    assert [f.subject for f in page.today.facts if f.key == "reef-at-eight"] == sorted(
+        r["id"] for r in hot
+    )
+    series = {s.key: s for s in page.history.series}
+    assert set(series) == {"at-four", "at-eight", "warm", "edge"}
+    assert series["at-eight"].first == date(1986, 1, 1) and series["at-eight"].step == "year"
+    assert series["warm"].values == view["reefs"][0]["years"]
+    assert [p.code for p in page.map.points] == [data.class_of(r["now"]) for r in view["reefs"]]
+    grid = gzip.decompress((bundle.folder / watch.MAP_FILE).read_bytes())
+    assert len(grid) == 1440 * 624 and data.LAND in grid and data.class_of(5) in grid
+    assert page.drawing.info == page.map

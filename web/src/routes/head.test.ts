@@ -19,6 +19,8 @@ import * as pulseRoute from './pulse/+page.server';
 import * as scienceRoute from './science/+page.server';
 import * as glossaryRoute from './science/glossary/+page.server';
 import * as indexRoute from './science/articles/+page.server';
+import * as readingRoute from './science/reading-list/+page.server';
+import * as watchingRoute from './science/watch-list/+page.server';
 import * as sectionRoute from './science/[section]/+page.server';
 import * as storiesRoute from './stories/+page.server';
 import * as articleRoute from './science/[section]/[article]/+page.server';
@@ -97,6 +99,13 @@ const table: [string, string, 'website' | 'article', (() => unknown)?][] = [
 	['the Science page', './science/+page.svelte', 'website', () => loaded(scienceRoute)],
 	['the glossary', './science/glossary/+page.svelte', 'website', () => loaded(glossaryRoute)],
 	['a science section', './science/[section]/+page.svelte', 'website', () => loaded(sectionRoute)],
+	[
+		'the reading list',
+		'./science/reading-list/+page.svelte',
+		'website',
+		() => loaded(readingRoute)
+	],
+	['the watch list', './science/watch-list/+page.svelte', 'website', () => loaded(watchingRoute)],
 	['every science article', './science/articles/+page.svelte', 'website', () => loaded(indexRoute)],
 	['Sources and credits', './data/+page.svelte', 'website', () => loaded(dataRoute)],
 	['Library', './library/+page.svelte', 'website', () => loaded(libraryRoute)],

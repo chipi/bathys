@@ -25,6 +25,7 @@
       "non_commercial": { "type": "boolean" },
       "no_derivatives": { "type": "boolean" },
       "caption": { "$ref": "bathys:common#/$defs/text" },
+      "taken": { "description": "The day the file was taken from its source page.", "$ref": "bathys:common#/$defs/date" },
       "alt": { "$ref": "bathys:common#/$defs/text" },
       "map": { "const": true },
       "narrow": {

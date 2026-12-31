@@ -1,11 +1,11 @@
 # UXS-006 — Stories: the index and the written story
 
-> **Status** · Draft v0.13 · 2026-12-30  
+> **Status** · Draft v0.14 · 2026-12-31  
 > **Visual fidelity** · Drafted from textual descriptions (the index: the mock-up does not show this layout; the written
 > story was verified against the mock-up: `web/mockup/stories.html`, `mockup.js`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/stories · IA §url-structure · IA §shell-regions · IA §shared-tokens  
 > **Related PRD** · PRD-003  
-> **Related ADRs** · ADR-002, ADR-011, ADR-017, ADR-018  
+> **Related ADRs** · ADR-002, ADR-011, ADR-017, ADR-018, ADR-031  
 > **Related RFC** · RFC-007 (credits), RFC-015 (the web application)
 
 ## Why this UXS exists
@@ -112,7 +112,7 @@ whole item; a credit's own link lies above it.
 
 | Region | Rule |
 |---|---|
-| Story opening | Photo at 3:2 with `--radius-img`, its lower third fading into the ground, never wider than 300px, the credit under it in `--muted` 13px. From 960px it stands left of the title, bottom-aligned; below, above it. The caption of a drawing is followed by "Bathys illustration" unless it names that already; a crop keeps the focal point of a photo or a drawing in view. Title `clamp(2.4rem, 5.6vw, 4.4rem)`; a label line; standfirst 1.2rem `--muted`; a publication stamp. |
+| Story opening | Photo at 3:2 with `--radius-img`, its lower third fading into the ground, never wider than 300px, the credit under it in `--muted` 13px. From 960px it stands left of the title, bottom-aligned; below, above it. The caption of a drawing is followed by "Bathys illustration" unless it names that already; a crop keeps the focal point of a photo or a drawing in view. Title `clamp(2.4rem, 5.6vw, 4.4rem)`; a label line; standfirst 1.2rem `--muted`; a publication stamp. Nothing in the head or at the end of a story says how its text was drafted or reviewed. |
 | Chapter row | Between two hairlines, wrapping: numbered names at 0.92rem `--muted`, each at least 36px high, the number in mono 12px; the current one in `--ink`. |
 | Text column | 700px, centred, 1.15rem with a 1.7 line height; chapter headings 1.7rem with 48px above. Names of species and places are upright linked names with a kind dot; a sourced claim ends in a round 24px evidence marker. |
 | Note | In the column after its paragraph: the label "Note" and a sentence in `--muted` 0.95rem. |
@@ -174,6 +174,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.14 · 2026-12-31 · No line about drafting or review on a story.
 - v0.13 · 2026-12-30 · The index as a magazine front: the lead with two beside it, a row per theme with its own shape.
 - v0.12 · 2026-12-30 · Linked names are upright.
 - v0.11 · 2026-12-29 · A chapter may hold one stored chart or map of ours, at the column's width, with its caption and
