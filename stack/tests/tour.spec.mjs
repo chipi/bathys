@@ -85,7 +85,35 @@ function whole(start) {
   return false;
 }
 
+// The pixels of the opened text that are out of sight.
+function unsaid() {
+  const box = document.querySelector('.mv-stage .mv-full');
+  return box.scrollHeight - box.clientHeight > 1 ? box.scrollHeight - box.clientHeight : 0;
+}
+
 for (const site of tours) {
+  test(`${site.id} on a short screen: a text cut short says that there is more`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 568 });
+    await page.goto(address(site));
+    await ready(page);
+    for (const [at, stop] of site.stops.entries()) {
+      await range(page).focus();
+      if (at) await page.keyboard.press('PageDown');
+      await expect(stage(page).locator('.dl-title')).toHaveText(stop.title);
+      const more = stage(page).getByRole('button', { name: 'More' });
+      if (!(await more.count())) continue;
+      await more.click();
+      await expect(stage(page).getByRole('button', { name: 'Less' })).toBeVisible();
+      if (await page.evaluate(unsaid)) {
+        const sign = stage(page).locator('[data-below]');
+        await expect(sign, `${stop.id}: cut, and nothing says so`).toBeVisible();
+        await stage(page).locator('.mv-full').evaluate((box) => (box.scrollTop = box.scrollHeight));
+        await expect(sign).toBeHidden();
+      }
+      await stage(page).getByRole('button', { name: 'Less' }).click();
+    }
+  });
+
   for (const size of WIDTHS) {
     test(`${site.id} at ${size.width}: no line lies over another, closed or opened`, async ({ page }) => {
       await page.setViewportSize(size);
@@ -105,6 +133,7 @@ for (const site of tours) {
           await expect(stage(page).getByRole('button', { name: 'Less' })).toBeVisible();
           expect(await page.evaluate(whole, stop.text.slice(0, 24)), `${stop.id}, its first line opened`).toBe(true);
           expect(await page.evaluate(collisions), `${stop.id}, opened`).toEqual([]);
+          expect(await page.evaluate(unsaid), `${stop.id}, opened: nothing cut at this size`).toBe(0);
           await stage(page).getByRole('button', { name: 'Less' }).click();
         }
       }

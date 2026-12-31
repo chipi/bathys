@@ -34,6 +34,24 @@ at its edge, one caption and the line of stops lie over its foot. -->
 	const stop = $derived(stops[at]);
 	const line = $derived(firstSentence(stop.text));
 	const here = $derived(where[stop.id]);
+	// Whether the opened text is taller than its box, and whether its end has been reached.
+	let cut = $state(false);
+	let atEnd = $state(false);
+
+	function scrolls(box: HTMLElement) {
+		const look = () => {
+			cut = box.scrollHeight - box.clientHeight > 1;
+			atEnd = box.scrollHeight - box.clientHeight - box.scrollTop <= 1;
+		};
+		const sized = new ResizeObserver(look);
+		sized.observe(box);
+		box.addEventListener('scroll', look);
+		look();
+		return () => {
+			sized.disconnect();
+			box.removeEventListener('scroll', look);
+		};
+	}
 
 	function go(to: number) {
 		at = Math.min(stops.length - 1, Math.max(0, to));
@@ -167,10 +185,22 @@ at its edge, one caption and the line of stops lie over its foot. -->
 				{#if !more}<p>{line}</p>{/if}
 				{#if more}
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-					<div class="mv-full" id="tour-full" tabindex="0" role="region" aria-label={stop.title}>
+					<div
+						class="mv-full"
+						id="tour-full"
+						tabindex="0"
+						role="region"
+						aria-label={stop.title}
+						{@attach scrolls}
+					>
 						<p>{stop.text}</p>
 						{#if stop.ours}<p class="mv-rests">{stop.ours}</p>{/if}
 					</div>
+					{#if cut}
+						<p class="mv-below" data-below style:visibility={atEnd ? 'hidden' : 'visible'}>
+							{words.tour.below} ▾
+						</p>
+					{/if}
 				{/if}
 				{#if line !== stop.text || stop.ours}
 					<button type="button" aria-expanded={more} onclick={() => (more = !more)}>
@@ -295,6 +325,10 @@ at its edge, one caption and the line of stops lie over its foot. -->
 	.mv-side {
 		margin: 0 0 8px;
 		max-inline-size: 70ch;
+		inline-size: fit-content;
+		padding: 4px 8px;
+		border-radius: 6px;
+		background: rgb(2 6 12 / 0.82);
 		font-size: 0.75rem;
 		color: var(--muted);
 		text-shadow: 0 1px 6px #000;
@@ -313,8 +347,12 @@ at its edge, one caption and the line of stops lie over its foot. -->
 		margin: 0;
 	}
 	.mv-full {
-		max-block-size: min(15rem, 34vh);
+		/* It grows to its text while the box of the ship above stays clear; on a short screen it
+		   scrolls, and says so under it. */
+		max-block-size: min(20rem, max(8rem, 100vh - 31rem));
 		overflow-y: auto;
+		scrollbar-width: thin;
+		scrollbar-color: var(--muted) transparent;
 		margin-block-end: 14px;
 		padding: 12px 14px;
 		border-radius: 8px;
@@ -324,6 +362,12 @@ at its edge, one caption and the line of stops lie over its foot. -->
 	}
 	.mv-full p {
 		margin: 0;
+	}
+	.mv-caption > .mv-below {
+		display: block;
+		margin: -10px 0 10px;
+		font: 0.75rem var(--text-font);
+		color: var(--accent);
 	}
 	.mv-full .mv-rests {
 		margin-block-start: 8px;
@@ -371,7 +415,6 @@ at its edge, one caption and the line of stops lie over its foot. -->
 			font-size: 0.95rem;
 		}
 		.mv-full {
-			max-block-size: min(12rem, 30vh);
 			font-size: 0.9rem;
 		}
 		.mv-side {

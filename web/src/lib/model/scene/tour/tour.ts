@@ -7,6 +7,7 @@ import type { Visit, VisitOptions } from '../village/visit.ts';
 import { posed } from './figures.ts';
 import type { TourKit } from './kit.ts';
 import { createChamber } from './chamber.ts';
+import { gather } from './merge.ts';
 import { createRooms, openingOf, ROOMS } from './rooms.ts';
 import { createCutSea } from './sea.ts';
 
@@ -64,7 +65,6 @@ export function tour(
 	const well = openingOf(ship);
 	const craft = kit.buildCraft(drawn, materials, renderer, options.small);
 	craft.mounts(null);
-	scene.add(craft.group);
 	const leave = new Set(data.buildings?.[0]?.leave ?? []);
 	for (const mesh of craft.meshes) {
 		if (leave.has(mesh.userData.part.id)) mesh.visible = false;
@@ -74,7 +74,33 @@ export function tour(
 			material.clipIntersection = true;
 		}
 	}
-	const shown = craft.meshes.map((mesh) => [mesh, mesh.visible] as const);
+	// The ship's pieces, gathered by when a stop shows them: what stands in the open, and each kind of
+	// what lies inside.
+	const kinds = new Map<string, T.Mesh[]>();
+	for (const mesh of craft.meshes) {
+		const { part } = mesh.userData;
+		const kind = part.hidden_inside
+			? `${part.hidden_inside} ${part.cut === 'well'} ${part.shape === 'box'}`
+			: '';
+		kinds.set(kind, [...(kinds.get(kind) ?? []), mesh]);
+	}
+	const gathered: ReturnType<typeof gather>[] = [];
+	const collect = (roots: T.Object3D[]) => {
+		const one = gather(kit, roots);
+		gathered.push(one);
+		scene.add(one.group);
+		return one.group;
+	};
+	const shown = [...kinds.values()].map((meshes) => {
+		const { part } = meshes[0].userData as { part: SceneData['parts'][number] };
+		// The well's few pieces stay as they are: its walls and its water lie in the same planes, where
+		// pieces moved together would speckle.
+		if (part.cut !== 'well') return [collect(meshes), part] as const;
+		const apart = new three.Group();
+		apart.add(...meshes);
+		scene.add(apart);
+		return [apart, part] as const;
+	});
 
 	const held =
 		saucer &&
@@ -98,11 +124,25 @@ export function tour(
 		together.add(figures[i].group);
 		people.set(group, together);
 	});
-	for (const figures of people.values()) scene.add(figures);
+	// Who is drawn at a stop never moves. One drawn smaller stays apart: the line round a figure is
+	// worked out in the figure's own measure.
+	for (const [group, together] of people) {
+		if (together.children.every((one) => one.scale.x === 1)) people.set(group, collect([together]));
+		else scene.add(together);
+	}
 	const sea = ship.water ? kit.createSurface(ship.water, ship.overall_box) : null;
 	if (sea) scene.add(sea.mesh);
 	const furnished = createRooms(kit, well);
-	for (const group of furnished.rooms.values()) scene.add(group);
+	// The galley's two halves stay two: over the well the near one is taken away.
+	const rooms = new Map<string, T.Group>();
+	let near: T.Group | undefined;
+	for (const [name, room] of furnished.rooms) {
+		const stays = (piece: T.Object3D) =>
+			!well || name !== 'galley' || piece.position.z <= well.z[1];
+		rooms.set(name, collect(room.children.filter(stays)));
+		const rest = room.children.filter((piece) => !stays(piece));
+		if (rest.length) near = collect(rest);
+	}
 	// A warm lamp in the room a stop looks into.
 	const lamp = new three.PointLight('#ffdcae', 0, 9, 1.4);
 	scene.add(lamp);
@@ -174,21 +214,16 @@ export function tour(
 		planes[3].constant = room && !down ? room.floor - 0.02 : -100;
 		shaft.constant = down ? (shaftCut?.at ?? 100) : 100;
 		const atShaft = down || stop.id === 'galley';
-		for (const [mesh, was] of shown) {
-			const { part } = mesh.userData;
+		for (const [group, part] of shown) {
 			// Inside a room only what is drawn for it stands, and in the galley the model's well.
 			const kept = !part.hidden_inside || (atShaft && part.cut === 'well');
 			// Under the bow the model's couch stands; the ladder there is drawn with the chamber.
 			const couch = part.hidden_inside === 'nose' && part.shape === 'box';
-			mesh.visible = was && (within ? couch : !room || kept);
+			group.visible = within ? couch : !room || kept;
 		}
-		for (const [name, group] of furnished.rooms) {
-			group.visible = name === (down ? 'galley' : stop.id);
-		}
+		for (const [name, group] of rooms) group.visible = name === (down ? 'galley' : stop.id);
 		// Over the well the galley's near half is taken away, to look down the shaft.
-		for (const piece of furnished.rooms.get('galley')!.children) {
-			piece.visible = !down || !well || piece.position.z <= well.z[1];
-		}
+		if (near) near.visible = stop.id === 'galley';
 		inside.group.visible = within;
 		if (held) held.group.visible = !within;
 		for (const [group, figures] of people) {
@@ -314,6 +349,7 @@ export function tour(
 			held?.dispose();
 			craft.dispose();
 			materials.dispose();
+			for (const one of gathered) one.dispose();
 			furnished.dispose();
 			for (const person of figures) person.dispose();
 			inside.dispose();

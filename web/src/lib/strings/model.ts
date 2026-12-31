@@ -79,6 +79,7 @@ export const model = {
 		where: 'Where on the ship',
 		fromBow: (metres: string, feet: string) => `about ${metres} m (${feet} ft) from the bow`,
 		bow: 'bow',
+		below: 'Scroll for more',
 		deck: { upper: 'Upper deck', main: 'Main deck', below: 'Below deck' },
 		stops: 'The tour in words',
 		line: 'The stop',
