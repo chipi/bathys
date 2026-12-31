@@ -100,6 +100,9 @@ what is in front; no second pass draws the craft for the hidden lines. A frame d
 sheet comes to rest in three frames, and a chosen part draws the craft not at all. A test runs the drawing of every
 model on a card that only counts, on the sample and on the real content.
 
+A drawing is to be on the screen within the critical 6 s of a slow phone. It is built a part at a time, so that the
+page answers meanwhile, and it finds its sharp edges by numbers, where Three.js names every corner with text.
+
 **Views, in order.** V1 holds four craft, the Trieste, the JIM suit, DEEPSEA CHALLENGER and Alvin, each with all six
 views; version 1.1 adds Shinkai 6500 as the fifth (ADR-024, ADR-029, ADR-030). The craft with its parts first; then taking it apart, size, how it works, a blueprint, and
 the dive or the walk. The schema's list of views grows with each, so a file cannot name a view the site lacks.

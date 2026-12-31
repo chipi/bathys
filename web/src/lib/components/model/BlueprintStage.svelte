@@ -93,6 +93,7 @@
 			if (gone) return;
 			plan = data.blueprint;
 			viewer = scene.createBlueprint(host!, data, {
+				sliced: true,
 				onFail: fail,
 				onSelect: mark,
 				onDraw: (marks, w, h, metre) => {

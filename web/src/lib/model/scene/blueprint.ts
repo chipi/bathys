@@ -4,10 +4,13 @@ import * as THREE from 'three';
 import { layout, marks, type Mark, type Rect, type Shown } from '../sheet.ts';
 import type { Point, SceneData, ScenePart, ViewKey } from '../types.ts';
 import { shaped } from './craft.ts';
+import { sharpEdges } from './edges.ts';
 import { buildCopies, halfOf } from './geometry.ts';
 import { sectionFaces } from './section.ts';
 
 export interface BlueprintOptions {
+	/** Builds the craft a part at a time, so that the page answers while a slow phone works. */
+	sliced?: boolean;
 	onFail(): void;
 	onSelect(id: string | null): void;
 	/** The drawing is on the screen, with what is to be written over it. */
@@ -25,6 +28,8 @@ const PAPER = new THREE.Color('#06121b');
 const INK = new THREE.Color('#cfeef8');
 // Far enough out that nothing is cut.
 const FAR = 100;
+// How long the craft is built for before the page is given its turn, in milliseconds.
+const SLICE = 60;
 
 // One pass holds both of what an edge is told by: the part's number and the normal's two sides.
 const MARK_VERTEX = `attribute vec2 tag; varying vec2 vTag; varying vec3 vNormal;
@@ -110,18 +115,18 @@ export function createBlueprint(
 
 	/** The sharp edges of a part, without the join of its two halves, which is no feature of it. */
 	function edgesOf(geometry: THREE.BufferGeometry, part: ScenePart) {
-		const edges = new THREE.EdgesGeometry(geometry, 16);
-		if (!halved.has(part.id)) return edges;
-		const p = edges.attributes.position;
-		const kept: number[] = [];
-		for (let i = 0; i < p.count; i += 2) {
-			if (Math.abs(p.getZ(i)) < 1e-3 && Math.abs(p.getZ(i + 1)) < 1e-3) continue;
-			kept.push(p.getX(i), p.getY(i), p.getZ(i), p.getX(i + 1), p.getY(i + 1), p.getZ(i + 1));
+		let found = sharpEdges(geometry, 16);
+		if (halved.has(part.id)) {
+			const kept: number[] = [];
+			for (let i = 0; i < found.length; i += 6) {
+				if (Math.abs(found[i + 2]) < 1e-3 && Math.abs(found[i + 5]) < 1e-3) continue;
+				for (let k = i; k < i + 6; k++) kept.push(found[k]);
+			}
+			found = kept;
 		}
-		edges.dispose();
 		return new THREE.BufferGeometry().setAttribute(
 			'position',
-			new THREE.Float32BufferAttribute(kept, 3)
+			new THREE.Float32BufferAttribute(found, 3)
 		);
 	}
 
@@ -134,7 +139,7 @@ export function createBlueprint(
 		for (let i = 0; i < from.length; i++) to.push(from[i]);
 	};
 
-	data.parts.forEach((part, n) => {
+	function take(part: ScenePart, n: number) {
 		// The seams between planks are a surface's finish, and no line of a drawing.
 		if (!shaped(part) || part.params.ribbons) return;
 		const clip = part.cut ? [planes[part.cut]] : [];
@@ -183,38 +188,40 @@ export function createBlueprint(
 			edged.set(group, lines);
 			add(lines, edges.attributes.position.array);
 		}
-	});
-	const attribute = (values: number[], size: number) =>
-		new THREE.Float32BufferAttribute(values, size);
-	for (const [key, { at, normal, tag }] of solids) {
-		const both = { side: THREE.DoubleSide, clippingPlanes: key ? [planes[key]] : [] };
-		const geometry = new THREE.BufferGeometry()
-			.setAttribute('position', attribute(at, 3))
-			.setAttribute('normal', attribute(normal, 3))
-			.setAttribute('tag', attribute(tag, 2));
-		const mark = new THREE.ShaderMaterial({
-			vertexShader: MARK_VERTEX,
-			fragmentShader: MARK_FRAGMENT,
-			clipping: true,
-			...both
-		});
-		markScene.add(new THREE.Mesh(geometry, mark));
 	}
-	for (const [group, at] of edged) {
-		const [key, inside] = group.split(' ');
-		const line = new THREE.LineSegments(
-			new THREE.BufferGeometry().setAttribute('position', attribute(at, 3)),
-			new THREE.LineBasicMaterial({
-				color: '#7fc3da',
-				transparent: true,
-				opacity: 0.17,
-				depthFunc: THREE.GreaterDepth,
-				depthWrite: false,
-				clippingPlanes: key ? [planes[key]] : []
-			})
-		);
-		hiddenScene.add(line);
-		hiddenLines.push({ line, inner: inside === 'inner' });
+	function join() {
+		const attribute = (values: number[], size: number) =>
+			new THREE.Float32BufferAttribute(values, size);
+		for (const [key, { at, normal, tag }] of solids) {
+			const both = { side: THREE.DoubleSide, clippingPlanes: key ? [planes[key]] : [] };
+			const geometry = new THREE.BufferGeometry()
+				.setAttribute('position', attribute(at, 3))
+				.setAttribute('normal', attribute(normal, 3))
+				.setAttribute('tag', attribute(tag, 2));
+			const mark = new THREE.ShaderMaterial({
+				vertexShader: MARK_VERTEX,
+				fragmentShader: MARK_FRAGMENT,
+				clipping: true,
+				...both
+			});
+			markScene.add(new THREE.Mesh(geometry, mark));
+		}
+		for (const [group, at] of edged) {
+			const [key, inside] = group.split(' ');
+			const line = new THREE.LineSegments(
+				new THREE.BufferGeometry().setAttribute('position', attribute(at, 3)),
+				new THREE.LineBasicMaterial({
+					color: '#7fc3da',
+					transparent: true,
+					opacity: 0.17,
+					depthFunc: THREE.GreaterDepth,
+					depthWrite: false,
+					clippingPlanes: key ? [planes[key]] : []
+				})
+			);
+			hiddenScene.add(line);
+			hiddenLines.push({ line, inner: inside === 'inner' });
+		}
 	}
 	const hatch = new THREE.ShaderMaterial({
 		side: THREE.DoubleSide,
@@ -301,8 +308,27 @@ export function createBlueprint(
 	// The craft is drawn whole for each view, so no frame draws it for more than one. Views not yet
 	// marked wait for the next frame, and the picture on the screen stands until all of them are. A mark
 	// that is chosen or let go draws none of the craft again.
+	let taken = 0;
+	let built = false;
+	let waiting: ReturnType<typeof setTimeout> | undefined;
+	function build() {
+		const until = options.sliced ? performance.now() + SLICE : Infinity;
+		while (taken < data.parts.length && performance.now() < until) {
+			take(data.parts[taken], taken);
+			taken += 1;
+		}
+		if (taken < data.parts.length) {
+			waiting = setTimeout(build);
+			return;
+		}
+		join();
+		built = true;
+		invalidate();
+	}
+
 	function draw() {
 		frame = 0;
+		if (!built) return;
 		const width = container.clientWidth;
 		const height = container.clientHeight;
 		if (!width || !height) return;
@@ -434,7 +460,7 @@ export function createBlueprint(
 	canvas.addEventListener('webglcontextlost', lost);
 	const sized = new ResizeObserver(invalidate);
 	sized.observe(container);
-	invalidate();
+	build();
 
 	return {
 		show(view) {
@@ -452,6 +478,7 @@ export function createBlueprint(
 		},
 		destroy() {
 			cancelAnimationFrame(frame);
+			clearTimeout(waiting);
 			sized.disconnect();
 			window.removeEventListener('pointermove', move);
 			for (const scene of [markScene, hiddenScene, shownScene, faces]) {
