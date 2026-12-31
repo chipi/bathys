@@ -36,7 +36,7 @@
 			films={data.films}
 		/>
 	{/key}
-	{#if data.still}<p class="stamp mv-credit">{data.still.credit}</p>{/if}
+	{#if data.still}<p class="stamp mv-credit credit">{data.still.credit}</p>{/if}
 	<p class="mv-line">{data.moment} {data.note}</p>
 
 	<section aria-labelledby="stops-heading">

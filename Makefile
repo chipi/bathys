@@ -149,6 +149,7 @@ web-check: web-static web-test web-build
 
 # What this branch touched, checked here; the host runs everything (AGENTS.md, "Checks").
 check-touched:
+	env -u NODE_OPTIONS node web/scripts/pictures.mjs
 	@python3 scripts/check_touched.py
 
 secret-scan:

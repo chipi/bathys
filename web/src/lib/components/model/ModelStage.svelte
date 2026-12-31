@@ -195,7 +195,7 @@
 		</div>
 		{#if __BATHYS_MODEL_PARTS__}<TintControl {legend} bind:tint />{/if}
 	{:else if still}
-		<p class="stamp mv-credit">{still.credit}</p>
+		<p class="stamp mv-credit credit">{still.credit}</p>
 	{/if}
 </div>
 

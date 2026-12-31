@@ -4,7 +4,8 @@ import { createRawSnippet, type Component } from 'svelte';
 import { render } from 'svelte/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { findMarks, textRuns, type LensNote, type Tree } from '#lib/lens.ts';
-import { checks } from '../../../tests/body';
+import { creditOf, pictureOf, type Picture } from '#lib/server/media.ts';
+import { checks, read } from '../../../tests/body';
 
 vi.mock('$app/env', () => ({ building: true }));
 const state = vi.hoisted(() => ({
@@ -247,6 +248,19 @@ async function pages() {
 const UNCOVERED = checks().lens_uncovered;
 const BEHIND_ONLY = checks().lens_behind_only;
 
+// Each credit of a picture as a page words it: who and the licence, or whose all rights are.
+const credits = () =>
+	Object.values(read<Record<string, Picture>>('pictures')).flatMap((record) => {
+		const credit = creditOf(pictureOf(record));
+		if (!credit) return [];
+		const sign = credit.author.indexOf('©');
+		return [
+			`${credit.author} · ${credit.licence}`,
+			...(sign < 0 ? [] : [credit.author.slice(sign)])
+		];
+	});
+
+let credited: [string, string][];
 let notes: LensNote[];
 let found: Map<string, string[]>;
 let panels: Map<string, string[]>;
@@ -258,10 +272,23 @@ beforeAll(async () => {
 	const made = await pages();
 	found = new Map([...made.pages].map(([address, html]) => [address, marked(html)]));
 	panels = new Map([...made.panels].map(([address, html]) => [address, marked(html)]));
+	const said = credits();
+	credited = [...made.pages].flatMap(([address, html]) =>
+		textOf(html)
+			.map((run) => run.replace(/\s+/g, ' '))
+			.filter((run) => said.some((credit) => run.includes(credit)))
+			.map((run): [string, string] => [address, run.trim()])
+	);
 }, 300_000);
 
 const without = (from: Map<string, string[]>) =>
 	[...from].filter(([, terms]) => !terms.length).map(([address]) => address);
+
+describe('a picture’s credit', () => {
+	it('is read by the Lens on no page', () => {
+		expect(credited).toEqual([]);
+	});
+});
 
 describe('every page has at least one note', () => {
 	it('asks every page route of the site', () => {

@@ -62,7 +62,7 @@
 					{...imageAttrs(still.src, slot, true)}
 				/>
 			</a>
-			<p class="h-credit stamp">
+			<p class="h-credit credit stamp">
 				{globe.credits.render}
 				{still.caption}.
 				{#each credits as { text, href } (text)}

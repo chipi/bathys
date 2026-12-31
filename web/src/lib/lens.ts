@@ -40,8 +40,9 @@ const SKIPPED = new Set(
 	).split(' ')
 );
 const SKIPPED_ROLES = new Set(['link', 'button', 'tab', 'heading']);
-// `vh` is read but not drawn; `ft-credit` is the opening picture's credit line.
-const SKIPPED_CLASSES = ['vh', 'ft-credit', 'lens-panel', 'todo'];
+// `vh` is read but not drawn; `credit` is a picture's credit line, wherever it stands, and
+// `ft-credit` the one under an opening picture.
+const SKIPPED_CLASSES = ['vh', 'credit', 'ft-credit', 'lens-panel', 'todo'];
 
 export function textRuns<N>(root: N, tree: Tree<N>): Run<N>[] {
 	const runs: Run<N>[] = [];
