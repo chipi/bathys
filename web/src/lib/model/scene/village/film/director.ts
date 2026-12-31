@@ -235,9 +235,13 @@ export function createDirector(
 			const wet = !thing.dry && !inAir(air, mouthOf(state));
 			figure.group.position.set(...state.at);
 			figure.group.rotation.y = -state.heading;
-			figure.set(state, t, wet);
-			// In air a torch's beam does not show.
-			if (beam) beam.visible = wet;
+			const limbs = {
+				tuck: track(thing.tracks?.tuck, t, 0),
+				reach: track(thing.tracks?.reach, t, 0)
+			};
+			figure.set({ ...state, ...limbs }, t, wet);
+			// In air a torch's beam does not show; on a ladder the torch hangs from the wrist, unlit.
+			if (beam) beam.visible = wet && (state.pose === 'swim' || state.pose === 'hover');
 		}
 		breath.set(t);
 		for (const craft of crafts) {

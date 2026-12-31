@@ -29,6 +29,10 @@ export interface Posed {
 	// Metres gone over the ground, which the steps keep time with.
 	gone?: number;
 	speed?: number;
+	// How far one in the water has drawn the legs up, 0 to 1, to pass where there is no room to stretch.
+	tuck?: number;
+	// How far one in the water has put an arm out ahead to take hold of something, 0 to 1.
+	reach?: number;
 }
 
 export interface Person {
@@ -103,6 +107,8 @@ function angles(pose: Pose, gone: number, t: number, speed: number, torch: boole
 		return {
 			...still,
 			lean: -8,
+			// The toes, and any fins, hang down clear of the rungs.
+			ankle: 8,
 			hip: [12 + 58 * s, 70 - 58 * s],
 			knee: [-18 - 78 * s, -96 + 78 * s],
 			shoulder: [95 + 45 * (1 - s), 95 + 45 * s],
@@ -513,8 +519,21 @@ export function createPeople(kit: Kit) {
 			set(posed, t, underwater) {
 				const of = (pose: Pose) => angles(pose, posed.gone ?? 0, t, posed.speed ?? 0, torch);
 				const mix = posed.mix ?? 1;
-				const a =
+				const open =
 					mix < 1 && posed.was ? between(of(posed.was), of(posed.pose), mix) : of(posed.pose);
+				const folded: Angles = {
+					...open,
+					hip: [18, 14],
+					knee: [-90, -84],
+					ankle: 6
+				};
+				const bent = posed.tuck ? between(open, folded, posed.tuck) : open;
+				const ahead: Angles = {
+					...bent,
+					shoulder: [172, bent.shoulder[1]],
+					elbow: [8, bent.elbow[1]]
+				};
+				const a = posed.reach ? between(bent, ahead, posed.reach) : bent;
 				body.position.y = a.rise;
 				body.rotation.z = rad(a.pitch);
 				spine.rotation.z = rad(a.lean);
