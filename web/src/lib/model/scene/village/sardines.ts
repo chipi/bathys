@@ -1,6 +1,6 @@
 // The school at the windows: goldstripe sardinellas, Sardinella gibbosa (Cousteau writes "sardinellas";
 // the species is our choice). One fish at three levels of detail, drawn as a crowd.
-import * as THREE from 'three';
+import * as THREE from './lent.ts';
 import { hide, loft, paintTexture, sheet, swim, type Section } from './beast.ts';
 import { joined, mix, outline, rgb, step, type Rgb } from './creature.ts';
 import { noise, seeded } from './noise.ts';

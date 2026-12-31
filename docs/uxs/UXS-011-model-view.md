@@ -1,6 +1,6 @@
 # UXS-011 — The Model view
 
-> **Status** · Draft v0.15 · 2026-12-31  
+> **Status** · Draft v0.16 · 2026-12-31  
 > **Visual fidelity** · Verified against prototype (the built page, screenshots at 1440 and 390 wide, drawn by a
 > software renderer; no phone)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -138,6 +138,8 @@ through and one is lit, a schematic stands over the words where the idea needs o
 A drawing on dark paper: the side, the front and the top without perspective, sharp edges bright, hidden edges faint,
 fittings whose mount is not documented dashed. Dimensions and leaders stand over it, each with the number of its
 sources, and only where a source gives the figure. "Cutaway" opens the side on the centre plane, the cut walls hatched.
+The seams between planks are a surface's finish and are not drawn. The views of the sheet arrive one after another. The names of what a cut shows stand on a small
+sheet only where the cut side is seen alone, at 18 px to a metre or more.
 
 | Region | Rule |
 |---|---|
@@ -145,6 +147,7 @@ sources, and only where a source gives the figure. "Cutaway" opens the side on t
 | Picture | as tall as the chosen views need, at most 80% of the screen; three views one under another under 700px |
 | One view | the wheel looks closer once it has been pressed, and a drag moves it |
 | A part | a press marks it in the accent and opens its card |
+| Names that do not fit | a cut side too small for names numbers its places and names them under the drawing; a figure stood on end that would be cut off or lie over a view's name is left to the list |
 | Under the drawing | the craft's name block; the figures in words and the sources of the numbers, both folded |
 
 ## The dive
@@ -163,12 +166,14 @@ from the line of views under the title, from the asset's Model tab and from its 
 | Caption | over the foot of the stage: the stop's first sentence, and "More" for the whole stop with its quotation |
 | Player | the shared one (`sea` skin): previous, play and next as small drawn buttons in 44px targets, the time, and the line of the dive as the range, its stops on it and the stop's name above the thumb |
 | From the sphere | a switch at the top left, "From outside / From the sphere", and inside it "Window / Cabin". The window is one round port in the dark wall, with drifting matter and, where a stop tells of it, trails of living light; a stop seen through the hatch shows its drawing there; the cabin names its instruments on the picture. Each says what it is, above the caption. Drag or the arrow keys look about |
+| A walk on the floor | where coral stands by the craft: at its stop the craft's arm hangs, reaches out and closes on a stalk, and rings of blue light set out from the jaws and die over three minutes; with reduced motion the arm holds the stalk and the rings stand lit once |
+| Turned by hand | on a walk the picture turns as far as it can without going under the floor or above the surface, into the craft or what stands by it, or, on a phone, losing the craft |
+| At rest | a walk's water moves while something is under way, then stands until the picture is touched; scrolled out of sight it is not drawn |
 | Below | every stop in words: title, time and depth, the whole text and its quotation; then what the views from the sphere are, each also said over the stage while its view is open |
 
 While it plays, the buttons and the line stand back after three seconds and return on a movement, a key or a touch;
 the time and the stop's name stay. With reduced motion there is no play and nothing drifts: the steps and the range
-move the day. Where coral stands by the craft it is drawn simply, with rings of blue light, and a phone frames it
-beside the craft. A day that no source gives times to shows no clock and no play, only the steps. Without WebGL 2 or with scripts off the still of the scene and the stops in words stand. On a phone the
+move the day. A day that no source gives times to shows no clock and no play, only the steps. Without WebGL 2 or with scripts off the still of the scene and the stops in words stand. On a phone the
 player is one row.
 
 ## Component states
@@ -222,6 +227,9 @@ not drawn says so and why. The close button is 44px square at the top corner.
 
 ## Changelog
 
+- v0.16 · 2026-12-31 · The drawing of a long hull: no plank seams, and room names on a cut side seen alone. The
+  sheet's views arrive one after another. A walk on the floor: the arm that reaches, the limits of turning by hand,
+  and when the water rests.
 - v0.15 · 2026-12-31 · No review line on the Model view or its sources page.
 - v0.14 · 2026-12-30 · The dive of an upright craft: its marker, its place on a phone, its bank of lamps.
 - v0.13 · 2026-12-30 · A day with no times: steps alone.

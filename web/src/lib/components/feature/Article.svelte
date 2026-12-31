@@ -116,12 +116,12 @@
 				{/each}
 			</ol>
 			<p>
-				{#if photos}{feature.photos(photos)}{/if}
+				{#if photos}<span class="credit">{feature.photos(photos)}</span>{/if}
 				{#if view.route?.base}{feature.ourMap}{/if}
 				{#if drawn}{feature.sketches}{/if}
 				{#if view.creditsHref}<a href={view.creditsHref}>{feature.credits}</a>{/if}
 			</p>
-			<Cite title={view.title} path={featureAddress(view.id)} date={view.reviewed} />
+			<Cite title={view.title} path={featureAddress(view.id)} />
 			<p><a href="/atlas/articles">{atlas.articles.title}</a></p>
 		</section>
 		{#if view.more.length}

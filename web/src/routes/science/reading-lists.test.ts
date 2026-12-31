@@ -6,7 +6,7 @@ import { listAddress } from '#lib/address.ts';
 import { manifests } from '#lib/server/manifests.ts';
 import { searchIndex } from '#lib/server/search-index.ts';
 import { listView, type Lists } from '#lib/server/lists.ts';
-import { data as site, lists as words, science } from '#lib/strings/index.ts';
+import { data as site, lists as words } from '#lib/strings/index.ts';
 import { read } from '../../../tests/body';
 import Landing from '#lib/components/science/Landing.svelte';
 import Reading from './reading-list/+page.svelte';
@@ -69,11 +69,7 @@ describe.each(PAGES)('the %s list', (name, other, page, load) => {
 
 	it('says nothing about how it was drafted or reviewed', () => {
 		expect(html).not.toMatch(/language model|drafted|reviewed by|reviewer|a draft/i);
-		if (found.reviewed) {
-			const on = new Date(found.reviewed.on);
-			const long = on.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
-			expect(html).toContain(science.checked(long));
-		}
+		expect(html).not.toMatch(/checked \d/i);
 	});
 
 	it('is in the search and its sources are in the Library', () => {
@@ -114,4 +110,14 @@ it('sets the covers apart on Credits, under no free licence', () => {
 			expect.arrayContaining([expect.stringMatching(/^\/science\/(reading|watch)-list$/)])
 		);
 	}
+});
+
+describe('the line of a translated work', () => {
+	it('dates the book by its first language and the English by this translation alone', () => {
+		const said = words.translated(1869, { language: 'French', year: 1999, by: 'A. Translator' });
+
+		expect(said).toBe(
+			'First published in French in 1869; this English translation 1999, by A. Translator'
+		);
+	});
 });

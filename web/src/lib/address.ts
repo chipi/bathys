@@ -23,6 +23,11 @@ export function modelBlueprintAddress(assetId: string): string {
 	return `${modelAddress(assetId)}/blueprint`;
 }
 
+// A surface ship's twin of the dive: a tour through herself.
+export function modelTourAddress(assetId: string): string {
+	return `${modelAddress(assetId)}/tour`;
+}
+
 export function modelDiveAddress(assetId: string): string {
 	return `${modelAddress(assetId)}/dive`;
 }

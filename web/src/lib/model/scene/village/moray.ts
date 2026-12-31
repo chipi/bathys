@@ -1,6 +1,6 @@
 // The giant moray, Gymnothorax javanicus: the fore part out of its hole. It is lofted straight, with its
 // head in the proportions of side photographs, and each frame laid along the curve it holds.
-import * as THREE from 'three';
+import * as THREE from './lent.ts';
 import { hide, levels, loft, monotone, paintTexture, sheet, swim, type Section } from './beast.ts';
 import {
 	eyeShape,
@@ -53,7 +53,7 @@ const JAW: Section[] = (
 export const MORAY_SIZE = 0.9;
 export const MORAY_EYE = { x: 0.444, y: 0.024, r: 0.012 };
 export const MORAY_GILL = { x: 0.245, y: -0.004 };
-const HINGE = new THREE.Vector2(0.375, -0.034);
+const HINGE = { x: 0.375, y: -0.034 };
 
 export const MORAY_BODY = HEAD;
 

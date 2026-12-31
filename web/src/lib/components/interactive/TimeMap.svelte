@@ -270,6 +270,8 @@ without them, and without scripts, the still and the sentences stand. -->
 		{#if held}
 			{words.evidence(held.evidence[0].credit_text, day(held.data.last))}
 			<a href={held.evidence[0].source_url} target="_blank" rel="noopener">{words.source}</a>
+		{:else}
+			{interactive.dataTo(day(figure.to))}
 		{/if}
 	</p>
 </div>

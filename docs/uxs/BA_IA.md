@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.46 · 2026-12-30  
+> **Status** · v0.47 · 2026-12-31  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -547,9 +547,13 @@ Korean are open.
 | Panel and drawer opening | 300ms, `cubic-bezier(0, 0, 0.2, 1)` (ocean ease in) |
 | A section emerging as it is scrolled to | 1200ms, `cubic-bezier(0, 0, 0.6, 1)` (drift) |
 
-Under reduced motion every animation and transition is off. The other
-names of BA-05 §4 stay there until a surface uses them. The behaviour
-motion drives belongs in RFCs.
+Under reduced motion every animation and transition is off. What a reader
+starts by a press is not one of them: on a visit to a site the scene opens
+only when asked for, nothing in it moves by itself and it goes from stop to
+stop without flying, and its films are offered all the same. A film plays
+from its own button alone, and keeps its pause and its way back to the walk
+(RFC-024). The other names of BA-05 §4 stay there until a surface uses
+them. The behaviour motion drives belongs in RFCs.
 
 ### layout-tokens
 
@@ -589,6 +593,8 @@ the Cousteau accents of BA-05 §2.1.
   built with UXS-021 and UXS-022: §surfaces/data, §url-structure, §surface-map. The reading list and the watch
   list of Science: §surfaces/science, §url-structure, §surface-map (UXS-007).
 - v0.46 · 2026-12-30 · A visit to a site, a place walked round: §url-structure.
+- v0.47 · 2026-12-31 · What reduced motion means on a visit to a site: its films are offered, started by a press:
+  §shared-tokens/motion-tokens.
 - v0.44 · 2026-12-30 · Pulse shows four views, Heat, Ice, Reefs and Slow changes: §surfaces/pulse, §url-structure,
   §surface-map (UXS-018, UXS-019, UXS-020).
 - v0.43 · 2026-12-30 · Data products proposed under `/data` (PRD-009): §surfaces/data, §url-structure, §surface-map.

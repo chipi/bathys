@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.95 · 2026-12-31  
+> **Status** · v0.98 · 2026-12-31  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -263,8 +263,8 @@ figure it names, or its own, and is stepped through or played on the shared play
 
 A site is a place that is walked round: several buildings, the reef about them and what lives there, at
 `/atlas/mission/{id}/visit`, with its geometry in `/site/{id}.json` (RFC-024, draft). Conshelf Two is the first. It is
-one more stage of the same viewer, and draws a craft that stands in it, and each building an asset shows, from that
-thing's own model. It holds films: shots on one clock that a reader takes hold of, fetched with their code when
+one more stage of the same viewer, in a chunk of its own that the viewer asks for when a visit opens, and draws a
+craft that stands in it, and each building an asset shows, from that thing's own model. It holds films: shots on one clock that a reader takes hold of, fetched with their code when
 started (RFC-024 §Films).
 
 ### science-lens
@@ -451,7 +451,7 @@ with English unprefixed, and "stable" is one month public with no change
 beyond corrections (D52). Names of seas and common names of animals are
 translated where an official one exists, the scientific name always beside
 an animal; names of ships and expeditions are never translated; no page says
-whether its translation was reviewed (ADR-031).
+whether its translation was reviewed (ADR-032).
 
 ### decompression-engine
 
@@ -1203,7 +1203,7 @@ rejects a field it does not list.
 | `relations` | required list of `{relation, to_kind, to_id, on?, note?}`, stored on one side and derived on the other |
 | `checked`, replacing `v` | optional `{on, by}` |
 | `aliases` | optional string[] |
-| `corrections` | optional list of `{at, field, reason}`; a reader sees only when the entry was last checked (D42) |
+| `corrections` | optional list of `{at, field, reason}`; no page shows them, or when the entry was checked |
 | `platform_id` | optional string: the platform's id, a second key beside the file's slug (D41) |
 
 | Kind | Required besides | Optional besides |
@@ -1929,7 +1929,7 @@ owner's own review of each piece is not required (D102; ADR-018). Each
 translated or drafted text records how it was made in its provenance
 record, and the Colophon alone says that Bathys is made with AI: no other
 page carries a line about drafting or review. (BA-04 §15, §17; ADR-002,
-ADR-018, ADR-031.)
+ADR-018, ADR-032.)
 
 ### structured-records-no-text-stages
 
@@ -2106,9 +2106,9 @@ used.
 | RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.16 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.10 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.8 | ADR (pending) | Part 2, the data side | OQ-40 |
-| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.13 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
+| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.14 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
-| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.13 | ADRs (pending) | Part 1, the static site | none |
+| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.14 | ADRs (pending) | Part 1, the static site | none |
 | RFC-008 | Guided tours and narration | Draft v0.7 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.7 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.10 | ADRs (pending) | Part 3, the Globe | none |
@@ -2122,11 +2122,11 @@ used.
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
-| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.10 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
+| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.11 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 | RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.6 | ADR (pending) | The time map's gate | none |
 | RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.5 | ADR (pending) | The first chain on a running worker | none |
-| RFC-024 | A site is visited: its shape, loading and views | Draft v0.2 | ADR (pending) | The review and publication of the first site | none |
-| RFC-025 | Ship models | Draft v0.1 | ADR (pending) | The review and publication of the first ship | Where ships stand; levels of detail |
+| RFC-024 | A site is visited: its shape, loading and views | Draft v0.4 | ADR (pending) | The review and publication of the first site | none |
+| RFC-025 | Ship models | Draft v0.2 | ADR (pending) | The review and publication of the first ship | Where ships stand; levels of detail |
 
 ### Questions closed by a part of the build or a test
 
@@ -2149,7 +2149,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR | Title | Status |
 |---|---|---|
 | ADR-001 | CesiumJS renders the globe and the seafloor and water explorer | Accepted |
-| ADR-002 | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted; the owner's review superseded by ADR-018, where disclosure stands by ADR-031 |
+| ADR-002 | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted; the owner's review superseded by ADR-018, where disclosure stands by ADR-032 |
 | ADR-003 | Pages are prerendered from authored files; the browser calls its own origin only; there are no accounts | Superseded by ADR-013 |
 | ADR-004 | Curated content is written as files in the web repository and reviewed by commit | Accepted; where the files sit amended by ADR-020 |
 | ADR-005 | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Superseded by ADR-014 |
@@ -2176,7 +2176,8 @@ those that wait on the platform. An ADR then records the result.
 | ADR-028 | A map may hold a narrow file for phones | Accepted |
 | ADR-029 | Alvin is the fourth craft model of V1 | Accepted |
 | ADR-030 | Shinkai 6500 is the fifth craft model, in version 1.1 | Accepted |
-| ADR-031 | That Bathys is made with AI is said once, on the Colophon | Accepted |
+| ADR-031 | That Bathys is made with AI is said once, on the Colophon | Superseded by ADR-032 |
+| ADR-032 | No page says how or when a text was drafted, reviewed or checked | Accepted |
 
 ### External dependencies
 
@@ -2195,7 +2196,11 @@ RFC row here.
 
 ## Changelog
 
-- v0.95 · 2026-12-31 · §components/craft-model: a site's films; `map`: RFC-024 v0.2.
+- v0.98 · 2026-12-31 · §components/craft-model: the village is a chunk of its own; `map`: RFC-024 v0.4.
+- v0.97 · 2026-12-31 · `map`: RFC-024 v0.3.
+- v0.96 · 2026-12-31 · `map`: RFC-025 v0.2 and RFC-021 v0.11.
+- v0.95 · 2026-12-31 · §components/craft-model: a site's films; `map`: RFC-024 v0.2. No page shows when an entry was
+  checked; `map`: ADR-032, RFC-004 v0.14, RFC-007 v0.14.
 - v0.94 · 2026-12-31 · §components/craft-model: a site that is visited; `map`: RFC-024 v0.1.
 - v0.93 · 2026-12-31 · ADR-031: §constraints/no-machine-made-text and §components say that disclosure stands on the
   Colophon alone. `map`: ADR-031, RFC-008 v0.7, RFC-013 v0.6.

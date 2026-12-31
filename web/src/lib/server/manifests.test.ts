@@ -21,6 +21,7 @@ import { featureArticles, scienceArticle, scienceSections, stories } from './edi
 import { listView } from './lists';
 import { manifests, type Manifests } from './manifests';
 import { load as dive } from '../../routes/atlas/[kind]/[id]/model/dive/+page.server';
+import { load as tour } from '../../routes/atlas/[kind]/[id]/model/tour/+page.server';
 import { load as visit } from '../../routes/atlas/[kind]/[id]/visit/+page.server';
 import { publishedSites } from './sites';
 
@@ -88,7 +89,15 @@ function buildPages(): [string, unknown][] {
 			dive({ params } as Parameters<typeof dive>[0])
 		]);
 	}
-	for (const { mission } of publishedSites()) {
+	for (const { tour: craft } of publishedSites()) {
+		if (!craft) continue;
+		const params = { kind: 'asset', id: craft };
+		pages.push([
+			`/atlas/asset/${craft}/model/tour`,
+			tour({ params } as Parameters<typeof tour>[0])
+		]);
+	}
+	for (const { mission } of publishedSites().filter((site) => !site.tour)) {
 		const params = { kind: 'mission', id: mission };
 		pages.push([
 			`/atlas/mission/${mission}/visit`,

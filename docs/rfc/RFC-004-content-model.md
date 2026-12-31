@@ -1,6 +1,6 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.13  
+> **Status** · Draft v0.14  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
 > **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys. [ADR-019](../adr/ADR-019-content-is-files-in-two-families.md) settles the layout, the two families and the release  
@@ -321,8 +321,8 @@ author.
 - **Events** keep them in extension tables: `ocean_event_status` and
   `ocean_correction`, which TA §contracts/data-dictionary holds. No platform
   change is needed.
-- **Curated entries** keep the `checked` field in the file. The page shows
-  when the entry was last checked and no list of corrections; the history is
+- **Curated entries** keep the `checked` field in the file. No page shows
+  it, and none lists corrections; the history is
   the public repository's (D42). TA §contracts/curated-files keeps an optional
   `corrections` list in the file; no page shows it, and nothing of it reaches
   the rows.
@@ -526,6 +526,7 @@ source for every fact.
 
 ## Changelog
 
+- v0.14 · 2026-12-31 · No page shows the day an entry was checked (owner).
 - v0.13 · 2026-12-28 · A person may be the operator of an asset or a mission: `person_operators`, with sources, no
   file and no page (D263).
 - v0.12 · 2026-12-26 · The schemas and the vocabulary move from `content/_schema/` to `schema/` (RFC-019,

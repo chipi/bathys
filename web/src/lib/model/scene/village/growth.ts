@@ -5,16 +5,17 @@
 // and at the rims small hanging soft corals. All of it comes from one set of masks: how near a seam or a
 // fitting is, how a face lies, how high it stands.
 // The growth and the wear are our addition: in July 1963 the buildings had stood for weeks.
-import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as THREE from './lent.ts';
+import { mergeGeometries, buildCopies } from './lent.ts';
 import type { SiteBuilding, SiteData, SitePart } from '#lib/site/types.ts';
-import { buildCopies, type ShapedPart } from '../geometry.ts';
+import type { ShapedPart } from '../geometry.ts';
 import { noise, seeded } from './noise.ts';
 import { underwater } from './reef.ts';
 
 type V = THREE.Vector3;
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-const UP = v(0, 1, 0);
+// Made at each use: nothing of the engine is made as a file loads.
+const upward = () => v(0, 1, 0);
 type Lamps = SiteData['lights'];
 
 // Parts where water, rust and first growth find a hold.
@@ -440,7 +441,7 @@ function limb(a: V, b: V, thick: number, end: number, sides: number) {
 	const along = b.clone().sub(a);
 	const g = new THREE.CylinderGeometry(end, thick, along.length(), sides, 1, true);
 	g.translate(0, along.length() / 2, 0);
-	g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, along.normalize()));
+	g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(upward(), along.normalize()));
 	return g.translate(a.x, a.y, a.z);
 }
 
@@ -669,7 +670,7 @@ export function* growing(
 			dummy.position.copy(from);
 			// A soft coral hangs; the rest stand out of what they sit on.
 			const way = hang ? v(normal.x * 0.5, -1, normal.z * 0.5).normalize() : normal;
-			dummy.quaternion.setFromUnitVectors(UP, way);
+			dummy.quaternion.setFromUnitVectors(upward(), way);
 			dummy.rotateY(random() * 6);
 			dummy.scale.setScalar(sizes[0] + random() * (sizes[1] - sizes[0]));
 			dummy.updateMatrix();

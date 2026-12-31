@@ -151,6 +151,9 @@ export interface SiteData {
 
 export interface SiteFile extends Omit<SiteData, 'stops'> {
 	id: string;
+	// The craft this record is a tour through. A tour has stops and figures; the village's other fields
+	// may be left out of it.
+	tour?: string;
 	name: string;
 	full_name: string;
 	mission: string;

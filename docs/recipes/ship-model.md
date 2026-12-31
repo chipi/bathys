@@ -100,11 +100,17 @@ A ship is a model like a craft, and these are the fields it needs beyond one.
 | `step_parts` | pieces only a step of How it works shows; not listed, not counted |
 | `explain.steps[].show`, `hide`, `shift`, `water`, `ring` | pieces added, parts taken away, a thing moved, the sea, a ring round a thing afloat |
 | `size.inset` | a small drawing under the Size view, as SVG paths, with sourced lines of text |
+| `parts[].explode`, `apart` | where each part goes, and in what stages; a deck's load rides with a carrier named for it |
+| `parts[].cut`, `blueprint` | the plane that opens her, three views, sourced dimensions and the rooms' names (`cut_only`) |
 | `still`, `side` | ids of the two pictures; the asset names the model with `model` |
 
 Shapes a ship uses: `skin` for every surface, `rail` for rails, `compound` for a room or a machine, with `move` to set
 one model's pieces into another. A room is one part, so that pressing it names it. A machine with joints is drawn by
 one function of its joints, once for each pose.
+
+The drawing shows its "Cutaway" control only where `blueprint.sections` names a part: an upright round one, such as a
+well, is hatched where it is cut. A thing that stands outside the hull, as in an observation chamber under the bow, is
+not put in the system "Below deck", which `check.ts` holds within the planking.
 
 **The two pictures** are renders of the viewer, on a dev server. `still` is the first view on a 1400 by 1400 stage
 with no ground of its own and no sea. `side` is the starboard side without perspective, cropped to the outline that

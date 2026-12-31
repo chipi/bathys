@@ -226,7 +226,7 @@ missing; are the exhibits honest; how much is shared with other articles. The re
 review is
 the release gate; the owner's own review of a story is not required
 ([ADR-018](../adr/ADR-018-independent-review-is-the-release-gate.md), D102). No page says whether it was reviewed: a release
-gives a story without that record no page (ADR-031).
+gives a story without that record no page (ADR-032).
 
 ## Verification
 

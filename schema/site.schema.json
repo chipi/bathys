@@ -7,34 +7,39 @@
     "id",
     "name",
     "full_name",
-    "mission",
-    "place",
     "assets",
     "title",
     "line",
-    "moment",
     "still",
     "reviewed",
     "note",
     "about",
-    "things",
     "stops",
     "sources",
-    "finishes",
-    "glow",
-    "parts",
-    "figures",
-    "reef",
-    "life",
-    "bubbles",
-    "lights",
-    "water",
-    "saucer",
-    "places",
-    "species",
-    "ships",
-    "buildings"
+    "figures"
   ],
+  "if": { "required": ["tour"] },
+  "else": {
+    "required": [
+      "mission",
+      "place",
+      "moment",
+      "things",
+      "finishes",
+      "glow",
+      "parts",
+      "reef",
+      "life",
+      "bubbles",
+      "lights",
+      "water",
+      "saucer",
+      "places",
+      "species",
+      "ships",
+      "buildings"
+    ]
+  },
   "additionalProperties": false,
   "properties": {
     "id": {
@@ -45,6 +50,9 @@
     },
     "full_name": {
       "$ref": "bathys:common#/$defs/text"
+    },
+    "tour": {
+      "$ref": "bathys:common#/$defs/slug"
     },
     "mission": {
       "$ref": "bathys:common#/$defs/slug"

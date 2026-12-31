@@ -9,10 +9,13 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	import Gauge from '#lib/components/model/Gauge.svelte';
 	import Latin from '#lib/components/model/Latin.svelte';
 	import type { Diver, Label, View } from '#lib/model/scene/index.ts';
+	import { floorOf, linksStops, sideAt, windowNoteAt } from '#lib/model/floors.ts';
 	import { firstSentence } from '#lib/model/sentence.ts';
 	import type { SceneData } from '#lib/model/types.ts';
+	import { imageAttrs, STILL_SIZES } from '#lib/pictures.ts';
 	import { feetAt } from '#lib/model/water.ts';
 	import { interactive } from '#lib/strings/interactive.ts';
+	import { rung } from '#lib/pictures.ts';
 	import { model as words } from '#lib/strings/model.ts';
 
 	interface Props {
@@ -88,18 +91,26 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	let diver = $state.raw<Diver>();
 	let play: Play | undefined;
 	let dwell = 0;
+	// A figure's drawing of the craft is large and stands here a few pixels wide: its narrow copy is
+	// taken. A scene with its own stops names the model's side view, which is small already.
+	const mark = $derived(dive.craft && !dive.own ? rung(dive.craft, 320) : dive.craft);
 	// What the model says of its own views and of each stop; read with the geometry.
 	let world = $state.raw<SceneData['scene']>();
-	let side = $state<'out' | 'sphere'>('out');
+	let chosen = $state<'out' | 'sphere'>();
+	// A stop may open from the sphere, until the reader has chosen a side.
+	const side = $derived(chosen ?? sideAt(world, stop.id));
 	let inner = $state<'window' | 'cabin'>('window');
 	let labels = $state.raw<Label[]>([]);
 	const moment = $derived(world?.moments?.[stop.id]);
+	// The floor that is drawn, whichever kind it is, and what of it is ours.
+	const drawn = $derived(world?.bottom ?? world?.rift ?? world?.plain);
 	const view = $derived<View | 'hatch'>(
 		side === 'out' ? 'out' : moment?.view === 'hatch' && world?.hatch ? 'hatch' : inner
 	);
+	const windowNote = $derived(windowNoteAt(world, stop.id));
 	const sideNote = $derived(
 		view === 'window'
-			? world?.window?.note
+			? windowNote
 			: view === 'cabin'
 				? world?.cabin?.note
 				: view === 'hatch'
@@ -188,12 +199,23 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 		probe.getExtension('WEBGL_lose_context')?.loseContext();
 		phase = 'loading';
 		const start = async () => {
-			const [data, scene] = await Promise.all([
-				fetch(dataHref).then((response) => {
-					if (!response.ok) throw new Error(`${dataHref}: ${response.status}`);
-					return response.json() as Promise<SceneData>;
-				}),
-				import('#lib/model/scene/index.ts')
+			const read = fetch(dataHref).then((response) => {
+				if (!response.ok) throw new Error(`${dataHref}: ${response.status}`);
+				return response.json() as Promise<SceneData>;
+			});
+			// A floor's own code is asked for as soon as the scene is read, while the viewer is still
+			// coming. The reported floor's and the trench floor's the viewer asks for again, and has
+			// it or says what failed.
+			const floor = read.then((data) => {
+				const kind = data.scene && floorOf(data.scene);
+				if (kind === 'reported') void import('#lib/model/scene/plain/index.ts').catch(() => {});
+				if (kind === 'trench') void import('#lib/model/scene/dsc/index.ts').catch(() => {});
+				return data.scene?.rift ? import('#lib/model/scene/rift/index.ts') : undefined;
+			});
+			const [data, scene, rift] = await Promise.all([
+				read,
+				import('#lib/model/scene/index.ts'),
+				floor
 			]);
 			await new Promise(requestAnimationFrame);
 			if (gone) return;
@@ -202,6 +224,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 				reducedMotion: less,
 				small: matchMedia('(pointer: coarse), (max-width: 599px), (max-height: 599px)').matches,
 				stops: dive.stops.map((one) => ({ id: one.id, feet: one.feet ?? 0 })),
+				rift: rift?.createRift,
 				onReady: () => (phase = 'ready'),
 				onFail: fail,
 				onLabels: (next) => (labels = next)
@@ -228,6 +251,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			particles: moment?.particles ?? 'none',
 			glimmer: moment?.glimmer ?? false,
 			rings: moment?.rings ?? false,
+			shot: stop.signs.includes('shot'),
 			stop: stop.id,
 			next: ahead.id,
 			k: along
@@ -248,7 +272,12 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	role="group"
 	aria-label={words.dive.sceneLabel(name)}
 >
-	{#if still && phase !== 'ready'}<img class="mv-still" src={still.src} alt={still.alt} />{/if}
+	{#if still && phase !== 'ready'}<img
+			class="mv-still"
+			{...imageAttrs(still.src, STILL_SIZES, true)}
+			src={still.src}
+			alt={still.alt}
+		/>{/if}
 	<div class="mv-host" bind:this={host}></div>
 
 	{#if phase === 'ready' && view !== 'out'}
@@ -282,10 +311,14 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 		{#if world?.window || world?.cabin}
 			<div class="mv-from">
 				<div role="group" aria-label={words.dive.from}>
-					<button type="button" aria-pressed={side === 'out'} onclick={() => (side = 'out')}>
+					<button type="button" aria-pressed={side === 'out'} onclick={() => (chosen = 'out')}>
 						{words.dive.outside}
 					</button>
-					<button type="button" aria-pressed={side === 'sphere'} onclick={() => (side = 'sphere')}>
+					<button
+						type="button"
+						aria-pressed={side === 'sphere'}
+						onclick={() => (chosen = 'sphere')}
+					>
 						{words.dive.sphere}
 					</button>
 				</div>
@@ -310,16 +343,16 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			</div>
 		{/if}
 		<div class="mv-gauge">
-			<Gauge {feet} {full} craft={dive.craft} metres={words.dive.metres(metres)} small={under} />
+			<Gauge {feet} {full} craft={mark} metres={words.dive.metres(metres)} small={under} />
 		</div>
 		<div class="mv-foot">
 			<!-- One line about the picture: what the view from inside is, or what of a drawn bottom is ours. -->
 			{#if sideNote}<p class="mv-side">{sideNote}</p>
-			{:else if world?.bottom}<p class="mv-side">{world.bottom.ours}</p>{/if}
+			{:else if drawn?.ours}<p class="mv-side">{drawn.ours}</p>{/if}
 			<div class="mv-caption">
 				<p>{line}</p>
 				<!-- The whole of the stop, one step away: nothing said of it is left off the page. -->
-				{#if line !== stop.text || stop.quote || seen || world?.bottom}
+				{#if line !== stop.text || stop.quote || seen || drawn?.outside}
 					<button type="button" aria-expanded={more} onclick={() => (more = !more)}>
 						{more ? words.dive.less : words.dive.more}
 					</button>
@@ -327,7 +360,12 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 						<div class="mv-full">
 							<p>{stop.text}</p>
 							{#if seen}<p><Latin text={seen} /></p>{/if}
-							{#if world?.bottom}<p>{world.bottom.outside}</p>{/if}
+							{#if drawn?.outside}<p>{drawn.outside}</p>{/if}
+							{#if linksStops(world)}
+								{#each stop.told as one (one.label)}
+									{#if one.href}<p><a href={one.href}>{one.label}</a></p>{/if}
+								{/each}
+							{/if}
 							{#if stop.quote}
 								<blockquote>
 									<p>“{stop.quote.text}”</p>
@@ -387,8 +425,9 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 		inline-size: 100%;
 		block-size: 100%;
 	}
+	/* The square still is fitted whole, as on the craft's own stage. */
 	.mv-still {
-		object-fit: cover;
+		object-fit: contain;
 	}
 	.mv-host :global(canvas) {
 		display: block;

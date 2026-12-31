@@ -179,8 +179,7 @@ export function page(found: Story) {
 	return {
 		figure: (found.interactive && figureCard(found.interactive)) || null,
 		story: {
-			...card(found),
-			reviewedOn: found.reviewed ? found.reviewed.on : undefined
+			...card(found)
 		},
 		chapters,
 		verdicts: chapters.flatMap((chapter) => chapter.verdicts),

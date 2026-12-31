@@ -863,6 +863,14 @@ def test_a_bottom_that_cites_no_source_of_the_model_is_refused(content: Path) ->
     assert "what 'floor' shows cites 'nobody', no source of the model" in done.stdout
 
 
+def test_a_rift_floor_is_read_and_one_short_of_a_field_is_refused(content: Path) -> None:
+    assert run(content, "--no-source-check").returncode == 0
+    edit(content, OWN_DAY, lambda d: d["scene"]["rift"].pop("radius_m"))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1
+    assert "radius_m" in done.stdout
+
+
 FIGURE = "interactive/test-column.json"
 
 
@@ -1230,6 +1238,44 @@ def test_a_metric_figure_is_held_by_the_feet_beside_it(
     pack = content.parent / "docs" / "research" / "test-dive-sources.json"
     held = json.loads(pack.read_text("utf-8"))
     words = "It was a foot wide and 38 inches long."
+    held["s1"]["excerpts"].append(words)
+    pack.write_text(json.dumps(held), "utf-8")
+
+    def plant(document: dict) -> None:
+        halt(document, "dark").update(text=text)
+        halt(document, "dark")["held"].append({"source": "s1", "quoted": [words]})
+
+    edit(content, DIVE, plant)
+    done = run(content, "--no-source-check")
+    if fault is None:
+        assert done.returncode == 0, done.stdout
+    else:
+        assert done.returncode == 1 and fault in done.stdout, done.stdout
+
+
+# A range in feet or °F stands only in brackets right after the same range in metric units.
+RANGES = [
+    ("It stood 1.8 to 2.4 m (6 to 8 ft) high.", None),
+    ("It stood 1.8–2.4 m (6–8 feet) high.", None),
+    ("It was 15 to 20 cm (6 to 8 inches) wide.", None),
+    ("The water was at 3 to 5 °C (37 to 41 °F).", None),
+    ("It stood 6 to 8 ft (1.8 to 2.4 m) high.", "stop 'dark': 1.8"),
+    ("It stood 2.4 m (6 to 8 ft) high.", "stop 'dark': 2.4"),
+    ("It stood 1.8 m or more (6 to 8 ft).", "stop 'dark': 1.8"),
+    ("It stood 3 to 4 m (6 to 8 ft) high.", "stop 'dark': 3"),
+    ("It stood 1.8 to 2.4 m high, 6 to 8 ft.", "stop 'dark': 2.4"),
+    ("The water was at 3 to 9 °C (37 to 41 °F).", "stop 'dark': 3"),
+    ("It stood 7 to 9 ft high.", "stop 'dark': 7"),
+]
+
+
+@pytest.mark.parametrize("text,fault", RANGES)
+def test_a_metric_range_is_held_by_the_range_in_brackets_after_it(
+    content: Path, text: str, fault: str | None
+) -> None:
+    pack = content.parent / "docs" / "research" / "test-dive-sources.json"
+    held = json.loads(pack.read_text("utf-8"))
+    words = "It stood 6 to 8 ft high, 6 to 8 inches wide, in water of 37 to 41 °F."
     held["s1"]["excerpts"].append(words)
     pack.write_text(json.dumps(held), "utf-8")
 

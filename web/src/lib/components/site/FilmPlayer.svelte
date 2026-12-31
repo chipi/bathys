@@ -1,11 +1,13 @@
 <!-- A film over the visit's stage: started by a press, held by a drag, with its sentence, its ten ticks and
 the line that says whose it is. The film's run is fetched when it is first started. -->
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
+	import { MediaQuery } from 'svelte/reactivity';
 	import { filmDataAddress } from '#lib/address.ts';
 	import type { Director, FilmState } from '#lib/model/scene/village/film/director.ts';
 	import type { Visit } from '#lib/model/scene/village/visit.ts';
 	import type { FilmData, FilmView } from '#lib/site/film.ts';
+	import { createSpeaker } from '#lib/site/speaker.ts';
 	import { film as words } from '#lib/strings/film.ts';
 
 	interface Props {
@@ -24,6 +26,11 @@ the line that says whose it is. The film's run is fetched when it is first start
 	let now = $state.raw<FilmState>({ t: 0, shot: 0, playing: false, held: false, ended: false });
 	let loading = $state(false);
 	let failed = $state(false);
+	// The keys stay with the reader: into the film at its play button, back to the button that started it.
+	let playButton = $state<HTMLButtonElement>();
+	const chooser = $state<Record<string, HTMLButtonElement | undefined>>({});
+	// On a phone the ten ticks stand on a row above the buttons, and come before them for the keys too.
+	const narrow = new MediaQuery('max-width: 699px');
 	const shot = $derived(film?.shots[now.shot]);
 	const total = $derived(film?.shots.reduce((sum, one) => sum + one.seconds, 0) ?? 0);
 	const startOf = (i: number) => film!.shots.slice(0, i).reduce((sum, one) => sum + one.seconds, 0);
@@ -33,28 +40,18 @@ the line that says whose it is. The film's run is fetched when it is first start
 	let run: FilmData | undefined;
 	// Off until a reader turns it on; made by us as it plays.
 	let sounding = $state(false);
-	let speaker: { close(): void } | undefined;
-	function hush() {
-		director?.sound(null);
-		speaker?.close();
-		speaker = undefined;
-		sounding = false;
-	}
-	async function sound() {
-		if (sounding) return hush();
-		// A browser lets sound start only within the press itself.
-		const context = new AudioContext();
-		sounding = true;
-		const code = await import('#lib/model/scene/village/film/sound.ts');
-		if (gone || !director) return void context.close();
-		const made = code.createSound(context, run?.cues);
-		speaker = made;
-		director.sound(made);
-		visit.redraw();
+	const speaker = createSpeaker(
+		() => new AudioContext(),
+		() => import('#lib/model/scene/village/film/sound.ts'),
+		(on) => (sounding = on)
+	);
+	function sound() {
+		if (!director) return;
+		speaker.press(director, run?.cues, () => visit.redraw());
 	}
 	onMount(() => () => {
 		gone = true;
-		hush();
+		speaker.end();
 	});
 
 	async function watch(chosen: FilmView) {
@@ -72,6 +69,8 @@ the line that says whose it is. The film's run is fetched when it is first start
 			run = data;
 			watching = true;
 			director = visit.direct((stage) => code.createDirector(stage, data, (next) => (now = next)));
+			await tick();
+			playButton?.focus();
 		} catch (error) {
 			console.warn(error);
 			failed = true;
@@ -79,12 +78,15 @@ the line that says whose it is. The film's run is fetched when it is first start
 		loading = false;
 	}
 
-	function leave() {
+	async function leave() {
 		const stop = shot?.stop;
-		hush();
+		const left = film?.id;
+		speaker.drop();
 		director = null;
 		watching = false;
 		onleave(stop);
+		await tick();
+		if (left) chooser[left]?.focus();
 	}
 
 	// Every change goes to the director, and the stage draws again.
@@ -97,12 +99,20 @@ the line that says whose it is. The film's run is fetched when it is first start
 	const toggle = () => tell((d) => (now.playing ? d.pause() : d.play()));
 	const to = (i: number) =>
 		tell((d) => d.seek(startOf(Math.max(0, Math.min(film!.shots.length - 1, i))) + 0.001));
+	// One button for play, pause, go on and again, so that the focus stays on it as its word changes.
+	const main = () => (now.ended || now.held ? tell((d) => d.play()) : toggle());
 </script>
 
 {#if !watching}
 	<div class="mv-choose" role="group" aria-label={words.choose}>
 		{#each films as one (one.id)}
-			<button type="button" class="btn" disabled={loading} onclick={() => watch(one)}>
+			<button
+				type="button"
+				class="btn"
+				aria-disabled={loading}
+				bind:this={chooser[one.id]}
+				onclick={() => !loading && watch(one)}
+			>
 				▶ {one.button} <span>{words.seconds(seconds(one))}</span>
 			</button>
 		{/each}
@@ -120,43 +130,29 @@ the line that says whose it is. The film's run is fetched when it is first start
 			{now.ended && film.card ? film.card.text : shot.text}
 		</p>
 		<div class="mv-bar">
+			{#if narrow.current}{@render ticks(film)}{/if}
 			<button
 				type="button"
 				aria-label={words.previous}
-				disabled={now.shot === 0}
-				onclick={() => to(now.shot - 1)}>←</button
+				aria-disabled={now.shot === 0}
+				onclick={() => now.shot > 0 && to(now.shot - 1)}>←</button
 			>
-			{#if now.ended}
-				<button type="button" class="btn" onclick={() => tell((d) => d.play())}>
-					{words.again}
-				</button>
-			{:else if now.held}
-				<button type="button" class="btn" onclick={() => tell((d) => d.play())}>
-					{words.goOn}
-				</button>
-			{:else}
-				<button type="button" aria-label={now.playing ? words.pause : words.play} onclick={toggle}>
-					{now.playing ? '❚❚' : '▶'}
-				</button>
-			{/if}
+			<button
+				type="button"
+				class={{ btn: now.ended || now.held }}
+				aria-label={now.ended || now.held ? undefined : now.playing ? words.pause : words.play}
+				bind:this={playButton}
+				onclick={main}
+			>
+				{now.ended ? words.again : now.held ? words.goOn : now.playing ? '❚❚' : '▶'}
+			</button>
 			<button
 				type="button"
 				aria-label={words.next}
-				disabled={now.shot === film.shots.length - 1}
-				onclick={() => to(now.shot + 1)}>→</button
+				aria-disabled={now.shot === film.shots.length - 1}
+				onclick={() => now.shot < film!.shots.length - 1 && to(now.shot + 1)}>→</button
 			>
-			<div class="mv-ticks" role="group" aria-label={words.ticks}>
-				{#each film.shots as one, i (one.id)}
-					<button
-						type="button"
-						aria-label={words.shot(i + 1, film.shots.length)}
-						aria-current={i === now.shot ? 'step' : undefined}
-						style:flex-grow={one.seconds}
-						style:--done={Math.max(0, Math.min(1, (now.t - startOf(i)) / one.seconds))}
-						onclick={() => to(i)}><i></i></button
-					>
-				{/each}
-			</div>
+			{#if !narrow.current}{@render ticks(film)}{/if}
 			<span class="mv-time">{words.time(now.t, total)}</span>
 			<button type="button" class="btn mv-sound" aria-pressed={sounding} onclick={sound}>
 				{sounding ? words.soundOff : words.soundOn}
@@ -167,6 +163,21 @@ the line that says whose it is. The film's run is fetched when it is first start
 		</div>
 	</div>
 {/if}
+
+{#snippet ticks(of: FilmView)}
+	<div class="mv-ticks" role="group" aria-label={words.ticks}>
+		{#each of.shots as one, i (one.id)}
+			<button
+				type="button"
+				aria-label={words.shot(i + 1, of.shots.length)}
+				aria-current={i === now.shot ? 'step' : undefined}
+				style:flex-grow={one.seconds}
+				style:--done={Math.max(0, Math.min(1, (now.t - startOf(i)) / one.seconds))}
+				onclick={() => to(i)}><i></i></button
+			>
+		{/each}
+	</div>
+{/snippet}
 
 <style>
 	/* The arrows and play are round; what carries words takes the site's own button. */
@@ -188,7 +199,7 @@ the line that says whose it is. The film's run is fetched when it is first start
 		background: rgb(2 6 12 / 0.82);
 		font-size: 0.85rem;
 	}
-	button:disabled {
+	button[aria-disabled='true'] {
 		opacity: 0.45;
 		cursor: default;
 	}
@@ -307,7 +318,6 @@ the line that says whose it is. The film's run is fetched when it is first start
 			font-size: 1rem;
 		}
 		.mv-ticks {
-			order: -1;
 			flex-basis: 100%;
 		}
 		.mv-sound {

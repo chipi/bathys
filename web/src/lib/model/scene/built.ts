@@ -1,7 +1,7 @@
 // The shapes of a building, beside a craft's: an arm swept along its length, a slab, a dome in gores and
 // bare faces. Metres, y up.
 import * as THREE from 'three';
-import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { creasedNormals } from './creased.ts';
 
 type V = [number, number, number];
 
@@ -10,7 +10,7 @@ export function faceted(points: V[], index: number[][]): THREE.BufferGeometry {
 	index.forEach((face, i) => face.forEach((at, k) => position.set(points[at], i * 9 + k * 3)));
 	const geometry = new THREE.BufferGeometry();
 	geometry.setAttribute('position', new THREE.BufferAttribute(position, 3));
-	return toCreasedNormals(geometry, THREE.MathUtils.degToRad(35));
+	return creasedNormals(geometry, THREE.MathUtils.degToRad(35));
 }
 
 // Quads between two rings of equal length.

@@ -12,6 +12,8 @@ export interface Look {
 	suit: 'plain' | 'silver' | 'black';
 	// Mask, air cylinders and fins.
 	gear?: boolean;
+	// The mask drawn heavy, frame and strap, for one seen as a diver from across a room.
+	mask?: boolean;
 	// The red knitted cap, worn in the dry only.
 	beanie?: boolean;
 	// What one is dressed in where it is not the usual of the suit: a short flowered dress indoors, or a
@@ -29,6 +31,10 @@ export interface Posed {
 	// Metres gone over the ground, which the steps keep time with.
 	gone?: number;
 	speed?: number;
+	// How far one in the water has drawn the legs up, 0 to 1, to pass where there is no room to stretch.
+	tuck?: number;
+	// How far one in the water has put an arm out ahead to take hold of something, 0 to 1.
+	reach?: number;
 }
 
 export interface Person {
@@ -80,8 +86,8 @@ function angles(pose: Pose, gone: number, t: number, speed: number, torch: boole
 			lean: -5,
 			hip: [88, 86],
 			knee: [-90, -84],
-			shoulder: [20, 26],
-			elbow: [72, 64]
+			shoulder: [8, 12],
+			elbow: [62, 58]
 		};
 	}
 	if (pose === 'walk') {
@@ -89,7 +95,8 @@ function angles(pose: Pose, gone: number, t: number, speed: number, torch: boole
 		const c = Math.cos(gone * 4.4);
 		return {
 			...still,
-			rise: 0.9 + 0.025 * Math.abs(c),
+			// The foot that bears stays on the floor, however long the stride.
+			rise: 0.936 - 0.875 * (1 - Math.cos(rad(24 * s))),
 			lean: -4,
 			hip: [24 * s, -24 * s],
 			knee: [-32 * Math.max(0, c), -32 * Math.max(0, -c)],
@@ -103,7 +110,9 @@ function angles(pose: Pose, gone: number, t: number, speed: number, torch: boole
 		return {
 			...still,
 			lean: -8,
-			hip: [12 + 58 * s, 70 - 58 * s],
+			// The toes, and any fins, hang down clear of the rungs.
+			ankle: 8,
+			hip: [8 + 36 * s, 44 - 36 * s],
 			knee: [-18 - 78 * s, -96 + 78 * s],
 			shoulder: [95 + 45 * (1 - s), 95 + 45 * s],
 			elbow: [40 + 40 * s, 80 - 40 * s]
@@ -132,10 +141,10 @@ function angles(pose: Pose, gone: number, t: number, speed: number, torch: boole
 			pitch: -90,
 			lean: 16,
 			hip: [0, 2],
-			knee: [-26, -22],
+			knee: [-52, -48],
 			ankle: 20,
 			shoulder: [112, 116],
-			elbow: [92, 88]
+			elbow: [112, 108]
 		};
 	}
 	// In the water: a kick from the hip with the knees following, about one a second.
@@ -294,6 +303,7 @@ export function createPeople(kit: Kit) {
 		group.scale.setScalar(height);
 		const body = joint(group, 0, 0, 0);
 		const spine = joint(body, 0, 0, 0);
+		const skirt = joint(body, 0, 0, 0);
 		flesh(spine, [
 			turned(shirt, [
 				[-0.52, 0.045],
@@ -317,9 +327,10 @@ export function createPeople(kit: Kit) {
 			])
 		]);
 		if (own) {
-			// The skirt of the dress, or the tunic's hem, flaring from the hips.
+			// The skirt of the dress, or the tunic's hem, flaring from the hips; it lies along the thighs of one
+			// who sits.
 			const hem = own === 'dress' ? 0.17 : 0.14;
-			flesh(body, [
+			flesh(skirt, [
 				turned(shirt, [
 					[-0.08, 0.11],
 					[0.06, 0.15],
@@ -403,6 +414,23 @@ export function createPeople(kit: Kit) {
 				box('#9fc4cc', [0.012, 0.045, 0.125], 0.128, 0.018, 0),
 				box('#20242a', [0.045, 0.035, 0.05], 0.11, -0.052, 0)
 			];
+			if (look.mask) {
+				kitted.push(
+					box('#0f1215', [0.05, 0.095, 0.185], 0.112, 0.022, 0),
+					box('#bfe6ee', [0.014, 0.064, 0.15], 0.136, 0.022, 0)
+				);
+				// The strap round the head.
+				kitted.push(
+					painted(
+						new kit.CylinderGeometry(0.118, 0.118, 0.03, near ? 14 : 8, 1, true).translate(
+							0,
+							0.022,
+							0
+						),
+						'#0f1215'
+					)
+				);
+			}
 			flesh(head, kitted, false);
 			// The two hoses of the lung, from the mouth back to its valve.
 			flesh(
@@ -513,11 +541,31 @@ export function createPeople(kit: Kit) {
 			set(posed, t, underwater) {
 				const of = (pose: Pose) => angles(pose, posed.gone ?? 0, t, posed.speed ?? 0, torch);
 				const mix = posed.mix ?? 1;
-				const a =
+				const open =
 					mix < 1 && posed.was ? between(of(posed.was), of(posed.pose), mix) : of(posed.pose);
-				body.position.y = a.rise;
+				const folded: Angles = {
+					...open,
+					hip: [18, 14],
+					knee: [-90, -84],
+					ankle: 6
+				};
+				const bent = posed.tuck ? between(open, folded, posed.tuck) : open;
+				const ahead: Angles = {
+					...bent,
+					shoulder: [172, bent.shoulder[1]],
+					elbow: [8, bent.elbow[1]]
+				};
+				const a = posed.reach ? between(bent, ahead, posed.reach) : bent;
+				// Getting up and sitting down, the feet stay on the floor.
+				const rising = mix < 1 && (posed.pose === 'sit' || posed.was === 'sit');
+				const legs0 = 0.43 * Math.cos(rad(a.hip[0])) + 0.44 * Math.cos(rad(a.hip[0] + a.knee[0]));
+				body.position.y = rising ? Math.max(a.rise, legs0 + 0.05) : a.rise;
 				body.rotation.z = rad(a.pitch);
 				spine.rotation.z = rad(a.lean);
+				const along = (a.hip[0] + a.hip[1]) / 2;
+				skirt.rotation.z = rad(along);
+				// Lying on the thighs, the cloth is pressed flat.
+				skirt.scale.x = 1 - 0.5 * Math.min(1, Math.max(0, along) / 85);
 				// One who lies out in the water holds the head up to see ahead.
 				head.rotation.z = rad(Math.max(0, -a.pitch - 30));
 				legs.forEach((leg, i) => {

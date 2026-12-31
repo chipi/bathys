@@ -1,11 +1,9 @@
 // A craft of the content drawn so that some of its parts can move: each named set of parts is a group of its
 // own, with its own surfaces, and all that is not named is the body. Its small fittings are marked, to be
 // drawn only from close by.
-import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as THREE from './lent.ts';
+import { mergeGeometries, buildCraft, createMaterials } from './lent.ts';
 import type { SceneData } from '../../types.ts';
-import { buildCraft } from '../craft.ts';
-import { createMaterials } from '../materials.ts';
 
 export function partedCraft(
 	model: SceneData,

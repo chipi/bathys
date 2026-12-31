@@ -65,7 +65,8 @@ export interface FilmState {
 }
 
 export interface FilmSound {
-	set(on: Sound[], t: number, air: number, playing: boolean): void;
+	// `surfaced` is true in the one frame in which the eye comes up through water into air.
+	set(on: Sound[], t: number, air: number, playing: boolean, surfaced?: boolean): void;
 }
 
 export interface Director {
@@ -107,6 +108,8 @@ export function createDirector(
 	let shot = -1;
 	let back: { k: number; eye: THREE.Vector3; look: THREE.Vector3 } | null = null;
 	let sound: FilmSound | null = null;
+	// The second the sound was last told of.
+	let heard = 0;
 	let told = '';
 
 	const added: THREE.Object3D[] = [];
@@ -131,8 +134,8 @@ export function createDirector(
 	const cable = film.tracks?.cable
 		? add(
 				new kit.Mesh(
-					new kit.CylinderGeometry(0.018, 0.018, 1, 6).translate(0, -0.5, 0),
-					new kit.MeshStandardMaterial({ color: '#1b2024', roughness: 0.8 })
+					new kit.CylinderGeometry(0.028, 0.028, 1, 8).translate(0, -0.5, 0),
+					new kit.MeshStandardMaterial({ color: '#c4ccd2', roughness: 0.6 })
 				)
 			)
 		: null;
@@ -235,9 +238,13 @@ export function createDirector(
 			const wet = !thing.dry && !inAir(air, mouthOf(state));
 			figure.group.position.set(...state.at);
 			figure.group.rotation.y = -state.heading;
-			figure.set(state, t, wet);
-			// In air a torch's beam does not show.
-			if (beam) beam.visible = wet;
+			const limbs = {
+				tuck: track(thing.tracks?.tuck, t, 0),
+				reach: track(thing.tracks?.reach, t, 0)
+			};
+			figure.set({ ...state, ...limbs }, t, wet);
+			// In air a torch's beam does not show; on a ladder the torch hangs from the wrist, unlit.
+			if (beam) beam.visible = wet && (state.pose === 'swim' || state.pose === 'hover');
 		}
 		breath.set(t);
 		for (const craft of crafts) {
@@ -349,7 +356,9 @@ export function createDirector(
 			}
 			// Called last before the picture is drawn, so that the site's own craft stays away.
 			if (crafts.length && stage.standing) stage.standing.visible = false;
-			sound?.set(shotAt(film, t).shot.sound ?? [], t, dry ? 1 : 0, playing);
+			const surfaced = playing && surfacings.some((s) => s > heard && s <= t && t - heard < 0.3);
+			heard = t;
+			sound?.set(shotAt(film, t).shot.sound ?? [], t, dry ? 1 : 0, playing, surfaced);
 		},
 		take() {
 			if (held) return;

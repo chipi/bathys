@@ -153,7 +153,6 @@ export interface EntryView {
 	noOperator?: string;
 	endYearUnknown?: string;
 	noPosition?: string;
-	checked?: string;
 	// The interactive figure the entry points to; absent where it is not published.
 	figure?: FigureCard;
 	story?: {

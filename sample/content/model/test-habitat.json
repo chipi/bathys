@@ -890,6 +890,15 @@
 		}
 	],
 	"scene": {
+		"plain": {
+			"lamp": "#ffffff",
+			"loss": [0.3, 0.09, 0.05],
+			"sights": {
+				"leave": "amphipods",
+				"dark": "close-life",
+				"lamps": "oiled-window"
+			}
+		},
 		"figure": "test-dive",
 		"reviewed": {
 			"on": "2026-01-02",

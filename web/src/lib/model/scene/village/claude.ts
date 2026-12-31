@@ -3,7 +3,7 @@
 // build, as far as one photograph shows; the species is not claimed. He leans forward, as when he
 // nibbled at his keeper's finger. In metres, his feet on the perch at the origin, facing +x. He is in
 // the dry house, so the water takes nothing from his colours.
-import * as THREE from 'three';
+import * as THREE from './lent.ts';
 import { hide, levels, monotone, paintTexture, sheet, swim, type Swim } from './beast.ts';
 import { eyeShape, eyeSkin, eyeTexture, joined, mix, rgb, step, type Rgb } from './creature.ts';
 import { noise } from './noise.ts';
@@ -45,9 +45,10 @@ export function skinPoint(t: number, a: number, out = new THREE.Vector3()) {
 	return out.set(spineX(t) - way.y * c, spineY(t) + way.x * c, Math.sin(a) * wide(t));
 }
 
-export const CLAUDE_EYE = v(0.07, 0.165, 0);
+// Plain numbers: nothing of the engine is made as a file loads.
+export const CLAUDE_EYE = { x: 0.07, y: 0.165, z: 0 };
 // Where the head turns and nods, and how far along the bird it begins to.
-export const NECK = v(0.04, 0.132, 0);
+export const NECK = { x: 0.04, y: 0.132, z: 0 };
 const NECK_FROM = 0.54;
 const NECK_TO = 0.78;
 

@@ -37,7 +37,10 @@
 				{text.thanks.models}
 				<Out href={text.thanks.modelsLicenceUrl} text={text.thanks.modelsLicence} />.
 			</p>
-			<p><b>{text.thanks.pictures}</b> {data.thanks.pictures.join(' · ')}.</p>
+			<p>
+				<b>{text.thanks.pictures}</b>
+				<span class="credit">{data.thanks.pictures.join(' · ')}.</span>
+			</p>
 		</div>
 		<div class="pv-thanks">
 			<h2>{text.wording.heading}</h2>
@@ -76,7 +79,7 @@
 							{/if}
 							<div>
 								<b>{item.title}</b>
-								<span>{item.author}</span>
+								<span class="credit">{item.author}</span>
 								<span class="stamp">
 									{#if item.licenceUrl}
 										<Out

@@ -27,6 +27,6 @@ export const lists = {
 	ages: (from: number, to: number) => `Ages ${from} to ${to}`,
 	since: (year: number) => `Since ${year}`,
 	translated: (year: number, t: { language: string; year: number; by: string }) =>
-		`${year} in ${t.language}, ${t.year} in English by ${t.by}`,
+		`First published in ${t.language} in ${year}; this English translation ${t.year}, by ${t.by}`,
 	empty: 'This list is not written yet.'
 };

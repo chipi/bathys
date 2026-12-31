@@ -470,14 +470,13 @@
 				{/each}
 			</ul>
 		{/if}
-		{#if entry.checked}<p class="stamp cp-ref">{words.checked(entry.checked)}</p>{/if}
 		<p class="stamp cp-ref">
 			<a href={pageHref('/library', false)}>{words.links}</a> ·
 			<a href={pageHref('/credits', false)}>{words.credits}</a>
 		</p>
 	</section>
 	<div class="cp-cite">
-		<Cite title={entry.name} path={entryAddress(entry.kind, entry.id)} date={entry.checked} />
+		<Cite title={entry.name} path={entryAddress(entry.kind, entry.id)} />
 	</div>
 </aside>
 

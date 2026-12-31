@@ -8,7 +8,8 @@ import {
 	modelDataAddress,
 	modelDiveAddress,
 	modelHowAddress,
-	modelSizeAddress
+	modelSizeAddress,
+	modelTourAddress
 } from '#lib/address.ts';
 import { model as words } from '#lib/strings/model.ts';
 import { citer } from '#lib/model/cite.ts';
@@ -25,7 +26,7 @@ import type {
 import { files } from './files';
 import { picture } from './media';
 import { release } from './release';
-import { visitOf } from './sites';
+import { tourFor, visitOf } from './sites';
 
 /** A release has no page, tab, data file or credit for a model with no recorded review. */
 export function publishedModels(): ModelFile[] {
@@ -90,7 +91,10 @@ const PARTS_OF_A_SCENE = [
 function apartOf({ apart, parts }: ModelFile): Apart | undefined {
 	if (!apart) return undefined;
 	const { rows, inner, ...rest } = apart;
-	const drawn = parts.filter((part) => part.modelled && part.shape !== 'paint');
+	// The seams between planks are a surface's finish, and no piece to lay out by itself.
+	const drawn = parts.filter(
+		(part) => part.modelled && part.shape !== 'paint' && !part.params?.ribbons
+	);
 	const of = (system: string) => drawn.filter((part) => part.system === system).map(({ id }) => id);
 	return {
 		...rest,
@@ -209,7 +213,7 @@ export const apartModels = () => publishedModels().filter((found) => found.apart
 /** The models with a drawing of how big they are. */
 export const sizeModels = () => publishedModels().filter((found) => found.size);
 
-export type ViewName = 'craft' | 'apart' | 'blueprint' | 'how' | 'dive' | 'size' | 'sea';
+export type ViewName = 'craft' | 'apart' | 'blueprint' | 'how' | 'dive' | 'tour' | 'size' | 'sea';
 
 // The first view is named for what it shows: a craft, a ship or a building.
 const labelOf = (found: ModelFile, name: ViewName, whole: string) =>
@@ -226,6 +230,7 @@ export function viewLinks(found: ModelFile, open: ViewName) {
 			'dive',
 			divingModels().some(({ model }) => model.id === found.id) && modelDiveAddress(found.id)
 		],
+		['tour', !!tourFor(found.id) && modelTourAddress(found.id)],
 		['size', !!found.size && modelSizeAddress(found.id)],
 		['sea', (found.of === 'building' && visitOf('asset', found.id)) || false]
 	];
@@ -297,14 +302,15 @@ export type DiveDay = Day & {
 
 // The scene's own stops, or those of the figure it names; beside the depth, the craft as drawn.
 function dayOf(model: ModelFile): DiveDay | undefined {
-	const { stops, figure, opens, bottom } = model.scene!;
+	const { stops, figure, opens, bottom, rift } = model.scene!;
+	const floor = bottom ?? rift;
 	const seen = Object.fromEntries(
-		Object.entries(bottom?.stops ?? {}).map(([id, stop]) => [id, stop.seen.text])
+		Object.entries(floor?.stops ?? {}).map(([id, stop]) => [id, stop.seen.text])
 	);
 	if (stops) {
 		// A stop's sources are those of its words and of what it shows.
 		const told = stops.map((stop) => {
-			const own = bottom?.stops[stop.id]?.seen.citations ?? [];
+			const own = floor?.stops[stop.id]?.seen.citations ?? [];
 			const more = own.filter(({ key }) => !stop.citations.some((one) => one.key === key));
 			return { ...stop, citations: [...stop.citations, ...more] };
 		});
@@ -349,7 +355,6 @@ export interface ModelView {
 	counts: string;
 	still?: { src: string; alt: string; credit: string };
 	stillId: string;
-	reviewed: string | null;
 	presets: { id: string; label: string }[];
 	// Each confidence word in use, with the number of drawn parts it holds for.
 	legend: { confidence: Confidence; parts: number }[];
@@ -361,7 +366,6 @@ export interface ModelView {
 }
 
 const CONFIDENCE: Confidence[] = ['measured', 'maker', 'drawn', 'seen', 'eye', 'unknown'];
-const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
 function partViews(model: ModelFile): { system: string; view: PartView }[] {
 	const cite = citer(model.sources);
@@ -432,7 +436,6 @@ export function modelView(model: ModelFile): ModelView {
 		counts: model.disclosure.counts.replace(/\{(\w+)\}/g, (_, key: string) => String(counts[key])),
 		still: stillOf(model),
 		stillId: model.still,
-		reviewed: model.reviewed ? day.format(new Date(model.reviewed.on)) : null,
 		presets: model.presets.map(({ id, label }) => ({ id, label })),
 		legend: CONFIDENCE.filter((confidence) => counts[confidence]).map((confidence) => ({
 			confidence,

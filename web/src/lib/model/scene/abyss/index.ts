@@ -17,15 +17,7 @@ import {
 } from './ground.ts';
 import { createLight, LAMP } from './light.ts';
 import { noise, seeded, step } from './noise.ts';
-import {
-	CRACKS,
-	crackAt,
-	frameOf,
-	placesOf,
-	positionAt,
-	type Animal,
-	type Kind
-} from './places.ts';
+import { CRACKS, crackAt, frameOf, placing, positionAt, type Animal, type Kind } from './places.ts';
 import * as shapes from './shapes.ts';
 import { createShimmer, jet, silt, snow, sparks, wisps } from './water.ts';
 
@@ -64,8 +56,10 @@ const FLOOR = {
 	black: new THREE.Color('#1c1915')
 };
 
+const ROWS_AT_ONCE = 24;
+
 // A chimney's wall as a mesh, its colours worked out from where each point stands.
-function chimneyMesh(chimney: Chimney, broken: boolean, fine: boolean) {
+function* chimneyMesh(chimney: Chimney, broken: boolean, fine: boolean) {
 	const top = topOf(chimney, broken);
 	const sides = fine ? 210 : Math.round(THREE.MathUtils.clamp(chimney.radius * 40, 18, 56));
 	const rows = fine ? Math.round(top * 50) : Math.round(THREE.MathUtils.clamp(top * 13, 8, 46));
@@ -78,6 +72,8 @@ function chimneyMesh(chimney: Chimney, broken: boolean, fine: boolean) {
 	const ochre = new THREE.Color('#85693c');
 	const mat = new THREE.Color('#a8a391');
 	for (let j = 0; j <= rows; j++) {
+		// The great chimney's wall is many thousand points: the page answers between its bands.
+		if (j % ROWS_AT_ONCE === ROWS_AT_ONCE - 1) yield;
 		const h = (j / rows) * top;
 		for (let i = 0; i <= sides; i++) {
 			const angle = ((i % sides) / sides) * Math.PI * 2;
@@ -316,65 +312,12 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		blocks.instanceMatrix.needsUpdate = true;
 	}
 
-	// The pillows of the field as one mesh, each painted where it lies: white mats on their tops.
-	const pillowShape = shapes.pillow();
-	const white = new THREE.Color('#a9a695');
-	const pillows = new THREE.Mesh(
-		mergeGeometries(
-			ground.pillows.map(({ e, n, r, high }) => {
-				const one = pillowShape
-					.clone()
-					.scale(r, high, r)
-					.translate(e, ground.height(e, n) - 0.03, -n);
-				const p = one.attributes.position;
-				const c = one.attributes.tint;
-				const top = ground.height(e, n) + high * 0.45;
-				for (let i = 0; i < p.count; i++) {
-					const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
-					const patch = step(0.56, 0.7, noise(x * 8, 3.3, z * 8)) * step(top - 0.05, top + 0.05, y);
-					colour.setRGB(c.getX(i), c.getY(i), c.getZ(i)).lerp(white, patch * 0.8);
-					c.setXYZ(i, colour.r, colour.g, colour.b);
-				}
-				one.computeVertexNormals();
-				return one;
-			})
-		),
-		rock
-	);
-	pillows.frustumCulled = false;
-	site.add(pillows);
-
-	// --- the chimneys, whole and broken ---------------------------------------------------------------
-	const whole = new THREE.Mesh(
-		mergeGeometries(ground.chimneys.map((c) => chimneyMesh(c, false, c.index === 0 || c.breaks))),
-		rock
-	);
-	const after = new THREE.Mesh(
-		mergeGeometries(ground.chimneys.map((c) => chimneyMesh(c, true, c.index === 0 || c.breaks))),
-		rock
-	);
-	whole.frustumCulled = after.frustumCulled = false;
-	site.add(whole, after);
 	const broken = ground.chimneys.find((one) => one.breaks)!;
 	const mouth: [number, number, number] = [
 		broken.at[0],
 		broken.base + topOf(broken, true) - 0.1,
 		-broken.at[1]
 	];
-
-	// The top that was broken off, lying at its foot.
-	const piece = new THREE.Mesh(
-		shapes.tinted(new THREE.CylinderGeometry(0.16, 0.34, 0.8, 9, 3), '#453a30'),
-		surface
-	);
-	const pieceE = broken.at[0] + broken.radius + 0.9;
-	piece.position.set(
-		pieceE,
-		ground.height(pieceE, broken.at[1] - 0.6) + 0.2,
-		-(broken.at[1] - 0.6)
-	);
-	piece.rotation.set(0.3, 0.6, 1.45);
-	site.add(piece);
 
 	// --- what lies on the floor -----------------------------------------------------------------------
 	const made: Record<string, () => THREE.BufferGeometry> = {
@@ -398,7 +341,8 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		}
 	}
 	const scale = new THREE.Vector3();
-	const things = bottom.things.map((thing) => {
+	const things: { thing: Bottom['things'][number]; holder: THREE.Group }[] = [];
+	function lay(thing: Bottom['things'][number]) {
 		const [e, n] = thing.at;
 		const holder = new THREE.Group();
 		const mesh = new THREE.Mesh(made[thing.kind](), thing.kind === 'bone' ? boned : surface);
@@ -456,31 +400,11 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 			hoppers.push({ grains, points });
 		}
 		site.add(holder);
-		return { thing, holder };
-	});
+		things.push({ thing, holder });
+	}
 
 	// --- the animals ----------------------------------------------------------------------------------
-	const places = placesOf(ground, small);
-	const bodies: Record<Kind, () => THREE.BufferGeometry> = {
-		near: shapes.shrimp,
-		swim: shapes.shrimp,
-		far: shapes.shrimpFar,
-		anemone: () => shapes.anemone(),
-		peach: () => shapes.anemone('#d69a78'),
-		snail: shapes.snail,
-		star: shapes.star,
-		lobster: shapes.lobster,
-		rattail: shapes.rattail
-	};
-	const living = new THREE.Group();
-	site.add(living);
-	const kinds = (Object.keys(bodies) as Kind[]).map((kind) => {
-		const list = places[kind];
-		const mesh = new THREE.InstancedMesh(bodies[kind](), surface, list.length);
-		mesh.frustumCulled = false;
-		living.add(mesh);
-		return { kind, list, mesh };
-	});
+	const kinds: { kind: Kind; list: Animal[]; mesh: THREE.InstancedMesh }[] = [];
 	const at: [number, number, number] = [0, 0, 0];
 	const forward = new THREE.Vector3();
 	const out = new THREE.Vector3();
@@ -500,47 +424,28 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		}
 	}
 
-	function swim(time: number, all: boolean) {
-		for (const { kind, list, mesh } of kinds) {
-			if (!all && (kind === 'snail' || kind === 'star' || kind === 'lobster')) continue;
-			list.forEach((animal, i) => {
-				const turn = positionAt(kind, animal, time, at);
-				stand(kind, animal, turn, time);
-				basis.scale(scale.setScalar(animal.size));
-				basis.setPosition(at[0], at[1], at[2]);
-				mesh.setMatrixAt(i, basis);
-			});
-			mesh.instanceMatrix.needsUpdate = true;
+	function place({ kind, list, mesh }: (typeof kinds)[number], time: number) {
+		list.forEach((animal, i) => {
+			const turn = positionAt(kind, animal, time, at);
+			stand(kind, animal, turn, time);
+			basis.scale(scale.setScalar(animal.size));
+			basis.setPosition(at[0], at[1], at[2]);
+			mesh.setMatrixAt(i, basis);
+		});
+		mesh.instanceMatrix.needsUpdate = true;
+	}
+
+	function swim(time: number) {
+		for (const one of kinds) {
+			if (one.kind !== 'snail' && one.kind !== 'star' && one.kind !== 'lobster') place(one, time);
 		}
 		hop(time);
 	}
-	swim(0, true);
 
 	// --- the water ------------------------------------------------------------------------------------
 	const flakes = snow(light, Math.round(7000 * share));
 	const trails = sparks(Math.round(1400 * share));
-	const starts: [number, number, number][] = [];
-	const source = seeded(91);
-	for (const chimney of ground.chimneys) {
-		const count = Math.round((3 + chimney.height * 4) * (chimney.breaks ? 0.35 : 1) * share);
-		for (let i = 0; i < count; i++) {
-			const top = topOf(chimney, chimney.breaks);
-			starts.push(
-				onWall(
-					chimney,
-					top * (0.35 + source() * 0.62),
-					source() * Math.PI * 2,
-					chimney.breaks,
-					0.02
-				).at
-			);
-		}
-	}
-	const thin = wisps(light, starts);
-	const black = jet(light, Math.round(700 * share));
-	black.position.set(...mouth);
 	const cloud = silt(light, Math.round(120 * share));
-	site.add(thin, black);
 	group.add(flakes.object, trails.object, cloud.object);
 
 	// What wavers over the warm walls, drawn after the picture.
@@ -548,15 +453,6 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 	const over = new THREE.Scene();
 	const bent = new THREE.Group();
 	over.add(bent);
-	const shellsOf = (isBroken: boolean) => {
-		const list = ground.chimneys.map((c) => shell(c, isBroken));
-		const mesh = new THREE.Mesh(mergeGeometries(list), shimmer.material);
-		mesh.frustumCulled = false;
-		bent.add(mesh);
-		return mesh;
-	};
-	const shellsWhole = shellsOf(false);
-	const shellsBroken = shellsOf(true);
 	let picture: THREE.FramebufferTexture | null = null;
 	const size = new THREE.Vector2();
 	const origin = new THREE.Vector2();
@@ -636,6 +532,142 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		]);
 	}
 
+	const pillowShape = shapes.pillow();
+
+	// --- the site itself ------------------------------------------------------------------------------
+	// Built after the first view, a part to a frame: at the surface and on the way down nothing of it
+	// is seen. A view that needs it sooner builds what is left at once.
+	let made_site: Record<
+		'whole' | 'after' | 'piece' | 'black' | 'shellsWhole' | 'shellsBroken',
+		THREE.Mesh
+	> | null = null;
+	function* build() {
+		// The pillows of the field as one mesh, each painted where it lies: white mats on their tops.
+		const white = new THREE.Color('#a9a695');
+		const pillows = new THREE.Mesh(
+			mergeGeometries(
+				ground.pillows.map(({ e, n, r, high }) => {
+					const one = pillowShape
+						.clone()
+						.scale(r, high, r)
+						.translate(e, ground.height(e, n) - 0.03, -n);
+					const p = one.attributes.position;
+					const c = one.attributes.tint;
+					const top = ground.height(e, n) + high * 0.45;
+					for (let i = 0; i < p.count; i++) {
+						const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+						const patch =
+							step(0.56, 0.7, noise(x * 8, 3.3, z * 8)) * step(top - 0.05, top + 0.05, y);
+						colour.setRGB(c.getX(i), c.getY(i), c.getZ(i)).lerp(white, patch * 0.8);
+						c.setXYZ(i, colour.r, colour.g, colour.b);
+					}
+					one.computeVertexNormals();
+					return one;
+				})
+			),
+			rock
+		);
+		pillows.frustumCulled = false;
+		site.add(pillows);
+
+		// --- the chimneys, whole and broken: one a frame ------------------------------------------------
+		const walls: THREE.BufferGeometry[][] = [[], []];
+		for (const [k, gone] of [false, true].entries()) {
+			for (const c of ground.chimneys) {
+				yield;
+				walls[k].push(yield* chimneyMesh(c, gone, c.index === 0 || c.breaks));
+			}
+		}
+		const [whole, after] = walls.map((list) => new THREE.Mesh(mergeGeometries(list), rock));
+		whole.frustumCulled = after.frustumCulled = false;
+		site.add(whole, after);
+		// The top that was broken off, lying at its foot.
+		const piece = new THREE.Mesh(
+			shapes.tinted(new THREE.CylinderGeometry(0.16, 0.34, 0.8, 9, 3), '#453a30'),
+			surface
+		);
+		const pieceE = broken.at[0] + broken.radius + 0.9;
+		piece.position.set(
+			pieceE,
+			ground.height(pieceE, broken.at[1] - 0.6) + 0.2,
+			-(broken.at[1] - 0.6)
+		);
+		piece.rotation.set(0.3, 0.6, 1.45);
+		site.add(piece);
+
+		for (const thing of bottom.things) {
+			yield;
+			lay(thing);
+		}
+		yield;
+		const places = yield* placing(ground, small);
+		const bodies: Record<Kind, () => THREE.BufferGeometry> = {
+			near: shapes.shrimp,
+			swim: shapes.shrimp,
+			far: shapes.shrimpFar,
+			anemone: () => shapes.anemone(),
+			peach: () => shapes.anemone('#d69a78'),
+			snail: shapes.snail,
+			star: shapes.star,
+			lobster: shapes.lobster,
+			rattail: shapes.rattail
+		};
+		const living = new THREE.Group();
+		site.add(living);
+		for (const kind of Object.keys(bodies) as Kind[]) {
+			const list = places[kind];
+			const mesh = new THREE.InstancedMesh(bodies[kind](), surface, list.length);
+			mesh.frustumCulled = false;
+			living.add(mesh);
+			kinds.push({ kind, list, mesh });
+		}
+		// Every animal once where it sits, a kind a frame; what moves is moved again with the water.
+		for (const one of kinds) {
+			yield;
+			place(one, 0);
+		}
+		hop(0);
+		yield;
+		const starts: [number, number, number][] = [];
+		const source = seeded(91);
+		for (const chimney of ground.chimneys) {
+			const count = Math.round((3 + chimney.height * 4) * (chimney.breaks ? 0.35 : 1) * share);
+			for (let i = 0; i < count; i++) {
+				const top = topOf(chimney, chimney.breaks);
+				starts.push(
+					onWall(
+						chimney,
+						top * (0.35 + source() * 0.62),
+						source() * Math.PI * 2,
+						chimney.breaks,
+						0.02
+					).at
+				);
+			}
+		}
+		const thin = wisps(light, starts);
+		const black = jet(light, Math.round(700 * share));
+		black.position.set(...mouth);
+		site.add(thin, black);
+		const shellsOf = (isBroken: boolean) => {
+			const list = ground.chimneys.map((c) => shell(c, isBroken));
+			const mesh = new THREE.Mesh(mergeGeometries(list), shimmer.material);
+			mesh.frustumCulled = false;
+			bent.add(mesh);
+			return mesh;
+		};
+		yield;
+		const shellsWhole = shellsOf(false);
+		yield;
+		const shellsBroken = shellsOf(true);
+		made_site = { whole, after, piece, black, shellsWhole, shellsBroken };
+	}
+	const parts = build();
+	const grow = () => !parts.next().done;
+	const finish = () => {
+		while (grow());
+	};
+
 	// --- where she is ---------------------------------------------------------------------------------
 	const craftAt = new THREE.Vector3();
 	let turn = 0;
@@ -683,15 +715,19 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 		bent.position.copy(site.position);
 		const height = craftAt.y - ground.height(craftAt.x, -craftAt.z);
 		const deep = height < 40;
+		// Near the floor, or at the port, the site has to be there.
+		if (deep || now.window) finish();
 		site.visible = deep;
 		if (deep) recentre(craftAt.x, -craftAt.z);
 
 		const passed = rank(now.stop) + (now.k >= 0.999 ? 1 : 0);
 		const isBroken = passed >= rank(bottom.broken_from);
-		whole.visible = !isBroken;
-		after.visible = piece.visible = black.visible = isBroken;
-		shellsWhole.visible = !isBroken;
-		shellsBroken.visible = isBroken;
+		if (made_site) {
+			made_site.whole.visible = !isBroken;
+			made_site.after.visible = made_site.piece.visible = made_site.black.visible = isBroken;
+			made_site.shellsWhole.visible = !isBroken;
+			made_site.shellsBroken.visible = isBroken;
+		}
 		for (const { thing, holder } of things) {
 			holder.visible = passed >= rank(thing.from) && passed <= rank(thing.until);
 		}
@@ -703,7 +739,7 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 
 		if (deep && now.clock !== swum) {
 			swum = now.clock;
-			swim(now.clock, false);
+			swim(now.clock);
 		}
 
 		for (const spill of spills) spill.intensity = now.lit ? 1.6 : 0;
@@ -759,6 +795,8 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 	return {
 		group,
 		set,
+		/** Builds the next part of the site; false when all is there. */
+		grow,
 		arm,
 		/** The outside camera of the moment, in the craft frame; none above the bottom's stops. */
 		view(where: Where, narrow: boolean) {
@@ -838,5 +876,6 @@ export function createAbyss(bottom: Bottom, lamps: Lamp[], options: AbyssOptions
 	};
 }
 
-export type Abyss = ReturnType<typeof createAbyss>;
+// A floor that is all there at once has nothing left to grow.
+export type Abyss = Omit<ReturnType<typeof createAbyss>, 'grow'> & { grow?: () => boolean };
 export { LAMP };

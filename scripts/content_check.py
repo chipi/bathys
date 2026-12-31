@@ -275,6 +275,141 @@ def unquoted(said, quoted):
                 yield f"{value:g}"
 
 
+# Metric first (AGENTS.md, "Voice"): in a text the site shows, an imperial or nautical figure
+# stands only in brackets right after its metric figure.
+_WORD = (
+    r"(?:(?:half |quarter of )?an?(?: few| couple of)?|few|several|"
+    r"(?:tens|dozens|hundreds|thousands) of|one|two|three|four|five|six|seven|eight|nine|ten|"
+    r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|"
+    r"forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million)"
+)
+_AMOUNT = (
+    rf"(?:(?:{NUMBER}|\b{_WORD}\b(?:[\s-](?:hundred|thousand|million|billion))?)"
+    r"(?:\s+and\s+a\s+(?:half|quarter))?)"
+)
+_JOINT = r"(?:\s*[–-]\s*|\s+(?:to|and|or)\s+)"
+_SIZE = r"(?:(?:million|thousand|billion)[\s-]+)?"
+# Each kind of measure: what is refused alone, and the metric units that may stand before it.
+MEASURES = {
+    "length": (
+        r"feet|foot|ft|inches|inch|yards?|yd|nautical[\s-]+miles?|nmi|miles?|fathoms?|"
+        r"in(?=\)|[.,;]?$|\s+(?:long|wide|high|tall|thick|deep|across)(?:\)|[.,;]|$))",
+        r"mm|cm|m(?![²³])|km(?![²³/])|millimetres?|centimetres?|metres?|kilometres?",
+    ),
+    "speed": (
+        r"knots?|kn|mph|miles?\s+(?:an|per)\s+hour",
+        r"km/h|m/s|(?:km|(?:kilo)?metres?)\s+(?:an|a|per)\s+(?:hour|minute|second)",
+    ),
+    "weight": (
+        r"(?:pounds?(?![\s-]+(?:of\s+force\s+)?(?:\w+\s+){0,3}square\s+inch)|lbs?|ounces?|oz|"
+        r"(?:long|short)[\s-]+tons?|tons?)",
+        r"mg|g|kg|t|grams?|kilograms?|kilos?|tonnes?",
+    ),
+    "heat": (r"°\s?F|degrees?\s+Fahrenheit|Fahrenheit", r"°\s?C|degrees?\s+Celsius"),
+    "pressure": (
+        r"psi|pounds(?:[\s-]+of\s+force)?\s+(?:per|a|to\s+the|on\s+(?:every|each))\s+square\s+inch",
+        r"bar|kPa|MPa|atmospheres?",
+    ),
+    "volume": (
+        r"gallons?|gal|pints?|(?:cubic|cu)[\s-]+(?:feet|foot|ft|yards?|inches)",
+        r"ml|l|litres?|m³|cubic\s+(?:centi|kilo)?metres?",
+    ),
+    "power": (r"horsepower|hp", r"W|kW|MW|kilowatts?|watts?"),
+    "area": (
+        r"acres?|(?:square|sq)[\s-]+(?:nautical[\s-]+)?(?:feet|foot|ft|miles?|yards?|inches)",
+        r"ha|hectares?|m²|km²|cm²|square\s+(?:centi|kilo)?metres?",
+    ),
+}
+IMPERIAL = {
+    kind: re.compile(
+        rf"(?<![\w.,])(?P<amount>{_AMOUNT}(?P<range>{_JOINT}{_AMOUNT})?)[\s -]*"
+        rf"{_SIZE}(?P<unit>{theirs})(?!\w)",
+        re.I,
+    )
+    for kind, (theirs, _) in MEASURES.items()
+}
+# A metric figure, or range, at the very end of what stands before a bracket.
+TWIN = {
+    kind: re.compile(
+        rf"(?<![\w.,])(?:{_AMOUNT}(?:\s*(?:{ours})(?:\s+and\s+a\s+(?:half|quarter))?)?"
+        rf"(?P<range>{_JOINT}{_AMOUNT}))?"
+        rf"(?(range)|{_AMOUNT})[\s -]*{_SIZE}(?:{ours})(?:\s+or\s+(?:so|more))?\s*$",
+        re.I,
+    )
+    for kind, (_, ours) in MEASURES.items()
+}
+QUOTATION = re.compile(r"“[^”]*”|\"[^\"]*\"|(?<!\w)‘.*?’(?!\w)")
+BRACKETS = re.compile(r"\(([^()]*)\)")
+# Fields that hold another's words, a source's name, or nothing a page shows.
+NOT_OURS = frozenset("quoted quote sources source-names citations url id page reviewed".split())
+# Of the records of pictures and drawings only these are words a page shows about the subject.
+RECORD_WORDS = frozenset("alt caption name look note".split())
+NOT_SHOWN = frozenset("checks.json lens.json order.json pictures.exempt.json".split())
+
+
+def imperial_alone(text):
+    """The imperial figures of a text that do not stand in brackets after their metric figure."""
+    # Blanked, not cut: every place in the text stays where it was.
+    text = QUOTATION.sub(lambda m: " " * len(m[0]), text)
+    brackets = [(m.start(), m.end(), text[: m.start()]) for m in BRACKETS.finditer(text)]
+    found = {}
+    for kind, pattern in IMPERIAL.items():
+        for match in pattern.finditer(text):
+            amount, unit = match["amount"], match["unit"]
+            # A name, as Fifty Fathoms or Half Mile Down, keeps its own.
+            if amount[0].isupper() and unit[0].isupper():
+                continue
+            # A shipyard and the foot of a thing are no measure.
+            if re.fullmatch(r"(?i)an?", amount) and re.match(
+                r"(?i)yards?(?!\s+(?:square|long|wide|high|deep))|foot\s+of\b",
+                text[match.start("unit") :],
+            ):
+                continue
+            beside = any(
+                start < match.start() < end
+                and (twin := TWIN[kind].search(before))
+                and (twin["range"] or not match["range"])
+                for start, end, before in brackets
+            )
+            if not beside:
+                found.setdefault(match.start(), match[0].strip())
+    return [found[at] for at in sorted(found)]
+
+
+def shown_strings(node, path=(), record=False):
+    """Each string of ours that a page shows, with the field that holds it."""
+    if isinstance(node, dict):
+        if node.get("type") == "quote":
+            return
+        for key, value in node.items():
+            if key not in NOT_OURS:
+                yield from shown_strings(value, (*path, key), record)
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            yield from shown_strings(value, (*path, str(index)), record)
+    elif isinstance(node, str):
+        # A slug is a name in the files, not words.
+        if re.fullmatch(r"[a-z0-9_-]+", node):
+            return
+        if record and not RECORD_WORDS & set(path):
+            return
+        yield ".".join(path), re.sub(r"<[^>]+>", " ", node)
+
+
+def imperial_faults(name, document):
+    """Each shown text of a file with a figure that is not metric first: field, figure, sentence."""
+    if name in NOT_SHOWN:
+        return
+    record = name in ("pictures.json", "graphics.json")
+    # A work's own title on the two lists keeps its units.
+    for field, text in shown_strings(document, record=record):
+        if name == "lists.json" and field.endswith(".title"):
+            continue
+        for sentence in sentences(text):
+            for figure in imperial_alone(sentence):
+                yield field, figure, sentence
+
+
 def clocks(text):
     """The times of day in the text, in minutes after midnight."""
     found = set()
@@ -298,8 +433,29 @@ def pressure(rule, feet):
     return round(value) if value < 100 else 5 * round(value / 5)
 
 
+# What stands between the two ends of a range.
+TO = r"(?:\s*[–-]\s*|\s+to\s+)"
+# A metric range and, in brackets right after it, the same range in the account's own unit.
+RANGE_DEGREES = re.compile(
+    rf"({NUMBER}){TO}({NUMBER})\s*°C(?=\s*\(({NUMBER}){TO}({NUMBER})\s*°F\))"
+)
+RANGE_LENGTHS = re.compile(
+    rf"({NUMBER}){TO}({NUMBER})\s*(m|cm)\b"
+    rf"(?=\s*\(({NUMBER}){TO}({NUMBER})\s*(ft|feet|inches)\b)"
+)
+
+
 def converted(text, words):
     """The text without each Celsius figure that is a Fahrenheit figure of the words, rounded."""
+    given = figures(" ".join(words))
+
+    def drop_range(found):
+        metric = [float(value.replace(",", "")) for value in found.group(1, 2)]
+        theirs = [float(value.replace(",", "")) for value in found.group(3, 4)]
+        same = all(a in given and round((a - 32) * 5 / 9) == c for c, a in zip(metric, theirs))
+        return " " if same else found[0]
+
+    text = RANGE_DEGREES.sub(drop_range, text)
     found = re.findall(rf"({NUMBER})\s*°F", " ".join([*words, text]))
     held = {round((float(value) - 32) * 5 / 9) for value in found}
     return re.sub(rf"({NUMBER})\s*°C", lambda m: " " if float(m[1]) in held else m[0], text)
@@ -323,7 +479,17 @@ def metric_first(text, words):
         exact = original * (0.0254 if found[4] == "inches" else 0.3048)
         return " " if original in given and abs(metres - exact) <= 0.04 * exact else found[0]
 
-    return BRACKETED.sub(drop, text)
+    def drop_range(found):
+        scale, unit = 0.01 if found[3] == "cm" else 1, 0.0254 if found[6] == "inches" else 0.3048
+        for metric, theirs in ((found[1], found[4]), (found[2], found[5])):
+            original = float(theirs.replace(",", ""))
+            exact = original * unit
+            metres = float(metric.replace(",", "")) * scale
+            if original not in given or abs(metres - exact) > 0.04 * exact:
+                return found[0]
+        return " "
+
+    return BRACKETED.sub(drop, RANGE_LENGTHS.sub(drop_range, text))
 
 
 def unclocked(text):
@@ -868,14 +1034,13 @@ class Check:
         if "stops" in document.get("scene", {}):
             sources = {source["id"] for source in document["sources"]}
             self.own_stops(where, document["scene"]["stops"], sources)
-        seen = document.get("scene", {}).get("bottom", {}).get("stops", {})
-        for stop, shown in seen.items():
-            for citation in shown["seen"]["citations"]:
-                if citation["key"] not in sources_of(document):
-                    message = (
-                        f"what '{stop}' shows cites '{citation['key']}', no source of the model"
-                    )
-                    self.fault(where, message, "source")
+        for floor in ("bottom", "rift"):
+            seen = document.get("scene", {}).get(floor, {}).get("stops", {})
+            for stop, shown in seen.items():
+                for key in [c["key"] for c in shown["seen"]["citations"]] or [None]:
+                    if key not in sources_of(document):
+                        message = f"what '{stop}' shows cites '{key}', no source of the model"
+                        self.fault(where, message, "source")
         for source in document["sources"]:
             for text in (source["short"], source["label"]):
                 if OWN_FILE.search(text):
@@ -889,9 +1054,9 @@ class Check:
             self.picture(where, then["then"], drawings=False)
             self.picture(where, then["now"], drawings=False)
         for kind, ident in (
-            [("mission", document["mission"]), ("place", document["place"])]
+            [(kind, document[kind]) for kind in ("mission", "place") if kind in document]
             + [("asset", one) for one in document["assets"]]
-            + [("species", one) for one in document["species"]]
+            + [("species", one) for one in document.get("species", [])]
         ):
             self.links += 1
             self.need(where, kind, ident)
@@ -904,15 +1069,20 @@ class Check:
         def cited(what, citations):
             self.listed_sources(where, what, [c["key"] for c in citations], listed)
 
-        parts, stops = document["parts"], document["stops"]
+        # A tour walks through one craft of the site, drawn from that craft's model.
+        if "tour" in document:
+            known("the tour", [document["tour"]], document["assets"])
+            self.need(where, "model", document["tour"])
+
+        parts, stops = document.get("parts", []), document["stops"]
         self.repeated(where, "part id", [part["id"] for part in parts])
         self.repeated(where, "stop id", [stop["id"] for stop in stops])
-        finishes = document["finishes"]
+        finishes = document.get("finishes", {})
         known("a part's finish", {part["finish"] for part in parts}, finishes)
-        known("glow", document["glow"], finishes)
+        known("glow", document.get("glow", {}), finishes)
         layers = {part["layer"] for part in parts if "layer" in part}
         # A building drawn from its model has the lid its model names.
-        for building in document["buildings"]:
+        for building in document.get("buildings", []):
             self.links += 1
             self.need(where, "asset", building["model"])
             model = self.entries.get(("model", building["model"]))
@@ -927,13 +1097,13 @@ class Check:
                 self.fault(where, message, "relation")
         known(
             "a thing's stop",
-            [t["stop"] for t in document["things"] if "stop" in t],
+            [t["stop"] for t in document.get("things", []) if "stop" in t],
             {stop["id"] for stop in stops},
         )
         for stop in stops:
             cited(f"stop '{stop['id']}'", stop["citations"])
             known(f"stop '{stop['id']}'", stop.get("hide", []), layers)
-        for thing in document["things"]:
+        for thing in document.get("things", []):
             cited(f"'{thing['name']}'", thing["citations"])
             if "asset" in thing:
                 known("a thing", [thing["asset"]], document["assets"])
@@ -979,6 +1149,7 @@ class Check:
                 message = f"the scene marks '{stop}', no stop of its figure or day"
                 self.fault(where, message, "relation")
         self.bottom(where, scene.get("bottom"), stops)
+        self.floors(where, scene, stops, figure)
         deeper = [feet for feet, _, _ in scene["water"]]
         if deeper != sorted(deeper):
             self.fault(where, "the scene's water is not listed from the surface down", "relation")
@@ -993,6 +1164,30 @@ class Check:
             self.fault(where, f"the bottom names '{stop}', no stop of the day", "relation")
         if sum(chimney["breaks"] for chimney in bottom["chimneys"]) != 1:
             self.fault(where, "the bottom has not the one chimney that breaks", "relation")
+
+    def floors(self, where, scene, stops, figure):
+        """A rift or plain floor names stops of the day, each of them told from a source."""
+        sights = scene.get("plain", {}).get("sights", {})
+        rift = scene.get("rift", {}).get("stops", {})
+        for floor, named in (("rift", rift), ("plain", sights)):
+            for stop in sorted(set(named) - stops):
+                self.fault(where, f"the {floor} names '{stop}', no stop of the day", "relation")
+        # own_stops holds a scene's own stops, and what a rift stop shows holds that.
+        if "stops" in scene or figure is None:
+            return
+        sources = {source["id"] for source in figure.get("sources", [])}
+        for stop in figure.get("stops", []):
+            told = any(
+                (
+                    held["source"] in sources
+                    if "source" in held
+                    else self.exists(held["ref"]["kind"], held["ref"]["id"])
+                )
+                for held in stop["held"]
+            )
+            if stop["id"] in sights and not told:
+                message = f"the plain's '{stop['id']}' cites no source that is there"
+                self.fault(where, message, "source")
 
     def own_stops(self, where, stops, sources):
         """A scene's own day: each stop cites the model's sources, and times are all or none."""
@@ -1393,6 +1588,11 @@ class Check:
     def data_views(self, where, document):
         self.repeated(where, "view id", [view["id"] for view in document])
 
+    def metric_first(self, where, name, document):
+        for field, figure, sentence in imperial_faults(name, document):
+            message = f"{field}: '{figure}' has no metric figure before it: {sentence}"
+            self.fault(where, message, "figure")
+
     def promises(self):
         """A text that says a piece is still to come, when that piece is there in full."""
         titles = {
@@ -1516,9 +1716,11 @@ class Check:
                 self.entry(where, kind, document)
             else:
                 self.piece(where, kind, document)
+            self.metric_first(where, f"{stem}.json", document)
         for name, document in self.singles.items():
             if document is not None:
                 getattr(self, name.replace("-", "_"))(f"content/{name}.json", document)
+                self.metric_first(f"content/{name}.json", f"{name}.json", document)
         self.promises()
         self.declared()
 

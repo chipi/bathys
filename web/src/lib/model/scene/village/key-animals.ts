@@ -1,6 +1,6 @@
 // The village's animals a reader stops for: where each one is and what it does. Their shapes are in
 // `moray.ts`, `trigger.ts`, `sardines.ts` and `claude.ts`; the places come from the site's "life".
-import * as THREE from 'three';
+import * as THREE from './lent.ts';
 import type { Life } from '#lib/site/types.ts';
 import { parrot } from './claude.ts';
 import { julesAt } from './jules-way.ts';
@@ -19,7 +19,7 @@ export const PANES: [number, number, number][] = [
 ];
 export const PANE_WALL = -0.02;
 
-const step = THREE.MathUtils.smoothstep;
+const step = (v: number, low: number, high: number) => THREE.MathUtils.smoothstep(v, low, high);
 
 /** Which of the three triggerfish it is, by how the site sets it. */
 export const triggerPart = (one: Life) =>

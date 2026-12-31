@@ -1,6 +1,6 @@
 // The titan triggerfish, Balistoides viridescens, one unit from the snout to the end of the tail, drawn
 // after the measures taken off side photographs (see the lab's ANIMALS.md).
-import * as THREE from 'three';
+import * as THREE from './lent.ts';
 import { hide, levels, loft, paintTexture, swim, type Section, type Swim } from './beast.ts';
 import {
 	eyeShape,
@@ -42,7 +42,7 @@ export const TRIGGER_BODY: Section[] = (
 ).map(([x, top, bottom, half]) => ({ x, top, bottom, half, n: 2.25 }));
 
 export const TRIGGER_EYE = { x: 0.262, y: 0.09, r: 0.021 };
-const HINGE = new THREE.Vector2(0.41, -0.1);
+const HINGE = { x: 0.41, y: -0.1 };
 
 const NET = rgb('#20201a');
 const FLANK = rgb('#8d7a2c');

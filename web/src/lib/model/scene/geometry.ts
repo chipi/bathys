@@ -1,7 +1,8 @@
 // Every shape a model's part may have, as geometry in the craft's frame: metres, x along, y up, z starboard.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { creasedNormals } from './creased.ts';
 import type {
 	Element,
 	Params,
@@ -446,7 +447,7 @@ function bulkhead(x: number, p: Params, parts: ScenePart[]) {
 	}
 	const g = new THREE.BufferGeometry().setFromPoints(points);
 	g.computeVertexNormals();
-	return toCreasedNormals(g, Math.PI / 4);
+	return creasedNormals(g, Math.PI / 4);
 }
 
 // A flat strap on a great circle under the sphere, as a closed band of the sourced width and thickness.
@@ -488,7 +489,7 @@ function sphereStrap(p: Params) {
 	}
 	const g = new THREE.BufferGeometry().setFromPoints(points);
 	g.computeVertexNormals();
-	return toCreasedNormals(g, Math.PI / 4);
+	return creasedNormals(g, Math.PI / 4);
 }
 
 function plate(p: Params) {
@@ -561,7 +562,7 @@ function towerShell(p: Params, from: number, to: number, open: boolean) {
 	});
 	g.rotateX(-Math.PI / 2);
 	g.translate(0, from, 0);
-	return toCreasedNormals(g, Math.PI / 5);
+	return creasedNormals(g, Math.PI / 5);
 }
 
 // A blade as a closed lens-shaped surface: rounded outline, twisted from root to tip.
@@ -625,7 +626,7 @@ function lathe(p: Params) {
 	);
 	// `squash` makes a disc an oval, across its axis, as it does for a ring of bolts.
 	if (p.squash) g.scale(1, 1, p.squash);
-	return toCreasedNormals(g, Math.PI / 7);
+	return creasedNormals(g, Math.PI / 7);
 }
 
 // An open diamond mesh in a flat frame, `length` along x and `width` along z.
@@ -991,7 +992,7 @@ function planLoft(p: Params) {
 	const g = new THREE.BufferGeometry();
 	g.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
 	g.setIndex(index);
-	const solidly = toCreasedNormals(g, Math.PI / 5);
+	const solidly = creasedNormals(g, Math.PI / 5);
 	if (p.skin) {
 		const P = solidly.attributes.position;
 		const N = solidly.attributes.normal;
@@ -1168,7 +1169,7 @@ function skin(p: Params): Geometry {
 	}
 	const g = new THREE.BufferGeometry().setFromPoints(points);
 	g.computeVertexNormals();
-	return toCreasedNormals(g, THREE.MathUtils.degToRad(p.crease ?? 35));
+	return creasedNormals(g, THREE.MathUtils.degToRad(p.crease ?? 35));
 }
 
 // Posts evenly along a line of points, `every` metres apart, with `bars` runs between them up to

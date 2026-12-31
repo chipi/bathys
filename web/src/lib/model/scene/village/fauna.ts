@@ -1,7 +1,7 @@
 // What lives round the village. Which animals the accounts name and which are our choice the page says; the
 // shapes are simplified and the places are ours. Sizes are each kind's own, in metres.
-import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as THREE from './lent.ts';
+import { mergeGeometries } from './lent.ts';
 import type { Life, SiteData } from '#lib/site/types.ts';
 import { jules } from './jules.ts';
 import { nearest, underwater, type Ground } from './reef.ts';

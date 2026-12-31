@@ -3,7 +3,7 @@
 //
 // Every animal is one unit long, its nose at +x = 0.5 and its tail at -0.5, y up, z to its left or
 // right. The caller scales it to its size and puts the materials under the water's rule.
-import * as THREE from 'three';
+import * as THREE from './lent.ts';
 
 export interface Section {
 	x: number;

@@ -1,6 +1,6 @@
 # ADR-002 — Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data
 
-> **Status** · Accepted; the owner's review superseded by [ADR-018](ADR-018-independent-review-is-the-release-gate.md); where disclosure stands superseded by [ADR-031](ADR-031-ai-made-is-disclosed-once-on-the-colophon.md)
+> **Status** · Accepted; the owner's review superseded by [ADR-018](ADR-018-independent-review-is-the-release-gate.md); where disclosure stands superseded by [ADR-032](ADR-032-no-page-says-how-or-when-a-text-was-drafted-or-checked.md)
 > **Date** · 2026-12-24
 > **Decider** · the owner
 > **TA anchor** · TA §constraints/no-machine-made-text

@@ -1,13 +1,12 @@
 // A site walked round: its buildings, its reef and the sea about them, and a craft that stands in it drawn
 // from the craft's own model. It is reached by a dynamic import from the viewer, so no craft's page carries it.
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as THREE from './lent.ts';
+import { OrbitControls, mergeGeometries, createMaterials, heldCraft, sealedIn } from './lent.ts';
 import type { SiteData, SitePart, SiteStop } from '#lib/site/types.ts';
 import type { SceneData, ScenePart } from '../../types.ts';
-import { heldCraft } from '../held.ts';
-import { createMaterials } from '../materials.ts';
 import { finishesOf, piecesOf } from './built-from.ts';
+import { hold } from './lent.ts';
+import type { Kit as Engine } from './kit.ts';
 import { painting, paintLater } from './beast.ts';
 import { growing, type Growth } from './growth.ts';
 import { animals } from './fauna.ts';
@@ -65,19 +64,19 @@ function glowTexture() {
 
 // What the water's skin takes of the drawing library, named one by one: handing over the whole of it
 // would put all of it into the viewer.
-const SKIN = {
+const skinKit = () => ({
 	CircleGeometry: THREE.CircleGeometry,
 	ShaderMaterial: THREE.ShaderMaterial,
 	DoubleSide: THREE.DoubleSide,
 	Mesh: THREE.Mesh,
 	Vector3: THREE.Vector3
-};
+});
 
 // Rooms held dry by air: they keep their colours, and their lamps make them warm.
 const DRY = ['house-inside', 'cabin-inside'];
 
 // What a film is lent of the drawing library.
-const kit: Kit = {
+const filmKit = (): Kit => ({
 	AdditiveBlending: THREE.AdditiveBlending,
 	BoxGeometry: THREE.BoxGeometry,
 	BufferAttribute: THREE.BufferAttribute,
@@ -102,7 +101,7 @@ const kit: Kit = {
 	SphereGeometry: THREE.SphereGeometry,
 	Vector3: THREE.Vector3,
 	mergeGeometries
-};
+});
 
 /** A piece of a building as it goes into the scene: its shapes where they stand, and what it goes with. */
 export interface Placed {
@@ -155,7 +154,12 @@ function buildings(
 			geometry.computeBoundingBox();
 			const box = geometry.boundingBox!;
 			const at = box.getCenter(new THREE.Vector3());
-			const skin = createSkin(SKIN, [at.x, box.max.y, at.z], (box.max.x - box.min.x) / 2, time);
+			const skin = createSkin(
+				skinKit(),
+				[at.x, box.max.y, at.z],
+				(box.max.x - box.min.x) / 2,
+				time
+			);
 			skin.userData = { group: part.group, layer: part.layer, fine: part.fine };
 			geometry.dispose();
 			return skin;
@@ -201,10 +205,6 @@ const perched = (building: SiteData['buildings'][number]) =>
 			}
 		: building;
 
-// The saucer stands closed here: what its own model keeps inside the hull is never seen.
-const sealedIn = (craft: SceneData) =>
-	craft.parts.filter((one) => one.hidden_inside).map((one) => one.id);
-
 // Every picture the materials under `thing` hold.
 function picturesOf(thing: THREE.Object3D) {
 	const found: THREE.Texture[] = [];
@@ -219,7 +219,13 @@ function picturesOf(thing: THREE.Object3D) {
 	return found;
 }
 
-export function createVisit(
+/** What the viewer calls: the engine is handed over first, and everything here is built with it. */
+export function openVisit(engine: Engine, ...visit: Parameters<typeof createVisit>): Visit {
+	hold(engine);
+	return createVisit(...visit);
+}
+
+function createVisit(
 	container: HTMLElement,
 	data: SiteData,
 	craft: SceneData | null,
@@ -322,7 +328,8 @@ export function createVisit(
 	const surface = groundOf(data.reef, small);
 	const bed = reefMesh(data.reef, data.lights, surface);
 	scene.add(bed);
-	const maker = createPeople(kit);
+	const lent = filmKit();
+	const maker = createPeople(lent);
 	const people = maker.still(data.figures, { wetten });
 	for (const group of people.values()) scene.add(group);
 	// The saucer stands in the hangar's air; seen from the water, the water takes from it too.
@@ -527,6 +534,8 @@ export function createVisit(
 
 	function draw(now: number) {
 		frame = 0;
+		// A frame asked for before the film went out of sight would bring its sound back.
+		if (film && (!seen || document.hidden)) return;
 		// A film on a phone is drawn thirty times a second, which spares its battery.
 		if (film?.running && small && now - drawn < 30) return invalidate();
 		drawn = now;
@@ -804,7 +813,7 @@ export function createVisit(
 			previous = 0;
 			if (make) {
 				film = make({
-					kit,
+					kit: lent,
 					data,
 					scene,
 					camera,

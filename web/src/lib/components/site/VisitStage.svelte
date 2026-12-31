@@ -94,26 +94,35 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 				if (!response.ok) throw new Error(`${href}: ${response.status}`);
 				return response.json() as Promise<T>;
 			};
+			// Each building is drawn from its own model, the same as on its page. They are asked for as soon
+			// as the site's record names them, while the code is still on its way.
+			const site = read<SiteData>(dataHref).then(async (found) => {
+				await Promise.all(
+					found.buildings.map(async (one) => {
+						one.data = await read<SceneData>(modelDataAddress(one.model));
+					})
+				);
+				return found;
+			});
 			const [data, craft, scene] = await Promise.all([
-				read<SiteData>(dataHref),
+				site,
 				craftHref ? read<SceneData>(craftHref) : null,
-				import('#lib/model/scene/index.ts')
+				import('#lib/model/scene/index.ts'),
+				// Asked for alongside the viewer, so that the village does not wait for it.
+				import('#lib/model/scene/village/visit.ts')
 			]);
 			await new Promise(requestAnimationFrame);
-			// Each building is drawn from its own model, the same as on its page.
-			await Promise.all(
-				data.buildings.map(async (one) => {
-					one.data = await read<SceneData>(modelDataAddress(one.model));
-				})
-			);
 			if (gone) return;
-			visit = scene.createVisit(host!, data, craft, {
+			const made = await scene.createVisit(host!, data, craft, {
 				reducedMotion: less,
 				small: matchMedia('(pointer: coarse), (max-width: 599px), (max-height: 599px)').matches,
 				onReady: () => (phase = 'ready'),
 				onFail: fail,
 				onLabels: (next) => (labels = next)
 			});
+			// Left while its code was on the way.
+			if (gone) return made.destroy();
+			visit = made;
 		} catch (error) {
 			if (gone) return;
 			console.warn(error);
@@ -194,9 +203,6 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 				>{label.text}</span
 			>
 		{/each}
-		{#if films.length && !less}
-			<FilmPlayer site={id} {films} visit={visit!} bind:watching onleave={leaveFilm} />
-		{/if}
 		<div class="mv-tools">
 			<button type="button" aria-label={words.left} onclick={() => visit?.nudge(0.35, 0, 1)}>
 				↺
@@ -226,6 +232,9 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 				</button>
 			{/if}
 		</div>
+		{#if films.length}
+			<FilmPlayer site={id} {films} visit={visit!} bind:watching onleave={leaveFilm} />
+		{/if}
 		<div class="mv-foot" hidden={watching}>
 			<div class="mv-caption" aria-live="polite">
 				<p class="mv-note">{words.ours}</p>

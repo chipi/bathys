@@ -112,6 +112,13 @@ describe('where nothing is marked', () => {
 		expect(read(node, el('p', {}, say('beside')))).toEqual(['beside']);
 	});
 
+	it.each([
+		['a story card', el('p', { class: 'credit' }, say('vent'))],
+		['a card of the Atlas', el('span', { class: 'stamp credit' }, say('vent'))]
+	])('leaves out the credit on %s, which stands under no caption', (_, node) => {
+		expect(read(node, el('p', {}, say('beside')))).toEqual(['beside']);
+	});
+
 	it('reads a caption that is not a credit, and a stamp that is not a caption', () => {
 		expect(
 			read(el('figcaption', {}, say('caption')), el('p', { class: 'stamp' }, say('s')))

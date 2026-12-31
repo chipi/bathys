@@ -3,19 +3,20 @@ import { error } from '@sveltejs/kit';
 import { entryAddress, modelDataAddress, siteDataAddress } from '#lib/address.ts';
 import { modelOf } from '#lib/server/models.ts';
 import { shareImage } from '#lib/server/share.ts';
-import { publishedSites, siteView } from '#lib/server/sites.ts';
+import { publishedSites, siteView, tourOf } from '#lib/server/sites.ts';
+
+// A ship's tour is a view of her model, not a visit.
+const visits = () => publishedSites().filter((site) => !tourOf(site));
 import type { EntryGenerator, PageServerLoad } from './$types';
 
-export const prerender = publishedSites().length > 0;
+export const prerender = visits().length > 0;
 
 export const entries: EntryGenerator = () =>
-	publishedSites().map(({ mission }) => ({ kind: 'mission', id: mission }));
+	visits().map(({ mission }) => ({ kind: 'mission', id: mission }));
 
 export const load: PageServerLoad = ({ params }) => {
 	const site =
-		params.kind === 'mission'
-			? publishedSites().find((found) => found.mission === params.id)
-			: undefined;
+		params.kind === 'mission' ? visits().find((found) => found.mission === params.id) : undefined;
 	if (!site) error(404, 'No visit here');
 	const view = siteView(site);
 	return {

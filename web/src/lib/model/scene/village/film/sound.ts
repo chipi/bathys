@@ -28,6 +28,22 @@ export function createSound(
 	into: AudioNode = context.destination
 ): FilmSound & { close(): void } {
 	const hiss = noise(context);
+	// Everything that runs on by itself, to be stopped when this sound is done with.
+	const running: AudioScheduledSourceNode[] = [];
+	// A silent film asks nothing of the machine: the context rests once the fade is over.
+	let resting: ReturnType<typeof setTimeout> | undefined;
+	let closed = false;
+	function rest(playing: boolean) {
+		if (!playing) {
+			resting ??= setTimeout(() => {
+				if (context.state === 'running') void context.suspend();
+			}, 400);
+			return;
+		}
+		clearTimeout(resting);
+		resting = undefined;
+		if (context.state === 'suspended') void context.resume();
+	}
 	const master = context.createGain();
 	master.gain.value = 0;
 	// Under water the high notes are lost; in air they come back.
@@ -57,6 +73,7 @@ export function createSound(
 		gain.gain.value = 0;
 		source.connect(filter).connect(gain).connect(muffle);
 		source.start();
+		running.push(source);
 		return { filter, gain };
 	};
 	const tone = (type: OscillatorType, frequency: number) => {
@@ -67,6 +84,7 @@ export function createSound(
 		gain.gain.value = 0;
 		source.connect(gain).connect(muffle);
 		source.start();
+		running.push(source);
 		return { source, gain };
 	};
 	const beds = {
@@ -113,30 +131,31 @@ export function createSound(
 	};
 
 	let before = 0;
-	let was = 0;
 	const ease = (node: AudioParam, value: number) =>
 		node.setTargetAtTime(value, context.currentTime, 0.12);
 
 	return {
-		set(on: Sound[], t: number, air: number, playing: boolean) {
+		set(on: Sound[], t: number, air: number, playing: boolean, surfaced = false) {
+			if (closed) return;
+			rest(playing);
 			const has = (name: Sound) => playing && on.includes(name);
 			ease(master.gain, playing ? 1.8 : 0);
 			ease(muffle.frequency, air ? 6000 : 950);
 			// The sea itself, swelling slowly.
-			ease(beds.sea.gain.gain, has('water') && !air ? 0.16 + 0.05 * Math.sin(t * 0.7) : 0);
+			ease(beds.sea.gain.gain, has('water') && !air ? 0.24 + 0.07 * Math.sin(t * 0.7) : 0);
 			// Water slapping at an open hatch, or under a dome.
 			const slap = Math.max(0, Math.sin(t * 2.3) + Math.sin(t * 3.7));
 			ease(beds.lap.gain.gain, has('water') && (air || on.includes('room')) ? 0.05 * slap : 0);
 			const phase = (((t - 1.7) % BREATH.every) + BREATH.every) % BREATH.every;
 			const out = has('breath') && !air && phase < BREATH.out;
-			ease(beds.exhale.gain.gain, out ? 0.22 * (0.6 + 0.4 * Math.sin(t * 31)) : 0);
-			ease(beds.inhale.gain.gain, has('breath') && phase > 2.3 && phase < 3.5 ? 0.09 : 0);
-			ease(beds.room.gain.gain, has('room') ? 0.09 : 0);
+			ease(beds.exhale.gain.gain, out ? 0.3 * (0.6 + 0.4 * Math.sin(t * 31)) : 0);
+			ease(beds.inhale.gain.gain, has('breath') && phase > 2.3 && phase < 3.5 ? 0.13 : 0);
+			ease(beds.room.gain.gain, has('room') ? 0.24 : 0);
 			ease(beds.air.gain.gain, has('dome') ? 0.12 : 0);
 			hum.forEach((one, i) => ease(one.gain.gain, has('dome') ? 0.035 / (i + 1) : 0));
 			ease(beds.motor.gain.gain, has('winch') ? 0.13 * (0.7 + 0.3 * Math.sin(t * 24)) : 0);
-			ease(beds.rush.gain.gain, has('rush') ? 0.18 : 0);
-			ease(pump.gain.gain, has('pump') ? 0.09 : 0);
+			ease(beds.rush.gain.gain, has('rush') ? 0.12 : 0);
+			ease(pump.gain.gain, has('pump') ? 0.062 : 0);
 			// The pump's note rises where one jet takes more than the other, in a turn.
 			ease(pump.source.frequency, on.includes('turn') ? 104 : 88);
 			if (playing && t > before && t - before < 0.3) {
@@ -149,13 +168,21 @@ export function createSound(
 					}
 				}
 				for (const [at, name] of cues) if (at > before && at <= t) play[name](now);
-				if (air && !was) play.splash(now);
+				if (surfaced) play.splash(now);
 			}
 			before = t;
-			was = air;
 		},
 		close() {
-			void context.close();
+			// Down to nothing first: a sound cut off where it stands is heard as a click.
+			const now = context.currentTime;
+			trim.gain.setValueAtTime(trim.gain.value, now);
+			trim.gain.linearRampToValueAtTime(0, now + 0.12);
+			closed = true;
+			clearTimeout(resting);
+			setTimeout(() => {
+				for (const source of running) source.stop();
+				trim.disconnect();
+			}, 200);
 		}
 	};
 }

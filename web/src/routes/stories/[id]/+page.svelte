@@ -110,11 +110,7 @@
 					{/each}
 				</ol>
 			</section>
-			<Cite
-				title={story.title}
-				path={storyAddress(story.id)}
-				date={story.reviewedOn && words.date(story.reviewedOn)}
-			/>
+			<Cite title={story.title} path={storyAddress(story.id)} />
 		</footer>
 	</article>
 </main>

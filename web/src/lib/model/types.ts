@@ -572,7 +572,38 @@ export interface ShippedScene {
 	hatch?: { note: string; view_box: string; svg: string };
 	// The sea floor of the dive, where the scene has one in place of the flat floor.
 	bottom?: Bottom;
+	// A bare soft floor: built in code for the dive it belongs to, seen from outside or from a window.
+	plain?: Plain;
+	// The floor of a rift, where the scene has that instead: lava, warm water and what lives by it.
+	rift?: Rift;
 }
+
+export interface Plain {
+	// The lamps' colour, and what the water takes of red, green and blue in each metre.
+	lamp: string;
+	loss: Point;
+	// What each stop shows, by the stop's id.
+	sights: Record<string, Sight>;
+	// The line over the picture that says what of it is ours, and the longer one under it.
+	ours?: string;
+	outside?: string;
+}
+
+export interface Rift {
+	// The depth of the floor under her, in metres.
+	datum_m: number;
+	ours: string;
+	outside: string;
+	// How far the living area reaches from its middle.
+	radius_m: number;
+	// The height of a fault step in the floor.
+	step_m: number;
+	// As over a bottom; `up` is how far above the floor she hangs.
+	stops: Record<string, BottomStop>;
+}
+
+export type Sight =
+	'pale-shape' | 'shrimp' | 'jellies' | 'thinning' | 'amphipods' | 'close-life' | 'oiled-window';
 
 /** A place on the bottom: metres east and north of the landing point. */
 export type Spot = [number, number];

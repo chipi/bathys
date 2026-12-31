@@ -154,7 +154,6 @@ export interface ArticleView {
 	terms: Address[];
 	more: { label: string; href: string | null }[];
 	sources: { label: string; url: string }[];
-	reviewed: string | null;
 	previous: Address | null;
 	next: Address | null;
 }

@@ -9,6 +9,7 @@ import { entries as entryPages } from '../atlas/[kind]/[id]/+page.server';
 import { entries as featurePages } from '../atlas/[kind]/[id]/story/+page.server';
 import { entries as modelPages } from '../atlas/[kind]/[id]/model/+page.server';
 import { entries as divePages } from '../atlas/[kind]/[id]/model/dive/+page.server';
+import { entries as tourPages } from '../atlas/[kind]/[id]/model/tour/+page.server';
 import { entries as visitPages } from '../atlas/[kind]/[id]/visit/+page.server';
 import * as colophonRoute from '../colophon/+page.server';
 import Colophon from '../colophon/+page.svelte';
@@ -76,6 +77,7 @@ describe('the pages for sources and credits', () => {
 			...(await featurePages()).map(({ kind, id }) => `/atlas/${kind}/${id}/story`),
 			...(await modelPages()).map(({ kind, id }) => `/atlas/${kind}/${id}/model`),
 			...(await divePages()).map(({ kind, id }) => `/atlas/${kind}/${id}/model/dive`),
+			...(await tourPages()).map(({ kind, id }) => `/atlas/${kind}/${id}/model/tour`),
 			...(await visitPages()).map(({ kind, id }) => `/atlas/${kind}/${id}/visit`)
 		]);
 		const { html } = four();

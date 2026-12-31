@@ -189,8 +189,11 @@ its plate (`skin`). A figure with a scale of its own takes the buttons alone (`l
 			/>
 			<i class="dl-thumb" style:left={across(time)} style:top={down(time)}></i>
 			{#if over !== null && stopNames?.[over]}
-				<span class="dl-tip dl-stop-tip" style:left={across(stops[over])} aria-hidden="true"
-					>{stopNames[over]}</span
+				<span
+					class="dl-tip dl-stop-tip"
+					style:--at={fraction(stops[over], length)}
+					style:left={across(stops[over])}
+					aria-hidden="true">{stopNames[over]}</span
 				>
 			{/if}
 		</div>
@@ -411,8 +414,15 @@ its plate (`skin`). A figure with a scale of its own takes the buttons alone (`l
 		font-weight: 600;
 		pointer-events: none;
 	}
+	/* A stop's name stays on the stage: it starts at the first stop and ends at the last. */
 	.dl-stop-tip {
 		bottom: 100%;
+		translate: calc(var(--at) * -100%) 0;
+	}
+	/* The first button stands at the edge of a phone: its bubble starts where it does. */
+	.dl-sea .dl-buttons button:first-child .dl-tip {
+		left: 0;
+		translate: none;
 	}
 	/* The controls stand back; the time and the stop's name stay readable. */
 	.dl-quiet .dl-buttons,
