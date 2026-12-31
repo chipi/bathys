@@ -12,6 +12,8 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    func,
+    Index,
     Integer,
     JSON,
     MetaData,
@@ -20,6 +22,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 
 metadata = MetaData()
 
@@ -321,4 +324,31 @@ ocean_run = Table(
     CheckConstraint(
         "status IN ('running', 'succeeded', 'failed', 'stale')", name="ocean_run_status_check"
     ),
+)
+
+#: A source's numbers by period, as its provider labels the period (``values``).
+ocean_series_value = Table(
+    "ocean_series_value",
+    metadata,
+    Column("series_id", Text, primary_key=True),
+    Column("period", Text, primary_key=True),
+    Column("value", Float, nullable=False),
+    Column("fetched_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+#: What the platform stores as an item: sentences computed from the numbers held (``records``).
+ocean_record = Table(
+    "ocean_record",
+    metadata,
+    Column("natural_id", Text, primary_key=True),
+    Column("content_type", Text, nullable=False),
+    Column("source", Text, nullable=False),
+    Column("period", Text, nullable=False),
+    Column("title", Text, nullable=False),
+    Column("text", Text, nullable=False),
+    Column("figures", JSONB, nullable=False),
+    Column("url", Text, nullable=False),
+    Column("published_at", DateTime(timezone=True), nullable=False),
+    Column("first_seen_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Index("ocean_record_source", "source", "period"),
 )

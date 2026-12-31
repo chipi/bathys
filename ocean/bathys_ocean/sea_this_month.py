@@ -12,7 +12,7 @@ from typing import Callable
 import httpx
 import numpy as np
 
-from . import interactive_build as built, named_areas, products, sea_month
+from . import interactive_build as built, named_areas, products, sea_month, values
 from .sea_slices import encode, ENCODE as SLICES, fill, LEVELS
 
 ID = "sea-this-month"
@@ -137,12 +137,23 @@ def build(out: Path, month: sea_month.Month) -> built.Bundle:
     return products.write(out, ID, method, month.inputs, said, layers_of(month))
 
 
+def keep_month(numbers: dict[str, float], year: int, month: int) -> None:
+    """The month's numbers beside those of the months before it."""
+    from podcast_scraper.db.engines import rw_engine
+
+    with rw_engine().begin() as conn:
+        for name, value in numbers.items():
+            held = values.held(conn, name)
+            values.replace(conn, name, held | {f"{year}-{month:02d}": value})
+
+
 def publish(
     root: Path,
     http: httpx.Client,
     today: date | None = None,
     stand: Callable = products.stand,
     download: sea_month.Download | None = None,
+    keep: Callable[[dict, int, int], None] = keep_month,
 ) -> int:
     download = download or sea_month.web_download(http)
     today = today or datetime.now(timezone.utc).date()
@@ -151,6 +162,9 @@ def publish(
     usual = sea_month.read_usual(root, download)
     month = sea_month.read_month(root, year, number, usual, download)
     method = f"{sea_month.METHOD_VERSION}-bundle-v3"
+    check(month)
+    warm = equator(month)["warm"]
+    keep({"equator-warmest": warm["value"], "equator-warmest-depth": warm["depth"]}, year, number)
     if products.manifest_of(ID, method, month.inputs)[1] == products.current_rev(out, ID):
         return 0
     bundle = build(out, month)

@@ -28,7 +28,7 @@ from typing import Callable
 import httpx
 import numpy as np
 
-from . import dayfile, interactive_build as built, products, sea_ice_data as data
+from . import dayfile, interactive_build as built, products, sea_ice_data as data, values
 
 ID = "sea-ice"
 JOB = "sea-ice"
@@ -232,14 +232,33 @@ def published_day(out: Path) -> date | None:
         return None
 
 
-def build(root: Path, out: Path, fetch: Fetch) -> tuple[built.Bundle, list[Held]]:
+Extents = dict[str, dict[date, float]]
+
+
+def kept_extents(daily: Extents) -> Extents:
+    """The daily extents, held in ``ocean_series_value`` and read back."""
+    held = values.kept(
+        {
+            f"sea-ice-extent-{h}": {d.isoformat(): v for d, v in of.items()}
+            for h, of in daily.items()
+        }
+    )
+    return {
+        h: {date.fromisoformat(d): v for d, v in sorted(held[f"sea-ice-extent-{h}"].items())}
+        for h in daily
+    }
+
+
+def build(
+    root: Path, out: Path, fetch: Fetch, hold: Callable[[Extents], Extents] = lambda daily: daily
+) -> tuple[built.Bundle, list[Held]]:
     """The bundle of the newest day the provider's tables all reach, written under its revision.
-    Nothing is named as current here."""
+    Nothing is named as current here. ``hold`` keeps the daily extents and gives them back."""
     raw = root / "raw" / "nsidc"
     tables: dict[str, dict[str, Held]] = {}
     for h in data.GRIDS:
         tables[h] = {k: keep(raw, u, _required(fetch, u)) for k, u in table_urls(h).items()}
-    daily = {h: data.read_daily(t["daily"].body.decode("utf-8")) for h, t in tables.items()}
+    daily = hold({h: data.read_daily(t["daily"].body.decode("utf-8")) for h, t in tables.items()})
     climatology = {
         h: data.read_climatology(t["climatology"].body.decode("utf-8")) for h, t in tables.items()
     }
@@ -321,7 +340,7 @@ def publish(root: Path, fetch: Fetch) -> int:
     database made anew holds other ids than the pointer."""
     out = built.bundles_dir(root)
     before = products.current_rev(out, ID)
-    bundle, held = build(root, out, fetch)
+    bundle, held = build(root, out, fetch, kept_extents)
     shown = date.fromisoformat(json.loads((bundle.folder / "data.json").read_bytes())["shown"])
     products.stand(
         out,

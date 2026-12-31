@@ -15,7 +15,7 @@ from bathys_ocean import products, sea_month, sea_this_month
 def test_in_january_the_newest_month_is_the_year_befores(tmp_path, today):
     (tmp_path / "theirs").mkdir()
     provider = Provider(tmp_path / "theirs", months=((2026, 11, 1.5), (2026, 12, 2.0)))
-    stood = []
+    stood, kept = [], []
 
     changed = sea_this_month.publish(
         tmp_path / "ours",
@@ -23,11 +23,13 @@ def test_in_january_the_newest_month_is_the_year_befores(tmp_path, today):
         today=today,
         stand=lambda out, bundle, dataset, start, end: stood.append((bundle, start, end)),
         download=provider,
+        keep=lambda numbers, year, month: kept.append((year, month, sorted(numbers))),
     )
 
     bundle, start, end = stood[0]
     said = json.loads((bundle.folder / "data.json").read_bytes())
     assert changed == 1
+    assert kept == [(2026, 12, ["equator-warmest", "equator-warmest-depth"])]
     assert (said["year"], said["month"]) == (2026, 12)
     assert (start, end) == (date(2026, 12, 1), date(2026, 12, 31))
 

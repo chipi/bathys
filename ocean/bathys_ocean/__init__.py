@@ -32,9 +32,21 @@ def _job_kinds() -> dict:
 
 
 def _data_jobs() -> dict[str, DataJob]:
-    from . import data_jobs
+    from . import data_jobs, feeds
 
-    return data_jobs.DATA_JOBS
+    return {**data_jobs.DATA_JOBS, **feeds.JOBS}
+
+
+def _content_types() -> Sequence:
+    from . import item_types
+
+    return item_types.TYPES
+
+
+def _transports() -> Sequence:
+    from . import item_types
+
+    return item_types.TRANSPORTS
 
 
 def _cli() -> dict:
@@ -55,6 +67,7 @@ def _cli() -> dict:
         obs,
         ocean_floats,
         places_today,
+        records,
         reef_heat,
         sea_ice,
         sea_slices,
@@ -94,6 +107,7 @@ def _cli() -> dict:
         "sea-slices": CliCommand(parse=sea_slices.parse, run=sea_slices.run_cli),
         "sea-this-month": CliCommand(parse=sea_this_month.parse, run=sea_this_month.run_cli),
         "sea-under": CliCommand(parse=sea_under.parse, run=sea_under.run_cli),
+        "records-write": CliCommand(parse=records.parse, run=records.run_cli),
         "slow-records": CliCommand(parse=slow_records.parse, run=slow_records.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
@@ -106,5 +120,7 @@ EXTENSION = Extension(
     database=_database(),
     job_kinds=_job_kinds(),
     data_jobs=_data_jobs(),
+    content_types=_content_types,
+    transports=_transports,
     cli_commands=_cli(),
 )

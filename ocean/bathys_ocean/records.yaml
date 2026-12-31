@@ -1,0 +1,114 @@
+# What the platform is told of each source (ADR-033): one entry for a source's records. The numbers
+# are held in this extension's tables; a sentence is computed from them by `records.py`, never by a
+# model.
+#   type     the content type its items have (`item_types.py`)
+#   dataset  whose numbers they are
+#   form     how a figure is found in the numbers, and which sentence of `say` it takes: a function
+#            of `record_forms.py`, which names the words a sentence may use
+#   series   what the form reads
+#   credit   the last line of every record
+records:
+  sea-level:
+    type: ocean_measurement
+    dataset: cu-gmsl
+    form: year_mean
+    series: sea-level
+    title: Sea level in {year}
+    say:
+      up: "The world's sea level stood {by:.1f} mm higher on average in {year} than in {before}."
+      down: "The world's sea level stood {by:.1f} mm lower on average in {year} than in {before}."
+      same: "The world's sea level stood as high on average in {year} as in {before}."
+    credit: "Computed by Bathys from the sea level record of the University of Colorado."
+  ocean-heat:
+    type: ocean_measurement
+    dataset: noaa-ncei-ocean-heat
+    form: ocean_heat
+    series: heat-2000
+    title: The heat held in the ocean in {year}
+    say:
+      up: "The upper 2,000 m of the ocean held {by:.0f} zettajoules more heat in {year} than in {before}."
+      down: "The upper 2,000 m of the ocean held {by:.0f} zettajoules less heat in {year} than in {before}."
+      same: "The upper 2,000 m of the ocean held as much heat in {year} as in {before}."
+    credit: "Computed by Bathys from the ocean heat content of NOAA NCEI."
+  acidity:
+    type: ocean_measurement
+    dataset: hot-surface-co2
+    form: voyages_mean
+    series: aloha-ph
+    title: The acidity of the sea off Hawaii in {year}
+    say:
+      up: "At station ALOHA, off Hawaii, the surface water had a pH of {value:.3f} on average over the voyages of {year}: less acid than in {before}, at {earlier:.3f}."
+      down: "At station ALOHA, off Hawaii, the surface water had a pH of {value:.3f} on average over the voyages of {year}: more acid than in {before}, at {earlier:.3f}."
+      same: "At station ALOHA, off Hawaii, the surface water had a pH of {value:.3f} on average over the voyages of {year}, as in {before}."
+    credit: "Computed by Bathys from the Hawaii Ocean Time-series."
+  sea-ice-arctic:
+    type: ocean_measurement
+    dataset: nsidc-g02135-v4
+    form: summer_ice
+    series: sea-ice-extent-N
+    title: Arctic sea ice in the summer of {year}
+    say:
+      up: "Arctic sea ice covered {value:.2f} million km² at its smallest in {year}, more than the {earlier:.2f} million km² of {before}."
+      down: "Arctic sea ice covered {value:.2f} million km² at its smallest in {year}, less than the {earlier:.2f} million km² of {before}."
+      same: "Arctic sea ice covered {value:.2f} million km² at its smallest in {year}, as in {before}."
+    credit: "Computed by Bathys from the Sea Ice Index of the National Snow and Ice Data Center."
+  sea-ice-antarctic:
+    type: ocean_measurement
+    dataset: nsidc-g02135-v4
+    form: summer_ice
+    series: sea-ice-extent-S
+    title: Antarctic sea ice in the summer of {year}
+    say:
+      up: "Antarctic sea ice covered {value:.2f} million km² at its smallest in {year}, more than the {earlier:.2f} million km² of {before}."
+      down: "Antarctic sea ice covered {value:.2f} million km² at its smallest in {year}, less than the {earlier:.2f} million km² of {before}."
+      same: "Antarctic sea ice covered {value:.2f} million km² at its smallest in {year}, as in {before}."
+    credit: "Computed by Bathys from the Sea Ice Index of the National Snow and Ice Data Center."
+  reef-heat:
+    type: ocean_measurement
+    dataset: noaa-crw-5km-v3.1
+    form: reefs_at_eight
+    series: reef-heat-year
+    title: "{reef}: 8 heat weeks in {year}"
+    say:
+      reached: "The heat built up at {reef} has reached 8 heat weeks in {year}, the mark at which sensitive corals begin to die."
+    credit: "Computed by Bathys from the degree heating weeks of NOAA Coral Reef Watch."
+  under-the-equator:
+    type: ocean_measurement
+    dataset: scripps-rg-argo
+    form: under_equator
+    series: equator-warmest
+    title: Under the surface of the Pacific in {month}
+    say:
+      warm: "Along the Equator in the Pacific, the water under the surface was up to {value:.1f} °C warmer than usual in {month}, {depth:.0f} m down."
+    credit: "Computed by Bathys from the Argo floats, as mapped by Roemmich and Gilson."
+  sea-surface:
+    type: ocean_measurement
+    dataset: noaa-oisst-v2.1-avhrr
+    form: surface_month
+    series: anom
+    title: The sea surface in {month}
+    say:
+      up: "The surface of the sea between 60° S and 60° N was {by:.2f} °C warmer than usual in {month}."
+      down: "The surface of the sea between 60° S and 60° N was {by:.2f} °C cooler than usual in {month}."
+      same: "The surface of the sea between 60° S and 60° N was as warm as usual in {month}."
+    credit: "Computed by Bathys from NOAA OISST v2.1. Usual is the mean of 1971 to 2000."
+  marine-heatwaves:
+    type: ocean_event
+    dataset: noaa-oisst-v2.1-avhrr
+    form: heatwaves
+    series: 1982-2011
+    title: "{title}"
+    say:
+      began: "A severe marine heatwave that began on {began} near {where} has covered {area:.1f} million km²."
+      ended: "The severe marine heatwave that began on {began} near {where} ended on {ended}. At its largest it covered {area:.1f} million km²."
+    credit: "Found by Bathys in the daily temperatures of NOAA OISST v2.1, against 1982 to 2011."
+  el-nino:
+    type: ocean_event
+    dataset: noaa-oisst-v2.1-avhrr
+    form: el_nino
+    series: el-nino
+    title: "{title}"
+    say:
+      began: "An El Niño is under way in the Pacific, since {began}, by Bathys's reading of the daily temperatures."
+      ended: "The El Niño that began on {began} is over, by Bathys's reading of the daily temperatures."
+    credit: "Found by Bathys in the daily temperatures of NOAA OISST v2.1."

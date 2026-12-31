@@ -21,4 +21,4 @@ ocean = "bathys_ocean:EXTENSION"
 include = ["bathys_ocean*"]
 
 [tool.setuptools.package-data]
-bathys_ocean = ["db/script.py.mako"]
+bathys_ocean = ["db/script.py.mako", "*.yaml"]

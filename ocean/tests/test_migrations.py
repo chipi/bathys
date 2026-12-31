@@ -60,8 +60,10 @@ def test_the_newest_migrations_downgrade_and_upgrade_again(database: None) -> No
         head = {table.name for table in metadata.tables.values()}
         held = move(command.upgrade, "head")
         assert head <= held
+        below_0016 = move(command.downgrade, "ocean_0015_float_count")
+        assert held - below_0016 == {"ocean_series_value", "ocean_record"}
         below_0013 = move(command.downgrade, "ocean_0012_detection")
-        assert held - below_0013 == {"ocean_place_heatwave", "ocean_float_count"}
+        assert below_0016 - below_0013 == {"ocean_place_heatwave", "ocean_float_count"}
         below_0012 = move(command.downgrade, "ocean_0011_floats")
         assert below_0013 - below_0012 == {
             "ocean_detection_day",
