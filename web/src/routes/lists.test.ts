@@ -74,6 +74,10 @@ interface Feature extends Record_ {
 const KINDS = ['place', 'species', 'asset', 'mission', 'organization'];
 const ids = (folder: string) => all<Record_>(folder).map((one) => one.id);
 const written = () => all<Article>('science-article').filter((a) => a.state === 'full');
+// A site is a village, reached from its mission, or a tour, reached from its craft.
+const sites = () => all<{ id: string; mission: string; tour?: string }>('site');
+const villages = () => sites().filter((site) => !site.tour);
+const tours = () => sites().flatMap((site) => (site.tour ? [site.tour] : []));
 
 // Each kind of content: the addresses of its pieces and the list in their own section.
 const LISTS: Record<string, { list: () => Promise<string>; pieces: () => string[] }> = {
@@ -110,7 +114,7 @@ const LISTS: Record<string, { list: () => Promise<string>; pieces: () => string[
 	...(ids('site').length > 0 && {
 		site: {
 			list: async () => {
-				const panels = all<{ id: string; mission: string }>('site').map(async ({ mission }) => {
+				const panels = villages().map(async ({ mission }) => {
 					const params = { kind: 'mission', id: mission };
 					return drawn(
 						'./atlas/[kind]/[id]/+page.svelte',
@@ -120,8 +124,24 @@ const LISTS: Record<string, { list: () => Promise<string>; pieces: () => string[
 				});
 				return (await Promise.all(panels)).join('');
 			},
-			pieces: () =>
-				all<{ id: string; mission: string }>('site').map((s) => `/atlas/mission/${s.mission}/visit`)
+			pieces: () => villages().map((s) => `/atlas/mission/${s.mission}/visit`)
+		}
+	}),
+	// A tour is a view of its craft's model, reached from that model's page.
+	...(tours().length > 0 && {
+		tour: {
+			list: async () => {
+				const models = tours().map(async (id) => {
+					const params = { kind: 'asset', id };
+					return drawn(
+						'./atlas/[kind]/[id]/model/+page@.svelte',
+						await load('./atlas/[kind]/[id]/model/+page.server.ts', params),
+						params
+					);
+				});
+				return (await Promise.all(models)).join('');
+			},
+			pieces: () => tours().map((id) => `/atlas/asset/${id}/model/tour`)
 		}
 	}),
 	// A figure is listed on the landing of Science; a body of content may hold none.

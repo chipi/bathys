@@ -370,6 +370,9 @@ function siteUses(u: Uses) {
 		for (const id of [found.still, found.then_now?.then, found.then_now?.now, ...films]) {
 			if (id) u.use(id, on);
 		}
+		// A tour's page marks each stop on the craft seen from her side.
+		const side = publishedModels().find((model) => model.id === found.tour)?.side;
+		if (side) u.use(side, on);
 		// All but the photograph are renders of ours, credited apart from the generated illustrations.
 		for (const id of [found.still, found.then_now?.then, ...films]) {
 			const at = id && u.key(id);
