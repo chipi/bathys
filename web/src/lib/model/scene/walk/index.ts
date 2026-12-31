@@ -197,7 +197,7 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean) {
 
 	const coral = world.coral!;
 	const roots: [number, number][] = [...coral.at, FAN];
-	mesh(shapes.floor(roots));
+	mesh(shapes.floor(roots, small ? 110 : 180));
 	mesh(shapes.stones(roots));
 	const curves = coral.at.map(([x, z], i) => shapes.whipCurve(x, z, coral.height, i));
 	for (const curve of curves) mesh(shapes.whip(curve));

@@ -8,9 +8,11 @@ export function paint(
 	source: T.BufferGeometry,
 	colour: T.Color | ((at: T.Vector3) => T.Color),
 	sway: (at: T.Vector3) => number = () => 0,
-	along?: (at: T.Vector3) => number
+	along?: (at: T.Vector3) => number,
+	// Pieces that are merged carry no index; a piece that stands alone keeps its own.
+	alone = false
 ) {
-	const geometry = source.index ? source.toNonIndexed() : source;
+	const geometry = source.index && !alone ? source.toNonIndexed() : source;
 	geometry.deleteAttribute('uv');
 	const position = geometry.attributes.position;
 	const tint = new Float32Array(position.count * 3);
@@ -41,15 +43,15 @@ export const heightAt = (x: number, z: number) =>
 	(K.noise(x * 0.35, 1.7, z * 0.35) - 0.5) * 0.14 + (K.noise(x * 1.6, 5.1, z * 1.6) - 0.5) * 0.04;
 
 /** Pale sediment with darker patches of hard ground, more of them where something is rooted. */
-export function floor(roots: [number, number][]) {
-	const g = new K.PlaneGeometry(56, 56, 190, 190).rotateX(-Math.PI / 2);
+export function floor(roots: [number, number][], rows: number) {
+	const g = new K.PlaneGeometry(56, 56, rows, rows).rotateX(-Math.PI / 2);
 	const p = g.attributes.position;
 	for (let i = 0; i < p.count; i++) p.setY(i, heightAt(p.getX(i), p.getZ(i)));
 	g.computeVertexNormals();
 	const pale = new K.Color('#b9b09c');
 	const hard = new K.Color('#514b43');
 	const colour = new K.Color();
-	return paint(g, ({ x, z }) => {
+	const shade = ({ x, z }: T.Vector3) => {
 		let patch = K.step(0.52, 0.68, K.noise(x * 0.55 + 3, 0.4, z * 0.55));
 		for (const [rx, rz] of roots) {
 			const d = Math.hypot(x - rx, z - rz) + (K.noise(x * 4, 2, z * 4) - 0.5) * 0.5;
@@ -57,7 +59,8 @@ export function floor(roots: [number, number][]) {
 		}
 		colour.copy(pale).lerp(hard, patch * 0.85);
 		return colour.multiplyScalar(0.82 + 0.36 * K.noise(x * 7, 9, z * 7));
-	});
+	};
+	return paint(g, shade, undefined, undefined, true);
 }
 
 /** Low broken stones: the hard ground where the coral and the fan are rooted, and a few more. */
