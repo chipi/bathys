@@ -9,7 +9,7 @@ import { DARK } from './abyss/light.ts';
 import { waterAt } from '../water.ts';
 import { buildCraft } from './craft.ts';
 import { createMaterials } from './materials.ts';
-import { createSea, lampsOf } from './sea.ts';
+import { beam, createSea, glimmers, glowTexture, lampsOf } from './sea.ts';
 import { createStage } from './stage.ts';
 import type { Walk } from './walk/index.ts';
 import { kit } from './walk/kit.ts';
@@ -453,7 +453,34 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		import('./plain/index.ts')
 			.then(({ createPlain }) => {
 				if (dead) return;
-				sea = createPlain(data, world, {
+				// Named one by one: handing on the whole of Three.js would keep all of it in the build.
+				const kit = {
+					AdditiveBlending: THREE.AdditiveBlending,
+					BackSide: THREE.BackSide,
+					BufferAttribute: THREE.BufferAttribute,
+					BufferGeometry: THREE.BufferGeometry,
+					CatmullRomCurve3: THREE.CatmullRomCurve3,
+					Color: THREE.Color,
+					DoubleSide: THREE.DoubleSide,
+					Group: THREE.Group,
+					InstancedBufferAttribute: THREE.InstancedBufferAttribute,
+					InstancedBufferGeometry: THREE.InstancedBufferGeometry,
+					Mesh: THREE.Mesh,
+					PlaneGeometry: THREE.PlaneGeometry,
+					PointLight: THREE.PointLight,
+					Points: THREE.Points,
+					RingGeometry: THREE.RingGeometry,
+					ShaderMaterial: THREE.ShaderMaterial,
+					SphereGeometry: THREE.SphereGeometry,
+					SpotLight: THREE.SpotLight,
+					Sprite: THREE.Sprite,
+					SpriteMaterial: THREE.SpriteMaterial,
+					TorusGeometry: THREE.TorusGeometry,
+					TubeGeometry: THREE.TubeGeometry,
+					Vector3: THREE.Vector3
+				};
+				const helpers = { beam, glimmers, glowTexture, lampsOf };
+				sea = createPlain(kit, helpers, data, world, {
 					small: stage.small,
 					reducedMotion: options.reducedMotion
 				});

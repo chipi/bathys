@@ -1,6 +1,6 @@
 // Where a reader outside looks from at each stop of her day: at what the stop's words are about. Metres
 // in the model's frame, x to the bow, y up, z to starboard.
-import * as THREE from 'three';
+import type * as T from 'three';
 import type { Point } from '../../types.ts';
 
 interface Look {
@@ -38,16 +38,21 @@ const LOOKS: Record<string, Look> = {
 };
 
 /** The eye and what it looks at, for a picture as wide as `aspect` times its height. */
-export function lookAt(stop: string, aspect: number, floorY: number) {
+export function lookAt(
+	{ Vector3 }: Pick<typeof T, 'Vector3'>,
+	stop: string,
+	aspect: number,
+	floorY: number
+) {
 	const found = LOOKS[stop];
 	if (!found) return null;
 	const [width, height] = found.half;
 	// The lens takes in 40 degrees from top to bottom; a phone may cut the ends of what is wide.
-	const spread = Math.tan(THREE.MathUtils.degToRad(20));
+	const spread = Math.tan((20 * Math.PI) / 180);
 	const wide = width * (aspect < 1 ? 0.72 : 1);
 	const distance = Math.max(height / spread, wide / (spread * aspect));
-	const aim = new THREE.Vector3(...found.aim);
-	const eye = new THREE.Vector3(...found.from).normalize().multiplyScalar(distance).add(aim);
+	const aim = new Vector3(...found.aim);
+	const eye = new Vector3(...found.from).normalize().multiplyScalar(distance).add(aim);
 	eye.y = Math.max(eye.y, floorY + 0.5);
 	return { eye, aim };
 }

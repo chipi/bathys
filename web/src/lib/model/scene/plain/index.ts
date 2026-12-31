@@ -1,9 +1,45 @@
 // A dive to a flat floor, told from a sphere: her lamps in clear water, an ivory floor as fine as powder, the cloud her landing
 // raises, and what the two men saw from their one window. It stands where the plain sea stands.
-import * as THREE from 'three';
+// Three.js and the plain water's own helpers are handed in: what loads with a dive brings none of it.
+import type * as T from 'three';
 import type { Particles, Point, SceneData, ShippedScene, Sight } from '../../types.ts';
-import { beam, glimmers, glowTexture, lampsOf } from '../sea.ts';
+import type * as sea from '../sea.ts';
 import { lookAt } from './views.ts';
+
+export type Kit = Pick<
+	typeof T,
+	| 'AdditiveBlending'
+	| 'BackSide'
+	| 'BufferAttribute'
+	| 'BufferGeometry'
+	| 'CatmullRomCurve3'
+	| 'Color'
+	| 'DoubleSide'
+	| 'Group'
+	| 'InstancedBufferAttribute'
+	| 'InstancedBufferGeometry'
+	| 'Mesh'
+	| 'PlaneGeometry'
+	| 'PointLight'
+	| 'Points'
+	| 'RingGeometry'
+	| 'ShaderMaterial'
+	| 'SphereGeometry'
+	| 'SpotLight'
+	| 'Sprite'
+	| 'SpriteMaterial'
+	| 'TorusGeometry'
+	| 'TubeGeometry'
+	| 'Vector3'
+>;
+
+export type Helpers = Pick<typeof sea, 'beam' | 'glimmers' | 'glowTexture' | 'lampsOf'>;
+
+let THREE: Kit;
+let beam: Helpers['beam'];
+let glimmers: Helpers['glimmers'];
+let glowTexture: Helpers['glowTexture'];
+let lampsOf: Helpers['lampsOf'];
 
 const LAMPS = 4;
 // Seen from outside, the eye's path through the water is held to this: farther, nothing would be left.
@@ -48,14 +84,14 @@ const NOISE = `float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7)))
 const OUT = `gl_FragColor.rgb = 1.0 - exp(-gl_FragColor.rgb);
   #include <colorspace_fragment>`;
 
-type Uniforms = Record<string, THREE.IUniform>;
+type Uniforms = Record<string, T.IUniform>;
 
 function lit(
 	light: Uniforms,
 	own: Uniforms,
 	vertexShader: string,
 	fragmentShader: string,
-	more: THREE.ShaderMaterialParameters = {}
+	more: T.ShaderMaterialParameters = {}
 ) {
 	return new THREE.ShaderMaterial({
 		uniforms: { ...light, ...own },
@@ -206,7 +242,9 @@ function milk(colour: string) {
       }`,
 		side: THREE.BackSide,
 		transparent: true,
-		depthWrite: false
+		depthWrite: false,
+		// The floor runs out through this sphere: tested against it, the veil would end in a hard line.
+		depthTest: false
 	});
 	const mesh = new THREE.Mesh(new THREE.SphereGeometry(1.5, 32, 20), material);
 	mesh.renderOrder = 12;
@@ -266,7 +304,7 @@ function flecks(light: Uniforms, count: number) {
 }
 
 // The iron shot, pouring in two streams from the tubs' valves.
-function shot(light: Uniforms, valves: THREE.Vector3[]) {
+function shot(light: Uniforms, valves: T.Vector3[]) {
 	const each = 500;
 	const random = seeded(31);
 	const position = new Float32Array(valves.length * each * 3);
@@ -338,7 +376,7 @@ function soft(light: Uniforms, colour: string, alpha: number) {
 // A small red shrimp, 4.5 cm long: a bent body, a tail fan, two long feelers and some legs.
 function shrimp(light: Uniforms) {
 	const group = new THREE.Group();
-	const skin = soft(light, '#d0564a', 1);
+	const skin = soft(light, '#d0564a', 0.98);
 	const thin = soft(light, '#d8786a', 0.7);
 	const line = (points: [number, number, number][], radius: number) =>
 		new THREE.TubeGeometry(
@@ -402,7 +440,7 @@ function shrimp(light: Uniforms) {
 }
 
 // Very small jellyfish: clear bells with a few hairs below.
-function jellies(light: Uniforms, eye: THREE.Vector3, axis: THREE.Vector3) {
+function jellies(light: Uniforms, eye: T.Vector3, axis: T.Vector3) {
 	const random = seeded(67);
 	const group = new THREE.Group();
 	const bell = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.55);
@@ -477,10 +515,14 @@ export interface Now {
 }
 
 export function createPlain(
+	kit: Kit,
+	helpers: Helpers,
 	data: SceneData,
 	world: ShippedScene,
 	{ small, reducedMotion }: { small: boolean; reducedMotion: boolean }
 ) {
+	THREE = kit;
+	({ beam, glimmers, glowTexture, lampsOf } = helpers);
 	const plain = world.plain!;
 	const group = new THREE.Group();
 	const lamps = lampsOf(data);
@@ -516,6 +558,8 @@ export function createPlain(
 	const trails = glimmers(eye, axis);
 	const small_ones = jellies(light, eye, axis);
 	const swimmer = shrimp(light);
+	// Nearer than the veil, and so drawn after it.
+	swimmer.traverse((piece) => (piece.renderOrder = 13));
 	const pale = shape(light);
 	group.add(ground, silt, veil, drifting, pellets, trails, small_ones, swimmer, pale);
 
@@ -547,8 +591,7 @@ export function createPlain(
 		return { spot, spill, cone, glows, power: spot.intensity };
 	});
 
-	const uniforms = (object: THREE.Mesh | THREE.Points) =>
-		(object.material as THREE.ShaderMaterial).uniforms;
+	const uniforms = (object: T.Mesh | T.Points) => (object.material as T.ShaderMaterial).uniforms;
 	// The moment a stop was reached: what swims past does so once, from there.
 	let stop = '';
 	let since = 0;
@@ -564,7 +607,7 @@ export function createPlain(
 			}
 			const passed = reducedMotion ? 0 : clock - since;
 			// Held still, the stop of the sighting shows the landing's cloud and no shape in it.
-			const grown = reducedMotion && sight === 'pale-shape' ? 0.7 : now.grown;
+			const grown = reducedMotion && sight === 'pale-shape' ? 0.55 : now.grown;
 			const floorY = depth - (sight === 'pale-shape' ? Math.min(height, 0.1) : height);
 			light.lampsOn.value = on ? 1 : 0;
 			light.longest.value = near ? 100 : OUTSIDE_PATH;
@@ -582,7 +625,7 @@ export function createPlain(
 			puffs.clock.value = clock;
 			// From outside she is left to be seen through it.
 			puffs.thick.value = (thinning ? 0.55 : 1) * (near ? 1 : leaving ? 0.8 : 0.6);
-			veil.visible = near && on && grown > 0.01 && height < 4;
+			veil.visible = near && on && grown > 0.01 && depth - floorY < 4;
 			const milky = uniforms(veil);
 			milky.amount.value = grown * (thinning ? 0.55 : 0.8);
 			milky.clear.value = thinning ? 0.8 : 0;
@@ -598,7 +641,7 @@ export function createPlain(
 
 			trails.visible = now.glimmer && near && !on;
 			for (const trail of trails.children) {
-				const material = (trail as THREE.Mesh).material as THREE.MeshBasicMaterial;
+				const material = (trail as T.Mesh).material as T.MeshBasicMaterial;
 				material.opacity = 0.15 + 0.6 * Math.max(0, Math.sin(clock * 0.9 + trail.userData.phase));
 			}
 			pellets.visible = on && now.shot;
@@ -641,13 +684,13 @@ export function createPlain(
 				spill.intensity = on ? 2.4 : 0;
 				cone.visible = on;
 				for (const glow of glows) glow.visible = on;
-				(cone.material as THREE.ShaderMaterial).uniforms.floorY.value = floorY;
+				(cone.material as T.ShaderMaterial).uniforms.floorY.value = floorY;
 			}
 		},
 		/** Where the reader outside looks from at a stop. */
 		view(now: { stop: string; feet: number; full: number }, aspect: number) {
 			const height = Math.max(0, (now.full - now.feet) * 0.3048);
-			return lookAt(now.stop, aspect, depth - height);
+			return lookAt(THREE, now.stop, aspect, depth - height);
 		},
 		/** The flecks rise past a craft that sinks; mud rises past it on the way up too. */
 		drift(by: number) {
@@ -657,9 +700,9 @@ export function createPlain(
 		dispose() {
 			texture.dispose();
 			group.traverse((o) => {
-				const drawn = o as THREE.Mesh;
+				const drawn = o as T.Mesh;
 				drawn.geometry?.dispose();
-				(drawn.material as THREE.Material | undefined)?.dispose();
+				(drawn.material as T.Material | undefined)?.dispose();
 			});
 		}
 	};
