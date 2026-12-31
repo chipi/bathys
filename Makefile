@@ -139,6 +139,7 @@ web-static: body $(WEB_DEPS)
 	cd web && env -u NODE_OPTIONS npm run check
 
 web-test: body $(WEB_DEPS)
+	env -u NODE_OPTIONS node web/scripts/pictures.mjs
 	cd web && env -u NODE_OPTIONS npm test -- $(VITEST_ARGS)
 
 web-build: body $(WEB_DEPS)
