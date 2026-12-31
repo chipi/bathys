@@ -11,6 +11,9 @@ const LABEL =
 const OURS =
 	/drafted with|by the reviewer|independent scientific review|reviewed (against its sources|article)|checked against (the )?article/i;
 
+// Our own writing named as what a drawing was judged against.
+const OWN = /\bthe article\b|\barticle['’]s|source pack|reviewed|checked against/i;
+
 const STRINGS = 'src/lib/strings';
 
 function strings(value: unknown, key = ''): string[] {
@@ -44,6 +47,18 @@ describe('lines about drafting and review', () => {
 					.filter((text) => OURS.test(text))
 					.map((text) => `${name}: ${text.slice(-120)}`)
 			);
+
+		expect(found).toEqual([]);
+	});
+
+	// Credits prints what a drawing was checked against, which the sweep above leaves out as `file`.
+	it('stand in no drawing credit, which names only outside references', () => {
+		const drawings: Record<string, { reference?: { file?: string } }> = JSON.parse(
+			readFileSync(join(CONTENT, 'graphics.json'), 'utf8')
+		);
+		const found = Object.entries(drawings)
+			.filter(([, record]) => OWN.test(record.reference?.file ?? ''))
+			.map(([id, record]) => `${id}: ${record.reference?.file}`);
 
 		expect(found).toEqual([]);
 	});

@@ -61,12 +61,14 @@ export function facts(entry: ListEntry): string[] {
 // The colours of the plain bindings that stand where there is no cover.
 export const CLOTHS = 6;
 
+const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+
 export function listView(id: ListId) {
 	const found = lists();
 	// Counted over the whole list, so that two bindings side by side never share a colour.
 	let bound = 0;
 	return {
-		reviewed: found?.reviewed ? found.reviewed.on : null,
+		reviewed: found?.reviewed ? day.format(new Date(found.reviewed.on)) : null,
 		sections: listSections(id).map(({ entries, ...section }) => ({
 			...section,
 			entries: entries.map((entry) => {
