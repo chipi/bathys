@@ -90,7 +90,10 @@ const PARTS_OF_A_SCENE = [
 function apartOf({ apart, parts }: ModelFile): Apart | undefined {
 	if (!apart) return undefined;
 	const { rows, inner, ...rest } = apart;
-	const drawn = parts.filter((part) => part.modelled && part.shape !== 'paint');
+	// The seams between planks are a surface's finish, and no piece to lay out by itself.
+	const drawn = parts.filter(
+		(part) => part.modelled && part.shape !== 'paint' && !part.params?.ribbons
+	);
 	const of = (system: string) => drawn.filter((part) => part.system === system).map(({ id }) => id);
 	return {
 		...rest,

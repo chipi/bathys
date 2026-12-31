@@ -30,6 +30,8 @@
 	let layout = $state<Layout>('exploded');
 	let moving = $state(false);
 	let less = $state(false);
+	// A ship's many thin dark fittings are lost on the dark board without a pale rim.
+	let afloat = $state(false);
 	let rows = $state.raw<{ name: string; pieces: Piece[] }[]>([]);
 	let selected = $state<string | null>(null);
 	let host = $state<HTMLElement>();
@@ -88,6 +90,7 @@
 			await new Promise(requestAnimationFrame);
 			if (gone) return;
 			less = matchMedia('(prefers-reduced-motion: reduce)').matches;
+			afloat = !!data.water;
 			viewer = scene.createPull(host!, data, {
 				reducedMotion: less,
 				small: matchMedia('(pointer: coarse), (max-width: 599px), (max-height: 599px)').matches,
@@ -206,6 +209,7 @@
 			{rows}
 			{parts}
 			{selected}
+			rim={afloat}
 			picture={viewer.picture}
 			onselect={(id) => (selected = id)}
 		/>

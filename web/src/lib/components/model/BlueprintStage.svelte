@@ -179,7 +179,7 @@
 					<!-- A ground of the paper's colour, so that no line of the craft runs through the words. -->
 					<rect />
 					<text {@attach ground(word.text)} text-anchor="middle"
-						>{word.text}<tspan class="bp-ref" dy="-4"> {word.ref}</tspan></text
+						>{word.text}<tspan class="bp-ref" dy="-4"> {word.ref ?? ''}</tspan></text
 					>
 				</g>
 			{/each}
@@ -190,6 +190,11 @@
 	<p class="bp-scale">
 		<span style:inline-size="{bar.pixels}px"></span>{bp.metres(bar.metres)}
 	</p>
+{/if}
+{#if drawn?.marks.rooms.length}
+	<ol class="bp-rooms">
+		{#each drawn.marks.rooms as room (room)}<li>{room}</li>{/each}
+	</ol>
 {/if}
 {#if part}<div class="bp-card"><PartCard {modelId} {part} onclose={() => mark(null)} /></div>{/if}
 {#if phase !== 'ready'}
@@ -301,6 +306,13 @@
 		block-size: 7px;
 		border: 1px solid #9cc3d2;
 		border-block-start: 0;
+	}
+	.bp-rooms {
+		columns: 2;
+		margin: 8px 0 0;
+		padding-inline-start: 1.6em;
+		font-size: 0.8rem;
+		color: var(--muted);
 	}
 	.bp-state {
 		color: var(--muted);

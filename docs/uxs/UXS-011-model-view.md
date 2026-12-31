@@ -147,6 +147,7 @@ sheet only where the cut side is seen alone, at 18 px to a metre or more.
 | Picture | as tall as the chosen views need, at most 80% of the screen; three views one under another under 700px |
 | One view | the wheel looks closer once it has been pressed, and a drag moves it |
 | A part | a press marks it in the accent and opens its card |
+| Names that do not fit | a cut side too small for names numbers its places and names them under the drawing; a figure stood on end that would be cut off or lie over a view's name is left to the list |
 | Under the drawing | the craft's name block; the figures in words and the sources of the numbers, both folded |
 
 ## The dive
