@@ -91,8 +91,10 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	// What the model says of its own views and of each stop; read with the geometry.
 	let world = $state.raw<SceneData['scene']>();
 	let chosen = $state<'out' | 'sphere'>();
-	// A stop that shows something at the window opens there, until the reader has chosen a side.
-	const side = $derived(chosen ?? (world?.plain?.sights[stop.id] ? 'sphere' : 'out'));
+	// The plain floor where a pale shape was reported: its rules are its own, not those of another plain.
+	const oval = $derived(Object.values(world?.plain?.sights ?? {}).includes('pale-shape'));
+	// There, a stop that shows something at the window opens there, until the reader has chosen a side.
+	const side = $derived(chosen ?? (oval && world?.plain?.sights[stop.id] ? 'sphere' : 'out'));
 	let inner = $state<'window' | 'cabin'>('window');
 	let labels = $state.raw<Label[]>([]);
 	const moment = $derived(world?.moments?.[stop.id]);
@@ -103,7 +105,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	);
 	// The window's note says what it is; the rest of it is of the pale shape, at that stop alone.
 	const windowNote = $derived(
-		world?.plain && world.plain.sights[stop.id] !== 'pale-shape'
+		oval && world?.plain?.sights[stop.id] !== 'pale-shape'
 			? world.window && firstSentence(world.window.note)
 			: world?.window?.note
 	);
@@ -346,7 +348,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 							<p>{stop.text}</p>
 							{#if seen}<p><Latin text={seen} /></p>{/if}
 							{#if drawn?.outside}<p>{drawn.outside}</p>{/if}
-							{#if world?.plain}
+							{#if oval}
 								{#each stop.told as one (one.label)}
 									{#if one.href}<p><a href={one.href}>{one.label}</a></p>{/if}
 								{/each}
