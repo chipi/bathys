@@ -116,7 +116,7 @@
 				{/each}
 			</ol>
 			<p>
-				{#if photos}{feature.photos(photos)}{/if}
+				{#if photos}<span class="credit">{feature.photos(photos)}</span>{/if}
 				{#if view.route?.base}{feature.ourMap}{/if}
 				{#if drawn}{feature.sketches}{/if}
 				{#if view.creditsHref}<a href={view.creditsHref}>{feature.credits}</a>{/if}

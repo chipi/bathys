@@ -260,7 +260,7 @@ const credits = () =>
 		];
 	});
 
-let credited: [string, string][];
+let marksInCredits: [string, string][];
 let notes: LensNote[];
 let found: Map<string, string[]>;
 let panels: Map<string, string[]>;
@@ -273,20 +273,25 @@ beforeAll(async () => {
 	found = new Map([...made.pages].map(([address, html]) => [address, marked(html)]));
 	panels = new Map([...made.panels].map(([address, html]) => [address, marked(html)]));
 	const said = credits();
-	credited = [...made.pages].flatMap(([address, html]) =>
-		textOf(html)
-			.map((run) => run.replace(/\s+/g, ' '))
-			.filter((run) => said.some((credit) => run.includes(credit)))
-			.map((run): [string, string] => [address, run.trim()])
-	);
+	marksInCredits = [...made.pages].flatMap(([address, html]) => {
+		const runs = textOf(html).map((run) => run.replace(/\s+/g, ' '));
+		return findMarks(runs, notes)
+			.filter(({ run, start, end }) =>
+				said.some((credit) => {
+					const at = runs[run].indexOf(credit);
+					return at >= 0 && start >= at && end <= at + credit.length;
+				})
+			)
+			.map(({ run }): [string, string] => [address, runs[run].trim()]);
+	});
 }, 300_000);
 
 const without = (from: Map<string, string[]>) =>
 	[...from].filter(([, terms]) => !terms.length).map(([address]) => address);
 
 describe('a picture’s credit', () => {
-	it('is read by the Lens on no page', () => {
-		expect(credited).toEqual([]);
+	it('holds a mark of the Lens on no page', () => {
+		expect(marksInCredits).toEqual([]);
 	});
 });
 
