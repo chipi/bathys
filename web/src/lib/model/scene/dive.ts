@@ -1,11 +1,16 @@
 // A craft on its dive, seen from outside: the water at the depth of the hour, the craft in it, its lamps.
 // It holds no time: the page says the minute, and the scene draws it.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Particles, SceneData } from '../types.ts';
-import type { createPlain } from './plain/index.ts';
-import { createAbyss } from './abyss/index.ts';
+import { createAbyss, type Abyss } from './abyss/index.ts';
 import type { Placed } from './abyss/ground.ts';
-import { DARK } from './abyss/light.ts';
+import { createLight, DARK } from './abyss/light.ts';
+import { noise, seeded, step } from './abyss/noise.ts';
+import { shrimp, tinted } from './abyss/shapes.ts';
+import { sparks } from './abyss/water.ts';
+import type { Kit } from './dsc/kit.ts';
+import type { createPlain } from './plain/index.ts';
 import type { createRift } from './rift/index.ts';
 import { kit as riftKit } from './rift/kit.ts';
 import { waterAt } from '../water.ts';
@@ -37,6 +42,48 @@ export interface Moment {
 
 // How long the water moves on after a stop is reached or the picture is touched, in milliseconds.
 const ALIVE = 12_000;
+
+// What a floor fetched apart from the viewer is built with: it may not load Three.js of its own.
+const trenchKit: Kit = {
+	THREE: {
+		AdditiveBlending: THREE.AdditiveBlending,
+		BufferAttribute: THREE.BufferAttribute,
+		BufferGeometry: THREE.BufferGeometry,
+		CanvasTexture: THREE.CanvasTexture,
+		CircleGeometry: THREE.CircleGeometry,
+		Color: THREE.Color,
+		ConeGeometry: THREE.ConeGeometry,
+		Float32BufferAttribute: THREE.Float32BufferAttribute,
+		FramebufferTexture: THREE.FramebufferTexture,
+		Group: THREE.Group,
+		IcosahedronGeometry: THREE.IcosahedronGeometry,
+		InstancedBufferAttribute: THREE.InstancedBufferAttribute,
+		InstancedBufferGeometry: THREE.InstancedBufferGeometry,
+		InstancedMesh: THREE.InstancedMesh,
+		MathUtils: THREE.MathUtils,
+		Matrix4: THREE.Matrix4,
+		Mesh: THREE.Mesh,
+		MeshBasicMaterial: THREE.MeshBasicMaterial,
+		PlaneGeometry: THREE.PlaneGeometry,
+		PointLight: THREE.PointLight,
+		Quaternion: THREE.Quaternion,
+		Scene: THREE.Scene,
+		ShaderMaterial: THREE.ShaderMaterial,
+		SphereGeometry: THREE.SphereGeometry,
+		Sprite: THREE.Sprite,
+		SpriteMaterial: THREE.SpriteMaterial,
+		Vector2: THREE.Vector2,
+		Vector3: THREE.Vector3
+	},
+	mergeGeometries,
+	createLight,
+	noise,
+	seeded,
+	step,
+	shrimp,
+	tinted,
+	sparks
+};
 
 export type View = 'out' | 'window' | 'cabin';
 
@@ -101,7 +148,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		reducedMotion: options.reducedMotion,
 		stops: options.stops
 	};
-	const abyss = world.bottom
+	let abyss: Abyss | null = world.bottom
 		? createAbyss(world.bottom, lampsOf(data), floorOptions)
 		: world.rift && options.rift
 			? options.rift(world.rift, lampsOf(data), floorOptions, riftKit)
@@ -110,9 +157,13 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	let walk: Walk | null = null;
 	// A flat floor on which a pale shape was reported has water of its own, loaded with its dive.
 	const plain = !!world.window && Object.values(world.plain?.sights ?? {}).includes('pale-shape');
+	// A bare floor with a close look at its small life is drawn by code of its own, fetched with it.
+	const sights = Object.values(world.plain?.sights ?? {});
+	const looks = sights.includes('amphipods') || sights.includes('close-life');
+	const trench = looks && !sights.includes('pale-shape') ? world.plain : null;
 	let sea: ReturnType<typeof createSea> | ReturnType<typeof createPlain> | null =
-		abyss || world.coral || plain ? null : createSea(data, world, stage.small);
-	const deep = !!(abyss || world.coral);
+		abyss || world.coral || plain || trench ? null : createSea(data, world, stage.small);
+	const deep = !!(abyss || world.coral || trench);
 	if (abyss ?? sea) scene.add((abyss ?? sea)!.group);
 	const port = data.parts.find((part) => part.id === world.window?.part);
 	const eye = port?.position && {
@@ -405,6 +456,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		if (plain && !sea) return;
 		const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
 		previous = now;
+		if (trench && !abyss) return;
 		if (sync() && (!moved || view !== 'out')) place();
 		// A walk keeps its own water moving at the stops where something is under way.
 		const held = view === 'out' && !!walk?.awake(moment.stop);
@@ -439,6 +491,23 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	controls.addEventListener('start', wake);
 	canvas.addEventListener('pointerdown', wake);
 	if (deep) controls.minDistance = 0.8;
+	if (trench) {
+		import('./dsc/index.ts')
+			.then(({ createPlain }) => {
+				if (dead) return;
+				abyss = createPlain(trenchKit, trench, world, lampsOf(data), {
+					small: stage.small,
+					reducedMotion: options.reducedMotion,
+					stops: options.stops
+				});
+				scene.add(abyss.group);
+				controls.minDistance = 0.8;
+				arrange();
+				place();
+				invalidate();
+			})
+			.catch(() => dead || options.onFail());
+	}
 	const lost = (event: Event) => {
 		event.preventDefault();
 		options.onFail();

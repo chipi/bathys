@@ -572,17 +572,21 @@ export interface ShippedScene {
 	hatch?: { note: string; view_box: string; svg: string };
 	// The sea floor of the dive, where the scene has one in place of the flat floor.
 	bottom?: Bottom;
-	// A flat floor built for this craft's dive, seen from a sphere's window: its lamps, what the water
-	// takes from their light per metre, and what a stop shows at the window.
-	plain?: {
-		lamp: string;
-		loss: Point;
-		sights: Record<string, Sight>;
-		ours?: string;
-		outside?: string;
-	};
+	// A bare soft floor: built in code for the dive it belongs to, seen from outside or from a window.
+	plain?: Plain;
 	// The floor of a rift, where the scene has that instead: lava, warm water and what lives by it.
 	rift?: Rift;
+}
+
+export interface Plain {
+	// The lamps' colour, and what the water takes of red, green and blue in each metre.
+	lamp: string;
+	loss: Point;
+	// What each stop shows, by the stop's id.
+	sights: Record<string, Sight>;
+	// The line over the picture that says what of it is ours, and the longer one under it.
+	ours?: string;
+	outside?: string;
 }
 
 export interface Rift {
