@@ -657,10 +657,38 @@ function specks(lamps: { at: [number, number, number]; intensity: number }[], sm
 }
 
 // How high the ledge stands at a place, by the face of it that lies there.
-function heightAt({ position, index }: Ground, x: number, z: number, near: number) {
+const squared = new WeakMap<Ground, Map<string, number[]>>();
+
+function squaresOf(ground: Ground) {
+	let found = squared.get(ground);
+	if (found) return found;
+	squared.set(ground, (found = new Map()));
+	const { position, index } = ground;
+	for (let i = 0; i < index.length; i += 3) {
+		const corners = [index[i] * 3, index[i + 1] * 3, index[i + 2] * 3];
+		const span = (k: number) => {
+			const all = corners.map((c) => position[c + k]);
+			return [Math.floor(Math.min(...all)), Math.floor(Math.max(...all))];
+		};
+		const [[x0, x1], [z0, z1]] = [span(0), span(2)];
+		for (let x = x0; x <= x1; x++) {
+			for (let z = z0; z <= z1; z++) {
+				const key = `${x},${z}`;
+				const held = found.get(key);
+				if (held) held.push(i);
+				else found.set(key, [i]);
+			}
+		}
+	}
+	return found;
+}
+
+function heightAt(ground: Ground, x: number, z: number, near: number) {
+	const { position, index } = ground;
 	let found = near;
 	let off = Infinity;
-	for (let i = 0; i < index.length; i += 3) {
+	// A triangle is listed under every square it spans, in its own order: the answer is as before.
+	for (const i of squaresOf(ground).get(`${Math.floor(x)},${Math.floor(z)}`) ?? []) {
 		const [a, b, c] = [index[i] * 3, index[i + 1] * 3, index[i + 2] * 3];
 		const [ax, az] = [position[a], position[a + 2]];
 		if (Math.abs(ax - x) > 3 || Math.abs(az - z) > 3 || position[a + 1] < -14) continue;

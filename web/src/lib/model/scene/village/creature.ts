@@ -5,11 +5,20 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { hide, monotone, paintTexture, sheet, type Section, type Swim } from './beast.ts';
 
 export type Rgb = readonly [number, number, number];
-export const rgb = (hex: string): Rgb => [
-	parseInt(hex.slice(1, 3), 16) / 255,
-	parseInt(hex.slice(3, 5), 16) / 255,
-	parseInt(hex.slice(5, 7), 16) / 255
-];
+// A colour is asked for at every point of a skin: each is read from its letters once.
+const read = new Map<string, Rgb>();
+export const rgb = (hex: string): Rgb => {
+	let found = read.get(hex);
+	if (!found) {
+		found = [
+			parseInt(hex.slice(1, 3), 16) / 255,
+			parseInt(hex.slice(3, 5), 16) / 255,
+			parseInt(hex.slice(5, 7), 16) / 255
+		];
+		read.set(hex, found);
+	}
+	return found;
+};
 export const mix = (a: Rgb, b: Rgb, t: number): Rgb => {
 	const k = THREE.MathUtils.clamp(t, 0, 1);
 	return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];

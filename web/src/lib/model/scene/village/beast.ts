@@ -154,12 +154,17 @@ export function paintTexture(
 	colour: (u: number, v: number) => readonly [number, number, number, number]
 ): THREE.DataTexture {
 	const data = new Uint8Array(width * height * 4);
-	for (let j = 0; j < height; j++) {
-		for (let i = 0; i < width; i++) {
-			const c = colour((i + 0.5) / width, (j + 0.5) / height);
-			for (let k = 0; k < 4; k++) {
-				data[(j * width + i) * 4 + k] = Math.round(THREE.MathUtils.clamp(c[k], 0, 1) * 255);
+	// A short run at a time, so that whoever paints later can stop between two.
+	function* rows() {
+		for (let j = 0; j < height; j++) {
+			for (let i = 0; i < width; i++) {
+				if (i && !(i % 128)) yield;
+				const c = colour((i + 0.5) / width, (j + 0.5) / height);
+				for (let k = 0; k < 4; k++) {
+					data[(j * width + i) * 4 + k] = Math.round(THREE.MathUtils.clamp(c[k], 0, 1) * 255);
+				}
 			}
+			yield;
 		}
 	}
 	const texture = new THREE.DataTexture(data, width, height, THREE.RGBAFormat);
@@ -168,8 +173,40 @@ export function paintTexture(
 	texture.minFilter = THREE.LinearMipmapLinearFilter;
 	texture.generateMipmaps = true;
 	texture.anisotropy = 4;
-	texture.needsUpdate = true;
+	const finish = function* () {
+		yield* rows();
+		texture.needsUpdate = true;
+	};
+	if (putOff) unpainted.push(finish());
+	else {
+		const work = finish();
+		while (!work.next().done);
+	}
 	return texture;
+}
+
+// Pictures asked for but not yet painted. They stay here until someone paints them, whoever asked: an
+// animal's skin that was made once is shared by all who come after.
+const unpainted: Generator<void>[] = [];
+let putOff = false;
+
+/** What `make` returns, its pictures left blank for `painting` to fill. */
+export function paintLater<T>(make: () => T): T {
+	putOff = true;
+	try {
+		return make();
+	} finally {
+		putOff = false;
+	}
+}
+
+/** Paints what was put off, a short run at a step. */
+export function* painting() {
+	while (unpainted.length) {
+		const step = unpainted[0].next();
+		if (step.done) unpainted.shift();
+		else yield;
+	}
 }
 
 // What moves an animal, set by its owner before a frame. The bend runs from `uFrom` to the tail as a

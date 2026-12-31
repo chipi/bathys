@@ -62,23 +62,60 @@ function points(
 	}
 }
 
-// The hard edges of a shape, as points along them: where paint breaks first.
-function edges(geometry: THREE.BufferGeometry, each: (at: V) => void) {
-	const lines = new THREE.EdgesGeometry(geometry, 30);
-	const P = lines.attributes.position;
-	const [a, b] = [v(0, 0, 0), v(0, 0, 0)];
-	for (let i = 0; i < P.count; i += 2) {
-		a.fromBufferAttribute(P, i);
-		b.fromBufferAttribute(P, i + 1);
+// The hard edges of a shape, as points along them: where paint breaks first. An edge is hard where its
+// two faces turn more than 30° from each other, or where it has one face only. Worked here and not by
+// the drawing library, so that a large shell can be left and taken up again.
+function* edges(geometry: THREE.BufferGeometry, each: (at: V) => void) {
+	const P = geometry.attributes.position;
+	const index = geometry.index;
+	const count = index ? index.count : P.count;
+	const limit = Math.cos(THREE.MathUtils.degToRad(30));
+	// Corners in the same place, to a tenth of a millimetre, are one corner.
+	const places = new Map<string, number>();
+	const open = new Map<string, { a: V; b: V; normal: V } | null>();
+	const along = (a: V, b: V) => {
 		for (let k = 0, n = Math.ceil(a.distanceTo(b) / 0.06); k <= n; k++) {
 			each(a.clone().lerp(b, k / n));
 		}
+	};
+	const corner = [v(0, 0, 0), v(0, 0, 0), v(0, 0, 0)];
+	const triangle = new THREE.Triangle(...(corner as [V, V, V]));
+	for (let i = 0; i < count; i += 3) {
+		if (i && !(i % 600)) yield;
+		const ids = corner.map((at, k) => {
+			at.fromBufferAttribute(P, index ? index.getX(i + k) : i + k);
+			const key = `${Math.round(at.x * 1e4)},${Math.round(at.y * 1e4)},${Math.round(at.z * 1e4)}`;
+			let id = places.get(key);
+			if (id === undefined) places.set(key, (id = places.size));
+			return id;
+		});
+		if (ids[0] === ids[1] || ids[1] === ids[2] || ids[2] === ids[0]) continue;
+		const normal = triangle.getNormal(v(0, 0, 0));
+		for (let j = 0; j < 3; j++) {
+			const next = (j + 1) % 3;
+			const back = `${ids[next]}_${ids[j]}`;
+			const met = open.get(back);
+			if (met) {
+				if (normal.dot(met.normal) <= limit) along(corner[j].clone(), corner[next].clone());
+				open.set(back, null);
+			} else if (!open.has(`${ids[j]}_${ids[next]}`)) {
+				open.set(`${ids[j]}_${ids[next]}`, {
+					a: corner[j].clone(),
+					b: corner[next].clone(),
+					normal
+				});
+			}
+		}
 	}
-	lines.dispose();
+	let done = 0;
+	for (const left of open.values()) {
+		if (!(++done % 100)) yield;
+		if (left) along(left.a, left.b);
+	}
 }
 
 // How near each cube of a box is to a seam, a source of rust or a rubbed place, as a texture of three.
-function field(all: Point[], box: THREE.Box3, step: number) {
+function* field(all: Point[], box: THREE.Box3, step: number) {
 	const size = box
 		.getSize(v(0, 0, 0))
 		.divideScalar(step)
@@ -86,7 +123,9 @@ function field(all: Point[], box: THREE.Box3, step: number) {
 	const [w, h, d] = [size.x, size.y, size.z];
 	const data = new Uint8Array(w * h * d * 4);
 	const reach = [0.17, 0.17, 0.4];
+	let done = 0;
 	for (const { at, channel } of all) {
+		if (!(++done % 100)) yield;
 		if (!box.containsPoint(at)) continue;
 		const r = Math.ceil(reach[channel] / step);
 		const x0 = Math.floor((at.x - box.min.x) / step);
@@ -95,13 +134,15 @@ function field(all: Point[], box: THREE.Box3, step: number) {
 		for (let z = Math.max(0, z0 - r); z <= Math.min(d - 1, z0 + r); z++) {
 			for (let y = Math.max(0, y0 - r); y <= Math.min(h - 1, y0 + r); y++) {
 				for (let x = Math.max(0, x0 - r); x <= Math.min(w - 1, x0 + r); x++) {
-					const far = Math.hypot(
-						box.min.x + (x + 0.5) * step - at.x,
-						box.min.y + (y + 0.5) * step - at.y,
-						box.min.z + (z + 0.5) * step - at.z
-					);
-					const value = 255 * Math.max(0, 1 - far / reach[channel]);
 					const i = ((z * h + y) * w + x) * 4 + channel;
+					const dx = box.min.x + (x + 0.5) * step - at.x;
+					const dy = box.min.y + (y + 0.5) * step - at.y;
+					const dz = box.min.z + (z + 0.5) * step - at.z;
+					const far2 = dx * dx + dy * dy + dz * dz;
+					// No root is taken where the cube is already marked nearer than this point can.
+					const most = 1 - data[i] / 255;
+					if (far2 >= reach[channel] * reach[channel] * most * most) continue;
+					const value = 255 * (1 - Math.sqrt(far2) / reach[channel]);
 					if (value > data[i]) data[i] = value;
 				}
 			}
@@ -115,7 +156,7 @@ function field(all: Point[], box: THREE.Box3, step: number) {
 	return { texture, from: box.min.clone(), span };
 }
 
-type Field = ReturnType<typeof field>;
+type Field = ReturnType<typeof field> extends Generator<unknown, infer Made> ? Made : never;
 
 // What a finish is, for the weather: paint, bare steel, lead, a dark matt fitting or a lit pane.
 const KINDS = { paint: 0, steel: 1, lead: 2, dark: 3, pane: 4 } as const;
@@ -497,27 +538,35 @@ export interface Growth {
 	update(hidden: string[], eye: V, near?: number): void;
 }
 
-export function growth(
+export function growth(...asked: Parameters<typeof growing>): Growth {
+	const work = growing(...asked);
+	let step = work.next();
+	while (!step.done) step = work.next();
+	return step.value;
+}
+
+/** The same, a piece of work at a step, so that a page can answer in between. */
+export function* growing(
 	buildings: SiteBuilding[],
 	parts: SitePart[],
 	lamps: Lamps,
 	small: boolean,
 	// The buildings as drawn, whose materials take the weather.
 	drawn: THREE.Object3D[]
-): Growth {
+): Generator<void, Growth> {
 	const random = seeded(58);
 	const all: Point[] = [];
 	// Where the few bodies may sit: at seams and feet, and under rims.
 	const seats: Seat[] = [];
 	const finishes = new Map<string, string>();
 	const rooms = buildings.flatMap((one) => one.rooms ?? []) as Room[];
-	const take = (
+	const take = function* (
 		geometry: THREE.BufferGeometry,
 		id: string,
 		finish: string,
 		of: string,
 		layer?: string
-	) => {
+	) {
 		const kind = kindOf(finish);
 		const painted = kind !== undefined && kind !== KINDS.pane;
 		const feeds: (0 | 1 | 2)[] = [];
@@ -530,10 +579,12 @@ export function growth(
 			});
 		}
 		if (!painted) return;
-		edges(geometry, (at) => {
+		yield;
+		yield* edges(geometry, (at) => {
 			// No seam deep in a dry room gathers rust. A seam's point has no face: only its place counts.
 			if (!indoors(rooms, at, null)) all.push({ at, channel: 0 });
 		});
+		yield;
 		const holds = SEAM.test(id) || /leg|lead|shell|dome|hull|join/.test(id);
 		points(geometry, holds ? 14 : 0, random, (at, normal) => {
 			if (indoors(rooms, at, normal)) return;
@@ -556,8 +607,15 @@ export function growth(
 			if (!part.modelled || part.shape === 'paint' || part.mount || part.hidden_inside) continue;
 			for (const { geometry } of buildCopies(part as ShapedPart, data.parts)) {
 				geometry.applyMatrix4(place);
-				take(geometry, part.id, part.finish, name, lid.has(part.id) ? `${name}-lid` : undefined);
+				yield* take(
+					geometry,
+					part.id,
+					part.finish,
+					name,
+					lid.has(part.id) ? `${name}-lid` : undefined
+				);
 				geometry.dispose();
+				yield;
 			}
 		}
 	}
@@ -568,8 +626,9 @@ export function growth(
 			parts as unknown as ShapedPart[]
 		)) {
 			// Every joint of a frame or a post is a place to hold to.
-			take(geometry, `${part.id}-join`, part.finish, part.group!);
+			yield* take(geometry, `${part.id}-join`, part.finish, part.group!);
 			geometry.dispose();
+			yield;
 		}
 	}
 
@@ -579,23 +638,8 @@ export function growth(
 		if (box.isEmpty()) box.set(v(0, deep ? -30 : -12, 0), v(1, deep ? -29 : -11, 1));
 		return box.expandByScalar(0.4);
 	};
-	const near = field(all, boxOf(false), small ? 0.13 : 0.09);
-	const deep = field(all, boxOf(true), 0.08);
-
-	const worn = new Set<THREE.Material>();
-	for (const one of drawn) {
-		one.traverse((o) => {
-			const mesh = o as THREE.Mesh;
-			// What the air keeps dry is drawn apart, and takes no weather.
-			if (!mesh.isMesh || /-inside$/.test(String(mesh.userData.group))) return;
-			const material = mesh.material as THREE.MeshStandardMaterial;
-			if (worn.has(material) || !material.color) return;
-			const kind = kindOf(finishes.get(material.color.getHexString()) ?? '');
-			if (kind === undefined) return;
-			worn.add(material);
-			weather(material, kind, near, deep, rooms);
-		});
-	}
+	const near = yield* field(all, boxOf(false), small ? 0.13 : 0.09);
+	const deep = yield* field(all, boxOf(true), 0.08);
 
 	// The few bodies.
 	const group = new THREE.Group();
@@ -645,6 +689,7 @@ export function growth(
 	for (const key of new Set(seats.map((s) => `${s.of}|${s.layer ?? ''}`))) {
 		const own = seats.filter((s) => `${s.of}|${s.layer ?? ''}` === key);
 		const [name, layer] = key.split('|');
+		yield;
 		const clumped = own.filter(({ at }) => noise(at.x * 2.2, at.y * 2.2, at.z * 2.2) > 0.56);
 		const share = (small ? 0.55 : 1) * Math.min(1, own.length / 500);
 		const some = (count: number) => Math.round(count * share);
@@ -661,6 +706,21 @@ export function growth(
 		plant('soft', soft, [0.7, 1.35], true, name, layer);
 		const lit = own.filter(({ normal }) => normal.y > 0.3);
 		plant('knob', pick(lit, some(3)), [0.8, 1.4], false, name, layer);
+	}
+
+	const worn = new Set<THREE.Material>();
+	for (const one of drawn) {
+		one.traverse((o) => {
+			const mesh = o as THREE.Mesh;
+			// What the air keeps dry is drawn apart, and takes no weather.
+			if (!mesh.isMesh || /-inside$/.test(String(mesh.userData.group))) return;
+			const material = mesh.material as THREE.MeshStandardMaterial;
+			if (worn.has(material) || !material.color) return;
+			const kind = kindOf(finishes.get(material.color.getHexString()) ?? '');
+			if (kind === undefined) return;
+			worn.add(material);
+			weather(material, kind, near, deep, rooms);
+		});
 	}
 
 	return {

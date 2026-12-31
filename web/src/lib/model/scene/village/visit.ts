@@ -8,7 +8,8 @@ import type { SceneData, ScenePart } from '../../types.ts';
 import { heldCraft } from '../held.ts';
 import { createMaterials } from '../materials.ts';
 import { finishesOf, piecesOf } from './built-from.ts';
-import { growth, type Growth } from './growth.ts';
+import { painting, paintLater } from './beast.ts';
+import { growing, type Growth } from './growth.ts';
 import { animals } from './fauna.ts';
 import type { Director, Stage } from './film/director.ts';
 import type { Kit } from './film/kit.ts';
@@ -204,6 +205,20 @@ const perched = (building: SiteData['buildings'][number]) =>
 const sealedIn = (craft: SceneData) =>
 	craft.parts.filter((one) => one.hidden_inside).map((one) => one.id);
 
+// Every picture the materials under `thing` hold.
+function picturesOf(thing: THREE.Object3D) {
+	const found: THREE.Texture[] = [];
+	thing.traverse((o) => {
+		const material = (o as THREE.Mesh).material;
+		for (const one of material ? [material].flat() : []) {
+			for (const value of Object.values(one)) {
+				if ((value as THREE.Texture | null)?.isTexture) found.push(value as THREE.Texture);
+			}
+		}
+	});
+	return found;
+}
+
 export function createVisit(
 	container: HTMLElement,
 	data: SiteData,
@@ -215,6 +230,7 @@ export function createVisit(
 		antialias: true,
 		powerPreference: 'high-performance'
 	});
+	renderer.debug.checkShaderErrors = import.meta.env?.DEV ?? false;
 	let pixelRatio = Math.min(window.devicePixelRatio, small ? 1.5 : 2);
 	renderer.setPixelRatio(pixelRatio);
 	renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -588,14 +604,14 @@ export function createVisit(
 			});
 		}
 		const living = !film?.lean?.includes('life');
-		if (alive) alive.group.visible = living;
-		if (keyed) keyed.group.visible = living;
+		if (alive) alive.group.visible = living && skinned;
+		if (keyed) keyed.group.visible = living && skinned;
 		water.from(camera.position);
 		const points = renderer.domElement.height * 0.9;
 		water.scale.value = points;
 		if (air) air.scale.value = points;
 		film?.after();
-		renderer.render(scene, camera);
+		if (!holding) renderer.render(scene, camera);
 		container.dataset.frames = String(++frames);
 		container.dataset.calls = String(renderer.info.render.calls);
 		container.dataset.triangles = String(renderer.info.render.triangles);
@@ -619,20 +635,95 @@ export function createVisit(
 		container.dataset.rest = String(!frame);
 	}
 
-	function populate() {
+	// The page answers between the steps of this work: it is done in pieces of a few milliseconds.
+	const breathe = () =>
+		new Promise<void>((resolve) => {
+			const channel = new MessageChannel();
+			channel.port1.onmessage = () => resolve();
+			channel.port2.postMessage(null);
+		});
+
+	async function inPieces<T>(work: Generator<void, T>) {
+		let since = performance.now();
+		let step = work.next();
+		while (!step.done && !dead) {
+			if (performance.now() - since > 8) {
+				await breathe();
+				since = performance.now();
+			}
+			if (!dead) step = work.next();
+		}
+		return step.value as T;
+	}
+
+	// The shaders of what is new are built aside before a frame asks for them; until then the last
+	// picture stays on the screen.
+	let holding = false;
+	async function ready() {
+		holding = true;
+		try {
+			await renderer.compileAsync(scene, camera);
+		} finally {
+			holding = false;
+			invalidate();
+		}
+	}
+
+	// The animals are seen once their skins are painted: from the first view they are specks or less.
+	let skinned = false;
+
+	async function populate() {
 		if (dead) return;
 		scene.add(corals(data.reef, data.lights, surface, small, bed.geometry));
+		await breathe();
+		if (dead) return;
 		const others = data.life.filter((one) => !KEY_KINDS.includes(one.kind));
-		alive = animals(others, small, surface, wetten, data.lights);
-		keyed = keyAnimals(data.life, { wetten, ground: surface });
-		scene.add(alive.group, keyed.group);
+		alive = paintLater(() => animals(others, small, surface, wetten, data.lights));
+		alive.group.visible = false;
+		scene.add(alive.group);
+		await breathe();
+		if (dead) return;
+		keyed = paintLater(() => keyAnimals(data.life, { wetten, ground: surface }));
+		keyed.group.visible = false;
+		scene.add(keyed.group);
 		// The crowds take their levels of detail from where the eye now is.
 		keyed.move(clock, camera.position);
+		await breathe();
+		if (dead) return;
 		// Steel after a year or two in the sea, on the buildings the village draws.
-		worn = growth(data.buildings.map(perched), data.parts, data.lights, small, built);
+		const grown = await inPieces(
+			growing(data.buildings.map(perched), data.parts, data.lights, small, built)
+		);
+		if (dead) return;
+		worn = grown;
 		scene.add(worn.group);
 		air = bubbles(data.bubbles);
 		scene.add(air.points);
+		await ready();
+		await inPieces(painting());
+		if (dead) return;
+		// One animal comes into view with each frame: each brings its pictures to the graphics card.
+		const unseen = [...alive.group.children, ...keyed.group.children];
+		for (const one of unseen) one.visible = false;
+		alive.group.visible = keyed.group.visible = true;
+		await ready();
+		skinned = true;
+		const frame = () => new Promise(requestAnimationFrame);
+		const sent = new Set<THREE.Texture>();
+		for (const one of unseen) {
+			// Its pictures first, one to a frame.
+			for (const picture of picturesOf(one)) {
+				if (dead) return;
+				if (sent.has(picture)) continue;
+				sent.add(picture);
+				renderer.initTexture(picture);
+				await frame();
+			}
+			if (dead) return;
+			one.visible = true;
+			invalidate();
+			await frame();
+		}
 		// Every triangle of the scene, so that no view a reader turns to can pass the limit. Of a thing
 		// kept at several levels of detail only one is ever drawn: the finest is counted.
 		let total = 0;
