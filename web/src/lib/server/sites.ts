@@ -92,7 +92,7 @@ export function filmData(site: SiteFile, id: string): FilmData | undefined {
 	if (!film) return undefined;
 	const { lamps, tracks, things, cues, props, gauge, without } = film;
 	const shots = film.shots.map(
-		({ id, seconds, eye, look, eye_narrow, look_narrow, hide, wide, across, stop, sound }) => ({
+		({
 			id,
 			seconds,
 			eye,
@@ -102,6 +102,20 @@ export function filmData(site: SiteFile, id: string): FilmData | undefined {
 			hide,
 			wide,
 			across,
+			lean,
+			stop,
+			sound
+		}) => ({
+			id,
+			seconds,
+			eye,
+			look,
+			eye_narrow,
+			look_narrow,
+			hide,
+			wide,
+			across,
+			lean,
 			stop,
 			sound
 		})

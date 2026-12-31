@@ -74,6 +74,7 @@ export interface Director {
 	readonly wide: boolean;
 	// Degrees from side to side, where the shot asks for its own.
 	readonly across: number | undefined;
+	readonly lean: string[] | undefined;
 	// The reader has the view in hand.
 	readonly held: boolean;
 	frame(dt: number): void;
@@ -308,6 +309,9 @@ export function createDirector(
 		},
 		get held() {
 			return held;
+		},
+		get lean() {
+			return shotAt(film, t).shot.lean;
 		},
 		get across() {
 			return shotAt(film, t).shot.across;

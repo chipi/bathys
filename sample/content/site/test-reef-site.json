@@ -637,9 +637,7 @@
       "turn": 0,
       "dry": true,
       "near": 15,
-      "leave": [
-        "window"
-      ]
+      "leave": ["window"]
     },
     {
       "model": "test-house",
@@ -747,7 +745,8 @@
             "pump",
             "turn"
           ],
-          "still": "test-habitat-model"
+          "still": "test-habitat-model",
+          "lean": ["fine"]
         },
         {
           "id": "second",

@@ -841,6 +841,12 @@
                     "$ref": "bathys:common#/$defs/slug"
                   }
                 },
+                "lean": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "bathys:common#/$defs/slug"
+                  }
+                },
                 "across": {
                   "type": "number",
                   "minimum": 30,

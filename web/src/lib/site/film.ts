@@ -23,6 +23,10 @@ export interface Shot {
 	look_narrow?: Point[];
 	hide?: string[];
 	wide?: boolean;
+	// What this shot leaves undrawn, so that its frames stay within their triangles: `fine` for the
+	// buildings' small fittings, `growth` for what grows beyond arm's reach, `life` for the animals, `far`
+	// for the coral far off, and the names of groups.
+	lean?: string[];
 	// How wide the eye sees from side to side, in degrees, where the usual does not do.
 	across?: number;
 	// The stop of the walk a reader can leave for.

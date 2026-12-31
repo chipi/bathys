@@ -334,6 +334,7 @@ export function createVisit(
 	let turned = false;
 	let film: Director | null = null;
 	let lensed = '';
+	let spared = '';
 	let drawn = 0;
 	let flight: {
 		t: number;
@@ -353,8 +354,14 @@ export function createVisit(
 	function show() {
 		for (const mesh of built) {
 			const { group, layer, fine } = mesh.userData;
+			// A film's shot may leave more undrawn than the walk does.
+			const spared =
+				film?.lean && (film.lean.includes(group) || (fine && film.lean.includes('fine')));
 			mesh.visible =
-				!hidden.includes(layer) && (!fine || close.has(fine)) && !(within && ROUND.test(group));
+				!spared &&
+				!hidden.includes(layer) &&
+				(!fine || close.has(fine)) &&
+				!(within && ROUND.test(group));
 		}
 	}
 
@@ -533,11 +540,28 @@ export function createVisit(
 		}
 		if (worn) {
 			// The saucer is a large share of a frame: while it is seen, only the nearest bodies are drawn.
-			worn.update(hidden, camera.position, craftMade?.group.visible ? 5 : 11);
+			const crowded = craftMade?.group.visible || film?.lean?.includes('growth');
+			worn.update(hidden, camera.position, crowded ? 5 : 11);
 			// From inside the hangar's dome nothing that grows outside is seen.
 			worn.group.visible = !within;
 		}
 		approach();
+		const spare = film?.lean?.join(' ') ?? '';
+		if (spare !== spared) {
+			spared = spare;
+			show();
+			// The farthest and coarsest of the coral, for a shot that looks past it.
+			const none = !!film?.lean?.includes('far');
+			scene.traverse((o) => {
+				const many = o as THREE.InstancedMesh;
+				if (!many.isInstancedMesh || !many.name.endsWith('-far')) return;
+				many.userData.all ??= many.count;
+				many.count = none ? 0 : many.userData.all;
+			});
+		}
+		const living = !film?.lean?.includes('life');
+		if (alive) alive.group.visible = living;
+		if (keyed) keyed.group.visible = living;
 		water.from(camera.position);
 		const points = renderer.domElement.height * 0.9;
 		water.scale.value = points;
