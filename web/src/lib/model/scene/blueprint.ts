@@ -4,10 +4,13 @@ import * as THREE from 'three';
 import { layout, marks, type Mark, type Rect, type Shown } from '../sheet.ts';
 import type { Point, SceneData, ScenePart, ViewKey } from '../types.ts';
 import { shaped } from './craft.ts';
+import { sharpEdges } from './edges.ts';
 import { buildCopies, halfOf } from './geometry.ts';
 import { sectionFaces } from './section.ts';
 
 export interface BlueprintOptions {
+	/** Builds the craft a part at a time, so that the page answers while a slow phone works. */
+	sliced?: boolean;
 	onFail(): void;
 	onSelect(id: string | null): void;
 	/** The drawing is on the screen, with what is to be written over it. */
@@ -25,6 +28,8 @@ const PAPER = new THREE.Color('#06121b');
 const INK = new THREE.Color('#cfeef8');
 // Far enough out that nothing is cut.
 const FAR = 100;
+// How long the craft is built for before the page is given its turn, in milliseconds.
+const SLICE = 60;
 
 // One pass holds both of what an edge is told by: the part's number and the normal's two sides.
 const MARK_VERTEX = `attribute vec2 tag; varying vec2 vTag; varying vec3 vNormal;
@@ -45,12 +50,18 @@ const MARK_FRAGMENT = `varying vec2 vTag; varying vec3 vNormal;
 		gl_FragColor = vec4(vTag, n.xy * 0.5 + 0.5);
 	}`;
 
-const EDGES = `uniform sampler2D marked; uniform vec2 texel; uniform vec3 paper, ink;
+// The same pass says what is in front: its depth goes on to the screen, set back as far as a surface
+// has to be for its own edges not to count as hidden behind it.
+const EDGES = `uniform sampler2D marked, depths; uniform vec2 texel; uniform vec3 paper, ink;
 	varying vec2 vUv;
 	vec3 normalOf(vec4 m) {
 		if (m.r + m.g < 0.001) return vec3(0.0);
 		vec2 xy = m.ba * 2.0 - 1.0;
 		return vec3(m.ba, sqrt(max(0.0, 1.0 - dot(xy, xy))) * 0.5 + 0.5);
+	}
+	// The slope of the surface itself: of the two sides, the one that does not fall off its outline.
+	float slope(float d, vec2 o) {
+		return min(abs(texture2D(depths, vUv + o).r - d), abs(d - texture2D(depths, vUv - o).r));
 	}
 	void main() {
 		vec4 m = texture2D(marked, vUv);
@@ -66,6 +77,9 @@ const EDGES = `uniform sampler2D marked; uniform vec2 texel; uniform vec3 paper,
 		}
 		float body = step(0.001, m.r + m.g);
 		gl_FragColor = vec4(mix(paper + body * 0.022, ink, e), 1.0);
+		float d = texture2D(depths, vUv).r;
+		float back = max(slope(d, vec2(texel.x, 0.0)), slope(d, vec2(0.0, texel.y)));
+		gl_FragDepth = min(1.0, d + 2.0 * back + 2.0 / 16777216.0);
 	}`;
 
 const HATCH = `void main() {
@@ -92,7 +106,6 @@ export function createBlueprint(
 	const unhidden = new Set(plan.unhidden);
 	const inner = new Set(plan.inner);
 	const markScene = new THREE.Scene();
-	const depthScene = new THREE.Scene();
 	const hiddenScene = new THREE.Scene();
 	const shownScene = new THREE.Scene();
 	const picked: THREE.Mesh[] = [];
@@ -102,18 +115,18 @@ export function createBlueprint(
 
 	/** The sharp edges of a part, without the join of its two halves, which is no feature of it. */
 	function edgesOf(geometry: THREE.BufferGeometry, part: ScenePart) {
-		const edges = new THREE.EdgesGeometry(geometry, 16);
-		if (!halved.has(part.id)) return edges;
-		const p = edges.attributes.position;
-		const kept: number[] = [];
-		for (let i = 0; i < p.count; i += 2) {
-			if (Math.abs(p.getZ(i)) < 1e-3 && Math.abs(p.getZ(i + 1)) < 1e-3) continue;
-			kept.push(p.getX(i), p.getY(i), p.getZ(i), p.getX(i + 1), p.getY(i + 1), p.getZ(i + 1));
+		let found = sharpEdges(geometry, 16);
+		if (halved.has(part.id)) {
+			const kept: number[] = [];
+			for (let i = 0; i < found.length; i += 6) {
+				if (Math.abs(found[i + 2]) < 1e-3 && Math.abs(found[i + 5]) < 1e-3) continue;
+				for (let k = i; k < i + 6; k++) kept.push(found[k]);
+			}
+			found = kept;
 		}
-		edges.dispose();
 		return new THREE.BufferGeometry().setAttribute(
 			'position',
-			new THREE.Float32BufferAttribute(kept, 3)
+			new THREE.Float32BufferAttribute(found, 3)
 		);
 	}
 
@@ -126,7 +139,7 @@ export function createBlueprint(
 		for (let i = 0; i < from.length; i++) to.push(from[i]);
 	};
 
-	data.parts.forEach((part, n) => {
+	function take(part: ScenePart, n: number) {
 		// The seams between planks are a surface's finish, and no line of a drawing.
 		if (!shaped(part) || part.params.ribbons) return;
 		const clip = part.cut ? [planes[part.cut]] : [];
@@ -175,46 +188,40 @@ export function createBlueprint(
 			edged.set(group, lines);
 			add(lines, edges.attributes.position.array);
 		}
-	});
-	const attribute = (values: number[], size: number) =>
-		new THREE.Float32BufferAttribute(values, size);
-	for (const [key, { at, normal, tag }] of solids) {
-		const both = { side: THREE.DoubleSide, clippingPlanes: key ? [planes[key]] : [] };
-		const geometry = new THREE.BufferGeometry()
-			.setAttribute('position', attribute(at, 3))
-			.setAttribute('normal', attribute(normal, 3))
-			.setAttribute('tag', attribute(tag, 2));
-		const mark = new THREE.ShaderMaterial({
-			vertexShader: MARK_VERTEX,
-			fragmentShader: MARK_FRAGMENT,
-			clipping: true,
-			...both
-		});
-		markScene.add(new THREE.Mesh(geometry, mark));
-		const depth = new THREE.MeshBasicMaterial({
-			colorWrite: false,
-			polygonOffset: true,
-			polygonOffsetFactor: 2,
-			polygonOffsetUnits: 2,
-			...both
-		});
-		depthScene.add(new THREE.Mesh(geometry, depth));
 	}
-	for (const [group, at] of edged) {
-		const [key, inside] = group.split(' ');
-		const line = new THREE.LineSegments(
-			new THREE.BufferGeometry().setAttribute('position', attribute(at, 3)),
-			new THREE.LineBasicMaterial({
-				color: '#7fc3da',
-				transparent: true,
-				opacity: 0.17,
-				depthFunc: THREE.GreaterDepth,
-				depthWrite: false,
-				clippingPlanes: key ? [planes[key]] : []
-			})
-		);
-		hiddenScene.add(line);
-		hiddenLines.push({ line, inner: inside === 'inner' });
+	function join() {
+		const attribute = (values: number[], size: number) =>
+			new THREE.Float32BufferAttribute(values, size);
+		for (const [key, { at, normal, tag }] of solids) {
+			const both = { side: THREE.DoubleSide, clippingPlanes: key ? [planes[key]] : [] };
+			const geometry = new THREE.BufferGeometry()
+				.setAttribute('position', attribute(at, 3))
+				.setAttribute('normal', attribute(normal, 3))
+				.setAttribute('tag', attribute(tag, 2));
+			const mark = new THREE.ShaderMaterial({
+				vertexShader: MARK_VERTEX,
+				fragmentShader: MARK_FRAGMENT,
+				clipping: true,
+				...both
+			});
+			markScene.add(new THREE.Mesh(geometry, mark));
+		}
+		for (const [group, at] of edged) {
+			const [key, inside] = group.split(' ');
+			const line = new THREE.LineSegments(
+				new THREE.BufferGeometry().setAttribute('position', attribute(at, 3)),
+				new THREE.LineBasicMaterial({
+					color: '#7fc3da',
+					transparent: true,
+					opacity: 0.17,
+					depthFunc: THREE.GreaterDepth,
+					depthWrite: false,
+					clippingPlanes: key ? [planes[key]] : []
+				})
+			);
+			hiddenScene.add(line);
+			hiddenLines.push({ line, inner: inside === 'inner' });
+		}
 	}
 	const hatch = new THREE.ShaderMaterial({
 		side: THREE.DoubleSide,
@@ -227,13 +234,14 @@ export function createBlueprint(
 
 	const marked = new THREE.WebGLRenderTarget(1, 1, {
 		minFilter: THREE.NearestFilter,
-		magFilter: THREE.NearestFilter
+		magFilter: THREE.NearestFilter,
+		depthTexture: new THREE.DepthTexture(1, 1)
 	});
 	const edge = new THREE.ShaderMaterial({
-		depthTest: false,
-		depthWrite: false,
+		depthFunc: THREE.AlwaysDepth,
 		uniforms: {
 			marked: { value: marked.texture },
+			depths: { value: marked.depthTexture },
 			texel: { value: new THREE.Vector2() },
 			paper: { value: PAPER.clone().convertLinearToSRGB() },
 			ink: { value: INK.clone().convertLinearToSRGB() }
@@ -252,6 +260,9 @@ export function createBlueprint(
 	let selected: string | null = null;
 	let rects: Partial<Record<ViewKey, Rect>> = {};
 	let frame = 0;
+	// What the marks on hand were made for, and how many of its views they hold.
+	let made = '';
+	let done = 0;
 	// A single view is looked into: closer, and moved over.
 	const zoom = { k: 1, x: 0, y: 0 };
 	const canvas = renderer.domElement;
@@ -294,23 +305,53 @@ export function createBlueprint(
 		}
 	}
 
+	// The craft is drawn whole for each view, so no frame draws it for more than one. Views not yet
+	// marked wait for the next frame, and the picture on the screen stands until all of them are. A mark
+	// that is chosen or let go draws none of the craft again.
+	let taken = 0;
+	let built = false;
+	let waiting: ReturnType<typeof setTimeout> | undefined;
+	function build() {
+		const until = options.sliced ? performance.now() + SLICE : Infinity;
+		while (taken < data.parts.length && performance.now() < until) {
+			take(data.parts[taken], taken);
+			taken += 1;
+		}
+		if (taken < data.parts.length) {
+			waiting = setTimeout(build);
+			return;
+		}
+		join();
+		built = true;
+		invalidate();
+	}
+
 	function draw() {
 		frame = 0;
+		if (!built) return;
 		const width = container.clientWidth;
 		const height = container.clientHeight;
 		if (!width || !height) return;
-		renderer.setSize(width, height, false);
-		const size = renderer.getDrawingBufferSize(new THREE.Vector2());
 		const ratio = renderer.getPixelRatio();
+		const size = new THREE.Vector2(width, height).multiplyScalar(ratio).floor();
 		const placed = layout(plan.views, shown, width, height);
 		rects = placed.rects;
 		const views = Object.entries(rects) as [ViewKey, Rect][];
-		renderer.setClearColor(0x000000, 1);
-		if (marked.width !== size.x || marked.height !== size.y) marked.setSize(size.x, size.y);
-		marked.scissorTest = false;
-		renderer.setRenderTarget(marked);
-		renderer.clear();
-		for (const [key, rect] of views) {
+		const wanted = [width, height, shown, cutting, zoom.k, zoom.x, zoom.y].join(' ');
+		if (wanted !== made) {
+			made = wanted;
+			done = 0;
+		}
+		if (done < views.length) {
+			const [key, rect] = views[done];
+			renderer.setClearColor(0x000000, 1);
+			if (!done) {
+				if (marked.width !== size.x || marked.height !== size.y) marked.setSize(size.x, size.y);
+				marked.viewport.set(0, 0, size.x, size.y);
+				marked.scissorTest = false;
+				renderer.setRenderTarget(marked);
+				renderer.clear();
+			}
 			const box = [rect.x, height - rect.y - rect.h, rect.w, rect.h].map((v) =>
 				Math.round(v * ratio)
 			) as [number, number, number, number];
@@ -320,9 +361,10 @@ export function createBlueprint(
 			renderer.setRenderTarget(marked);
 			section(key);
 			renderer.render(markScene, aim(key, rect));
+			done += 1;
+			if (done < views.length) return invalidate();
 		}
-		marked.viewport.set(0, 0, size.x, size.y);
-		marked.scissorTest = false;
+		renderer.setSize(width, height, false);
 		edge.uniforms.texel.value.set(1 / size.x, 1 / size.y);
 		renderer.setRenderTarget(null);
 		renderer.setViewport(0, 0, width, height);
@@ -339,8 +381,6 @@ export function createBlueprint(
 			renderer.setScissorTest(true);
 			const camera = aim(key, rect);
 			section(key);
-			renderer.clearDepth();
-			renderer.render(depthScene, camera);
 			renderer.render(hiddenScene, camera);
 			renderer.render(shownScene, camera);
 			if (cutting && key === 'side') renderer.render(faces, camera);
@@ -356,9 +396,9 @@ export function createBlueprint(
 		container.dataset.shown = `${shown}${cutting ? ' cut' : ''}`;
 	}
 
-	const invalidate = () => {
+	function invalidate() {
 		if (!frame) frame = requestAnimationFrame(draw);
-	};
+	}
 
 	// The part under a point, on whichever view holds it.
 	function pick(x: number, y: number): string | null {
@@ -420,7 +460,7 @@ export function createBlueprint(
 	canvas.addEventListener('webglcontextlost', lost);
 	const sized = new ResizeObserver(invalidate);
 	sized.observe(container);
-	invalidate();
+	build();
 
 	return {
 		show(view) {
@@ -438,9 +478,10 @@ export function createBlueprint(
 		},
 		destroy() {
 			cancelAnimationFrame(frame);
+			clearTimeout(waiting);
 			sized.disconnect();
 			window.removeEventListener('pointermove', move);
-			for (const scene of [markScene, depthScene, hiddenScene, shownScene, faces]) {
+			for (const scene of [markScene, hiddenScene, shownScene, faces]) {
 				scene.traverse((o) => {
 					if (!(o instanceof THREE.Mesh || o instanceof THREE.LineSegments)) return;
 					o.geometry.dispose();
@@ -449,6 +490,7 @@ export function createBlueprint(
 			}
 			quad.geometry.dispose();
 			edge.dispose();
+			marked.depthTexture?.dispose();
 			marked.dispose();
 			for (const mesh of picked) mesh.geometry.dispose();
 			pickable.dispose();

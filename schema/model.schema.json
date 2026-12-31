@@ -434,6 +434,31 @@
             }
           }
         },
+        "plain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lamp", "loss", "sights"],
+          "properties": {
+            "lamp": { "type": "string" },
+            "loss": { "$ref": "#/$defs/point" },
+            "sights": {
+              "type": "object",
+              "additionalProperties": {
+                "enum": [
+                  "pale-shape",
+                  "shrimp",
+                  "jellies",
+                  "thinning",
+                  "amphipods",
+                  "close-life",
+                  "oiled-window"
+                ]
+              }
+            },
+            "ours": { "$ref": "bathys:common#/$defs/text" },
+            "outside": { "$ref": "bathys:common#/$defs/text" }
+          }
+        },
         "bottom": {
           "type": "object",
           "required": [
@@ -797,6 +822,7 @@
             }
           }
         },
+        "rift": {"type": "object", "required": ["datum_m", "ours", "outside", "radius_m", "step_m", "stops"], "additionalProperties": false, "properties": {"datum_m": {"type": "number", "exclusiveMinimum": 0}, "ours": {"$ref": "bathys:common#/$defs/text"}, "outside": {"$ref": "bathys:common#/$defs/text"}, "radius_m": {"type": "number", "exclusiveMinimum": 0}, "step_m": {"type": "number", "minimum": 0}, "stops": {"$ref": "#/properties/scene/properties/bottom/properties/stops"}}},
         "hatch": {
           "type": "object",
           "required": ["note", "view_box", "svg"],

@@ -90,16 +90,28 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	let dwell = 0;
 	// What the model says of its own views and of each stop; read with the geometry.
 	let world = $state.raw<SceneData['scene']>();
-	let side = $state<'out' | 'sphere'>('out');
+	let chosen = $state<'out' | 'sphere'>();
+	// The plain floor where a pale shape was reported: its rules are its own, not those of another plain.
+	const oval = $derived(Object.values(world?.plain?.sights ?? {}).includes('pale-shape'));
+	// There, a stop that shows something at the window opens there, until the reader has chosen a side.
+	const side = $derived(chosen ?? (oval && world?.plain?.sights[stop.id] ? 'sphere' : 'out'));
 	let inner = $state<'window' | 'cabin'>('window');
 	let labels = $state.raw<Label[]>([]);
 	const moment = $derived(world?.moments?.[stop.id]);
+	// The floor that is drawn, whichever kind it is, and what of it is ours.
+	const drawn = $derived(world?.bottom ?? world?.rift ?? world?.plain);
 	const view = $derived<View | 'hatch'>(
 		side === 'out' ? 'out' : moment?.view === 'hatch' && world?.hatch ? 'hatch' : inner
 	);
+	// The window's note says what it is; the rest of it is of the pale shape, at that stop alone.
+	const windowNote = $derived(
+		oval && world?.plain?.sights[stop.id] !== 'pale-shape'
+			? world?.window && firstSentence(world.window.note)
+			: world?.window?.note
+	);
 	const sideNote = $derived(
 		view === 'window'
-			? world?.window?.note
+			? windowNote
 			: view === 'cabin'
 				? world?.cabin?.note
 				: view === 'hatch'
@@ -197,11 +209,14 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			]);
 			await new Promise(requestAnimationFrame);
 			if (gone) return;
+			const rift = data.scene?.rift && (await import('#lib/model/scene/rift/index.ts'));
+			if (gone) return;
 			world = data.scene;
 			diver = scene.createDiver(host!, data, {
 				reducedMotion: less,
 				small: matchMedia('(pointer: coarse), (max-width: 599px), (max-height: 599px)').matches,
 				stops: dive.stops.map((one) => ({ id: one.id, feet: one.feet ?? 0 })),
+				rift: rift ? rift.createRift : undefined,
 				onReady: () => (phase = 'ready'),
 				onFail: fail,
 				onLabels: (next) => (labels = next)
@@ -228,6 +243,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			particles: moment?.particles ?? 'none',
 			glimmer: moment?.glimmer ?? false,
 			rings: moment?.rings ?? false,
+			shot: stop.signs.includes('shot'),
 			stop: stop.id,
 			next: ahead.id,
 			k: along
@@ -282,10 +298,14 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 		{#if world?.window || world?.cabin}
 			<div class="mv-from">
 				<div role="group" aria-label={words.dive.from}>
-					<button type="button" aria-pressed={side === 'out'} onclick={() => (side = 'out')}>
+					<button type="button" aria-pressed={side === 'out'} onclick={() => (chosen = 'out')}>
 						{words.dive.outside}
 					</button>
-					<button type="button" aria-pressed={side === 'sphere'} onclick={() => (side = 'sphere')}>
+					<button
+						type="button"
+						aria-pressed={side === 'sphere'}
+						onclick={() => (chosen = 'sphere')}
+					>
 						{words.dive.sphere}
 					</button>
 				</div>
@@ -315,11 +335,11 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 		<div class="mv-foot">
 			<!-- One line about the picture: what the view from inside is, or what of a drawn bottom is ours. -->
 			{#if sideNote}<p class="mv-side">{sideNote}</p>
-			{:else if world?.bottom}<p class="mv-side">{world.bottom.ours}</p>{/if}
+			{:else if drawn?.ours}<p class="mv-side">{drawn.ours}</p>{/if}
 			<div class="mv-caption">
 				<p>{line}</p>
 				<!-- The whole of the stop, one step away: nothing said of it is left off the page. -->
-				{#if line !== stop.text || stop.quote || seen || world?.bottom}
+				{#if line !== stop.text || stop.quote || seen || drawn?.outside}
 					<button type="button" aria-expanded={more} onclick={() => (more = !more)}>
 						{more ? words.dive.less : words.dive.more}
 					</button>
@@ -327,7 +347,12 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 						<div class="mv-full">
 							<p>{stop.text}</p>
 							{#if seen}<p><Latin text={seen} /></p>{/if}
-							{#if world?.bottom}<p>{world.bottom.outside}</p>{/if}
+							{#if drawn?.outside}<p>{drawn.outside}</p>{/if}
+							{#if oval}
+								{#each stop.told as one (one.label)}
+									{#if one.href}<p><a href={one.href}>{one.label}</a></p>{/if}
+								{/each}
+							{/if}
 							{#if stop.quote}
 								<blockquote>
 									<p>“{stop.quote.text}”</p>

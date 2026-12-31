@@ -1,6 +1,6 @@
 # RFC-021 — Craft models: how they are stored, loaded and drawn
 
-> **Status** · Draft v0.10  
+> **Status** · Draft v0.11  
 > **TA anchor** · TA §components/craft-model · TA §contracts/curated-files · TA §constraints/performance-gate ·
 > TA §constraints/webgl2-with-fallback  
 > **Related** · [ADR-024](../adr/ADR-024-craft-models-are-a-view-on-the-atlas-asset.md),
@@ -92,6 +92,16 @@ A change to the craft needs four passes over it: the contact shadow, the light's
 shade and the picture. One frame draws two of them at most, so the change takes three frames, two of them off
 screen. A turning frame draws two. The unit tests bound what a frame can draw from the model itself, and the browser
 spec counts every frame at the graphics context.
+
+**The drawing.** A blueprint is not stored as lines: the browser builds the craft and draws a line where the part or
+the direction of its surface changes on the screen, so that one file gives the craft and its drawing, the cutaway and
+the part under a press. It is held to the same limits. One pass marks each part's number, its normal and, with it,
+what is in front; no second pass draws the craft for the hidden lines. A frame draws the craft for one view, so the
+sheet comes to rest in three frames, and a chosen part draws the craft not at all. A test runs the drawing of every
+model on a card that only counts, on the sample and on the real content.
+
+A drawing is to be on the screen within the critical 6 s of a slow phone. It is built a part at a time, so that the
+page answers meanwhile, and it finds its sharp edges by numbers, where Three.js names every corner with text.
 
 **Views, in order.** V1 holds four craft, the Trieste, the JIM suit, DEEPSEA CHALLENGER and Alvin, each with all six
 views; version 1.1 adds Shinkai 6500 as the fifth (ADR-024, ADR-029, ADR-030). The craft with its parts first; then taking it apart, size, how it works, a blueprint, and

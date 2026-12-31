@@ -129,6 +129,21 @@
 		]
 	},
 	"scene": {
+		"plain": {
+			"lamp": "#ffd9a0",
+			"loss": [0.3, 0.09, 0.05],
+			"sights": {
+				"made-up-1": "pale-shape",
+				"made-up-2": "shrimp",
+				"made-up-3": "jellies",
+				"made-up-4": "thinning",
+				"made-up-5": "amphipods",
+				"made-up-6": "close-life",
+				"made-up-7": "oiled-window"
+			},
+			"ours": "A made-up floor, drawn here.",
+			"outside": "No one saw the made-up floor from outside."
+		},
 		"opens": "leave",
 		"stops": [
 			{
@@ -223,6 +238,7 @@
 			"colour": "#d8d3c0",
 			"y": -2
 		},
+		"rift": {"datum_m": 9000.134, "ours": "A made-up floor.", "outside": "Everything on this made-up floor is invented.", "radius_m": 25, "step_m": 1, "stops": {"floor": {"at": [0, 0], "heading": 90, "up": 0, "eye": [6, 3, 6], "aim": [5, 0, 0], "phone": {"eye": [6, 3, 6], "aim": [5, 0, 0]}, "seen": {"text": "Made-up lava and made-up warm water.", "citations": [{"key": "s1"}]}}}},
 		"silt": {
 			"centre": [
 				0,

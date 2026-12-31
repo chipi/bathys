@@ -138,7 +138,7 @@ through and one is lit, a schematic stands over the words where the idea needs o
 A drawing on dark paper: the side, the front and the top without perspective, sharp edges bright, hidden edges faint,
 fittings whose mount is not documented dashed. Dimensions and leaders stand over it, each with the number of its
 sources, and only where a source gives the figure. "Cutaway" opens the side on the centre plane, the cut walls hatched.
-The seams between planks are a surface's finish and are not drawn. The names of what a cut shows stand on a small
+The seams between planks are a surface's finish and are not drawn. The views of the sheet arrive one after another. The names of what a cut shows stand on a small
 sheet only where the cut side is seen alone, at 18 px to a metre or more.
 
 | Region | Rule |
@@ -224,7 +224,8 @@ not drawn says so and why. The close button is 44px square at the top corner.
 
 ## Changelog
 
-- v0.16 · 2026-12-31 · The drawing of a long hull: no plank seams, and room names on a cut side seen alone.
+- v0.16 · 2026-12-31 · The drawing of a long hull: no plank seams, and room names on a cut side seen alone. The
+  sheet's views arrive one after another.
 - v0.15 · 2026-12-31 · No review line on the Model view or its sources page.
 - v0.14 · 2026-12-30 · The dive of an upright craft: its marker, its place on a phone, its bank of lamps.
 - v0.13 · 2026-12-30 · A day with no times: steps alone.
