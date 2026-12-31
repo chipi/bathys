@@ -27,7 +27,7 @@ the line that says whose it is. The film's run is fetched when it is first start
 	let failed = $state(false);
 	// The keys stay with the reader: into the film at its play button, back to the button that started it.
 	let playButton = $state<HTMLButtonElement>();
-	const chooser: Record<string, HTMLButtonElement | undefined> = {};
+	const chooser = $state<Record<string, HTMLButtonElement | undefined>>({});
 	// On a phone the ten ticks stand on a row above the buttons, and come before them for the keys too.
 	const narrow = new MediaQuery('max-width: 699px');
 	const shot = $derived(film?.shots[now.shot]);
