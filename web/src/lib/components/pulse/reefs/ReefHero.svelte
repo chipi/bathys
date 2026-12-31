@@ -168,7 +168,10 @@ are, the headline and the display. -->
 		<p class="means">{words.map.open} {words.map.means}</p>
 		{#if unnamed}<p class="means unnamed">{words.map.unnamed(unnamed)}</p>{/if}
 	</div>
-	<div class="frame" bind:this={frame} bind:clientWidth={width}>
+	<!-- The map's width is read from a line of no height beside it. The frame's own height follows the
+	plate and the key: watching it for its width too would have it resize what is being watched. -->
+	<div bind:clientWidth={width}></div>
+	<div class="frame" bind:this={frame}>
 		<div class="layers">
 			<!-- The relief's address is the page's own, so it stands before the day's data come. -->
 			{#if pictures.relief}

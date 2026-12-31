@@ -1,6 +1,9 @@
 // What the Pulse page reads from its bundle and the rules that turn numbers into words.
 import { front as words } from '#lib/strings/pulse-front.ts';
 
+// How wide the map's ground is shown, said alike to the picture and to what asks for it early.
+export const RELIEF_SIZES = '(max-width: 899px) 200vw, (max-width: 1439px) 1440px, 100vw';
+
 export interface PulseEvent {
 	id: string;
 	name: string | null;

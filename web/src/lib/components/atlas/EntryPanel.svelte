@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Latin from '#lib/components/model/Latin.svelte';
+	import { markLatin } from '#lib/latin.ts';
 	import { inkOn } from './ink.ts';
 	import { imageAttrs, position } from '#lib/pictures.ts';
 	import { getContext, onMount, type Snippet } from 'svelte';
@@ -251,7 +253,9 @@
 					<div>
 						<dt>{label}</dt>
 						<dd>
-							{#if label === words.scientificName}<i class="latin">{value}</i>{:else}{value}{/if}
+							{#if label === words.scientificName}<Latin
+									text={markLatin(value)}
+								/>{:else}{value}{/if}
 						</dd>
 					</div>
 				{/each}
@@ -425,8 +429,9 @@
 				{#each entry.table as [label, value], index (index)}
 					<tr
 						><th>{label}</th><td
-							>{#if label === words.scientificName}<i class="latin">{value}</i
-								>{:else}{value}{/if}</td
+							>{#if label === words.scientificName}<Latin
+									text={markLatin(value)}
+								/>{:else}{value}{/if}</td
 						></tr
 					>
 				{/each}
