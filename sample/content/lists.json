@@ -1,0 +1,169 @@
+{
+  "reviewed": {
+    "on": "2026-01-02",
+    "file": "test-review.md"
+  },
+  "reading": [
+    {
+      "id": "first-books",
+      "title": "Made-up first books",
+      "line": "Nothing here was ever printed.",
+      "entries": [
+        {
+          "id": "test-picture-book",
+          "title": "The Made-up Picture Book",
+          "by": "An Invented Author",
+          "year": 2001,
+          "ages": [4, 8],
+          "about": "An invented picture book about an invented reef. It exists for the checks alone.",
+          "cover": "cover-test-picture-book",
+          "access": "Needs a made-up account.",
+          "url": "https://example.org/lists/picture-book",
+          "link": "Publisher",
+          "sources": [
+            {
+              "id": "s1",
+              "label": "A made-up publisher",
+              "url": "https://example.org/lists/picture-book",
+              "kind": "book"
+            }
+          ]
+        },
+        {
+          "id": "test-translated-book",
+          "title": "The Translated Sea",
+          "by": "A Second Invented Author",
+          "year": 1999,
+          "level": "all",
+          "translation": {
+            "language": "Norwegian",
+            "title": "Den oppdiktede sjøen",
+            "year": 2003,
+            "by": "An Invented Translator"
+          },
+          "about": "An invented travel book that was first written in another language.",
+          "url": "https://example.org/lists/translated",
+          "link": "Library catalogue",
+          "goes": [
+            {
+              "kind": "place",
+              "id": "test-reef"
+            }
+          ],
+          "sources": [
+            {
+              "id": "s1",
+              "label": "A made-up catalogue",
+              "url": "https://example.org/lists/translated",
+              "kind": "book",
+              "checked": "2026-01-02"
+            }
+          ],
+          "also": {
+            "url": "https://example.org/lists/translated-free",
+            "link": "Read the made-up edition free"
+          }
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "title": "For study, made up",
+      "line": "An invented shelf with a drawing.",
+      "entries": [
+        {
+          "id": "test-magazine",
+          "title": "The Invented Magazine",
+          "by": "An invented society",
+          "year": 1990,
+          "since": true,
+          "level": "study",
+          "about": "An invented magazine that is still being made.",
+          "url": "https://example.org/lists/magazine",
+          "link": "Magazine",
+          "goes": [
+            {
+              "kind": "place",
+              "id": "test-reef",
+              "text": "The made-up reef"
+            }
+          ],
+          "sources": [
+            {
+              "id": "s1",
+              "label": "A made-up society",
+              "url": "https://example.org/lists/magazine",
+              "kind": "institute"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "watching": [
+    {
+      "id": "together",
+      "title": "Made-up films",
+      "line": "None of these was filmed.",
+      "entries": [
+        {
+          "id": "test-film",
+          "title": "A Film That Was Not Made",
+          "by": "An invented director",
+          "level": "small",
+          "language": "French",
+          "about": "An invented film with no year recorded.",
+          "url": "https://example.org/lists/film",
+          "link": "Studio",
+          "sources": [
+            {
+              "id": "s1",
+              "label": "A made-up studio",
+              "url": "https://example.org/lists/film",
+              "kind": "operator"
+            }
+          ],
+          "form": "poster"
+        },
+        {
+          "id": "test-still-film",
+          "title": "A Still That Never Moved",
+          "by": "An invented director",
+          "language": "French",
+          "about": "An invented film with no year recorded.",
+          "url": "https://example.org/lists/test-still-film",
+          "link": "Studio",
+          "sources": [
+            {
+              "id": "s1",
+              "label": "A made-up studio",
+              "url": "https://example.org/lists/film",
+              "kind": "operator"
+            }
+          ],
+          "form": "still",
+          "level": "grown"
+        },
+        {
+          "id": "test-talk",
+          "title": "Talks Nobody Gave",
+          "by": "An invented director",
+          "language": "French",
+          "about": "An invented film with no year recorded.",
+          "url": "https://example.org/lists/test-talk",
+          "link": "Studio",
+          "sources": [
+            {
+              "id": "s1",
+              "label": "A made-up studio",
+              "url": "https://example.org/lists/film",
+              "kind": "operator"
+            }
+          ],
+          "form": "square",
+          "level": "some"
+        }
+      ]
+    }
+  ]
+}

@@ -844,6 +844,25 @@ def test_an_unreviewed_model_is_refused_by_a_release(content: Path) -> None:
     assert run(content, "--no-source-check").returncode == 0
 
 
+def test_a_bottom_that_names_no_stop_of_the_day_is_refused(content: Path) -> None:
+    edit(
+        content, "model/test-sub.json", lambda d: d["scene"]["bottom"].update(broken_from="nowhere")
+    )
+    done = run(content)
+    assert done.returncode == 1
+    assert "the bottom names 'nowhere', no stop of the day" in done.stdout
+
+
+def test_a_bottom_that_cites_no_source_of_the_model_is_refused(content: Path) -> None:
+    def cite(document: dict) -> None:
+        document["scene"]["bottom"]["stops"]["floor"]["seen"]["citations"] = [{"key": "nobody"}]
+
+    edit(content, "model/test-sub.json", cite)
+    done = run(content)
+    assert done.returncode == 1
+    assert "what 'floor' shows cites 'nobody', no source of the model" in done.stdout
+
+
 FIGURE = "interactive/test-column.json"
 
 

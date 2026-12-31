@@ -16,6 +16,7 @@ import {
 	modelSourcesAddress,
 	lineUpAddress,
 	figureAddress,
+	listAddress,
 	sectionAddress,
 	storyAddress,
 	termAddress
@@ -30,11 +31,14 @@ import { atlas } from '#lib/strings/atlas.ts';
 import { data } from '#lib/strings/data.ts';
 import { globe } from '#lib/strings/globe.ts';
 import { home } from '#lib/strings/home.ts';
+import { lists as listWords } from '#lib/strings/lists.ts';
 import { model } from '#lib/strings/model.ts';
 import { pulse } from '#lib/strings/pulse.ts';
 import { ice as iceWords } from '#lib/strings/pulse-ice.ts';
 import { reefs as reefWords } from '#lib/strings/pulse-reefs.ts';
 import { slow as slowWords } from '#lib/strings/pulse-slow.ts';
+import { watch as watchWords, watched } from '#lib/strings/watch.ts';
+import { WATCH_IDS } from '#lib/watch/types.ts';
 import { science } from '#lib/strings/science.ts';
 import { shell } from '#lib/strings/shell.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
@@ -56,6 +60,7 @@ import {
 } from './editorial';
 import { files } from './files';
 import { glossary } from './glossary';
+import { LIST_IDS, listSections } from './lists';
 import {
 	apartModels,
 	blueprintModels,
@@ -315,6 +320,22 @@ function termDocuments(): Document[] {
 	});
 }
 
+function listDocuments(): Document[] {
+	return LIST_IDS.map((id) => ({
+		g: 'page',
+		t: listWords[id].name,
+		l: 'Page',
+		h: listAddress(id),
+		passages: text(
+			listWords[id].line,
+			...listSections(id).flatMap((section) => [
+				`${section.title}. ${section.line}`,
+				...section.entries.map((entry) => `${entry.title}, ${entry.by}. ${entry.about}`)
+			])
+		)
+	}));
+}
+
 const written = (sections: readonly { name: string; paragraphs: readonly string[] }[]) =>
 	sections.flatMap((section) => [section.name, ...section.paragraphs]);
 
@@ -412,8 +433,7 @@ function pageDocuments(): Document[] {
 		colophon.diagrams,
 		colophon.depth,
 		colophon.font,
-		colophon.code,
-		colophon.writing
+		colophon.code
 	].flatMap((item) => [item.what, item.made]);
 	const said = privacyFor({ errors: __BATHYS_ERRORS__, stats: !!__BATHYS_STATS_SITE__ });
 	const pages: [string, string, (string | undefined)[]][] = [
@@ -438,6 +458,12 @@ function pageDocuments(): Document[] {
 		['/science/glossary', science.glossary, [science.glossaryLine]],
 		['/science/articles', science.index.title, [science.index.line]],
 		['/data', data.pages.sources, [sourcesLine(sources().snapshot)]],
+		['/data/watch', watchWords.name, [watchWords.line]],
+		...WATCH_IDS.map((id): [string, string, string[]] => [
+			`/data/watch/${id}`,
+			watched[id].name,
+			[watched[id].question, watched[id].line]
+		]),
 		['/credits', data.pages.credits, [data.credits.line, data.credits.endorsement]],
 		['/colophon', data.pages.colophon, [colophon.line, colophon.summary, ...made]],
 		['/library', data.pages.library, [data.library.line, data.library.original]],
@@ -478,6 +504,7 @@ export function documents(): Document[] {
 		...articleDocuments(),
 		...figureDocuments(),
 		...termDocuments(),
+		...listDocuments(),
 		...pageDocuments()
 	];
 }

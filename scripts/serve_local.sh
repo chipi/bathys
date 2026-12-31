@@ -88,7 +88,14 @@ mode_of() {
   case $1 in
     days-load) echo "from stored state: only the days missing or not yet final are fetched" ;;
     series-build) echo "from stored state: only the days whose day file changed, and their months" ;;
-    interactive-build) echo "built again from the day files; the Pulse bundle keeps its settled years" ;;
+    interactive-build) echo "from what the products and the comparison record hold" ;;
+    marine-heatwaves) echo "from stored state: the shares of a year whose files changed, and the shown day" ;;
+    ocean-temperature) echo "from stored state: only the days whose daily file changed are read" ;;
+    comparison-record) echo "built once; nothing to do while the files from 1982 are unchanged" ;;
+    el-nino) echo "from stored state: only the frames of weeks whose file changed are drawn again" ;;
+    seas) echo "from what ocean-temperature holds" ;;
+    places-today) echo "from stored state: only the days the detection changed are counted again" ;;
+    ocean-floats) echo "full: the newest index is counted through" ;;
     argo-index) echo "full: the whole index is downloaded and replaces the floats held" ;;
     sea-ice) echo "the tables and two maps fetched; a day's usual counted once and kept" ;;
     reef-heat) echo "only the days, months and years not yet read at our reefs are fetched" ;;
@@ -253,7 +260,7 @@ print("{key} {value} {unit} on {as_of}, state {state}".format(**f))
       [ -z "$lan" ] || echo "From a phone on the same network: http://$lan:${address##*:}/"
     fi
     echo "This loaded no data. To refresh it, once a day: make refresh"
-    echo "(days-load, series-build, interactive-build, heatwave-detect, the Pulse bundle, sea-ice, reef-heat, sea-slices, sea-this-month, sea-under, slow-records, argo-index, then the site). To stop: make serve-stop"
+    echo "(days-load, series-build, comparison-record, interactive-build, heatwave-detect, the Pulse bundle, sea-ice, reef-heat, sea-slices, sea-this-month, sea-under, slow-records, argo-index, then the site). To stop: make serve-stop"
     ;;
   days)
     if pgrep -f scripts/baseline_fetch.py >/dev/null; then
@@ -268,6 +275,12 @@ print("{key} {value} {unit} on {as_of}, state {state}".format(**f))
     # The bundles of the figures, with what each figure's words claim proved against them.
     content=$(python3 scripts/roots.py content)
     rm -f "$work/figures-refused"
+    # The comparison record, then the products the figures and the Pulse page read, which hold what
+    # they take from it. The record is built once, over minutes; after that the command finds it
+    # current. One that is not built leaves its readers' last bundles standing.
+    for product in comparison-record ocean-temperature el-nino seas; do
+      (job "$product") || echo "$product" >>"$work/figures-refused"
+    done
     for id in el-nino-peru sea-surface-years; do
       claims="$content/interactive/$id.json"
       with=()
@@ -289,6 +302,9 @@ print("{key} {value} {unit} on {as_of}, state {state}".format(**f))
 print("heatwave-detect" in EXTENSION.cli_commands)') || fail "the extension cannot be imported"
     if [ "$has" = True ]; then
       for baseline in 1982-2011 1991-2020; do job heatwave-detect --baseline "$baseline"; done
+      # The product of the detected day, which the Pulse page reads.
+      job marine-heatwaves
+      job places-today
     else
       say "heatwave-detect SKIPPED: not a command of this checkout; heatwave events are not updated"
     fi
@@ -301,7 +317,10 @@ print("heatwave-detect" in EXTENSION.cli_commands)') || fail "the extension cann
   sea-this-month) job sea-this-month ;;
   sea-under) job sea-under ;;
   slow-records) job slow-records ;;
-  argo) job argo-index ;;
+  argo)
+    job argo-index
+    job ocean-floats
+    ;;
   stop)
     if pid=$(server_pid); then
       kill "$pid"

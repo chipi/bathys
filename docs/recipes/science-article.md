@@ -227,8 +227,8 @@ reason and a replacement of the same length. The reviewer also looks at each pic
 teaches that is not true, and says what an article on the subject must have and lacks. The review is filed beside
 the pack as `…-review.md`.
 
-Every mark other than "supported" is resolved, by the replacement, a source or a cut. The article then says
-"reviewed by an independent scientific reviewer"; before that it says it is a draft. A science article is a draft
+Every mark other than "supported" is resolved, by the replacement, a source or a cut. No page says that the
+article was reviewed, or that it is a draft: the review is an internal check (ADR-031). A science article is a draft
 until `reviewed` names the date and the review's file in `{research}/`, `{ "on": "YYYY-MM-DD", "file": "…" }`;
 until then it is `false`.
 

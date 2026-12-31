@@ -1,6 +1,6 @@
 # UXS-019 — Pulse, reefs
 
-> **Status** · Draft v0.2 · 2026-12-30  
+> **Status** · Draft v0.3 · 2026-12-30  
 > **Visual fidelity** · Verified against prototype (the owner's drawing of the whole page, compared with the built page
 > at 1440 px; the drawing has no phone page, so 390 px is as built)  
 > **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shared-tokens  

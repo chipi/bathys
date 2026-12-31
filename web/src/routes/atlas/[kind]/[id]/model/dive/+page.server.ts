@@ -19,7 +19,7 @@ export const load: PageServerLoad = ({ params }) => {
 	if (!found) error(404, 'No dive of this craft');
 	const { model, dive } = found;
 	const view = modelView(model);
-	const { stops, timeline, length, start, rest, craft, own } = dive;
+	const { stops, timeline, length, start, rest, craft, own, seen } = dive;
 	return {
 		id: view.id,
 		fullName: view.fullName,
@@ -33,7 +33,8 @@ export const load: PageServerLoad = ({ params }) => {
 		still: stillOf(model, model.scene!.still),
 		model: modelAddress(view.id),
 		dataHref: modelDataAddress(view.id),
-		dive: { stops, timeline, length, start, rest, craft: craft.src, own },
+		dive: { stops, timeline, length, start, rest, craft: craft.src, own, seen },
+		ours: model.scene!.bottom?.ours,
 		share: shareImage(view.fullName, model.scene!.still)
 	};
 };

@@ -5,6 +5,7 @@
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { science as words } from '#lib/strings/index.ts';
+	import { watch as watchWords, watched } from '#lib/strings/watch.ts';
 	import measured from './measured.json' with { type: 'json' };
 	import type { Live } from './types.ts';
 
@@ -24,6 +25,21 @@
 		if (!wanted.length) return;
 		return ask(oceanToday, (next) => (answered = next));
 	});
+
+	// The pages of What we watch that hold the figures shown here.
+	const behind = $derived(
+		[
+			...new Set(
+				wanted.map((row) =>
+					FIGURE_OF[row] === 'heatwave_area_share'
+						? 'marine-heatwaves'
+						: FIGURE_OF[row] === 'sst' || FIGURE_OF[row] === 'sst_anomaly'
+							? 'ocean-temperature'
+							: null
+				)
+			)
+		].filter((id) => id !== null)
+	);
 
 	function served(row: string) {
 		return asked.phase === 'answered'
@@ -72,5 +88,8 @@
 			</li>
 		{/each}
 	</ul>
+	{#each behind as id (id)}
+		<p class="stamp"><a href="/data/watch/{id}">{watchWords.onward.one(watched[id].name)}</a></p>
+	{/each}
 	{#if live.note}<p class="stamp">{live.note}</p>{/if}
 </section>

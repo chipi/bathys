@@ -12,7 +12,6 @@ month and in its usual, the warmest and coolest points, and the mean of the midd
 from __future__ import annotations
 
 import gzip
-import hashlib
 import json
 import logging
 from calendar import monthrange
@@ -23,7 +22,7 @@ import httpx
 import numpy as np
 from scipy import ndimage
 
-from . import dayfile, interactive_build as built, products, sea_month, sea_this_month
+from . import interactive_build as built, products, sea_month, sea_this_month
 from .sea_this_month import DATASET, EAST, HALF_WIDTH, WEST
 
 ID = "sea-under"
@@ -160,21 +159,21 @@ def build(root: Path, out: Path, today: date, download: sea_month.Download) -> b
         "method": {"version": METHOD_VERSION, "reading": sea_month.METHOD_VERSION},
         "inputs": [{"file": file, "sha256": sha} for file, sha in inputs.items()],
     }
-    manifest = (json.dumps(record_of, indent=1) + "\n").encode("utf-8")
-    rev = hashlib.sha256(manifest).hexdigest()[:16]
+    manifest, _ = products.manifest_bytes(record_of)
     data = {
         "id": ID,
         "baseline": [sea_month.BASE_FIRST, sea_month.BASE_LAST],
         "grid": grid,
         "months": said,
     }
-    folder = out / ID / rev
-    folder.mkdir(parents=True, exist_ok=True)
     body = gzip.compress(np.stack(frames).tobytes(), compresslevel=9, mtime=0)
-    dayfile._publish(folder, f"frames-{newest[0]}.bin.gz", body)
-    dayfile._publish(folder, "data.json", json.dumps(data, separators=(",", ":")).encode("utf-8"))
-    dayfile._publish(folder, "manifest.json", manifest)
-    return built.Bundle(ID, rev, folder, manifest, [])
+    return products.publish_files(
+        out,
+        ID,
+        manifest,
+        json.dumps(data, separators=(",", ":")).encode("utf-8"),
+        {f"frames-{newest[0]}.bin.gz": body},
+    )
 
 
 def publish(root: Path, today: date, download: sea_month.Download) -> int:

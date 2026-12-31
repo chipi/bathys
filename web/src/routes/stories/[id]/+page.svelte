@@ -79,9 +79,8 @@
 			<p class="stamp">
 				{words.chapters(story.chapters)} · {words.sourceCount(story.sources)} · {words.date(
 					story.published
-				)}{story.reviewedOn ? '' : ` · ${words.draft}`}
+				)}
 			</p>
-			{#if !story.reviewedOn}<Todo note="review" />{/if}
 		</div>
 	</header>
 	<nav class="s-chapters" aria-label={words.chapterNav}>
@@ -111,7 +110,6 @@
 					{/each}
 				</ol>
 			</section>
-			<p class="stamp">{words.drafted(story.reviewedOn)}</p>
 			<Cite
 				title={story.title}
 				path={storyAddress(story.id)}

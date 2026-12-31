@@ -2,7 +2,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Cite from '#lib/components/ui/Cite.svelte';
-	import Todo from '#lib/components/ui/Todo.svelte';
 	import { interactive as words, science } from '#lib/strings/index.ts';
 	import type { FigureView } from './types.ts';
 
@@ -55,8 +54,7 @@
 				{/each}
 			</ol>
 		</details>
-		<p class="stamp">{figure.reviewed ? words.reviewed(figure.reviewed) : words.unreviewed}</p>
-		{#if !figure.reviewed}<Todo note="review" />{/if}
+		{#if figure.reviewed}<p class="stamp">{words.checked(figure.reviewed)}</p>{/if}
 	</section>
 	<Cite title={figure.title} path={figure.address} date={figure.reviewed} />
 </article>

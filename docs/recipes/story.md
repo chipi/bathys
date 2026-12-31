@@ -225,8 +225,8 @@ missing; are the exhibits honest; how much is shared with other articles. The re
 `…-review.md`. Every mark other than "supported" is resolved, and only then does `reviewed` hold `{ "on": "<date>", "file": "<review file name>" }`. This
 review is
 the release gate; the owner's own review of a story is not required
-([ADR-018](../adr/ADR-018-independent-review-is-the-release-gate.md), D102). A story says "a draft, not yet reviewed"
-unless it carries exactly that, so a mark left out cannot claim a review.
+([ADR-018](../adr/ADR-018-independent-review-is-the-release-gate.md), D102). No page says whether it was reviewed: a release
+gives a story without that record no page (ADR-031).
 
 ## Verification
 

@@ -115,13 +115,10 @@
 					</li>
 				{/each}
 			</ol>
-			<p>{view.reviewed ? feature.reviewedOn(view.reviewed) : feature.notReviewed}</p>
-			{#if !view.reviewed}<Todo note="review" />{/if}
 			<p>
 				{#if photos}{feature.photos(photos)}{/if}
 				{#if view.route?.base}{feature.ourMap}{/if}
 				{#if drawn}{feature.sketches}{/if}
-				{feature.drafted}
 				{#if view.creditsHref}<a href={view.creditsHref}>{feature.credits}</a>{/if}
 			</p>
 			<Cite title={view.title} path={featureAddress(view.id)} date={view.reviewed} />
