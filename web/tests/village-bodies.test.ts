@@ -486,18 +486,24 @@ function look(scene: Scene, fixed: Solid[]) {
 	return [...told(inside, 'deep by'), ...told(loose, 'held by nothing within')];
 }
 
-describe.skipIf(!sites.some((site) => site.films?.length)).each(sites)(
-	'everybody of $id',
-	(site) => {
-		const all = scenes(site);
-		const fixed = fixedOf(site);
-
-		it.each(all.map((scene) => [scene.id, scene] as const))(
-			'in %s is in nothing and is held by something',
-			(_, scene) => {
-				expect(look(scene, fixed)).toEqual([]);
-			},
-			600_000
-		);
-	}
+// A village is gone over where the models it is made of are there: the made-up sample has not all of them.
+const whole = sites.filter(
+	(site) =>
+		site.films?.length &&
+		['sp-350', ...(site.buildings ?? []).map((one) => one.model)].every((name) =>
+			existsSync(join(contentDir(), 'model', `${name}.json`))
+		)
 );
+
+describe.skipIf(!whole.length).each(whole)('everybody of $id', (site) => {
+	const all = scenes(site);
+	const fixed = fixedOf(site);
+
+	it.each(all.map((scene) => [scene.id, scene] as const))(
+		'in %s is in nothing and is held by something',
+		(_, scene) => {
+			expect(look(scene, fixed)).toEqual([]);
+		},
+		600_000
+	);
+});
