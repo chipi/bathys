@@ -203,6 +203,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 			grown,
 			particles: moment.particles,
 			glimmer: moment.glimmer,
+			rings: moment.rings,
 			near: view === 'window',
 			clock
 		});
