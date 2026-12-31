@@ -30,9 +30,13 @@ export function mud(light: Light) {
 		uniforms: light.uniforms(),
 		vertexShader: `attribute vec3 tint; varying vec3 vP, vN, vC;
       void main() {
-        vec4 w = modelMatrix * vec4(position, 1.0);
+        mat4 here = modelMatrix;
+        #ifdef USE_INSTANCING
+        here = modelMatrix * instanceMatrix;
+        #endif
+        vec4 w = here * vec4(position, 1.0);
         vP = w.xyz;
-        vN = mat3(modelMatrix) * normal;
+        vN = mat3(here) * normal;
         vC = tint;
         gl_Position = projectionMatrix * viewMatrix * w;
       }`,
@@ -50,12 +54,53 @@ export function mud(light: Light) {
         vec2 p = (ground * vec4(vP, 1.0)).xz;
         float near = 1.0 - smoothstep(1.5, 7.0, distance(cameraPosition, vP));
         float fine = grain(p * 9.0) * 0.5 + grain(p * 37.0) * 0.3 + grain(p * 140.0) * 0.2 - 0.5;
-        gl_FragColor = vec4(vC * (1.0 + fine * 0.22 * near) * lit(vP, normalize(vN)) * vec3(2.2, 1.0, 0.75), 1.0);
+        // The red and blue the path has taken are given back, as by a camera set for her lamps.
+        float path = 2.0 * min(distance(vP, vec3(1.0, 1.5, 0.0)), 8.0);
+        vec3 balance = exp((loss - loss.g) * path) * vec3(1.12, 1.0, 0.84);
+        vec3 shown = vC * (1.0 + fine * 0.22 * near) * lit(vP, normalize(vN)) * balance;
+        // No colour stands in the distance: the floor fades to grey there, and to black.
+        float grey = smoothstep(5.0, 11.0, distance(vP, vec3(1.0, 0.0, 0.0)));
+        gl_FragColor = vec4(mix(shown, vec3(dot(shown, vec3(0.3, 0.55, 0.15))), grey), 1.0);
         #include <tonemapping_fragment>
         gl_FragColor.rgb += dark;
         #include <colorspace_fragment>
       }`
 	});
+}
+
+/** The sea's skin seen from under it: ripples of light overhead, gone into the blue far off. */
+export function surface() {
+	const uniforms = { time: { value: 0 }, water: { value: new THREE.Color() } };
+	const material = new THREE.ShaderMaterial({
+		transparent: true,
+		depthWrite: false,
+		side: 2,
+		uniforms,
+		vertexShader: `varying vec3 vP; void main() {
+      vec4 w = modelMatrix * vec4(position, 1.0);
+      vP = w.xyz;
+      gl_Position = projectionMatrix * viewMatrix * w;
+    }`,
+		fragmentShader: `uniform float time; uniform vec3 water; varying vec3 vP;
+      float wave(vec2 p) {
+        return sin(p.x * 1.3 + time * 1.1 + sin(p.y * 0.9)) * sin(p.y * 1.7 - time * 0.8 + sin(p.x * 0.7))
+          + 0.5 * sin((p.x + p.y) * 3.1 + time * 1.9) * sin((p.x - p.y) * 2.3 - time * 1.4);
+      }
+      void main() {
+        float far = length(vP.xz - cameraPosition.xz);
+        float w = wave(vP.xz * 0.9);
+        float glint = smoothstep(0.35, 1.2, w) * (1.0 - smoothstep(15.0, 60.0, far));
+        float overhead = 1.0 - smoothstep(4.0, 40.0, far);
+        vec3 c = water + vec3(0.10, 0.22, 0.24) * (0.6 + 0.4 * w) + vec3(0.4, 0.55, 0.6) * glint * (0.15 + 0.5 * overhead)
+          + vec3(0.08, 0.17, 0.22) * overhead;
+        c = mix(water, c, 0.8);
+        gl_FragColor = vec4(c, 1.0 - smoothstep(30.0, 110.0, far));
+        #include <colorspace_fragment>
+      }`
+	});
+	const mesh = new THREE.Mesh(new THREE.PlaneGeometry(240, 240).rotateX(Math.PI / 2), material);
+	mesh.frustumCulled = false;
+	return { object: mesh, uniforms };
 }
 
 /** Flakes in a box round her, seen where the lamps reach them; drawn out into streaks as she moves. */
@@ -121,8 +166,8 @@ export function cloud(light: Light, count: number, colour: string) {
         vec4 mv = viewMatrix * vec4(p, 1.0);
         mv.xy += position.xy * size * vec2(1.4, 0.55);
         vUv = uv;
-        vA = 0.34 * thin * smoothstep(0.0, 0.2, grow) * smoothstep(0.8, 2.6, -mv.z);
-        vC = colour * lit(p, vec3(0.0)) * 1.1;
+        vA = 0.4 * thin * smoothstep(0.0, 0.2, grow) * smoothstep(0.8, 2.6, -mv.z);
+        vC = colour * lit(p, vec3(0.0)) * vec3(2.2, 1.0, 0.75) * 1.1;
         gl_Position = projectionMatrix * mv;
       }`,
 		fragmentShader: `varying vec2 vUv; varying float vA; varying vec3 vC;
@@ -135,7 +180,7 @@ export function cloud(light: Light, count: number, colour: string) {
 			const r = Math.sqrt(random());
 			return [
 				// Behind her and round her feet.
-				Math.cos(angle) * r * 2.8 - 0.5,
+				Math.cos(angle) * r * 2.8 + 0.9,
 				Math.sin(angle) * r * 2.6,
 				0.5 + random() * 0.9,
 				random() ** 2 * 0.55
@@ -180,10 +225,10 @@ export function createOil() {
         // Runs: thin, darker, hanging from the top of the glass.
         float x = p.x + (noise(vec2(p.y * 6.0, 3.0)) - 0.5) * 0.03;
         float lane = noise(vec2(x * 26.0, 7.0));
-        float low = 0.5 - 0.85 * noise(vec2(floor(x * 9.0), 11.0));
-        float run = smoothstep(0.62, 0.8, lane) * smoothstep(low - 0.05, low + 0.12, p.y);
-        float blot = smoothstep(0.55, 0.85, noise(p * 6.0 + 3.0));
-        c *= (0.95 - 0.22 * film) * (1.0 - 0.55 * run) * (1.0 - 0.35 * blot);
+        float low = 0.5 - 0.85 * noise(vec2(x * 9.0, 11.0));
+        float run = smoothstep(0.55, 0.92, lane) * smoothstep(low - 0.1, low + 0.3, p.y);
+        float blot = smoothstep(0.4, 1.0, noise(p * 4.0 + wobble + 3.0));
+        c *= (0.92 - 0.1 * film) * (1.0 - 0.2 * run) * (1.0 - 0.05 * blot);
         // A brown film that catches a little of the lamps' light.
         c += vec3(0.022, 0.014, 0.006) * (0.35 + film + run * 0.5);
         gl_FragColor = vec4(c, 1.0);

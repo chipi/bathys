@@ -17,6 +17,21 @@ const LANDING: [number, number] = [0, 0];
 const ACROSS: [number, number] = [9, -34];
 
 export const SPOTS: Record<string, Spot> = {
+	// At the surface she is seen from below, the sea's skin over her.
+	leave: {
+		at: LANDING,
+		heading: 20,
+		eye: [17, 0.6, 10],
+		aim: [0, 3.9, 0],
+		phone: { eye: [23, 0.2, 14], aim: [0, 3.9, 0] }
+	},
+	surface: {
+		at: ACROSS,
+		heading: 5,
+		eye: [17, 0.6, 10],
+		aim: [0, 3.9, 0],
+		phone: { eye: [23, 0.2, 14], aim: [0, 3.9, 0] }
+	},
 	floor: {
 		at: LANDING,
 		heading: 20,
@@ -36,7 +51,7 @@ export const SPOTS: Record<string, Spot> = {
 		heading: 5,
 		eye: [3.9, 0.8, 1.5],
 		aim: [2.0, 0.35, 0.1],
-		phone: { eye: [4.6, 1.15, 2.0], aim: [1.9, 0.35, 0] }
+		phone: { eye: [4.05, 0.88, 1.62], aim: [2.2, 0.35, 0.25] }
 	},
 	found: {
 		at: ACROSS,
@@ -89,6 +104,13 @@ const CLOSE = {
 		[2.66, 0.5, 0.55]
 	]
 } as const;
+
+// East, up and south in the craft frame of the stop on the way across.
+const DRIVE = [
+	[3.0, 0.6, 0.86],
+	[3.05, 0.71, 0.62],
+	[2.85, 0.55, 0.98]
+] as const;
 
 /** A point of the craft frame at a stop, on the floor's plan. */
 export function onPlan(spot: Spot, x: number, z: number): [number, number] {
@@ -164,6 +186,12 @@ export function placeAnimals(small: boolean) {
 		const [x, z] = onPlan(close, a, b);
 		const turn = turnOf(close.heading) + 0.85;
 		amphipods.push({ x, z, up: up * 0.16, size: 0.024, turn, seed: random(), held: true });
+	}
+	// Three close to the camera of the drive across, where they are the one thing to see.
+	for (const [a, up, b] of DRIVE) {
+		const [x, z] = onPlan(SPOTS.plain, a, b);
+		const turn = turnOf(SPOTS.plain.heading) + 0.93;
+		amphipods.push({ x, z, up, size: 0.023, turn, seed: random(), held: true });
 	}
 	return { cucumbers, xenophyophores, amphipods };
 }

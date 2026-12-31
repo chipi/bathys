@@ -6,6 +6,7 @@ import type { createLight } from '../abyss/light.ts';
 import type { noise, seeded, step } from '../abyss/noise.ts';
 import type { shrimp, tinted } from '../abyss/shapes.ts';
 import type { sparks } from '../abyss/water.ts';
+import type { waterAt } from '../../water.ts';
 
 export interface Kit {
 	THREE: Pick<
@@ -47,6 +48,7 @@ export interface Kit {
 	shrimp: typeof shrimp;
 	tinted: typeof tinted;
 	sparks: typeof sparks;
+	waterAt: typeof waterAt;
 }
 
 export let kit: Kit;

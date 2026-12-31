@@ -82,7 +82,8 @@ const trenchKit: Kit = {
 	step,
 	shrimp,
 	tinted,
-	sparks
+	sparks,
+	waterAt
 };
 
 export type View = 'out' | 'window' | 'cabin';

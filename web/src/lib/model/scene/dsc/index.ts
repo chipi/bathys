@@ -8,7 +8,7 @@ import type { Abyss, Now, Where } from '../abyss/index.ts';
 import { kit, THREE, use, type Kit } from './kit.ts';
 import { placeAnimals, SPOTS, type Animal, type Spot } from './places.ts';
 import * as shapes from './shapes.ts';
-import { cloud, createOil, flakes, mud } from './water.ts';
+import { cloud, createOil, flakes, mud, surface } from './water.ts';
 
 const FOOT = 0.3048;
 // Her floor is pale: seen to about 15 m, faint to 30 m.
@@ -32,14 +32,13 @@ export function createPlain(
 	options: PlainOptions
 ): Abyss {
 	use(handed);
-	const { createLight, noise, step, sparks } = kit;
+	const { createLight, noise, step, sparks, waterAt } = kit;
 	const UP = new THREE.Vector3(0, 1, 0);
 	const { small, stops } = options;
 	const light = createLight(lamps);
 	light.shared.loss.value.set(...plain.loss);
 	light.shared.reach.value.set(...REACH);
 	light.shared.lampColour.value.set(plain.lamp);
-	light.shared.power.value = lamps.length ? 12 / lamps.length : 0;
 	const stuff = light.surface();
 	const group = new THREE.Group();
 	const site = new THREE.Group();
@@ -120,13 +119,19 @@ export function createPlain(
 		site.add(mesh);
 		return mesh;
 	}
-	lay(shapes.cucumber(), placed.cucumbers, stuff);
+	// What was found afterwards in his video is drawn at the stop that tells of it, and at no other.
+	const found = [lay(shapes.cucumber(), placed.cucumbers, stuff)];
+	const tests = mud(light);
+	tests.side = 2;
+	tests.uniforms.ground = earth.uniforms.ground;
 	for (const kind of [0, 1, 2] as const) {
-		lay(
-			shapes.xenophyophore(kind),
-			placed.xenophyophores.filter((_, i) => i % 3 === kind),
-			stuff,
-			0.002
+		found.push(
+			lay(
+				shapes.xenophyophore(kind, base),
+				placed.xenophyophores.filter((_, i) => i % 3 === kind),
+				tests,
+				0.002
+			)
 		);
 	}
 	// The faint mark each sea cucumber leaves behind it.
@@ -139,11 +144,13 @@ export function createPlain(
 		depthWrite: false,
 		fog: false
 	});
-	lay(
-		mark,
-		placed.cucumbers.map((one) => ({ ...one, size: one.size * 1.5 })),
-		markStuff,
-		0.003
+	found.push(
+		lay(
+			mark,
+			placed.cucumbers.map((one) => ({ ...one, size: one.size * 1.5 })),
+			markStuff,
+			0.003
+		)
 	);
 
 	const swimmers = lay(shapes.amphipod(), placed.amphipods, stuff);
@@ -181,6 +188,10 @@ export function createPlain(
 	silt.object.rotation.y = turnOf(SPOTS.floor.heading);
 	site.add(silt.object);
 	const oil = createOil();
+	// The surface stands this far over her keel when she is at it: just clear of her head.
+	const AWASH = 8.6;
+	const sky = surface();
+	group.add(sky.object);
 
 	// The shade under her, where her own lamps do not reach.
 	const canvas = document.createElement('canvas');
@@ -279,10 +290,23 @@ export function createPlain(
 		for (const spill of spills) spill.intensity = now.lit ? 0.45 : 0;
 		for (const glow of glows) glow.visible = now.lit && !now.window;
 
+		const close = plain.sights[now.stop] === 'close-life' && now.k < 0.02;
+		const coming = plain.sights[now.next] === 'close-life' && now.k > 0.98;
+		for (const mesh of found) mesh.visible = close || coming;
+
+		const depth = now.feet * FOOT;
+		sky.object.visible = depth < 60;
+		sky.object.position.y = AWASH + depth;
+		sky.uniforms.time.value = now.clock;
+		const { colour: blue } = waterAt(world.water, now.feet);
+		sky.uniforms.water.value.set(blue);
+
 		const uniforms = light.shared;
+		// The close look is near the floor: the same lamps would burn it white.
+		uniforms.power.value = (lamps.length ? 12 / lamps.length : 0) * (close || coming ? 0.4 : 1);
 		uniforms.lampOn.value = now.lit ? 1 : 0;
 		uniforms.trueEye.value = now.window ? 1 : 0;
-		uniforms.fill.value.setRGB(0.035, 0.07, 0.095).multiplyScalar(now.window ? 0 : 1);
+		uniforms.fill.value.setRGB(0, 0, 0);
 		uniforms.time.value = now.clock;
 
 		// Flakes stream up past her as she falls and down as she rises; on the floor they hardly move.
