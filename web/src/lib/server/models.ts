@@ -8,7 +8,8 @@ import {
 	modelDataAddress,
 	modelDiveAddress,
 	modelHowAddress,
-	modelSizeAddress
+	modelSizeAddress,
+	modelTourAddress
 } from '#lib/address.ts';
 import { model as words } from '#lib/strings/model.ts';
 import { citer } from '#lib/model/cite.ts';
@@ -25,7 +26,7 @@ import type {
 import { files } from './files';
 import { picture } from './media';
 import { release } from './release';
-import { visitOf } from './sites';
+import { tourFor, visitOf } from './sites';
 
 /** A release has no page, tab, data file or credit for a model with no recorded review. */
 export function publishedModels(): ModelFile[] {
@@ -209,7 +210,7 @@ export const apartModels = () => publishedModels().filter((found) => found.apart
 /** The models with a drawing of how big they are. */
 export const sizeModels = () => publishedModels().filter((found) => found.size);
 
-export type ViewName = 'craft' | 'apart' | 'blueprint' | 'how' | 'dive' | 'size' | 'sea';
+export type ViewName = 'craft' | 'apart' | 'blueprint' | 'how' | 'dive' | 'tour' | 'size' | 'sea';
 
 // The first view is named for what it shows: a craft, a ship or a building.
 const labelOf = (found: ModelFile, name: ViewName, whole: string) =>
@@ -226,6 +227,7 @@ export function viewLinks(found: ModelFile, open: ViewName) {
 			'dive',
 			divingModels().some(({ model }) => model.id === found.id) && modelDiveAddress(found.id)
 		],
+		['tour', !!tourFor(found.id) && modelTourAddress(found.id)],
 		['size', !!found.size && modelSizeAddress(found.id)],
 		['sea', (found.of === 'building' && visitOf('asset', found.id)) || false]
 	];

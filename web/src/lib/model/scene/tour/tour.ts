@@ -1,0 +1,307 @@
+// A ship walked through in stops: the craft as its own model has it, cut open where a stop looks into a
+// room, the people a source puts there, and the chamber under the bow from inside.
+import type * as T from 'three';
+import type { SiteData, SiteStop } from '#lib/site/types.ts';
+import type { SceneData } from '../../types.ts';
+import type { Visit, VisitOptions } from '../village/visit.ts';
+import { dressing } from './dressing.ts';
+import type { TourKit } from './kit.ts';
+
+// Where the near side of the hull is taken away at a stop, from and to along the ship, in metres.
+const CUTS: Record<string, [number, number]> = {
+	'after-deck': [-17.2, -13.6],
+	wheelhouse: [5.6, 10.4],
+	'chart-room': [0.2, 4.4],
+	mess: [8.2, 12.2],
+	galley: [4.6, 8.8],
+	engines: [-9.6, 4.6]
+};
+// The stop seen from inside the chamber, where nothing of the ship is drawn but what stands in it.
+const INSIDE = 'chamber';
+const IN_CHAMBER = ['nose-ladder', 'nose-couch'];
+
+// The chamber from inside: a steel ball with five round windows ahead, the sea through them.
+function chamber(kit: TourKit, centre: T.Vector3) {
+	const { three } = kit;
+	const windows = [-58, -29, 0, 29, 58].map((turn) => {
+		const a = three.MathUtils.degToRad(turn);
+		return new three.Vector3(Math.cos(a), -0.12, Math.sin(a)).normalize();
+	});
+	const uniforms = { time: { value: 0 }, ports: { value: windows } };
+	const shell = new three.Mesh(
+		new three.SphereGeometry(0.66, 64, 48),
+		new three.ShaderMaterial({
+			side: three.BackSide,
+			uniforms,
+			vertexShader: `varying vec3 vD; void main() { vD = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+			fragmentShader: `uniform float time; uniform vec3 ports[5]; varying vec3 vD;
+        void main() {
+          vec3 d = normalize(vD);
+          float near = 0.0;
+          vec2 across = vec2(0.0);
+          for (int i = 0; i < 5; i++) {
+            float a = acos(clamp(dot(d, ports[i]), -1.0, 1.0));
+            if (a < 0.19) near = 1.0 - a / 0.19;
+            else if (a < 0.235) near = -1.0;
+          }
+          vec3 steel = vec3(0.2, 0.22, 0.22) * (0.55 + 0.45 * d.y) + 0.05;
+          // The way down, open at the top.
+          if (d.y > 0.86) steel = vec3(0.03);
+          // Rows of rivets round the shell.
+          float row = smoothstep(0.035, 0.0, abs(fract(d.y * 4.0) - 0.5) / 4.0);
+          steel += row * 0.06 * step(0.5, fract(atan(d.z, d.x) * 14.0));
+          vec3 sea = mix(vec3(0.02, 0.16, 0.26), vec3(0.28, 0.66, 0.74), smoothstep(-0.32, 0.12, d.y));
+          float ripple = sin(d.z * 70.0 + time * 1.3) * sin(d.y * 90.0 - time);
+          sea += max(ripple, 0.0) * 0.06 * smoothstep(-0.1, 0.1, d.y);
+          vec3 colour = near > 0.0 ? sea * (0.75 + 0.25 * smoothstep(0.0, 0.3, near)) : near < 0.0 ? vec3(0.42, 0.36, 0.22) : steel;
+          gl_FragColor = vec4(colour, 1.0);
+          #include <colorspace_fragment>
+        }`
+		})
+	);
+	shell.position.copy(centre);
+	return { mesh: shell, uniforms };
+}
+
+export function tour(
+	kit: TourKit,
+	container: HTMLElement,
+	data: SiteData,
+	saucer: SceneData | null,
+	options: VisitOptions
+): Visit {
+	const { three } = kit;
+	const ship = data.buildings[0].data!;
+	// What lies inside the hull stays whole; the hull, its decks and its houses are what is cut.
+	const drawn: SceneData = {
+		...ship,
+		parts: ship.parts.map((part) => (part.hidden_inside ? { ...part, cut: undefined } : part))
+	};
+	const stage = kit.createStage(drawn, options);
+	const { renderer, scene, camera, controls } = stage;
+	stage.floor.visible = false;
+	renderer.localClippingEnabled = true;
+	// A fragment goes only where all three say so: on the near side, and between the two ends.
+	const planes = [
+		new three.Plane(new three.Vector3(0, 0, -1), 0),
+		new three.Plane(new three.Vector3(-1, 0, 0), 0),
+		new three.Plane(new three.Vector3(1, 0, 0), 0)
+	];
+	const materials = kit.createMaterials(drawn, { shell: planes[0] });
+	const craft = kit.buildCraft(drawn, materials, renderer, options.small);
+	craft.mounts(null);
+	scene.add(craft.group);
+	const leave = new Set(data.buildings[0].leave ?? []);
+	for (const mesh of craft.meshes) {
+		if (leave.has(mesh.userData.part.id)) mesh.visible = false;
+		const material = mesh.material as T.Material;
+		if (material.clippingPlanes?.length) {
+			material.clippingPlanes = planes;
+			material.clipIntersection = true;
+		}
+	}
+	const shown = craft.meshes.map((mesh) => [mesh, mesh.visible] as const);
+
+	const held = saucer && kit.heldCraft(saucer, data.saucer.leave ?? [], renderer, options.small);
+	if (held) {
+		held.group.position.set(...data.saucer.position);
+		held.group.rotation.y = data.saucer.turn;
+		scene.add(held.group);
+	}
+	const maker = kit.createPeople(three as unknown as Parameters<TourKit['createPeople']>[0]);
+	// The one who lies under the bow is in air: stretched out as a swimmer is, with no diving gear.
+	const lying = data.figures.filter((one) => one.group === INSIDE);
+	const people = maker.still(
+		data.figures.filter((one) => one.group !== INSIDE),
+		{}
+	);
+	const watchers = lying.map((one, i) => {
+		const person = maker.make({ suit: one.suit, beanie: one.beanie, who: i + 3 });
+		person.set({ pose: 'swim', speed: 0 }, 0, false);
+		person.group.position.set(...one.at);
+		person.group.rotation.y = -one.turn;
+		person.group.scale.setScalar(0.85);
+		return person;
+	});
+	const watch = new three.Group();
+	watch.add(...watchers.map((person) => person.group));
+	people.set(INSIDE, watch);
+	for (const figures of people.values()) scene.add(figures);
+	const sea = ship.water ? kit.createSurface(ship.water, ship.overall_box) : null;
+	if (sea) scene.add(sea.mesh);
+	const small = dressing(kit);
+	scene.add(small.group);
+	// A warm lamp in the room a stop looks into.
+	const lamp = new three.PointLight('#ffdcae', 0, 9, 1.4);
+	scene.add(lamp);
+	const nose = drawn.parts.find((part) => part.id === 'nose-chamber');
+	const inside = chamber(kit, new three.Vector3(...(nose?.position ?? [0, 0, 0])));
+	scene.add(inside.mesh);
+
+	const canvas = renderer.domElement;
+	canvas.setAttribute('aria-hidden', 'true');
+	container.append(canvas);
+	const open = new three.Color('#9cc3dd');
+	const room = new three.Color('#0c1822');
+
+	let stop: SiteStop = data.stops[0];
+	let moving = !options.reducedMotion;
+	let frame = 0;
+	let previous = 0;
+	let dead = false;
+	let ready = false;
+	let seen = true;
+	let size = '';
+
+	function view(flight: number) {
+		const narrow = container.clientWidth < 700;
+		const eye = (narrow && stop.eye_narrow) || stop.eye;
+		const look = (narrow && stop.look_narrow) || stop.look;
+		const within = stop.id === INSIDE;
+		camera.fov = within ? (narrow ? 96 : 74) : stop.wide ? 42 : 36;
+		camera.near = within ? 0.02 : 0.2;
+		camera.updateProjectionMatrix();
+		const { clientWidth: width, clientHeight: height } = container;
+		// The words take the foot of the stage: the picture is lifted clear of them.
+		if (width && height)
+			camera.setViewOffset(width, height, 0, height * (narrow ? 0.14 : 0.12), width, height);
+		controls.minDistance = within ? 0.05 : 2;
+		controls.maxDistance = within ? 1.4 : 90;
+		stage.fly({ position: new three.Vector3(...eye), target: new three.Vector3(...look) }, flight);
+	}
+
+	function arrange() {
+		const within = stop.id === INSIDE;
+		const cut = CUTS[stop.id];
+		// With no cut the near side stands: the first plane keeps everything.
+		planes[0].constant = cut ? 0 : 100;
+		planes[1].constant = cut ? cut[0] : -100;
+		planes[2].constant = cut ? -cut[1] : -100;
+		for (const [mesh, was] of shown) {
+			mesh.visible = was && (!within || IN_CHAMBER.includes(mesh.userData.part.id));
+		}
+		inside.mesh.visible = within;
+		craft.group.visible = true;
+		if (held) held.group.visible = !within;
+		small.group.visible = !within;
+		for (const [group, figures] of people) figures.visible = within === (group === INSIDE);
+		const below = !within && !!cut && stop.id !== 'after-deck';
+		if (sea) sea.mesh.visible = !within && !below;
+		scene.background = within || below ? room : open;
+		const [x, y] = stop.look;
+		lamp.intensity = within ? 1.2 : below ? 14 : 0;
+		lamp.position.set(within ? x - 1 : x, within ? y + 0.45 : y + 1.4, within ? 0 : 0.6);
+		renderer.shadowMap.needsUpdate = true;
+	}
+
+	function sync() {
+		const { clientWidth: width, clientHeight: height } = container;
+		if (!width || !height || size === `${width} ${height}`) return false;
+		size = `${width} ${height}`;
+		stage.resize(width, height);
+		return true;
+	}
+
+	function invalidate() {
+		if (frame || dead || !seen || document.hidden) return;
+		frame = requestAnimationFrame(draw);
+	}
+
+	function draw(now: number) {
+		frame = 0;
+		const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
+		previous = now;
+		if (sync()) view(0);
+		const flying = stage.step(dt || 1 / 60);
+		const alive = moving && !options.reducedMotion && stop.id === INSIDE;
+		if (alive) inside.uniforms.time.value += dt;
+		renderer.render(scene, camera);
+		container.dataset.calls = String(renderer.info.render.calls);
+		container.dataset.triangles = String(renderer.info.render.triangles);
+		if (!ready) {
+			ready = true;
+			options.onReady();
+		}
+		if (flying || alive) invalidate();
+		else previous = 0;
+	}
+
+	function go(id: string) {
+		const found = data.stops.find((one) => one.id === id);
+		if (!found || (ready && found === stop)) return;
+		stop = found;
+		arrange();
+		// Into the chamber and out of it there is no way to fly.
+		view(!ready || id === INSIDE || camera.near < 0.1 ? 0 : 1.1);
+		invalidate();
+	}
+
+	controls.enableZoom = false;
+	controls.addEventListener('change', invalidate);
+	const lost = (event: Event) => {
+		event.preventDefault();
+		options.onFail();
+	};
+	canvas.addEventListener('webglcontextlost', lost);
+	document.addEventListener('visibilitychange', invalidate);
+	const sized = new ResizeObserver(invalidate);
+	sized.observe(container);
+	const watched = new IntersectionObserver(([entry]) => {
+		seen = entry.isIntersecting;
+		previous = 0;
+		invalidate();
+	});
+	watched.observe(container);
+	options.onLabels?.([]);
+	sync();
+	arrange();
+	view(0);
+	invalidate();
+
+	return {
+		go,
+		move(on) {
+			moving = on;
+			invalidate();
+		},
+		nudge(yaw, pitch, closer) {
+			stage.stopTween();
+			const offset = camera.position.clone().sub(controls.target);
+			const length = three.MathUtils.clamp(
+				offset.length() * closer,
+				controls.minDistance,
+				controls.maxDistance
+			);
+			const around = Math.atan2(offset.x, offset.z) + yaw;
+			const down = three.MathUtils.clamp(Math.acos(offset.y / offset.length()) + pitch, 0.25, 1.75);
+			camera.position
+				.set(Math.sin(down) * Math.sin(around), Math.cos(down), Math.sin(down) * Math.cos(around))
+				.multiplyScalar(length)
+				.add(controls.target);
+			controls.update();
+			invalidate();
+		},
+		// The tour has no film.
+		direct: () => null,
+		redraw: invalidate,
+		destroy() {
+			dead = true;
+			cancelAnimationFrame(frame);
+			sized.disconnect();
+			watched.disconnect();
+			document.removeEventListener('visibilitychange', invalidate);
+			canvas.removeEventListener('webglcontextlost', lost);
+			sea?.dispose();
+			held?.dispose();
+			craft.dispose();
+			materials.dispose();
+			small.dispose();
+			for (const person of watchers) person.dispose();
+			inside.mesh.geometry.dispose();
+			(inside.mesh.material as T.Material).dispose();
+			stage.dispose();
+			canvas.remove();
+		}
+	};
+}

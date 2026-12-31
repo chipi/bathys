@@ -1,7 +1,10 @@
 // The viewer of a craft model, reached only by a dynamic import from the stage component. It draws on
 // request: while the camera moves, after a change, and not while it is out of sight.
 import * as THREE from 'three';
+import type { SiteData } from '#lib/site/types.ts';
 import type { SceneData } from '../types.ts';
+import { kit as tourKit } from './tour/kit.ts';
+import type { Visit, VisitOptions } from './village/visit.ts';
 import { buildCraft, type PartMesh } from './craft.ts';
 import { holdIn } from './held.ts';
 import { createMaterials } from './materials.ts';
@@ -319,3 +322,14 @@ export function createViewer(
 
 // A site walked round is one more stage of the same viewer.
 export { createVisit, type Visit } from './village/visit.ts';
+
+// A ship walked through loads its own part with its page.
+export async function createTour(
+	container: HTMLElement,
+	data: SiteData,
+	saucer: SceneData | null,
+	options: VisitOptions
+): Promise<Visit> {
+	const { tour } = await import('./tour/tour.ts');
+	return tour(tourKit, container, data, saucer, options);
+}

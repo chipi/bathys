@@ -1,6 +1,6 @@
 // The sites of the content, places that are walked round, and what their pages, panels and data files
 // take from them.
-import { visitAddress } from '#lib/address.ts';
+import { modelTourAddress, visitAddress } from '#lib/address.ts';
 import { citer } from '#lib/model/cite.ts';
 import type { FilmData, FilmView } from '#lib/site/film.ts';
 import type { SiteData, SiteFile } from '#lib/site/types.ts';
@@ -17,13 +17,29 @@ export function publishedSites(): SiteFile[] {
 export const siteOf = (id: string): SiteFile | undefined =>
 	publishedSites().find((found) => found.id === id);
 
+/** A tour is a site of one craft, drawn from that craft's model: it is walked through, not round, and
+ * it stands as a view of that model. */
+export const tourOf = (site: SiteFile): string | undefined =>
+	site.assets.length === 1 && site.buildings[0]?.model === site.assets[0]
+		? site.assets[0]
+		: undefined;
+
+export const tourFor = (asset: string): SiteFile | undefined =>
+	publishedSites().find((site) => tourOf(site) === asset);
+
+export const siteAddress = (site: SiteFile): string => {
+	const craft = tourOf(site);
+	return craft ? modelTourAddress(craft) : visitAddress(site.mission);
+};
+
 /** The visit a mission, a craft or habitat, or a place is part of. */
 export function visitOf(kind: string, id: string): string | undefined {
 	const found = publishedSites().find(
 		(site) =>
-			(kind === 'mission' && site.mission === id) ||
-			(kind === 'asset' && site.assets.includes(id)) ||
-			(kind === 'place' && site.place === id)
+			!tourOf(site) &&
+			((kind === 'mission' && site.mission === id) ||
+				(kind === 'asset' && site.assets.includes(id)) ||
+				(kind === 'place' && site.place === id))
 	);
 	if (!found) return undefined;
 	const stop = kind === 'asset' ? found.things.find((one) => one.asset === id)?.stop : undefined;
