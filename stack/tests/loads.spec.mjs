@@ -154,6 +154,9 @@ const pages = readdirSync(routes, { recursive: true, encoding: "utf8" })
   .map((file) => `/${file.replace(/\/?\+page[^/]*$/, "")}`)
   .sort();
 
+// A stage is drawn without a graphics card on the host, which takes its time.
+test.describe.configure({ timeout: 180_000 });
+
 test("every route declares what it loads", () => {
   expect(pages.filter((route) => !DECLARED[route])).toEqual([]);
 });
