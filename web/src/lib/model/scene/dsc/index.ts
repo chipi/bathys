@@ -120,7 +120,13 @@ export function createPlain(
 		return mesh;
 	}
 	// What was found afterwards in his video is drawn at the stop that tells of it, and at no other.
-	const found = [lay(shapes.cucumber(), placed.cucumbers, stuff)];
+	const found = ([0, 1] as const).map((kind) =>
+		lay(
+			shapes.cucumber(kind),
+			placed.cucumbers.filter((_, i) => i % 2 === kind),
+			stuff
+		)
+	);
 	const tests = mud(light);
 	tests.side = 2;
 	tests.uniforms.ground = earth.uniforms.ground;

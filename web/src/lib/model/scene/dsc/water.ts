@@ -56,7 +56,7 @@ export function mud(light: Light) {
         float fine = grain(p * 9.0) * 0.5 + grain(p * 37.0) * 0.3 + grain(p * 140.0) * 0.2 - 0.5;
         // The red and blue the path has taken are given back, as by a camera set for her lamps.
         float path = 2.0 * min(distance(vP, vec3(1.0, 1.5, 0.0)), 8.0);
-        vec3 balance = exp((loss - loss.g) * path) * vec3(1.12, 1.0, 0.84);
+        vec3 balance = exp((loss - loss.g) * path * 0.9) * vec3(0.98, 1.0, 0.86);
         vec3 shown = vC * (1.0 + fine * 0.22 * near) * lit(vP, normalize(vN)) * balance;
         // No colour stands in the distance: the floor fades to grey there, and to black.
         float grey = smoothstep(5.0, 11.0, distance(vP, vec3(1.0, 0.0, 0.0)));

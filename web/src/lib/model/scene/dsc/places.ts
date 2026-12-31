@@ -90,9 +90,9 @@ const turnOf = (heading: number) => ((90 - heading) * Math.PI) / 180;
 /** The close stop's own few, placed in the craft frame of that stop so that all three are in view. */
 const CLOSE = {
 	cucumbers: [
-		[2.62, 0.42],
-		[2.88, 0.62],
-		[2.38, 0.34]
+		[2.62, 0.42, 0.1],
+		[2.88, 0.62, 0.07],
+		[2.38, 0.34, 0.085]
 	],
 	xenophyophores: [
 		[2.58, 0.57, 0.085],
@@ -141,9 +141,9 @@ export function placeAnimals(small: boolean) {
 			seed: random()
 		};
 	});
-	for (const [a, b] of CLOSE.cucumbers) {
+	for (const [a, b, size] of CLOSE.cucumbers) {
 		const [x, z] = onPlan(close, a, b);
-		cucumbers.push({ x, z, size: 0.09, turn: lie, seed: random() });
+		cucumbers.push({ x, z, size, turn: lie, seed: random() });
 	}
 
 	// Xenophyophores lie in patches.
