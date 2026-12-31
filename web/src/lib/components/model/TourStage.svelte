@@ -7,6 +7,7 @@ at its edge, one caption and the line of stops lie over its foot. -->
 	import { firstSentence } from '#lib/model/sentence.ts';
 	import type { SceneData } from '#lib/model/types.ts';
 	import type { SiteData } from '#lib/site/types.ts';
+	import { imageAttrs, rung, STILL_SIZES } from '#lib/pictures.ts';
 	import { model as words } from '#lib/strings/model.ts';
 
 	interface Props {
@@ -118,7 +119,14 @@ at its edge, one caption and the line of stops lie over its foot. -->
 	role="group"
 	aria-label={words.tour.sceneLabel(name)}
 >
-	{#if still && phase !== 'ready'}<img class="mv-still" src={still.src} alt={still.alt} />{/if}
+	{#if still && phase !== 'ready'}
+		<img
+			class="mv-still"
+			{...imageAttrs(still.src, STILL_SIZES, true)}
+			src={still.src}
+			alt={still.alt}
+		/>
+	{/if}
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 	<div
 		class="mv-host"
@@ -135,7 +143,7 @@ at its edge, one caption and the line of stops lie over its foot. -->
 				<span class="stamp">{words.tour.where}</span>
 				{#if outline}
 					<div class="mv-outline">
-						<img src={outline} alt="" />
+						<img src={rung(outline, 480)} alt="" />
 						<i style:left="{here.along * 100}%"></i>
 					</div>
 				{/if}
