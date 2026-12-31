@@ -196,7 +196,7 @@ export function fan(x: number, z: number) {
 		branch(fork, angle, 0.22 + random() * 0.08, 0.014);
 	}
 	// About a dozen red crabs with long legs, holding on.
-	const red = new K.Color('#c4271a');
+	const red = new K.Color('#8e2b1f');
 	const held: T.Vector3[] = [];
 	for (let tries = 0; held.length < 12 && tries < 4000; tries++) {
 		const node = nodes[Math.floor(random() * nodes.length)];
@@ -204,7 +204,8 @@ export function fan(x: number, z: number) {
 		held.push(node);
 		const span = 0.12 + random() * 0.065;
 		const side = held.length % 3 ? 1 : -1;
-		const { body, legs } = crab(span, 1.9);
+		// Small in the body, long in the leg, the feet bent down round the twigs.
+		const { body, legs } = crab(span, 1.35, 1.45, 0.12, 0.34);
 		const turn = new K.Matrix4()
 			.makeRotationZ((random() - 0.5) * 2.4)
 			.multiply(new K.Matrix4().makeRotationX((side * Math.PI) / 2))
@@ -217,13 +218,18 @@ export function fan(x: number, z: number) {
 }
 
 /** A crab: its body, and eight legs each about its own hip, so that one can be lifted. */
-export function crab(span: number, thick: number, spread = 1) {
-	const body = new K.SphereGeometry(span * 0.19, 10, 7).scale(1, 0.5, 1);
+export function crab(span: number, thick: number, spread = 1, round = 0.19, drop = 0.14) {
+	const body = new K.SphereGeometry(span * round, 10, 7).scale(1, 0.5, 1);
 	const legs: { geometry: T.BufferGeometry; hip: T.Vector3 }[] = [];
 	for (const side of [-1, 1]) {
 		for (let i = 0; i < 4; i++) {
 			const x = span * (0.13 - i * 0.085);
-			const hip = new K.Vector3(x, 0, side * span * 0.13 * spread);
+			// The legs leave the body, however small it is.
+			const hip = new K.Vector3(
+				x * Math.min(1, round * 5),
+				0,
+				side * span * Math.min(0.13 * spread, round * 0.6)
+			);
 			const knee = new K.Vector3(
 				span * (0.1 - i * 0.09),
 				span * 0.14,
@@ -231,7 +237,7 @@ export function crab(span: number, thick: number, spread = 1) {
 			);
 			const toe = new K.Vector3(
 				span * (0.22 - i * 0.16),
-				-span * 0.14,
+				-span * drop,
 				side * span * spread * (i ? 0.4 : 0.3)
 			);
 			const r = span * 0.022 * thick;

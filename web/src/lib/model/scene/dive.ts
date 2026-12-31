@@ -222,22 +222,14 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		if (world.coral) takeColour();
 	}
 
-	// On a walk with no lamps on it, the light on the suit loses its red with depth, as daylight does.
-	const tinted = [
-		[sky.color, '#a5cde2', '#0068a8'],
-		[sky.groundColor, '#14283a', '#001830'],
-		[sun.color, '#c4e2f2', '#0070b0'],
-		[rim.color, '#7fa6c8', '#0070b0'],
-		[front.color, '#8fa9bd', '#006090']
-	].map(([colour, lit, gone]) => ({
-		colour: colour as THREE.Color,
-		lit: new THREE.Color(lit as string),
-		gone: new THREE.Color(gone as string)
-	}));
+	// On a walk with no lamps on it the suit has no colour left, as nothing has in daylight at depth: it is
+	// drawn grey-blue, and light enough to keep its shape beside the submarine.
 	function takeColour() {
 		const gone = moment.lamps === 'on' ? 0 : Math.min(1, moment.feet / 165);
-		for (const one of tinted) one.colour.copy(one.lit).lerp(one.gone, gone);
+		walk?.drain(craft.group, gone);
 		scene.environmentIntensity *= 1 - gone;
+		const dim = 1 - Math.min(1, waterAt(world.water, moment.feet).day * 4);
+		sky.intensity *= 1 + 0.9 * gone * dim;
 	}
 
 	// Her starboard forearm, turned about its elbow as the bottom's work asks.

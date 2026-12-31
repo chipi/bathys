@@ -493,8 +493,35 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean, still:
 	let since = 0;
 	let begun = 0;
 
+	// The craft's own surfaces, turned to the grey-blue of what light is left by the share `gone`.
+	const drained = { value: 0 };
+	const patched = new WeakSet<T.Material>();
+	function drain(craft: T.Object3D, gone: number) {
+		drained.value = gone;
+		// The painted numbers hang on their parts: every surface under the craft is taken.
+		craft.traverse((o) => {
+			const own = (o as T.Mesh).material as T.Material | undefined;
+			if (!own || patched.has(own)) return;
+			patched.add(own);
+			const before = own.onBeforeCompile.bind(own);
+			const key = `${own.customProgramCacheKey()} drained`;
+			own.customProgramCacheKey = () => key;
+			own.onBeforeCompile = (shader, renderer) => {
+				before(shader, renderer);
+				shader.uniforms.drained = drained;
+				shader.fragmentShader = `uniform float drained;\n${shader.fragmentShader}`.replace(
+					'#include <opaque_fragment>',
+					`outgoingLight = mix(outgoingLight, dot(outgoingLight, vec3(0.21, 0.72, 0.07)) * vec3(0.55, 1.0, 1.55), drained);
+          #include <opaque_fragment>`
+				);
+			};
+			own.needsUpdate = true;
+		});
+	}
+
 	return {
 		group,
+		drain,
 		// Whether the water of this stop still moves of itself.
 		awake: (name: string) => name === stop && since < (AWAKE[name] ?? 0),
 		set(now: Now) {
@@ -548,6 +575,8 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean, still:
 			living.uniforms.time.value = now.clock;
 			living.uniforms.strength.value = open ? 1 : 0.3;
 			top.object.visible = early;
+			// It stays where it is as the suit leaves it, and is soon out of reach.
+			top.object.position.y = 4.3 + (1 - now.share) * 70;
 			top.uniforms.time.value = now.clock;
 			bubbles.object.visible = early;
 			bubbles.uniforms.moved.value.set(0, now.clock * 0.9, 0);
@@ -561,12 +590,14 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean, still:
 			others.visible = now.stop === 'others';
 			if (others.visible) {
 				const [ax, az] = STATIONS.others.at;
-				const walk = since * 0.05;
+				// The crab halts at the edge of the light, still in view.
+				const gait = Math.min(since, 16);
+				const walk = gait * 0.05;
 				pale.position.set(ax + 1.25 + walk * 0.75, 0, az - 0.25 + walk * 0.65);
 				pale.position.y = shapes.heightAt(pale.position.x, pale.position.z) + 0.035;
 				pale.rotation.y = -0.5;
 				for (const { leg, order } of legs) {
-					const turn = (since * 1.6 - order / 8) % 1;
+					const turn = since < 16 ? (since * 1.6 - order / 8) % 1 : 0;
 					leg.rotation.x =
 						turn > 0 && turn < 0.2 ? -Math.sign(leg.position.z) * Math.sin(turn * 15.7) * 0.35 : 0;
 				}
