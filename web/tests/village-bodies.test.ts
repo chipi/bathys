@@ -507,3 +507,7 @@ describe.skipIf(!whole.length).each(whole)('everybody of $id', (site) => {
 		600_000
 	);
 });
+
+it.runIf(!whole.length)('has no village here with all its models', () => {
+	expect(whole).toEqual([]);
+});
