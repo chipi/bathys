@@ -219,6 +219,25 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		rim.intensity = outside ? 1.8 * found : 0;
 		front.intensity = outside ? 0.7 * found : 0;
 		scene.environmentIntensity = (deep ? 0.07 : 0.4) + 0.45 * day;
+		if (world.coral) takeColour();
+	}
+
+	// On a walk with no lamps on it, the light on the suit loses its red with depth, as daylight does.
+	const tinted = [
+		[sky.color, '#a5cde2', '#0068a8'],
+		[sky.groundColor, '#14283a', '#001830'],
+		[sun.color, '#c4e2f2', '#0070b0'],
+		[rim.color, '#7fa6c8', '#0070b0'],
+		[front.color, '#8fa9bd', '#006090']
+	].map(([colour, lit, gone]) => ({
+		colour: colour as THREE.Color,
+		lit: new THREE.Color(lit as string),
+		gone: new THREE.Color(gone as string)
+	}));
+	function takeColour() {
+		const gone = moment.lamps === 'on' ? 0 : Math.min(1, moment.feet / 165);
+		for (const one of tinted) one.colour.copy(one.lit).lerp(one.gone, gone);
+		scene.environmentIntensity *= 1 - gone;
 	}
 
 	// Her starboard forearm, turned about its elbow as the bottom's work asks.
@@ -370,10 +389,12 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
 		previous = now;
 		if (sync() && (!moved || view !== 'out')) place();
-		const living = deep && !options.reducedMotion && performance.now() < alive;
+		// A walk keeps its own water moving at the stops where something is under way.
+		const held = view === 'out' && !!walk?.awake(moment.stop);
+		const living = deep && !options.reducedMotion && (held || performance.now() < alive);
 		const rings = moment.rings && running > 0 && !options.reducedMotion;
 		if (rings) running -= dt || 1 / 60;
-		const ease = living && !playing ? Math.min(1, (alive - performance.now()) / 2000) : 1;
+		const ease = living && !playing && !held ? Math.min(1, (alive - performance.now()) / 2000) : 1;
 		if ((playing || rings || living) && !options.reducedMotion) clock += dt * ease;
 		if (playing && !options.reducedMotion) sea?.drift(dt * 0.35 * sinking);
 		const moving = view === 'out' && stage.step(dt || 1 / 60);
@@ -413,7 +434,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	if (world.coral) {
 		void import('./walk/index.ts').then(({ createWalk }) => {
 			if (dead) return;
-			walk = createWalk(kit, world, stage.small);
+			walk = createWalk(kit, world, stage.small, options.reducedMotion);
 			scene.add(walk.group);
 			place();
 			invalidate();

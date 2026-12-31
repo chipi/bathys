@@ -142,60 +142,73 @@ export function whip(curve: T.CatmullRomCurve3) {
 // How far a point of the fan, or of a crab on it, goes with the current.
 const swayAt = (base: number) => (at: T.Vector3) => Math.max(0, (at.y - base) / 1.2) ** 2;
 
-/** A lacy sea fan in one plane, across the current, with its crabs. */
+/** A lacy sea fan in one plane, across the current, with its crabs: forking branches beset with fine
+ * twigs of uneven length. */
 export function fan(x: number, z: number) {
 	const random = K.seeded(83);
 	const base = heightAt(x, z);
 	const sway = swayAt(base);
-	const skin = new K.Color('#b9876a');
+	const stem = new K.Color('#9c5b45');
+	const fine = new K.Color('#c08a70');
 	const out: T.BufferGeometry[] = [];
 	const nodes: T.Vector3[] = [];
+	const reach = (from: T.Vector3, angle: number, length: number) =>
+		new K.Vector3(
+			from.x + Math.sin(angle) * length,
+			Math.max(base + 0.22, from.y + Math.cos(angle) * length),
+			z + (random() - 0.5) * 0.035
+		);
+	const twig = (from: T.Vector3, angle: number, length: number, again: boolean) => {
+		const to = reach(from, angle, length);
+		out.push(paint(limb(from, to, 0.0032, 0.0014, 3), fine, sway));
+		if (!again) return;
+		const middle = from.clone().lerp(to, 0.3 + random() * 0.4);
+		twig(middle, angle + (random() < 0.5 ? -1 : 1) * (0.5 + random()), length * 0.55, false);
+	};
 	const branch = (from: T.Vector3, angle: number, length: number, radius: number) => {
-		const to = from
-			.clone()
-			.add(new K.Vector3(Math.sin(angle) * length, Math.cos(angle) * length, 0));
-		to.z = z + (random() - 0.5) * 0.04;
-		out.push(paint(limb(from, to, radius, radius * 0.75, 3), skin, sway));
+		const to = reach(from, angle, length);
+		out.push(paint(limb(from, to, radius, radius * 0.72, 4), stem, sway));
 		nodes.push(to);
-		if (radius < 0.0042) return;
+		for (let i = 0; i < 5; i++) {
+			const at = from.clone().lerp(to, random());
+			const side = i % 2 ? 1 : -1;
+			twig(at, angle + side * (0.5 + random() * 0.9), 0.035 + random() * 0.085, random() < 0.6);
+		}
+		if (radius < 0.0048 || (radius < 0.008 && random() < 0.2)) {
+			for (let i = 0; i < 3; i++) {
+				twig(to, angle + (random() - 0.5) * 2, 0.05 + random() * 0.08, true);
+			}
+			return;
+		}
 		for (const side of [-1, 1]) {
 			branch(
 				to,
-				K.MathUtils.clamp(angle + side * (0.22 + random() * 0.3), -1.45, 1.45),
-				length * (0.78 + random() * 0.16),
-				radius * 0.73
+				K.MathUtils.clamp(angle + side * (0.12 + random() * 0.5), -1.5, 1.5),
+				length * (0.62 + random() * 0.34),
+				radius * (0.66 + random() * 0.12)
 			);
 		}
 	};
-	const root = new K.Vector3(x, base + 0.05, z);
+	const root = new K.Vector3(x, base + 0.02, z);
 	const fork = new K.Vector3(x, base + 0.24, z);
-	out.push(paint(limb(root, fork, 0.035, 0.028, 5), skin, sway));
-	for (const angle of [-0.85, -0.3, 0.25, 0.8]) branch(fork, angle, 0.27, 0.014);
-	// The lace: short threads between neighbouring tips.
-	for (let i = 0; i < nodes.length; i++) {
-		let joined = 0;
-		for (let j = i + 1; j < nodes.length && joined < 3; j++) {
-			const d = nodes[i].distanceTo(nodes[j]);
-			if (d > 0.02 && d < 0.14) {
-				out.push(paint(limb(nodes[i], nodes[j], 0.0028, 0.0028, 3), skin, sway));
-				joined++;
-			}
-		}
+	out.push(paint(limb(root, fork, 0.038, 0.026, 6), stem, sway));
+	for (const angle of [-0.95, -0.35, 0.2, 0.85]) {
+		branch(fork, angle, 0.22 + random() * 0.08, 0.014);
 	}
 	// About a dozen red crabs with long legs, holding on.
 	const red = new K.Color('#c4271a');
 	const held: T.Vector3[] = [];
 	for (let tries = 0; held.length < 12 && tries < 4000; tries++) {
 		const node = nodes[Math.floor(random() * nodes.length)];
-		if (node.y - base < 0.4 || held.some((other) => other.distanceTo(node) < 0.17)) continue;
+		if (node.y - base < 0.4 || held.some((other) => other.distanceTo(node) < 0.19)) continue;
 		held.push(node);
-		const span = 0.12 + random() * 0.07;
+		const span = 0.12 + random() * 0.065;
 		const side = held.length % 3 ? 1 : -1;
-		const { body, legs } = crab(span);
+		const { body, legs } = crab(span, 1.9);
 		const turn = new K.Matrix4()
 			.makeRotationZ((random() - 0.5) * 2.4)
 			.multiply(new K.Matrix4().makeRotationX((side * Math.PI) / 2))
-			.setPosition(node.x, node.y, node.z + side * 0.022);
+			.setPosition(node.x, node.y, node.z + side * 0.018);
 		for (const g of [body, ...legs.map((leg) => leg.geometry.translate(...leg.hip.toArray()))]) {
 			out.push(paint(g.applyMatrix4(turn), red, sway));
 		}
@@ -204,31 +217,45 @@ export function fan(x: number, z: number) {
 }
 
 /** A crab: its body, and eight legs each about its own hip, so that one can be lifted. */
-export function crab(span: number) {
-	const body = new K.SphereGeometry(span * 0.17, 9, 6).scale(1, 0.55, 0.85);
+export function crab(span: number, thick: number, spread = 1) {
+	const body = new K.SphereGeometry(span * 0.19, 10, 7).scale(1, 0.5, 1);
 	const legs: { geometry: T.BufferGeometry; hip: T.Vector3 }[] = [];
 	for (const side of [-1, 1]) {
 		for (let i = 0; i < 4; i++) {
 			const x = span * (0.13 - i * 0.085);
-			const hip = new K.Vector3(x, 0, side * span * 0.11);
+			const hip = new K.Vector3(x, 0, side * span * 0.13 * spread);
 			const knee = new K.Vector3(
 				span * (0.1 - i * 0.09),
 				span * 0.14,
-				side * span * (i ? 0.25 : 0.2)
+				side * span * spread * (i ? 0.25 : 0.2)
 			);
 			const toe = new K.Vector3(
 				span * (0.22 - i * 0.16),
 				-span * 0.14,
-				side * span * (i ? 0.4 : 0.3)
+				side * span * spread * (i ? 0.4 : 0.3)
 			);
+			const r = span * 0.022 * thick;
 			const geometry = K.mergeGeometries([
-				limb(new K.Vector3(), knee, span * 0.028, span * 0.022),
-				limb(knee, toe, span * 0.022, span * 0.006)
+				limb(new K.Vector3(), knee, r * 1.2, r),
+				limb(knee, toe, r, r * 0.4)
 			]);
 			legs.push({ geometry, hip });
 		}
 	}
 	return { body, legs };
+}
+
+/** The small pale crab's body, broad and flat, about 9 cm across, with its two claws held forward. */
+export function broadBody(colour: T.Color) {
+	const parts: T.BufferGeometry[] = [new K.SphereGeometry(0.045, 14, 9).scale(0.85, 0.4, 1.08)];
+	for (const side of [-1, 1]) {
+		const elbow = new K.Vector3(0.062, -0.004, side * 0.046);
+		const hand = new K.Vector3(0.086, -0.012, side * 0.018);
+		parts.push(limb(new K.Vector3(0.025, 0, side * 0.032), elbow, 0.01, 0.009, 6));
+		parts.push(limb(elbow, hand, 0.012, 0.006, 6));
+		parts.push(new K.SphereGeometry(0.006, 6, 4).translate(0.04, 0.016, side * 0.016));
+	}
+	return K.mergeGeometries(parts.map((g) => paint(g, colour)));
 }
 
 // A fish's body along x, nose forward, from a row of [along, half height] in shares of its length.
@@ -313,24 +340,46 @@ export function lanternFish() {
 	return K.mergeGeometries([body, tail].map((g) => paint(g, colour)));
 }
 
-/** A grey, silky eel, 70 cm; it undulates as it goes. */
+/** A grey, silky eel, 70 cm: a head with an eye, a low fin along its back; it undulates as it goes. */
 export function eel() {
+	const along = ({ x }: T.Vector3) => (0.36 - x) / 0.7;
+	const grey = new K.Color('#596063');
+	const piece = (g: T.BufferGeometry, colour: T.Color) => paint(g, colour, () => 0, along);
+	const thick = (share: number) =>
+		share < 0.1
+			? 0.03 * (0.4 + 0.6 * Math.sin((share / 0.1) * 1.57))
+			: 0.03 * (share < 0.16 ? 1 - (share - 0.1) * 2 : 0.88 * (1 - 0.86 * share * share));
 	const curve = new K.LineCurve3(new K.Vector3(0.35, 0, 0), new K.Vector3(-0.35, 0, 0));
-	const g = new K.TubeGeometry(curve, 48, 1, 8);
+	const g = new K.TubeGeometry(curve, 56, 1, 10);
 	const p = g.attributes.position;
 	for (let i = 0; i < p.count; i++) {
-		const share = (0.35 - p.getX(i)) / 0.7;
-		const r = 0.026 * Math.min(1, 0.45 + share * 6) * (1 - 0.85 * share * share);
-		p.setXYZ(i, p.getX(i), p.getY(i) * r * 1.25, p.getZ(i) * r * 0.8);
+		const r = thick((0.35 - p.getX(i)) / 0.7);
+		p.setXYZ(i, p.getX(i), p.getY(i) * r * 1.2, p.getZ(i) * r * 0.85);
 	}
 	g.computeVertexNormals();
-	const colour = new K.Color('#8b9092');
-	return paint(
-		g,
-		colour,
-		() => 0,
-		({ x }) => (0.36 - x) / 0.7
-	);
+	const parts = [piece(g, grey)];
+	for (let i = 0; i < 26; i++) {
+		const at = 0.2 + i * 0.03;
+		const x = 0.35 - at * 0.7;
+		const top = thick(at) * 1.15;
+		parts.push(
+			piece(
+				fin([
+					[x, top, 0],
+					[x - 0.021, top + 0.016 * (1 - at * 0.6), 0],
+					[x - 0.028, thick(at + 0.04) * 1.15, 0]
+				]),
+				grey
+			)
+		);
+	}
+	for (const side of [-1, 1]) {
+		const eye = (r: number, out: number) =>
+			new K.SphereGeometry(r, 8, 6).translate(0.312, 0.01, side * out);
+		parts.push(piece(eye(0.0085, 0.021), new K.Color('#cfd6c8')));
+		parts.push(piece(eye(0.0052, 0.027), new K.Color('#050505')));
+	}
+	return K.mergeGeometries(parts);
 }
 
 /** The submarine that carries the suit, as a plain shape: 5.4 m long and 1.6 m in the beam (Busby,

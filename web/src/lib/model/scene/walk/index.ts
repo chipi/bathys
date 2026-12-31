@@ -91,6 +91,15 @@ const STATIONS: Record<string, Station> = {
 		]
 	}
 };
+// Just gone under: the camera looks a little up, to the surface.
+const UNDER: Omit<Station, 'at' | 'up'> = {
+	eye: [2.2, 2.1, 8.8],
+	aim: [-2, 1.75, 0],
+	phone: [
+		[9.6, 3, 9.6],
+		[-1.4, 1.9, 0]
+	]
+};
 const OPEN: Omit<Station, 'at' | 'up'> = {
 	carried: true,
 	eye: [2.2, 2.4, 8.6],
@@ -101,7 +110,7 @@ const OPEN: Omit<Station, 'at' | 'up'> = {
 	]
 };
 
-// The points that drift: flakes, living light and the bubbles of the way in.
+// The points that drift: flakes and the bubbles of the way in.
 function points(
 	count: number,
 	box: Three,
@@ -114,13 +123,9 @@ function points(
 	const random = K.seeded(seed);
 	const position = new Float32Array(count * 3);
 	const own = new Float32Array(count);
-	// Some stand in little clouds, as living light does.
-	let middle: Three = [0, 0, 0];
 	for (let i = 0; i < count; i++) {
-		if (i % 14 === 0) middle = [random(), random(), random()];
-		const cloud = shape === 'dot' && blending === K.AdditiveBlending && i % 3 !== 0;
 		position.set(
-			box.map((side, k) => (cloud ? middle[k] + (random() - 0.5) * 0.07 : random()) * side),
+			box.map((side) => random() * side),
 			i * 3
 		);
 		own[i] = random();
@@ -167,6 +172,120 @@ function points(
 	return { object, uniforms };
 }
 
+// Living light on the way down: clouds of points that drift and turn, brightest by the craft.
+function clouds(count: number, each: number) {
+	const random = K.seeded(43);
+	const centre = new Float32Array(count * each * 3);
+	const offset = new Float32Array(count * each * 3);
+	const own = new Float32Array(count * each * 2);
+	const round = () => (random() + random() + random() - 1.5) / 1.5;
+	for (let c = 0; c < count; c++) {
+		const at = [random() * 13, random() * 8, random() * 9];
+		const seed = random();
+		const size = 0.3 + random() * 0.55;
+		for (let i = 0; i < each; i++) {
+			const k = c * each + i;
+			centre.set(at, k * 3);
+			offset.set([round() * size, round() * size * 0.6, round() * size], k * 3);
+			own.set([seed, random()], k * 2);
+		}
+	}
+	const geometry = new K.BufferGeometry();
+	geometry.setAttribute('position', new K.BufferAttribute(centre, 3));
+	geometry.setAttribute('offset', new K.BufferAttribute(offset, 3));
+	geometry.setAttribute('own', new K.BufferAttribute(own, 2));
+	const uniforms = {
+		time: { value: 0 },
+		rise: { value: 0 },
+		strength: { value: 1 },
+		scale: { value: 700 }
+	};
+	const material = new K.ShaderMaterial({
+		transparent: true,
+		depthWrite: false,
+		blending: K.AdditiveBlending,
+		uniforms,
+		vertexShader: `attribute vec3 offset; attribute vec2 own; uniform float time, rise, strength, scale; varying float vA;
+      void main() {
+        vec3 box = vec3(13.0, 8.0, 9.0);
+        vec3 c = mod(position + vec3(0.0, rise * (0.8 + own.x * 0.4), 0.0), box) - box * 0.5 + vec3(-1.0, 1.4, 0.0);
+        float a = time * (0.12 + own.x * 0.2) * (own.x > 0.5 ? 1.0 : -1.0);
+        vec3 p = c + vec3(offset.x * cos(a) - offset.z * sin(a), offset.y, offset.x * sin(a) + offset.z * cos(a));
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        float near = exp(-length(c - vec3(-0.4, 1.4, 0.0)) * 0.3);
+        float blink = 0.55 + 0.45 * sin(time * (0.8 + own.y * 2.0) + own.y * 40.0);
+        vA = strength * (0.14 + 1.1 * near) * blink * smoothstep(0.4, 1.6, -mv.z);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = clamp(scale * (0.032 + own.y * own.y * 0.07) / -mv.z, 2.0, 11.0);
+      }`,
+		fragmentShader: `varying float vA; void main() { float d = length(gl_PointCoord - 0.5);
+      gl_FragColor = vec4(0.45, 0.86, 1.0, min(vA, 1.0) * smoothstep(0.5, 0.08, d));
+      #include <colorspace_fragment>
+    }`
+	});
+	const object = new K.Points(geometry, material);
+	object.frustumCulled = false;
+	return { object, uniforms };
+}
+
+// The sea's surface from just below: bright, rippled, fading with distance.
+function surface() {
+	const uniforms = { time: { value: 0 } };
+	const material = new K.ShaderMaterial({
+		transparent: true,
+		depthWrite: false,
+		side: K.DoubleSide,
+		uniforms,
+		vertexShader: `varying vec3 vP; void main() {
+      vP = (modelMatrix * vec4(position, 1.0)).xyz;
+      gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0);
+    }`,
+		fragmentShader: `uniform float time; varying vec3 vP;
+      void main() {
+        vec2 p = vP.xz;
+        p += 0.5 * vec2(sin(p.y * 0.9 + time * 0.8), sin(p.x * 0.7 - time * 0.6));
+        float w = sin(p.x * 2.1 + time) + sin(p.y * 2.7 - time * 1.3) + sin((p.x + p.y) * 1.3 + time * 0.7);
+        float line = pow(1.0 - min(abs(w) / 1.6, 1.0), 3.0);
+        float far = 1.0 - smoothstep(10.0, 34.0, distance(cameraPosition, vP));
+        gl_FragColor = vec4(mix(vec3(0.22, 0.55, 0.7), vec3(0.85, 0.97, 1.0), line), (0.35 + 0.6 * line) * far);
+        #include <colorspace_fragment>
+      }`
+	});
+	const object = new K.Mesh(new K.PlaneGeometry(80, 80).rotateX(Math.PI / 2), material);
+	object.position.y = 4.3;
+	object.frustumCulled = false;
+	return { object, uniforms };
+}
+
+// A soft dark patch on the floor, where what stands on it keeps the light off.
+function shadow(width: number, depth: number, dark: number) {
+	const geometry = new K.PlaneGeometry(width, depth, 24, 12).rotateX(-Math.PI / 2);
+	const material = new K.ShaderMaterial({
+		transparent: true,
+		depthWrite: false,
+		uniforms: { dark: { value: dark } },
+		vertexShader: `varying vec2 vUv; void main() { vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+		fragmentShader: `uniform float dark; varying vec2 vUv;
+      void main() { float d = length(vUv * 2.0 - 1.0);
+      gl_FragColor = vec4(0.0, 0.0, 0.0, dark * smoothstep(1.0, 0.15, d)); }`
+	});
+	const object = new K.Mesh(geometry, material);
+	object.frustumCulled = false;
+	object.renderOrder = 1;
+	const p = geometry.attributes.position;
+	const flat = Float32Array.from(p.array);
+	// Laid over the floor's own unevenness.
+	const lay = (x: number, z: number) => {
+		for (let i = 0; i < p.count; i++) {
+			const at = [flat[i * 3] + x, flat[i * 3 + 2] + z];
+			p.setXYZ(i, at[0], shapes.heightAt(at[0], at[1]) + 0.012, at[1]);
+		}
+		p.needsUpdate = true;
+	};
+	return { object, lay };
+}
+
 export interface Now {
 	stop: string;
 	lit: boolean;
@@ -179,7 +298,11 @@ export interface Now {
 	clock: number;
 }
 
-export function createWalk(kit: Kit, world: ShippedScene, small: boolean) {
+// How long the water of a stop moves after it is reached, in seconds: the rings for their few minutes,
+// the animals until they have passed.
+const AWAKE: Record<string, number> = { coral: 180, others: 70 };
+
+export function createWalk(kit: Kit, world: ShippedScene, small: boolean, still: boolean) {
 	hold(kit);
 	// Where the submarine's bow stands while the suit is strapped to it, from the suit.
 	const CARRIED = new K.Vector3(-0.66, -0.2, 0);
@@ -206,10 +329,10 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean) {
 	// The first whip is the one the suit's arm touches: rings start there and run out along it.
 	const touched = curves[0];
 	const length = touched.getLength();
-	// Where the stalk stands 0.75 m up, the height of the suit's jaws.
+	// Where the stalk stands 0.65 m above the floor the suit stands on, the height of its jaws.
 	let touch = 0;
-	while (touch < 1 && touched.getPointAt(touch).y < shapes.heightAt(...coral.at[0]) + 0.75)
-		touch += 0.005;
+	const boots = shapes.heightAt(...STATIONS.coral.at);
+	while (touch < 1 && touched.getPointAt(touch).y < boots + 0.65) touch += 0.005;
 	const glowing = (opacity: number) =>
 		new K.MeshBasicMaterial({
 			color: '#4fb4ff',
@@ -219,7 +342,7 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean) {
 			blending: K.AdditiveBlending,
 			toneMapped: false
 		});
-	const RINGS = 12;
+	const RINGS = 16;
 	const rings = [
 		[new K.TorusGeometry(0.03, 0.007, 6, 18), glowing(0.95)] as const,
 		[new K.TorusGeometry(0.036, 0.022, 6, 18), glowing(0.22)] as const
@@ -231,31 +354,35 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean) {
 	});
 	const ringAt = new K.Object3D();
 	const ahead = new K.Vector3(0, 0, 1);
+	const bright = rings.map((one) => (one.material as T.MeshBasicMaterial).opacity);
+	// The touch comes a moment after the stop: rings set out from it both ways, one after another, and
+	// grow fainter over some minutes. Where nothing may move, they are shown as they are a little after.
 	function ring(clock: number, since: number) {
+		const t = still ? 6 : since;
+		const fade = Math.max(0, 1 - t / 175);
+		rings.forEach((one, i) => ((one.material as T.MeshBasicMaterial).opacity = bright[i] * fade));
 		for (let i = 0; i < RINGS; i++) {
-			// Six go up and six go down, one after another, fading as they go.
 			const way = i % 2 ? 1 : -1;
-			const far = (clock * 0.11 + Math.floor(i / 2) / (RINGS / 2)) % 1;
-			const u = touch + way * far * (way > 0 ? 1 - touch : touch);
-			const shown = u > 0.01 && u < 0.99 && far * length < 0.35 + since * 0.5 + 0.8;
-			ringAt.position.copy(touched.getPointAt(Math.min(1, Math.max(0, u))));
+			const age = t - 0.8 - Math.floor(i / 2) * 0.95;
+			const gone = (age % ((RINGS / 2) * 0.95)) * 0.24;
+			const u = touch + (way * gone) / length;
+			const shown = age >= 0 && u > 0.01 && u < 0.99;
+			const on = Math.min(1, Math.max(0, u));
+			ringAt.position.copy(touched.getPointAt(on));
 			ringAt.position.z += 0.5 * u * u * 0.045 * Math.sin(clock * 0.9);
-			ringAt.quaternion.setFromUnitVectors(
-				ahead,
-				touched.getTangentAt(Math.min(1, Math.max(0, u)))
-			);
-			ringAt.scale.setScalar(shown ? 1 - 0.45 * far : 0);
+			ringAt.quaternion.setFromUnitVectors(ahead, touched.getTangentAt(on));
+			ringAt.scale.setScalar(shown ? Math.max(0.5, 1 - 0.25 * gone) : 0);
 			ringAt.updateMatrix();
-			for (const one of rings) one.setMatrixAt(i, ringAt.matrix);
+			for (const each of rings) each.setMatrixAt(i, ringAt.matrix);
 		}
 		for (const one of rings) one.instanceMatrix.needsUpdate = true;
 	}
 
 	// The small pale crab, which lifts its legs one by one.
 	const pale = new K.Group();
-	const bone = new K.Color('#d9cdb6');
-	const small_crab = shapes.crab(0.22);
-	mesh(shapes.paint(small_crab.body, bone), pale);
+	const bone = new K.Color('#e0c9a4');
+	const small_crab = shapes.crab(0.18, 3, 1.4);
+	mesh(shapes.broadBody(bone), pale);
 	const legs = small_crab.legs.map(({ geometry, hip }, i) => {
 		const leg = mesh(shapes.paint(geometry, bone), pale);
 		leg.position.copy(hip);
@@ -343,15 +470,12 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean) {
 		'dot',
 		K.NormalBlending
 	);
-	const living = points(
-		small ? 500 : 900,
-		[9, 8, 9],
-		43,
-		[0.022, 0.055],
-		'#7fe3ff',
-		'dot',
-		K.AdditiveBlending
-	);
+	const living = clouds(small ? 24 : 36, small ? 28 : 40);
+	const top = surface();
+	const boot = shadow(1.5, 1, 0.55);
+	const skids = shadow(6.4, 2.4, 0.5);
+	skids.lay(home.x - 2.3, home.z);
+	ground.add(boot.object, skids.object);
 	const bubbles = points(
 		small ? 500 : 1000,
 		[9, 6, 5],
@@ -361,7 +485,7 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean) {
 		'ring',
 		K.NormalBlending
 	);
-	group.add(flakes.object, living.object, bubbles.object);
+	group.add(flakes.object, living.object, bubbles.object, top.object);
 
 	let stop = '';
 	// An upright screen is narrow: the animals pass closer in to the suit there.
@@ -371,6 +495,8 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean) {
 
 	return {
 		group,
+		// Whether the water of this stop still moves of itself.
+		awake: (name: string) => name === stop && since < (AWAKE[name] ?? 0),
 		set(now: Now) {
 			const station = STATIONS[now.stop];
 			if (now.stop !== stop) {
@@ -379,13 +505,20 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean) {
 				const at = station?.at ?? LANDING;
 				const carried = !station || !!station.carried;
 				ground.visible = !!station;
-				ground.position.set(-at[0], -(station?.up ?? 0), -at[1]);
+				// The floor meets the boots where the suit stands.
+				const floor = shapes.heightAt(...at);
+				ground.position.set(-at[0], -(station?.up ?? 0) - floor, -at[1]);
+				const down = !carried && !station.rise;
+				boot.object.visible = skids.object.visible = down;
+				if (down) boot.lay(at[0] + 0.3, at[1]);
 				belt.visible = carried;
 				if (carried) carrier.position.copy(CARRIED);
 				else {
 					carrier.position.set(home.x - at[0], 0, home.z - at[1]);
 					// It sits on the floor, until it rises and takes the suit with it.
-					carrier.position.y = station.rise ? station.rise - station.up : 0;
+					carrier.position.y = station.rise
+						? station.rise - station.up
+						: shapes.heightAt(home.x, home.z) - floor;
 				}
 				// Stowed or slack, the line arches or sags; on the way up it is drawn tight.
 				string(carried ? 0.35 : station.rise ? 0 : -0.5);
@@ -411,13 +544,15 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean) {
 			flakes.uniforms.strength.value =
 				now.particles === 'none' ? 0 : open ? 0.3 : now.lit ? 0.35 : 0.06;
 			living.object.visible = !now.lit && !early;
-			living.uniforms.moved.value.set(0, open ? now.clock * 0.5 : 0, open ? 0 : now.clock * 0.05);
+			living.uniforms.rise.value = open ? now.clock * 0.5 : 0;
 			living.uniforms.time.value = now.clock;
-			living.uniforms.flash.value = 0.7;
-			living.uniforms.strength.value = open ? 1 : 0.35;
+			living.uniforms.strength.value = open ? 1 : 0.3;
+			top.object.visible = early;
+			top.uniforms.time.value = now.clock;
 			bubbles.object.visible = early;
 			bubbles.uniforms.moved.value.set(0, now.clock * 0.9, 0);
-			bubbles.uniforms.strength.value = 0.85;
+			// The bubbles of going under stay near the surface.
+			bubbles.uniforms.strength.value = 0.85 * K.MathUtils.smoothstep(now.share, 0.65, 0.95);
 
 			for (const one of rings) one.visible = now.rings;
 			if (now.rings) ring(now.clock, since);
@@ -426,8 +561,8 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean) {
 			others.visible = now.stop === 'others';
 			if (others.visible) {
 				const [ax, az] = STATIONS.others.at;
-				const walk = since * 0.035;
-				pale.position.set(ax + 1.25 + walk * 0.4, 0, az - 0.25 + walk);
+				const walk = since * 0.05;
+				pale.position.set(ax + 1.25 + walk * 0.75, 0, az - 0.25 + walk * 0.65);
 				pale.position.y = shapes.heightAt(pale.position.x, pale.position.z) + 0.035;
 				pale.rotation.y = -0.5;
 				for (const { leg, order } of legs) {
@@ -435,25 +570,26 @@ export function createWalk(kit: Kit, world: ShippedScene, small: boolean) {
 					leg.rotation.x =
 						turn > 0 && turn < 0.2 ? -Math.sign(leg.position.z) * Math.sin(turn * 15.7) * 0.35 : 0;
 				}
-				// How far each has gone past where it is first seen, in turns that begin again.
-				const s = ((since * 0.22 + 1.1) % 6) - 1.1;
-				const l = ((since * 0.12 + 1) % 5) - 1;
-				const e = ((since * 0.1 + 1) % 5) - 1;
+				// How far each has gone past where it is first seen. Each goes by once and out of sight.
+				const run = still ? 0 : since;
+				const [s, l, e] = [run * 0.22, run * 0.13, run * 0.11];
 				// Metres from the suit, on a wide screen and on an upright one.
-				const [sx, sy, sz] = upright ? [1.25, 0.62, 0.55] : [2.35, 1.2, -0.85];
+				const [sx, sy, sz] = upright ? [1.25, 0.62, 0.55] : [2.35, 1.2, 0.05];
 				shark.position.set(ax + sx - s * 0.7, sy, az + sz + s * 0.4);
-				shark.rotation.y = Math.PI + 0.52 + Math.sin(since * 4) * 0.06;
-				const [lx, ly, lz] = upright ? [0.95, 2.02, 0.45] : [1.5, 1.7, -0.3];
+				shark.rotation.y = Math.PI + 0.52 + Math.sin(run * 4) * 0.06;
+				const [lx, ly, lz] = upright ? [0.95, 1.72, 0.45] : [1.5, 1.5, -0.3];
 				lantern.position.set(ax + lx + l * 0.4, ly, az + lz - l * 0.45);
 				lantern.rotation.y = 0.85;
+				// The eel winds out of the light and back to its edge as it goes.
 				const [ex, ez] = upright ? [1.3, -0.35] : [1.1, -0.85];
-				eel.position.set(ax + ex - e * 0.55, 0.2, az + ez + e * 0.25);
-				eel.rotation.y = 2.75;
+				const wind = Math.sin(e * 2.4) * 0.18;
+				eel.position.set(ax + ex + e * 0.55 + wind * 0.4, 0.2, az + ez - e * 0.28 + wind * 0.7);
+				eel.rotation.y = 0.47 - Math.cos(e * 2.4) * 0.6;
 			}
 		},
 		view(at: { stop: string }, narrow: boolean) {
 			upright = narrow;
-			const station = STATIONS[at.stop] ?? OPEN;
+			const station = STATIONS[at.stop] ?? (at.stop === 'strapped' ? UNDER : OPEN);
 			const [eyeAt, aim] = narrow ? station.phone : [station.eye, station.aim];
 			return { eye: new K.Vector3(...eyeAt), aim: new K.Vector3(...aim) };
 		},
