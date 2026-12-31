@@ -106,7 +106,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	// The window's note says what it is; the rest of it is of the pale shape, at that stop alone.
 	const windowNote = $derived(
 		oval && world?.plain?.sights[stop.id] !== 'pale-shape'
-			? world.window && firstSentence(world.window.note)
+			? world?.window && firstSentence(world.window.note)
 			: world?.window?.note
 	);
 	const sideNote = $derived(
