@@ -76,6 +76,7 @@ def _cli() -> dict:
         seas,
         series,
         slow_records,
+        sources_report,
         temperature,
         worker,
     )
@@ -108,6 +109,7 @@ def _cli() -> dict:
         "sea-this-month": CliCommand(parse=sea_this_month.parse, run=sea_this_month.run_cli),
         "sea-under": CliCommand(parse=sea_under.parse, run=sea_under.run_cli),
         "records-write": CliCommand(parse=records.parse, run=records.run_cli),
+        "sources-report": CliCommand(parse=sources_report.parse, run=sources_report.run_cli),
         "slow-records": CliCommand(parse=slow_records.parse, run=slow_records.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }

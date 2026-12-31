@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -15,7 +15,7 @@ from sqlalchemy import text
 from test_records import level, NOW, SEA
 
 import bathys_ocean
-from bathys_ocean import feeds, records, values
+from bathys_ocean import feeds, records, sources_report, values
 from bathys_ocean.tables import ocean_dataset
 
 SLOT = datetime(2027, 1, 1, 18, 0, tzinfo=timezone.utc)
@@ -161,7 +161,9 @@ def test_the_platform_stores_a_record_as_an_item_once(
     finally:
         worker.stop()
 
-    with pipeline_rw_engine().connect() as conn:
+    with rw_engine().connect() as ours, pipeline_rw_engine().connect() as conn:
+        said = {line.feed: line for line in sources_report.lines(ours, conn, SLOT)}
+        later = sources_report.lines(ours, conn, SLOT + timedelta(days=3))
         found = conn.execute(
             text(
                 "SELECT i.natural_id, i.content_type, i.title, s.audience, i.has_kg "
@@ -169,6 +171,9 @@ def test_the_platform_stores_a_record_as_an_item_once(
             )
         ).all()
     reset_engines()
+    assert (said["items"].succeeded, said["items"].late) == (SLOT, False)
+    assert (said["sea-level"].late, said["sea-level"].records) == (True, "sea-level 2023")
+    assert all(line.late for line in later)
     assert [tuple(row) for row in found] == [
         ("item:ocean_measurement:sea-level:2023", "ocean_measurement", "Sea level in 2023",
          "review", False)
