@@ -171,18 +171,18 @@ function buildings(
 	});
 }
 
-// The house's model keeps a plain bird for its own page; in the village the one that lives takes its place.
+// A building's model keeps some things for its own page that stand otherwise in the village, as the plain
+// bird of a house whose living one is on the perch there.
 const perched = (building: SiteData['buildings'][number]) =>
-	building.data
+	building.data && building.leave
 		? {
 				...building,
 				data: {
 					...building.data,
-					parts: building.data.parts.filter((one) => !PARROT.includes(one.id))
+					parts: building.data.parts.filter((one) => !building.leave!.includes(one.id))
 				}
 			}
 		: building;
-const PARROT = ['parrot', 'parrot-tail'];
 
 // The saucer stands closed here: what its own model keeps inside the hull is never seen.
 const sealedIn = (craft: SceneData) =>
