@@ -83,7 +83,9 @@ at its edge, one caption and the line of stops lie over its foot. -->
 				read<SiteData>(dataHref),
 				read<SceneData>(shipHref),
 				craftHref ? read<SceneData>(craftHref) : null,
-				import('#lib/model/scene/index.ts')
+				import('#lib/model/scene/index.ts'),
+				// Asked for beside the viewer, so that it does not wait for the viewer to ask.
+				import('#lib/model/scene/tour/tour.ts')
 			]);
 			await new Promise(requestAnimationFrame);
 			if (gone) return;
