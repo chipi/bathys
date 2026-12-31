@@ -69,6 +69,24 @@ export const model = {
 		accuracy: (text: string) => `Accuracy: ${text}.`,
 		invented: (list: string) => `Invented here: ${list}.`
 	},
+	tour: {
+		tab: 'The tour',
+		listName: (name: string) => `${name}, the tour`,
+		pageTitle: (name: string) => `${name}, the tour · Bathys`,
+		sceneLabel: (name: string) => `${name}, a tour through the ship. Drag to look round.`,
+		loading: 'Building the ship.',
+		failed: 'The tour could not be drawn here. The picture and the words below tell it.',
+		where: 'Where on the ship',
+		fromBow: (metres: string, feet: string) => `about ${metres} m (${feet} ft) from the bow`,
+		bow: 'bow',
+		deck: { upper: 'Upper deck', main: 'Main deck', below: 'Below deck' },
+		stops: 'The tour in words',
+		line: 'The stop',
+		previous: 'Previous stop',
+		next: 'Next stop',
+		sources: 'Sources',
+		about: 'About this reconstruction'
+	},
 	dive: {
 		tab: 'The dive',
 		listName: (name: string) => `${name}, the dive`,
@@ -198,6 +216,7 @@ export const model = {
 		blueprint: 'Blueprint',
 		how: 'How it works',
 		dive: 'The dive',
+		tour: 'The tour',
 		size: 'Size',
 		// A building of a site has these two beside them: itself, and the place it stood.
 		building: 'The building',

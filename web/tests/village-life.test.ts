@@ -13,6 +13,8 @@ const sites = existsSync(folder)
 	? readdirSync(folder)
 			.filter((file) => file.endsWith('.json'))
 			.map((file) => JSON.parse(readFileSync(join(folder, file), 'utf8')) as SiteFile)
+			// A tour through a ship has no reef and no animals.
+			.filter((site) => !site.tour)
 	: [];
 
 // How deep a point lies in the rock, in metres: by the nearest triangle's way out, or 0 in the water.

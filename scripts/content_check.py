@@ -1054,9 +1054,9 @@ class Check:
             self.picture(where, then["then"], drawings=False)
             self.picture(where, then["now"], drawings=False)
         for kind, ident in (
-            [("mission", document["mission"]), ("place", document["place"])]
+            [(kind, document[kind]) for kind in ("mission", "place") if kind in document]
             + [("asset", one) for one in document["assets"]]
-            + [("species", one) for one in document["species"]]
+            + [("species", one) for one in document.get("species", [])]
         ):
             self.links += 1
             self.need(where, kind, ident)
@@ -1069,15 +1069,20 @@ class Check:
         def cited(what, citations):
             self.listed_sources(where, what, [c["key"] for c in citations], listed)
 
-        parts, stops = document["parts"], document["stops"]
+        # A tour walks through one craft of the site, drawn from that craft's model.
+        if "tour" in document:
+            known("the tour", [document["tour"]], document["assets"])
+            self.need(where, "model", document["tour"])
+
+        parts, stops = document.get("parts", []), document["stops"]
         self.repeated(where, "part id", [part["id"] for part in parts])
         self.repeated(where, "stop id", [stop["id"] for stop in stops])
-        finishes = document["finishes"]
+        finishes = document.get("finishes", {})
         known("a part's finish", {part["finish"] for part in parts}, finishes)
-        known("glow", document["glow"], finishes)
+        known("glow", document.get("glow", {}), finishes)
         layers = {part["layer"] for part in parts if "layer" in part}
         # A building drawn from its model has the lid its model names.
-        for building in document["buildings"]:
+        for building in document.get("buildings", []):
             self.links += 1
             self.need(where, "asset", building["model"])
             model = self.entries.get(("model", building["model"]))
@@ -1092,13 +1097,13 @@ class Check:
                 self.fault(where, message, "relation")
         known(
             "a thing's stop",
-            [t["stop"] for t in document["things"] if "stop" in t],
+            [t["stop"] for t in document.get("things", []) if "stop" in t],
             {stop["id"] for stop in stops},
         )
         for stop in stops:
             cited(f"stop '{stop['id']}'", stop["citations"])
             known(f"stop '{stop['id']}'", stop.get("hide", []), layers)
-        for thing in document["things"]:
+        for thing in document.get("things", []):
             cited(f"'{thing['name']}'", thing["citations"])
             if "asset" in thing:
                 known("a thing", [thing["asset"]], document["assets"])

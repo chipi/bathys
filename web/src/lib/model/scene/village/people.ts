@@ -12,6 +12,8 @@ export interface Look {
 	suit: 'plain' | 'silver' | 'black';
 	// Mask, air cylinders and fins.
 	gear?: boolean;
+	// The mask drawn heavy, frame and strap, for one seen as a diver from across a room.
+	mask?: boolean;
 	// The red knitted cap, worn in the dry only.
 	beanie?: boolean;
 	// What one is dressed in where it is not the usual of the suit: a short flowered dress indoors, or a
@@ -409,6 +411,23 @@ export function createPeople(kit: Kit) {
 				box('#9fc4cc', [0.012, 0.045, 0.125], 0.128, 0.018, 0),
 				box('#20242a', [0.045, 0.035, 0.05], 0.11, -0.052, 0)
 			];
+			if (look.mask) {
+				kitted.push(
+					box('#0f1215', [0.05, 0.095, 0.185], 0.112, 0.022, 0),
+					box('#bfe6ee', [0.014, 0.064, 0.15], 0.136, 0.022, 0)
+				);
+				// The strap round the head.
+				kitted.push(
+					painted(
+						new kit.CylinderGeometry(0.118, 0.118, 0.03, near ? 14 : 8, 1, true).translate(
+							0,
+							0.022,
+							0
+						),
+						'#0f1215'
+					)
+				);
+			}
 			flesh(head, kitted, false);
 			// The two hoses of the lung, from the mouth back to its valve.
 			flesh(

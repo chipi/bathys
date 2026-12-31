@@ -7,7 +7,6 @@ import {
 	modelAddress,
 	lineUpAddress,
 	modelDiveAddress,
-	visitAddress,
 	figureAddress,
 	listAddress,
 	sectionAddress,
@@ -34,7 +33,7 @@ import {
 import { told } from '../../routes/stories/views.server';
 import { files, inOneRead, single } from './files';
 import { publishedModels } from './models';
-import { publishedSites } from './sites';
+import { publishedSites, siteAddress } from './sites';
 import { figureOf, publishedFigures } from './interactive';
 import { LIST_IDS, listSections, type ListId } from './lists';
 import { graphicOf, pictureOf, STILL, type Graphic, type Picture } from './media';
@@ -365,12 +364,15 @@ function modelUses(u: Uses) {
 // A visit's pictures stand on its page.
 function siteUses(u: Uses) {
 	for (const found of publishedSites()) {
-		const on = page(found.full_name, visitAddress(found.mission));
+		const on = page(found.full_name, siteAddress(found));
 		// The pictures that stand for a film's shots, where no film runs.
 		const films = (found.films ?? []).flatMap((film) => film.shots.map((shot) => shot.still));
 		for (const id of [found.still, found.then_now?.then, found.then_now?.now, ...films]) {
 			if (id) u.use(id, on);
 		}
+		// A tour's page marks each stop on the craft seen from her side.
+		const side = publishedModels().find((model) => model.id === found.tour)?.side;
+		if (side) u.use(side, on);
 		// All but the photograph are renders of ours, credited apart from the generated illustrations.
 		for (const id of [found.still, found.then_now?.then, ...films]) {
 			const at = id && u.key(id);
@@ -447,7 +449,7 @@ function citing(): { page: Page; sources: Source[] }[] {
 		add(page(model.full_name, modelAddress(model.id)), model.sources);
 	}
 	for (const found of publishedSites()) {
-		add(page(found.full_name, visitAddress(found.mission)), found.sources);
+		add(page(found.full_name, siteAddress(found)), found.sources);
 	}
 	for (const id of LIST_IDS) {
 		const listed = listSections(id).flatMap((section) => section.entries);
