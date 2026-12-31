@@ -1,5 +1,5 @@
-// The floor of the Challenger Deep as DEEPSEA CHALLENGER met it on 26 March 2012: a soft, pale, bare
-// plain with small life, lit by her lamps alone. The craft stays at the origin; the floor moves and
+// The floor of a deep trench as a craft with one pilot met it: a soft, pale, bare plain with small
+// life, lit by her lamps alone. The craft stays at the origin; the floor moves and
 // turns round her.
 import type * as Three from 'three';
 import type { Plain, ShippedScene } from '../../types.ts';

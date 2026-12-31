@@ -1,4 +1,4 @@
-// Where DEEPSEA CHALLENGER stands at each stop of her dive, where she is looked at from, and where
+// Where the craft stands at each stop of her dive on a bare trench floor, where she is looked at from, and where
 // the animals of the floor are put. All of it is our drawing: no source gives a place on the floor.
 import type { Point } from '../../types.ts';
 import { kit } from './kit.ts';
