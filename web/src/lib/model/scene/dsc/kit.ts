@@ -18,6 +18,7 @@ export interface Kit {
 		| 'CircleGeometry'
 		| 'Color'
 		| 'ConeGeometry'
+		| 'DepthTexture'
 		| 'Float32BufferAttribute'
 		| 'FramebufferTexture'
 		| 'Group'
@@ -29,6 +30,7 @@ export interface Kit {
 		| 'Matrix4'
 		| 'Mesh'
 		| 'MeshBasicMaterial'
+		| 'PerspectiveCamera'
 		| 'PlaneGeometry'
 		| 'PointLight'
 		| 'Quaternion'
@@ -39,6 +41,7 @@ export interface Kit {
 		| 'SpriteMaterial'
 		| 'Vector2'
 		| 'Vector3'
+		| 'WebGLRenderTarget'
 	>;
 	mergeGeometries: typeof mergeGeometries;
 	createLight: typeof createLight;

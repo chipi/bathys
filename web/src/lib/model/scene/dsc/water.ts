@@ -24,50 +24,6 @@ function quads(count: number, fill: (i: number) => number[], material: Three.Sha
 	return mesh;
 }
 
-/** The bare mud under her lamps: smooth, with a grain too fine to read as anything, for scale. */
-export function mud(light: Light) {
-	return new THREE.ShaderMaterial({
-		uniforms: light.uniforms(),
-		vertexShader: `attribute vec3 tint; varying vec3 vP, vN, vC;
-      void main() {
-        mat4 here = modelMatrix;
-        #ifdef USE_INSTANCING
-        here = modelMatrix * instanceMatrix;
-        #endif
-        vec4 w = here * vec4(position, 1.0);
-        vP = w.xyz;
-        vN = mat3(here) * normal;
-        vC = tint;
-        gl_Position = projectionMatrix * viewMatrix * w;
-      }`,
-		fragmentShader: `uniform vec3 dark; uniform mat4 ground; varying vec3 vP, vN, vC;
-      ${light.glsl}
-      float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-      float grain(vec2 p) {
-        vec2 i = floor(p), f = fract(p);
-        f = f * f * (3.0 - 2.0 * f);
-        return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
-      }
-      void main() {
-        // Balanced as a camera set for the lamps at a few metres: further off, red still goes first.
-        // The grain stays on the ground as the ground moves round her.
-        vec2 p = (ground * vec4(vP, 1.0)).xz;
-        float near = 1.0 - smoothstep(1.5, 7.0, distance(cameraPosition, vP));
-        float fine = grain(p * 9.0) * 0.5 + grain(p * 37.0) * 0.3 + grain(p * 140.0) * 0.2 - 0.5;
-        // The red and blue the path has taken are given back, as by a camera set for her lamps.
-        float path = 2.0 * min(distance(vP, vec3(1.0, 1.5, 0.0)), 8.0);
-        vec3 balance = exp((loss - loss.g) * path * 0.9) * vec3(0.98, 1.0, 0.86);
-        vec3 shown = vC * (1.0 + fine * 0.22 * near) * lit(vP, normalize(vN)) * balance;
-        // No colour stands in the distance: the floor fades to grey there, and to black.
-        float grey = smoothstep(5.0, 11.0, distance(vP, vec3(1.0, 0.0, 0.0)));
-        gl_FragColor = vec4(mix(shown, vec3(dot(shown, vec3(0.3, 0.55, 0.15))), grey), 1.0);
-        #include <tonemapping_fragment>
-        gl_FragColor.rgb += dark;
-        #include <colorspace_fragment>
-      }`
-	});
-}
-
 /** The sea's skin seen from under it: ripples of light overhead, gone into the blue far off. */
 export function surface() {
 	const uniforms = { time: { value: 0 }, water: { value: new THREE.Color() } };
@@ -145,51 +101,96 @@ export function flakes(light: Light, count: number) {
 	return { object: mesh, uniforms };
 }
 
-/** The low, modest cloud her landing lifts: it spreads behind her and sinks. Its size is ours. */
-export function cloud(light: Light, count: number, colour: string) {
-	const random = kit.seeded(23);
+/** One puff of stirred mud: where it starts, where it drifts to, how high it stands, how big it is, and
+ * when in its own run it is born. */
+export interface Puff {
+	from: [number, number];
+	drift: [number, number];
+	high: number;
+	size: number;
+	born: number;
+}
+
+// A ragged soft patch: no puff of mud is a disc.
+function ragged() {
+	const random = kit.seeded(5);
+	const canvas = document.createElement('canvas');
+	canvas.width = canvas.height = 128;
+	const g = canvas.getContext('2d')!;
+	for (let i = 0; i < 90; i++) {
+		const a = random() * Math.PI * 2;
+		// Lobed, not round: it reaches further some ways than others.
+		const r = random() * 40 * (0.6 + 0.5 * Math.abs(Math.sin(a * 2.5 + 1)));
+		const [x, y, size] = [64 + Math.cos(a) * r, 64 + Math.sin(a) * r, 5 + random() * 19];
+		const fall = g.createRadialGradient(x, y, 0, x, y, size);
+		fall.addColorStop(0, 'rgba(255,255,255,0.16)');
+		fall.addColorStop(1, 'rgba(255,255,255,0)');
+		g.fillStyle = fall;
+		g.fillRect(x - size, y - size, size * 2, size * 2);
+	}
+	return new THREE.CanvasTexture(canvas);
+}
+
+/** Mud lifted off the floor and settling again: low, spreading, thickest where it was stirred. */
+export function stir(light: Light, puffs: Puff[], colour: string, rate: number) {
+	const patch = ragged();
 	const uniforms = {
-		grow: { value: 0 },
+		blot: { value: patch },
+		age: { value: 0 },
 		thin: { value: 1 },
+		sunk: { value: 1 },
+		floorY: { value: 0 },
 		colour: { value: new THREE.Color(colour) }
 	};
 	const material = new THREE.ShaderMaterial({
 		transparent: true,
 		depthWrite: false,
 		uniforms: { ...light.uniforms(), ...uniforms },
-		vertexShader: `attribute vec4 a; uniform float grow, thin; uniform vec3 colour; varying vec2 vUv; varying float vA; varying vec3 vC;
+		vertexShader: `attribute vec4 a, b; uniform float age, thin, sunk; uniform vec3 colour;
+      varying vec2 vUv; varying float vA, vY; varying vec3 vC;
       ${light.glsl}
       void main() {
-        vec3 p = (modelMatrix * vec4(a.x * mix(0.4, 1.0, grow), 0.0, a.y * mix(0.4, 1.0, grow), 1.0)).xyz;
-        float size = a.z * mix(0.45, 1.0, grow);
-        p.y += a.w * grow * thin + size * 0.1;
+        float old = max(age - b.z, 0.0);
+        float out_ = 1.0 - exp(-old * ${rate.toFixed(2)});
+        vec3 p = (modelMatrix * vec4(a.x + a.z * out_, 0.0, a.y + a.w * out_, 1.0)).xyz;
+        float size = b.y * (0.35 + 0.65 * out_);
+        p.y += b.x * out_ * sunk + size * 0.12;
         vec4 mv = viewMatrix * vec4(p, 1.0);
-        mv.xy += position.xy * size * vec2(1.4, 0.55);
-        vUv = uv;
-        vA = 0.4 * thin * smoothstep(0.0, 0.2, grow) * smoothstep(0.8, 2.6, -mv.z);
-        vC = colour * lit(p, vec3(0.0)) * vec3(2.2, 1.0, 0.75) * 1.1;
+        float turn = b.w * 6.28;
+        vUv = mat2(cos(turn), -sin(turn), sin(turn), cos(turn)) * (uv - 0.5) + 0.5;
+        mv.xy += position.xy * size * vec2(1.5, 0.85);
+        vY = (inverse(viewMatrix) * mv).y;
+        vA = thin * smoothstep(0.0, 0.3, old) * smoothstep(0.5, 1.8, -mv.z);
+        // Lit as the floor is, from above and all round, and in the floor's own tone.
+        float shine = dot(lit(p, vec3(0.0)), vec3(0.33));
+        vC = colour * shine * vec3(1.07, 1.0, 0.9) * (1.3 + 0.7 * fract(b.w * 7.0));
         gl_Position = projectionMatrix * mv;
       }`,
-		fragmentShader: `varying vec2 vUv; varying float vA; varying vec3 vC;
-      void main() { gl_FragColor = vec4(vC, vA * smoothstep(1.0, 0.1, length(vUv - 0.5) * 2.0)); ${END} }`
+		fragmentShader: `uniform sampler2D blot; uniform float floorY; varying vec2 vUv; varying float vA, vY; varying vec3 vC;
+      void main() {
+        float a = texture2D(blot, vUv).a * vA * smoothstep(floorY - 0.02, floorY + 0.22, vY);
+        gl_FragColor = vec4(vC, min(a * 0.85, 0.55));
+        ${END} }`
 	});
-	const mesh = quads(
-		count,
-		() => {
-			const angle = random() * Math.PI * 2;
-			const r = Math.sqrt(random());
-			return [
-				// Behind her and round her feet.
-				Math.cos(angle) * r * 2.8 + 0.9,
-				Math.sin(angle) * r * 2.6,
-				0.5 + random() * 0.9,
-				random() ** 2 * 0.55
-			];
-		},
-		material
-	);
+	const quad = new THREE.PlaneGeometry(1, 1);
+	const geometry = new THREE.InstancedBufferGeometry();
+	geometry.index = quad.index;
+	geometry.attributes.position = quad.attributes.position;
+	geometry.attributes.uv = quad.attributes.uv;
+	const a = new Float32Array(puffs.length * 4);
+	const b = new Float32Array(puffs.length * 4);
+	const random = kit.seeded(77);
+	puffs.forEach((puff, i) => {
+		a.set([...puff.from, ...puff.drift], i * 4);
+		b.set([puff.high, puff.size, puff.born, random()], i * 4);
+	});
+	geometry.setAttribute('a', new THREE.InstancedBufferAttribute(a, 4));
+	geometry.setAttribute('b', new THREE.InstancedBufferAttribute(b, 4));
+	geometry.instanceCount = puffs.length;
+	const mesh = new THREE.Mesh(geometry, material);
+	mesh.frustumCulled = false;
 	mesh.renderOrder = 5;
-	return { object: mesh, uniforms };
+	return { object: mesh, uniforms, patch };
 }
 
 /** Hydraulic oil on the window: the finished picture smeared and dimmed, with darker runs. */
@@ -214,11 +215,11 @@ export function createOil() {
         float unit = min(size.x, size.y);
         vec2 p = (gl_FragCoord.xy - size * 0.5) / unit;
         vec2 wobble = vec2(noise(p * 9.0), noise(p * 9.0 + 31.0)) - 0.5;
-        float film = smoothstep(0.25, 0.75, noise(p * vec2(4.0, 2.5) + wobble * 2.0));
+        float film = smoothstep(0.3, 0.75, noise(p * vec2(4.0, 2.5) + wobble * 2.0));
         vec3 sum = vec3(0.0);
         for (int i = 0; i < 16; i++) {
           float a = float(i) * 2.39996;
-          float r = sqrt((float(i) + 0.5) / 16.0) * (0.012 + 0.03 * film) * unit;
+          float r = sqrt((float(i) + 0.5) / 16.0) * (0.0008 + 0.005 * film * film) * unit;
           sum += texture2D(picture, (gl_FragCoord.xy + wobble * unit * 0.05 + vec2(cos(a), sin(a) * 1.6) * r) / size).rgb;
         }
         vec3 c = sum / 16.0;
@@ -228,9 +229,9 @@ export function createOil() {
         float low = 0.5 - 0.85 * noise(vec2(x * 9.0, 11.0));
         float run = smoothstep(0.55, 0.92, lane) * smoothstep(low - 0.1, low + 0.3, p.y);
         float blot = smoothstep(0.4, 1.0, noise(p * 4.0 + wobble + 3.0));
-        c *= (0.92 - 0.1 * film) * (1.0 - 0.2 * run) * (1.0 - 0.05 * blot);
+        c *= (0.94 - 0.2 * film) * (1.0 - 0.3 * run) * (1.0 - 0.12 * blot);
         // A brown film that catches a little of the lamps' light.
-        c += vec3(0.022, 0.014, 0.006) * (0.35 + film + run * 0.5);
+        c += vec3(0.026, 0.017, 0.007) * (0.3 + 1.3 * film + run * 0.7);
         gl_FragColor = vec4(c, 1.0);
       }`
 	});

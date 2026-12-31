@@ -2,98 +2,137 @@
 import type * as Three from 'three';
 import { kit, THREE } from './kit.ts';
 
-/** An elpidiid sea cucumber lying along x, its mouth forward: a low soft body, warm pale grey, with an
- * uneven back, tube feet hidden under it and short feeding tentacles lying on the mud. No two kinds of
- * back are alike. */
+/** An elpidiid sea cucumber lying along x, its mouth forward: a soft body of pale grey skin with the dark
+ * loop of its gut showing through, a fringe of fine tube feet round its foot, a few small soft points on
+ * its back and short feeding tentacles on the mud. */
 export function cucumber(kind: 0 | 1) {
-	const body = new THREE.SphereGeometry(0.5, 14, 9);
+	const body = new THREE.SphereGeometry(0.5, 14, 10);
 	const p = body.attributes.position;
+	const shade = new Float32Array(p.count * 3);
+	const skin = new THREE.Color('#d8d3c8');
+	const gut = new THREE.Color('#665743');
+	const colour = new THREE.Color();
 	for (let i = 0; i < p.count; i++) {
 		const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
 		const blunt = 1 + 0.5 * Math.abs(x) * (1 - 2 * Math.abs(x) * Math.abs(x));
-		const lumps =
-			Math.sin(x * (kind ? 17 : 23) + z * 9 + kind * 2) * Math.sin(z * 21 - x * (kind ? 11 : 7));
-		const back = y > 0 ? 1 + 0.3 * lumps + 0.12 * Math.sin(x * (kind ? 7 : 12) + kind) : 1;
+		const soft =
+			1 + 0.09 * Math.sin(x * (kind ? 11 : 15) + z * 6) * Math.sin(z * 9 - x * 4 + kind * 2);
 		p.setXYZ(
 			i,
 			x * 0.95,
-			Math.max(-0.08, y * 0.34 * blunt * back),
-			z * (kind ? 0.44 : 0.38) * blunt * (1 + 0.08 * lumps) + 0.03 * Math.sin(x * 5) * kind
+			Math.max(-0.09, y * 0.38 * blunt * soft),
+			z * (kind ? 0.44 : 0.4) * blunt * soft + 0.035 * Math.sin(x * 5) * kind
 		);
+		// The gut winds from mouth to tail, and is seen through the thin skin of the flank.
+		const loop = Math.max(0, 1 - Math.abs(y - 0.06 - 0.13 * Math.sin(x * 14 + kind * 3)) * 7);
+		colour.copy(skin).lerp(gut, Math.abs(x) < 0.38 ? loop * 0.7 : 0);
+		colour.toArray(shade, i * 3);
 	}
 	body.computeVertexNormals();
-	body.translate(-0.06, 0.08, 0);
-	const list = [kit.tinted(body, '#c6bfb2')];
+	body.translate(-0.06, 0.1, 0);
+	body.deleteAttribute('uv');
+	body.setAttribute('tint', new THREE.BufferAttribute(shade, 3));
+	const list: Three.BufferGeometry[] = [body.toNonIndexed()];
 	const up = new THREE.Vector3(0, 1, 0);
-	for (const [z, reach] of [
-		[-0.15, 0.17],
-		[-0.08, 0.24],
-		[-0.01, 0.19],
-		[0.07, 0.25],
-		[0.15, 0.16]
-	]) {
-		const from = new THREE.Vector3(0.36, 0.05, z * 0.7);
-		const way = new THREE.Vector3(0.36 + reach, 0.01, z * 2).sub(from);
-		const tentacle = new THREE.ConeGeometry(0.045, way.length(), 5, 1, true);
-		tentacle.applyQuaternion(
-			new THREE.Quaternion().setFromUnitVectors(up, way.clone().normalize())
+	// Soft points: rounded at the tip, as nothing of hers is sharp.
+	const point = (from: number[], to: number[], thick: number, shade: string) => {
+		const a = new THREE.Vector3(...from);
+		const way = new THREE.Vector3(...to).sub(a);
+		const stalk = new THREE.ConeGeometry(thick, way.length() * 1.5, 5, 1, true);
+		stalk.translate(0, way.length() * 0.25, 0);
+		stalk.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, way.clone().normalize()));
+		stalk.translate(...a.clone().addScaledVector(way, 0.5).toArray());
+		const tip = new THREE.SphereGeometry(thick * 0.42, 5, 3).translate(
+			...(to as [number, number, number])
 		);
-		tentacle.translate(...from.addScaledVector(way, 0.5).toArray());
-		list.push(kit.tinted(tentacle, '#cbc4b4'));
+		return [kit.tinted(stalk, shade), kit.tinted(tip, shade)];
+	};
+	// The fringe: a thin ruffled skirt of tube feet joined, spread on the mud round the foot.
+	const sides = 40;
+	const skirt: number[] = [];
+	const foot = (i: number, wide: number): [number, number, number] => {
+		const a = (i / sides) * Math.PI * 2;
+		const ruffle = wide ? 1 + 0.16 * (i % 2) : 0;
+		return [
+			Math.cos(a) * (0.42 + wide * ruffle) - 0.06,
+			wide ? 0.006 + 0.012 * (i % 2) : 0.07,
+			Math.sin(a) * ((kind ? 0.17 : 0.15) + wide * ruffle)
+		];
+	};
+	for (let i = 0; i < sides; i++) {
+		const [a, b, c, d] = [foot(i, 0), foot(i + 1, 0), foot(i + 1, 0.065), foot(i, 0.065)];
+		skirt.push(...a, ...b, ...c, ...a, ...c, ...d);
+	}
+	const fringe = new THREE.BufferGeometry();
+	fringe.setAttribute('position', new THREE.Float32BufferAttribute(skirt, 3));
+	fringe.computeVertexNormals();
+	list.push(kit.tinted(fringe, '#bdb6a8'));
+	for (const side of [-1, 1]) {
+		list.push(...point([-0.2, 0.22, 0.08 * side], [-0.24, 0.33, 0.11 * side], 0.035, '#ddd7cb'));
+		list.push(...point([0.1, 0.23, 0.07 * side], [0.09, 0.31, 0.1 * side], 0.03, '#ddd7cb'));
+	}
+	for (const [z, reach] of [
+		[-0.13, 0.15],
+		[-0.05, 0.2],
+		[0.04, 0.17],
+		[0.13, 0.14]
+	]) {
+		list.push(...point([0.36, 0.07, z * 0.7], [0.36 + reach, 0.014, z * 1.8], 0.038, '#d6cfbf'));
 	}
 	// Paler than its mud: the side toward the eye stands away from the lamps.
 	const whole = kit.mergeGeometries(list);
 	const tint = whole.attributes.tint;
 	for (let i = 0; i < tint.count; i++) {
-		tint.setXYZ(i, tint.getX(i) * 2.5, tint.getY(i) * 1.9, tint.getZ(i) * 1.6);
+		tint.setXYZ(i, tint.getX(i) * 1.3, tint.getY(i) * 1.3, tint.getZ(i) * 1.3);
 	}
 	return whole;
 }
 
-/** A xenophyophore: one cell, a test of its own mud, a flat unevenly frilled sheet or a low soft mound,
- * the colour of the floor a shade paler. */
+/** A xenophyophore: one cell, a test of its own mud, soft folds with pits between them. A lacy mound, a
+ * folded cushion, or a flat fan with a frilled edge. */
 export function xenophyophore(kind: 0 | 1 | 2, mud: Three.Color) {
-	const random = kit.seeded(61 + kind);
-	const colour = `#${mud
-		.clone()
-		.multiplyScalar(kind === 0 ? 0.86 : kind === 1 ? 1.35 : 1.2)
-		.getHexString()}`;
-	if (kind === 1) {
-		// A low dome with smaller soft knobs grown on it, unevenly.
-		const dome = (r: number, high: number, x: number, y: number, z: number) =>
-			new THREE.SphereGeometry(r, 9, 4, 0, Math.PI * 2, 0, Math.PI / 2)
-				.scale(1, high, 0.85)
-				.translate(x, y, z);
-		const knobs = Array.from({ length: 9 }, (_, i) => {
-			const a = i * 2.4;
-			const out = 0.09 + 0.25 * Math.sqrt(i / 9);
-			const r = 0.08 + 0.07 * random();
-			return dome(r, 0.6, Math.cos(a) * out, 0.09 * (1 - out / 0.4), Math.sin(a) * out * 0.85);
-		});
-		return kit.tinted(kit.mergeGeometries([dome(0.42, 0.28, 0, 0, 0), ...knobs]), colour);
-	}
-	// A middle and two rings, joined, so that the light runs over it without ribs.
-	const sides = 30;
-	const position = [0, 0.05, 0];
-	for (const ring of [0.55, 1]) {
+	const [across, high, folds] = [
+		[0.4, 0.24, 17],
+		[0.48, 0.13, 13],
+		[0.55, 0.035, 15]
+	][kind];
+	const pit = mud.clone().multiplyScalar(0.55);
+	const ridge = mud.clone().multiplyScalar(1.22);
+	const [rings, sides] = [10, 34];
+	const position: number[] = [];
+	const tint: number[] = [];
+	const index: number[] = [];
+	const colour = new THREE.Color();
+	for (let j = 0; j <= rings; j++) {
+		const out = j / rings;
 		for (let i = 0; i < sides; i++) {
 			const a = (i / sides) * Math.PI * 2;
-			const wander = 0.14 * Math.sin(a * 3 + kind) + 0.05 * Math.sin(a * 5 + 2 * kind);
-			const r = 0.5 * ring * (0.8 + wander * ring + 0.14 * (random() - 0.5) * ring);
-			const y = ring < 1 ? 0.045 + 0.008 * random() : 0.008 + 0.025 * random();
-			position.push(Math.cos(a) * r, y, Math.sin(a) * r);
+			const edge = 1 + 0.17 * Math.sin(a * 3 + kind * 2) + 0.09 * Math.sin(a * 7 + kind);
+			const r = across * out * edge;
+			const [x, z] = [Math.cos(a) * r, Math.sin(a) * r];
+			// Where two sets of wandering lines cross there is a pit, and a wall between the pits.
+			const fold =
+				Math.abs(Math.sin(x * folds + 2 * Math.sin(z * folds * 0.7 + kind))) *
+				Math.abs(Math.sin(z * folds + 2 * Math.sin(x * folds * 0.8 + 1)));
+			const dome = Math.sqrt(Math.max(0, 1 - out * out));
+			const frill = kind === 2 ? 0.05 * out ** 4 * Math.max(0, Math.sin(a * 9)) : 0;
+			const y = j === rings ? 0.004 + frill : high * dome * (0.45 + 0.75 * fold) + 0.01 + frill;
+			position.push(x, y, z);
+			colour.copy(pit).lerp(ridge, Math.min(1, 0.25 + fold * 1.3));
+			tint.push(colour.r, colour.g, colour.b);
+			if (j < rings) {
+				const p = j * sides + i;
+				const q = j * sides + ((i + 1) % sides);
+				index.push(p, q, p + sides, q, q + sides, p + sides);
+			}
 		}
 	}
-	const index: number[] = [];
-	for (let i = 0; i < sides; i++) {
-		const [a, b] = [1 + i, 1 + ((i + 1) % sides)];
-		index.push(0, b, a, a, b, a + sides, b, b + sides, a + sides);
-	}
-	const sheet = new THREE.BufferGeometry();
-	sheet.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
-	sheet.setIndex(index);
-	sheet.computeVertexNormals();
-	return kit.tinted(sheet, colour);
+	const geometry = new THREE.BufferGeometry();
+	geometry.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
+	geometry.setAttribute('tint', new THREE.Float32BufferAttribute(tint, 3));
+	geometry.setIndex(index);
+	geometry.computeVertexNormals();
+	return geometry;
 }
 
 /** A small pale amphipod, one metre from head to tail before it is sized. */

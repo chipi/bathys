@@ -12,6 +12,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	import { floorOf, linksStops, sideAt, windowNoteAt } from '#lib/model/floors.ts';
 	import { firstSentence } from '#lib/model/sentence.ts';
 	import type { SceneData } from '#lib/model/types.ts';
+	import { imageAttrs, STILL_SIZES } from '#lib/pictures.ts';
 	import { feetAt } from '#lib/model/water.ts';
 	import { interactive } from '#lib/strings/interactive.ts';
 	import { rung } from '#lib/pictures.ts';
@@ -203,11 +204,12 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 				return response.json() as Promise<SceneData>;
 			});
 			// A floor's own code is asked for as soon as the scene is read, while the viewer is still
-			// coming. The reported floor's the viewer asks for again, and has it or says what failed.
+			// coming. The reported floor's and the trench floor's the viewer asks for again, and has
+			// it or says what failed.
 			const floor = read.then((data) => {
-				if (data.scene && floorOf(data.scene) === 'reported') {
-					void import('#lib/model/scene/plain/index.ts').catch(() => {});
-				}
+				const kind = data.scene && floorOf(data.scene);
+				if (kind === 'reported') void import('#lib/model/scene/plain/index.ts').catch(() => {});
+				if (kind === 'trench') void import('#lib/model/scene/dsc/index.ts').catch(() => {});
 				return data.scene?.rift ? import('#lib/model/scene/rift/index.ts') : undefined;
 			});
 			const [data, scene, rift] = await Promise.all([
@@ -270,7 +272,12 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	role="group"
 	aria-label={words.dive.sceneLabel(name)}
 >
-	{#if still && phase !== 'ready'}<img class="mv-still" src={still.src} alt={still.alt} />{/if}
+	{#if still && phase !== 'ready'}<img
+			class="mv-still"
+			{...imageAttrs(still.src, STILL_SIZES, true)}
+			src={still.src}
+			alt={still.alt}
+		/>{/if}
 	<div class="mv-host" bind:this={host}></div>
 
 	{#if phase === 'ready' && view !== 'out'}
@@ -418,8 +425,9 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 		inline-size: 100%;
 		block-size: 100%;
 	}
+	/* The square still is fitted whole, as on the craft's own stage. */
 	.mv-still {
-		object-fit: cover;
+		object-fit: contain;
 	}
 	.mv-host :global(canvas) {
 		display: block;

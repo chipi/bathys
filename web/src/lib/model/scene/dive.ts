@@ -9,6 +9,7 @@ import { createLight, DARK } from './abyss/light.ts';
 import { noise, seeded, step } from './abyss/noise.ts';
 import { shrimp, tinted } from './abyss/shapes.ts';
 import { sparks } from './abyss/water.ts';
+import type { Trench } from './dsc/index.ts';
 import type { Kit } from './dsc/kit.ts';
 import type { createPlain } from './plain/index.ts';
 import type { createRift } from './rift/index.ts';
@@ -54,6 +55,7 @@ const trenchKit: Kit = {
 		CircleGeometry: THREE.CircleGeometry,
 		Color: THREE.Color,
 		ConeGeometry: THREE.ConeGeometry,
+		DepthTexture: THREE.DepthTexture,
 		Float32BufferAttribute: THREE.Float32BufferAttribute,
 		FramebufferTexture: THREE.FramebufferTexture,
 		Group: THREE.Group,
@@ -65,6 +67,7 @@ const trenchKit: Kit = {
 		Matrix4: THREE.Matrix4,
 		Mesh: THREE.Mesh,
 		MeshBasicMaterial: THREE.MeshBasicMaterial,
+		PerspectiveCamera: THREE.PerspectiveCamera,
 		PlaneGeometry: THREE.PlaneGeometry,
 		PointLight: THREE.PointLight,
 		Quaternion: THREE.Quaternion,
@@ -74,7 +77,8 @@ const trenchKit: Kit = {
 		Sprite: THREE.Sprite,
 		SpriteMaterial: THREE.SpriteMaterial,
 		Vector2: THREE.Vector2,
-		Vector3: THREE.Vector3
+		Vector3: THREE.Vector3,
+		WebGLRenderTarget: THREE.WebGLRenderTarget
 	},
 	mergeGeometries,
 	createLight,
@@ -136,6 +140,13 @@ function gradient(above: string, below: string) {
 
 export function createDiver(container: HTMLElement, data: SceneData, options: DiverOptions): Diver {
 	const world = data.scene!;
+	const kind = floorOf(world);
+	// A bare floor with a close look at its small life is drawn by code of its own. It is asked for
+	// before the craft is built, so that it arrives meanwhile.
+	const trench = kind === 'trench' ? world.plain! : null;
+	const floorCode = trench ? import('./dsc/index.ts') : null;
+	// A failure is met where the floor is put in, below.
+	floorCode?.catch(() => {});
 	const stage = createStage(data, options);
 	const { renderer, scene, camera, controls } = stage;
 	const materials = createMaterials(data);
@@ -157,11 +168,8 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 			: null;
 	// A walk among coral is drawn by a part of its own, loaded with its scene; nothing is drawn before.
 	let walk: Walk | null = null;
-	// A flat floor on which a pale shape was reported has water of its own, loaded with its dive; a
-	// bare floor with a close look at its small life is drawn by code of its own, fetched with it.
-	const kind = floorOf(world);
+	// A flat floor on which a pale shape was reported has water of its own, loaded with its dive.
 	const plain = kind === 'reported';
-	const trench = kind === 'trench' ? world.plain! : null;
 	let sea: ReturnType<typeof createSea> | ReturnType<typeof createPlain> | null =
 		abyss || world.coral || plain || trench ? null : createSea(data, world, stage.small);
 	const deep = !!(abyss || world.coral || trench);
@@ -482,6 +490,8 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		if (trench && !abyss) return;
 		if (sync() && (!moved || view !== 'out')) place();
 		// A walk keeps its own water moving at the stops where something is under way.
+		// A floor fetched apart may hold what is alive, and may still be drawing its shadows.
+		const trenched = trench ? (abyss as Trench) : null;
 		const held = view === 'out' && !!walk?.awake(moment.stop);
 		const living = (deep || plain) && !options.reducedMotion && (held || performance.now() < alive);
 		const rings = moment.rings && running > 0 && !options.reducedMotion;
@@ -506,7 +516,8 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 			options.onReady();
 			grow();
 		}
-		if (playing || moving || living || (rings && running > 0)) return invalidate();
+		if (playing || moving || living || trenched?.pending() || (rings && running > 0))
+			return invalidate();
 		previous = 0;
 		container.dataset.rest = String(!frame);
 	}
@@ -534,7 +545,7 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	canvas.addEventListener('pointerdown', wake);
 	if (deep) controls.minDistance = 0.8;
 	if (trench) {
-		import('./dsc/index.ts')
+		floorCode!
 			.then(({ createPlain }) => {
 				if (dead) return;
 				abyss = createPlain(trenchKit, trench, world, lampsOf(data), {

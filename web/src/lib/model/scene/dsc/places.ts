@@ -105,12 +105,98 @@ const CLOSE = {
 	]
 } as const;
 
-// East, up and south in the craft frame of the stop on the way across.
-const DRIVE = [
-	[3.0, 0.6, 0.86],
-	[3.05, 0.71, 0.62],
-	[2.85, 0.55, 0.98]
-] as const;
+/** A swimmer that keeps coming back: round a middle, out to each side of it and up and down. */
+export interface Loop {
+	// East, up and south in the craft frame; `along` is the way it mostly goes.
+	middle: Point;
+	along: Point;
+	reach: number;
+	rise: number;
+	seconds: number;
+	seed: number;
+}
+
+/** Through the lamps’ pool before the camera of the drive across: the one thing to see there. */
+export const DRIVE: Loop[] = [
+	{
+		middle: [2.95, 0.62, 0.8],
+		along: [0.6, 0, -0.8],
+		reach: 0.55,
+		rise: 0.12,
+		seconds: 5.2,
+		seed: 0.1
+	},
+	{
+		middle: [2.7, 0.3, 0.7],
+		along: [0.6, 0, -0.8],
+		reach: 0.62,
+		rise: 0.08,
+		seconds: 6.4,
+		seed: 0.55
+	},
+	{
+		middle: [3.05, 0.76, 0.72],
+		along: [0.55, 0, -0.83],
+		reach: 0.4,
+		rise: 0.14,
+		seconds: 4.3,
+		seed: 0.8
+	},
+	{
+		middle: [2.5, 0.64, 0.55],
+		along: [0.7, 0, -0.7],
+		reach: 0.5,
+		rise: 0.16,
+		seconds: 7.1,
+		seed: 0.33
+	},
+	{
+		middle: [3.2, 0.5, 1.0],
+		along: [0.6, 0, -0.8],
+		reach: 0.3,
+		rise: 0.06,
+		seconds: 3.9,
+		seed: 0.68
+	}
+];
+
+/** Past her window, in the light of the two small lamps over it: against the dark beyond, where the
+ * oil on the glass still lets a pale moving thing be seen. */
+export const VISITORS: Loop[] = [
+	{ middle: [1.5, 1.18, 0.05], along: [0, 0, 1], reach: 0.36, rise: 0.07, seconds: 6.0, seed: 0.2 },
+	{
+		middle: [1.62, 1.06, 0.0],
+		along: [0.2, 0, -1],
+		reach: 0.46,
+		rise: 0.06,
+		seconds: 8.2,
+		seed: 0.7
+	},
+	{
+		middle: [1.45, 1.28, 0.1],
+		along: [-0.2, 0, 1],
+		reach: 0.24,
+		rise: 0.09,
+		seconds: 4.6,
+		seed: 0.45
+	},
+	{
+		middle: [1.72, 1.22, -0.05],
+		along: [0, 0, 1],
+		reach: 0.5,
+		rise: 0.1,
+		seconds: 7.0,
+		seed: 0.02
+	},
+	{
+		middle: [1.4, 1.02, 0.18],
+		along: [0.1, 0, -1],
+		reach: 0.2,
+		rise: 0.08,
+		seconds: 5.4,
+		seed: 0.88
+	}
+];
 
 /** A point of the craft frame at a stop, on the floor's plan. */
 export function onPlan(spot: Spot, x: number, z: number): [number, number] {
@@ -141,10 +227,17 @@ export function placeAnimals(small: boolean) {
 			seed: random()
 		};
 	});
-	for (const [a, b, size] of CLOSE.cucumbers) {
-		const [x, z] = onPlan(close, a, b);
-		cucumbers.push({ x, z, size, turn: lie, seed: random() });
-	}
+	// The close stop's few stand apart from the many: they alone move and throw shadows.
+	const near = {
+		cucumbers: CLOSE.cucumbers.map(([a, b, size]): Animal => {
+			const [x, z] = onPlan(close, a, b);
+			return { x, z, size, turn: lie, seed: random() };
+		}),
+		xenophyophores: CLOSE.xenophyophores.map(([a, b, size]): Animal => {
+			const [x, z] = onPlan(close, a, b);
+			return { x, z, size, turn: random() * 6, seed: random() };
+		})
+	};
 
 	// Xenophyophores lie in patches.
 	const xenophyophores: Animal[] = [];
@@ -161,10 +254,6 @@ export function placeAnimals(small: boolean) {
 				seed: random()
 			});
 		}
-	}
-	for (const [a, b, size] of CLOSE.xenophyophores) {
-		const [x, z] = onPlan(close, a, b);
-		xenophyophores.push({ x, z, size, turn: random() * 6, seed: random() });
 	}
 
 	// Amphipods: a few, near her lamps at each place she stops on the floor. Never a swarm.
@@ -187,11 +276,5 @@ export function placeAnimals(small: boolean) {
 		const turn = turnOf(close.heading) + 0.85;
 		amphipods.push({ x, z, up: up * 0.16, size: 0.024, turn, seed: random(), held: true });
 	}
-	// Three close to the camera of the drive across, where they are the one thing to see.
-	for (const [a, up, b] of DRIVE) {
-		const [x, z] = onPlan(SPOTS.plain, a, b);
-		const turn = turnOf(SPOTS.plain.heading) + 0.93;
-		amphipods.push({ x, z, up, size: 0.023, turn, seed: random(), held: true });
-	}
-	return { cucumbers, xenophyophores, amphipods };
+	return { cucumbers, xenophyophores, amphipods, near };
 }
