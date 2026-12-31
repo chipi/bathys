@@ -1,0 +1,666 @@
+// A dive to a flat floor, told from a sphere: her lamps in clear water, an ivory floor as fine as powder, the cloud her landing
+// raises, and what the two men saw from their one window. It stands where the plain sea stands.
+import * as THREE from 'three';
+import type { Particles, Point, SceneData, ShippedScene, Sight } from '../../types.ts';
+import { beam, glimmers, glowTexture, lampsOf } from '../sea.ts';
+import { lookAt } from './views.ts';
+
+const LAMPS = 4;
+// Seen from outside, the eye's path through the water is held to this: farther, nothing would be left.
+const OUTSIDE_PATH = 2;
+// An eye in her lamplight takes their near light for white: so many metres of water are not told in
+// colour. Farther off the floor turns blue-green, as the water has it.
+const ADAPTED = 6;
+
+const vector = (p: Point) => new THREE.Vector3(p[0], p[1], p[2]);
+
+function seeded(seed: number) {
+	let k = seed;
+	return () => (k = (k * 16807) % 2147483647) / 2147483647;
+}
+
+// The lamps' light at a place, and what the water takes of it on the way there and on to the eye.
+const LIGHT = `uniform vec3 lampAt[${LAMPS}], lampDir[${LAMPS}], lampColour, loss; uniform float lampCos[${LAMPS}], lampsOn, longest, fill;
+  vec3 lit(vec3 p, vec3 n, float wrap) {
+    vec3 sum = vec3(0.0);
+    float eye = min(distance(p, cameraPosition), longest);
+    for (int i = 0; i < ${LAMPS}; i++) {
+      vec3 d = p - lampAt[i];
+      float len = max(length(d), 0.05);
+      float along = dot(d / len, lampDir[i]);
+      float cone = smoothstep(lampCos[i] - 0.12, lampCos[i] + 0.07, along) + 0.16 * smoothstep(0.2, 1.0, along);
+      float face = mix(max(dot(n, -d / len), 0.0), 1.0, wrap);
+      sum += cone * face / (1.0 + 0.09 * len * len) * exp(-loss * max(len + eye - ${ADAPTED}.0, 0.0));
+    }
+    // Seen from outside, more of the floor and the cloud is lit than her lamps reach.
+    vec3 wide = vec3(1.0, 0.95, 0.82) * fill / (1.0 + 0.006 * dot(p.xz, p.xz));
+    return (sum * lampColour + wide) * lampsOn;
+  }`;
+
+const NOISE = `float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float noise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + 1.0), f.x), f.y);
+  }`;
+
+// Light that has no ceiling in a screen's range is rolled off, not cut.
+const OUT = `gl_FragColor.rgb = 1.0 - exp(-gl_FragColor.rgb);
+  #include <colorspace_fragment>`;
+
+type Uniforms = Record<string, THREE.IUniform>;
+
+function lit(
+	light: Uniforms,
+	own: Uniforms,
+	vertexShader: string,
+	fragmentShader: string,
+	more: THREE.ShaderMaterialParameters = {}
+) {
+	return new THREE.ShaderMaterial({
+		uniforms: { ...light, ...own },
+		vertexShader,
+		fragmentShader,
+		...more
+	});
+}
+
+// Flat, and as fine as powder: rings that stand close near the craft, with no more than a few
+// centimetres between high and low, and a grain that is the only thing on it.
+function floor(light: Uniforms, colour: string, small: boolean) {
+	const rings = small ? 90 : 150;
+	const around = small ? 120 : 200;
+	const geometry = new THREE.RingGeometry(0, 1, around, rings);
+	const at = geometry.attributes.position;
+	const random = seeded(5);
+	for (let i = 0; i < at.count; i++) {
+		const x = at.getX(i);
+		const y = at.getY(i);
+		const r = Math.hypot(x, y);
+		const far = r ** 2.4 * 70 + r * 6;
+		const k = r ? far / r : 0;
+		const [east, north] = [x * k, y * k];
+		const low =
+			0.012 * Math.sin(east * 0.9 + Math.sin(north * 0.7)) * Math.sin(north * 1.1) +
+			0.004 * (random() - 0.5);
+		at.setXYZ(i, east, low, -north);
+	}
+	geometry.computeVertexNormals();
+	return new THREE.Mesh(
+		geometry,
+		lit(
+			light,
+			{ colour: { value: new THREE.Color(colour) } },
+			`varying vec3 vP, vN;
+      void main() {
+        vec4 world = modelMatrix * vec4(position, 1.0);
+        vP = world.xyz;
+        vN = normalize(mat3(modelMatrix) * normal);
+        gl_Position = projectionMatrix * viewMatrix * world;
+      }`,
+			`uniform vec3 colour; varying vec3 vP, vN;
+      ${LIGHT}
+      ${NOISE}
+      void main() {
+        float near = 1.0 - smoothstep(4.0, 16.0, distance(vP, cameraPosition));
+        float grain = 0.94 + 0.07 * noise(vP.xz * 1.7) + 0.05 * noise(vP.xz * 9.0) * near
+          + 0.07 * (noise(vP.xz * 55.0) - 0.5) * near;
+        gl_FragColor = vec4(colour * grain * lit(vP, vN, 0.25) * 4.2, 1.0);
+        ${OUT}
+      }`,
+			{ side: THREE.DoubleSide }
+		)
+	);
+}
+
+// The ooze in the water: soft puffs that rise all round the landing place and hang there.
+function cloud(light: Uniforms, silt: ShippedScene['silt'], count: number) {
+	const random = seeded(23);
+	const offsets = new Float32Array(count * 3);
+	const looks = new Float32Array(count * 3);
+	const { spread } = silt;
+	for (let i = 0; i < count; i++) {
+		const a = random() * Math.PI * 2;
+		const r = random() ** 0.6;
+		offsets.set(
+			[Math.cos(a) * r * spread[0], random() ** 1.6 * spread[1], Math.sin(a) * r * spread[2]],
+			i * 3
+		);
+		looks.set([0.7 + random() * 1.9, 0.12 + random() * 0.16, random()], i * 3);
+	}
+	const quad = new THREE.PlaneGeometry(1, 1);
+	const geometry = new THREE.InstancedBufferGeometry();
+	geometry.index = quad.index;
+	geometry.attributes.position = quad.attributes.position;
+	geometry.attributes.uv = quad.attributes.uv;
+	geometry.setAttribute('offset', new THREE.InstancedBufferAttribute(offsets, 3));
+	geometry.setAttribute('look', new THREE.InstancedBufferAttribute(looks, 3));
+	geometry.instanceCount = count;
+	const mesh = new THREE.Mesh(
+		geometry,
+		lit(
+			light,
+			{
+				grow: { value: 0 },
+				thick: { value: 1 },
+				clock: { value: 0 },
+				floorY: { value: 0 },
+				centre: { value: vector(silt.centre) },
+				colour: { value: new THREE.Color(silt.colour) }
+			},
+			`attribute vec3 offset, look; uniform float grow, clock, floorY, thick; uniform vec3 centre;
+      varying vec2 vUv; varying vec3 vL; varying float vA, vY, vSeed;
+      ${LIGHT}
+      void main() {
+        vec3 p = vec3(centre.x, floorY, centre.z) + offset * vec3(mix(0.1, 1.0, grow), grow, mix(0.1, 1.0, grow));
+        p += 0.12 * vec3(sin(clock * 0.11 + look.z * 40.0), sin(clock * 0.07 + look.z * 17.0), cos(clock * 0.09 + look.z * 29.0));
+        float size = look.x * mix(0.3, 1.2, grow);
+        vec4 mv = viewMatrix * vec4(p, 1.0);
+        mv.xy += position.xy * size;
+        vY = p.y + position.y * size;
+        vUv = uv;
+        vSeed = look.z;
+        vA = look.y * thick * smoothstep(0.0, 0.25, grow) * smoothstep(0.5, 2.6, -mv.z);
+        vL = lit(p, vec3(0.0, 1.0, 0.0), 1.0) * 1.7 + 0.03 * lampsOn;
+        gl_Position = projectionMatrix * mv;
+      }`,
+			`uniform vec3 colour; uniform float floorY; varying vec2 vUv; varying vec3 vL; varying float vA, vY, vSeed;
+      ${NOISE}
+      void main() {
+        float d = length(vUv - 0.5) * 2.0;
+        float ragged = 0.55 + 0.9 * noise(vUv * 4.0 + vSeed * 30.0);
+        float a = vA * smoothstep(1.0, 0.1, d / ragged) * smoothstep(floorY - 0.02, floorY + 0.35, vY);
+        gl_FragColor = vec4(colour * vL, a);
+        ${OUT}
+      }`,
+			{ transparent: true, depthWrite: false }
+		)
+	);
+	mesh.frustumCulled = false;
+	mesh.renderOrder = 10;
+	return mesh;
+}
+
+// Seen from inside the cloud: the lamps' light comes back off it and fills the window.
+function milk(colour: string) {
+	const material = new THREE.ShaderMaterial({
+		uniforms: {
+			colour: { value: new THREE.Color(colour) },
+			amount: { value: 0 },
+			clear: { value: 0 },
+			clock: { value: 0 }
+		},
+		vertexShader: `varying vec3 vD; void main() {
+      vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+		fragmentShader: `uniform vec3 colour; uniform float amount, clear, clock; varying vec3 vD;
+      ${NOISE}
+      void main() {
+        vec3 d = normalize(vD);
+        vec2 p = vec2(atan(d.z, d.x), d.y) * 3.2;
+        float n = noise(p + clock * 0.03) * 0.6 + noise(p * 2.7 - clock * 0.02) * 0.4;
+        // Thinner downward, where the floor beside her shows again.
+        float below = smoothstep(-0.1, -0.75, d.y);
+        float a = amount * (0.82 + 0.3 * n) * (1.0 - clear * below);
+        gl_FragColor = vec4(colour * (0.2 + 0.36 * n + 0.14 * max(-d.y, 0.0)), a);
+        #include <colorspace_fragment>
+      }`,
+		side: THREE.BackSide,
+		transparent: true,
+		depthWrite: false
+	});
+	const mesh = new THREE.Mesh(new THREE.SphereGeometry(1.5, 32, 20), material);
+	mesh.renderOrder = 12;
+	return mesh;
+}
+
+// Flecks in the water about her, which rise past a craft that sinks; on the way up, mud and paint
+// that overtake her from below.
+function flecks(light: Uniforms, count: number) {
+	const random = seeded(11);
+	const position = new Float32Array(count * 3);
+	const seed = new Float32Array(count);
+	for (let i = 0; i < count; i++) {
+		position.set([random() * 16 - 4, random() * 12, random() * 12 - 6], i * 3);
+		seed[i] = random();
+	}
+	const geometry = new THREE.BufferGeometry();
+	geometry.setAttribute('position', new THREE.BufferAttribute(position, 3));
+	geometry.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
+	const points = new THREE.Points(
+		geometry,
+		lit(
+			light,
+			{
+				drift: { value: 0 },
+				base: { value: 0 },
+				amount: { value: 0 },
+				mud: { value: 0 },
+				scale: { value: 700 }
+			},
+			`attribute float seed; uniform float drift, base, amount, mud, scale; varying vec3 vL; varying float vSeed;
+      ${LIGHT}
+      void main() {
+        vec3 p = position;
+        p.y = base + mod(p.y + drift * (0.8 + seed * 0.4), 12.0);
+        vL = lit(p, vec3(0.0, 1.0, 0.0), 1.0);
+        vSeed = seed;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        float size = (0.004 + fract(seed * 3.1) * 0.01) * (1.0 + mud * 1.6 * step(0.7, fract(seed * 9.7)));
+        gl_PointSize = step(fract(seed * 5.3), amount) * clamp(scale * size / -mv.z, 1.0, 6.0);
+      }`,
+			`uniform float mud; varying vec3 vL; varying float vSeed;
+      void main() {
+        float d = length(gl_PointCoord - 0.5);
+        vec3 tint = vec3(0.75, 0.82, 0.86);
+        // Mud, and among it a few flecks of the sphere's paint.
+        if (mud > 0.5) tint = fract(vSeed * 13.0) < 0.12 ? vec3(0.95, 0.93, 0.88) : vec3(0.62, 0.48, 0.3);
+        gl_FragColor = vec4(tint * vL * 4.0, 0.75 * smoothstep(0.5, 0.1, d));
+        ${OUT}
+      }`,
+			{ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }
+		)
+	);
+	points.frustumCulled = false;
+	return points;
+}
+
+// The iron shot, pouring in two streams from the tubs' valves.
+function shot(light: Uniforms, valves: THREE.Vector3[]) {
+	const each = 500;
+	const random = seeded(31);
+	const position = new Float32Array(valves.length * each * 3);
+	const seed = new Float32Array(valves.length * each);
+	valves.forEach((valve, v) => {
+		for (let i = 0; i < each; i++) {
+			const k = v * each + i;
+			position.set(
+				[valve.x + (random() - 0.5) * 0.16, valve.y - 0.27, valve.z + (random() - 0.5) * 0.16],
+				k * 3
+			);
+			seed[k] = random();
+		}
+	});
+	const geometry = new THREE.BufferGeometry();
+	geometry.setAttribute('position', new THREE.BufferAttribute(position, 3));
+	geometry.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
+	const points = new THREE.Points(
+		geometry,
+		lit(
+			light,
+			{ floorY: { value: 0 }, clock: { value: 0 }, scale: { value: 700 } },
+			`attribute float seed; uniform float floorY, clock, scale; varying vec3 vL;
+      ${LIGHT}
+      void main() {
+        vec3 p = position;
+        float fall = fract(seed + clock * 0.55);
+        float way = max(p.y - floorY, 0.0);
+        p.y -= fall * way;
+        p.xz += (vec2(fract(seed * 17.0), fract(seed * 29.0)) - 0.5) * fall * 0.35;
+        vL = lit(p, vec3(0.0, 1.0, 0.0), 1.0);
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = clamp(scale * 0.022 / -mv.z, 1.2, 5.0);
+      }`,
+			`varying vec3 vL; void main() {
+        if (length(gl_PointCoord - 0.5) > 0.5) discard;
+        gl_FragColor = vec4(vec3(0.4, 0.4, 0.42) * vL * 5.0 + 0.012, 1.0);
+        ${OUT}
+      }`
+		)
+	);
+	points.frustumCulled = false;
+	return points;
+}
+
+// A thing lit as the floor is, of one colour, that lets some water through.
+function soft(light: Uniforms, colour: string, alpha: number) {
+	return lit(
+		light,
+		{ colour: { value: new THREE.Color(colour) }, alpha: { value: alpha } },
+		`varying vec3 vP, vN;
+    void main() {
+      vec4 world = modelMatrix * vec4(position, 1.0);
+      vP = world.xyz;
+      vN = normalize(mat3(modelMatrix) * normal);
+      gl_Position = projectionMatrix * viewMatrix * world;
+    }`,
+		`uniform vec3 colour; uniform float alpha; varying vec3 vP, vN;
+    ${LIGHT}
+    void main() {
+      gl_FragColor = vec4(colour * lit(vP, vN, 0.6) * 5.0, alpha);
+      ${OUT}
+    }`,
+		{ transparent: alpha < 1, depthWrite: alpha >= 1, side: THREE.DoubleSide }
+	);
+}
+
+// A small red shrimp, 4.5 cm long: a bent body, a tail fan, two long feelers and some legs.
+function shrimp(light: Uniforms) {
+	const group = new THREE.Group();
+	const skin = soft(light, '#d0564a', 1);
+	const thin = soft(light, '#d8786a', 0.7);
+	const line = (points: [number, number, number][], radius: number) =>
+		new THREE.TubeGeometry(
+			new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p))),
+			12,
+			radius,
+			5
+		);
+	for (let i = 0; i < 9; i++) {
+		const along = i / 8;
+		const piece = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), skin);
+		const thick = 0.0058 * (1 - along * 0.65);
+		piece.scale.set(0.0042, thick, thick * 0.75);
+		piece.position.set(0.012 - along * 0.034, -0.008 * along * along, 0);
+		group.add(piece);
+	}
+	for (const s of [1, -1]) {
+		group.add(
+			new THREE.Mesh(
+				line(
+					[
+						[0.015, 0.003, s * 0.002],
+						[0.03, 0.01, s * 0.008],
+						[0.01, 0.016, s * 0.016],
+						[-0.024, 0.012, s * 0.02]
+					],
+					0.00035
+				),
+				thin
+			),
+			new THREE.Mesh(
+				line(
+					[
+						[-0.02, -0.008, 0],
+						[-0.028, -0.012, s * 0.004],
+						[-0.033, -0.013, s * 0.006]
+					],
+					0.0012
+				),
+				skin
+			)
+		);
+		for (let k = 0; k < 5; k++) {
+			const x = 0.008 - k * 0.005;
+			group.add(
+				new THREE.Mesh(
+					line(
+						[
+							[x, -0.004, s * 0.002],
+							[x + 0.002, -0.011, s * 0.005],
+							[x - 0.001, -0.016, s * 0.006]
+						],
+						0.00028
+					),
+					thin
+				)
+			);
+		}
+	}
+	return group;
+}
+
+// Very small jellyfish: clear bells with a few hairs below.
+function jellies(light: Uniforms, eye: THREE.Vector3, axis: THREE.Vector3) {
+	const random = seeded(67);
+	const group = new THREE.Group();
+	const bell = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.55);
+	const skin = soft(light, '#cfe4ea', 0.34);
+	const rim = new THREE.TorusGeometry(0.95, 0.08, 4, 20).rotateX(Math.PI / 2);
+	const edge = soft(light, '#eaf4f4', 0.8);
+	const side = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), axis).normalize();
+	for (let i = 0; i < 7; i++) {
+		const one = new THREE.Group();
+		const lip = new THREE.Mesh(rim, edge);
+		lip.position.y = -0.12;
+		one.add(new THREE.Mesh(bell, skin), lip);
+		one.scale.setScalar(0.005 + random() * 0.006);
+		one.position
+			.copy(eye)
+			.addScaledVector(axis, 0.45 + random() * 1.1)
+			.addScaledVector(side, (random() - 0.5) * 0.9);
+		one.position.y += (random() - 0.5) * 0.6;
+		one.userData = { y: one.position.y, phase: random() };
+		group.add(one);
+	}
+	return group;
+}
+
+// Where they said a fish was: a pale oval, 30 by 15 cm, in the top of the ooze. It has no eye, fin,
+// mouth or tail, and no edge that decides what it is.
+function shape(light: Uniforms) {
+	const geometry = new THREE.PlaneGeometry(0.36, 0.2, 1, 1).rotateX(-Math.PI / 2);
+	const material = lit(
+		light,
+		{ fade: { value: 1 } },
+		`varying vec3 vP; varying vec2 vUv;
+    void main() {
+      vec4 world = modelMatrix * vec4(position, 1.0);
+      vP = world.xyz; vUv = uv;
+      gl_Position = projectionMatrix * viewMatrix * world;
+    }`,
+		`uniform float fade; varying vec3 vP; varying vec2 vUv;
+    ${LIGHT}
+    ${NOISE}
+    void main() {
+      vec2 p = (vUv - 0.5) * 2.0;
+      float d = length(p) + 0.3 * (noise(vUv * 7.0) - 0.5);
+      // A faint shade round it lifts the pale oval from the pale floor.
+      float body = smoothstep(0.95, 0.4, d);
+      float shade = smoothstep(1.05, 0.8, d) - body;
+      vec3 colour = mix(vec3(0.42, 0.4, 0.34), vec3(1.0, 0.99, 0.95) * (1.08 + 0.16 * noise(vUv * 16.0)), step(0.001, body));
+      gl_FragColor = vec4(colour * lit(vP, vec3(0.0, 1.0, 0.0), 0.25) * 4.2, max(body * 0.95, shade * 0.6) * fade);
+      ${OUT}
+    }`,
+		{ transparent: true, depthWrite: false }
+	);
+	const mesh = new THREE.Mesh(geometry, material);
+	mesh.renderOrder = 2;
+	return mesh;
+}
+
+export interface Now {
+	stop: string;
+	feet: number;
+	lit: boolean;
+	day: number;
+	height: number;
+	grown: number;
+	particles: Particles;
+	glimmer: boolean;
+	rings: boolean;
+	near: boolean;
+	// Shot is pouring out.
+	shot: boolean;
+	clock: number;
+}
+
+export function createPlain(
+	data: SceneData,
+	world: ShippedScene,
+	{ small, reducedMotion }: { small: boolean; reducedMotion: boolean }
+) {
+	const plain = world.plain!;
+	const group = new THREE.Group();
+	const lamps = lampsOf(data);
+	const pick = (i: number) => lamps[i % lamps.length];
+	const each = Array.from({ length: LAMPS }, (_, i) => i);
+	const light = {
+		lampAt: { value: each.map((i) => pick(i).position.clone()) },
+		lampDir: { value: each.map((i) => pick(i).direction.clone()) },
+		lampCos: { value: each.map((i) => (i < lamps.length ? Math.cos(pick(i).cone[1]) : 2)) },
+		lampColour: { value: new THREE.Color(plain.lamp).lerp(new THREE.Color('#ffffff'), 0.35) },
+		loss: { value: vector(plain.loss) },
+		lampsOn: { value: 0 },
+		longest: { value: OUTSIDE_PATH },
+		fill: { value: 0 }
+	};
+
+	const port = data.parts.find((part) => part.id === world.window?.part);
+	const axis = vector(port!.axis!).normalize();
+	const eye = vector(port!.position!).addScaledVector(axis, (port!.params?.length ?? 0) / 2 + 0.06);
+	const depth = world.floor.y;
+
+	const ground = floor(light, world.floor.colour, small);
+	const silt = cloud(light, world.silt, Math.round(world.silt.count * (small ? 0.55 : 1)));
+	const veil = milk(world.silt.colour);
+	veil.position.copy(eye);
+	const drifting = flecks(light, small ? 5000 : 11000);
+	// The shot leaves from where the model's own diagram has it leave.
+	const outlets = data.how?.diagram?.shot?.outlets ?? [];
+	const valves = data.parts
+		.filter((part) => outlets.includes(part.id))
+		.map((part) => vector(part.position!));
+	const pellets = shot(light, valves);
+	const trails = glimmers(eye, axis);
+	const small_ones = jellies(light, eye, axis);
+	const swimmer = shrimp(light);
+	const pale = shape(light);
+	group.add(ground, silt, veil, drifting, pellets, trails, small_ones, swimmer, pale);
+
+	// The lamps as the hull and a reader outside know them.
+	const texture = glowTexture();
+	const lights = lamps.map((lamp) => {
+		const spot = new THREE.SpotLight(plain.lamp, lamp.intensity * 1.5, 40, 0.62, 0.7, 1.5);
+		spot.position.copy(lamp.position);
+		spot.target.position.copy(lamp.position).addScaledVector(lamp.direction, 5);
+		const spill = new THREE.PointLight(plain.lamp, 0, 6, 1.5);
+		spill.position.copy(lamp.position).addScaledVector(lamp.direction, 0.8);
+		const cone = beam(lamp.cone, depth);
+		cone.position.copy(lamp.position);
+		cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), lamp.direction);
+		const glows = lamp.glass.map((at) => {
+			const glow = new THREE.Sprite(
+				new THREE.SpriteMaterial({
+					map: texture,
+					blending: THREE.AdditiveBlending,
+					depthWrite: false,
+					transparent: true
+				})
+			);
+			glow.position.copy(at).addScaledVector(lamp.direction, 0.12);
+			glow.scale.setScalar(0.9);
+			return glow;
+		});
+		group.add(spot, spot.target, spill, cone, ...glows);
+		return { spot, spill, cone, glows, power: spot.intensity };
+	});
+
+	const uniforms = (object: THREE.Mesh | THREE.Points) =>
+		(object.material as THREE.ShaderMaterial).uniforms;
+	// The moment a stop was reached: what swims past does so once, from there.
+	let stop = '';
+	let since = 0;
+
+	return {
+		group,
+		set(now: Now) {
+			const { lit: on, near, clock, height } = now;
+			const sight: Sight | undefined = plain.sights[now.stop];
+			if (now.stop !== stop) {
+				stop = now.stop;
+				since = clock;
+			}
+			const passed = reducedMotion ? 0 : clock - since;
+			// Held still, the stop of the sighting shows the landing's cloud and no shape in it.
+			const grown = reducedMotion && sight === 'pale-shape' ? 0.7 : now.grown;
+			const floorY = depth - (sight === 'pale-shape' ? Math.min(height, 0.1) : height);
+			light.lampsOn.value = on ? 1 : 0;
+			light.longest.value = near ? 100 : OUTSIDE_PATH;
+			light.fill.value = near ? 0 : 0.045;
+			ground.position.y = floorY;
+			ground.visible = depth - floorY < 40;
+
+			// Ten minutes on, the floor shows again beside her.
+			const thinning = sight === 'thinning' || sight === 'shrimp';
+			const leaving = now.shot && height < 1;
+			silt.visible = grown > 0.01 && height < 40;
+			const puffs = uniforms(silt);
+			puffs.floorY.value = floorY;
+			puffs.grow.value = grown;
+			puffs.clock.value = clock;
+			// From outside she is left to be seen through it.
+			puffs.thick.value = (thinning ? 0.55 : 1) * (near ? 1 : leaving ? 0.8 : 0.6);
+			veil.visible = near && on && grown > 0.01 && height < 4;
+			const milky = uniforms(veil);
+			milky.amount.value = grown * (thinning ? 0.55 : 0.8);
+			milky.clear.value = thinning ? 0.8 : 0;
+			milky.clock.value = clock;
+
+			const mud = now.particles === 'mud';
+			const fleck = uniforms(drifting);
+			fleck.amount.value =
+				now.particles === 'plankton' ? 0.9 : mud ? 0.45 : now.particles === 'snow' ? 0.4 : 0;
+			fleck.mud.value = mud ? 1 : 0;
+			fleck.base.value = -9.5;
+			drifting.visible = fleck.amount.value > 0;
+
+			trails.visible = now.glimmer && near && !on;
+			for (const trail of trails.children) {
+				const material = (trail as THREE.Mesh).material as THREE.MeshBasicMaterial;
+				material.opacity = 0.15 + 0.6 * Math.max(0, Math.sin(clock * 0.9 + trail.userData.phase));
+			}
+			pellets.visible = on && now.shot;
+			uniforms(pellets).floorY.value = floorY;
+			uniforms(pellets).clock.value = clock;
+
+			small_ones.visible = near && on && sight === 'jellies';
+			for (const one of small_ones.children) {
+				// They rise past her as she sinks, and pulse.
+				const { y, phase } = one.userData;
+				one.position.y = y - 0.35 + ((phase * 0.7 + 0.35 + passed * 0.012) % 0.7);
+				one.rotation.z = 0.25 * Math.sin(phase * 9);
+				one.scale.y = one.scale.x * (1 + 0.15 * Math.sin(clock * 2 + phase * 6));
+			}
+
+			swimmer.visible = near && on && sight === 'shrimp';
+			// Across the window once, slowly: it is some way in when the stop is reached.
+			const way = Math.min(1.4, 0.38 + passed * 0.018);
+			const side = new THREE.Vector3().crossVectors(axis, new THREE.Vector3(0, 1, 0)).normalize();
+			swimmer.position
+				.copy(eye)
+				.addScaledVector(axis, 0.55)
+				.addScaledVector(side, (way - 0.5) * 0.75);
+			swimmer.position.y -= 0.07 - 0.012 * Math.sin(clock * 1.3);
+			swimmer.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), side);
+
+			// Held still, there is the cloud and the words, and no sharper shape.
+			pale.visible = near && on && sight === 'pale-shape' && !reducedMotion;
+			const gone = Math.min(1, Math.max(0, (passed - 6) / 16));
+			pale.position.set(
+				eye.x + 2.35 + passed * 0.016,
+				floorY + 0.02,
+				eye.z - 0.32 - passed * 0.006
+			);
+			pale.rotation.y = -0.5;
+			uniforms(pale).fade.value = 1 - 0.55 * gone;
+
+			for (const { spot, spill, cone, glows, power } of lights) {
+				spot.intensity = on ? power : 0;
+				spill.intensity = on ? 2.4 : 0;
+				cone.visible = on;
+				for (const glow of glows) glow.visible = on;
+				(cone.material as THREE.ShaderMaterial).uniforms.floorY.value = floorY;
+			}
+		},
+		/** Where the reader outside looks from at a stop. */
+		view(now: { stop: string; feet: number; full: number }, aspect: number) {
+			const height = Math.max(0, (now.full - now.feet) * 0.3048);
+			return lookAt(now.stop, aspect, depth - height);
+		},
+		/** The flecks rise past a craft that sinks; mud rises past it on the way up too. */
+		drift(by: number) {
+			const fleck = uniforms(drifting);
+			fleck.drift.value += fleck.mud.value ? Math.abs(by) : by;
+		},
+		dispose() {
+			texture.dispose();
+			group.traverse((o) => {
+				const drawn = o as THREE.Mesh;
+				drawn.geometry?.dispose();
+				(drawn.material as THREE.Material | undefined)?.dispose();
+			});
+		}
+	};
+}

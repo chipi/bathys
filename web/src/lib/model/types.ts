@@ -572,7 +572,19 @@ export interface ShippedScene {
 	hatch?: { note: string; view_box: string; svg: string };
 	// The sea floor of the dive, where the scene has one in place of the flat floor.
 	bottom?: Bottom;
+	// A flat floor built for this craft's dive, seen from a sphere's window: its lamps, what the water
+	// takes from their light per metre, and what a stop shows at the window.
+	plain?: {
+		lamp: string;
+		loss: Point;
+		sights: Record<string, Sight>;
+		ours?: string;
+		outside?: string;
+	};
 }
+
+export type Sight =
+	'pale-shape' | 'shrimp' | 'jellies' | 'thinning' | 'amphipods' | 'close-life' | 'oiled-window';
 
 /** A place on the bottom: metres east and north of the landing point. */
 export type Spot = [number, number];

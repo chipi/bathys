@@ -192,7 +192,7 @@ function silt(
 }
 
 // What a beam scatters back: faint, cold, and gone within a few metres.
-function beam([length, angle]: [number, number], floorY: number) {
+export function beam([length, angle]: [number, number], floorY: number) {
 	const geometry = new THREE.ConeGeometry(Math.tan(angle) * length, length, 40, 1, true);
 	geometry.translate(0, -length / 2, 0);
 	const material = new THREE.ShaderMaterial({
@@ -239,7 +239,7 @@ function floorMaterial(colour: string) {
 }
 
 // A soft round glow, for a lamp's glass seen through water.
-function glowTexture() {
+export function glowTexture() {
 	const canvas = document.createElement('canvas');
 	canvas.width = canvas.height = 64;
 	const g = canvas.getContext('2d')!;
@@ -255,7 +255,7 @@ function glowTexture() {
 }
 
 // Short luminous trails that come and go before the window: living light, as the accounts tell of it.
-function glimmers(eye: THREE.Vector3, axis: THREE.Vector3) {
+export function glimmers(eye: THREE.Vector3, axis: THREE.Vector3) {
 	const random = seeded(41);
 	const group = new THREE.Group();
 	const up = new THREE.Vector3(0, 1, 0);
