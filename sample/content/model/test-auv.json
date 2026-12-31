@@ -129,6 +129,21 @@
 		]
 	},
 	"scene": {
+		"plain": {
+			"lamp": "#ffd9a0",
+			"loss": [0.3, 0.09, 0.05],
+			"sights": {
+				"made-up-1": "pale-shape",
+				"made-up-2": "shrimp",
+				"made-up-3": "jellies",
+				"made-up-4": "thinning",
+				"made-up-5": "amphipods",
+				"made-up-6": "close-life",
+				"made-up-7": "oiled-window"
+			},
+			"ours": "A made-up floor, drawn here.",
+			"outside": "No one saw the made-up floor from outside."
+		},
 		"opens": "leave",
 		"stops": [
 			{

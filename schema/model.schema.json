@@ -434,6 +434,31 @@
             }
           }
         },
+        "plain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lamp", "loss", "sights"],
+          "properties": {
+            "lamp": { "type": "string" },
+            "loss": { "$ref": "#/$defs/point" },
+            "sights": {
+              "type": "object",
+              "additionalProperties": {
+                "enum": [
+                  "pale-shape",
+                  "shrimp",
+                  "jellies",
+                  "thinning",
+                  "amphipods",
+                  "close-life",
+                  "oiled-window"
+                ]
+              }
+            },
+            "ours": { "$ref": "bathys:common#/$defs/text" },
+            "outside": { "$ref": "bathys:common#/$defs/text" }
+          }
+        },
         "bottom": {
           "type": "object",
           "required": [
