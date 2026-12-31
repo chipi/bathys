@@ -2122,7 +2122,7 @@ used.
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
-| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.10 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
+| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.11 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 | RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.6 | ADR (pending) | The time map's gate | none |
 | RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.5 | ADR (pending) | The first chain on a running worker | none |
 | RFC-024 | A site is visited: its shape, loading and views | Draft v0.2 | ADR (pending) | The review and publication of the first site | none |
@@ -2196,7 +2196,7 @@ RFC row here.
 
 ## Changelog
 
-- v0.96 · 2026-12-31 · `map`: RFC-025 v0.2.
+- v0.96 · 2026-12-31 · `map`: RFC-025 v0.2 and RFC-021 v0.11.
 - v0.95 · 2026-12-31 · §components/craft-model: a site's films; `map`: RFC-024 v0.2. No page shows when an entry was
   checked; `map`: ADR-032, RFC-004 v0.14, RFC-007 v0.14.
 - v0.94 · 2026-12-31 · §components/craft-model: a site that is visited; `map`: RFC-024 v0.1.

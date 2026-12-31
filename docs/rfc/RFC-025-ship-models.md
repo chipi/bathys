@@ -52,14 +52,14 @@ the centre plane. A dimension stands only where a source gives the figure, and t
 builder's plan and what its upper works are judged from. A thing inside that a source names and no drawing sizes is a
 plain volume, marked on its card as not documented, with what is ours named.
 
-**A drawing of many parts.** The drawing merges the meshes one plane cuts, and marks each part's number and its
-normal in one pass, so that a ship costs no more calls than a float. The seams between planks are not drawn.
+**A drawing of many parts.** The drawing merges the meshes one plane cuts, so that a ship costs no more calls than
+a float; how a frame of it is held to the limits is RFC-021. The seams between planks are not drawn.
 
 **Budget.** The limits of RFC-021 hold unchanged. The data file the page fetches for Calypso is 40 KB with
 `gzip -9`, of the 100 KB allowed, for 139 parts and 18 pieces that only steps show (measured on the build of
 2026-12-30). Her first view draws at most 616 calls and 252,292 triangles in a frame. Nothing is loaded in levels and
 no interior is fetched apart. With the two views of v0.2 the data file is 42 KB as built, for 142 parts; taken apart
-she draws at most 609 calls and 259,102 triangles, and her drawing 15 calls and 753,306 triangles (measured on the
+she draws at most 609 calls and 259,102 triangles, and her drawing 10 calls and 125,556 triangles (measured on the
 build of 2026-12-31). The written model file is larger, 73 KB with `gzip -9`, and no reader fetches it.
 
 **Words.** A part read off a drawing says "Our reading of the drawings", on every craft, and not "of the
