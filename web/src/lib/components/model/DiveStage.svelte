@@ -96,8 +96,8 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	let inner = $state<'window' | 'cabin'>('window');
 	let labels = $state.raw<Label[]>([]);
 	const moment = $derived(world?.moments?.[stop.id]);
-	// What of a built floor is ours, said under the picture.
-	const drawn = $derived(world?.bottom ?? world?.plain);
+	// The floor that is drawn, whichever kind it is, and what of it is ours.
+	const drawn = $derived(world?.bottom ?? world?.rift ?? world?.plain);
 	const view = $derived<View | 'hatch'>(
 		side === 'out' ? 'out' : moment?.view === 'hatch' && world?.hatch ? 'hatch' : inner
 	);
@@ -207,11 +207,14 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 			]);
 			await new Promise(requestAnimationFrame);
 			if (gone) return;
+			const rift = data.scene?.rift && (await import('#lib/model/scene/rift/index.ts'));
+			if (gone) return;
 			world = data.scene;
 			diver = scene.createDiver(host!, data, {
 				reducedMotion: less,
 				small: matchMedia('(pointer: coarse), (max-width: 599px), (max-height: 599px)').matches,
 				stops: dive.stops.map((one) => ({ id: one.id, feet: one.feet ?? 0 })),
+				rift: rift ? rift.createRift : undefined,
 				onReady: () => (phase = 'ready'),
 				onFail: fail,
 				onLabels: (next) => (labels = next)

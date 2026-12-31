@@ -6,6 +6,8 @@ import type { createPlain } from './plain/index.ts';
 import { createAbyss } from './abyss/index.ts';
 import type { Placed } from './abyss/ground.ts';
 import { DARK } from './abyss/light.ts';
+import type { createRift } from './rift/index.ts';
+import { kit as riftKit } from './rift/kit.ts';
 import { waterAt } from '../water.ts';
 import { buildCraft } from './craft.ts';
 import { createMaterials } from './materials.ts';
@@ -63,6 +65,8 @@ export interface DiverOptions {
 	onReady: () => void;
 	onFail: () => void;
 	onLabels?: (labels: Label[]) => void;
+	// The builder of a rift floor, loaded only for a scene that has one.
+	rift?: typeof createRift;
 }
 
 // A picture a few pixels high, one colour falling into another.
@@ -92,13 +96,16 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 	// The studio's lights and floor are the craft view's: the sea has its own.
 	stage.studio.visible = false;
 	// A dive with a bottom of its own draws that; the others, the water round a flat floor.
+	const floorOptions = {
+		small: stage.small,
+		reducedMotion: options.reducedMotion,
+		stops: options.stops
+	};
 	const abyss = world.bottom
-		? createAbyss(world.bottom, lampsOf(data), {
-				small: stage.small,
-				reducedMotion: options.reducedMotion,
-				stops: options.stops
-			})
-		: null;
+		? createAbyss(world.bottom, lampsOf(data), floorOptions)
+		: world.rift && options.rift
+			? options.rift(world.rift, lampsOf(data), floorOptions, riftKit)
+			: null;
 	// A walk among coral is drawn by a part of its own, loaded with its scene; nothing is drawn before.
 	let walk: Walk | null = null;
 	// A flat floor on which a pale shape was reported has water of its own, loaded with its dive.
@@ -502,6 +509,8 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 				return;
 			view = next;
 			gaze.yaw = gaze.pitch = 0;
+			// A floor may ask the eye at the port to look down on it.
+			if (next === 'window') gaze.pitch = (abyss as { tilt?: number } | null)?.tilt ?? 0;
 			moved = false;
 			alive = performance.now() + ALIVE;
 			arrange();

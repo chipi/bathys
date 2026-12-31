@@ -297,14 +297,15 @@ export type DiveDay = Day & {
 
 // The scene's own stops, or those of the figure it names; beside the depth, the craft as drawn.
 function dayOf(model: ModelFile): DiveDay | undefined {
-	const { stops, figure, opens, bottom } = model.scene!;
+	const { stops, figure, opens, bottom, rift } = model.scene!;
+	const floor = bottom ?? rift;
 	const seen = Object.fromEntries(
-		Object.entries(bottom?.stops ?? {}).map(([id, stop]) => [id, stop.seen.text])
+		Object.entries(floor?.stops ?? {}).map(([id, stop]) => [id, stop.seen.text])
 	);
 	if (stops) {
 		// A stop's sources are those of its words and of what it shows.
 		const told = stops.map((stop) => {
-			const own = bottom?.stops[stop.id]?.seen.citations ?? [];
+			const own = floor?.stops[stop.id]?.seen.citations ?? [];
 			const more = own.filter(({ key }) => !stop.citations.some((one) => one.key === key));
 			return { ...stop, citations: [...stop.citations, ...more] };
 		});

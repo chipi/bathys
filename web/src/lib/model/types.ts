@@ -581,6 +581,21 @@ export interface ShippedScene {
 		ours?: string;
 		outside?: string;
 	};
+	// The floor of a rift, where the scene has that instead: lava, warm water and what lives by it.
+	rift?: Rift;
+}
+
+export interface Rift {
+	// The depth of the floor under her, in metres.
+	datum_m: number;
+	ours: string;
+	outside: string;
+	// How far the living area reaches from its middle.
+	radius_m: number;
+	// The height of a fault step in the floor.
+	step_m: number;
+	// As over a bottom; `up` is how far above the floor she hangs.
+	stops: Record<string, BottomStop>;
 }
 
 export type Sight =
