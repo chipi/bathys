@@ -10,11 +10,13 @@ import { createMaterials } from '../materials.ts';
 import { finishesOf, piecesOf } from './built-from.ts';
 import { growth, type Growth } from './growth.ts';
 import { animals } from './fauna.ts';
+import type { Director, Stage } from './film/director.ts';
 import type { Kit } from './film/kit.ts';
 import { KEY_KINDS, keyAnimals } from './key-animals.ts';
 import { bubbles } from './life.ts';
+import { partedCraft } from './parted.ts';
 import { createPeople } from './people.ts';
-import { corals, ground as groundOf, reefMesh, underwater } from './reef.ts';
+import { craftLamp, corals, ground as groundOf, reefMesh, underwater } from './reef.ts';
 import { shapesOf } from './shapes.ts';
 import { createSkin } from './skin.ts';
 import { createWater } from './water.ts';
@@ -32,6 +34,10 @@ export interface Visit {
 	move(on: boolean): void;
 	// Turns and draws the eye nearer or further, for keys and buttons.
 	nudge(yaw: number, pitch: number, closer: number): void;
+	// The one opening for a film: it takes the scene over until `direct(null)`, and the stop comes back.
+	direct(make: ((stage: Stage) => Director) | null): Director | null;
+	// Draws again, after a press has changed what the film is at.
+	redraw(): void;
 	destroy(): void;
 }
 
@@ -69,7 +75,7 @@ const SKIN = {
 // Rooms held dry by air: they keep their colours, and their lamps make them warm.
 const DRY = ['house-inside', 'cabin-inside'];
 
-// What the people's maker is lent of the drawing library.
+// What a film is lent of the drawing library.
 const kit: Kit = {
 	AdditiveBlending: THREE.AdditiveBlending,
 	BoxGeometry: THREE.BoxGeometry,
@@ -175,7 +181,7 @@ function buildings(
 			made.set(key, material);
 		}
 		const mesh = new THREE.Mesh(geometry, material);
-		mesh.userData = { group: part.group, layer: part.layer, fine: part.fine };
+		mesh.userData = { group: part.group, layer: part.layer, fine: part.fine, finish: part.finish };
 		if (material.transparent) mesh.renderOrder = 3;
 		return mesh;
 	});
@@ -238,16 +244,17 @@ export function createVisit(
 	const moon = new THREE.DirectionalLight('#b8c8e8', 0.12);
 	moon.position.set(19.8, 20.1, 10.2);
 	scene.add(above, moon);
-	for (const { at, colour, intensity, reach } of data.lights) {
+	const points = data.lights.map(({ at, colour, intensity, reach }) => {
 		const light = new THREE.PointLight(colour, intensity, reach, 1.6);
 		light.position.set(...at);
 		scene.add(light);
-	}
+		return light;
+	});
 
 	// A soft glow where a lamp or a lit window shows through the water.
 	const halo = glowTexture();
 	const beacons: THREE.Sprite[] = [];
-	for (const { at, colour, reach, halo: wide } of data.lights) {
+	const glows = data.lights.map(({ at, colour, reach, halo: wide }) => {
 		const glow = new THREE.Sprite(
 			new THREE.SpriteMaterial({
 				map: halo,
@@ -269,7 +276,8 @@ export function createVisit(
 		if (wide) beacons.push(glow);
 		glow.renderOrder = 4;
 		scene.add(glow);
-	}
+		return glow;
+	});
 
 	const materials = createMaterials({
 		finishes: finishesOf(data.buildings, data.finishes),
@@ -298,7 +306,8 @@ export function createVisit(
 	const surface = groundOf(data.reef, small);
 	const bed = reefMesh(data.reef, data.lights, surface);
 	scene.add(bed);
-	const people = createPeople(kit).still(data.figures, { wetten });
+	const maker = createPeople(kit);
+	const people = maker.still(data.figures, { wetten });
 	for (const group of people.values()) scene.add(group);
 	// The saucer stands in the hangar's air; seen from the water, the water takes from it too.
 	const saucerWet = { value: 1 };
@@ -333,6 +342,10 @@ export function createVisit(
 	let slow = 0;
 	let size = '';
 	let turned = false;
+	let film: Director | null = null;
+	let lensed = '';
+	let spared = '';
+	let drawn = 0;
 	let flight: {
 		t: number;
 		eye: THREE.Vector3;
@@ -351,8 +364,14 @@ export function createVisit(
 	function show() {
 		for (const mesh of built) {
 			const { group, layer, fine } = mesh.userData;
+			// A film's shot may leave more undrawn than the walk does.
+			const spared =
+				film?.lean && (film.lean.includes(group) || (fine && film.lean.includes('fine')));
 			mesh.visible =
-				!hidden.includes(layer) && (!fine || close.has(fine)) && !(within && ROUND.test(group));
+				!spared &&
+				!hidden.includes(layer) &&
+				(!fine || close.has(fine)) &&
+				!(within && ROUND.test(group));
 		}
 	}
 
@@ -377,11 +396,13 @@ export function createVisit(
 	// Narrow pictures see wider, so that a house still fits a phone held upright.
 	function lens() {
 		const aspect = camera.aspect;
-		const across = THREE.MathUtils.degToRad((aspect < 1 ? 52 : 70) + (stop.wide ? 22 : 0));
+		const wide = film ? film.wide : stop.wide;
+		const own = film?.across;
+		const across = THREE.MathUtils.degToRad(own ?? (aspect < 1 ? 52 : 70) + (wide ? 22 : 0));
 		camera.fov = THREE.MathUtils.clamp(
 			THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(across / 2) / aspect)),
 			34,
-			78
+			own ? 96 : 78
 		);
 		camera.updateProjectionMatrix();
 	}
@@ -395,6 +416,7 @@ export function createVisit(
 		if (!next) return;
 		stop = next;
 		turned = false;
+		if (film) return;
 		hide(stop.hide ?? []);
 		lens();
 		// A phone held upright is composed for on its own, where the stop says how.
@@ -468,7 +490,9 @@ export function createVisit(
 
 	function labels() {
 		if (!options.onLabels) return;
-		if (turned || flight || !['village', 'arrive'].includes(stop.id)) return options.onLabels([]);
+		if (film || turned || flight || !['village', 'arrive'].includes(stop.id)) {
+			return options.onLabels([]);
+		}
 		camera.updateMatrixWorld();
 		options.onLabels(
 			data.places.flatMap(({ name, at }) => {
@@ -487,6 +511,9 @@ export function createVisit(
 
 	function draw(now: number) {
 		frame = 0;
+		// A film on a phone is drawn thirty times a second, which spares its battery.
+		if (film?.running && small && now - drawn < 30) return invalidate();
+		drawn = now;
 		const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
 		previous = now;
 		sync();
@@ -500,9 +527,18 @@ export function createVisit(
 		controls.maxPolarAngle = flight ? Math.PI - 0.15 : tilt;
 		turnLimit();
 		const turning = controls.update();
-		if (!flight) hold();
+		if (film) {
+			film.frame(dt);
+			// The second may have been sought to, so the lens is held to what was last drawn.
+			const asked = `${film.wide} ${film.across}`;
+			if (asked !== lensed) lens();
+			lensed = asked;
+			// A reader who has taken hold is kept in the water, as on the walk.
+			if (film.held) hold();
+		} else if (!flight) hold();
 		camera.lookAt(controls.target);
-		if (moving) clock += dt;
+		if (film) clock = film.clock;
+		else if (moving) clock += dt;
 		water.time.value = clock;
 		// Near by, the lit place itself is seen, and the wide glow round it fades.
 		for (const glow of beacons) {
@@ -510,7 +546,7 @@ export function createVisit(
 			glow.material.opacity = THREE.MathUtils.lerp(0.1, 0.75, far);
 		}
 		if (air) air.time.value = clock;
-		if (moving) alive?.move(clock);
+		if (moving || film) alive?.move(clock);
 		keyed?.move(clock, camera.position);
 		if (craftMade) {
 			// It stands inside the hangar: from far off none of it is seen.
@@ -532,15 +568,33 @@ export function createVisit(
 		}
 		if (worn) {
 			// The saucer is a large share of a frame: while it is seen, only the nearest bodies are drawn.
-			worn.update(hidden, camera.position, craftMade?.group.visible ? 5 : 11);
+			const crowded = craftMade?.group.visible || film?.lean?.includes('growth');
+			worn.update(hidden, camera.position, crowded ? 5 : 11);
 			// From inside the hangar's dome nothing that grows outside is seen.
 			worn.group.visible = !within;
 		}
 		approach();
+		const spare = film?.lean?.join(' ') ?? '';
+		if (spare !== spared) {
+			spared = spare;
+			show();
+			// The farthest and coarsest of the coral, for a shot that looks past it.
+			const none = !!film?.lean?.includes('far');
+			scene.traverse((o) => {
+				const many = o as THREE.InstancedMesh;
+				if (!many.isInstancedMesh || !many.name.endsWith('-far')) return;
+				many.userData.all ??= many.count;
+				many.count = none ? 0 : many.userData.all;
+			});
+		}
+		const living = !film?.lean?.includes('life');
+		if (alive) alive.group.visible = living;
+		if (keyed) keyed.group.visible = living;
 		water.from(camera.position);
 		const points = renderer.domElement.height * 0.9;
 		water.scale.value = points;
 		if (air) air.scale.value = points;
+		film?.after();
 		renderer.render(scene, camera);
 		container.dataset.frames = String(++frames);
 		container.dataset.calls = String(renderer.info.render.calls);
@@ -560,7 +614,7 @@ export function createVisit(
 			size = '';
 			slow = 0;
 		}
-		if (moving || flight || turning) return invalidate();
+		if ((film ? film.running : moving) || flight || turning) return invalidate();
 		previous = 0;
 		container.dataset.rest = String(!frame);
 	}
@@ -603,18 +657,26 @@ export function createVisit(
 	controls.addEventListener('start', () => {
 		turned = true;
 		flight = null;
+		film?.take();
+		invalidate();
 	});
+	const turnedAway = () => {
+		previous = 0;
+		if (document.hidden) film?.away();
+		invalidate();
+	};
 	const lost = (event: Event) => {
 		event.preventDefault();
 		options.onFail();
 	};
 	canvas.addEventListener('webglcontextlost', lost);
-	document.addEventListener('visibilitychange', invalidate);
+	document.addEventListener('visibilitychange', turnedAway);
 	const sized = new ResizeObserver(invalidate);
 	sized.observe(container);
 	const watched = new IntersectionObserver(([entry]) => {
 		seen = entry.isIntersecting;
 		previous = 0;
+		if (!seen) film?.away();
 		invalidate();
 	});
 	watched.observe(container);
@@ -622,6 +684,7 @@ export function createVisit(
 	go(stop.id, false);
 
 	return {
+		redraw: invalidate,
 		go: (id) => go(id),
 		move(on) {
 			moving = on;
@@ -630,6 +693,7 @@ export function createVisit(
 		nudge(yaw, pitch, closer) {
 			turned = true;
 			flight = null;
+			film?.take();
 			const offset = camera.position.clone().sub(controls.target);
 			const round = new THREE.Spherical().setFromVector3(offset);
 			round.theta += yaw;
@@ -642,13 +706,50 @@ export function createVisit(
 			camera.position.setFromSpherical(round).add(controls.target);
 			invalidate();
 		},
+		direct(make) {
+			film?.dispose();
+			film = null;
+			flight = null;
+			previous = 0;
+			if (make) {
+				film = make({
+					kit,
+					data,
+					scene,
+					camera,
+					target: controls.target,
+					built,
+					people,
+					maker,
+					craft: craft
+						? (sets, leave) =>
+								partedCraft(craft, sets, leave, renderer, true, (material) =>
+									underwater(material, data.lights)
+								)
+						: undefined,
+					standing: craftMade?.group,
+					lamp: craftLamp,
+					lamps: points.map((light, i) => ({ light, glow: glows[i] })),
+					water: { fog: water.fog, time: water.time },
+					bubbles: air?.points,
+					wetten,
+					hide,
+					height: () => renderer.domElement.height
+				});
+				if (air) air.points.visible = true;
+				lens();
+				invalidate();
+			} else go(stop.id, false);
+			return film;
+		},
 		destroy() {
 			dead = true;
 			cancelAnimationFrame(frame);
 			sized.disconnect();
 			watched.disconnect();
 			container.removeEventListener('wheel', wheel, { capture: true });
-			document.removeEventListener('visibilitychange', invalidate);
+			document.removeEventListener('visibilitychange', turnedAway);
+			film?.dispose();
 			canvas.removeEventListener('webglcontextlost', lost);
 			controls.dispose();
 			craftMade?.dispose();

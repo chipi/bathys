@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.45 · 2026-12-30  
+> **Status** · v0.46 · 2026-12-30  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).

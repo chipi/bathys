@@ -53,6 +53,10 @@ export function siteDataAddress(id: string): string {
 	return `/site/${id}.json`;
 }
 
+export function filmDataAddress(site: string, film: string): string {
+	return `/site/${site}/${film}.json`;
+}
+
 export function sectionAddress(id: string): string {
 	return `/science/${id}`;
 }

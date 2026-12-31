@@ -1,6 +1,7 @@
 <script lang="ts">
 	import VisitStage from '#lib/components/site/VisitStage.svelte';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
+	import { film as filmWords } from '#lib/strings/film.ts';
 	import { site as words } from '#lib/strings/site.ts';
 	import type { PageData } from './$types';
 
@@ -31,6 +32,8 @@
 			craftHref={data.craftHref}
 			still={data.still}
 			stops={data.stops}
+			id={data.id}
+			films={data.films}
 		/>
 	{/key}
 	{#if data.still}<p class="stamp mv-credit">{data.still.credit}</p>{/if}
@@ -53,6 +56,37 @@
 			{/each}
 		</ol>
 	</section>
+
+	{#each data.films as one (one.id)}
+		<section class="mv-films" aria-labelledby="film-{one.id}">
+			<h2 id="film-{one.id}">{one.title}, {filmWords.words}</h2>
+			<p>{one.mark} {one.note}</p>
+			<ol>
+				{#each one.shots as shot (shot.id)}
+					<li>
+						{#if shot.still}<img src={shot.still.src} alt={shot.still.alt} loading="lazy" />{/if}
+						<p>{shot.text}</p>
+						<p class="stamp">
+							{filmWords.status[shot.status]} · {words.told}:
+							{#each shot.sources as source, at (source.id)}
+								{at ? '; ' : ''}<a href="#src-{source.id}">{source.text}</a>
+							{/each}
+						</p>
+					</li>
+				{/each}
+			</ol>
+			{#if one.card}
+				<p>
+					{one.card.text}
+					<span class="stamp">
+						{#each one.card.sources as source, at (source.id)}
+							{at ? '; ' : ''}<a href="#src-{source.id}">{source.text}</a>
+						{/each}
+					</span>
+				</p>
+			{/if}
+		</section>
+	{/each}
 
 	{#if data.thenNow}
 		<section class="mv-then" aria-labelledby="then-heading">
@@ -153,6 +187,22 @@
 	}
 	li p {
 		margin: 0 0 4px;
+	}
+	.mv-films {
+		max-inline-size: none;
+	}
+	.mv-films ol {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+		gap: 16px;
+		padding: 0;
+		list-style-position: inside;
+	}
+	.mv-films img {
+		inline-size: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		border-radius: var(--radius-img);
 	}
 	.mv-then {
 		max-inline-size: none;

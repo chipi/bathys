@@ -14,6 +14,9 @@ export interface Look {
 	gear?: boolean;
 	// The red knitted cap, worn in the dry only.
 	beanie?: boolean;
+	// What one is dressed in where it is not the usual of the suit: a short flowered dress indoors, or a
+	// diving tunic with a small lung and the mask not yet on.
+	wear?: 'dress' | 'tunic';
 	// Which of the family: it settles height, build, hair, skin and clothes.
 	who: number;
 }
@@ -121,17 +124,18 @@ function angles(pose: Pose, gone: number, t: number, speed: number, torch: boole
 		};
 	}
 	if (pose === 'lie') {
-		// On the front on a mattress, chin up, forearms under it, facing a little window.
+		// On the front on a mattress: the chest raised on the forearms, the face ahead to a little window,
+		// the shins up behind, where there is no room to stretch out.
 		return {
 			...still,
 			rise: 0,
 			pitch: -90,
-			lean: 8,
-			hip: [0, 3],
-			knee: [-14, -6],
+			lean: 16,
+			hip: [0, 2],
+			knee: [-26, -22],
 			ankle: 20,
-			shoulder: [118, 122],
-			elbow: [96, 92]
+			shoulder: [112, 116],
+			elbow: [92, 88]
 		};
 	}
 	// In the water: a kick from the hip with the knees following, about one a second.
@@ -228,8 +232,10 @@ export function createPeople(kit: Kit) {
 				: look.who % 3 === 1
 					? 'tee'
 					: 'bare';
-		const shirt = suit.body || (wear === 'tee' ? '#ece8dc' : wear === 'open' ? '#6f8c5c' : skin);
-		const trunks = indoors ? TRUNKS[look.who % TRUNKS.length] : suit.legs;
+		const own = look.wear;
+		const usual = suit.body || (wear === 'tee' ? '#ece8dc' : wear === 'open' ? '#6f8c5c' : skin);
+		const shirt = own === 'dress' ? '#dfe3ea' : own === 'tunic' ? '#27344d' : usual;
+		const trunks = own ? shirt : indoors ? TRUNKS[look.who % TRUNKS.length] : suit.legs;
 		const thigh = indoors ? skin : suit.legs;
 		const shin = indoors ? skin : suit.limbs;
 		const forearm = indoors ? skin : suit.limbs;
@@ -310,7 +316,44 @@ export function createPeople(kit: Kit) {
 				[-0.5, 0.05]
 			])
 		]);
-		if (near && wear === 'open') {
+		if (own) {
+			// The skirt of the dress, or the tunic's hem, flaring from the hips.
+			const hem = own === 'dress' ? 0.17 : 0.14;
+			flesh(body, [
+				turned(shirt, [
+					[-0.08, 0.11],
+					[0.06, 0.15],
+					[own === 'dress' ? 0.26 : 0.2, hem]
+				]).scale(0.85, 1, 1.15)
+			]);
+			// Bare shoulders, and on the dress the flowers.
+			flesh(spine, [ball(skin, 0.075, 0, 0.45, 0, 0.7, 1.9)], false);
+			if (near && own === 'dress') {
+				flesh(
+					spine,
+					[...Array(18).keys()].map((n) => {
+						const a = n * 2.4;
+						const y = 0.06 + (n % 6) * 0.06;
+						return ball('#2f4f8f', 0.017, Math.cos(a) * 0.1, y, Math.sin(a) * 0.15);
+					}),
+					false
+				);
+			}
+		}
+		if (own === 'tunic') {
+			// A small lung on the back.
+			flesh(
+				spine,
+				[-0.06, 0.06].flatMap((z) => [
+					painted(
+						new kit.CylinderGeometry(0.055, 0.055, 0.34, 10).translate(-0.16, 0.29, z),
+						'#aab4b8'
+					),
+					ball('#aab4b8', 0.055, -0.16, 0.46, z)
+				])
+			);
+		}
+		if (near && wear === 'open' && !own) {
 			// Open down the front.
 			flesh(spine, [box(skin, [0.02, 0.34, 0.075], 0.108, 0.3, 0)], false);
 		}
@@ -351,6 +394,8 @@ export function createPeople(kit: Kit) {
 					'#a3211a'
 				)
 			]);
+		} else if (own) {
+			flesh(head, [cap(0.12, 1.5, '#c8a468'), ball('#c8a468', 0.062, -0.085, 0.085, 0)]);
 		} else flesh(head, [cap(0.119, look.who % 4 === 3 ? 1.0 : 1.34, hair)]);
 		if (look.gear) {
 			const kitted = [

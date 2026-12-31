@@ -23,6 +23,10 @@ export interface Shot {
 	look_narrow?: Point[];
 	hide?: string[];
 	wide?: boolean;
+	// What this shot leaves undrawn, so that its frames stay within their triangles: `fine` for the
+	// buildings' small fittings, `growth` for what grows beyond arm's reach, `life` for the animals, `far`
+	// for the coral far off, and the names of groups.
+	lean?: string[];
 	// How wide the eye sees from side to side, in degrees, where the usual does not do.
 	across?: number;
 	// The stop of the walk a reader can leave for.
@@ -53,6 +57,7 @@ export interface Thing {
 	// Mask, air cylinders and fins.
 	gear?: boolean;
 	beanie?: boolean;
+	wear?: 'dress' | 'tunic';
 	// In the dry though the water is all round: inside a craft.
 	dry?: boolean;
 	// Which of the family of figures, so that one person is the same in two things.
@@ -82,7 +87,7 @@ export interface FilmData {
 	id: string;
 	// The lamps of the site that the film brings up, by their number, and how bright over time.
 	lamps?: { which: number[]; level: Track };
-	// Other things of the scene that move, by name: `trigger`, the height of the fish in the hatch.
+	// Other things of the scene that move, by name: `cable`, the winch's.
 	tracks?: Record<string, Track>;
 	cues?: Cue[];
 	// The craft whose depth stands in a corner all through.

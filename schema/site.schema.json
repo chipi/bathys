@@ -87,11 +87,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "name",
-          "how",
-          "citations"
-        ],
+        "required": ["name", "how", "citations"],
         "additionalProperties": false,
         "properties": {
           "name": {
@@ -115,14 +111,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "title",
-          "text",
-          "citations",
-          "eye",
-          "look"
-        ],
+        "required": ["id", "title", "text", "citations", "eye", "look"],
         "additionalProperties": false,
         "properties": {
           "id": {
@@ -218,14 +207,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "group",
-          "finish",
-          "shape",
-          "params",
-          "position"
-        ],
+        "required": ["id", "group", "finish", "shape", "params", "position"],
         "additionalProperties": false,
         "properties": {
           "id": {
@@ -286,32 +268,21 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "group",
-          "pose",
-          "suit",
-          "at",
-          "turn"
-        ],
+        "required": ["group", "pose", "suit", "at", "turn"],
         "additionalProperties": false,
         "properties": {
           "group": {
             "$ref": "bathys:common#/$defs/slug"
           },
           "pose": {
-            "enum": [
-              "sit",
-              "stand",
-              "swim"
-            ]
+            "enum": ["sit", "stand", "swim"]
+          },
+          "beanie": {
+            "type": "boolean"
           },
           "beanie": { "type": "boolean" },
           "suit": {
-            "enum": [
-              "plain",
-              "silver",
-              "black"
-            ]
+            "enum": ["plain", "silver", "black"]
           },
           "at": {
             "$ref": "bathys:model#/$defs/point"
@@ -438,11 +409,7 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": [
-              "kind",
-              "at",
-              "size"
-            ],
+            "required": ["kind", "at", "size"],
             "additionalProperties": false,
             "properties": {
               "kind": {
@@ -475,13 +442,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "kind",
-          "at",
-          "spread",
-          "count",
-          "size"
-        ],
+        "required": ["kind", "at", "spread", "count", "size"],
         "additionalProperties": false,
         "properties": {
           "kind": {
@@ -534,11 +495,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "at",
-          "count",
-          "spread"
-        ],
+        "required": ["at", "count", "spread"],
         "additionalProperties": false,
         "properties": {
           "at": {
@@ -558,12 +515,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "at",
-          "colour",
-          "intensity",
-          "reach"
-        ],
+        "required": ["at", "colour", "intensity", "reach"],
         "additionalProperties": false,
         "properties": {
           "at": {
@@ -588,11 +540,7 @@
     },
     "water": {
       "type": "object",
-      "required": [
-        "colours",
-        "fog",
-        "air"
-      ],
+      "required": ["colours", "fog", "air"],
       "additionalProperties": false,
       "properties": {
         "colours": {
@@ -662,11 +610,7 @@
     },
     "saucer": {
       "type": "object",
-      "required": [
-        "model",
-        "position",
-        "turn"
-      ],
+      "required": ["model", "position", "turn"],
       "additionalProperties": false,
       "properties": {
         "model": {
@@ -687,10 +631,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "name",
-          "at"
-        ],
+        "required": ["name", "at"],
         "additionalProperties": false,
         "properties": {
           "name": {
@@ -706,13 +647,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "finishes",
-          "parts",
-          "level",
-          "position",
-          "turn"
-        ],
+        "required": ["finishes", "parts", "level", "position", "turn"],
         "additionalProperties": false,
         "properties": {
           "finishes": {
@@ -733,6 +668,369 @@
             "minItems": 1,
             "items": {
               "$ref": "#/properties/parts/items"
+            }
+          }
+        }
+      }
+    },
+    "films": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "button",
+          "mark",
+          "note",
+          "shots",
+          "things"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "bathys:common#/$defs/slug"
+          },
+          "title": {
+            "$ref": "bathys:common#/$defs/text"
+          },
+          "button": {
+            "$ref": "bathys:common#/$defs/text"
+          },
+          "mark": {
+            "$ref": "bathys:common#/$defs/text"
+          },
+          "note": {
+            "$ref": "bathys:common#/$defs/text"
+          },
+          "cues": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "enum": ["clank", "clunk", "ping", "splash"]
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "props": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kind", "at", "radius", "from", "to"],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": ["gleam", "shaft", "bloom", "stream"]
+                },
+                "at": {
+                  "$ref": "bathys:model#/$defs/point"
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "to": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "from": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "lamps": {
+            "type": "object",
+            "required": ["which", "level"],
+            "additionalProperties": false,
+            "properties": {
+              "which": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "level": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            }
+          },
+          "tracks": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          },
+          "shots": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "seconds",
+                "eye",
+                "look",
+                "text",
+                "citations",
+                "status"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "bathys:common#/$defs/slug"
+                },
+                "seconds": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "eye": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "bathys:model#/$defs/point"
+                  },
+                  "minItems": 1
+                },
+                "look": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "bathys:model#/$defs/point"
+                  },
+                  "minItems": 1
+                },
+                "eye_narrow": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "bathys:model#/$defs/point"
+                  },
+                  "minItems": 1
+                },
+                "look_narrow": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "bathys:model#/$defs/point"
+                  },
+                  "minItems": 1
+                },
+                "hide": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "bathys:common#/$defs/slug"
+                  }
+                },
+                "lean": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "bathys:common#/$defs/slug"
+                  }
+                },
+                "across": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 120
+                },
+                "wide": {
+                  "type": "boolean"
+                },
+                "stop": {
+                  "$ref": "bathys:common#/$defs/slug"
+                },
+                "sound": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "breath",
+                      "water",
+                      "dome",
+                      "room",
+                      "winch",
+                      "rush",
+                      "pump",
+                      "turn"
+                    ]
+                  }
+                },
+                "text": {
+                  "$ref": "bathys:common#/$defs/text"
+                },
+                "citations": {
+                  "$ref": "bathys:model#/$defs/citations"
+                },
+                "status": {
+                  "enum": ["told", "likely", "ours"]
+                },
+                "still": {
+                  "$ref": "bathys:common#/$defs/slug"
+                }
+              }
+            }
+          },
+          "things": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "kind", "from", "to", "keys"],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "bathys:common#/$defs/slug"
+                },
+                "kind": {
+                  "enum": ["person", "craft"]
+                },
+                "suit": {
+                  "enum": ["plain", "silver", "black"]
+                },
+                "gear": {
+                  "type": "boolean"
+                },
+                "wear": {
+                  "enum": ["dress", "tunic"]
+                },
+                "beanie": {
+                  "type": "boolean"
+                },
+                "who": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "torch": {
+                  "type": "boolean"
+                },
+                "bubbles": {
+                  "type": "boolean"
+                },
+                "from": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "to": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "keys": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["t", "at"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "t": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "at": {
+                        "$ref": "bathys:model#/$defs/point"
+                      },
+                      "pose": {
+                        "enum": [
+                          "sit",
+                          "stand",
+                          "walk",
+                          "climb",
+                          "swim",
+                          "hover",
+                          "work",
+                          "lie"
+                        ]
+                      },
+                      "heading": {
+                        "type": "number"
+                      },
+                      "pitch": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "tracks": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  }
+                },
+                "model": {
+                  "$ref": "bathys:common#/$defs/slug"
+                },
+                "sets": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "bathys:common#/$defs/slug"
+                    }
+                  }
+                },
+                "leave": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "bathys:common#/$defs/slug"
+                  }
+                },
+                "dry": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "gauge": {
+            "$ref": "bathys:common#/$defs/slug"
+          },
+          "without": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "card": {
+            "type": "object",
+            "required": ["text", "citations"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "$ref": "bathys:common#/$defs/text"
+              },
+              "citations": {
+                "$ref": "bathys:model#/$defs/citations"
+              }
             }
           }
         }

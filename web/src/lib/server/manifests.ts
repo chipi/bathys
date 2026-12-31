@@ -366,11 +366,13 @@ function modelUses(u: Uses) {
 function siteUses(u: Uses) {
 	for (const found of publishedSites()) {
 		const on = page(found.full_name, visitAddress(found.mission));
-		for (const id of [found.still, found.then_now?.then, found.then_now?.now]) {
+		// The pictures that stand for a film's shots, where no film runs.
+		const films = (found.films ?? []).flatMap((film) => film.shots.map((shot) => shot.still));
+		for (const id of [found.still, found.then_now?.then, found.then_now?.now, ...films]) {
 			if (id) u.use(id, on);
 		}
-		// Both are renders of ours, credited apart from the generated illustrations.
-		for (const id of [found.still, found.then_now?.then]) {
+		// All but the photograph are renders of ours, credited apart from the generated illustrations.
+		for (const id of [found.still, found.then_now?.then, ...films]) {
 			const at = id && u.key(id);
 			const shown = at && u.found.get(at);
 			if (shown) shown.still = true;

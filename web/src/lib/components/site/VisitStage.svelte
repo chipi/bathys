@@ -4,7 +4,9 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 	import { modelDataAddress } from '#lib/address.ts';
 	import { onMount } from 'svelte';
 	import type { Label, Visit } from '#lib/model/scene/village/visit.ts';
+	import FilmPlayer from '#lib/components/site/FilmPlayer.svelte';
 	import { firstSentence } from '#lib/model/sentence.ts';
+	import type { FilmView } from '#lib/site/film.ts';
 	import type { SceneData } from '#lib/model/types.ts';
 	import type { SiteData } from '#lib/site/types.ts';
 	import { site as words } from '#lib/strings/site.ts';
@@ -15,9 +17,11 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 		craftHref: string | null;
 		still?: { src: string; alt: string };
 		stops: { id: string; title: string; text: string; ours?: string }[];
+		id: string;
+		films: FilmView[];
 	}
 
-	let { name, dataHref, craftHref, still, stops }: Props = $props();
+	let { name, dataHref, craftHref, still, stops, id, films }: Props = $props();
 
 	let phase = $state<'still' | 'loading' | 'ready' | 'failed'>('still');
 	let trouble = $state('');
@@ -29,6 +33,17 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 	let host = $state<HTMLElement>();
 	let visit = $state.raw<Visit>();
 	let labels = $state.raw<Label[]>([]);
+	let watching = $state(false);
+
+	function leaveFilm(stopId?: string) {
+		const found = stops.findIndex((one) => one.id === stopId);
+		if (found >= 0) {
+			at = found;
+			visit?.go(stops[found].id);
+		}
+		visit?.direct(null);
+		more = false;
+	}
 	const stop = $derived(stops[at]);
 	const line = $derived(firstSentence(stop.text));
 
@@ -144,6 +159,9 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 				>{label.text}</span
 			>
 		{/each}
+		{#if films.length && !less}
+			<FilmPlayer site={id} {films} visit={visit!} bind:watching onleave={leaveFilm} />
+		{/if}
 		<div class="mv-tools">
 			<button type="button" aria-label={words.left} onclick={() => visit?.nudge(0.35, 0, 1)}>
 				↺
@@ -163,7 +181,7 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 			<button type="button" aria-label={words.down} onclick={() => visit?.nudge(0, 0.18, 1)}>
 				⤓
 			</button>
-			{#if !less}
+			{#if !less && !watching}
 				<button
 					type="button"
 					aria-label={moving ? words.pause : words.play}
@@ -173,7 +191,7 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 				</button>
 			{/if}
 		</div>
-		<div class="mv-foot">
+		<div class="mv-foot" hidden={watching}>
 			<div class="mv-caption" aria-live="polite">
 				<p class="mv-note">{words.ours}</p>
 				<h2>{stop.title}</h2>
@@ -343,6 +361,9 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 	.mv-state button {
 		margin-inline-start: 8px;
 		padding-inline: 14px;
+	}
+	.mv-foot[hidden] {
+		display: none;
 	}
 	@media (min-width: 700px) {
 		.mv-visit {
