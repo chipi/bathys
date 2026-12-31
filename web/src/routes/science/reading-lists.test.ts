@@ -111,3 +111,13 @@ it('sets the covers apart on Credits, under no free licence', () => {
 		);
 	}
 });
+
+describe('the line of a translated work', () => {
+	it('dates the book by its first language and the English by this translation alone', () => {
+		const said = words.translated(1869, { language: 'French', year: 1999, by: 'A. Translator' });
+
+		expect(said).toBe(
+			'First published in French in 1869; this English translation 1999, by A. Translator'
+		);
+	});
+});
