@@ -5,6 +5,7 @@ import type * as T from 'three';
 import type { Particles, Point, SceneData, ShippedScene, Sight } from '../../types.ts';
 import type * as sea from '../sea.ts';
 import { lookAt } from './views.ts';
+import { seeded } from '../seeded.ts';
 
 export type Kit = Pick<
 	typeof T,
@@ -47,11 +48,6 @@ const OUTSIDE_PATH = 2;
 const ADAPTED = 6;
 
 const vector = (p: Point) => new THREE.Vector3(p[0], p[1], p[2]);
-
-function seeded(seed: number) {
-	let k = seed;
-	return () => (k = (k * 16807) % 2147483647) / 2147483647;
-}
 
 // The lamps' light at a place, and what the water takes of it on the way there and on to the eye.
 const LIGHT = `uniform vec3 lampAt[${LAMPS}], lampDir[${LAMPS}], lampColour, loss; uniform float lampCos[${LAMPS}], lampsOn, longest;

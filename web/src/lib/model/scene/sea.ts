@@ -2,6 +2,7 @@
 // floor. All of it is illustration. Lit things are lit by the craft's lamps.
 import * as THREE from 'three';
 import type { Particles, Point, SceneData, ShippedScene } from '../types.ts';
+import { seeded } from './seeded.ts';
 
 const LAMPS = 4;
 
@@ -39,11 +40,6 @@ export function lampsOf(data: SceneData): Lamp[] {
 			}
 		];
 	});
-}
-
-function seeded(seed: number) {
-	let k = seed;
-	return () => (k = (k * 16807) % 2147483647) / 2147483647;
 }
 
 const BEAMS = `uniform vec3 lampAt[${LAMPS}], lampDir[${LAMPS}]; uniform float lampCos[${LAMPS}], lampsOn;

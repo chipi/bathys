@@ -1,8 +1,4 @@
-// Seeded numbers and smooth noise: the reef is the same at every visit.
-export function seeded(seed: number) {
-	let k = seed % 2147483647 || 1;
-	return () => (k = (k * 16807) % 2147483647) / 2147483647;
-}
+export { seeded } from '../seeded.ts';
 
 const hash = (x: number, y: number, z: number) => {
 	const n = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
