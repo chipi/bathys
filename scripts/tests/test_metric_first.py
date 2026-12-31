@@ -28,6 +28,10 @@ TAKEN = [
     "1.8 m (a fathom)",
     "5 km (2.7 nautical miles)",
     "a few metres (a few feet)",
+    "about a metre and a half to two metres (five or six feet) long",
+    "17,800 km (9,600 nmi)",
+    "1.1 m³ (38 cu ft)",
+    "under 1.5 kW (2 hp)",
     # Speed
     "5.5 km/h (three knots)",
     "5 km an hour (2.7 knots, 3.1 mph)",
@@ -78,6 +82,9 @@ REFUSED = [
     ("16,000 psi", "16,000 psi"),
     ("88 gallons of fuel", "88 gallons"),
     ("6.4 million acres", "6.4 million acres"),
+    ("9,600 nmi", "9,600 nmi"),
+    ("a 38 cu ft bottle", "38 cu ft"),
+    ("motors of under 2 hp", "2 hp"),
 ]
 
 

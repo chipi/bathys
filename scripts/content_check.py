@@ -292,7 +292,7 @@ _SIZE = r"(?:(?:million|thousand|billion)[\s-]+)?"
 # Each kind of measure: what is refused alone, and the metric units that may stand before it.
 MEASURES = {
     "length": (
-        r"feet|foot|ft|inches|inch|yards?|yd|nautical[\s-]+miles?|miles?|fathoms?|"
+        r"feet|foot|ft|inches|inch|yards?|yd|nautical[\s-]+miles?|nmi|miles?|fathoms?|"
         r"in(?=\)|[.,;]?$|\s+(?:long|wide|high|tall|thick|deep|across)(?:\)|[.,;]|$))",
         r"mm|cm|m(?![²³])|km(?![²³/])|millimetres?|centimetres?|metres?|kilometres?",
     ),
@@ -311,9 +311,10 @@ MEASURES = {
         r"bar|kPa|MPa|atmospheres?",
     ),
     "volume": (
-        r"gallons?|gal|pints?|cubic[\s-]+(?:feet|foot|yards?|inches)",
+        r"gallons?|gal|pints?|(?:cubic|cu)[\s-]+(?:feet|foot|ft|yards?|inches)",
         r"ml|l|litres?|m³|cubic\s+(?:centi|kilo)?metres?",
     ),
+    "power": (r"horsepower|hp", r"W|kW|MW|kilowatts?|watts?"),
     "area": (
         r"acres?|(?:square|sq)[\s-]+(?:nautical[\s-]+)?(?:feet|foot|ft|miles?|yards?|inches)",
         r"ha|hectares?|m²|km²|cm²|square\s+(?:centi|kilo)?metres?",
@@ -330,7 +331,8 @@ IMPERIAL = {
 # A metric figure, or range, at the very end of what stands before a bracket.
 TWIN = {
     kind: re.compile(
-        rf"(?<![\w.,])(?:{_AMOUNT}(?:\s*(?:{ours}))?(?P<range>{_JOINT}{_AMOUNT}))?"
+        rf"(?<![\w.,])(?:{_AMOUNT}(?:\s*(?:{ours})(?:\s+and\s+a\s+(?:half|quarter))?)?"
+        rf"(?P<range>{_JOINT}{_AMOUNT}))?"
         rf"(?(range)|{_AMOUNT})[\s -]*{_SIZE}(?:{ours})(?:\s+or\s+(?:so|more))?\s*$",
         re.I,
     )
