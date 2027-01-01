@@ -145,5 +145,8 @@ export function sitemap(pages, site) {
 	return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('')}</urlset>\n`;
 }
 
-export const robots = (/** @type {string} */ site) =>
-	`User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`;
+/** A site that asks not to be indexed (a stage) names no sitemap and keeps every robot out. */
+export const robots = (/** @type {string} */ site, hidden = false) =>
+	hidden
+		? 'User-agent: *\nDisallow: /\n'
+		: `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`;

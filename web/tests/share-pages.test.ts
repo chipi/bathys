@@ -98,4 +98,8 @@ describe('the sitemap and the robots file', () => {
 		expect(listed).toEqual([`${SITE}/atlas/place`, `${SITE}/`]);
 		expect(robots(SITE)).toContain(`Sitemap: ${SITE}/sitemap.xml`);
 	});
+
+	it('keeps every robot out of a site that asks not to be indexed, and names no sitemap', () => {
+		expect(robots(SITE, true)).toBe('User-agent: *\nDisallow: /\n');
+	});
 });
