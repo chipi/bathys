@@ -51,7 +51,8 @@ def list_items(source: Any, cursor: str | None) -> tuple[list[SourceItem], str |
     for row in rows:
         # In UTC: the connection gives the time in a zone of its own, and the cursor is compared as
         # text.
-        key = f"{_utc(row['first_seen_at'])}|{row['period']}"
+        seen = row["first_seen_at"].astimezone(timezone.utc)
+        key = f"{seen:%Y-%m-%dT%H:%M:%S.%f}Z|{row['period']}"
         if cursor and key <= cursor:
             continue
         items.append(

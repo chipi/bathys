@@ -453,8 +453,6 @@ def publish(
             for reef in said["reefs"]
         }
     )
-    peaks = {f"reef-heat-peak-month:{reef['id']}": reef["peak-month"] for reef in said["reefs"]}
-    values.add(peaks, str(shown.year))
     products.stand(
         out,
         bundle,

@@ -22,14 +22,12 @@ from . import (
     values,
 )
 from .series import CLIMATOLOGY
-from .tables import ocean_detection_day, ocean_event, ocean_region_value
+from .tables import ocean_detection_day, ocean_event, ocean_record, ocean_region_value
 
 #: 10^22 joules, the unit of NCEI's series, in zettajoules.
 ZETTAJOULES = 10.0
 #: A change of a year's pH that its few voyages cannot tell from none.
 PH_ALIKE = 0.005
-#: Heat weeks are added up over twelve weeks, so a year may begin with the last one's.
-HEAT_MONTHS = 3
 #: A heatwave is told of when it is severe and has covered this much sea; a day is settled a week
 #: after it, as on the pages.
 SEVERE, TOLD_KM2, SETTLED = 3, 1e6, timedelta(days=7)
@@ -49,6 +47,8 @@ class Figure:
     since: str = ""
     first: date | None = None
     last: date | None = None
+    #: The decimals its numbers are told with; ``None`` where the sentence states none of them.
+    digits: int | None = None
 
 
 def _years(means: Mapping[int, float], digits: int, alike: float = 0.0) -> list[Figure]:
@@ -70,6 +70,7 @@ def _years(means: Mapping[int, float], digits: int, alike: float = 0.0) -> list[
                 str(year),
                 date(year, 1, 1),
                 date(year, 12, 31),
+                digits,
             )
         )
     return out
@@ -126,23 +127,16 @@ def summer_ice(conn: Connection, series: str, known: Collection[str]) -> list[Fi
 
 
 def reefs_at_eight(conn: Connection, series: str, known: Collection[str]) -> list[Figure]:
-    """Each reef's years at eight heat weeks or more, but for one that only began with the heat of
-    the year before."""
+    """Each reef's years with eight heat weeks or more. A warm season that runs over the new year
+    is of both its years, and the sentence holds for each."""
     out = []
     for reef in reef_heat_data.reefs_of(roots.content_dir()):
-        years = _held(conn, f"{series}:{reef.id}")
-        peaks = values.held(conn, f"reef-heat-peak-month:{reef.id}")
-        for year, weeks in years.items():
-            if weeks < reef_heat_data.DYING:
-                continue
-            before = years.get(str(int(year) - 1), 0.0)
-            if before >= reef_heat_data.DYING and peaks.get(year, 12) <= HEAT_MONTHS:
-                continue
-            words = {"reef": reef.short, "year": year}
-            first, last = date(int(year), 1, 1), date(int(year), 12, 31)
-            out.append(
-                Figure(f"{year}-{reef.id}", "reached", words, {year: weeks}, year, first, last)
-            )
+        for year, weeks in _held(conn, f"{series}:{reef.id}").items():
+            if weeks >= reef_heat_data.DYING:
+                words = {"reef": reef.short, "year": year}
+                first, last = date(int(year), 1, 1), date(int(year), 12, 31)
+                found = Figure(f"{year}-{reef.id}", "reached", words, {year: weeks}, year)
+                out.append(replace(found, first=first, last=last, digits=None))
     return sorted(out, key=lambda f: f.period)
 
 
@@ -164,7 +158,7 @@ def under_equator(conn: Connection, series: str, known: Collection[str]) -> list
         month, first, last = _month(period)
         words = {"month": month, "value": abs(value), "depth": depth}
         numbers = {"difference": value, "depth": depth}
-        out.append(Figure(period, say, words, numbers, period, first, last))
+        out.append(Figure(period, say, words, numbers, period, first, last, 1))
     return out
 
 
@@ -187,7 +181,7 @@ def surface_month(conn: Connection, series: str, known: Collection[str]) -> list
         say = "up" if by > 0 else "down" if by < 0 else "same"
         month, first, last = _month(period)
         words = {"month": month, "by": abs(by)}
-        out.append(Figure(period, say, words, {CLIMATOLOGY: mean}, period, first, last))
+        out.append(Figure(period, say, words, {CLIMATOLOGY: mean}, period, first, last, 2))
     return out
 
 
@@ -226,8 +220,9 @@ def heatwaves(conn: Connection, series: str, known: Collection[str]) -> list[Fig
     out = []
     for event in conn.execute(query.order_by(of.started_on, of.event_id)).mappings():
         name, began, ended = event["event_id"], event["started_on"], event["ended_on"]
-        gone = event["status"] != "detected"
         over = ended is not None and ended <= newest - SETTLED
+        less = event["severity_level"] < SEVERE or event["area_km2"] < TOLD_KM2
+        gone = event["status"] != "detected" or (over and less)
         where = _where(event["lat"], event["lon"])
         words = {
             "began": _long(began),
@@ -249,6 +244,13 @@ def heatwaves(conn: Connection, series: str, known: Collection[str]) -> list[Fig
             words["title"] = f"A severe marine heatwave near {where}"
             out.append(Figure(f"{name}-began", "began", words, numbers, "", began))
     return out
+
+
+def _began(conn: Connection, source: str, period: str) -> date:
+    """The first day the record of a beginning gave."""
+    of = ocean_record.c
+    query = select(of.period_start).where(of.source == source, of.period == period)
+    return conn.execute(query).scalar_one()
 
 
 def el_nino(conn: Connection, series: str, known: Collection[str]) -> list[Figure]:
@@ -273,7 +275,7 @@ def el_nino(conn: Connection, series: str, known: Collection[str]) -> list[Figur
     words = {"mean": weeks[0], "mark": mark}
     numbers = {"mean": weeks[0], "day": newest.isoformat()}
     if told and max(weeks) < mark:
-        began = date.fromisoformat(told[-1])
+        began = _began(conn, series, f"{told[-1]}-began")
         words |= {"began": _long(began)}
         return [Figure(f"{told[-1]}-ended", "ended", words, numbers, "", began, newest)]
     if not told and min(weeks) >= mark:

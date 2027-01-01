@@ -135,22 +135,23 @@ podcast_scraper jobs run --schedule ocean/bathys_ocean/feeds.yaml --corpus-root 
 A step that fails ends its feed, and the failed row names it; the figures and records at the end of the temperature
 feed, and the records of the two poles, run each on their own. A step whose lock another process holds fails the feed,
 which is tried again. A provider's answer that holds more than three periods fewer than before replaces nothing and
-fails. A feed has 3 attempts 1800 s apart, `ocean.items` 3 attempts 600 s apart. `ocean.items` runs `items-store
+fails its feed; one of the same length that has come on seven days is the provider's own and is taken. A feed has 3 attempts 1800 s apart, `ocean.items` 3 attempts 600 s apart. `ocean.items` runs `items-store
 --corpus-root DIR` in a process of its own, which needs no audio tool and sets the platform's strict writing itself.
 The data job `argo.index` is still declared and is not in the schedule.
 
 `sources-report` prints a line for each feed and for `items`: the last good run, the status of the last run, the newest
-number held and the newest record of each source, with how many records a correction of the numbers would now word
-otherwise. It marks a line `LATE` when a daily job has not succeeded for two days, a weekly one for eight, or never,
+number held and the newest record of each source, with how many of its records state figures the provider has since
+corrected. It marks a line `LATE` when a daily job has not succeeded for two days, a weekly one for eight, or never,
 and `QUIET` when the newest number is older than its provider's pace allows (`SOURCES` in
 `bathys_ocean/sources_report.py`). With either it exits 1. It needs the two database URLs and the plane.
 
 A **record** is a sentence that code computes for a source's new period from the numbers held; no model writes it.
 The first run on a source writes its newest period only, and a record is written once. It carries the first and last day
 of its period, and `published_at` is the day Bathys wrote it. An El Niño is told after five weeks past the mark and its
-end after five weeks under it; a told heatwave is followed by how it ended: ended, joined another or no longer found. A
-reef's year that only began with the heat of the year before is not told. The platform stores it as an item of `ocean_measurement` or
-`ocean_event`, in audience `review`: no reader sees it, and no page reads it.
+end after five weeks under it; a told heatwave is followed by how it ended: ended, joined another, or not severe and
+over a million km² by the final measurements. A reef's warm season that runs over the new year is told of both years.
+The platform stores a record as an item of `ocean_measurement` or `ocean_event`, in audience `review`: no reader sees
+it, and no page reads it.
 
 To add a source:
 

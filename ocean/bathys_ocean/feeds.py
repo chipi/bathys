@@ -30,6 +30,8 @@ Step = tuple[str, ...]
 SCHEDULE = Path(__file__).with_name("feeds.yaml")
 ITEMS = "ocean.items"
 REPORT = "ocean.report"
+#: The longest an ingest may take; it asks nobody for anything and takes seconds.
+INGEST_S = 1800
 
 
 def _told(*sources: str) -> tuple[Step, ...]:
@@ -130,7 +132,12 @@ def run(run: JobRun) -> None:
 def store_items(run: JobRun) -> None:
     """In a process of its own: an ingest sets logging, traces and exits for a whole process."""
     command = [sys.executable, "-m", "podcast_scraper.cli", "items-store"]
-    done = subprocess.run([*command, "--corpus-root", str(run.corpus_root)], check=False)
+    try:
+        done = subprocess.run(
+            [*command, "--corpus-root", str(run.corpus_root)], check=False, timeout=INGEST_S
+        )
+    except subprocess.TimeoutExpired:
+        raise FeedFailed(f"{run.kind}: the ingest was stopped after {INGEST_S} s") from None
     if done.returncode != 0:
         raise FeedFailed(f"{run.kind}: the platform's ingest failed: see the worker's log")
 

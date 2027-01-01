@@ -31,9 +31,10 @@ A third kind of job, `ocean.report`, fails each day when a feed is late or a sou
 
 The platform's worker gives each attempt a row, retries it and marks a killed one stale, so Bathys writes no
 scheduler. A feed calls the extension's own commands, so a scheduled run and a run by hand share one code path, lock
-and run record; a feed that finds a step's lock held elsewhere fails and is tried again. A provider's answer that holds
-more than three periods fewer than before replaces nothing and fails. Its items come in the way news does, through the platform's ingest, so the platform knows each record
-without a change to the platform. Fetching and storing items are separate jobs because they fail for different
+and run record; a feed that finds a step's lock held elsewhere fails and is tried again. A provider's answer that holds more than three
+periods fewer than before replaces nothing and fails, until the same shorter answer has come on seven days. The items
+come in the way news does, through the platform's ingest, so the platform knows each record without a change to the
+platform. Fetching and storing items are separate jobs because they fail for different
 reasons, and trying the second again asks no provider for anything.
 
 ## Alternatives considered
@@ -61,7 +62,11 @@ Negative:
 - The full series stay in the extension's tables, where the platform does not see them.
 - The items job follows the feeds by the clock alone: a record written after it waits for its next run.
 - A record is written once. A provider's later correction changes the numbers and not the sentence already told;
-  `sources-report` counts the measurements that would now read otherwise.
+  `sources-report` counts the measurements told with figures since corrected.
+- An item's publication date is the day Bathys wrote the sentence, not the day its provider released the number. Where a
+  record is ever shown, its period leads, and the date reads as the day it was written.
+- A feed whose hour passes while the worker is down runs at its next slot and fetches what is missing then. The upper
+  ocean holds only the newest month it is run for, so a month missed for weeks is not told.
 - The first run on a source tells its newest period only; marine heatwaves that are going on are told too.
 - Bathys carries its own table definitions and migrations until a move to the platform's data items.
 - The feeds alone do not fill a brand-new server. It needs once, by hand: `db upgrade`, `curated-import`,

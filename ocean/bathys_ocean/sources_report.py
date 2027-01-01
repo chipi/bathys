@@ -66,7 +66,7 @@ class Line:
     late: bool
     newest: date | None
     quiet: bool
-    #: Each source's newest record, and how many a correction of its numbers would word otherwise.
+    #: Each source's newest record, and how many were told with figures since corrected.
     records: str
 
     def __str__(self) -> str:
@@ -82,15 +82,21 @@ def _slot(natural_id: str) -> datetime:
     return datetime.fromisoformat(natural_id.split(":", 2)[2].rsplit(":", 1)[0])
 
 
-def _corrected(conn: Connection, rule: records.Rule, held: dict[str, str]) -> int:
-    """How many of a measurement's records say something else than its numbers now do."""
-    if rule.type != "ocean_measurement" or not held:
+def _corrected(conn: Connection, rule: records.Rule, told: dict[str, dict]) -> int:
+    """How many of a measurement's records were told with other figures than now stand, as far as
+    their sentence shows them."""
+    if rule.type != "ocean_measurement" or not told:
         return 0
-    now = {
-        f.period: records.told(rule, f)[1]
-        for f in record_forms.FORMS[rule.form](conn, rule.series, ())
-    }
-    return sum(period in now and now[period] != said for period, said in held.items())
+    wrong = 0
+    for now in record_forms.FORMS[rule.form](conn, rule.series, ()):
+        then = told.get(now.period)
+        if then is None or now.digits is None:
+            continue
+        wrong += any(
+            round(float(then.get(name, 0)), now.digits) != round(float(value), now.digits)
+            for name, value in now.figures.items()
+        )
+    return wrong
 
 
 def _told(conn: Connection, kind: str) -> str:
@@ -98,12 +104,12 @@ def _told(conn: Connection, kind: str) -> str:
     steps = feed.steps + feed.apart if feed else ()
     out = []
     for source in (step[-1] for step in steps if step[0] == "records-write"):
-        of = select(ocean_record.c.period, ocean_record.c.text)
+        of = select(ocean_record.c.period, ocean_record.c.figures)
         held = dict(conn.execute(of.where(ocean_record.c.source == source)).all())
         wrong = _corrected(conn, records.rules()[source], held)
         out.append(
             f"{source} {max(held, default='no record')}"
-            + (f" ({wrong} no longer as the numbers stand)" if wrong else "")
+            + (f" ({wrong} since corrected)" if wrong else "")
         )
     return ", ".join(out) or "makes no records"
 

@@ -72,7 +72,7 @@ records:
     say:
       # NOAA's page on the product: by 8, "reef-wide coral bleaching with mortality of
       # heat-sensitive corals can be expected".
-      reached: "{reef} reached 8 heat weeks in {year}. At that level NOAA expects corals to bleach across a reef, and those sensitive to heat to die."
+      reached: "{reef} stood at 8 heat weeks or more in {year}. At that level NOAA expects corals to bleach across a reef, and those sensitive to heat to die."
     credit: "Computed by Bathys from the degree heating weeks of NOAA Coral Reef Watch."
   under-the-equator:
     type: ocean_measurement
@@ -105,7 +105,7 @@ records:
       began: "A severe marine heatwave that began on {began} near {where} has covered {area:.1f} million km²."
       ended: "The severe marine heatwave that began on {began} near {where} ended on {ended}. At its largest it covered {area:.1f} million km²."
       joined: "The severe marine heatwave that began on {began} near {where} joined another on {ended}. At its largest it covered {area:.1f} million km²."
-      gone: "The marine heatwave told of near {where}, from {began}, is no longer found in the final measurements."
+      gone: "By the final measurements, the marine heatwave near {where} that began on {began} was not a severe one of over a million km²."
     credit: "Found by Bathys in the daily temperatures of NOAA OISST v2.1, against 1982 to 2011."
   el-nino:
     type: ocean_event

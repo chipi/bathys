@@ -9,7 +9,7 @@ from typing import Iterator
 
 import pytest
 
-from bathys_ocean import item_types, record_forms, records, values
+from bathys_ocean import item_types, record_forms, records, sources_report, values
 from bathys_ocean.tables import (
     ocean_dataset,
     ocean_detection_day,
@@ -147,6 +147,26 @@ def test_an_answer_cut_short_replaces_nothing(conn) -> None:
 
 
 @needs_database
+def test_a_shorter_answer_is_taken_once_it_has_come_for_a_week(conn, monkeypatch) -> None:
+    whole = {str(i): float(i) for i in range(20)}
+    short = {p: v for p, v in whole.items() if v > 9}
+    values.replace(conn, "s", whole)
+    for day in range(1, 7):
+        values.note_shorter(conn, "s", 10, date(2027, 1, day))
+        values.note_shorter(conn, "s", 10, date(2027, 1, day))
+    with pytest.raises(values.Shrunk):
+        values.replace(conn, "s", short)
+    values.note_shorter(conn, "s", 9, date(2027, 1, 7))
+    assert values.held(conn, "s:shorter") == {"2027-01-07": 9.0}
+    for day in range(7, 14):
+        values.note_shorter(conn, "s", 10, date(2027, 1, day))
+
+    values.replace(conn, "s", short)
+
+    assert (values.held(conn, "s"), values.held(conn, "s:shorter")) == (short, {})
+
+
+@needs_database
 def test_the_first_run_tells_the_newest_year_and_a_later_one_each_new_year(conn) -> None:
     values.replace(conn, SEA.series, level(2020, 2024.2))
     assert records.write(conn, SEA, NOW) == ["Sea level in 2023"]
@@ -178,7 +198,7 @@ def test_the_transport_lists_what_is_new_since_its_cursor(conn) -> None:
     assert [i.item_id for i in items] == ["sea-level:2023"]
     assert items[0].text.startswith("The world's sea level stood 4.0 mm higher")
     assert items[0].metadata["period_end"] == "2023-12-31T00:00:00Z"
-    assert cursor.endswith("Z|2023")
+    assert cursor.endswith("Z|2023") and "." in cursor
     assert item_types.list_items(source, cursor) == ([], cursor)
     with pytest.raises(ValueError, match="no source has the address"):
         item_types.list_items(SimpleNamespace(url="https://example.com"), None)
@@ -201,13 +221,18 @@ def test_the_largest_difference_is_told_to_either_side(monkeypatch) -> None:
     )
 
 
-def test_a_reef_is_not_told_twice_of_one_warm_season(monkeypatch) -> None:
-    reef = SimpleNamespace(id="a", short="A reef")
-    held = {"y:a": {"2024": 9.0, "2025": 8.5, "2026": 10.0}, "reef-heat-peak-month:a": {"2025": 1}}
+def test_a_reef_warm_in_two_summers_running_is_told_of_in_both(monkeypatch) -> None:
+    reef = SimpleNamespace(id="south", short="A southern reef")
+    held = {"y:south": {"2015": 3.0, "2016": 9.0, "2017": 8.5}}
     monkeypatch.setattr(values, "held", lambda conn, series: held[series])
     monkeypatch.setattr(record_forms.reef_heat_data, "reefs_of", lambda content: [reef])
 
-    assert [f.period for f in record_forms.reefs_at_eight(None, "y", ())] == ["2024-a", "2026-a"]
+    told = record_forms.reefs_at_eight(None, "y", ())
+
+    assert [f.period for f in told] == ["2016-south", "2017-south"]
+    assert records.told(records.rules()["reef-heat"], told[1])[1].startswith(
+        "A southern reef stood at 8 heat weeks or more in 2017."
+    )
 
 
 @pytest.mark.parametrize(
@@ -234,11 +259,15 @@ def test_el_nino_is_told_when_it_has_held_for_weeks(monkeypatch, warm_days, know
         record_forms.products, "current", lambda out, product: SimpleNamespace(data=data)
     )
 
+    monkeypatch.setattr(record_forms, "_began", lambda conn, source, period: date(2020, 1, 25))
+
     told = record_forms.el_nino(None, "el-nino", known)
 
     assert [f.say for f in told] == said
     for f in told:
-        assert records.told(records.rules()["el-nino"], f)[0] == "The central Pacific and El Niño"
+        title, text = records.told(records.rules()["el-nino"], f)
+        assert title == "The central Pacific and El Niño"
+        assert f.say == "began" or "It had been since 25 January 2020." in text
 
 
 @needs_database
@@ -307,12 +336,12 @@ def test_a_heatwave_is_told_as_it_begins_and_as_it_ends(conn) -> None:
             evidence_id=evidence,
         )
     )
-    for name in ("a", "b", "c", "small"):
+    for name in ("a", "b", "c", "d", "small"):
         event(name, **({"area_km2": 1e5} if name == "small" else {}))
     event("new", started_on=date(2026, 12, 18))
     event("before", ended_on=date(2026, 11, 20))
     near = "9° S, 108° W"
-    began = [f"{n}-began: A severe marine heatwave near {near}" for n in "abc"]
+    began = [f"{n}-began: A severe marine heatwave near {near}" for n in "abcd"]
     assert say() == began
 
     change("a", ended_on=date(2026, 12, 16))
@@ -320,10 +349,23 @@ def test_a_heatwave_is_told_as_it_begins_and_as_it_ends(conn) -> None:
     change("a", ended_on=date(2026, 12, 10))
     change("b", ended_on=date(2026, 12, 10), merged_into="a")
     change("c", status="retracted", area_km2=1e5)
+    change("d", ended_on=date(2026, 12, 10), severity_level=2)
     assert sorted(set(say()) - set(began)) == [
         f"a-ended: The marine heatwave near {near} has ended",
         f"b-ended: The marine heatwave near {near} has joined another",
         f"c-ended: No severe marine heatwave near {near} after all",
+        f"d-ended: No severe marine heatwave near {near} after all",
     ]
-    assert len(say()) == 6
+    assert len(say()) == 8
     assert conn.execute(ocean_record.select()).first().url == "https://doi.org/10.1/made-up"
+
+
+@needs_database
+def test_a_record_whose_numbers_were_corrected_is_counted(conn) -> None:
+    values.replace(conn, SEA.series, level(2020, 2024.2))
+    records.write(conn, SEA, NOW)
+    assert sources_report._told(conn, "feed.sea-level") == "sea-level 2023"
+
+    values.replace(conn, SEA.series, level(2020, 2024.2, step=5.0))
+
+    assert sources_report._told(conn, "feed.sea-level") == "sea-level 2023 (1 since corrected)"
