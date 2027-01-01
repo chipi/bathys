@@ -164,9 +164,14 @@ export function frameOf(kind: CatalogueKind, entry: FullEntry, id = pictureId(ki
 			...('alt' in found && found.alt && { description: found.alt }),
 			...(focal && { focal }),
 			...credit(found),
-			// A place's picture is captioned with what it shows.
-			...(kind === 'place' &&
-				'caption' in found && { credit: `${found.caption} · ${credit(found).credit}` })
+			// A ship's picture is the ship. One of a place, an expedition or an organization says what it
+			// shows.
+			...(kind !== 'asset' &&
+				kind !== 'species' &&
+				'caption' in found &&
+				found.caption && {
+					credit: `${found.caption.replace(/\.$/, '')} · ${credit(found).credit}`
+				})
 		};
 	}
 	if (kind === 'place' || kind === 'species') {

@@ -78,3 +78,30 @@ describe('the description a picture record carries', () => {
 		expect(photo('reef-photo', 'Written for here.')!.alt).toBe('Written for here.');
 	});
 });
+
+describe('the caption a photograph carries', () => {
+	const SHOWS = 'The made-up quay, ten years after.';
+
+	async function panelOf(kind: 'asset' | 'mission' | 'organization', id: string, picture: string) {
+		const root = await site();
+		edit(root, 'pictures.json', (records) => Object.assign(records[picture], { caption: SHOWS }));
+		const { entryView } = await import('./views.server.ts');
+		return entryView(kind, id).entry.frame;
+	}
+
+	it('opens the line under the picture of an expedition and of an organization', async () => {
+		for (const [kind, id] of [
+			['mission', 'test-expedition'],
+			['organization', 'test-agency']
+		] as const) {
+			expect(await panelOf(kind, id, `${id}-photo`)).toMatchObject({
+				credit: expect.stringMatching(/^The made-up quay, ten years after · /)
+			});
+		}
+	});
+
+	it('is not under a ship, which is what its picture shows', async () => {
+		const frame = await panelOf('asset', 'test-ship', 'test-ship');
+		expect(JSON.stringify(frame)).not.toContain('The made-up quay');
+	});
+});
