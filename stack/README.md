@@ -48,5 +48,18 @@ The day files are served by the server, so Caddy mounts no map directory and not
 keeps the server from writing to it. A deployment mounts `maps/`, under the server's `OCEAN_DATA_DIR`,
 read-only into the public server.
 
+Every answer carries `X-Content-Type-Options: nosniff`, a `Referrer-Policy`, a `Permissions-Policy` that turns
+off camera, microphone and location, and `Content-Security-Policy: frame-ancestors 'self'`, which limits only who
+may frame the site. HSTS is left to the TLS edge in front. The API's answers keep the cache headers the API sets
+(`public, max-age=300, s-maxage=900` with an ETag for a day's data), which a CDN can honour as they are.
+
 This is for local use and tests. It sets no limit per address and no TLS; deployment lives outside this
 repository.
+
+## The API image
+
+`api.Dockerfile` is the one image of the API, the feeds worker and the jobs: the platform at the commit in
+`PLATFORM_REF` with the Bathys extension, and no content. The workflow `.github/workflows/api-image.yml` builds
+it on GitHub for amd64 and arm64, each on its own machine, starts each once, and publishes both under one tag
+per code commit: `ghcr.io/<owner>/bathys-api:<full sha>` and `:<first 12>`. It runs on every push to `main`, on
+every `v` tag, and by hand for any ref. A deployment pulls the image by that tag.

@@ -1,15 +1,19 @@
 // Checks a deployed Bathys in a real browser, after a deploy or by hand, and ends on PASS or FAIL.
 //
-//   node scripts/validate-deploy.mjs --url https://stage.example [--tier quick|full]
+//   node scripts/validate-deploy.mjs --url https://stage.example [--tier quick|full|links] [--public]
 //        [--expect-code <sha>] [--expect-content <sha>] [--json report.json]
 //
 // quick (a few minutes): what the release names, the stage's closed doors, the API's figures, and the pages a
 // visitor reaches first, each loaded, scrolled through and watched for failed requests and page errors.
 // full: quick, then every page reached by links from the home page (a few of each kind of event page), and every
-// internal link those pages hold. A WARN is reported and never fails the run; a FAIL makes the exit status 1.
-// The settings can also come from the environment: VALIDATE_URL, VALIDATE_TIER, VALIDATE_EXPECT_CODE,
-// VALIDATE_EXPECT_CONTENT, VALIDATE_JSON; VALIDATE_CHROMIUM names a Chromium of the host's own, and
-// VALIDATE_WORKERS the browsers of the full tier at once (3).
+// internal link those pages hold. links: no browser; every page of the sitemap (or reached from the home page
+// where there is none) is read, and every outside link on it is asked for. A WARN is reported and never fails
+// the run; a FAIL makes the exit status 1.
+// --public is the public site: it is to be found (no noindex) and names its pages (robots.txt, sitemap.xml);
+// without it the site is a stage, which search engines are told to leave.
+// The settings can also come from the environment: VALIDATE_URL, VALIDATE_TIER, VALIDATE_PUBLIC=1,
+// VALIDATE_EXPECT_CODE, VALIDATE_EXPECT_CONTENT, VALIDATE_JSON; VALIDATE_CHROMIUM names a Chromium of the
+// host's own, and VALIDATE_WORKERS the browsers of the full tier at once (3).
 
 import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
@@ -22,10 +26,11 @@ const { values: arg } = parseArgs({
     "expect-code": { type: "string", default: process.env.VALIDATE_EXPECT_CODE },
     "expect-content": { type: "string", default: process.env.VALIDATE_EXPECT_CONTENT },
     json: { type: "string", default: process.env.VALIDATE_JSON },
+    public: { type: "boolean", default: process.env.VALIDATE_PUBLIC === "1" },
   },
 });
-if (!arg.url || !["quick", "full"].includes(arg.tier)) {
-  console.error("usage: node scripts/validate-deploy.mjs --url <address> [--tier quick|full]");
+if (!arg.url || !["quick", "full", "links"].includes(arg.tier)) {
+  console.error("usage: node scripts/validate-deploy.mjs --url <address> [--tier quick|full|links] [--public]");
   process.exit(2);
 }
 const BASE = arg.url.replace(/\/$/, "");
@@ -69,8 +74,21 @@ async function release() {
 
 async function doors() {
   const home = await fetched("/");
-  if (!/noindex/i.test(home.headers.get("x-robots-tag") ?? "")) fail("/ tells search engines to stay away", "no X-Robots-Tag noindex");
+  const noindex = /noindex/i.test(home.headers.get("x-robots-tag") ?? "");
+  if (arg.public) {
+    if (noindex) fail("/ may be found by search engines", "X-Robots-Tag noindex on the public site");
+    else pass("/ may be found by search engines");
+    const robots = await fetched("/robots.txt");
+    if (robots.status === 200 && /^Sitemap: \S+\/sitemap\.xml$/m.test(robots.body)) pass("robots.txt names the sitemap");
+    else fail("robots.txt names the sitemap", `status ${robots.status}`);
+    const map = await fetched("/sitemap.xml");
+    const listed = (map.body.match(/<loc>/g) ?? []).length;
+    if (map.status === 200 && listed > 100) pass("sitemap.xml lists the pages", `${listed} pages`);
+    else fail("sitemap.xml lists the pages", `status ${map.status}, ${listed} pages`);
+  } else if (!noindex) fail("/ tells search engines to stay away", "no X-Robots-Tag noindex");
   else pass("/ tells search engines to stay away");
+  if (/nosniff/i.test(home.headers.get("x-content-type-options") ?? "")) pass("/ carries the security headers");
+  else fail("/ carries the security headers", "no X-Content-Type-Options nosniff");
   for (const path of CLOSED) {
     const { status } = await fetched(path);
     if (status === 404) pass(`${path} is closed`);
@@ -262,25 +280,88 @@ async function everything() {
   if (!broken) pass("every internal link answers", `${targets.length} links`);
 }
 
+// The pages of the sitemap, or where there is none every page reached from the home page, read without a
+// browser; every outside link they hold is asked for once. A link gone (404, 410) fails; a refusal, a
+// server's error or no answer only warns: many sites refuse a datacenter, and that says nothing of the link.
+async function outsideLinks() {
+  const map = await fetched("/sitemap.xml");
+  let pages = map.status === 200 ? [...map.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname) : [];
+  const from = new Map();
+  const read = async (path) => {
+    const { status, body } = await fetched(path);
+    const inside = [];
+    for (const [, href] of body.matchAll(/href="([^"#]+)/g)) {
+      const link = href.replace(/&amp;/g, "&");
+      if (/^https?:\/\//.test(link) && !link.startsWith(BASE)) {
+        if (!from.has(link)) from.set(link, path);
+      } else if (link.startsWith("/") && !link.startsWith("/_app/") && !/\.[a-z0-9]{2,5}$/i.test(link)) inside.push(link);
+    }
+    return { status, inside };
+  };
+  if (!pages.length) {
+    const seen = new Set(["/"]);
+    const queue = ["/"];
+    while (queue.length) {
+      const { inside } = await read(queue.shift());
+      for (const link of inside) if (!seen.has(link) && !SAMPLED.some((re) => re.test(link))) seen.add(link) && queue.push(link);
+    }
+    pages = [...seen];
+  } else {
+    for (let at = 0; at < pages.length; at += 8) await Promise.all(pages.slice(at, at + 8).map(read));
+  }
+  pass("the pages were read", `${pages.length} pages, ${from.size} outside links`);
+  const links = [...from];
+  let gone = 0;
+  let unsure = 0;
+  for (let at = 0; at < links.length; at += 8) {
+    await Promise.all(
+      links.slice(at, at + 8).map(async ([link, page]) => {
+        let status;
+        try {
+          const answer = await fetch(link, {
+            redirect: "follow",
+            signal: AbortSignal.timeout(20_000),
+            headers: { "user-agent": "Mozilla/5.0 (compatible; Bathys link check)" },
+          });
+          status = answer.status;
+          await answer.body?.cancel();
+        } catch (error) {
+          status = error.name === "TimeoutError" ? "no answer in 20 s" : error.cause?.code ?? error.message;
+        }
+        if (status === 404 || status === 410) {
+          gone += 1;
+          fail(`${link} is there`, `status ${status}, on ${page}`);
+        } else if (typeof status !== "number" || status >= 400) {
+          unsure += 1;
+          warn(`${link} answers`, `${status}, on ${page}`);
+        }
+      })
+    );
+  }
+  if (!gone) pass("no outside link is gone", `${links.length} links, ${unsure} unsure`);
+}
+
 const launch = () =>
   chromium.launch({
     executablePath: process.env.VALIDATE_CHROMIUM || undefined,
     args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader"],
   });
-const browser = await launch();
-const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
-const take = watch(page);
+const browser = arg.tier === "links" ? null : await launch();
 try {
   await release();
   await doors();
-  await figures();
-  for (const path of FIRST) await visit(page, take, path);
-  await interactions(page, take);
-  if (arg.tier === "full") await everything();
+  if (browser) {
+    const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+    const take = watch(page);
+    await figures();
+    for (const path of FIRST) await visit(page, take, path);
+    await interactions(page, take);
+    if (arg.tier === "full") await everything();
+  } else await outsideLinks();
 } catch (error) {
   fail("the check ran to its end", error.message.split("\n")[0]);
 } finally {
-  await browser.close();
+  await browser?.close();
 }
 
 const failed = results.filter((r) => r.level === "FAIL").length;

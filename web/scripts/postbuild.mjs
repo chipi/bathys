@@ -1,6 +1,6 @@
 // Runs after `npm run build`: draws the default share card, checks the head of every built page and,
 // where the site's address is set, makes the card of every picture a page names and writes
-// sitemap.xml and robots.txt into the build (RFC-020).
+// sitemap.xml, robots.txt and, with BATHYS_INDEXNOW_KEY set, IndexNow's key file into the build (RFC-020).
 
 import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -34,9 +34,17 @@ if (faults.length) {
 }
 
 for (const file of ['sitemap.xml', 'robots.txt']) rmSync(join(build, file), { force: true });
+// IndexNow's key, public by design: the file at the root proves that a ping naming the site's new pages
+// comes from the site. The deployment sends the ping; with no key set there is neither file nor ping.
+const indexNow = process.env.BATHYS_INDEXNOW_KEY ?? '';
+if (indexNow && !/^[A-Za-z0-9-]{8,128}$/.test(indexNow)) {
+	console.error('share: BATHYS_INDEXNOW_KEY is 8 to 128 letters, digits or dashes');
+	process.exit(1);
+}
 if (site) {
 	writeFileSync(join(build, 'sitemap.xml'), sitemap(pages, site));
 	writeFileSync(join(build, 'robots.txt'), robots(site));
+	if (indexNow) writeFileSync(join(build, `${indexNow}.txt`), indexNow);
 	const listed = pages.filter((page) => !page.noindex).length;
 	console.log(`share: ${pages.length} pages, ${listed} in sitemap.xml, for ${site}`);
 } else {
