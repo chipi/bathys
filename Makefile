@@ -208,6 +208,7 @@ release-build: release-guard release-check $(WEB_DEPS)
 
 ocean-venv:
 	@test -x $(OCEAN_PY) || { echo "$(OCEAN_PY) is missing; make it as ocean/README.md says"; exit 1; }
+	@$(OCEAN_PY) scripts/platform_pin.py venv
 
 test-db-up:
 	$(TEST_DB) up -d --wait

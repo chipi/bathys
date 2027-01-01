@@ -106,6 +106,26 @@ the verdict (`AGENTS.md`, "Checks"). Where code and content need each other, the
 work. The message says which. With the site's address set (`PUBLIC_BATHYS_SITE_URL`), the build also draws the
 share cards and needs Pillow, in `ocean/.venv` or the system's Python.
 
+## The platform pin
+
+`PLATFORM_REF` names the one platform commit that the release's API image is built from. A database that a newer
+platform migrated still serves under the pinned code, with a warning, but a dump of it carries a revision the
+image does not know, and `db upgrade` on the stage fails (v1.0.0: `0004_plans`, installed from a stale `build/`
+folder of a checkout that was at the pinned commit). Two checks refuse that before anything is built from such a
+database:
+
+- `make serve`, `make refresh` and every target that needs `ocean/.venv` run `scripts/platform_pin.py venv`. It
+  refuses a venv whose platform was installed from another commit, or from a checkout whose `HEAD` has moved. For
+  an install from a checkout it also compares every installed file of the platform's packages with the pinned
+  commit, so a file that a stale `build/` folder packed in is refused too.
+- The database step of `make serve` and `make refresh` runs `scripts/platform_pin.py database`. It refuses a
+  database with any history ahead of the pinned code.
+
+To recover, remove `build/` from the platform checkout and reinstall `ocean/.venv` from it at the pinned commit
+(`ocean/README.md`). Then bring the database back to that code's head: restore a dump taken before the extra
+revisions were applied, or undo them with the code that applied them (each migration has a `downgrade`). Take the
+release's dump only after both checks pass.
+
 ## Verification
 
 - `make body` names the content you meant.
@@ -123,6 +143,7 @@ share cards and needs Pillow, in `ocean/.venv` or the system's Python.
 | `content-push` refuses a picture | it has no record, or its sizes are missing or stale | add the record; run `make pictures-sizes` |
 | `content-push` stops at the masters | a master a record names is not on the host | push the master; never drop the check |
 | `release-build` refuses | the content is the sample, or the clone has unpushed work | commit, `make content-push`, build again |
+| `platform-pin:` refuses the venv or the database | `ocean/.venv` or the database is not on the platform in `PLATFORM_REF` | see "The platform pin" |
 | The Real content job is red and its log says nothing of why | it is silent on purpose; a failed web test shows its file and line | run the pair locally |
 | A pictures repository grows heavy | every re-made picture stays in its history | `make pictures-remake`, which replaces that history |
 

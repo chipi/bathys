@@ -16,6 +16,7 @@ serves the site too; `make serve-stop` stops it and `make refresh` runs the dail
 
 ```bash
 cd ocean
+rm -rf "$PLATFORM/build"   # a stale build/ is packed in with the install, files from another commit with it
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python "$PLATFORM[sentry,otel]" \
   "fastapi>=0.141.1,<0.142.0" "uvicorn[standard]>=0.49.0,<1.0.0" \
