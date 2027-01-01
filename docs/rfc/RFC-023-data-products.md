@@ -74,7 +74,7 @@ table says they exist.
 | Places today | A place's panel and its timeline (routes 7 and 8) | Built, worked out when asked from the newest day file and the stored heatwave state | A published revision that names its inputs; page |
 | Reef heat | Pulse, reefs | Built, a step of `feed.reef-heat` (below) | A job of its own; a reef's own page |
 | Sea ice | Pulse, sea ice | Built, a step of `feed.sea-ice` (below) | A job of its own; its page |
-| Sea slices | Pulse, slow changes | Built, a step of `feed.deep-sea` (below) | A job of its own; its page |
+| Sea slices | Pulse, slow changes | Built, `feed.atlas` (below) | A job of its own; its page |
 | Sea this month | Pulse, slow changes | Built, a step of `feed.deep-sea` (below) | The same |
 | Slow records | Pulse, slow changes | Built, one step each of `feed.ocean-heat`, `feed.sea-level` and `feed.acidity` (below) | The same |
 | Ocean floats | The count in "See it now" (route 1); route 10 serves positions | Built, a step of `feed.floats`: latest positions, the whole index each time | History of the count; a page that draws the positions; page |

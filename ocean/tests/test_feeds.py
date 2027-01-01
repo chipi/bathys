@@ -88,6 +88,13 @@ def test_a_figure_is_built_with_its_claims(tmp_path: Path, monkeypatch: pytest.M
     assert "--claims" not in feeds._argv(feeds._figure("pulse"))
 
 
+def test_the_atlas_server_down_holds_back_nothing_else() -> None:
+    beside = [name for name, feed in feeds.FEEDS.items() if ("sea-slices",) in feed.steps]
+
+    assert beside == ["feed.atlas"]
+    assert feeds.FEEDS["feed.atlas"] == feeds.Feed((("sea-slices",),))
+
+
 def test_every_source_s_records_are_written_by_one_feed() -> None:
     told = [
         step[-1]
@@ -127,7 +134,7 @@ def test_every_source_with_records_is_in_the_platform_s_list_in_review() -> None
 
 
 def test_a_source_whose_numbers_are_old_is_quiet_though_its_feed_runs() -> None:
-    assert set(sources_report.SOURCES) == set(feeds.FEEDS)
+    assert set(sources_report.SOURCES) == set(feeds.FEEDS) - {"feed.atlas"}
     assert sources_report._of_fraction("2026.5") == date(2026, 7, 2)
     line = sources_report.Line("sea-level", "succeeded", SLOT, False, None, True, "")
     assert str(line).startswith("QUIET sea-level")

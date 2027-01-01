@@ -6,7 +6,8 @@ data_jobs:
   - {name: sea-level, cron: "0 9 * * *", kind: feed.sea-level}
   - {name: ocean-heat, cron: "15 9 * * *", kind: feed.ocean-heat}
   - {name: acidity, cron: "30 9 * * *", kind: feed.acidity}
-  - {name: deep-sea, cron: "0 10 * * mon", kind: feed.deep-sea}
+  - {name: atlas, cron: "0 10 * * mon", kind: feed.atlas}
+  - {name: deep-sea, cron: "30 10 * * mon", kind: feed.deep-sea}
   - {name: floats, cron: "0 12 * * *", kind: feed.floats}
   - {name: temperature, cron: "0 13 * * *", kind: feed.temperature}
   - {name: sea-ice, cron: "0 16 * * *", kind: feed.sea-ice}

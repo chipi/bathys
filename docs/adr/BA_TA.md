@@ -1690,7 +1690,8 @@ Each source is a feed, one data job of the platform's (ADR-033). The schedule is
 | Job | Runs at | Steps |
 |---|---|---|
 | `feed.sea-level`, `feed.ocean-heat`, `feed.acidity` | daily 09:00, 09:15, 09:30 | `slow-records --only` its record, then `records-write` |
-| `feed.deep-sea` | Mondays 10:00 | `sea-slices`, `sea-this-month`, `sea-under`, `records-write` |
+| `feed.atlas` | Mondays 10:00 | `sea-slices`; nothing to fetch while the edition held stands |
+| `feed.deep-sea` | Mondays 10:30 | `sea-this-month`, `sea-under`, `records-write` |
 | `feed.floats` | daily 12:00 | `argo-index`, `ocean-floats` |
 | `feed.temperature` | daily 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`; then, each whether or not another failed, `interactive-build` for `el-nino-peru`, `sea-surface-years` and `pulse`, and `records-write` for the sea surface, marine heatwaves and El Niño |
 | `feed.sea-ice` | daily 16:00 | `sea-ice`, `records-write` for both poles |

@@ -45,7 +45,8 @@ def _reef_day(conn: Connection) -> date | None:
 
 
 #: How the newest day a feed holds is read, and how many days old it may be before its source is
-#: quiet: what the provider's own pace gives, and some more.
+#: quiet: what the provider's own pace gives, and some more. The atlas has none: its numbers are
+#: averages of decades, and a new edition takes years.
 SOURCES: dict[str, tuple[Callable[[Connection], date | None], int]] = {
     "feed.sea-level": (_newest("sea-level", _of_fraction), 200),
     "feed.ocean-heat": (_newest("heat-700-quarter", _of_fraction), 300),

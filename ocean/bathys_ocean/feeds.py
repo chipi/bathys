@@ -74,9 +74,9 @@ FEEDS = {
     "feed.sea-ice": Feed((("sea-ice",),), _told("sea-ice-arctic", "sea-ice-antarctic")),
     "feed.reef-heat": Feed((("reef-heat",), *_told("reef-heat"))),
     "feed.floats": Feed((("argo-index",), ("ocean-floats",))),
-    "feed.deep-sea": Feed(
-        (("sea-slices",), ("sea-this-month",), ("sea-under",), *_told("under-the-equator"))
-    ),
+    # Apart from the floats' maps: another server's, and it changes only with a new edition.
+    "feed.atlas": Feed((("sea-slices",),)),
+    "feed.deep-sea": Feed((("sea-this-month",), ("sea-under",), *_told("under-the-equator"))),
     "feed.sea-level": Feed((("slow-records", "--only", "sea-level"), *_told("sea-level"))),
     "feed.ocean-heat": Feed((("slow-records", "--only", "sea-heat"), *_told("ocean-heat"))),
     "feed.acidity": Feed((("slow-records", "--only", "sea-acidity"), *_told("acidity"))),
