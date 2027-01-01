@@ -50,3 +50,11 @@ read-only into the public server.
 
 This is for local use and tests. It sets no limit per address and no TLS; deployment lives outside this
 repository.
+
+## The API image
+
+`api.Dockerfile` is the one image of the API, the feeds worker and the jobs: the platform at the commit in
+`PLATFORM_REF` with the Bathys extension, and no content. The workflow `.github/workflows/api-image.yml` builds
+it on GitHub for amd64 and arm64, each on its own machine, starts each once, and publishes both under one tag
+per code commit: `ghcr.io/<owner>/bathys-api:<full sha>` and `:<first 12>`. It runs on every push to `main`, on
+every `v` tag, and by hand for any ref. A deployment pulls the image by that tag.

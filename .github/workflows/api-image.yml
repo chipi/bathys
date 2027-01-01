@@ -1,0 +1,98 @@
+# The API image, built on GitHub for both machines it runs on (amd64 and arm64) and published to GHCR
+# as one manifest, tagged by the code commit: ghcr.io/<owner>/bathys-api:<full sha> and :<first 12>.
+# A deployment pulls it by that tag; nothing is built on a server. Each architecture is built on its own
+# runner, natively, and is started once before it is pushed.
+name: API image
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'The commit, branch or tag to build (empty: the one dispatched from)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: api-image-${{ github.event.inputs.ref || github.sha }}
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/bathys-api
+
+jobs:
+  build:
+    name: build (${{ matrix.arch }})
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    outputs:
+      sha: ${{ steps.refs.outputs.sha }}
+      platform: ${{ steps.refs.outputs.platform }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.ref || github.sha }}
+          path: bathys
+      - name: The commits
+        id: refs
+        run: |
+          sha=$(git -C bathys rev-parse HEAD)
+          platform=$(tr -d '[:space:]' < bathys/PLATFORM_REF)
+          [ ${#platform} = 40 ] || { echo "::error::PLATFORM_REF is not one full commit"; exit 1; }
+          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
+          echo "platform=${platform}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: chipi/podcast_scraper
+          ref: ${{ steps.refs.outputs.platform }}
+          path: platform-src
+      - name: The build context
+        run: |
+          mkdir -p context/platform context/bathys
+          git -C platform-src archive HEAD pyproject.toml README.md src | tar -x -C context/platform
+          git -C bathys archive HEAD ocean/bathys_ocean ocean/pyproject.toml schema PLATFORM_REF | tar -x -C context/bathys
+      - name: Build
+        run: |
+          docker build --pull -f bathys/stack/api.Dockerfile \
+            --label "org.opencontainers.image.revision=${{ steps.refs.outputs.sha }}" \
+            --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+            --label "bathys.platform_ref=${{ steps.refs.outputs.platform }}" \
+            -t "${IMAGE}:${{ steps.refs.outputs.sha }}-${{ matrix.arch }}" context
+      - name: It starts and knows its extension
+        run: |
+          docker run --rm "${IMAGE}:${{ steps.refs.outputs.sha }}-${{ matrix.arch }}" python -c \
+            "import platform, podcast_scraper.cli, bathys_ocean; print(platform.machine(), bathys_ocean.__file__)"
+      - name: Push
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "${IMAGE}:${{ steps.refs.outputs.sha }}-${{ matrix.arch }}"
+
+  manifest:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: One tag for both machines
+        run: |
+          sha=${{ needs.build.outputs.sha }}
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker buildx imagetools create -t "${IMAGE}:${sha}" -t "${IMAGE}:${sha:0:12}" \
+            "${IMAGE}:${sha}-amd64" "${IMAGE}:${sha}-arm64"
+          docker buildx imagetools inspect "${IMAGE}:${sha}"
+          {
+            echo "### ${IMAGE}:${sha}"
+            echo "Also \`${sha:0:12}\`. Platform ${{ needs.build.outputs.platform }}; linux/amd64 and linux/arm64."
+          } >> "$GITHUB_STEP_SUMMARY"
