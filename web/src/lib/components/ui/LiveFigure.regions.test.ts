@@ -34,7 +34,7 @@ describe('a figure of a coast', () => {
 		const [caption, drawer] = parts(california);
 
 		expect(caption).toContain('12.3 °C');
-		expect(caption).toContain('as of 10 Mar 1999 · preliminary · NOAA OISST v2.1');
+		expect(caption).toContain('As of 10 Mar 1999 · preliminary · NOAA OISST v2.1');
 		for (const said of [caption, drawer]) {
 			expect(said).toContain('off northern California, 38°N to 42°N, within 100 km of the coast');
 			expect(said).toContain('weighted by area');
@@ -63,7 +63,7 @@ describe('a figure of a coast', () => {
 	it('does not call a final day preliminary', () => {
 		const [caption] = parts(california, [record(2, '1999-03-10'), record(1, '1999-03-03')]);
 
-		expect(caption).toContain('as of 10 Mar 1999 · NOAA OISST v2.1');
+		expect(caption).toContain('As of 10 Mar 1999 · NOAA OISST v2.1');
 		expect(caption).not.toContain('preliminary');
 	});
 

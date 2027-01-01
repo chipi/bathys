@@ -59,7 +59,7 @@ describe('here today', () => {
 		const shown = text(block());
 
 		expect(shown).toContain('The sea here unavailable OISST v2.1');
-		expect(shown).not.toMatch(/°C|as of/);
+		expect(shown).not.toMatch(/°C|As of/);
 		expect(fetch).not.toHaveBeenCalled();
 	});
 
@@ -77,8 +77,8 @@ describe('here today', () => {
 
 		expect(shown).toContain('27.3 °C');
 		expect(shown).toContain('0.8 °C above the 1971–2000 average for this day');
-		expect(shown.match(/as of 10 Mar 1999 · NOAA OISST v2\.1/g)).toHaveLength(2);
-		expect(shown).not.toMatch(/\b(current|late) as of/);
+		expect(shown.match(/As of 10 Mar 1999 · NOAA OISST v2\.1/g)).toHaveLength(2);
+		expect(shown).not.toMatch(/\b(current|late) As of/);
 		expect(shown).toContain('TEST DATA: made up for a test');
 		expect(shown).toContain('a square about 25 km across');
 		expect(shown).not.toContain('nearest sea square');
@@ -103,8 +103,8 @@ describe('here today', () => {
 			block(answered({ surface_state: 'late', evidence: [record(2, '1999-03-10', 'preliminary')] }))
 		);
 
-		expect(shown.match(/as of 10 Mar 1999/g)).toHaveLength(2);
-		expect(shown).not.toMatch(/\b(current|late) as of/);
+		expect(shown.match(/As of 10 Mar 1999/g)).toHaveLength(2);
+		expect(shown).not.toMatch(/\b(current|late) As of/);
 		expect(shown).toContain('preliminary');
 	});
 
@@ -188,7 +188,7 @@ describe('the heatwave line of here today', () => {
 		const shown = line();
 
 		expect(shown).toContain('In a marine heatwave since 27 Jan 1999: 43 days, strong');
-		expect(shown).toContain('as of 10 Mar 1999 · against 1982–2011');
+		expect(shown).toContain('As of 10 Mar 1999 · against 1982–2011');
 		expect(shown).toContain('preliminary');
 		expect(shown).not.toContain('from this place');
 	});

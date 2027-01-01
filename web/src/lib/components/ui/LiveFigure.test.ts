@@ -35,8 +35,8 @@ describe('a figure that arrives at run time', () => {
 		const shown = text(html({ figure: sst, evidence: today.evidence }));
 
 		expect(shown).toContain('18.5 °C');
-		expect(shown).not.toMatch(/\b(current|late) as of/);
-		expect(shown).toContain('as of 10 Mar 1999 · NOAA OISST v2.1');
+		expect(shown).not.toMatch(/\b(current|late) As of/);
+		expect(shown).toContain('As of 10 Mar 1999 · NOAA OISST v2.1');
 		expect(shown).toContain('+0.50 °C on a week earlier');
 	});
 
@@ -64,8 +64,8 @@ describe('a figure that arrives at run time', () => {
 	it('keeps the day of a late value and does not say that it is late', () => {
 		const shown = text(html({ figure: { ...sst, state: 'late' }, evidence: today.evidence }));
 
-		expect(shown).toContain('as of 10 Mar 1999');
-		expect(shown).not.toMatch(/\b(current|late) as of/);
+		expect(shown).toContain('As of 10 Mar 1999');
+		expect(shown).not.toMatch(/\b(current|late) As of/);
 		expect(shown).toContain('18.5 °C');
 	});
 

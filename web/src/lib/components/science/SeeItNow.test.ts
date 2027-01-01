@@ -65,8 +65,8 @@ describe('See it now', () => {
 		const [temperature, departure] = values(body);
 
 		expect(temperature).toContain('18.5 °C');
-		expect(temperature).toContain('as of 10 Mar 1999');
-		expect(temperature).not.toMatch(/\b(current|late) as of/);
+		expect(temperature).toContain('As of 10 Mar 1999');
+		expect(temperature).not.toMatch(/\b(current|late) As of/);
 		expect(temperature).not.toContain('against');
 		expect(departure).toContain('+0.6 °C');
 		expect(departure).toContain('10 Mar 1999 · against 1971–2000 · NOAA OISST');
@@ -75,8 +75,8 @@ describe('See it now', () => {
 
 	it('dates late values without saying so, and shows none where none is held', () => {
 		for (const value of values(box(SEA, answered(todayWith({ state: 'late' }))))) {
-			expect(value).toContain('as of 10 Mar 1999');
-			expect(value).not.toMatch(/\b(current|late) as of/);
+			expect(value).toContain('As of 10 Mar 1999');
+			expect(value).not.toMatch(/\b(current|late) As of/);
 		}
 		const none = box(SEA, answered(unheld));
 		expect(values(none)).toEqual(Array(2).fill('unavailable No value is held.'));

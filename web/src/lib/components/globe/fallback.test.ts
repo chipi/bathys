@@ -94,7 +94,7 @@ describe('the state mark of a day', () => {
 		];
 		for (const body of bodies) {
 			expect(body).not.toContain('st-current');
-			expect(body).toContain('as of 4 Mar 1999');
+			expect(body).toContain('As of 4 Mar 1999');
 		}
 	});
 });

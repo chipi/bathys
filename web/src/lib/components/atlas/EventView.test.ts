@@ -48,8 +48,8 @@ describe('an event', () => {
 		expect(shown).toContain('severe');
 		expect(shown).toContain('+1.2 °C above the 1982–2011 average');
 		expect(shown).toContain('2 Feb 1999');
-		expect(shown).toContain('as of 10 Mar 1999');
-		expect(shown).not.toMatch(/\b(current|late) as of/);
+		expect(shown).toContain('As of 10 Mar 1999');
+		expect(shown).not.toMatch(/\b(current|late) As of/);
 		expect(shown).toContain('preliminary');
 	});
 
@@ -95,7 +95,7 @@ describe('an event day by day', () => {
 		expect(shown).toContain('Day by day');
 		expect(shown).toContain('1 Jan 1999');
 		expect(shown).toContain('Largest 9 Mar 1999 900,000 km²');
-		expect(shown).toContain('as of 9 Mar 1999 · NOAA OISST v2.1');
+		expect(shown).toContain('As of 9 Mar 1999 · NOAA OISST v2.1');
 		expect(shown).not.toContain('a week back');
 	});
 
