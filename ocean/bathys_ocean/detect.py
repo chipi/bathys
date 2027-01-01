@@ -813,14 +813,16 @@ def _lead_in(
     if not born:
         return
     weight = area[at]
-    for day, sst, mean, p90, err in recent:
-        if day < show_from:
-            continue
-        anomaly = _means(of, weight, (sst - mean)[at].astype(np.float64), len(born))
-        threshold = _means(of, weight, (p90 - mean)[at].astype(np.float64), len(born))
-        error = _means(of, weight, err[at].astype(np.float64), len(born))
-        for k, track in enumerate(born):
-            track.lead.append((day, float(anomaly[k]), float(threshold[k]), _optional(error[k])))
+    shown = [held for held in recent if held[0] >= show_from]
+    # One tuple of days for every track born today, and one block of values cut into a row a track.
+    days = tuple(held[0] for held in shown)
+    values = np.empty((len(born), len(shown), 3), dtype=np.float64)
+    for d, (day, sst, mean, p90, err) in enumerate(shown):
+        values[:, d, 0] = _means(of, weight, (sst - mean)[at].astype(np.float64), len(born))
+        values[:, d, 1] = _means(of, weight, (p90 - mean)[at].astype(np.float64), len(born))
+        values[:, d, 2] = _means(of, weight, err[at].astype(np.float64), len(born))
+    for k, track in enumerate(born):
+        track.lead = resume.Lead(days, values[k].copy())
 
 
 def _match(

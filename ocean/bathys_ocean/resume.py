@@ -41,6 +41,41 @@ _CODE = (
 )
 
 
+class Lead:
+    """A track's lead-in: its days, one tuple shared by the tracks born on the same day, and a
+    ``(days, 3)`` float64 array of the anomaly, the threshold and the error, NaN where a day has no
+    error. It reads as the rows ``(day, anomaly, threshold, error or None)`` it replaces: a list of
+    such tuples held some 0.5 GB over a full run."""
+
+    __slots__ = ("days", "values")
+
+    def __init__(self, days: tuple = (), values: np.ndarray | None = None) -> None:
+        self.days = days
+        self.values = np.empty((0, 3)) if values is None else values
+
+    @classmethod
+    def of_rows(cls, rows) -> Lead:
+        rows = list(rows)
+        values = np.array(
+            [
+                [anomaly, threshold, np.nan if err is None else err]
+                for _, anomaly, threshold, err in rows
+            ],
+            dtype=np.float64,
+        ).reshape(-1, 3)
+        return cls(tuple(day for day, *_ in rows), values)
+
+    def __iter__(self):
+        for day, (anomaly, threshold, err) in zip(self.days, self.values):
+            yield day, float(anomaly), float(threshold), float(err) if np.isfinite(err) else None
+
+    def __len__(self) -> int:
+        return len(self.days)
+
+    def __eq__(self, other) -> bool:
+        return isinstance(other, Lead) and list(self) == list(other)
+
+
 @dataclass
 class Track:
     """What is kept of a track besides what the tracker keeps."""
@@ -50,7 +85,7 @@ class Track:
     severity: int | None = None
     largest: float = 0.0
     shape: tuple | None = None
-    lead: list = field(default_factory=list)
+    lead: Lead = field(default_factory=Lead)
 
 
 @dataclass
@@ -206,7 +241,7 @@ def load(
                 severity,
                 largest,
                 None if shape is None else tuple(shape),
-                [(_day(day), *values) for day, *values in lead],
+                Lead.of_rows((_day(day), *values) for day, *values in lead),
             )
             for no, peak, on, severity, largest, shape, lead in data["tracks"]
         },
