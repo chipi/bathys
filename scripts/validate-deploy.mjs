@@ -8,7 +8,8 @@
 // full: quick, then every page reached by links from the home page (a few of each kind of event page), and every
 // internal link those pages hold. A WARN is reported and never fails the run; a FAIL makes the exit status 1.
 // The settings can also come from the environment: VALIDATE_URL, VALIDATE_TIER, VALIDATE_EXPECT_CODE,
-// VALIDATE_EXPECT_CONTENT, VALIDATE_JSON; VALIDATE_CHROMIUM names a Chromium of the host's own.
+// VALIDATE_EXPECT_CONTENT, VALIDATE_JSON; VALIDATE_CHROMIUM names a Chromium of the host's own, and
+// VALIDATE_WORKERS the browsers of the full tier at once (3).
 
 import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
@@ -38,6 +39,8 @@ const CLOSED = ["/api/app/admin/users", "/docs", "/metrics", "/api/docs", "/open
 const SAMPLED = [/^\/atlas\/event\/[^/]+$/];
 const PER_SAMPLE = 3;
 const STALE_DAYS = 3;
+// Browsers of the full tier at once; each draws its WebGL on one core.
+const WORKERS = Math.max(1, Number(process.env.VALIDATE_WORKERS) || 3);
 
 const results = [];
 const note = (level, check, detail = "") => {
@@ -114,20 +117,24 @@ function watch(page) {
   };
 }
 
-// Loads a page, scrolls it through so that what draws on sight is drawn, and judges what it did.
+// Loads a page, scrolls it through so that what draws on sight is drawn, and judges what it did. The first pages
+// are given time to finish drawing; the crawl's pages only to load, as their drawing is not judged.
 async function visit(page, take, path, { strict = true } = {}) {
   take();
   let status = "none";
+  const pace = strict ? { idle: 15_000, step: 700, pause: 250, settle: 1_000 } : { idle: 5_000, step: 1_400, pause: 80, settle: 200 };
   try {
-    const response = await page.goto(BASE + path, { waitUntil: "networkidle", timeout: 60_000 });
+    const response = await page.goto(BASE + path, { waitUntil: "load", timeout: 60_000 });
     status = response?.status() ?? "none";
+    // The globe and the models keep fetching while they draw: the network may never fall quiet.
+    await page.waitForLoadState("networkidle", { timeout: pace.idle }).catch(() => {});
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
-    for (let y = 0; y < Math.min(height, 20_000); y += 700) {
+    for (let y = 0; y < Math.min(height, 20_000); y += pace.step) {
       await page.evaluate((to) => window.scrollTo(0, to), y);
-      await page.waitForTimeout(250);
+      await page.waitForTimeout(pace.pause);
     }
-    await page.waitForLoadState("networkidle").catch(() => {});
-    await page.waitForTimeout(1_000);
+    await page.waitForLoadState("networkidle", { timeout: pace.idle }).catch(() => {});
+    await page.waitForTimeout(pace.settle);
   } catch (error) {
     return fail(`${path} loads`, error.message.split("\n")[0].slice(0, 120));
   }
@@ -192,51 +199,75 @@ async function interactions(page, take) {
 }
 
 // Every page reached by links from the home page, a few of each sampled kind, and every internal link they hold.
-async function everything(page, take) {
+// Each worker is a browser of its own: a browser draws through one GPU process, and in software that is one core.
+async function everything() {
   const queue = ["/"];
   const seen = new Set(queue);
   const sampled = new Map();
   const links = new Map();
   let pages = 0;
-  while (queue.length) {
-    const path = queue.shift();
-    await visit(page, take, path, { strict: false });
-    pages += 1;
-    const hrefs = await page
-      .$$eval("a[href^='/']", (anchors) => anchors.map((a) => a.getAttribute("href")))
-      .catch(() => []);
-    for (const raw of hrefs) {
-      const href = raw.split("#")[0].split("?")[0];
-      if (!href) continue;
-      if (!links.has(href)) links.set(href, path);
-      if (seen.has(href) || /\.[a-z0-9]{2,5}$/i.test(href) || href.startsWith("/_app/")) continue;
-      const kind = SAMPLED.find((pattern) => pattern.test(href));
-      if (kind) {
-        const count = sampled.get(kind) ?? 0;
-        if (count >= PER_SAMPLE) continue;
-        sampled.set(kind, count + 1);
+  let busy = 0;
+  async function worker() {
+    const own = await launch();
+    const page = await (await own.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+    const take = watch(page);
+    try {
+      for (;;) {
+        const path = queue.shift();
+        if (!path) {
+          if (!busy) return;
+          await new Promise((resolve) => setTimeout(resolve, 200));
+          continue;
+        }
+        busy += 1;
+        await visit(page, take, path, { strict: false });
+        pages += 1;
+        const hrefs = await page
+          .$$eval("a[href^='/']", (anchors) => anchors.map((a) => a.getAttribute("href")))
+          .catch(() => []);
+        for (const raw of hrefs) {
+          const href = raw.split("#")[0].split("?")[0];
+          if (!href) continue;
+          if (!links.has(href)) links.set(href, path);
+          if (seen.has(href) || /\.[a-z0-9]{2,5}$/i.test(href) || href.startsWith("/_app/")) continue;
+          const kind = SAMPLED.find((pattern) => pattern.test(href));
+          if (kind) {
+            const count = sampled.get(kind) ?? 0;
+            if (count >= PER_SAMPLE) continue;
+            sampled.set(kind, count + 1);
+          }
+          seen.add(href);
+          queue.push(href);
+        }
+        busy -= 1;
       }
-      seen.add(href);
-      queue.push(href);
+    } finally {
+      await own.close();
     }
   }
-  pass("every linked page was visited", `${pages} pages`);
+  await Promise.all(Array.from({ length: WORKERS }, worker));
+  pass("every linked page was visited", `${pages} pages, ${WORKERS} browsers`);
+  const targets = [...links].filter(([href]) => !SAMPLED.some((pattern) => pattern.test(href)) || seen.has(href));
   let broken = 0;
-  for (const [href, from] of links) {
-    if (SAMPLED.some((pattern) => pattern.test(href)) && !seen.has(href)) continue;
-    const { status } = await fetched(href, { method: "GET" });
-    if (status >= 400) {
-      broken += 1;
-      fail(`${href} answers`, `status ${status}, linked from ${from}`);
-    }
+  for (let at = 0; at < targets.length; at += 8) {
+    const answers = await Promise.all(targets.slice(at, at + 8).map(([href]) => fetched(href, { method: "GET" })));
+    answers.forEach(({ status }, i) => {
+      if (status >= 400) {
+        broken += 1;
+        const [href, from] = targets[at + i];
+        fail(`${href} answers`, `status ${status}, linked from ${from}`);
+      }
+    });
   }
-  if (!broken) pass("every internal link answers", `${links.size} links`);
+  if (!broken) pass("every internal link answers", `${targets.length} links`);
 }
 
-const browser = await chromium.launch({
-  executablePath: process.env.VALIDATE_CHROMIUM || undefined,
-  args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader"],
-});
+const launch = () =>
+  chromium.launch({
+    executablePath: process.env.VALIDATE_CHROMIUM || undefined,
+    args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader"],
+  });
+const browser = await launch();
 const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
 const take = watch(page);
 try {
@@ -245,7 +276,7 @@ try {
   await figures();
   for (const path of FIRST) await visit(page, take, path);
   await interactions(page, take);
-  if (arg.tier === "full") await everything(page, take);
+  if (arg.tier === "full") await everything();
 } catch (error) {
   fail("the check ran to its end", error.message.split("\n")[0]);
 } finally {

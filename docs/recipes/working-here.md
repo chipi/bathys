@@ -110,8 +110,9 @@ share cards and needs Pillow, in `ocean/.venv` or the system's Python.
 ## After a deploy
 
 `scripts/validate-deploy.mjs` checks a deployed site from outside, in a real browser, and ends on
-`VALIDATE PASS` or `VALIDATE FAIL`. It runs after every deploy and by hand; the deployment's own workflow, which
-lives outside this repository, gives it the address and the two commits it expects.
+`VALIDATE PASS` or `VALIDATE FAIL`. The quick tier runs after every deploy, as its smoke test; the full tier runs
+by hand. The deployment's own workflow, which lives outside this repository, gives it the address and the two
+commits it expects.
 
 ```bash
 npm ci && npx playwright install chromium        # once, at the repository root
@@ -119,14 +120,16 @@ node scripts/validate-deploy.mjs --url <address> --expect-code <sha> --expect-co
 node scripts/validate-deploy.mjs --url <address> --tier full --json report.json
 ```
 
-- `quick`, the default, takes a few minutes. It reads `release.json` against the expected commits, the
+- `quick`, the default, takes about a minute. It reads `release.json` against the expected commits, the
   `noindex` header and the closed paths (the admin API, `/docs`, `/metrics`), the API's figures of today, and the
   first pages a visitor reaches. Each page is scrolled through, so that a map drawn on sight is drawn, and fails
   on a failed request, a page error, or a map or figure that never finished. It also checks that the globe loads
   its tiles, a model draws, search finds an entry, and an Atlas card opens its entry and closes on Escape.
 - `full` adds every page reached by links from the home page, three of the event pages that stand for all, and
   every internal link those pages hold. These pages fail on their status, a failed request or a page error; the
-  check for unfinished maps and figures stays with the first pages, where a missing value is always a fault.
+  check for unfinished maps and figures stays with the first pages, where a missing value is always a fault. It
+  crawls in `VALIDATE_WORKERS` browsers at once, three by default: a browser draws its WebGL through one process,
+  on one core where there is no graphics card. On 1.1.0, 576 pages took about seven minutes.
 - A `WARN` never fails the run. The one warning is a newest figure more than three days old: stale data, not a
   broken site.
 - `VALIDATE_CHROMIUM` names a Chromium the host already has, in place of Playwright's own.
