@@ -25,6 +25,7 @@ and for someone without.
 | Send content | `make content-push` | here, after committing in the clones |
 | Prove what the stores hold | `make content-verify` | here |
 | Build a release | `make release-build` | here |
+| Check a deployed site in a browser | `node scripts/validate-deploy.mjs --url <address>` | here, or after a deploy |
 
 Every build and check prints, as its first line, the content it runs on:
 
@@ -105,6 +106,30 @@ the verdict (`AGENTS.md`, "Checks"). Where code and content need each other, the
 `release.json`. It refuses the sample, a folder inside this repository, and a clone with uncommitted or unpushed
 work. The message says which. With the site's address set (`PUBLIC_BATHYS_SITE_URL`), the build also draws the
 share cards and needs Pillow, in `ocean/.venv` or the system's Python.
+
+## After a deploy
+
+`scripts/validate-deploy.mjs` checks a deployed site from outside, in a real browser, and ends on
+`VALIDATE PASS` or `VALIDATE FAIL`. It runs after every deploy and by hand; the deployment's own workflow, which
+lives outside this repository, gives it the address and the two commits it expects.
+
+```bash
+npm ci && npx playwright install chromium        # once, at the repository root
+node scripts/validate-deploy.mjs --url <address> --expect-code <sha> --expect-content <sha>
+node scripts/validate-deploy.mjs --url <address> --tier full --json report.json
+```
+
+- `quick`, the default, takes a few minutes. It reads `release.json` against the expected commits, the
+  `noindex` header and the closed paths (the admin API, `/docs`, `/metrics`), the API's figures of today, and the
+  first pages a visitor reaches. Each page is scrolled through, so that a map drawn on sight is drawn, and fails
+  on a failed request, a page error, or a map or figure that never finished. It also checks that the globe loads
+  its tiles, a model draws, search finds an entry, and an Atlas card opens its entry and closes on Escape.
+- `full` adds every page reached by links from the home page, three of the event pages that stand for all, and
+  every internal link those pages hold. These pages fail on their status, a failed request or a page error; the
+  check for unfinished maps and figures stays with the first pages, where a missing value is always a fault.
+- A `WARN` never fails the run. The one warning is a newest figure more than three days old: stale data, not a
+  broken site.
+- `VALIDATE_CHROMIUM` names a Chromium the host already has, in place of Playwright's own.
 
 ## The platform pin
 
