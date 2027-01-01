@@ -449,11 +449,12 @@ route 21), the day file (`/day-files/{day}?rev=`), the days held (`/days?from=&t
 and evidence (`/days/{day}`, route 27) and the Argo floats in a box
 (`/layers/floats?bbox=west,south,east,north`, route 10), and the data products' answers (`/watch`, `/watch/{id}` and
 `/watch/{id}/map?rev=`, routes 31 to 33; RFC-023).
-A value's `state` is `late` when its day is more than 3 days old, or when the job that writes what is served has not
-succeeded for more than 2 days (RFC-001 §6): `series-build` (`oisst.aggregate`) for `/today` and `/series`;
+A value's `state` is `late` when its day is more than 11 days old, or when the job that writes what is served has not
+succeeded for more than 8 days (RFC-001 §6): `series-build` (`oisst.aggregate`) for `/today` and `/series`;
 `days-load` (`oisst.daily`) or `day-file` (`dayfile.write`) for `/days`; `argo-index` (`argo.index`) for
 `/layers/floats` and the count of floats. On `/datasets`, OISST asks the fetch (`oisst.daily`) and the Argo index asks `argo-index`
-(`argo.index`); any other dataset there is `current` while it is held. `series-build` with nothing to build writes no
+(`argo.index`); any other dataset there has the `state` `current` while it is held. `/datasets` also gives each dataset's newest
+day, its `status` (whose delay it is) and how often we ask (TA §contracts/dataset-status). `series-build` with nothing to build writes no
 run row, so it does not count as a success.
 
 The server refuses to open a database that is behind the newest migration, so run `db upgrade` after pulling.

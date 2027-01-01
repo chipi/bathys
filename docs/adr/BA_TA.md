@@ -245,11 +245,40 @@ platform's share-card seam cannot (D79; run and failed, step 14):
 A route says a block's state, current, late or unavailable (D35;
 §contracts/route-table). A thing with no source or with unread terms is not
 "unavailable": it is absent (D19).
-A reader page says only where a value is unavailable, and the data catalogue at
-`/data` says current and late too.
+A reader page says only where a value is unavailable; the data catalogue at
+`/data` says each dataset's status, which route 21 works out.
 
 Guided tours and their narration are not in V1; they come after it (D18;
 RFC-008).
+
+### dataset-status
+
+Route 21 says of each dataset the day of its newest value (`newest_day`), whose
+delay there is (`status`) and how often its provider is asked (`asks`). `status`
+is `unavailable` with no newest value; else `delayed` when no run of the
+dataset's jobs has succeeded in time, which is our delay; else `waiting` when
+the value is older than allowed, which is the provider's; else `current`. A
+value or a run exactly as old as allowed is on time. The page words them "up to
+date", "waiting for" the provider, "update delayed" and "unavailable".
+
+| Dataset | Feed | Value allowed | Run allowed | `asks` |
+|---|---|---|---|---|
+| OISST | `feed.temperature` | 11 days | 8 days | `weekly` |
+| Argo profile index | `feed.floats` | 11 days | 8 days | `twice-weekly` |
+| Sea Ice Index | `feed.sea-ice` | 11 days | 8 days | `weekly` |
+| Coral Reef Watch | `feed.reef-heat` | 11 days | 8 days | `weekly` |
+| Argo, mapped by month | `feed.deep-sea` | 80 days | 8 days | `weekly` |
+| Sea level | `feed.sea-level` | 200 days | 8 days | `weekly` |
+| Ocean heat content | `feed.ocean-heat` | 300 days | 95 days | `quarterly` |
+| Surface CO2 at Station ALOHA | `feed.acidity` | 1000 days | 8 days | `weekly` |
+| World Ocean Atlas | `feed.atlas` | no rule | no rule | `edition` |
+| Any other: loaded once | none | no rule | no rule | null |
+
+The daily sources follow RFC-001 §6. The others take their allowance from what
+`sources-report` calls quiet and from their feed's pace, and `asks` is read from
+`feeds.yaml`. The newest day of a dataset that is not daily is the day of its
+newest number, where `period_end` can be the end of that number's year. With no
+rule `status` is null and the page says the day alone.
 
 ### craft-model
 
@@ -700,7 +729,7 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 11 | `/layers/sightings` | Globe biodiversity layer | `ocean_sighting` | weekly | Proposed |
 | 14 | `/protected-areas/at` | A press on the Globe's protected-areas layer | `ocean_protected_area` | monthly | Run, step 11 |
 | 17 | `/release` | The deploy check that site and rows come from one commit | `ocean_import` | on import | Run, step 6 |
-| 21 | `/datasets` | Sources, the "Freshness" column | `ocean_dataset`, `ocean_evidence`, `ocean_run` | daily | Built |
+| 21 | `/datasets` | Sources, the "Freshness" column and how often we ask | `ocean_dataset`, `ocean_evidence`, `ocean_run` | daily | Built |
 | 22 | `/maps/{variable}/{day}/{rev}/globe.png` | Pulse's globe picture | rendered files | never under one `rev` | Proposed |
 | 23 | `/month` | Pulse, "This month in the ocean": the strip of six sources (D34) | `ocean_month_item`, `ocean_event`, `ocean_run` | daily | Proposed |
 | 24 | `/events/{event_id}/card.png` | A link preview: the event's share picture (D79) | `ocean_event`, `ocean_evidence`, `ocean_dataset` | when the event changes | Proposed |
@@ -770,7 +799,7 @@ As the code serves them. A 404 body is `{"detail": ...}`.
 | 10 | Each float held, at the position of its latest profile: the newest in the index last loaded, within the 30 days that end at that index's newest profile. Without `bbox`, the whole world. A `bbox` that is not four numbers in range, with `south` below `north` and `west` other than `east`, is a 422 with `no-store`. At most 6,000 floats, newest profile first, with `truncated`; the fleet is about 4,000 (BA-03 §1.5). `evidence[]` is the one record of the index file, and empty where the box holds no float. With the dataset not cleared, or no float held, `floats` is empty and `state` `unavailable`. Otherwise `state` is RFC-001's rule for daily sources on the newest profile held, wherever the box is, asking the runs of `argo.index` (`argo-index`). Daily class, `ETag` and 304; 503 as route 26 |
 | 14 | §contracts/point-lookup. At most 50 areas, lowest id first, with no `truncated` mark. `state` is `unavailable` when no area of a cleared dataset is held at all, else `current`, so an empty list means no area here only where there are areas to look in. `public, max-age=3600, s-maxage=86400` |
 | 17 | The newest import run that `succeeded`; a failed run also leaves a row and is skipped. 404 when none has succeeded. `no-store` |
-| 21 | One entry per dataset row whose `show` is `yes` and that has evidence, ordered by `provider` and `dataset_id`; any other dataset is absent. `retrieved_at` is the newest of its evidence, `period_end` the latest `period_end`, or `obs_date` where a record has none. `state` is RFC-001's rule for daily sources for the two datasets that have a daily job here, each on its `period_end`: OISST asks the runs of `oisst.daily`, the Argo profile index (`argo-gdac-profile-index`) those of `argo.index` (`argo-index`). No job is named for any other dataset, so it is `current` while it is held. Daily class, `ETag` and 304; 503 with `no-store` when the database is unreachable |
+| 21 | One entry per dataset row whose `show` is `yes` and that has evidence, ordered by `provider` and `dataset_id`; any other dataset is absent. `retrieved_at` is the newest of its evidence, `period_end` the latest `period_end`, or `obs_date` where a record has none. `state` is RFC-001's rule for daily sources for the two datasets that have a daily job here, each on its `period_end`: OISST asks the runs of `oisst.daily`, the Argo profile index (`argo-gdac-profile-index`) those of `argo.index` (`argo-index`). No job is named for any other dataset, so its `state` is `current` while it is held. `newest_day`, `status` and `asks` are §contracts/dataset-status's. Daily class, `ETag` and 304; 503 with `no-store` when the database is unreachable |
 | 25 | The day's newest file (`ETag` the revision, daily class); with `rev`, that file (`public, max-age=31536000, immutable`). 304 to `If-None-Match`. 404 with `no-store` for a day not written, a `rev` that is not 16 hex digits or not on disk, a dataset whose `show` is not `yes`, or a day whose evidence record is gone; 503 when the file cannot be read |
 | 26 | A day is held when its `current.json` names a revision that is on disk and the evidence of that day, of a dataset whose `show` is `yes`; any other day is not held, and a `current.json` that is absent or malformed is no error; one that exists and cannot be read is 503 with no caching. With no day held in the window, `state` is `unavailable`, the days are null and `missing` is empty. A window whose last held day is the newest day held has the state of that day under RFC-001's rule for daily sources, asking the runs of both jobs that write day files, `oisst.daily` (`days-load`) and `dayfile.write` (`day-file`), and taking the newest success of either; an earlier window is `current`. Daily class, `ETag` and 304; 503 when the database is unreachable or the folder of day files cannot be listed |
 | 27 | Held as for route 26, else 404 with `no-store`. `rev` and `evidence_id` are what one read of `current.json` names, and `product_state` is that record's, so a later record of the day in the database changes nothing until its file is written. A past day is `current`; the newest day held is `current` or `late`. Daily class and never immutable, as a final file replaces a preliminary one; `ETag` and 304; 503 as route 26 |
@@ -2229,7 +2258,7 @@ RFC row here.
 ## Changelog
 
 - v1.01 · 2027-01-01 · §contracts/scheduled-jobs: every source is asked once a week, the floats twice and ocean heat four times a year. A value is late after 11 days,
-  or 8 with no good run. No reader page says so: `ocean.report` sends a `feed_status` event for each feed. `map`: RFC-023 v0.7.
+  or 8 with no good run. No reader page says so: `ocean.report` sends a `feed_status` event for each feed. §contracts/dataset-status is new: route 21 gives `newest_day`, `status` and `asks`. `map`: RFC-023 v0.7.
 - v1.00 · 2027-01-01 · §contracts/curated-files: `standing.json`, the sentences that are true only for now.
 - v0.99 · 2027-01-01 · ADR-033 supersedes ADR-014: each source is a feed on the platform's worker.
   §components/platform and ocean-extension, §contracts/data-dictionary (`ocean_series_value`, `ocean_record`),

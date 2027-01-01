@@ -1,12 +1,11 @@
-<!-- The state of a value. A reader page says only that one is unavailable; `status` is the data
-catalogue's, which says current and late too. -->
+<!-- The mark of a value that is unavailable. No other state is said; the data catalogue has words of
+its own for a dataset’s status. -->
 <script lang="ts">
 	import { shell } from '#lib/strings/index.ts';
 
-	let { state, status = false }: { state: 'current' | 'late' | 'unavailable'; status?: boolean } =
-		$props();
+	let { state }: { state: 'current' | 'late' | 'unavailable' } = $props();
 </script>
 
-{#if status || state === 'unavailable'}
-	<b class={['st', state === 'unavailable' ? 'st-down' : `st-${state}`]}>{shell.state[state]}</b>
+{#if state === 'unavailable'}
+	<b class="st st-down">{shell.state.unavailable}</b>
 {/if}

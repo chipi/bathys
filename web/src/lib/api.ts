@@ -178,6 +178,11 @@ export interface HeldDataset {
 	retrieved_at: string;
 	period_end: string | null;
 	state: ValueState;
+	newest_day: string | null;
+	// Null for a dataset that cannot be late.
+	status: 'current' | 'waiting' | 'delayed' | 'unavailable' | null;
+	// How often its provider is asked; null for one that was loaded once.
+	asks: 'weekly' | 'twice-weekly' | 'quarterly' | 'edition' | null;
 }
 
 export interface Datasets {
@@ -356,7 +361,10 @@ const datasetsShape = shape({
 			short_name: optional(text),
 			retrieved_at: day,
 			period_end: orNull(day),
-			state
+			state,
+			newest_day: orNull(day),
+			status: orNull(oneOf('current', 'waiting', 'delayed', 'unavailable')),
+			asks: orNull(oneOf('weekly', 'twice-weekly', 'quarterly', 'edition'))
 		})
 	)
 });

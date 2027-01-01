@@ -157,15 +157,14 @@ The sentences of a note are the glossary's own. A note never carries text writte
 ### The state mark
 
 A value says when it is unavailable (D35). No reader page says that a value is current or late: its date stands, and
-lateness is an alert for whoever runs the site. Only the data catalogue at `/data` (UXS-009) says current and late.
-This is the one mark; other contracts cite it and add nothing to it.
+lateness is an alert for whoever runs the site. Only the data catalogue at `/data` says a dataset's status, in
+words of its own (UXS-009). This is the one mark; other contracts cite it and add nothing to it.
 
 | Part | Rule |
 |---|---|
 | Mark | A word in mono capitals 0.6rem, weight 600, letter-spaced 0.08em, padding 2px 6px, radius 5px, a 1px border in the word's own colour, no fill, never wrapping, 6px before the text that follows it. |
-| Where | First in the value's stamp; current and late on the data catalogue only. |
-| Current | "current" in `#8fd17a`, on the data catalogue. |
-| Late | "late" in `#ffd166`, on the data catalogue. |
+| Where | First in the value's stamp. |
+| Current or late | No mark. The stamp keeps the date the value is from. |
 | Unavailable | "unavailable" in `#ff8f7a`, in front of a sentence that says what is not there. |
 
 The word carries the state and the colour repeats it.
@@ -297,8 +296,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
-- v0.17 · 2027-01-01 · §the state mark: a reader page marks only "unavailable"; current and late are the data
-  catalogue's (owner).
+- v0.17 · 2027-01-01 · §the state mark: a value is marked only where it is "unavailable"; a dataset's
+  status is the data catalogue's (owner).
 - v0.16 · 2026-12-28 · §privacy choice: the choice stops fault reports too, and the page says so (ADR-023).
 - v0.15 · 2026-12-27 · On paper the tree of Science is left out, as the rail of sections was.
 - v0.14 · 2026-12-27 · The not-found page offers the search, the surfaces and the list of science articles; what a printed page leaves out and keeps.

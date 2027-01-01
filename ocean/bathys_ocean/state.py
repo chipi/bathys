@@ -36,14 +36,35 @@ def state_for(
     """
     if newest is None:
         return "unavailable"
-    if (today - newest).days > VALUE_DAYS:
+    if (today - newest).days > VALUE_DAYS or not _ran_within(conn, job, today, RUN_DAYS):
         return "late"
+    return "current"
+
+
+def status_for(
+    conn: Connection,
+    job: str | tuple[str, ...],
+    newest: date | None,
+    *,
+    today: date,
+    value_days: int = VALUE_DAYS,
+    run_days: int = RUN_DAYS,
+) -> Literal["current", "waiting", "delayed", "unavailable"]:
+    """As :func:`state_for`, and whose the lateness is: ``delayed`` is ours, no run of those jobs
+    having succeeded in the last ``run_days``; ``waiting`` is the provider's, a run having done so
+    and ``newest`` still being more than ``value_days`` before ``today``."""
+    if newest is None:
+        return "unavailable"
+    if not _ran_within(conn, job, today, run_days):
+        return "delayed"
+    return "waiting" if (today - newest).days > value_days else "current"
+
+
+def _ran_within(conn: Connection, job: str | tuple[str, ...], today: date, days: int) -> bool:
     jobs = (job,) if isinstance(job, str) else job
     ran = conn.execute(
         select(func.max(ocean_run.c.finished_at)).where(
             ocean_run.c.job.in_(jobs), ocean_run.c.status == "succeeded"
         )
     ).scalar_one()
-    if ran is None or (today - ran.astimezone(timezone.utc).date()).days > RUN_DAYS:
-        return "late"
-    return "current"
+    return ran is not None and (today - ran.astimezone(timezone.utc).date()).days <= days

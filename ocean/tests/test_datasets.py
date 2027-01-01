@@ -12,7 +12,7 @@ from typing import Any, Iterator
 import pytest
 from fastapi.testclient import TestClient
 
-from bathys_ocean import argo, datasets_routes, dayfile, oisst
+from bathys_ocean import argo, datasets_routes, dayfile, feeds, oisst, records, slow_records, values
 from bathys_ocean.tables import (
     ocean_climatology,
     ocean_dataset,
@@ -21,6 +21,7 @@ from bathys_ocean.tables import (
     ocean_observation,
     ocean_protected_area,
     ocean_run,
+    ocean_series_value,
 )
 
 URL = "/api/app/ocean/datasets"
@@ -42,6 +43,7 @@ def conn(database: None) -> Iterator[Any]:
             ocean_evidence,
             ocean_dataset,
             ocean_run,
+            ocean_series_value,
         ):
             c.execute(table.delete())
         yield c
@@ -138,8 +140,112 @@ def test_the_newest_retrieval_and_the_end_of_the_period_held(conn: Any, http: Te
         "retrieved_at",
         "period_end",
         "state",
+        "newest_day",
+        "status",
+        "asks",
     }
     assert [d["short_name"] for d in listed] == ["TEST DATA", "TEST DATA"]
+
+
+def one(http: TestClient) -> dict:
+    return http.get(URL).json()["datasets"][0]
+
+
+@pytest.mark.parametrize(
+    "value_age, run_age, status",
+    [
+        (11, 8, "current"),
+        (12, 8, "waiting"),
+        (11, 9, "delayed"),
+        # No run of ours: the delay is not the provider's, however old the value.
+        (30, 9, "delayed"),
+    ],
+)
+def test_a_daily_source_says_whose_the_delay_is(
+    conn: Any,
+    http: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+    value_age: int,
+    run_age: int,
+    status: str,
+) -> None:
+    dataset(conn, oisst.DATASET_ID)
+    evidence(conn, oisst.DATASET_ID, at(10), obs_date=RAN - timedelta(days=value_age))
+    ran(conn, RAN - timedelta(days=run_age))
+    monkeypatch.setattr(datasets_routes, "_today", lambda: RAN)
+
+    listed = one(http)
+
+    assert (listed["status"], listed["asks"]) == (status, "weekly")
+    assert listed["newest_day"] == listed["period_end"]
+
+
+@pytest.mark.parametrize(
+    "value_age, run_age, status",
+    [
+        (300, 95, "current"),
+        (301, 95, "waiting"),
+        (300, 96, "delayed"),
+        (None, 0, "unavailable"),
+    ],
+)
+def test_a_slower_source_is_judged_by_its_feed_s_allowance_and_pace(
+    conn: Any,
+    http: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+    value_age: int | None,
+    run_age: int,
+    status: str,
+) -> None:
+    newest = date(1998, 5, 17)
+    heat = slow_records.HEAT.dataset_id
+    dataset(conn, heat)
+    evidence(conn, heat, at(1), period_end=date(1998, 12, 31))
+    if value_age is not None:
+        values.replace(conn, "heat-700-quarter", {"1998.375": 1.0})
+    today = newest + timedelta(days=value_age or 0)
+    ran(conn, today - timedelta(days=run_age), job="sea-heat")
+    monkeypatch.setattr(datasets_routes, "_today", lambda: today)
+
+    listed = one(http)
+
+    assert (listed["status"], listed["asks"]) == (status, "quarterly")
+    # The day of the newest number, not the end of its year.
+    assert listed["newest_day"] == (None if value_age is None else newest.isoformat())
+    assert (listed["period_end"], listed["state"]) == ("1998-12-31", "current")
+
+
+def test_the_atlas_and_a_dataset_loaded_once_cannot_be_late(conn: Any, http: TestClient) -> None:
+    dataset(conn, "noaa-woa23", provider="A")
+    dataset(conn, "loaded-once", provider="B")
+    evidence(conn, "noaa-woa23", at(1), period_end=date(1992, 12, 31))
+    evidence(conn, "loaded-once", at(1))
+
+    listed = http.get(URL).json()["datasets"]
+
+    assert [(d["status"], d["asks"], d["newest_day"]) for d in listed] == [
+        (None, "edition", "1992-12-31"),
+        (None, None, None),
+    ]
+
+
+def test_every_dataset_a_feed_asks_for_says_how_often() -> None:
+    fed = datasets_routes.FED
+
+    assert {one.feed for one in fed.values()} == set(feeds.FEEDS)
+    for rule in records.rules().values():
+        assert rule.dataset in fed
+    assert {fed[i].feed: datasets_routes.asks(fed[i]) for i in fed} == {
+        "feed.temperature": "weekly",
+        "feed.floats": "twice-weekly",
+        "feed.sea-ice": "weekly",
+        "feed.reef-heat": "weekly",
+        "feed.deep-sea": "weekly",
+        "feed.sea-level": "weekly",
+        "feed.ocean-heat": "quarterly",
+        "feed.acidity": "weekly",
+        "feed.atlas": "edition",
+    }
 
 
 @pytest.mark.parametrize("days_on, state", [(0, "current"), (8, "current"), (9, "late")])

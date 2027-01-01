@@ -121,6 +121,17 @@ def _pace(cron: str) -> str:
     return "quarter" if month != "*" else "day" if weekday == "*" else "week"
 
 
+def crons() -> dict[str, str]:
+    """When each job of the schedule runs, by its kind."""
+    schedule = yaml.safe_load(feeds.SCHEDULE.read_text(encoding="utf-8"))["data_jobs"]
+    return {entry["kind"]: entry["cron"] for entry in schedule}
+
+
+def late_after(cron: str) -> timedelta:
+    """How long a job that runs by ``cron`` may go without succeeding."""
+    return LATE[_pace(cron)]
+
+
 def lines(conn: Connection, runs: Connection, now: datetime) -> list[Line]:
     """``conn`` reads our tables, ``runs`` the platform's. The report has no line of its own."""
     schedule = yaml.safe_load(feeds.SCHEDULE.read_text(encoding="utf-8"))["data_jobs"]
@@ -133,7 +144,7 @@ def lines(conn: Connection, runs: Connection, now: datetime) -> list[Line]:
             key=lambda row: (_slot(row.natural_id), row.natural_id),
         )
         good = [_slot(row.natural_id) for row in found if row.status == "succeeded"]
-        late = LATE[_pace(entry["cron"])]
+        late = late_after(entry["cron"])
         read, pace = SOURCES.get(entry["kind"], (None, 0))
         newest = read(conn) if read else None
         out.append(

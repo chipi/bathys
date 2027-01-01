@@ -289,7 +289,8 @@ starts later, from there. Records that carry their own dates are open (O109).
 ### 6. When a value is current, late or unavailable
 
 A block of data has one of three states (D35). A reader page says only
-`unavailable`; the data catalogue at `/data` says `current` and `late` too, and
+`unavailable`; the data catalogue at `/data` says each dataset's status, which tells
+our delay from the provider's (TA §contracts/dataset-status), and
 `ocean.report` sends each feed's lateness to the observability stack. A route
 computes the state when it
 answers, from the value's date and the run records, and returns it as `state`
@@ -465,7 +466,7 @@ the same commit.
 ## Changelog
 
 - v0.18 · 2027-01-01 · §6: the daily sources are asked once a week, so a value is late after 11 days, or after 8 with no good run.
-  No reader page says that a value is late (owner); the data catalogue does, and `ocean.report` sends an event.
+  No reader page says that a value is late (owner); the data catalogue says a status, and `ocean.report` sends an event.
 - v0.17 · 2027-01-01 · ADR-033 supersedes ADR-014: each source is a feed on the platform's worker, so §1 and the
   statements that nothing is scheduled are brought in line. `worker.py` is deleted. Closing evidence from the runs of
   31 December 2026 (UTC): the feeds, fires on a cron, and a killed worker's chain mended by the next slot. Not closed:

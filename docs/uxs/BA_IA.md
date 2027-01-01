@@ -43,7 +43,7 @@ marked, and a note says what each is (§shell-regions, UXS-003). Every page
 has at least one note before V1 (D43).
 
 A block of data shows its date, and says so where it is unavailable (D35). No reader page says that data is late; only
-the data catalogue at `/data` says a dataset's status.
+the data catalogue at `/data` says a dataset's status (UXS-009).
 The mock-up does not draw the state mark.
 
 ## surfaces
