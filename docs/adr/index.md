@@ -33,7 +33,7 @@ own words and cites the number only as a label.
 | [ADR-011](ADR-011-v1-scope.md) | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted, 2026-12-24; the number of stories superseded by ADR-017, the build's source rule by ADR-019; amended for craft model views by ADR-024; its scope extended by ADR-027 |
 | [ADR-012](ADR-012-fourteen-languages.md) | Fourteen languages, translated at build time by the owner's own service | Accepted, 2026-12-24 |
 | [ADR-013](ADR-013-prerendered-pages-own-origin-and-event-share-picture.md) | Pages are prerendered from authored files, the browser calls its own origin only, there are no accounts, and an event's share picture is the extension's | Accepted, 2026-12-25 |
-| [ADR-014](ADR-014-extension-owned-tables-nothing-scheduled.md) | Data lives in tables the `ocean` extension owns, and nothing is scheduled until the platform's data jobs land | Accepted, 2026-12-25 |
+| [ADR-014](ADR-014-extension-owned-tables-nothing-scheduled.md) | Data lives in tables the `ocean` extension owns, and nothing is scheduled until the platform's data jobs land | Superseded by ADR-033, 2027-01-01 |
 | [ADR-015](ADR-015-bathys-builds-on-the-seams-the-spike-ran.md) | Bathys builds on the platform's extension seams as the spike ran them | Accepted, 2026-12-25 |
 | [ADR-016](ADR-016-day-file-and-static-ground-tiles.md) | A day's map is one data file coloured in the browser; the ground stays static tiles on our origin | Accepted, 2026-12-25 |
 | [ADR-017](ADR-017-twelve-stories-cousteau-as-feature-articles.md) | V1 needs twelve stories, and Cousteau's material is told as feature articles | Accepted, 2026-12-25 |
@@ -50,3 +50,4 @@ own words and cites the number only as a label.
 | [ADR-030](ADR-030-shinkai-6500-is-the-fifth-craft-model.md) | Shinkai 6500 is the fifth craft model, in version 1.1 | Accepted, 2026-12-30 |
 | [ADR-031](ADR-031-ai-made-is-disclosed-once-on-the-colophon.md) | That Bathys is made with AI is said once, on the Colophon | Superseded by ADR-032 |
 | [ADR-032](ADR-032-no-page-says-how-or-when-a-text-was-drafted-or-checked.md) | No page says how or when a text was drafted, reviewed or checked | Accepted, 2026-12-31 |
+| [ADR-033](ADR-033-each-source-is-a-feed-with-its-own-tables-and-shared-content-types.md) | Each source is a feed, with its own tables and content types shared by sources of a kind | Accepted, 2027-01-01 |

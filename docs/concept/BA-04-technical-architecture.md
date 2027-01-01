@@ -2,7 +2,9 @@
 
 ## BA-04 · Technical Architecture
 
-> v0.16 · Draft · December 2026
+> v0.17 · Draft · January 2027
+> What changed in v0.17 (2027-01-01): each source is a feed on the
+> platform's scheduler (ADR-033; §13.4, §14.2, §21).
 > What changed in v0.16 (2026-12-31): OQ-50, no page shows a date of checking.
 > What changed in v0.14 (2026-12-26): the owner's photographs are all
 > rights reserved (D202; §10.3, §21).
@@ -941,10 +943,10 @@ ingests no text as content (§14.4).
 ### 13.4 Ocean objects on the platform ✅ LOCKED (extension tables), 🔶 PROPOSED (the mapping)
 
 The platform's RFC-141 on non-text content types is accepted
-(2026-12-23) and not built. Bathys reviewed it
+(2026-12-23) and not built in full. Bathys reviewed it
 (`docs/research/2026-12-23-rfc-141-review.md`). The `ocean` extension
 keeps its data in its own tables, shaped to that design, while its
-phases are unbuilt (owner, 2026-12-24; ADR-014). As the review records it, the
+phases are unbuilt (owner, 2026-12-24; ADR-033). As the review records it, the
 accepted design holds places and events as `object` entities and adds no
 new entity kinds. Nothing in it has been run for Bathys.
 
@@ -962,9 +964,11 @@ the Place, Observation, Event and their evidence tables through
 part of V1 waits on the platform. The tables follow the columns of the
 platform's RFC-141, so a later move onto its mechanism is a column
 mapping that keeps ids. Platform content types are used where one fits
-(owner, 2026-12-24); by two readings, not verified by a run, a new
-content type needs a platform change. The platform takes a shape as an
-ocean-neutral ADR if it wants it.
+(owner, 2026-12-24): the extension adds two of its own, `ocean_measurement`
+and `ocean_event`, shared by sources of a kind, whose items are sentences
+computed from the numbers held (ADR-033). The full series stay in the
+extension's tables. The platform takes a shape as an ocean-neutral ADR if it
+wants it.
 
 **Curated entities** ✅ LOCKED (files and import, owner, 2026-12-24;
 ADR-013, ADR-004).
@@ -1065,24 +1069,14 @@ were read.
 | NOAA Coral Reef Watch | Bleaching alerts and outlooks; storage in §14.3.2 | none new |
 | Research vessel positions | Where the major research ships are now | OQ-32 |
 
-### 14.2 Orchestration 🔶 PROPOSED (from the advisor review; operator set back to proposed, 2026-12-22)
+### 14.2 Orchestration ✅ LOCKED (ADR-033)
 
-Ingestion jobs run on the platform scheduler as extension job kinds
-(`Extension.job_kinds`, ADR-168; `src/podcast_scraper/extensions.py`).
-**No Prefect.** OceanCanvas chose Prefect for a six-task daily flow
-(its ADR-001), which brings a Prefect server with its own database.
-Bathys keeps one orchestrator and one database: the OceanCanvas task
-functions are lifted out of their Prefect decorators and run as job
-kinds. The jobs are the platform's job definitions and write its run records
-(D54), and the platform's own worker runs them once its data jobs are on the
-branch Bathys is pinned to (D77; ADR-014). Until then nothing is scheduled: the
-jobs are run by hand (D80).
-
-The platform's RFC-141 designs a worker process, a job declaration and
-run records, which answer most of the question; it is accepted and not
-built at the pinned commit, and its data jobs are being built (D77). A
-scheduled extension job does not run in the public process today (run, step 7
-of RFC-017).
+Each source is a feed: one data job of the platform's own jobs worker, on the
+schedule in `ocean/bathys_ocean/feeds.yaml`, with the jobs declared through
+`Extension.data_jobs` (ADR-033; TA §contracts/scheduled-jobs). **No Prefect.**
+OceanCanvas chose Prefect for a six-task daily flow (its ADR-001), which
+brings a Prefect server with its own database. Bathys keeps one orchestrator
+and one database. The jobs write the platform's run records (D54).
 
 Every job:
 
@@ -1091,21 +1085,10 @@ Every job:
 - records a run, its source versions and its outcome where the
   platform's job and run records can see them (§18).
 
-Prototype 02 found two gaps in the platform's seams (read from code,
-not tested on a deployment shape):
-
-- The cron scheduler starts only with `--enable-jobs-api`, which also
-  mounts the privileged jobs routes. A public deployment forces that
-  flag off, so a scheduled extension job cannot run inside the public
-  app-only process.
-- A job runner gets `(name, corpus_root, app)` only: no run record, no
-  retry, no status. A failure shows only in the log.
-
-Nothing is scheduled until the platform's data jobs land; until then the jobs
-are run by hand, and no process of ours triggers them (D77, D80; ADR-014). The
-owner's direction is the platform's own worker. RFC-001 carries what is left open,
-among it how a run by hand is recorded once Bathys's wrapper is deleted.
-The platform requirement is R7 in
+The worker is a process of its own, so the public deployment keeps the jobs
+API off: the platform's older scheduler starts only with `--enable-jobs-api`,
+which also mounts the privileged jobs routes. RFC-001 carries what is left
+open. The platform requirement is R7 in
 `docs/research/findings/2026-12-23-platform-data-types-requirements.md`.
 
 ### 14.3 Storage layers ✅ LOCKED (raw files, Postgres), 🔶 PROPOSED (grids)
@@ -1420,8 +1403,8 @@ The owner put this explorer, with Copernicus water, in V1 (2026-12-24), built in
 
 Data are content types too (owner, 2026-12-23): the platform evolves to
 hold items that have no body text, and its RFC-141 for that is accepted
-and not built. Until it is, the observations, places and events behind
-the explorer live in the extension's tables (§13.4; owner, 2026-12-24).
+and not built in full. Until it is, the observations, places and events behind
+the explorer live in the extension's tables (§13.4; ADR-033).
 Data tiles for the explorer stay files on the §14.3 rendered-tile path.
 
 ### 19.1 Formats
@@ -1506,7 +1489,7 @@ a row, the ADR carries the record from then on.
 | §4.1 | The web app uses no browser storage: no cookies, no localStorage, no sessionStorage; the quality tier is detected again on each visit (owner, 2026-12-23, OQ-18) | The owner chose to follow Orrery, which uses none (Orrery ADR-055). A browser-side tier is cheap to detect again each visit | sessionStorage or cookies, which v0.2 used to cache API responses |
 | §4.2 | The species card reads occurrences, status and taxonomy from the platform | OBIS occurrences are now an ingested source, and IUCN and WoRMS are fetched by platform jobs (§4.1) | The browser loading OBIS directly (v0.2) |
 | §4.1, §13.4 | Pages are prerendered from authored files, with an import into extension tables for search and joins (owner, 2026-12-24) | An open site has to be found and shared, so its pages do not wait on an API for their content, and they stay up when the API is down | Every page read from the API at run time: link previews and search engines cannot read it without a second server-made page |
-| §13.4 | Data lives in `ocean` extension tables shaped to the platform's RFC-141 while its phases are unbuilt (owner, 2026-12-24) | The platform's design is accepted and not built, and extension tables work today (prototype 02) | Waiting for the platform to build it. New platform content types now, which need a platform change (a reading, not verified) |
+| §13.4 | Data lives in `ocean` extension tables shaped to the platform's RFC-141 while its phases are unbuilt (owner, 2026-12-24) | The platform's design is accepted and not built, and extension tables work today (prototype 02) | Waiting for the platform to build it. New platform content types for the series (ADR-033 adds two for computed records only, through the extension seam) |
 | §14.3 | Tiles are static files on the site's origin behind a content delivery network (owner, 2026-12-24) | No new part and no new cost, the own-origin rule holds, and a delivery network goes in front of the origin without changing a path | A platform route (application workers serving 100,000 small files, one failure with the API). Object storage with its own network (a new service and cost, and another address). One archive per layer (a new reader and tool) |
 | §5.1 | The decompression engine is client-side TypeScript, independent of the platform | The engine does not depend on the platform (§5); the simulator is stateless by design and saves no dive plan (§5.3, BA-01). The Lab's decompression simulator waits for the validation of the Abyss engine; the other Lab tools ship first (owner, 2026-12-23, OQ-13) | Reusing Abyss's Swift engine: its code does not transfer and the engine is flagged unvalidated (§5). Shipping the simulator before that validation |
 | §5.2 | ZHL-16C by the Haldane equation with M-value ceilings, validated against published profiles | It is a published algorithm (Bühlmann 2002). Any deviation from Baker (1998) and PADI Technical Diving outputs fails the suite | None: a specification, not a choice. VPM-B, RGBM and Haldane 1908 are separate modules beside it (§5.1) |
@@ -1578,7 +1561,7 @@ closing point marked "mock-up" is the clickable mock-up in
 
 | ID | Question and context | Decider | Closes at | Raised in |
 |----|---------------------|---------|-----------|-----------|
-| OQ-07 | Orchestration. Ingestion jobs run on the platform scheduler as extension job kinds, with no Prefect (§14.2, proposed; set back to proposed by the operator 2026-12-22). Prototype 02 found two gaps: the cron scheduler starts only with the jobs API flag that a public deployment forces off, and a job runner gets no run record. RFC-141 designs a worker, a job declaration and run records, accepted and not built. Closed by D54: the jobs are the platform's job definitions. Run at the spike (RFC-017, step 7): the platform's run table holds a row for an extension's job only because a wrapper of Bathys's own calls the platform's function. The platform is building its data jobs (D77), and until they land nothing is scheduled and jobs run by hand (D80) | An RFC, then an ADR | RFC-001 | §14.2, BA-03 §10 |
+| OQ-07 | Orchestration. Closed: each source is a feed, a data job of the platform's own jobs worker, on a schedule in the extension, with no Prefect (§14.2; D54; ADR-033). Open in RFC-001: what is kept beside the platform's run record, when a value is late, and the evidence from a running worker | An RFC, then an ADR | RFC-001 | §14.2, BA-03 §10 |
 | OQ-14 | How species, research assets and missions map onto platform kinds: subtypes of `Topic`, or new kinds (§13.4) | The content-model RFC | RFC-004 | §13.4 |
 | OQ-16 | MCP: explain, not export (owner, 2026-12-23). MCP is deferred to the end (operator, 2026-12-22) and waits until the platform's MCP server and tools move to the public platform. Its tools answer questions about stories, places and results with citations and links; they do not hand out provider data in bulk. Open: whether Bathys registers its tools through the registration seam proposed for extensions (§16.2), and which tools | Operator, after the platform RFC | RFC-006 (deferred) | §16.2 |
 | OQ-17 | Deferred with OQ-16: who may call MCP, and whether anonymous access is allowed. With no open-data audience (owner, 2026-12-23), the question is about load and abuse, not about data access. The platform's server auth would get a verifier hook (§16.2) | Operator, with the MCP design | RFC-006 (deferred) | §16.2, BA-02 §9 |
@@ -1586,7 +1569,7 @@ closing point marked "mock-up" is the clickable mock-up in
 | OQ-40 | Uncertainty: whether OISST's `err` variable and GHRSST's uncertainty fields are stored and shown, and how (BA-05 §8). Closed for OISST by D36: `err` is stored from the first day and shown in the evidence panel only | An RFC, then the observation ADR | RFC-003 | BA-03 §1 |
 | OQ-43 | A relationship vocabulary for the Atlas "related objects" and the knowledge graph: which relations exist, and their names and directions | The content-model RFC | RFC-004 | BA-02 §6 |
 | OQ-48 | Whether an Observation's evidence (dataset, variable, time, area) carries the licence of its source. The review of RFC-141 records licence, credit and a `show` field on the dataset record that evidence points to; whether the extension tables do the same is open | RFC-007 (provenance) with RFC-014 (sources) | RFC-007, RFC-014 | BA-03 §10 |
-| OQ-49 | The platform's RFC-141 on non-text content types (requirements: `docs/research/findings/2026-12-23-platform-data-types-requirements.md`): accepted on 2026-12-23, not built. The extension tables are shaped to it meanwhile (owner, 2026-12-24). Its data jobs, phase 1a, are being built (D77). Open: when the other phases are built and Bathys's rows move onto them | The platform maintainers, with the owner. The RFC lives in the platform repo | External: the platform's phases; RFC-004 for Bathys's side | §13.4, §19A, BA-06 §11 |
+| OQ-49 | The platform's RFC-141 on non-text content types (requirements: `docs/research/findings/2026-12-23-platform-data-types-requirements.md`): accepted on 2026-12-23, not built in full. The extension tables are shaped to it meanwhile, and records reach the platform as items of two content types (ADR-033). Its data jobs, phase 1a, are built and in use (D77). Open: when the other phases are built and Bathys's rows move onto them | The platform maintainers, with the owner. The RFC lives in the platform repo | External: the platform's phases; RFC-004 for Bathys's side | §13.4, §19A, BA-06 §11 |
 | OQ-50 | Where event verification status and correction history live: extension tables, or a platform change (BA-06 §3.11). For curated entries D42 closes it: no page shows a date of checking, and the history is in the public repository | An ADR, with OQ-49 | RFC-004 | BA-06 §11 |
 
 ### 21.2 Owner decision
@@ -1687,6 +1670,8 @@ public platform first, and Bathys uses them only after that (§16.2).
 
 ## Changelog
 
+- v0.17 · 2027-01-01 · ADR-033: §13.4, the two content types; §14.2, the feeds on the platform's worker, in place of
+  "nothing is scheduled"; §21, OQ-07 closed to RFC-001's remainder and OQ-49 brought up to date.
 - v0.16 · 2026-12-31 · OQ-50: no page shows a date of checking (owner).
 - v0.15 · 2026-12-30 · §14.3: the server keeps the raw files from 2016 and a comparison record of 1982 to 2019 is kept.
 - v0.14 · 2026-12-26 · The owner's own photographs are all rights reserved, shown with the photographer's permission

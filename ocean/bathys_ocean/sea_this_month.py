@@ -12,7 +12,7 @@ from typing import Callable
 import httpx
 import numpy as np
 
-from . import interactive_build as built, named_areas, products, sea_month
+from . import interactive_build as built, named_areas, products, sea_month, values
 from .sea_slices import encode, ENCODE as SLICES, fill, LEVELS
 
 ID = "sea-this-month"
@@ -143,6 +143,7 @@ def publish(
     today: date | None = None,
     stand: Callable = products.stand,
     download: sea_month.Download | None = None,
+    keep: Callable[[dict[str, float], str], None] = values.add,
 ) -> int:
     download = download or sea_month.web_download(http)
     today = today or datetime.now(timezone.utc).date()
@@ -151,6 +152,12 @@ def publish(
     usual = sea_month.read_usual(root, download)
     month = sea_month.read_month(root, year, number, usual, download)
     method = f"{sea_month.METHOD_VERSION}-bundle-v3"
+    check(month)
+    numbers = {}
+    for name, spot in (("warmest", "warm"), ("coolest", "cool")):
+        found = equator(month)[spot]
+        numbers |= {f"equator-{name}": found["value"], f"equator-{name}-depth": found["depth"]}
+    keep(numbers, f"{year}-{number:02d}")
     if products.manifest_of(ID, method, month.inputs)[1] == products.current_rev(out, ID):
         return 0
     bundle = build(out, month)

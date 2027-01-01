@@ -1,0 +1,15 @@
+# When each feed runs, in the worker's time zone, which is UTC unless the deployment says otherwise
+# (ADR-033):
+#   podcast_scraper jobs run --schedule <this file> --corpus-root DIR
+# One worker for each database. `ocean.items` gives the platform what the feeds before it wrote.
+data_jobs:
+  - {name: sea-level, cron: "0 9 * * *", kind: feed.sea-level}
+  - {name: ocean-heat, cron: "15 9 * * *", kind: feed.ocean-heat}
+  - {name: acidity, cron: "30 9 * * *", kind: feed.acidity}
+  - {name: deep-sea, cron: "0 10 * * mon", kind: feed.deep-sea}
+  - {name: floats, cron: "0 12 * * *", kind: feed.floats}
+  - {name: temperature, cron: "0 13 * * *", kind: feed.temperature}
+  - {name: sea-ice, cron: "0 16 * * *", kind: feed.sea-ice}
+  - {name: reef-heat, cron: "30 16 * * *", kind: feed.reef-heat}
+  - {name: items, cron: "0 18 * * *", kind: ocean.items}
+  - {name: report, cron: "0 20 * * *", kind: ocean.report}

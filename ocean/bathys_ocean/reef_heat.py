@@ -33,6 +33,7 @@ from . import (
     products,
     reef_heat_data as data,
     roots,
+    values,
     watch,
 )
 
@@ -442,7 +443,16 @@ def publish(
         data.reefs_of(roots.content_dir()) if reefs is None else reefs,
         today or datetime.now(timezone.utc).date(),
     )
-    shown = date.fromisoformat(json.loads((bundle.folder / "data.json").read_bytes())["shown"])
+    said = json.loads((bundle.folder / "data.json").read_bytes())
+    shown = date.fromisoformat(said["shown"])
+    values.kept(
+        {
+            f"reef-heat-year:{reef['id']}": {
+                str(said["first"] + i): weeks for i, weeks in enumerate(reef["years"])
+            }
+            for reef in said["reefs"]
+        }
+    )
     products.stand(
         out,
         bundle,

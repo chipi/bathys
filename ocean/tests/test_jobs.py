@@ -12,7 +12,7 @@ import pytest
 from sqlalchemy import func, select
 from test_oisst import client_serving, synthetic_nc
 
-from bathys_ocean import jobs, oisst, runs, worker
+from bathys_ocean import jobs, oisst, runs
 
 pytestmark = pytest.mark.skipif(
     not os.environ.get("PODCAST_DATABASE_URL"), reason="needs the compose Postgres (README)"
@@ -142,31 +142,3 @@ def test_the_same_day_twice_changes_no_count(env: Path) -> None:
     assert jobs.run_cli(args, jobs.logger) == 0
     assert counts(env) == before and before[1:] == (1, 1)
     assert [r.status for r in our_rows()] == ["succeeded", "succeeded"]
-
-
-def test_last_slot() -> None:
-    now = datetime(2026, 1, 1, 10, 7, 30, tzinfo=timezone.utc)
-    assert worker.last_slot("*/2 * * * *", "UTC", now) == now.replace(minute=6, second=0)
-    assert worker.last_slot("0 4 * * *", "UTC", now) == now
-
-
-def test_the_platform_scheduler_fires_the_runner_and_ignores_other_kinds(env: Path) -> None:
-    config = env / "schedule.yaml"
-    config.write_text(
-        "scheduled_jobs:\n"
-        "  - {name: oisst-daily, cron: '*/2 * * * *', kind: oisst.daily}\n"
-        "  - {name: feeds, cron: '*/2 * * * *', kind: pipeline}\n",
-        encoding="utf-8",
-    )
-    service = worker.build_service(env, config)
-    service.start()
-    try:
-        assert service.running and service.next_run_at("oisst-daily")
-        service._fire("feeds")
-        assert our_rows() == []
-        service._fire("oisst-daily")
-    finally:
-        service.shutdown()
-    (row,) = our_rows()
-    assert row.status == "succeeded" and ":oisst-daily:" in row.platform_run_id
-    assert row.scheduled_for.second == 0 and row.scheduled_for.minute % 2 == 0

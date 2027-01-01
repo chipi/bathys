@@ -1,6 +1,6 @@
 # ADR-014 — Data lives in tables the `ocean` extension owns, and nothing is scheduled until the platform's data jobs land
 
-> **Status** · Accepted  
+> **Status** · Superseded by [ADR-033](ADR-033-each-source-is-a-feed-with-its-own-tables-and-shared-content-types.md)  
 > **Date** · 2026-12-25  
 > **Decider** · the owner  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs  

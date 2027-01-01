@@ -36,7 +36,7 @@ RECORDED = {
     "sea-slices-v2": "fa64ff2b78e1d2e48a3ae7a0b9975c406cb153b0086af22a069113ccab00dee1",
     "sea-month-v1": "96962c0ea9222c392d91e32283ffd75f6cf605ceaa481429e071ece6a4672eee",
     "sea-under-v2": "2ba06a37a232a486b40a73cc5014cd5c250ad6462517f4439b936e40273426a7",
-    "slow-records-v2": "cc1180c8d8f1184fcb3efaf87c91223a845a655aec9399f267b0b39a5e8db380",
+    "slow-records-v2": "0743c491015380300bceb0f3c3ebe184dd41c7cb31589f7708f0778c3082a988",
 }
 
 
@@ -85,11 +85,13 @@ def under(folder: Path, monkeypatch) -> str:
 
 
 def records() -> str:
-    heat = {name: test_slow_records.HEAT for name in ("700", "2000", "2000-pentad")}
+    read = slow_records.read_heat(test_slow_records.HEAT)
+    heat = {name: read for name in ("heat-700", "heat-2000", "heat-2000-pentad")}
+    sea = slow_records.read_sea_level(test_slow_records.series(1992.96, 2027.08))
     said = [
         slow_records.heat_said(heat),
-        slow_records.sea_level_said(test_slow_records.series(1992.96, 2027.08), "2027_rel1"),
-        slow_records.acidity_said(test_slow_records.ALOHA),
+        slow_records.sea_level_said(sea, "2027_rel1"),
+        slow_records.acidity_said(slow_records.read_acidity(test_slow_records.ALOHA)),
     ]
     return hashlib.sha256(json.dumps(said, sort_keys=True).encode()).hexdigest()
 

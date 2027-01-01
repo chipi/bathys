@@ -1,17 +1,17 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.16  
+> **Status** · Draft v0.17  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
-> **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-014  
+> **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), [ADR-033](../adr/ADR-033-each-source-is-a-feed-with-its-own-tables-and-shared-content-types.md)  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · The spike (RFC-017), then Part 2, the data side  
-> **Why this is an RFC** · The platform's data jobs are present at the pinned commit and Bathys has moved one job onto them; how the temperature chain is cut into jobs, what Bathys records beside the platform's run record, how a run is repeated safely and when a value counts as late each have more than one honest answer.
+> **Why this is an RFC** · ADR-033 decides how the jobs are cut and scheduled; what Bathys records beside the platform's run record, how a run is repeated safely and when a value counts as late each have more than one honest answer.
 
 ## The question
 
 Pulse, the events, a place's "today" and the Globe's layers read rows
-that something writes on a schedule. The `ocean` extension has one job,
-`oisst.daily`; RFC-014 names the others.
+that something writes on a schedule. The `ocean` extension runs each source as a feed, a data job of the
+platform's ([ADR-033](../adr/ADR-033-each-source-is-a-feed-with-its-own-tables-and-shared-content-types.md)); RFC-014 names the sources.
 
 The platform's data jobs are present at the commit Bathys is pinned to: an
 extension declares them, a worker of its own runs them on a schedule, and
@@ -19,10 +19,9 @@ each attempt has a row in the platform's run table. The step 7 readings below
 are from before that, when nothing joined the three parts for an extension.
 
 The owner decided that the jobs are the platform's own job definitions and
-write its run records (D54; D-numbers label the owner's decisions), and that
-Bathys schedules nothing until the platform's data jobs land (D80; the
-platform took them on, D77). The questions left are how the jobs are cut,
-what the extension keeps beside the platform's record, how a run is repeated
+write its run records (D54; D-numbers label the owner's decisions), and, on
+1 January 2027, that each source is a feed on the platform's scheduler (ADR-033).
+The questions left are what the extension keeps beside the platform's record, how a run is repeated
 safely, how the days from 2020 are loaded before release (D93), and when a
 value on a page is current, late or unavailable (D35).
 
@@ -130,24 +129,18 @@ and, for a run of the worker, of the second.
 
 ## Proposed approach
 
-### 1. The platform's data jobs, and Bathys's two
+### 1. The platform's data jobs: the feeds
 
-**Nothing of Bathys runs on a schedule yet.** The extension declares data
-jobs; a schedule exists only where a deployment gives a worker a schedule
-file, and none is in this repository. Until then the jobs are run by hand with
-the one-shot commands (TA §contracts/scheduled-jobs), and a block reads `late`
-when a run is missed, which is accepted (D92).
+[ADR-033](../adr/ADR-033-each-source-is-a-feed-with-its-own-tables-and-shared-content-types.md) decides the cut. Each source is a feed, one data job that runs the extension's own
+commands in their order, `ocean.items` has the platform store what the feeds wrote, and `ocean.report` fails when a
+feed is late or a source quiet. The schedule is
+`ocean/bathys_ocean/feeds.yaml`; the jobs are in TA §contracts/scheduled-jobs. The temperature feed holds the order
+of the days, the series and the heatwave detection of each baseline.
+[RFC-023](RFC-023-data-products.md) proposes a finer cut, one job for each data product, chained with the platform's
+`after`.
 
-The proposed shape is two data jobs:
-
-| Job | What one attempt does | State |
-|---|---|---|
-| The OISST chain | The days, then the series, then the heatwave detection of each baseline, as one ordered chain in one job | Proposed; `oisst.daily` stays in `job_kinds` until it is built |
-| `argo.index` | What the command `argo-index` does | Built: 2 attempts, 600 s apart |
-
-[RFC-023](RFC-023-data-products.md) proposes another cut: one job for each data product, chained with the
-platform's `after`, which is not in the pinned commit. That gives the order that the alternative of separate jobs,
-below, lacks. Until the pin moves to a release that has it, the two jobs above are what this RFC proposes.
+The data job `argo.index` was built first and stays declared; the schedule does not name it, and `feed.floats` runs
+the command `argo-index`.
 
 `argo.index` runs the code path of its command, so its run events, its lock and
 its `ocean_run` row are the command's. It refuses to run when `OCEAN_DATA_DIR`
@@ -163,15 +156,15 @@ engine accessor, which opens the engine on first use. Once the platform opens
 the plane engines at its worker's start (issue 2845), the engine is already
 open when the job asks, and the job needs no change.
 
-**What is on hold:** `worker.py`, a trigger that builds the platform's
-scheduler in a process of Bathys's own. It takes no further work and is deleted
-with the last job's move. `runs.py`, the wrapper that locks, retries and
-records, stays.
+**Removed:** `worker.py` and its command `jobs-run`, the trigger that built the
+platform's scheduler in a process of Bathys's own. `runs.py`, the wrapper that
+locks, retries and records, stays: a feed's steps run through it as a hand run
+does, and a step that finds its lock held fails the feed.
 
 The daily temperature job also writes the day's map file to a directory that
-the public server reads ([RFC-011](RFC-011-tiles.md) §3; D95). As built, the
-commands `day-file` and `days-load`, run by hand, write it and no scheduled job
-does.
+the public server reads ([RFC-011](RFC-011-tiles.md) §3; D95). As built,
+`days-load`, a step of `feed.temperature`, writes it, and the commands by hand
+(`days-load`, `day-file`) still do.
 
 ### 2. One registry, and a job defined by the gap
 
@@ -257,7 +250,7 @@ the baseline years 1982 to 2020 are fetched once for the heatwave thresholds
 detection run reads, and a comparison record of 1982 to 2019 is kept
 ([RFC-003](RFC-003-observation-uncertainty.md) §4; decided on 30 December 2026).
 
-The backfill is the job run over a range, by hand (D80), not a second program.
+The backfill is the job run over a range, by hand, not a second program.
 It is the command `days-load`, which stores each day as `oisst-fetch` does and
 writes its day file; `series-build` then makes the global band's values, and
 `heatwave-climatology` the thresholds. Detection is not built.
@@ -318,8 +311,8 @@ constants declared with the job:
 | Monthly (protected areas) | no rule | 62 days |
 | Irregular (expeditions, new species, Red List changes, vessel positions) | no rule: a quiet month is not late | two of the job's own intervals |
 
-- While nothing is scheduled (D80), a daily value passes these thresholds
-  within days of the last hand run, and reads `late`.
+- Where no worker runs the schedule, a daily value passes these thresholds
+  within days of the last run, and reads `late`.
 - A block built from several sources takes the worst of their states.
 - A value asked for by its own past day (a map of 2021, the value under the
   cursor on it) is `current` or `unavailable`, never `late`; lateness belongs
@@ -340,8 +333,9 @@ date of the value it holds and its retrieval time through the evidence
 unavailable" on the panel (TA §components/web-app), and the prerendered
 content stays.
 
-The operator sees `ocean_run`, the worker's logs and the report of a slot that
-never fired. The platform's worker brings a heartbeat (D77). How an alert
+The operator sees `ocean_run`, the worker's logs, the report of a slot that
+never fired and the command `sources-report`, a line for each feed and the items job, which `ocean.report` reads
+each day. The platform's worker brings a heartbeat (D77). How an alert
 reaches a person is deployment and lives outside this repository. BA-04 §18
 asks that a failed run on Pulse's sources reaches the operator before it
 reaches readers; the alert is what keeps that.
@@ -389,8 +383,8 @@ reaches readers; the alert is what keeps that.
 
 ## Trade-offs
 
-- Until a worker is scheduled, values are as new as the last hand run, and
-  someone has to make it.
+- Where no worker runs, values are as new as the last hand run, and someone
+  has to make it.
 - Two run records for one attempt: the platform's and Bathys's detail.
 - One chain means a failure in a late step repeats the earlier ones, which
   then find nothing to do.
@@ -425,16 +419,25 @@ attempt on a made-up index: a `succeeded` row of the platform's and an
 a `succeeded` attempt 2; a held lock and a missing data directory that fail
 with their fixed texts; a second run that changes no count.
 
-Still to produce, **on a running worker** (D77, D80), for both jobs:
+Produced on the platform's jobs worker, on a development machine, on 31 December 2026 (UTC):
 
-- in the public posture, the worker fires the job on its cron and the
-  platform's own code leaves a `succeeded` row;
+- all eight feeds and the `ocean.items` job succeeded; a failed step left a `failed` row and was named; a second run
+  wrote nothing new;
+- feeds fired on their cron by the worker;
+- the worker killed during the temperature feed, at step 5; at its next start the row read `stale`; the next slot ran
+  the whole feed, 15 steps, and succeeded.
+
+Not run: a retry by the worker's own timer, a missed slot, and the public posture beside a server. The RFC stays open
+for them.
+
+Still to produce, **on a running worker** (D77), for the feeds:
+
+- in the public posture, beside a server, the worker fires the job on its cron
+  and the platform's own code leaves a `succeeded` row;
 - a failed attempt is retried by the worker's own timer;
-- a killed worker's row becomes `stale` at the next start;
 - a second run of the same period leaves every row count unchanged;
 - a stopped worker's missed slot, and what the platform does with it,
-  recorded;
-- the OISST chain, in its order, stopped part way and mended by the next run.
+  recorded.
 
 Produced by Part 2: the other jobs of [RFC-014](RFC-014-sources.md) run by the
 same worker, each leaving a run record and changing nothing on a second run
@@ -451,13 +454,17 @@ the same commit.
 
 ## Links
 
-- [TA](../adr/BA_TA.md), [ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md)
+- [TA](../adr/BA_TA.md), [ADR-033](../adr/ADR-033-each-source-is-a-feed-with-its-own-tables-and-shared-content-types.md)
 - [RFC-017](RFC-017-the-spike.md), [RFC-002](RFC-002-pages-api-conventions.md)
 - [Findings of spike step 7](../research/findings/spike-step-7.md)
 - BA-04 §14.2, §18; OQ-07
 
 ## Changelog
 
+- v0.17 · 2027-01-01 · ADR-033 supersedes ADR-014: each source is a feed on the platform's worker, so §1 and the
+  statements that nothing is scheduled are brought in line. `worker.py` is deleted. Closing evidence from the runs of
+  31 December 2026 (UTC): the feeds, fires on a cron, and a killed worker's chain mended by the next slot. Not closed:
+  a retry by the worker's timer, a missed slot and the public posture are not run.
 - v0.16 · 2026-12-30 · §5: the server keeps the raw files from 2016, and a comparison record of 1982 to 2019 is kept
   (decided).
 - v0.15 · 2026-12-30 · §1 names RFC-023's proposal of one job for each data product, chained with `after`.

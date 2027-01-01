@@ -171,7 +171,8 @@ def test_a_run_leaves_the_platform_s_row_and_ours_under_its_id(
     assert (row.job, row.status, row.attempt, row.records_written) == (KIND, "succeeded", 1, 1)
     assert row.platform_run_id == FIRST
     # The start of the run and not the slot: the platform's row holds the slot.
-    assert started <= row.scheduled_for <= row.started_at
+    # The slot is of this process's clock and the start of the database's, which may run behind.
+    assert started <= row.scheduled_for <= row.started_at + timedelta(seconds=1)
     assert row.newest_value_day == NEWEST.date()
     assert provider.asked == [f"{argo.URL}.gz"]
 

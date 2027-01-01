@@ -32,9 +32,21 @@ def _job_kinds() -> dict:
 
 
 def _data_jobs() -> dict[str, DataJob]:
-    from . import data_jobs
+    from . import data_jobs, feeds
 
-    return data_jobs.DATA_JOBS
+    return {**data_jobs.DATA_JOBS, **feeds.JOBS}
+
+
+def _content_types() -> Sequence:
+    from . import item_types
+
+    return item_types.TYPES
+
+
+def _transports() -> Sequence:
+    from . import item_types
+
+    return item_types.TRANSPORTS
 
 
 def _cli() -> dict:
@@ -48,6 +60,7 @@ def _cli() -> dict:
         detect,
         el_nino,
         interactive_build,
+        items_store,
         jobs,
         load,
         marine_heatwaves,
@@ -55,6 +68,7 @@ def _cli() -> dict:
         obs,
         ocean_floats,
         places_today,
+        records,
         reef_heat,
         sea_ice,
         sea_slices,
@@ -63,8 +77,8 @@ def _cli() -> dict:
         seas,
         series,
         slow_records,
+        sources_report,
         temperature,
-        worker,
     )
 
     commands = {
@@ -72,7 +86,7 @@ def _cli() -> dict:
         "day-file": CliCommand(parse=dayfile.parse, run=dayfile.run_cli),
         "dataset-show": CliCommand(parse=datasets.parse, run=datasets.run_cli),
         "oisst-fetch": CliCommand(parse=jobs.parse, run=jobs.run_cli),
-        "jobs-run": CliCommand(parse=worker.parse, run=worker.run_cli),
+        "items-store": CliCommand(parse=items_store.parse, run=items_store.run_cli),
         "curated-import": CliCommand(parse=curated.parse, run=curated.run_cli),
         "comparison-record": CliCommand(parse=comparison.parse, run=comparison.run_cli),
         "days-load": CliCommand(parse=load.parse, run=load.run_cli),
@@ -94,6 +108,8 @@ def _cli() -> dict:
         "sea-slices": CliCommand(parse=sea_slices.parse, run=sea_slices.run_cli),
         "sea-this-month": CliCommand(parse=sea_this_month.parse, run=sea_this_month.run_cli),
         "sea-under": CliCommand(parse=sea_under.parse, run=sea_under.run_cli),
+        "records-write": CliCommand(parse=records.parse, run=records.run_cli),
+        "sources-report": CliCommand(parse=sources_report.parse, run=sources_report.run_cli),
         "slow-records": CliCommand(parse=slow_records.parse, run=slow_records.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
@@ -106,5 +122,7 @@ EXTENSION = Extension(
     database=_database(),
     job_kinds=_job_kinds(),
     data_jobs=_data_jobs(),
+    content_types=_content_types,
+    transports=_transports,
     cli_commands=_cli(),
 )

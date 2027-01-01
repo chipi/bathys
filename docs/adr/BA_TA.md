@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.98 · 2026-12-31  
+> **Status** · v0.99 · 2027-01-01  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -57,8 +57,9 @@ The platform has accepted a design for items with no text body, its
 RFC-141 (`docs/rfc/RFC-141-non-text-content-types.md:3`). It is not
 built in full: datasets, dataset evidence and artefacts were not found at
 the pinned commit. Its data jobs (§7, phase 1a) are in the platform at the
-pinned commit (issue 2836; D77); Bathys declares one of them, `argo.index`
-(§contracts/scheduled-jobs).
+pinned commit (issue 2836; D77); Bathys declares them for its feeds
+(§contracts/scheduled-jobs), and two content types and a transport for the
+records it computes (§contracts/data-dictionary; ADR-033).
 
 ### ocean-extension
 
@@ -71,18 +72,20 @@ a layer (BA-04 §1.1, §13.2).
 
 | Part | What it is | Platform seam | State |
 |---|---|---|---|
-| Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of fifteen revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Eighteen built |
+| Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of sixteen revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Twenty built |
 | Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Thirteen served |
-| Jobs | Fetch, aggregate, write the day's map file (D95), compute the climatology and detect, per source. `oisst.daily` is the one job registered as a job kind and `argo.index` the one data job; `day-file` records its run as `dayfile.write`, `series-build` as `oisst.aggregate` and `heatwave-climatology` as `heatwave.climatology` and `argo-index` as `argo.index`, and no scheduled job writes day files; the others are named by RFC-014 | `job_kinds` (`extensions.py:219`), `data_jobs` (`extensions.py:261`) | Two registered; nothing is scheduled (D80) |
-| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `heatwave-detect` (the heatwaves of one baseline: the daily share, the strong areas and each place's state), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `sea-ice` (the sea ice product, RFC-023), `reef-heat` (the reef heat product, RFC-023), `sea-slices`, `sea-this-month` and `slow-records` (the products of the view of slow changes, RFC-023), `sea-under` (the cut along the Equator, RFC-023), `comparison-record` (the values of 1982 to 2019 that Pulse and two figures show, built once; RFC-023), `ocean-temperature`, `marine-heatwaves`, `el-nino`, `seas`, `places-today` and `ocean-floats` (the products of those names, read by Pulse and by routes 31 to 33; steps of `make refresh`), `argo-index` (the Argo floats' latest positions), `interactive-build` (the bundles of the figures drawn from daily temperature and of the Pulse page, `pulse`, routes 28 and 29, steps of `make refresh`; a figure keeps its current revision and seven before it), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
+| Jobs | One feed for each source, a data job that runs the extension's commands in their order; `ocean.items`, which has the platform store the records; and `ocean.report`, which fails when a feed is late or a source quiet (§contracts/scheduled-jobs; ADR-033). `argo.index` is a data job too, in no schedule, and `oisst.daily` is still a job kind. `day-file` records its run as `dayfile.write`, `series-build` as `oisst.aggregate`, `heatwave-climatology` as `heatwave.climatology` and `argo-index` as `argo.index` | `data_jobs` (`extensions.py:261`), `job_kinds` (`extensions.py:219`) | Built; scheduled by `feeds.yaml` |
+| Content types | `ocean_measurement` and `ocean_event`, which run no stage, and the transport `ocean_records`, which lists a source's records | `content_types`, `transports` | Built |
+| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `heatwave-detect` (the heatwaves of one baseline: the daily share, the strong areas and each place's state), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `sea-ice` (the sea ice product, RFC-023), `reef-heat` (the reef heat product, RFC-023), `sea-slices`, `sea-this-month` and `slow-records` (the products of the view of slow changes, RFC-023), `sea-under` (the cut along the Equator, RFC-023), `comparison-record` (the values of 1982 to 2019 that Pulse and two figures show, built once; RFC-023), `ocean-temperature`, `marine-heatwaves`, `el-nino`, `seas`, `places-today` and `ocean-floats` (the products of those names, read by Pulse and by routes 31 to 33; steps of `make refresh`), `argo-index` (the Argo floats' latest positions), `interactive-build` (the bundles of the figures drawn from daily temperature and of the Pulse page, `pulse`, routes 28 and 29, steps of `make refresh`; a figure keeps its current revision and seven before it) | `cli_commands` (`extensions.py:220`) | Built |
+| Feed commands | `records-write --source` (the sentences of a source's new periods), `slow-records --only` (one of the three slow records), `items-store` (the platform's ingest over the records, through its service entry) and `sources-report` (a line for each feed and for the items job: last good run, last run's status, newest number, newest records and how many state figures since corrected; `LATE` or `QUIET`, and then exit 1) | `cli_commands` | Built |
 | Credits export | Writes `datasets.json` for the site build (§contracts/dataset-snapshot); the Sources page reads it when a build has one, and none is committed | `cli_commands` | Built |
 
 The jobs are the platform's own job definitions and write its run records
 (D54). The platform's scheduler is built only when the jobs API is on
 (`server/app.py:1032`), and a public deployment forces that off
 (`server/app.py:929-934`; run, step 7). The platform's data jobs close that
-gap (D77): a worker of their own runs them. No worker of Bathys's is scheduled
-yet (D80; §contracts/scheduled-jobs).
+gap (D77): a worker of their own runs them, on Bathys's schedule file
+(§contracts/scheduled-jobs; ADR-033).
 
 Every area a number is worked out over, a box, a sea or a coast strip, is defined once in `named_areas.py`, and
 the builders read it from there (RFC-023).
@@ -890,7 +893,7 @@ Proposed, none of it built:
 
 ### data-dictionary
 
-The extension's tables. Eighteen are built by fifteen migrations; nine of the tables
+The extension's tables. Twenty are built by sixteen migrations; nine of the tables
 are run (steps 5, 6, 7, 11 and 13). The migrations are `ocean_0001_oisst` (evidence, observation), `ocean_0002_curated`
 (import, curated record and relation), `ocean_0003_events` (event, dataset, and
 the record kind of evidence), `ocean_0004_run`, `ocean_0005_area`,
@@ -898,13 +901,13 @@ the record kind of evidence), `ocean_0004_run`, `ocean_0005_area`,
 made (D96), `ocean_0008_err` (`err_mean` of an observation),
 `ocean_0009_climatology`, `ocean_0010_series` (the regions and their
 values, with the row `global-60`), `ocean_0011_floats`, `ocean_0012_detection`,
-`ocean_0013_place_heatwave`, `ocean_0014_dataset_short_name` and
-`ocean_0015_float_count`. The others are Proposed and have no table.
+`ocean_0013_place_heatwave`, `ocean_0014_dataset_short_name`,
+`ocean_0015_float_count` and `ocean_0016_series_and_records`. The others are Proposed and have no table.
 The downgrades from the last back to `ocean_0009_climatology` have been run, on
 a test database. Tables are named with the module prefix and no schema, and are reached
 through SQLAlchemy Core only (`extensions.py:153-170`). Columns follow the
 platform's RFC-141 shapes where it has one, so rows can move without changing
-ids (ADR-014). `oisst.daily`, `dayfile.write`, `oisst.aggregate`,
+ids (ADR-033). `oisst.daily`, `dayfile.write`, `oisst.aggregate`,
 `heatwave.climatology` and `argo.index` are the job names the code writes; the
 others are proposed (RFC-014). Every attempt of a job writes a run record of the
 platform (D54); `ocean_run` holds beside it what Bathys's routes read (RFC-001).
@@ -946,6 +949,8 @@ one Bathys deployment nothing.
 | `ocean_protected_area` | Protected-area outlines | `wdpa.monthly`; today no job, only test data | 7, 14, and the job that draws the tiles | Built |
 | `ocean_month_item` | The strip's items: structured records and their short text (§constraints/structured-records-no-text-stages) | `expeditions.update`, `vessels.update`, `worms.new`, `redlist.changes`, `wdpa.monthly` | 23 | Proposed |
 | `ocean_run` | What a run did for one source period, beside the platform's run record | every job | 6, and every route that says a `state`; read by 1, 2, 10, 21, 26 and 27 | Built |
+| `ocean_series_value` | The numbers by period of the sources that hold theirs here: sea level, ocean heat, acidity and the sea ice extents, whose pages' bundles are made of them, and reef heat's yearly maxima and the warmest and coolest of the upper ocean along the Equator by month, kept beside their bundles. Temperature stays in its own tables; grids, maps and raw files stay files | `slow-records`, `sea-ice`, `reef-heat`, `sea-this-month` | no served route | Built |
+| `ocean_record` | The sentence computed for a source's new period, which the platform stores as an item (ADR-033) | `records-write` | no served route; read by the transport `ocean_records` | Built |
 
 #### Columns
 
@@ -978,6 +983,8 @@ and every other column is not null. A proposed table's row is a proposal.
 | `ocean_protected_area` | **`id`** (provider's id, text), `name` (text), `iucn_category` (text?), `geometry` (json, GeoJSON), `min_lon`, `min_lat`, `max_lon`, `max_lat` (float), `evidence_id` (int). No index on the bounds |
 | `ocean_month_item` | **`source`**, **`id`** (the provider's record id), `kind`, `on` (date), `label` (text), `old`, `new` (text?), `lon`, `lat` (float?), `url`, `atlas_kind`, `atlas_id` (text?), `evidence_id`. Proposed, and provisional until each provider's record is read |
 | `ocean_run` | **`id`** (int), `job` (text), `dataset_id` (text?), `scheduled_for` (timestamptz), `attempt` (int), `started_at` (timestamptz), `finished_at` (timestamptz?), `status` (text, `running`, `succeeded`, `failed` or `stale`, checked by the table), `source_period` (text), `records_written` (int, default 0), `error` (text?), `newest_value_day` (date?, the newest day of the job's own data held when the run ended, null for a job with no dated values; for the `state` of D35), `platform_run_id` (text?). Unique on `job`, `scheduled_for`, `attempt`, `source_period`. Which columns stay when the job moves to the platform's worker is decided then: what its record does not carry (§contracts/scheduled-jobs) |
+| `ocean_series_value` | **`series_id`**, **`period`** (text; a year, a day, a month or a year and fraction, as the source dates it), `value` (float), `fetched_at` (timestamptz, when the series was last stored). A series is replaced whole by what the provider now states; one that holds more than three periods fewer than before replaces nothing and fails, until it has come on seven days, which `{series}:shorter` counts |
+| `ocean_record` | **`natural_id`** (text, `item:{type}:{source}:{period}`), `content_type`, `source`, `period` (text), `period_start`, `period_end` (date?, the days the record speaks of, given to the platform under the same names), `title`, `text` (text), `figures` (jsonb, the numbers the sentence rests on), `url` (text, the dataset's page), `published_at` (timestamptz, when Bathys wrote it), `first_seen_at` (timestamptz). Written once and not rewritten |
 
 Listed here and backed by no table: `ocean_event_status`,
 `ocean_correction`, `ocean_sighting`, `ocean_place_record` and
@@ -1662,7 +1669,7 @@ One file holds one day's map (D95, D96; ADR-016; `ocean/bathys_ocean/dayfile.py`
 | Coding | Each value is the residual against its west, south and south-west neighbours, zigzag coded, all low bytes then all high bytes; nothing is lost against the source |
 | Revision | 16 hex digits of SHA-256 of the file's own bytes. A file is never overwritten; older revisions stay and stay served |
 | Newest of a day | `current.json` beside the files: the revision and its evidence record's id |
-| Writing | From a stored day's raw file, final before preliminary, by hand: `day-file --day`, with one `ocean_run` row under `dayfile.write`, or `days-load` for a range, under the run row of `oisst.daily`. No scheduled job writes day files |
+| Writing | From a stored day's raw file, final before preliminary: `days-load` for a range, a step of `feed.temperature`, under the run row of `oisst.daily`, or by hand `day-file --day`, with one `ocean_run` row under `dayfile.write` |
 | Source | OISST only; a dataset is served when its `show` is `yes` |
 
 A day measured 0.93 MB (the median of 30 days, D96). It was measured on a
@@ -1674,16 +1681,30 @@ Values are passed on only where a dataset's terms allow it (D95): no field of
 ### scheduled-jobs
 
 The jobs are the platform's job definitions and write its run records (D54).
-**Nothing of Bathys runs on a schedule yet**: the platform's data jobs are
-present at the pinned commit (issue 2836; D77), and no schedule file for a
-worker is in this repository. Until a deployment runs one, the jobs are run by
-hand with the one-shot commands when needed (`curated-import`, `days-load`,
-`oisst-fetch --date`, `day-file --day`, `series-build`, `heatwave-climatology`,
-`dataset-show`) (D80). The same holds for the release: no timer or scheduler
-of Bathys's own is written; a value reads `late` when a run is missed, which is
-accepted (D92). V1 loads the days from 2020 (D93). The heatwave
-baseline years are fetched once (D94; RFC-014), and the server keeps the raw
-daily files from 1 January 2016 (RFC-003 §4).
+Each source is a feed, one data job of the platform's (ADR-033). The schedule is
+`ocean/bathys_ocean/feeds.yaml`, in UTC unless the deployment says otherwise:
+
+    podcast_scraper jobs run --schedule ocean/bathys_ocean/feeds.yaml --corpus-root DIR
+
+| Job | Runs at | Steps |
+|---|---|---|
+| `feed.sea-level`, `feed.ocean-heat`, `feed.acidity` | daily 09:00, 09:15, 09:30 | `slow-records --only` its record, then `records-write` |
+| `feed.deep-sea` | Mondays 10:00 | `sea-slices`, `sea-this-month`, `sea-under`, `records-write` |
+| `feed.floats` | daily 12:00 | `argo-index`, `ocean-floats` |
+| `feed.temperature` | daily 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`; then, each whether or not another failed, `interactive-build` for `el-nino-peru`, `sea-surface-years` and `pulse`, and `records-write` for the sea surface, marine heatwaves and El Niño |
+| `feed.sea-ice` | daily 16:00 | `sea-ice`, `records-write` for both poles |
+| `feed.reef-heat` | daily 16:30 | `reef-heat`, `records-write` |
+| `ocean.items` | daily 18:00 | `items-store`, in a process of its own: the platform's ingest over the records of every source |
+| `ocean.report` | daily 20:00 | reads the lines of `sources-report`, and fails naming each feed that is late or quiet |
+
+A feed has 3 attempts 1800 s apart and `ocean.items` 3 attempts 600 s apart. A
+step that fails ends its feed, the figures and records of the temperature feed
+apart, and what was published before stays served. A step whose lock another
+process holds fails the feed, which is tried again. A feed refuses to run without
+`OCEAN_DATA_DIR`. The World Ocean Atlas and the float positions make no records,
+and the comparison record of 1982 to 2019 is no step of a feed: it is made once.
+The sources of the records are in audience `review`, which no reader sees. The
+commands run by hand too.
 
 The platform provides (its RFC-141 §7 phase 1a): the seam
 `Extension.data_jobs`; a `jobs` command with no port, a heartbeat and a clean
@@ -1699,14 +1720,13 @@ a restart loses the interrupted slot and any waiting retry until the next one
 
 `argo.index` is a data job (`ocean/bathys_ocean/data_jobs.py`): 2 attempts,
 600 s apart, the code path of `argo-index`, refused without `OCEAN_DATA_DIR`.
-Its `ocean_run` row names the platform's row in `platform_run_id`. `oisst.daily`
-is still a job kind; the chained job that replaces it is proposed (RFC-001).
+Its `ocean_run` row names the platform's row in `platform_run_id`. It stays
+declared and the schedule does not name it. `oisst.daily` is still a job kind.
 
-What exists and is on hold (run, step 7, at `e7f64d117a61`): the trigger in
-`worker.py` (`jobs-run`, the platform's `SchedulerService` in a process of
-ours) and the wrapper in `runs.py` (a lock per job, stale marking, `ocean_run`,
-the platform's `record_run`, 3 attempts 30 s apart). The trigger is deleted when the
-platform's worker runs the last job; the wrapper stays (RFC-001). Step 7 showed: nothing fires in the public posture;
+The wrapper in `runs.py` (a lock per job, stale marking, `ocean_run`, the
+platform's `record_run`, 3 attempts 30 s apart) stays, and a feed's steps run
+through it (RFC-001). The trigger of the spike, `worker.py` (`jobs-run`, the
+platform's `SchedulerService` in a process of ours), is deleted. Step 7 showed: nothing fires in the public posture;
 the trigger fires each slot; a failed attempt is retried as attempt 2; a killed
 run's rows read `stale` after a restart; the same day run twice changes no
 count; a stopped worker reports a missed slot and does not run it. The
@@ -2051,14 +2071,14 @@ BA-04 §2.
 | Client state | Svelte runes; display modes as an attribute on the root element | Locked | BA-04 §2.4 |
 | Page rendering | Prerendered from authored files; panels call own-origin routes | Locked | ADR-013 |
 | Content source | Files in the web repository, reviewed by commit | Locked | ADR-004 |
-| Data store | Tables the `ocean` extension owns, in the platform's Postgres; platform content types where each fits, once they exist | Locked | ADR-014 |
+| Data store | Tables the `ocean` extension owns, in the platform's Postgres; computed records as platform items of two content types of the extension's | Locked | ADR-033 |
 | Platform language | Python extension on the platform (Python 3.12) | Locked | BA-04 §13.2 |
 | Platform pin | Commit `6963412a0a0a` of the platform's `main` branch, in `PLATFORM_REF` | Locked (branch); run | D72 |
 | Image library | Pillow, approved; no package declares it. It makes the stored sizes of the pictures and, in a build with the site's address set, the share cards | Locked (approval) | D78, D96 |
 | Ground and protected-area tiles | Static files on the site's origin behind a delivery network | Locked | ADR-016 |
 | Daily maps | One data file per day, coloured in the browser; no picture tiles per day | Locked | ADR-016; D95, D96 |
 | Protected areas | Static tiles; the shapes never reach the browser | Locked | ADR-016; D15 |
-| Scheduling | The platform's job definitions and run records, no Prefect; until a worker is scheduled, jobs run by hand | Locked | ADR-014; D54, D77, D80 |
+| Scheduling | One data job of the platform's jobs worker for each source, on `ocean/bathys_ocean/feeds.yaml`; no Prefect | Locked | ADR-033; D54, D77 |
 | Server observability | The platform's error tracking (`sentry` extra) and tracing (`otel` extra), with the OpenTelemetry instrumentations of FastAPI, SQLAlchemy and psycopg; the pipeline's run event names | In place; off until a destination is set | D186 to D188; `ocean/pyproject.toml` |
 | Raw data layout | Raw provider files, region aggregates in Postgres | Locked (raw, Postgres); Proposed (grids) | BA-04 §14.3 |
 | Web server, local | Caddy (the image `caddy:2.11.9`, `stack/compose.yml`) in `stack/`: the built site, the forwarded routes, compression | In place | D78; RFC-017 step 8 |
@@ -2103,28 +2123,28 @@ used.
 
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
-| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.16 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
+| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.17 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.10 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.8 | ADR (pending) | Part 2, the data side | OQ-40 |
-| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.14 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
+| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.15 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
 | RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.14 | ADRs (pending) | Part 1, the static site | none |
 | RFC-008 | Guided tours and narration | Draft v0.7 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.7 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.10 | ADRs (pending) | Part 3, the Globe | none |
-| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.10 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
+| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.11 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.11 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.6 | ADR (pending) | After V1 | none |
-| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.19 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
+| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.20 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-016 | Development and operations | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-016 | Development and operations | Draft v0.15 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
 | RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.11 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
-| RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.6 | ADR (pending) | The time map's gate | none |
-| RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.5 | ADR (pending) | The first chain on a running worker | none |
+| RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.7 | ADR (pending) | The time map's gate | none |
+| RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.6 | ADR (pending) | The first chain on a running worker | none |
 | RFC-024 | A site is visited: its shape, loading and views | Draft v0.4 | ADR (pending) | The review and publication of the first site | none |
 | RFC-025 | Ship models | Draft v0.2 | ADR (pending) | The review and publication of the first ship | Where ships stand; levels of detail |
 
@@ -2161,7 +2181,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-011 | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted; the number of stories superseded by ADR-017, the build's source rule by ADR-019; amended for craft model views by ADR-024 |
 | ADR-012 | Fourteen languages, translated at build time by the owner's own service | Accepted |
 | ADR-013 | Pages are prerendered from authored files, the browser calls its own origin only, there are no accounts, and an event's share picture is the extension's | Accepted |
-| ADR-014 | Data lives in tables the `ocean` extension owns, and nothing is scheduled until the platform's data jobs land | Accepted |
+| ADR-014 | Data lives in tables the `ocean` extension owns, and nothing is scheduled until the platform's data jobs land | Superseded by ADR-033 |
 | ADR-015 | Bathys builds on the platform's extension seams as the spike ran them | Accepted |
 | ADR-016 | A day's map is one data file coloured in the browser; the ground stays static tiles on our origin | Accepted |
 | ADR-017 | V1 needs twelve stories, and Cousteau's material is told as feature articles | Accepted; the schemas it names under `content/_schema/` are in `schema/` |
@@ -2178,6 +2198,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-030 | Shinkai 6500 is the fifth craft model, in version 1.1 | Accepted |
 | ADR-031 | That Bathys is made with AI is said once, on the Colophon | Superseded by ADR-032 |
 | ADR-032 | No page says how or when a text was drafted, reviewed or checked | Accepted |
+| ADR-033 | Each source is a feed, with its own tables and content types shared by sources of a kind | Accepted |
 
 ### External dependencies
 
@@ -2186,8 +2207,8 @@ RFC row here.
 
 | Dependency | State | Needed by | Questions |
 |---|---|---|---|
-| Platform RFC-141, non-text content types: datasets, evidence, artefacts, items, places and events | Accepted 2026-12-23, not built. Extension tables are the bridge (ADR-014). Requirements: `docs/research/findings/2026-12-23-platform-data-types-requirements.md` | Moving `ocean` tables onto the platform | OQ-48, OQ-49 |
-| Platform RFC-141 phase 1a: data jobs, the worker process and run records | Built in the platform (issue 2836; D77) and present at the pinned commit; Bathys declares `argo.index`, and no worker is scheduled | Any schedule at all (D80); the run records (D54; RFC-001) | OQ-07 |
+| Platform RFC-141, non-text content types: datasets, evidence, artefacts, items, places and events | Accepted 2026-12-23, not built in full: data items without text (phases 1b to 1d) are not there. Extension tables are the bridge (ADR-033). Requirements: `docs/research/findings/2026-12-23-platform-data-types-requirements.md` | Moving `ocean` tables onto the platform | OQ-48, OQ-49 |
+| Platform RFC-141 phase 1a: data jobs, the worker process and run records | Built in the platform (issue 2836; D77) and present at the pinned commit; Bathys's feeds are declared on it (ADR-033) | The schedule; the run records (D54; RFC-001) | OQ-07 |
 | Card kinds contributed by an extension | Not there (run, step 14) | Nothing in V1: a later convenience (D79) | none |
 | An extension's routes outside the files guard | Not there; one setting answers it (§contracts/public-posture); no issue opened | Nothing while the setting is used | none |
 | Platform search over an extension's own records | Not available: the platform indexes podcast items, news items and storylines (`search/two_tier_rows.py:254-262`, `:661-665`, `:433`); an extension's route can call search (`search/capability.py:34`). Read, not run (RFC-012) | Search after V1 | none |
@@ -2196,6 +2217,10 @@ RFC row here.
 
 ## Changelog
 
+- v0.99 · 2027-01-01 · ADR-033 supersedes ADR-014: each source is a feed on the platform's worker.
+  §components/platform and ocean-extension, §contracts/data-dictionary (`ocean_series_value`, `ocean_record`),
+  §contracts/daily-map-files and §contracts/scheduled-jobs (`ocean.items`, `ocean.report`; `worker.py` deleted), §stack. `map`: ADR-033, ADR-014, RFC-001 v0.17,
+  RFC-004 v0.15, RFC-011 v0.11, RFC-014 v0.20, RFC-016 v0.15, RFC-022 v0.7 and RFC-023 v0.6.
 - v0.98 · 2026-12-31 · §components/craft-model: the village is a chunk of its own; `map`: RFC-024 v0.4.
 - v0.97 · 2026-12-31 · `map`: RFC-024 v0.3.
 - v0.96 · 2026-12-31 · `map`: RFC-025 v0.2 and RFC-021 v0.11.

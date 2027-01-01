@@ -6,16 +6,19 @@ Each is a bundle of its own, so that each is shown only where its own provider's
 
 from __future__ import annotations
 
+import argparse
+import functools
 import logging
 import re
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Mapping, Sequence
 
 import httpx
 import numpy as np
 
-from . import interactive_build as built, products
+from . import interactive_build as built, products, values
 
 METHOD_VERSION = "slow-records-v2"
 
@@ -83,57 +86,59 @@ ACIDITY = products.Dataset(
 )
 
 
-def read_heat(text: str) -> list[list[float]]:
-    """``[[year, heat]]`` of a basin file: the world's column, 10^22 joules against the long-term
-    average. A five-year mean is dated by its middle year."""
-    out = []
+def read_heat(text: str) -> dict[str, float]:
+    """The heat by period of a basin file: the world's column, 10^22 joules against the long-term
+    average. A year is dated by its middle, a five-year mean by its middle year's, a quarter by
+    its own."""
+    out = {}
     for line in text.splitlines():
         cells = line.split()
         if len(cells) > 1 and re.fullmatch(r"\d{4}\.\d+", cells[0]):
-            out.append([int(float(cells[0])), float(cells[1])])
+            out[cells[0]] = float(cells[1])
     return out
 
 
-def heat_said(files: dict[str, str]) -> dict:
-    series = {name: read_heat(text) for name, text in files.items()}
-    for name, rows in series.items():
+def in_time(series: Mapping[str, float]) -> list[tuple[float, float]]:
+    """The numbers of a series whose periods are years and fractions, in time's order."""
+    return sorted((float(period), value) for period, value in series.items())
+
+
+def heat_said(series: Mapping[str, Mapping[str, float]]) -> dict:
+    """The page's yearly heat from the series ``heat-700``, ``heat-2000`` and
+    ``heat-2000-pentad``."""
+    by_year = {name: [[int(t), v] for t, v in in_time(rows)] for name, rows in series.items()}
+    for name, rows in by_year.items():
         years = [y for y, _ in rows]
         if len(rows) < 15 or years != list(range(years[0], years[0] + len(years))):
-            raise products.CheckFailed(f"heat {name}: the years do not run on")
+            raise products.CheckFailed(f"{name}: the years do not run on")
         if not all(-60 < v < 120 for _, v in rows):
-            raise products.CheckFailed(f"heat {name}: a value out of range")
-    return {"upper-700": series["700"], "upper-2000": series["2000"]}
+            raise products.CheckFailed(f"{name}: a value out of range")
+    return {"upper-700": by_year["heat-700"], "upper-2000": by_year["heat-2000"]}
 
 
-def heat_quarters(texts: list[str]) -> list[list[float]]:
-    """``[[year and fraction, heat]]`` of the four files of quarters, in time's order; the
-    provider dates a quarter by its middle."""
-    out = []
-    for text in texts:
-        for line in text.splitlines():
-            cells = line.split()
-            if len(cells) > 1 and re.fullmatch(r"\d{4}\.\d+", cells[0]):
-                out.append([float(cells[0]), float(cells[1])])
-    out.sort()
+def heat_quarters(series: Mapping[str, float]) -> list[list[float]]:
+    """``[[year and fraction, heat]]`` of the quarters, in time's order; the provider dates a
+    quarter by its middle."""
+    out = [[t, v] for t, v in in_time(series)]
     if len(out) < 100 or np.any(np.diff([t for t, _ in out]) > 0.3):
         raise products.CheckFailed("heat by quarter: the quarters do not run on")
     return out
 
 
-def read_sea_level(text: str) -> list[tuple[float, float]]:
-    out = []
+def read_sea_level(text: str) -> dict[str, float]:
+    out = {}
     for line in text.splitlines():
         cells = line.split()
         if len(cells) == 2 and not line.startswith("#"):
-            out.append((float(cells[0]), float(cells[1])))
+            out[cells[0]] = float(cells[1])
     return out
 
 
-def sea_level_said(text: str, release: str) -> dict:
+def sea_level_said(series: Mapping[str, float], release: str) -> dict:
     """Each year that reaches its December, with its mean in mm, and the last day measured."""
-    rows = read_sea_level(text)
+    rows = in_time(series)
     times = [t for t, _ in rows]
-    if len(rows) < 500 or times != sorted(times) or not all(-200 < v < 400 for _, v in rows):
+    if len(rows) < 500 or not all(-200 < v < 400 for _, v in rows):
         raise products.CheckFailed("sea level: the file is not the series")
     last = times[-1]
     years = []
@@ -146,10 +151,10 @@ def sea_level_said(text: str, release: str) -> dict:
     return {"release": release, "years": years, "to": day.isoformat()}
 
 
-def read_acidity(text: str) -> list[tuple[float, float]]:
-    """``[(year and fraction, pH)]``: each voyage's pH in the sea's own temperature, calculated
-    from its carbon and alkalinity."""
-    out, columns = [], None
+def read_acidity(text: str) -> dict[str, float]:
+    """Each voyage's pH by its day, in the sea's own temperature, calculated from its carbon and
+    alkalinity."""
+    out, columns = {}, None
     for line in text.splitlines():
         cells = [c.strip() for c in line.split("\t")]
         if cells and cells[0] == "cruise":
@@ -158,14 +163,15 @@ def read_acidity(text: str) -> list[tuple[float, float]]:
             found = dict(zip(columns, cells))
             value = float(found.get("pHcalc_insitu") or -999)
             if value > 7:
-                day = datetime.strptime(found["date"], "%d-%b-%y").date()
-                start = date(day.year, 1, 1)
-                out.append((day.year + (day - start).days / 365.25, value))
+                out[datetime.strptime(found["date"], "%d-%b-%y").date().isoformat()] = value
     return out
 
 
-def acidity_said(text: str) -> dict:
-    rows = read_acidity(text)
+def acidity_said(series: Mapping[str, float]) -> dict:
+    rows = []
+    for period, value in sorted(series.items()):
+        day = date.fromisoformat(period)
+        rows.append((day.year + (day - date(day.year, 1, 1)).days / 365.25, value))
     if len(rows) < 200 or not all(7.5 < v < 8.5 for _, v in rows):
         raise products.CheckFailed("acidity: the file is not the series")
     t, v = np.array(rows).T
@@ -179,61 +185,100 @@ def acidity_said(text: str) -> dict:
     }
 
 
-def publish(root: Path, http: httpx.Client, stand: Callable = products.stand) -> int:
-    """One run over the three records; a record that fails does not hold back another, and the
-    run then fails. Returns how many new revisions stand."""
-    out = built.bundles_dir(root)
-    raw = root / "raw"
-    changed, failed = 0, []
+@dataclass(frozen=True)
+class Fetched:
+    """What one source gave: its numbers by series, the files they were read from, and how its
+    page is made of the numbers once they are held: ``(said, detail, first year, last year)``."""
 
-    def heat() -> tuple:
-        files, inputs = {}, []
-        for name, path in HEAT_FILES.items():
-            url = f"{HEAT_BASE}/{path}"
-            body = products.fetch_bytes(http, url)
-            inputs.append(products.kept(raw / "ncei-heat", url, path.rsplit("/", 1)[1], body))
-            files[name] = body.decode("ascii", "replace")
-        said = heat_said(files)
-        texts = []
-        for path in QUARTERS:
-            url = f"{HEAT_BASE}/{path}"
-            body = products.fetch_bytes(http, url)
-            inputs.append(products.kept(raw / "ncei-heat", url, path.rsplit("/", 1)[1], body))
-            texts.append(body.decode("ascii", "replace"))
-        detail = {"quarters": heat_quarters(texts)}
-        return said, detail, inputs, said["upper-700"][0][0], said["upper-700"][-1][0]
+    series: dict[str, dict[str, float]]
+    inputs: list[dict]
+    said: Callable[[Mapping[str, Mapping[str, float]]], tuple[dict, dict | None, int, int]]
 
-    def sea() -> tuple:
-        home = products.fetch_bytes(http, SEA_HOME).decode("utf-8", "replace")
-        found = _SEA_FILE.search(home)
-        if not found:
-            raise LookupError("the sea level page names no file")
-        url, release = found.groups()
+
+def _heat(http: httpx.Client, raw: Path) -> Fetched:
+    texts, inputs = {}, []
+    for name, path in [*HEAT_FILES.items(), *((q, q) for q in QUARTERS)]:
+        url = f"{HEAT_BASE}/{path}"
         body = products.fetch_bytes(http, url)
-        inputs = [products.kept(raw / "cu-gmsl", url, url.rsplit("/", 1)[1], body)]
-        text = body.decode("ascii", "replace")
-        said = sea_level_said(text, release)
-        rows = [[round(t, 4), v] for t, v in read_sea_level(text)]
-        return said, {"points": rows}, inputs, said["years"][0][0], int(said["to"][:4])
+        inputs.append(products.kept(raw / "ncei-heat", url, path.rsplit("/", 1)[1], body))
+        texts[name] = body.decode("ascii", "replace")
+    series = {f"heat-{name}": read_heat(texts[name]) for name in HEAT_FILES}
+    series["heat-700-quarter"] = {}
+    for path in QUARTERS:
+        series["heat-700-quarter"] |= read_heat(texts[path])
 
-    def acidity() -> tuple:
-        body = products.fetch_bytes(http, ALOHA)
-        inputs = [products.kept(raw / "hot", ALOHA, "HOT_surface_CO2.txt", body)]
-        said = acidity_said(body.decode("latin-1"))
-        return said, None, inputs, int(said["voyages"][0][0]), int(said["voyages"][-1][0])
+    def said(held) -> tuple:
+        yearly = heat_said({name: held[name] for name in held if name != "heat-700-quarter"})
+        first, last = yearly["upper-700"][0][0], yearly["upper-700"][-1][0]
+        return yearly, {"quarters": heat_quarters(held["heat-700-quarter"])}, first, last
 
-    for product, dataset, read in (
-        ("sea-heat", HEAT, heat),
-        ("sea-level", SEA, sea),
-        ("sea-acidity", ACIDITY, acidity),
-    ):
+    return Fetched(series, inputs, said)
+
+
+def _sea(http: httpx.Client, raw: Path) -> Fetched:
+    home = products.fetch_bytes(http, SEA_HOME).decode("utf-8", "replace")
+    found = _SEA_FILE.search(home)
+    if not found:
+        raise LookupError("the sea level page names no file")
+    url, release = found.groups()
+    body = products.fetch_bytes(http, url)
+    inputs = [products.kept(raw / "cu-gmsl", url, url.rsplit("/", 1)[1], body)]
+
+    def said(held) -> tuple:
+        page = sea_level_said(held["sea-level"], release)
+        points = [[round(t, 4), v] for t, v in in_time(held["sea-level"])]
+        return page, {"points": points}, page["years"][0][0], int(page["to"][:4])
+
+    return Fetched({"sea-level": read_sea_level(body.decode("ascii", "replace"))}, inputs, said)
+
+
+def _acidity(http: httpx.Client, raw: Path) -> Fetched:
+    body = products.fetch_bytes(http, ALOHA)
+    inputs = [products.kept(raw / "hot", ALOHA, "HOT_surface_CO2.txt", body)]
+
+    def said(held) -> tuple:
+        page = acidity_said(held["aloha-ph"])
+        return page, None, int(page["voyages"][0][0]), int(page["voyages"][-1][0])
+
+    return Fetched({"aloha-ph": read_acidity(body.decode("latin-1"))}, inputs, said)
+
+
+#: Each source by the product its page reads.
+SOURCES: dict[str, tuple[products.Dataset, Callable[[httpx.Client, Path], Fetched]]] = {
+    "sea-heat": (HEAT, _heat),
+    "sea-level": (SEA, _sea),
+    "sea-acidity": (ACIDITY, _acidity),
+}
+
+
+def publish(
+    root: Path,
+    http: httpx.Client,
+    stand: Callable = products.stand,
+    only: str | None = None,
+    keep: Callable = values.kept,
+    held: Callable = values.all_held,
+) -> int:
+    """One run over the three records, or the one named; a record that fails does not hold back
+    another, and the run then fails. The numbers are held first and the page's bundle is made of
+    what is held. Returns how many new revisions stand."""
+    out = built.bundles_dir(root)
+    changed, failed = 0, []
+    for product, (dataset, fetch) in SOURCES.items():
+        if only not in (None, product):
+            continue
         try:
-            said, detail, inputs, first, last = read()
-            if products.manifest_of(product, METHOD_VERSION, inputs)[1] == products.current_rev(
-                out, product
-            ):
+            got = fetch(http, root / "raw")
+            rev = products.manifest_of(product, METHOD_VERSION, got.inputs)[1]
+            stands = rev == products.current_rev(out, product)
+            if stands and held(got.series):
                 continue
-            bundle = products.write(out, product, METHOD_VERSION, inputs, said, detail=detail)
+            # Read before it is held: a file that is not the series never replaces its numbers.
+            got.said(got.series)
+            said, detail, first, last = got.said(keep(got.series))
+            if stands:
+                continue
+            bundle = products.write(out, product, METHOD_VERSION, got.inputs, said, detail=detail)
             stand(out, bundle, dataset, date(first, 1, 1), date(last, 12, 31))
             changed += 1
         except (LookupError, ValueError, OSError, httpx.HTTPError) as exc:
@@ -243,8 +288,15 @@ def publish(root: Path, http: httpx.Client, stand: Callable = products.stand) ->
     return changed
 
 
-parse = products.parser("slow-records")
+def parse(argv: Sequence[str]) -> argparse.Namespace:
+    p = argparse.ArgumentParser(prog="podcast_scraper slow-records")
+    p.add_argument("--only", choices=tuple(SOURCES), help="one of the three records")
+    ns = p.parse_args(list(argv))
+    ns.command = "slow-records"
+    return ns
 
 
 def run_cli(args, log: logging.Logger) -> int:
-    return products.run("slow-records", HEAT.dataset_id, log, publish)
+    # Each record alone has a lock of its own, so that three feeds can run at one time.
+    name, dataset = (args.only, SOURCES[args.only][0]) if args.only else ("slow-records", HEAT)
+    return products.run(name, dataset.dataset_id, log, functools.partial(publish, only=args.only))

@@ -1,6 +1,6 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.14  
+> **Status** · Draft v0.15  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-013, ADR-015  
 > **Closes into** · ADR (pending)  
@@ -193,9 +193,8 @@ What the spike used, written out in `ocean/README.md` and `stack/README.md`:
    to it: `vite.config.ts` forwards nothing. The built site and the routes are
    seen together behind the web server of `stack/`, which serves `web/build`
    and forwards the `ocean` routes to the server.
-5. No job runs on a schedule until the platform's data jobs land (D80). A job
-   is run by hand with its one-shot command
-   ([RFC-001](RFC-001-scheduled-jobs-and-run-record.md) §1). The compose stack
+5. The schedule is `ocean/bathys_ocean/feeds.yaml`, run by the platform's jobs worker (ADR-033;
+   `ocean/README.md`, "Jobs"). Without a worker a job is run by hand with its one-shot command. The compose stack
    holds no server and no worker.
 
 Step 1 of the spike went from environment to a healthy server with the
@@ -363,6 +362,7 @@ that need the platform are shown green on real code at part 2.
 
 ## Changelog
 
+- v0.15 · 2027-01-01 · §4: the feeds' schedule, in place of "nothing is scheduled" (ADR-033).
 - v0.14 · 2026-12-30 · §3 and §7: what the release check and the release build do today.
 - v0.13 · 2026-12-29 · §3: one workflow on every branch, its jobs side by side; this machine runs what a change
   touches (owner).
