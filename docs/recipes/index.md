@@ -15,6 +15,7 @@ page; the skills in `.claude/skills/` are thin pointers to these recipes.
 | [Ship model](ship-model.md) | Making a ship in three dimensions: class drawings, a faired hull, cameras fitted to photographs, parts, views and checks |
 | [Glossary term](glossary-term.md) | Writing a glossary term and its Lens patterns: the source for each sentence, the hit list of a pattern, the independent review and its record |
 | [Connecting content](connecting-content.md) | Wiring a new piece into the rest: the link fields, what each kind of piece has before it is done, and the script that shows a record's links |
+| [Sentences true only for now](standing-sentences.md) | Writing what may stop being true: with its date, live, or on the list that says when to look again |
 | [House graphics](house-graphics.md) | Making an illustration in the house style with an image model, and recording how it was made |
 | [Maps](maps.md) | Drawing a map in code: the projection for each job, water as the figure, coastline, labels, lines and areas, what may never be mapped, and how a map is checked |
 | [Map plates](map-plates.md) | The atlas-style picture of one place: real sea-floor relief, depth tints, quiet land, placed labels, tapered arrows |

@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.99 · 2027-01-01  
+> **Status** · v1.00 · 2027-01-01  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1144,8 +1144,8 @@ for a picture, `web/static/media/` unless set.
 | Catalogue entries | `mission`, `asset`, `place`, `organization`, `species` | `entry.schema.json` | Yes |
 | Written pieces | `science-section`, `science-article`, `story`, `feature-article`, `model`, `interactive` | `written.schema.json` | No |
 
-Seven single files stand at the root, each with a schema: `glossary.json`,
-`pictures.json`, `graphics.json`, `order.json`, `lens.json`,
+Eight single files stand at the root, each with a schema: `glossary.json`,
+`pictures.json`, `graphics.json`, `order.json`, `lens.json`, `standing.json`,
 `data-views.json` and `science.json`. The import reads none of them; the check and the web build
 read those that exist.
 Beside them stand two files of the content store (§components/content-store):
@@ -1167,6 +1167,7 @@ Beside them stand two files of the content store (§components/content-store):
 | Feature article | `feature-article/{id}.json` | 8 files; 1 records its review | the piece; its sources are its place's |
 | Interactive figure | `interactive/{id}.json` | None until the first is reviewed | the piece; each depth also stands in words in the piece it links to |
 | Reading order, Lens words, data views | `order.json`, `lens.json`, `data-views.json` | In place | none |
+| Sentences true only for now | `standing.json`: list of `{piece, says}` with `{again, look}` or `{always}` ([recipe](../recipes/standing-sentences.md)) | In place | none |
 | Craft model | `model/{id}.json`, `{id}` the asset's | none yet | the piece: one source list, and each part's citations; the review record is the proof (D83) |
 
 The written pieces moved on 2026-12-25 (D84). The statement-by-statement tie of
@@ -2217,6 +2218,7 @@ RFC row here.
 
 ## Changelog
 
+- v1.00 · 2027-01-01 · §contracts/curated-files: `standing.json`, the sentences that are true only for now.
 - v0.99 · 2027-01-01 · ADR-033 supersedes ADR-014: each source is a feed on the platform's worker.
   §components/platform and ocean-extension, §contracts/data-dictionary (`ocean_series_value`, `ocean_record`),
   §contracts/daily-map-files and §contracts/scheduled-jobs (`ocean.items`, `ocean.report`; `worker.py` deleted), §stack. `map`: ADR-033, ADR-014, RFC-001 v0.17,
