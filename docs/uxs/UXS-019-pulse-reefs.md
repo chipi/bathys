@@ -73,7 +73,7 @@ Pulse, reefs, 900px and up
 | Display | A plate at the right: the picker Our reefs, Pacific, Indian Ocean, Atlantic; a sea anemone with a tentacle for each reef, round from west to east, its length today's heat and pale, with a light outline, the most of the year, with rings at 4, 8 and 16; each tentacle answers as a dot does. Under it the count of reefs at eight or more each whole year, filled from zero, its last year named as the last whole one. |
 | Key | Under the display, as wide: our reefs, the coral ring from four, the colours of heat, the aqua of a reef below the bleaching level in the drawings. |
 | Three figures | Reefs at eight or more today, with what a heat week is; the most reefs in one year; the share of the sea from 30° N to 30° S at four or more. |
-| Line of the day | Under the figures: the day, that the newest days are preliminary, that the data is late where it is, and that this is heat and not observed bleaching. |
+| Line of the day | Under the figures: the day, that the newest days are preliminary, and that this is heat and not observed bleaching. |
 | Threads | A thread a reef, grouped by sea, swelling with each year's heat; pale bands for the global bleaching events, named. A table holds every reef's every year. |
 | Decades | The times a reef reached eight or more, in whole blocks of ten years from 1986. |
 | Stripes | One a year, the average of the reefs, the colours stretched and said to be. |
@@ -151,7 +151,6 @@ Palau"):
 | "of our reefs is", "was there" | The count is one |
 | "None were there in any year since 1986" | No reef has reached 8 |
 | "2027 so far", and "the most" of the year before | The bundle's day is in January |
-| "The data is late" | More than eleven days have passed since the bundle's day |
 
 Said on every day: what a heat week is, in the key, under the first figure and over the list; "This is heat, not
 observed bleaching" under the three figures and among the sources; the heat of the open sea is named in the key; the

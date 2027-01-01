@@ -208,6 +208,28 @@ def not_started(periods: int) -> None:
         this.not_started += periods
 
 
+def feed_status(
+    feed: str,
+    *,
+    late: bool,
+    quiet: bool,
+    last_good_run: Optional[datetime],
+    newest_day: Optional[date],
+) -> None:
+    """One ``feed_status`` event, sent for a feed that is well too, so that a rule can also see that
+    nothing was said. A time or day that is not there is ``none``: the emitter leaves a null out."""
+    _emit(
+        "feed_status",
+        None,
+        feed=feed,
+        late=late,
+        quiet=quiet,
+        status="late" if late else "quiet" if quiet else "ok",
+        last_good_run=last_good_run.isoformat() if last_good_run else "none",
+        newest_day=newest_day.isoformat() if newest_day else "none",
+    )
+
+
 def observed(commands: dict[str, CliCommand]) -> dict[str, CliCommand]:
     """The same commands, each run inside :func:`run`."""
 

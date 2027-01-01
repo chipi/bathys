@@ -1,6 +1,6 @@
 # UXS-018 — Pulse, sea ice
 
-> **Status** · Draft v0.3 · 2026-12-30  
+> **Status** · Draft v0.3 · 2027-01-01  
 > **Visual fidelity** · Verified against prototype (the owner's drawings of the whole page, both poles, compared with
 > the built page at 1440 and 390 px)  
 > **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shared-tokens  
@@ -98,7 +98,7 @@ the ring, with the new one marked beside it.
 | Loading | The switch and the headline "The sea ice now" over the relief, the room below held. Without scripts the same. |
 | Empty | A sea with hardly any usual ice on the day says "none usual" in place of a share, and is not named on the map. |
 | Error | The relief, and "The day's data could not be loaded." under it. |
-| Late | The last published day under its own date, with "The data is late" once it is more than eleven days old. |
+| Late | The last published day under its own date, with no word about lateness. |
 
 ## Reading the drawings
 
@@ -160,7 +160,6 @@ the one below.
 | "20% more than its usual ice" | A sea's share over 103% |
 | ": an area larger than Peru" | The Arctic's difference exceeds that country's land area, the largest such of a short list; nothing under 0.357 million km² |
 | "Where the ice is missing" | Some sea was at least 0.02 million km² under its usual on a day of the year; else "Six seas through the year" |
-| "The data is late" | More than eleven days have passed since the bundle's day |
 | "The thin blue line is 2012, the year with the smallest summer ice." | Under the season: the year drawn has the smallest summer of all; where the newest year's summer is over and smaller, it ends "before 2027" |
 | "The violet counts only what is missing: ... also has 0.74 million km² of ice where there usually is none." | Under the figures, for the pole shown, from 0.005 million km² |
 | "lines: 2026, and 2027 so far" | Under the ring, in January until the new year has thirty days; else the one year |
@@ -170,7 +169,7 @@ each the mean of the five days to its day.
 
 ## Changelog
 
-- v0.3 · 2027-01-01 · The data is late after eleven days, as it is asked for once a week.
+- v0.3 · 2027-01-01 · The page does not say that the data is late.
 - v0.2 · 2026-12-30 · The missing ice and the usual edge are soft violet, not orange, which means heat on the Heat
   view.
 - v0.1 · 2026-12-30 · Created.

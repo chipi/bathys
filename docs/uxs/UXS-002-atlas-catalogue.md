@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.25 · 2026-12-31  
+> **Status** · Draft v0.25 · 2027-01-01  
 > **Visual fidelity** · Drafted from textual descriptions: the search and filter section, and the first views of
 > places, species and organizations, have no drawing. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -43,8 +43,7 @@ are fetched and when they count as unavailable are RFC-015 content; what a place
 routes are in TA §contracts/route-table.
 
 Not in V1 until it has a real source, so not specified: the "Where it has been" picture the mock-up draws with a
-sample track (D19). Not drawn: a timeline that is loading or unavailable;
-a late value in "The sea here".
+sample track (D19). Not drawn: a timeline that is loading or unavailable.
 
 ## Theme
 
@@ -123,7 +122,7 @@ counts and every reference line in the mono family, upper case where they are la
 | Tabs | One row, never wrapping: Overview, Story, Missions, Timeline, Pictures, Data, Sources. Story, Missions and Timeline exist only when the entry has one; Missions and Pictures carry a count. The chosen tab is in the accent with a 2px underline. Below 560px the labels tighten, each at least 44px high, and the row scrolls sideways and fades at its right edge when they do not fit. |
 | Overview | One row of exactly three tiles (for an asset: depth, built, in service), then the overview paragraphs, then the entry's maps, then "The sea here" where the entry has one, then a "Read" block with tinted links when a feature article exists, then the linked assets as photo cards at least 140px wide, under their own heading; a drawn one carries the card's line under its picture. |
 | Maps | A place or a mission with a map shows each, at most two, under its paragraphs, 16px apart: the whole picture at the width of the panel and at its own shape, never cropped and with no rounded corner; the words "Open at full size" under it in mono 0.72rem, the picture and the words one link to the stored file, which opens beside the entry; then, in the reference style, the record's caption, which names the map's data, and on a line of its own its credit, "Bathys · CC BY 4.0". Under 600px a map that holds a narrow file (ADR-028) shows it in its place, at its own shape; the link opens the wide one. An entry with no map has no region, no heading and no note. |
-| The sea here | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: the state mark of UXS-003 (D35), then "as of date · source", the source the short name of the dataset, with its citation and licence in a disclosure under the box (UXS-003). The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). The marine heatwave line stands in a second box of the same make, 8px under the first (D175). |
+| The sea here | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: "as of date · source", the source the short name of the dataset, with its citation and licence in a disclosure under the box (UXS-003). The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). The marine heatwave line stands in a second box of the same make, 8px under the first (D175). |
 | Story | For an expedition or a dive: one drawing in a story style with its caption, then six to eight dated beats, each a date in mono, a short title and two or three sentences. |
 | Missions | One row per mission, when an entry has any. A mission with no entry is its name and a TODO note. |
 | Pictures | Thumbnails only: the entry's own, then those of what it links to, then the entry's video. Five items at most, one of them at most a video. |
@@ -218,7 +217,7 @@ verify" and
   holds no picture.
 - [ ] Items of a first view are at least 44px high below 960px.
 - [ ] A tile exists for every kind that has an entry and for no other; "All" shows four pictures.
-- [ ] "The sea here" shows a state mark, a date and a source under every dated value (D35), and has its loading and
+- [ ] "The sea here" shows a date and a source under every dated value (D35), and has its loading and
   unavailable states.
 - [ ] An entry shows no date of checking and no list of corrections.
 - [ ] A map is shown whole at every width, and can be opened at full size by a tap, a click or the keyboard.
@@ -242,7 +241,8 @@ verify" and
 
 ## Changelog
 
-- v0.25 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week.
+- v0.25 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week. A stamp in
+  "The sea here" carries no mark of being current or late.
 - v0.24 · 2026-12-31 · An entry shows no date of checking, in the panel or in "Cite this page" (owner).
 - v0.23 · 2026-12-30 · Names are upright; the catalogues are headed Expeditions and Ships and machines.
 - v0.22 · 2026-12-29 · A place with no position says that nothing is measured for it.

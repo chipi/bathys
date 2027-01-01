@@ -101,7 +101,7 @@ and, for a run of the worker, of the second.
 - A job dies half way through. The operator sees which job, which period
   and which attempt, and runs it again.
 - A reader opens Pulse on a day when the last two runs failed. The page
-  shows the values it has, with their dates, marked late.
+  shows the values it has, with their dates; the delay is an alert, not a word on the page.
 
 ## Goals
 
@@ -110,8 +110,8 @@ and, for a run of the worker, of the second.
 3. Running a job again for the same period changes nothing it should not.
 4. A missed or failed run heals on a later run.
 5. The move onto the platform's worker replaces a wrapper, not the jobs.
-6. Every block of data can say whether it is current, late or unavailable
-   (D35).
+6. Every route can say whether a block of data is current, late or
+   unavailable (D35).
 
 ## Constraints
 
@@ -288,7 +288,10 @@ starts later, from there. Records that carry their own dates are open (O109).
 
 ### 6. When a value is current, late or unavailable
 
-Every block of data shows one of three states (D35). A route computes it when it
+A block of data has one of three states (D35). A reader page says only
+`unavailable`; the data catalogue at `/data` says `current` and `late` too, and
+`ocean.report` sends each feed's lateness to the observability stack. A route
+computes the state when it
 answers, from the value's date and the run records, and returns it as `state`
 (TA §contracts/route-table). The rule is proposed. Its thresholds for daily
 sources are built for OISST and the Argo index, and routes 1, 2, 10, 21, 26 and
@@ -462,6 +465,7 @@ the same commit.
 ## Changelog
 
 - v0.18 · 2027-01-01 · §6: the daily sources are asked once a week, so a value is late after 11 days, or after 8 with no good run.
+  No reader page says that a value is late (owner); the data catalogue does, and `ocean.report` sends an event.
 - v0.17 · 2027-01-01 · ADR-033 supersedes ADR-014: each source is a feed on the platform's worker, so §1 and the
   statements that nothing is scheduled are brought in line. `worker.py` is deleted. Closing evidence from the runs of
   31 December 2026 (UTC): the feeds, fires on a cron, and a killed worker's chain mended by the next slot. Not closed:

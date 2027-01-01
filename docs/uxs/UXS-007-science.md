@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.30 · 2026-12-31  
+> **Status** · Draft v0.31 · 2027-01-01  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -180,7 +180,7 @@ its terms.
 | List | Bulleted, at most 66 characters wide, 6px apart. |
 | Table of cases | Four columns, the first as the row's heading, cells aligned to the top, then a stamp that says what the rows share and do not. On a phone the table scrolls inside its box and fades at its right edge. |
 | Quotation | Display family at 1.3rem with a hairline left edge, and who said it, where and when as a stamp. It stands after the paragraph it belongs to. |
-| "See it now" | A box with an `--accent` border, radius 14px: a small heading in `--accent`; each row a label in mono capitals, a value at 1.5rem, and a stamp with its date, source and baseline, carrying the state mark "current" when the value is real; a list of links with arrows; a stamp on what the reader should know. A sample value carries a "sample" chip and no state mark. A row Bathys measures nothing for stays, marked unavailable, with a TODO note of category data under the mark, once in each row (D209). |
+| "See it now" | A box with an `--accent` border, radius 14px: a small heading in `--accent`; each row a label in mono capitals, a value at 1.5rem, and a stamp with its date, source and baseline, and no mark when the value is real; a list of links with arrows; a stamp on what the reader should know. A sample value carries a "sample" chip and no state mark. A row Bathys measures nothing for stays, marked unavailable, with a TODO note of category data under the mark, once in each row (D209). |
 | "In the Atlas" | Links to the entries that show the subject. |
 | "Words used here" | Pills, one per glossary term, each leading to the term on the glossary's page. |
 | "Go on in Science" | Links to other science articles. |
@@ -373,6 +373,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.31 · 2027-01-01 · "See it now" dates a value and does not mark it current or late (UXS-003).
 - v0.30 · 2026-12-31 · No stamp says when a text was checked: not under the sources, not in "Cite this page", not at
   the foot of the two lists.
 - v0.29 · 2026-12-30 · The reading list and the watch list, as shelves.

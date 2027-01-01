@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.47 · 2026-12-31  
+> **Status** · v0.48 · 2027-01-01  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -42,7 +42,8 @@ a reader turns it on, the things on the page that Science explains are
 marked, and a note says what each is (§shell-regions, UXS-003). Every page
 has at least one note before V1 (D43).
 
-Every block of data shows its state: current, late or unavailable (D35).
+A block of data shows its date, and says so where it is unavailable (D35). No reader page says that data is late; only
+the data catalogue at `/data` says a dataset's status.
 The mock-up does not draw the state mark.
 
 ## surfaces
@@ -589,6 +590,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.48 · 2027-01-01 · No reader page says that data is late; only the data catalogue says a status (owner).
 - v0.46 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week.
 - v0.45 · 2026-12-30 · The catalogue of data products is "What we watch", at `/data/watch` (PRD-009),
   built with UXS-021 and UXS-022: §surfaces/data, §url-structure, §surface-map. The reading list and the watch

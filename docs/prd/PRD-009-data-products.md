@@ -1,6 +1,6 @@
 # PRD-009 — Data products
 
-> **Status** · Draft v0.3 · 2026-12-30  
+> **Status** · Draft v0.4 · 2027-01-01  
 > **Sources** · The owner's request of 2026-12-30; PRD-002, PRD-007; [RFC-023](../rfc/RFC-023-data-products.md)  
 > **Audiences** · curious-non-specialist, diver, student-researcher, developer-data-user (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher, PA §audiences/developer-data-user)  
 > **Promises** · the-ocean-today, evidence-on-every-claim, science-you-can-check, open-data-with-terms (PA §promises/the-ocean-today, PA §promises/evidence-on-every-claim, PA §promises/science-you-can-check, PA §promises/open-data-with-terms)  
@@ -29,8 +29,7 @@ UXS-021 and the page UXS-022.
 **One product, one page.** It has its own address. It is a page of a catalogue, calm and exact: it leads into
 Pulse, the Globe, the Atlas and Science and does not repeat their large pictures. In this order it gives:
 
-- the question it answers, today's value in a sentence, and how fresh it is: the "as of" day, and late said once
-  with what it means. Where a map is the product itself, a small one stands beside it;
+- the question it answers, the newest value in a sentence, and how fresh it is: the "as of" day. Where a map is the product itself, a small one stands beside it;
 - its history over time, as a chart to read by finger, with a few figures of it. Temperature and heatwaves, and
   what follows from them, have a history from 2020; an earlier year shown for comparison is named as that;
 - where on Bathys it appears, with a link to each place;
@@ -57,7 +56,7 @@ once, before the next surface is built, costs less than reconciling them after.
 - A reader follows a number from Pulse to its product and reads which area and which years it speaks of.
 - The same quantity reads the same, with the same day, everywhere it appears.
 - A teacher's slide carries the chart, the credit line and the page's address, all copied from the page.
-- A reader who finds a value late sees the word before the number misleads them.
+- A reader who finds an old value sees its day beside the number.
 
 ## Out of scope
 
@@ -88,6 +87,7 @@ gives the number more authority than it has, and quoting it correctly spreads th
 
 ## Changelog
 
+- v0.4 · 2027-01-01 · A value stands with its day; no page says that it is late (owner).
 - v0.3 · 2026-12-30 · The section is "What we watch", at `/data/watch`; the order of a product's page; no large
   picture (the owner).
 - v0.2 · 2026-12-30 · No downloads or public address; histories from 2020; Coral Reef Watch's measure for reef heat;

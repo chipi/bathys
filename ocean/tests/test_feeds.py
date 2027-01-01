@@ -3,6 +3,7 @@ names every feed once, and what the feeds wrote is stored by the platform's own 
 
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
@@ -160,6 +161,53 @@ def test_the_report_s_job_names_what_is_late_or_quiet(monkeypatch: pytest.Monkey
     monkeypatch.setattr(sources_report, "read", lambda: bad)
     with pytest.raises(feeds.FeedFailed, match="late or quiet: sea-ice, sea-level$"):
         feeds.report(job)
+
+
+def test_the_report_s_job_sends_an_event_for_each_feed_well_or_not(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    def sent(*lines: sources_report.Line) -> list[dict]:
+        monkeypatch.setattr(sources_report, "read", lambda: list(lines))
+        caplog.clear()
+        with caplog.at_level("INFO", logger="podcast_scraper.events"):
+            try:
+                feeds.report(job)
+            except feeds.FeedFailed:
+                pass
+        events = [
+            json.loads(r.message) for r in caplog.records if r.name == "podcast_scraper.events"
+        ]
+        assert {event.pop("event_type") for event in events} == {"feed_status"}
+        named = ("feed", "late", "quiet", "status", "last_good_run", "newest_day")
+        return [{name: event[name] for name in named} for event in events]
+
+    job = JobRun("report", feeds.REPORT, Path("."), SLOT, 1, "a", "a", lambda counts: None)
+    well = sources_report.Line("floats", "succeeded", SLOT, False, date(2026, 12, 31), False, "")
+    assert sent(well) == [
+        {
+            "feed": "floats",
+            "late": False,
+            "quiet": False,
+            "status": "ok",
+            "last_good_run": "2027-01-01T18:00:00+00:00",
+            "newest_day": "2026-12-31",
+        }
+    ]
+    never = sources_report.Line("sea-ice", "failed", None, True, None, True, "")
+    old = sources_report.Line("sea-level", "succeeded", SLOT, False, None, True, "")
+    assert [(e["feed"], e["status"]) for e in sent(well, never, old)] == [
+        ("floats", "ok"),
+        ("sea-ice", "late"),
+        ("sea-level", "quiet"),
+    ]
+    assert sent(never)[0] == {
+        "feed": "sea-ice",
+        "late": True,
+        "quiet": True,
+        "status": "late",
+        "last_good_run": "none",
+        "newest_day": "none",
+    }
 
 
 @pytest.mark.skipif(

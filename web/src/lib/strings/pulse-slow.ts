@@ -1,4 +1,3 @@
-import { monthLate } from './pulse-shared.ts';
 // The words of the Slow changes view of Pulse. Every number, depth and year in them comes from
 // the data; the statements that do not are sourced in RFC-014.
 export const slow = {
@@ -11,7 +10,6 @@ export const slow = {
 	rows: { cut: 'Cut', colour: 'Colour', depth: 'Depth' },
 	against: (month: string) => `${month} against usual`,
 	touch: 'Touch or point at the picture to read the water at a place.',
-	late: monthLate,
 	cuts: {
 		name: 'Where the sea is cut',
 		world: 'Around the world',

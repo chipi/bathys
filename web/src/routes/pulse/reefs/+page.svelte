@@ -11,7 +11,7 @@
 	import ReefStripes from '#lib/components/pulse/reefs/ReefStripes.svelte';
 	import ReefThreads from '#lib/components/pulse/reefs/ReefThreads.svelte';
 	import { figures, type ReefData } from '#lib/components/pulse/reefs/reefs.ts';
-	import { late, longDay, shortDay } from '#lib/components/pulse/front/front.ts';
+	import { longDay, shortDay } from '#lib/components/pulse/front/front.ts';
 	import { figureFrames, reefBundle, type EvidenceRecord } from '#lib/api.ts';
 	import { shell } from '#lib/strings/index.ts';
 	import { reefs as words } from '#lib/strings/pulse-reefs.ts';
@@ -23,11 +23,9 @@
 	let grid = $state.raw<Uint8Array | null>(null);
 	let evidence = $state.raw<EvidenceRecord | null>(null);
 	let failed = $state(false);
-	let now = $state(0);
 
 	onMount(() => {
 		const leave = new AbortController();
-		now = Date.now();
 		const load = async () => {
 			const answer = await reefBundle(leave.signal);
 			bundle = answer.data;
@@ -72,10 +70,7 @@
 				{/each}
 			</ul>
 			<p class="pr-observed">
-				{words.source.state(
-					longDay(bundle.shown),
-					now > 0 && late(bundle.shown, now) ? words.source.late(longDay(bundle.shown)) : ''
-				)}
+				{words.source.state(longDay(bundle.shown))}
 				{words.source.observed}
 				{words.read.hint}
 			</p>

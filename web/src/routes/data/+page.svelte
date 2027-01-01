@@ -93,7 +93,7 @@
 							{/if}
 							<td class="mono">
 								{#if held}
-									<StateMark state={held.state} />
+									<StateMark state={held.state} status />
 									{#if held.period_end}
 										<span
 											>{text.upTo}

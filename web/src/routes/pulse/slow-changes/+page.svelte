@@ -37,7 +37,6 @@
 	import { month as monthName } from '#lib/components/pulse/front/front.ts';
 	import { productBundle, productLayer, type EvidenceRecord } from '#lib/api.ts';
 	import { shell } from '#lib/strings/index.ts';
-	import { isLate } from '#lib/components/pulse/slow/words.ts';
 	import { stateLine } from '#lib/strings/pulse-shared.ts';
 	import { slow as words } from '#lib/strings/pulse-slow.ts';
 
@@ -142,7 +141,6 @@
 	}
 
 	onMount(() => {
-		now = Date.now();
 		const signal = leave!.signal;
 		load = async () => {
 			const [cut, newest] = await Promise.all([
@@ -226,16 +224,11 @@
 		return out;
 	});
 
-	let now = $state(0);
 	const reaches = $derived.by(() => {
 		if (!month) return '';
 		const { year, month: number, usual } = month.data;
 		const name = `${monthName(number - 1, 'long')} ${year}`;
-		return stateLine(
-			`To ${name}`,
-			`the average of that month from ${usual[0]} to ${usual[1]}`,
-			now && isLate(year, number, now) ? words.late(name) : ''
-		);
+		return stateLine(`To ${name}`, `the average of that month from ${usual[0]} to ${usual[1]}`);
 	});
 
 	const said = (day: string) =>

@@ -48,7 +48,8 @@ describe('an event', () => {
 		expect(shown).toContain('severe');
 		expect(shown).toContain('+1.2 °C above the 1982–2011 average');
 		expect(shown).toContain('2 Feb 1999');
-		expect(shown).toContain('current');
+		expect(shown).toContain('as of 10 Mar 1999');
+		expect(shown).not.toMatch(/\b(current|late) as of/);
 		expect(shown).toContain('preliminary');
 	});
 

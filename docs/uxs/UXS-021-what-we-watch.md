@@ -1,6 +1,6 @@
 # UXS-021 — What we watch
 
-> **Status** · Draft v0.1 · 2026-12-30  
+> **Status** · Draft v0.2 · 2027-01-01  
 > **Visual fidelity** · Verified against prototype  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shared-tokens  
 > **Related PRD** · PRD-009  
@@ -19,15 +19,14 @@ go on to the page that says how far to trust it. This contract fixes the catalog
 - One row a question, all on one left edge, with hairlines and no boxes.
 - Each drawing is small, true and of its own kind.
 - A value never stands without its day.
-- What is late is said once, in quiet words, with what it means.
 
 ## Scope
 
 In scope · the list of the seven at `/data/watch`, the two tabs it shares with Sources and credits, and the block
 of seven lines at the top of `/data`, on desktop and phone.  
 Non-goals · the page of one question (UXS-022); the table of sources (UXS-009); the bars and footer (UXS-003).  
-Boundary note · Behaviour rules belong in an RFC, not here. When a value counts as late and how an answer is
-made belong to RFC-023 and RFC-001.
+Boundary note · Behaviour rules belong in an RFC, not here. How an answer is made belongs to
+RFC-023, and when a value counts as late to RFC-001; the list says nothing of lateness.
 
 ## Theme
 
@@ -59,7 +58,6 @@ The class colours are data scales and always carry their words.
 What we watch
 One sentence.
 [What we watch] [Sources and credits]
-One quiet line that names each provider that is late with its newest day, and no line where nothing is.
 ──────────────────────────────────────────────────────────────
 Name (link)      Value  unit                     [drawing   ]
 Question         One or two sentences.           [300 x 130 ]
@@ -71,7 +69,7 @@ Question         One or two sentences.           [300 x 130 ]
 | Region | Rule |
 |---|---|
 | Edge | One content edge, up to 1160px. |
-| Head | Title, one sentence, the two underlined tabs, then the late line in `--muted` at 0.86rem. |
+| Head | Title, one sentence, the two underlined tabs. |
 | Row | Columns 230px, the rest, 300px, 32px apart, 16px above and below, a hairline above. About 185px high: three rows show whole at 1440 by 900 and the seven fit two screens. |
 | Name | 1.25rem, a link, 44px high. The question under it in `--muted`. |
 | Answer | Value at 1.75rem, unit in `--muted`, the sentence at most 36em, then "To {day}" with "preliminary" or "a week behind the newest day" where true. |
@@ -93,7 +91,7 @@ Static appearance per state. No timing and no transitions.
 | Active | The chosen tab is `--ink` with a 2px `--accent` rule under it. |
 | Focus | A 2px outline in `--accent`, 3px off, on tabs and links. |
 | Disabled | No control of this page is drawn disabled. |
-| Loading | Names, questions and tabs stand. Each answer reads "Loading the newest day." and each drawing is a faint ground of the same height, so that nothing below moves. No value, key or late line. |
+| Loading | Names, questions and tabs stand. Each answer reads "Loading the newest day." and each drawing is a faint ground of the same height, so that nothing below moves. No value or key. |
 | Empty | A row reads "No day is held yet." over the same ground. |
 | Error | A row reads "The day's data could not be loaded." with "Try again" as an underlined link, over the same ground. |
 
@@ -109,7 +107,7 @@ Static appearance per state. No timing and no transitions.
 
 - [ ] At 1440 by 900 at least three rows show whole; all seven fit two screens.
 - [ ] Every value has its day; every number comes from a product and none is typed.
-- [ ] Late is said once, in one line, naming only what is late with its newest day; why stands on the pages.
+- [ ] No line says that a value is late; each answer stands with its day.
 - [ ] No large picture, no card, no bar chart, no italic but a Latin name.
 - [ ] Each drawing has its key or caption.
 - [ ] Loading, empty and error hold the room of each row.
@@ -123,4 +121,5 @@ reader.
 
 ## Changelog
 
+- v0.2 · 2027-01-01 · No line over the list names what is late (owner).
 - v0.1 · 2026-12-30 · Written from the prototype.

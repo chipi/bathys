@@ -145,7 +145,6 @@
 			{live.asOf(shown.day)} · {shown.against}
 			{#if shown.sources.length}· {shown.sources.join(' · ')}{/if}
 			{#if shown.early}· {live.preliminary}{/if}
-			{#if shown.state === 'late'}· {words.late}{/if}
 		</p>
 		{#if shown.records.length}<Citation records={shown.records} named />{/if}
 		{#if !shown.events.length}

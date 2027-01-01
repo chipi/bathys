@@ -180,7 +180,7 @@ chart show:
 | Prerendered, or no script | The unavailable mark; on Home and Pulse also "OISST v2.1" | The unavailable mark and "OISST v2.1" |
 | Loading | "Loading" | "Loading" |
 | Error: no answer in time, an error status, or an answer of another shape | "Data unavailable"; one "Try again" for the block | "Data unavailable" and "Try again" |
-| Current or late | Value, the change on a week earlier where served, the state mark, date and the dataset's short name, which opens the evidence drawer | The line, the state mark, date and datasets, with the citations in a disclosure |
+| Current or late | Value, the change on a week earlier where served, date and the dataset's short name, which opens the evidence drawer; no word of the state | The line, date and datasets, with the citations in a disclosure |
 | Unavailable | "No value is held." (also without the value's evidence record), or "No value is served." | "No values are held for this range." |
 
 The loaders are `web/src/lib/server/`: `files.ts` reads the content folder
@@ -242,9 +242,11 @@ Each event has a share picture, so that a shared link previews properly
 platform's share-card seam cannot (D79; run and failed, step 14):
 §contracts/event-share-picture.
 
-A block of data shows its state, current, late or unavailable (D35;
+A route says a block's state, current, late or unavailable (D35;
 §contracts/route-table). A thing with no source or with unread terms is not
 "unavailable": it is absent (D19).
+A reader page says only where a value is unavailable, and the data catalogue at
+`/data` says current and late too.
 
 Guided tours and their narration are not in V1; they come after it (D18;
 RFC-008).
@@ -1698,7 +1700,13 @@ Each source is a feed, one data job of the platform's (ADR-033). The schedule is
 | `feed.sea-ice` | Mondays 16:00 | `sea-ice`, `records-write` for both poles |
 | `feed.reef-heat` | Mondays 16:30 | `reef-heat`, `records-write` |
 | `ocean.items` | daily 18:00 | `items-store`, in a process of its own: the platform's ingest over the records of every source |
-| `ocean.report` | daily 20:00 | reads the lines of `sources-report`, and fails naming each feed that is late or quiet |
+| `ocean.report` | daily 20:00 | reads the lines of `sources-report`, sends a `feed_status` event for each, and fails naming each feed that is late or quiet |
+
+`ocean.report` sends one `feed_status` event for each of those lines, whether or
+not anything is wrong, so that an alert in the observability stack also notices
+that none came: `feed`, `late` and `quiet` (true or false), `status` (`ok`,
+`late` or `quiet`, late first), `last_good_run` and `newest_day` (ISO 8601, or
+`none`). Lateness is told there and not on a reader page.
 
 A feed has 3 attempts 1800 s apart and `ocean.items` 3 attempts 600 s apart. A
 step that fails ends its feed, the figures and records of the temperature feed
@@ -2147,7 +2155,7 @@ used.
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
 | RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.11 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 | RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.7 | ADR (pending) | The time map's gate | none |
-| RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.6 | ADR (pending) | The first chain on a running worker | none |
+| RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.7 | ADR (pending) | The first chain on a running worker | none |
 | RFC-024 | A site is visited: its shape, loading and views | Draft v0.4 | ADR (pending) | The review and publication of the first site | none |
 | RFC-025 | Ship models | Draft v0.2 | ADR (pending) | The review and publication of the first ship | Where ships stand; levels of detail |
 
@@ -2221,7 +2229,7 @@ RFC row here.
 ## Changelog
 
 - v1.01 · 2027-01-01 · §contracts/scheduled-jobs: every source is asked once a week, the floats twice and ocean heat four times a year. A value is late after 11 days,
-  or 8 with no good run.
+  or 8 with no good run. No reader page says so: `ocean.report` sends a `feed_status` event for each feed. `map`: RFC-023 v0.7.
 - v1.00 · 2027-01-01 · §contracts/curated-files: `standing.json`, the sentences that are true only for now.
 - v0.99 · 2027-01-01 · ADR-033 supersedes ADR-014: each source is a feed on the platform's worker.
   §components/platform and ocean-extension, §contracts/data-dictionary (`ocean_series_value`, `ocean_record`),

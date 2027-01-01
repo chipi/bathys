@@ -1,6 +1,6 @@
 # UXS-004 — Globe
 
-> **Status** · Draft v0.10 · 2026-12-27  
+> **Status** · Draft v0.11 · 2027-01-01  
 > **Visual fidelity** · Verified against prototype: here the built page at `/globe`, in headless Chromium with software
 > rendering at 320, 390, 900, 1280 and 1600 px. Not checked on a phone or in another browser. The mock-up's Globe
 > draws more than this and differs.  
@@ -91,8 +91,8 @@ below 900px: one column
 | Views | Segmented pills: Atlantic, Americas, North Pacific, South Pacific, Indo-Pacific, Africa (D32). |
 | Layer switch | A bordered chip at least 40px high (44px on a phone): a 16px checkbox in `--accent`, the layer's name, and under it its source in mono 11px `--muted`. "Difference from normal" adds its years. At most one is ticked; none is when the page opens. |
 | Legend column | From 900px: a column of `clamp(12rem, 20vw, 17rem)` at the start side, kept while empty so that the globe does not move when a layer goes on, scrolling inside where the screen is low. Below 900px it follows the first screen in the page's flow, at most 30rem wide. |
-| Read-out | Above the legend. Before a tap: one line inviting it. After: the sea square's centre in mono; sea surface temperature and difference from normal, signed; ice cover where there is ice; the state mark, day and the dataset's short name, its citation being in the legend below; that the square is about 25 km across. Land says that the map holds values of the sea only. |
-| Legend | The measure and its baseline with the unit; an 8px bar painted from the scale's own stops; three figures in mono at their places, the outer two saying "or less" and "or more"; the state mark and day; a disclosure named by the dataset's short name that holds the citation, the licence and the source file (UXS-003); the colour scale's credit. |
+| Read-out | Above the legend. Before a tap: one line inviting it. After: the sea square's centre in mono; sea surface temperature and difference from normal, signed; ice cover where there is ice; the day and the dataset's short name, its citation being in the legend below; that the square is about 25 km across. Land says that the map holds values of the sea only. |
+| Legend | The measure and its baseline with the unit; an 8px bar painted from the scale's own stops; three figures in mono at their places, the outer two saying "or less" and "or more"; the day; a disclosure named by the dataset's short name that holds the citation, the licence and the source file (UXS-003); the colour scale's credit. |
 | Time bar | Under the globe while a layer is on, absent otherwise; its height (48px) is kept from 900px. Month back, day back, the date in the house format in a bordered pill (it opens the native date picker), day forward, month forward, "Latest", and one slider over the held days with days not held marked on its track. No play button, year ticks or ranges. Below 1100px it may take two rows; below 900px the slider is always on its own row and every button is at least 44px. |
 | Point | An 11px dot in the kind's colour with a 2px dark border and a white hairline ring, its name at 0.72rem semibold on the label ground beside it. A name stands to the right of its dot, to the left past 62% of the width. A name that would cover another name or a dot is hidden and its dot stays. Below 700px only the chosen point is named. |
 | Card | 360px wide on the card ground, hairline border, 14px corners, placed in a corner of the stage above the time bar that leaves its point uncovered, the bottom of the start side first, or of the end side where the legend column holds the start side. In order: one picture across the width at 16:9, cropped to fill; the kind in mono capitals in its colour with a 10px dot; the name in the display family at 1.5rem; one line in the card line colour; the primary button "Open in the Atlas". A 34px square close button lies over the top right. A place with no picture starts at its kind. |
@@ -116,7 +116,7 @@ Static appearance per state. No timing and no transitions.
 | Empty | A day not held says "No value is held." under an unavailable mark. A day no source may show says "No value is served." |
 | Error | Failed data says "Data unavailable" with "Try again". A globe that cannot be drawn gives its place to the list and flat map above. |
 
-The state mark (current, late) stands on the newest day held only: an older day says its date and no mark.
+Every day says its date and carries no mark of being current or late (UXS-003).
 
 ## Accessibility
 
@@ -140,7 +140,7 @@ The state mark (current, late) stands on the newest day held only: an older day 
 - [ ] There are six views (D32), and from 1280px the toolbar is one row.
 - [ ] Both layers are off when the Globe opens, and each switch shows its source at every width (D32).
 - [ ] A layer whose source's terms are not read has no switch (D19).
-- [ ] No value is shown without its evidence record; the newest day carries its state mark and no other day does.
+- [ ] No value is shown without its evidence record; no day carries a mark of being current or late.
 - [ ] The base map's credit names are on screen wherever the base map is.
 - [ ] From 900px EOX's credit on the map is its full wording; at 899px and under it is the short name (D234).
 - [ ] The credit line is at most two rows at every width.
@@ -154,6 +154,7 @@ The state mark (current, late) stands on the newest day held only: an older day 
 
 ## Changelog
 
+- v0.11 · 2027-01-01 · The legend and the read-out say the day and no mark (UXS-003).
 - v0.10 · 2026-12-27 · Below 900px the time bar no longer lies over the first row of the credit line, where it took
   the touches on the upper part of each name; the globe stands 16px higher while a layer is on.
 - v0.9 · 2026-12-27 · The credit line holds EOX's full wording from 900px and its short name at 899px and under, where

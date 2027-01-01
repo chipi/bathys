@@ -132,7 +132,7 @@ podcast_scraper jobs run --schedule ocean/bathys_ocean/feeds.yaml --corpus-root 
 | `feed.sea-ice` | Mondays 16:00 | `sea-ice`, `records-write` |
 | `feed.reef-heat` | Mondays 16:30 | `reef-heat`, `records-write` |
 | `ocean.items` | daily 18:00 | `items-store`, the platform's ingest of the records |
-| `ocean.report` | daily 20:00 | the lines of `sources-report`; it fails and names a feed that is late or quiet |
+| `ocean.report` | daily 20:00 | the lines of `sources-report`; it sends a `feed_status` event for each, and fails and names a feed that is late or quiet. No reader page says that data is late: the alert is the observability stack's |
 
 A step that fails ends its feed, and the failed row names it; the figures and records at the end of the temperature
 feed, and the records of the two poles, run each on their own. A step whose lock another process holds fails the feed,

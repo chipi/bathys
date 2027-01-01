@@ -1,6 +1,6 @@
 # BA_PA — Product reference
 
-> **Status** · v0.11 · 2026-12-31  
+> **Status** · v0.12 · 2027-01-01  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-01 Vision, BA-02 Project Concept, the owner's decisions of 2026-12-23 to 2026-12-25, ADR-002,
 > the mock-up (`web/mockup/`)
@@ -99,8 +99,8 @@ reachable from the globe. (BA-01 "The globe is the entry point" and
 2020, with the date on every number.** The longer record comes after V1
 (D93). A single event is a moment in a
 long story, not an isolated alarm, and each event says whether it is
-confirmed, detected or retracted. Each block of data also says whether it
-is current, late or unavailable (D35; the mock-up does not draw this), and
+confirmed, detected or retracted. Each block of data also carries its date and says
+where it is unavailable (D35; the mock-up does not draw this), and
 a heatwave figure names the baseline it is measured against (D37). (BA-01
 "The ocean is changing"; BA-02 §4.)
 
@@ -249,6 +249,7 @@ no source at all is absent (D19), and neither shows a stand-in. (BA-02 §11; BA-
 
 ## Changelog
 
+- v0.12 · 2027-01-01 · No reader page says that data is late: a block carries its date (owner).
 - v0.11 · 2026-12-31 · §promises/drafting-is-disclosed: said once, on the Colophon; reviews are internal. No page
   says when it was checked.
 - v0.10 · 2026-12-28 · §promises/open-to-everyone: the one choice stops fault reports too (D238; ADR-023).

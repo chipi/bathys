@@ -57,28 +57,10 @@ request answers the list; a map's grid is asked after it. -->
 		]
 			.filter(Boolean)
 			.join(', ');
-	// Said once, over the list.
-	// Said once, in one line: each provider that is late, with the newest day held of it.
-	const late = $derived.by(() => {
-		const newest: Record<string, string> = {};
-		for (const { listed } of rows) {
-			if (listed?.state !== 'late') continue;
-			const held = newest[listed.provider];
-			if (!held || listed.newest_input_day > held) {
-				newest[listed.provider] = listed.newest_input_day;
-			}
-		}
-		return Object.entries(newest).map(([provider, day]) => ({ provider, day: shortDay(day) }));
-	});
 </script>
 
-{#if late.length}
-	<p class="late">
-		{late.length === 1 ? words.lateOne(late[0].provider, late[0].day) : words.lateMany(late)}
-	</p>
-{/if}
 {#if asked.phase === 'answered' && !rows.length}
-	<p class="late">{words.states.empty}</p>
+	<p class="empty">{words.states.empty}</p>
 {/if}
 
 <ul class="watched">
@@ -116,7 +98,7 @@ request answers the list; a map's grid is asked after it. -->
 </ul>
 
 <style>
-	.late {
+	.empty {
 		max-inline-size: 56em;
 		margin: 6px 0 0;
 		color: var(--muted);

@@ -2,7 +2,7 @@ import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { pulseBundle, pulseGrid } from '../../../../../tests/fixtures/pulse-bundle.mjs';
 import Display from './Display.svelte';
-import { countWords, late, opening, peruFirst, shareWords, type PulseData } from './front.ts';
+import { countWords, opening, peruFirst, shareWords, type PulseData } from './front.ts';
 import NinoYear from './NinoYear.svelte';
 import { heat, LAND } from './paint.ts';
 import Streams from './Streams.svelte';
@@ -74,12 +74,6 @@ it('names the count of the areas and keeps a link to each', () => {
 	const body = render(Streams, { props: { data: bundle(true) } }).body;
 	expect(said(body)).toContain('All three');
 	expect(body.match(/href="\/atlas\/event\/mhw-test-\d"/g)).toHaveLength(3);
-});
-
-it('calls data late after eleven days', () => {
-	const now = Date.parse('2026-12-30T12:00:00Z');
-	expect(late('2026-12-20', now)).toBe(false);
-	expect(late('2026-12-17', now)).toBe(true);
 });
 
 describe('the painted map', () => {

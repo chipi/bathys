@@ -7,7 +7,6 @@
 		across,
 		dated,
 		down,
-		late,
 		lead,
 		longitude,
 		named,
@@ -35,8 +34,6 @@
 	let playing = $state(false);
 	// Known in the browser only; until then nothing offers to move.
 	let mayMove = $state(false);
-	let now = $state(0);
-	const newest = $derived(data.months.at(-1)!.month);
 
 	const shown = $derived(data.months[chosen]);
 	const one = $derived(named(shown));
@@ -64,7 +61,6 @@
 	};
 
 	onMount(() => {
-		now = Date.now();
 		const still = matchMedia('(prefers-reduced-motion: reduce)');
 		const read = () => {
 			mayMove = !still.matches;
@@ -95,7 +91,6 @@
 </script>
 
 <p class="lead">{lead(data)}</p>
-{#if now > 0 && late(newest, now)}<p class="late">{words.late(dated(newest))}</p>{/if}
 
 <figure role="img" aria-label={words.alt(dated(shown.month), said, marked ? longitude(at[0]) : '')}>
 	<div class="picture">
@@ -230,11 +225,6 @@
 	}
 	.tick {
 		stroke: rgb(255 255 255 / 0.7);
-	}
-	.late {
-		margin: -8px 0 14px;
-		color: var(--muted);
-		font-size: 0.86rem;
 	}
 	.surface {
 		top: 3px;

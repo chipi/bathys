@@ -1,6 +1,6 @@
 # UXS-022 — The page of one question we watch
 
-> **Status** · Draft v0.3 · 2026-12-30  
+> **Status** · Draft v0.3 · 2027-01-01  
 > **Visual fidelity** · Verified against prototype  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shared-tokens  
 > **Related PRD** · PRD-009  
@@ -50,7 +50,7 @@ The order, the same on every page:
 | # | Part | Rule |
 |---|---|---|
 | 1 | Way back, name, question | "What we watch" as a link; the name at up to 2.4rem; the question in `--muted`. |
-| 2 | Value, sentence, state | Value at up to 3.4rem with its unit; one to three sentences at 1.08rem, at most 36em; the state in `--muted`: the newest day, preliminary or late, and what late means. |
+| 2 | Value, sentence, state | Value at up to 3.4rem with its unit; one to three sentences at 1.08rem, at most 36em; the state in `--muted`: the newest day, and preliminary where it is. |
 | 3 | Small map | Only where a map is the product (heatwaves, reef heat, floats, places): 380px beside part 2, its key, and "See it large in Pulse" (or "Globe"). Below 900px it stands under the state at full width. Temperature, El Niño and the seas have none. |
 | 4 | Through time | Underlined tabs for ranges at the left, a second set (measure or baseline) at the right; the day read, large, above the chart; the chart 340px high (270px on a phone) with room over its highest step, so that no number of the scale meets the words above; its key; four key figures in a row (two by two on a phone), each with its day. |
 | 5 | What it cannot tell you | A ruled list: a short head and one or two sentences, with the source where a sentence rests on one. It stands right after the chart. |
@@ -112,7 +112,7 @@ Static appearance per state. No timing and no transitions.
 - [ ] No map spans the page; a small map has its key and its way to the large one.
 - [ ] Every value and key figure has its day and comes from the product.
 - [ ] No words in a chart are struck through by a line.
-- [ ] A value that is late is said late once, with what that means.
+- [ ] A value that is late stands under its day, with no word about lateness.
 - [ ] Nothing offers a file of numbers.
 - [ ] Loading, empty and error hold the room and show no number.
 
@@ -125,7 +125,8 @@ saved picture on the built page, other widths, text at 200 per cent, a screen re
 
 ## Changelog
 
-- v0.3 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week.
+- v0.3 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week. The state
+  line names the newest day and says nothing of lateness.
 - v0.2 · 2026-12-30 · The limits stand after the chart; the scale has its own margin; the saved picture carries
   time labels and the address; the version stands at the foot.
 - v0.1 · 2026-12-30 · Written from the prototype.

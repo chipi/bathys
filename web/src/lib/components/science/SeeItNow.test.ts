@@ -65,16 +65,18 @@ describe('See it now', () => {
 		const [temperature, departure] = values(body);
 
 		expect(temperature).toContain('18.5 °C');
-		expect(temperature).toContain('current as of 10 Mar 1999');
+		expect(temperature).toContain('as of 10 Mar 1999');
+		expect(temperature).not.toMatch(/\b(current|late) as of/);
 		expect(temperature).not.toContain('against');
 		expect(departure).toContain('+0.6 °C');
 		expect(departure).toContain('10 Mar 1999 · against 1971–2000 · NOAA OISST');
 		expect(body).not.toContain('Live values are not available yet.');
 	});
 
-	it('marks late values, and shows none where none is held', () => {
+	it('dates late values without saying so, and shows none where none is held', () => {
 		for (const value of values(box(SEA, answered(todayWith({ state: 'late' }))))) {
-			expect(value).toContain('late as of 10 Mar 1999');
+			expect(value).toContain('as of 10 Mar 1999');
+			expect(value).not.toMatch(/\b(current|late) as of/);
 		}
 		const none = box(SEA, answered(unheld));
 		expect(values(none)).toEqual(Array(2).fill('unavailable No value is held.'));

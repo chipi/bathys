@@ -1,6 +1,6 @@
 # PRD-001 — Globe
 
-> **Status** · Draft v0.5 · 2026-12-25  
+> **Status** · Draft v0.6 · 2027-01-01  
 > **Sources** · BA-02 §3, ADR-011, the owner's decisions D2, D8, D15, D17 to D20, D29, D30, D32, D35, D51, D57, D59,
 > D93, D95, D105,
 > the mock-up (`web/mockup/explore.html`, the globe on `index.html`)  
@@ -55,7 +55,7 @@ floats are a layer she turns on: it is off when the Globe opens. The heatwave la
 follows the one the address carries.
 
 What changes from day to day, the maps of the ocean and the things reported on it, is read from Bathys as she looks,
-and shows whether it is current, late or unavailable. A day's map arrives as its values and is coloured on her own screen, so the value under her cursor is read from the very numbers she is looking at. A protected area is
+and shows its date, and says where it is unavailable. A day's map arrives as its values and is coloured on her own screen, so the value under her cursor is read from the very numbers she is looking at. A protected area is
 part of the drawn map: pressing it gives its name and category, and its outline is never handed over.
 
 Along the bottom runs time: a scrubber from 2020 to today, a play button, and a choice of how much of it to play.
@@ -107,7 +107,7 @@ that waits for its source leaves that planet emptier.
 
 - The panel over the Globe on a phone covers the whole screen, as it does in the Atlas; whether enough of the planet
   stays with the reader there is untested. The open panel has no address of its own (open, not in the register).
-- The mock-up still draws water temperature below the surface, which is after V1, and no state mark for late data.
+- The mock-up still draws water temperature below the surface, which is after V1,.
 - The highlights, on when the Globe opens, hold one float at work, while the floats layer is off; whether that
   highlight stands as it is drawn is not decided (not in the register; see O50).
 - Whether sea ice and sea level layers, which BA-02 §3 names and the mock-up does not draw, join the layer panel.
@@ -127,6 +127,7 @@ that waits for its source leaves that planet emptier.
 
 ## Changelog
 
+- v0.6 · 2027-01-01 · A layer shows its date and says nothing of lateness (owner).
 - v0.5 · 2026-12-25 · Argo floats a layer off by default (D105); the heatwave layer's baseline is 1982-2011 (D59);
   ADR-016 supersedes ADR-010.
 - v0.4 · 2026-12-25 · The scrubber starts in 2020 (D93); a day's map arrives as values coloured in the browser (D95).

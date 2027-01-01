@@ -143,11 +143,20 @@ def store_items(run: JobRun) -> None:
 
 
 def report(run: JobRun) -> None:
-    """Fails when a feed is late or a source is quiet, so that the platform's row of this job and
-    the log say it with nobody asking."""
-    from . import sources_report
+    """A ``feed_status`` event for each feed; then it fails when one is late or a source is quiet,
+    so that the platform's row of this job and the log say it with nobody asking."""
+    from . import obs, sources_report
 
-    found = [line for line in sources_report.read() if line.late or line.quiet]
+    lines = sources_report.read()
+    for line in lines:
+        obs.feed_status(
+            line.feed,
+            late=line.late,
+            quiet=line.quiet,
+            last_good_run=line.succeeded,
+            newest_day=line.newest,
+        )
+    found = [line for line in lines if line.late or line.quiet]
     for line in found:
         logger.error("%s", line)
     if found:

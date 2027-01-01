@@ -1,6 +1,6 @@
 # UXS-003 — The shell and the Science Lens
 
-> **Status** · Draft v0.16 · 2026-12-28  
+> **Status** · Draft v0.17 · 2027-01-01  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/mockup.js`, `base.css`, `flavors.css`,
 > read on the pages of `web/mockup/`)  
 > **IA anchor** · IA §topbar-patterns/global-bar · IA §topbar-patterns/mobile-bottom-bar · IA §shell-regions ·
@@ -156,15 +156,16 @@ The sentences of a note are the glossary's own. A note never carries text writte
 
 ### The state mark
 
-Every dated value on Bathys carries its state (D35). This is the one mark for it; other contracts cite it and add
-nothing to it.
+A value says when it is unavailable (D35). No reader page says that a value is current or late: its date stands, and
+lateness is an alert for whoever runs the site. Only the data catalogue at `/data` (UXS-009) says current and late.
+This is the one mark; other contracts cite it and add nothing to it.
 
 | Part | Rule |
 |---|---|
 | Mark | A word in mono capitals 0.6rem, weight 600, letter-spaced 0.08em, padding 2px 6px, radius 5px, a 1px border in the word's own colour, no fill, never wrapping, 6px before the text that follows it. |
-| Where | First in the value's stamp, before "as of date · source". |
-| Current | "current" in `#8fd17a`. |
-| Late | "late" in `#ffd166`. The stamp keeps the date the value is from. |
+| Where | First in the value's stamp; current and late on the data catalogue only. |
+| Current | "current" in `#8fd17a`, on the data catalogue. |
+| Late | "late" in `#ffd166`, on the data catalogue. |
 | Unavailable | "unavailable" in `#ff8f7a`, in front of a sentence that says what is not there. |
 
 The word carries the state and the colour repeats it.
@@ -191,7 +192,7 @@ story". There are four categories.
 |---|---|
 | Note | Mono 0.8125rem, sentence case, `--muted` (the muted ink of paper on a feature article), padding 3px 8px, a 1px dashed border in the text's colour, radius 6px, no fill. It is as wide as its text and never wider than its column; it wraps anywhere. |
 | Where | Where the missing thing would be. |
-| Never | On a value that is late or has failed: that is the state mark's. In a release build: no note is printed. |
+| Never | On a value that has failed: that is the state mark's. In a release build: no note is printed. |
 
 A TODO note is no error: it takes none of the state colours, and the Science Lens marks nothing inside it.
 
@@ -296,6 +297,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.17 · 2027-01-01 · §the state mark: a reader page marks only "unavailable"; current and late are the data
+  catalogue's (owner).
 - v0.16 · 2026-12-28 · §privacy choice: the choice stops fault reports too, and the page says so (ADR-023).
 - v0.15 · 2026-12-27 · On paper the tree of Science is left out, as the rail of sections was.
 - v0.14 · 2026-12-27 · The not-found page offers the search, the surfaces and the list of science articles; what a printed page leaves out and keeps.
