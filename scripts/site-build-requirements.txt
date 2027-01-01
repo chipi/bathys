@@ -1,0 +1,6 @@
+# The Python a release's site build needs, beside Node: the content check's schema readers, and Pillow
+# with WebP for the share cards, drawn when PUBLIC_BATHYS_SITE_URL is set (scripts/share_cards.py).
+# One source for these versions: the Real content workflow and a deployment's builder install this file.
+jsonschema==4.26.0
+referencing==0.37.0
+Pillow==13.0.0

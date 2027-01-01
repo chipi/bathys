@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-      - run: pip install jsonschema==4.26.0 referencing==0.37.0 pytest==9.2.0
+      - run: pip install -r scripts/site-build-requirements.txt pytest==9.2.0
       - name: Make ocean/.venv with the platform at PLATFORM_REF
         if: matrix.part == 'data'
         run: |
