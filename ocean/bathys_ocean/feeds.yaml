@@ -3,10 +3,11 @@
 #   podcast_scraper jobs run --schedule <this file> --corpus-root DIR
 # One worker for each database. `ocean.items` gives the platform what the feeds before it wrote.
 # Each source is asked once a week, and a run takes up every day since the last. The floats are asked
-# twice: the list of their changes reaches back seven days. `items` and `report` ask no provider.
+# twice: the list of their changes reaches back seven days. Ocean heat is asked four times a year, as
+# often as it changes. `items` and `report` ask no provider.
 data_jobs:
   - {name: sea-level, cron: "0 9 * * mon", kind: feed.sea-level}
-  - {name: ocean-heat, cron: "15 9 * * mon", kind: feed.ocean-heat}
+  - {name: ocean-heat, cron: "15 9 1 2,5,8,11 *", kind: feed.ocean-heat}
   - {name: acidity, cron: "30 9 * * mon", kind: feed.acidity}
   - {name: atlas, cron: "0 10 * * mon", kind: feed.atlas}
   - {name: deep-sea, cron: "30 10 * * mon", kind: feed.deep-sea}

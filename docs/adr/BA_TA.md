@@ -1689,7 +1689,8 @@ Each source is a feed, one data job of the platform's (ADR-033). The schedule is
 
 | Job | Runs at | Steps |
 |---|---|---|
-| `feed.sea-level`, `feed.ocean-heat`, `feed.acidity` | Mondays 09:00, 09:15, 09:30 | `slow-records --only` its record, then `records-write` |
+| `feed.ocean-heat` | 1 February, May, August and November 09:15 | `slow-records --only` its record, then `records-write` |
+| `feed.sea-level`, `feed.acidity` | Mondays 09:00, 09:30 | `slow-records --only` its record, then `records-write` |
 | `feed.atlas` | Mondays 10:00 | `sea-slices`; nothing to fetch while the edition held stands |
 | `feed.deep-sea` | Mondays 10:30 | `sea-this-month`, `sea-under`, `records-write` |
 | `feed.floats` | Mondays and Thursdays 12:00 | `argo-index`, `ocean-floats` |
@@ -2219,7 +2220,7 @@ RFC row here.
 
 ## Changelog
 
-- v1.01 · 2027-01-01 · §contracts/scheduled-jobs: every source is asked once a week, the floats twice. A value is late after 11 days,
+- v1.01 · 2027-01-01 · §contracts/scheduled-jobs: every source is asked once a week, the floats twice and ocean heat four times a year. A value is late after 11 days,
   or 8 with no good run.
 - v1.00 · 2027-01-01 · §contracts/curated-files: `standing.json`, the sentences that are true only for now.
 - v0.99 · 2027-01-01 · ADR-033 supersedes ADR-014: each source is a feed on the platform's worker.

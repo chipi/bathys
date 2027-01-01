@@ -123,7 +123,8 @@ podcast_scraper jobs run --schedule ocean/bathys_ocean/feeds.yaml --corpus-root 
 
 | Job | UTC | What it runs |
 |---|---|---|
-| `feed.sea-level`, `feed.ocean-heat`, `feed.acidity` | Mondays 09:00, 09:15, 09:30 | `slow-records --only`, `records-write` |
+| `feed.ocean-heat` | 1 February, May, August and November 09:15 | `slow-records --only`, `records-write` |
+| `feed.sea-level`, `feed.acidity` | Mondays 09:00, 09:30 | `slow-records --only`, `records-write` |
 | `feed.atlas` | Mondays 10:00 | `sea-slices`; nothing to fetch while the edition held stands |
 | `feed.deep-sea` | Mondays 10:30 | `sea-this-month`, `sea-under`, `records-write` |
 | `feed.floats` | Mondays and Thursdays 12:00 | `argo-index`, `ocean-floats` |

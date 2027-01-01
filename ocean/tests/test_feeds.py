@@ -140,6 +140,14 @@ def test_a_source_whose_numbers_are_old_is_quiet_though_its_feed_runs() -> None:
     assert str(line).startswith("QUIET sea-level")
 
 
+@pytest.mark.parametrize(
+    "cron, pace",
+    [("0 18 * * *", "day"), ("0 12 * * mon,thu", "week"), ("15 9 1 2,5,8,11 *", "quarter")],
+)
+def test_a_feed_is_late_by_its_own_pace(cron: str, pace: str) -> None:
+    assert sources_report._pace(cron) == pace
+
+
 def test_the_report_s_job_names_what_is_late_or_quiet(monkeypatch: pytest.MonkeyPatch) -> None:
     def line(name: str, late: bool, quiet: bool) -> sources_report.Line:
         return sources_report.Line(name, "succeeded", SLOT, late, None, quiet, "")

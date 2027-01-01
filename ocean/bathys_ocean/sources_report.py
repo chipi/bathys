@@ -17,8 +17,9 @@ from sqlalchemy.engine import Connection
 from . import feeds, interactive_build as built, products, record_forms, records, values
 from .tables import ocean_float_count, ocean_record, ocean_region_value
 
-#: A daily feed that has not succeeded for two days is late; a weekly one, for eight.
-LATE = {"day": timedelta(days=2), "week": timedelta(days=8)}
+#: A daily feed that has not succeeded for two days is late; a weekly one, for eight; one of four
+#: times a year, for 95.
+LATE = {"day": timedelta(days=2), "week": timedelta(days=8), "quarter": timedelta(days=95)}
 #: The platform's row of an attempt: ``job:{entry}:{slot}:{attempt}``.
 RUNS = text("SELECT natural_id, status FROM corpus.ingestion_runs WHERE job_kind = :kind")
 
@@ -115,6 +116,11 @@ def _told(conn: Connection, kind: str) -> str:
     return ", ".join(out) or "makes no records"
 
 
+def _pace(cron: str) -> str:
+    _, _, _, month, weekday = cron.split()
+    return "quarter" if month != "*" else "day" if weekday == "*" else "week"
+
+
 def lines(conn: Connection, runs: Connection, now: datetime) -> list[Line]:
     """``conn`` reads our tables, ``runs`` the platform's. The report has no line of its own."""
     schedule = yaml.safe_load(feeds.SCHEDULE.read_text(encoding="utf-8"))["data_jobs"]
@@ -127,7 +133,7 @@ def lines(conn: Connection, runs: Connection, now: datetime) -> list[Line]:
             key=lambda row: (_slot(row.natural_id), row.natural_id),
         )
         good = [_slot(row.natural_id) for row in found if row.status == "succeeded"]
-        late = LATE["day" if entry["cron"].endswith("*") else "week"]
+        late = LATE[_pace(entry["cron"])]
         read, pace = SOURCES.get(entry["kind"], (None, 0))
         newest = read(conn) if read else None
         out.append(

@@ -215,6 +215,9 @@ file server when the bucket is behind. On 1 January 2027 all 16,411 final files 
 bucket had the size of the file held from the server, and 400 taken at random had its checksum. A day that is not in
 the bucket yet is taken by a later run; five days in a row missing, all over 21 days old, fail the feed.
 
+Ocean heat has no other address than that server's, which its product page links to. It is asked four times a year, as
+often as it changes, for its few small files by name.
+
 The sea ice files are read by script from the address NSIDC's own help page gives for it.
 
 ### How the Argo positions are read
@@ -671,7 +674,7 @@ events a day at several minimum areas and the measured size of the grids.
 
 - v0.21 · 2027-01-01 · Less is asked of the providers: the Argo index whole once in 28 days and the week's list in
   between, a final temperature file only from its fourteenth day, every source once a week, the
-  floats twice. The temperature comes from NOAA's public cloud copy, never from the folder closed to automated readers.
+  floats twice, ocean heat four times a year. The temperature comes from NOAA's public cloud copy, never from the folder closed to automated readers.
 - v0.20 · 2027-01-01 · Each source is run by a feed on the platform's worker, and its numbers by period are held in
   `ocean_series_value` (ADR-033; TA §contracts/scheduled-jobs).
 - v0.19 · 2026-12-30 · Sea ice: the source, its terms as read, and the job `sea-ice`. Reef heat: the files read, the job
