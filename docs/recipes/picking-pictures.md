@@ -113,11 +113,11 @@ permission" to every credit line; the record does not repeat it. A photograph fi
 
 A page and its card open on a good photograph: the owner's own first; if there is none, another good photograph;
 only where no good photograph is found, our drawing (D200). Good is a final score of 4 or 5, or a 3 of the real
-thing (step 5). The owner's own photograph at that bar leads, ahead of a higher score by others. In a gallery the
-first id is the opening picture. A species' plate that no longer opens its page stays in the gallery and in its
-feature article. A science article opens by the same order; where it explains an idea that no photograph shows, that
-order ends at our drawing, and an explainer of an idea stays a drawing ([Science article](science-article.md)). The
-other recipes point here and do not restate the order.
+thing (step 5). The owner's own photograph at that bar leads, ahead of a higher score by others. On an entry with no
+`pic`, the first id of its `gallery` is the opening picture; a place's opening picture is its `pic`. A species' plate
+that no longer opens its page stays in the gallery and in its feature article. A science article opens by the same
+order; where it explains an idea that no photograph shows, that order ends at our drawing, and an explainer of an idea
+stays a drawing ([Science article](science-article.md)). The other recipes point here and do not restate the order.
 
 ## Quick reference
 
@@ -240,6 +240,10 @@ where the page gives them. Its tile is a link to that page: nothing of the video
 thumbnail of it is ever used. The tile shows the entry's own picture, or the picture of ours that `poster` names (a
 drawing, or a photograph of our own). An entry with one good picture has a gallery of one; the gap
 is noted for the owner's photographs, not filled with weak pictures.
+
+A place names its opening picture in `pic` and the rest, four at most, in `gallery`, which does not name the `pic`
+again. An asset's and a species' further pictures are their `gallery`. Each item shows its own record's caption and
+credit.
 
 ### 5. When nothing reaches the bar
 

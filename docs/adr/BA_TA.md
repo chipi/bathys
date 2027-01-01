@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v1.01 · 2027-01-01  
+> **Status** · v1.02 · 2027-01-01  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1342,6 +1342,7 @@ places is open (O50).
 | `no_position` | string, why the place has no position (withheld to protect a wreck; a moving object); never beside `position` or `geometry`. The page says it, and the place has no pin (D108) |
 | `depth_m` | number, how deep the place lies |
 | `pic` | picture record id |
+| `gallery` | optional list of one to four ids of `pictures.json`, beside a `pic`, which stays the main picture. The content check refuses an id with no record, a map, and a picture the place names twice |
 | `why`, `sensitive`, `data` | string: why it is so; what must not be exposed; what data exist and may be shown |
 
 A place of kind `migration` or `range` also has the route its article draws,
@@ -2259,6 +2260,8 @@ RFC row here.
 
 ## Changelog
 
+- v1.02 · 2027-01-01 · §contracts/curated-files: a place takes an optional `gallery` of one to four pictures beside
+  its `pic`.
 - v1.01 · 2027-01-01 · §contracts/scheduled-jobs: every source is asked once a week, the floats twice and ocean heat four times a year. A value is late after 11 days,
   or 8 with no good run. No reader page says so: `ocean.report` sends a `feed_status` event for each feed. §contracts/dataset-status is new: route 21 gives `newest_day`, `status` and `asks`. `map`: RFC-023 v0.7.
   §contracts/dataset-status: route 21 also gives `slow`, true where a value is allowed more than 60 days.

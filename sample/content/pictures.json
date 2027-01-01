@@ -309,5 +309,27 @@
 		"own": true,
 		"caption": "A made-up view: the side of RV Test Petrel.",
 		"alt": "A made-up drawing of a ship from the side."
+	},
+	"test-wreck-bow-photo": {
+		"file": "img/sample/wreck-bow.png",
+		"title": "A made-up picture: wreck-bow",
+		"author_or_credit": "A photographer",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"source_page_url": "https://example.org/wreck-bow",
+		"licence_url": "https://example.org/licence",
+		"sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+		"caption": "The made-up bow."
+	},
+	"test-wreck-hold-photo": {
+		"file": "img/sample/wreck-hold.png",
+		"title": "A made-up picture: wreck-hold",
+		"author_or_credit": "A photographer",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"source_page_url": "https://example.org/wreck-hold",
+		"licence_url": "https://example.org/licence",
+		"sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+		"caption": "The made-up hold."
 	}
 }
