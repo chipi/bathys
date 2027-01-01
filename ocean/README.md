@@ -123,7 +123,7 @@ podcast_scraper jobs run --schedule ocean/bathys_ocean/feeds.yaml --corpus-root 
 
 | Job | UTC | What it runs |
 |---|---|---|
-| `feed.sea-level`, `feed.ocean-heat`, `feed.acidity` | 09:00, 09:15, 09:30 | `slow-records --only`, `records-write` |
+| `feed.sea-level`, `feed.ocean-heat`, `feed.acidity` | Mondays 09:00, 09:15, 09:30 | `slow-records --only`, `records-write` |
 | `feed.atlas` | Mondays 10:00 | `sea-slices`; nothing to fetch while the edition held stands |
 | `feed.deep-sea` | Mondays 10:30 | `sea-this-month`, `sea-under`, `records-write` |
 | `feed.floats` | 12:00 | `argo-index`, `ocean-floats` |
@@ -269,7 +269,7 @@ each step's time and mode.
 
 `days-load` pauses 0.3 s after each request. It keeps and lists no download that is not the day's own file
 (it opens as a daily file, is of that day, has sea and can make a day file): the day fails and the range stops
-there. A file on disk that is not stays as it is and is fetched again beside it. Days the provider has no file
+there. It asks for a day's final file from 14 days after the day, as none has come sooner. A file on disk that is not stays as it is and is fetched again beside it. Days the provider has no file
 for are counted in the JSON line (`unpublished`, `first_unpublished`, `last_unpublished`); five in a row, all
 over three days old, stop the range with exit 1, because the provider's address or service has then changed.
 
@@ -394,7 +394,9 @@ Nothing is served until the dataset is cleared (RFC-014, "The terms of the slow 
 ## Argo floats
 
 `argo-index` stores the latest position of each Argo float from the global profile index, one file of about 60 MB
-compressed (300 MB unpacked). It downloads it to `$OCEAN_DATA_DIR/raw/argo/`; `--file` reads a copy downloaded by
+compressed (300 MB unpacked). It downloads it to `$OCEAN_DATA_DIR/raw/argo/` once in 28 days. In between it downloads
+the centre's list of the lines changed in the last seven days, under 1 MB, and reads it over the index; where that list
+does not reach back to what is held, it downloads the whole index again. `--file` reads a copy downloaded by
 hand, plain or `.gz`, and keeps it there too, with the file's modification time as its retrieval time. Each kept
 index stays, so remove old ones by hand if the space is needed.
 

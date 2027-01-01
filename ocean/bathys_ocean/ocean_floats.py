@@ -16,6 +16,7 @@ import json
 import logging
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from typing import Sequence
 
 import numpy as np
 
@@ -56,19 +57,20 @@ def counts(days: dict[str, set[date]], first: date, last: date) -> list[int]:
 
 def build(
     out: Path,
-    index_file: Path,
+    index_files: Sequence[Path],
     retrieved_at: datetime,
     sea: np.ndarray,
 ) -> built.Bundle:
-    """The bundle of the profile index in ``index_file``. ``sea`` is the sea cells of a daily
-    file, under the small map's dots."""
-    with index_file.open("rb") as content:
+    """The bundle of the profile index in ``index_files``: the whole one, then the weeks' lists
+    fetched since. ``sea`` is the sea cells of a daily file, under the small map's dots."""
+    newest = index_files[-1]
+    with newest.open("rb") as content:
         sha = hashlib.file_digest(content, "sha256").hexdigest()
     before = products.current(out, ID)
     if before and before.said()["method"] == products.method_of(method()):
         if before.said()["index"]["sha256"] == sha:
             return built.Bundle(ID, before.rev, before.folder, before.manifest, [])
-    index = argo.read_index(index_file, history=True)
+    index = argo.read_index(index_files[0], index_files[1:], history=True)
     last = index.count.last
     if before and before.data["last"] > last.isoformat():
         raise CheckFailed(f"the newest day would go back from {before.data['last']}")
@@ -97,7 +99,7 @@ def build(
     page = _page(dict(zip(dates, found)), index, placed, retrieved_at, grid)
     data["watch"] = watch.stored(page)
     files = {watch.MAP_FILE: gzip.compress(grid.tobytes(), compresslevel=9, mtime=0)}
-    extra = {"index": {"file": index_file.name, "sha256": sha}}
+    extra = {"index": {"file": newest.name, "sha256": sha}}
     return products.write_days(out, ID, method(), [], data, files, extra)
 
 
@@ -182,15 +184,12 @@ def _page(
     )
 
 
-def newest_index(root: Path) -> tuple[Path, datetime]:
-    """The newest profile index kept, and when it was fetched."""
-    folder = root / "raw" / "argo"
-    try:
-        lines = (folder / argo.MANIFEST).read_text(encoding="utf-8").splitlines()
-    except FileNotFoundError as exc:
-        raise LookupError("no profile index is held; run argo-index") from exc
-    newest = max((json.loads(line) for line in lines), key=lambda line: line["retrieved_at"])
-    return folder / newest["file"], datetime.fromisoformat(newest["retrieved_at"])
+def newest_index(root: Path) -> tuple[list[Path], datetime]:
+    """The files of the newest profile index kept, and when the last of them was fetched."""
+    lines = argo.held(root)
+    if not lines:
+        raise LookupError("no profile index is held; run argo-index")
+    return argo._paths(root, lines), datetime.fromisoformat(lines[-1]["retrieved_at"])
 
 
 def _sea(root: Path, day: date) -> np.ndarray:
@@ -242,7 +241,7 @@ parse = products.parser(ID)
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     def made(root: Path, day: date) -> built.Bundle:
-        index_file, retrieved_at = newest_index(root)
-        return build(built.bundles_dir(root), index_file, retrieved_at, _sea(root, day))
+        index_files, retrieved_at = newest_index(root)
+        return build(built.bundles_dir(root), index_files, retrieved_at, _sea(root, day))
 
     return products.run_held(ID, log, made, record_of=record, dataset_id=argo.DATASET_ID)

@@ -13,7 +13,11 @@ end on the day of the newest one, placed or not; one row is kept per index file.
 after the index says it was written is rejected, so that one wrong date cannot move the window and
 empty the layer.
 
-The file is kept unchanged under ``raw/argo/`` of the data directory with a manifest line. With
+The whole index is fetched once in ``WHOLE_DAYS`` days. On the days between, the provider's own list
+of the lines changed in the last week is fetched and stands over it. Where that list does not reach
+back to what is held, the whole index is fetched.
+
+Each file is kept unchanged under ``raw/argo/`` of the data directory with a manifest line. With
 ``--file``, a copy downloaded by hand, the address is the one the command would have asked and the
 retrieval time is the file's modification time. An index that cannot be read to its end, or has no
 usable profile, is not kept and changes nothing.
@@ -22,6 +26,7 @@ usable profile, is not kept and changes nothing.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import gzip
 import hashlib
 import json
@@ -42,6 +47,13 @@ from .tables import ocean_dataset, ocean_evidence, ocean_float, ocean_float_coun
 
 INDEX = "ar_index_global_prof.txt"
 URL = f"https://data-argo.ifremer.fr/{INDEX}"
+#: The profiles whose line changed in the last seven days, in the same form: under 1 MB, where the
+#: whole index is 60 MB.
+WEEK = "ar_index_this_week_prof.txt"
+WEEK_URL = f"https://data-argo.ifremer.fr/{WEEK}"
+#: The whole index is fetched again after this many days: a line the provider takes out is in no
+#: week's list.
+WHOLE_DAYS = 28
 COLUMNS = "file,date,latitude,longitude,ocean,profiler_type,institution,date_update"
 _UPDATED = "# Date of update :"
 # The manual's fill value of a latitude or longitude.
@@ -200,15 +212,41 @@ def _count(index: Index) -> Count:
     return Count(first, last, len(seen), len(seen - placed))
 
 
-def read_index(path: Path, *, history: bool = False) -> Index:
-    """The newest placed profile of each float within the window, read line by line."""
-    try:
-        lines = _lines(path)
-        index = Index(updated=_header(lines), floats={}, days={} if history else None)
+def _profile(text: str) -> str:
+    """The profile a line is about. Its file is renamed from ``R`` to ``D`` when it is corrected."""
+    return text.partition(",")[0].rpartition("/")[2][1:]
+
+
+def _whole_lines(path: Path) -> tuple[datetime, Iterator[str]]:
+    lines = _lines(path)
+    updated = _header(lines)
+
+    def checked() -> Iterator[str]:
         for text in lines:
             # A download cut short would otherwise drop the floats after the cut.
             if not text.endswith("\n"):
                 raise Unfit("the last line is cut short")
+            yield text
+
+    return updated, checked()
+
+
+def read_index(path: Path, weeks: Sequence[Path] = (), *, history: bool = False) -> Index:
+    """The newest placed profile of each float within the window, read line by line. A line of
+    ``weeks``, the lists fetched since, oldest first, stands in place of the index's own."""
+    try:
+        updated, lines = _whole_lines(path)
+        changed: dict[str, str] = {}
+        for week in weeks:
+            updated, newer = _whole_lines(week)
+            changed.update((_profile(text), text) for text in newer)
+        index = Index(updated=updated, floats={}, days={} if history else None)
+        for text in lines:
+            if changed and _profile(text) in changed:
+                continue
+            index.lines += 1
+            _read_line(index, text)
+        for text in changed.values():
             index.lines += 1
             _read_line(index, text)
     except (EOFError, gzip.BadGzipFile, zlib.error) as exc:
@@ -221,6 +259,13 @@ def read_index(path: Path, *, history: bool = False) -> Index:
     return index
 
 
+def _reach(path: Path) -> tuple[datetime, datetime]:
+    """When a list was made and the oldest change it holds."""
+    updated, lines = _whole_lines(path)
+    stamps = (_stamp(text.rstrip("\r\n").rpartition(",")[2]) for text in lines)
+    return updated, min((stamp for stamp in stamps if stamp), default=updated)
+
+
 def _copy(chunks: Iterable[bytes], out: BinaryIO) -> tuple[str, int]:
     digest, size = hashlib.sha256(), 0
     for chunk in chunks:
@@ -230,9 +275,9 @@ def _copy(chunks: Iterable[bytes], out: BinaryIO) -> tuple[str, int]:
     return digest.hexdigest(), size
 
 
-def _download(out: BinaryIO, client: httpx.Client) -> tuple[str, int]:
+def _download(out: BinaryIO, client: httpx.Client, url: str) -> tuple[str, int]:
     headers = {"Accept-Encoding": "identity"}
-    with client.stream("GET", f"{URL}.gz", headers=headers, follow_redirects=True) as response:
+    with client.stream("GET", url, headers=headers, follow_redirects=True) as response:
         response.raise_for_status()
         digest, size = _copy(response.iter_raw(), out)
         told = response.headers.get("content-length")
@@ -241,26 +286,42 @@ def _download(out: BinaryIO, client: httpx.Client) -> tuple[str, int]:
     return digest, size
 
 
-def _manifest_line(folder: Path, sha256: str) -> dict | None:
+def _manifest(folder: Path) -> list[dict]:
     try:
         texts = (folder / MANIFEST).read_text(encoding="utf-8", errors="replace").splitlines()
     except FileNotFoundError:
-        return None
+        return []
+    found = []
     for text in texts:
         try:
             line = json.loads(text)
-            if line["sha256"] == sha256 and line["retrieved_at"] and line["url"]:
-                return line
+            if line["sha256"] and line["file"] and line["url"]:
+                datetime.fromisoformat(line["retrieved_at"])
+                found.append(line)
         except (ValueError, TypeError, KeyError):
             continue
-    return None
+    return found
 
 
-def _keep(root: Path, file: Path | None, client: httpx.Client | None) -> tuple[Index, dict]:
-    """The index, read from the copy that is then kept unchanged, and its manifest line. The same
-    bytes keep the line they first had."""
-    from .load import _append
+def held(root: Path) -> list[dict]:
+    """The manifest lines of what the newest index is read from: the whole index fetched last, then
+    the weeks' lists fetched since, oldest first. Empty where no whole index is held."""
+    found: list[dict] = []
+    for line in sorted(_manifest(root / "raw" / "argo"), key=lambda line: line["retrieved_at"]):
+        if not line["file"].startswith(WEEK.removesuffix(".txt")):
+            found = [line]
+        elif found:
+            found.append(line)
+    return found
 
+
+def _paths(root: Path, lines: Sequence[dict]) -> list[Path]:
+    return [root / "raw" / "argo" / line["file"] for line in lines]
+
+
+def _fetch(root: Path, url: str | None, file: Path | None, client: httpx.Client | None) -> dict:
+    """One list, kept unchanged once it is read whole, and its manifest line. The same bytes keep
+    the line they first had."""
     folder = root / "raw" / "argo"
     folder.mkdir(parents=True, exist_ok=True)
     handle, temp = tempfile.mkstemp(prefix=".tmp-", dir=folder)
@@ -270,41 +331,73 @@ def _keep(root: Path, file: Path | None, client: httpx.Client | None) -> tuple[I
                 retrieved = datetime.fromtimestamp(file.stat().st_mtime, timezone.utc)
                 with file.open("rb") as source:
                     sha256, size = _copy(iter(lambda: source.read(1 << 20), b""), out)
-            elif client is not None:
-                sha256, size = _download(out, client)
-                retrieved = datetime.now(timezone.utc)
             else:
-                headers = {"User-Agent": oisst.USER_AGENT}
-                with httpx.Client(headers=headers, timeout=120) as own:
-                    sha256, size = _download(out, own)
+                sha256, size = _download(out, client, url)
                 retrieved = datetime.now(timezone.utc)
-        index = read_index(Path(temp))
         with open(temp, "rb") as head:
             suffix = ".gz" if head.read(2) == b"\x1f\x8b" else ""
-        stem = INDEX.removesuffix(".txt")
-        stored = folder / f"{stem}.{sha256[:12]}.txt{suffix}"
+        week = url == WEEK_URL
+        if week:
+            _reach(Path(temp))
+        else:
+            read_index(Path(temp))
+        name = WEEK if week else INDEX
+        stored = folder / f"{name.removesuffix('.txt')}.{sha256[:12]}.txt{suffix}"
         os.chmod(temp, 0o644)
         try:
             os.link(temp, stored)
         except FileExistsError:
-            with stored.open("rb") as held:
-                if hashlib.file_digest(held, "sha256").hexdigest() != sha256:
+            with stored.open("rb") as kept:
+                if hashlib.file_digest(kept, "sha256").hexdigest() != sha256:
                     raise RuntimeError(f"other bytes are kept as {stored.name}") from None
     finally:
         os.unlink(temp)
-    line = _manifest_line(folder, sha256)
+    line = next((line for line in _manifest(folder) if line["sha256"] == sha256), None)
     if line is None:
+        from .load import _append
+
         line = {
             "file": stored.name,
-            "provider_file": f"{INDEX}{suffix}",
-            "url": f"{URL}{suffix}",
+            "provider_file": f"{name}{suffix}",
+            "url": WEEK_URL if week else f"{URL}{suffix}",
             "sha256": sha256,
             "bytes": size,
             "retrieved_at": retrieved.isoformat(),
             "by": "hand" if file is not None else "command",
         }
         _append(folder / MANIFEST, line)
-    return index, line
+    return line
+
+
+def _week_fits(root: Path, client: httpx.Client) -> bool:
+    """Fetch the week's list where it carries on from what is held, with no day between."""
+    before = held(root)
+    paths = _paths(root, before)
+    if not before or not all(path.is_file() for path in paths):
+        return False
+    age = datetime.now(timezone.utc) - datetime.fromisoformat(before[0]["retrieved_at"])
+    if age >= timedelta(days=WHOLE_DAYS):
+        return False
+    known, _ = _reach(paths[-1])
+    line = _fetch(root, WEEK_URL, None, client)
+    _, since = _reach(_paths(root, [line])[0])
+    return since <= known
+
+
+def _keep(root: Path, file: Path | None, client: httpx.Client | None) -> tuple[Index, dict]:
+    """The newest index and the manifest line of the list it was brought up to date with."""
+    if file is not None:
+        line = _fetch(root, None, file, None)
+        return read_index(_paths(root, [line])[0]), line
+    headers = {"User-Agent": oisst.USER_AGENT}
+    own = httpx.Client(headers=headers, timeout=120) if client is None else None
+    with own or contextlib.nullcontext(client) as http:
+        if not _week_fits(root, http):
+            line = _fetch(root, f"{URL}.gz", None, http)
+            return read_index(_paths(root, [line])[0]), line
+    lines = held(root)
+    whole, *weeks = _paths(root, lines)
+    return read_index(whole, weeks), lines[-1]
 
 
 def _store(index: Index, line: dict) -> int:

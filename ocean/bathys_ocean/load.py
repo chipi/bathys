@@ -62,6 +62,8 @@ PAUSE_S = 0.3
 #: The provider publishes a preliminary file within about a day and the final one about two weeks
 #: later, so a day older than this with neither file is not merely late.
 PRELIMINARY_LAG_DAYS = 3
+#: A day younger than this is not asked for its final file: none has come sooner.
+FINAL_AFTER_DAYS = 14
 #: This many such days in a row mean the provider's address or service has changed, not that the
 #: days do not exist; fewer may be a gap in the record.
 UNPUBLISHED_LIMIT = 5
@@ -174,12 +176,15 @@ def _fetched(
 def _raw(
     day: date, state: str, root: Path, client: httpx.Client
 ) -> tuple[oisst.RawFile, list[dict]] | None:
-    """The file of that state and its cells: from disk, else from the provider."""
+    """The file of that state and its cells: from disk, else from the provider once it is due."""
     for raw in _matching(day, root, state):
         try:
             return raw, _cells(raw.path, day)
         except oisst.Unfit as why:
             logger.warning("%s on disk is not used: %s", raw.path.name, why)
+    age = datetime.now(timezone.utc).date() - day
+    if state == "final" and age < timedelta(days=FINAL_AFTER_DAYS):
+        return None
     return _fetched(day, state, root, client)
 
 
