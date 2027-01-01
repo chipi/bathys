@@ -270,7 +270,7 @@
 		border: 0;
 		color: var(--ink);
 		cursor: pointer;
-		border-radius: var(--radius-ctl, 999px);
+		border-radius: var(--radius-ctl);
 	}
 	.globe-control svg {
 		width: 18px;

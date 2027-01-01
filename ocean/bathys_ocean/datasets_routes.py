@@ -85,10 +85,20 @@ class Held(BaseModel):
     #: Null for a dataset that cannot be late.
     status: Literal["current", "waiting", "delayed", "unavailable"] | None
     asks: Asks | None
+    #: Its values are allowed to be so old that an old newest day is no fault.
+    slow: bool
 
 
 class Datasets(BaseModel):
     datasets: list[Held]
+
+
+#: A dataset whose value is allowed more days than this is slow.
+SLOW_DAYS = 60
+
+
+def slow(fed: Fed) -> bool:
+    return not (fed.daily or fed.edition) and sources_report.SOURCES[fed.feed][1] > SLOW_DAYS
 
 
 def _today() -> date:
@@ -139,9 +149,12 @@ def _datasets(conn: Connection) -> Datasets:
         state = state_for(conn, job, row["period_end"], today=today) if job else "current"
         fed = FED.get(row["dataset_id"])
         if fed:
-            more = _freshness(conn, fed, row["period_end"], today) | {"asks": asks(fed)}
+            more = _freshness(conn, fed, row["period_end"], today) | {
+                "asks": asks(fed),
+                "slow": slow(fed),
+            }
         else:
-            more = {"newest_day": row["period_end"], "status": None, "asks": None}
+            more = {"newest_day": row["period_end"], "status": None, "asks": None, "slow": False}
         held.append(Held(**row, state=state, **more))
     return Datasets(datasets=sorted(held, key=lambda d: (d.provider, d.dataset_id)))
 

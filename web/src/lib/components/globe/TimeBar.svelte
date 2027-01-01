@@ -171,7 +171,7 @@
 		color: var(--ink);
 		background: none;
 		border: 0;
-		border-radius: var(--radius-ctl, 999px);
+		border-radius: var(--radius-ctl);
 		cursor: pointer;
 	}
 	.retry {
@@ -193,7 +193,7 @@
 		min-height: 40px;
 		font-size: 0.85rem;
 		border: 1px solid var(--rule);
-		border-radius: var(--radius-ctl, 999px);
+		border-radius: var(--radius-ctl);
 	}
 	/* The native picker, under the date in our own format. */
 	.date input {

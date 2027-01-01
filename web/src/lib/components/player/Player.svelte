@@ -247,7 +247,7 @@ its plate (`skin`). A figure with a scale of its own takes the buttons alone (`l
 		height: 44px;
 		padding: 0;
 		border: 0;
-		border-radius: 50%;
+		border-radius: var(--radius-ctl);
 		background: transparent;
 		color: inherit;
 		font: inherit;
@@ -262,6 +262,9 @@ its plate (`skin`). A figure with a scale of its own takes the buttons alone (`l
 	}
 	button svg.dl-back {
 		transform: scaleX(-1);
+	}
+	.dl-play {
+		border-radius: 50%;
 	}
 	.dl-solid {
 		fill: currentcolor;

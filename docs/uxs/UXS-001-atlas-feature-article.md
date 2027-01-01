@@ -1,6 +1,6 @@
 # UXS-001 — Atlas feature article
 
-> **Status** · Draft v0.13 · 2026-12-31  
+> **Status** · Draft v0.14 · 2027-01-01  
 > **Visual fidelity** · Verified against prototype (the mock-up, `web/mockup/migration.html`)  
 > **IA anchor** · IA §surfaces/atlas · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
@@ -90,7 +90,7 @@ in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names i
 | Region | Rule |
 |---|---|
 | Page | Paper up to 1340px wide with equal gutters left and right. From 1000px up: a 340px margin column, a 48px gap, and the text column on the rest. Both columns start at the top of the paper under a 4px rule in `--hl`. |
-| Margin column, in order | The plate with its label; six facts in two columns; the link to the globe; the map with its key; the scale figure. Nothing else. |
+| Margin column, in order | The plate with its label; six facts in two columns; the link to the globe, the main action on paper (IA §shared-tokens/the-control); the map with its key; the scale figure. Nothing else. |
 | Text column | One intro line in mono capitals, "Bathys Atlas · subject", on one line from 600px up and wrapping below it. Body in Source Serif 4 at 1.3rem. The first paragraph opens on a raised italic initial in `--hl-ink`. |
 | Figures in the text column | Each takes the full column width: a diagram, a photo, an annotated photo, a chart, a pull quote. No two sit next to each other; at least three paragraphs separate them. |
 | Plate | One ink and wash illustration of the subject on the paper, with no ground of its own. Under it, centred: the common name in mono capitals, the scientific name in display italic, one line on what to look for, and a stamp reading "Bathys illustration" with what it was checked against. That it is generated is said on the Colophon, not here. |
@@ -162,6 +162,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.14 · 2027-01-01 · The link to the globe is the plate of the main action in the article’s highlight and ink (owner).
 - v0.13 · 2026-12-31 · No line about drafting or review under an article.
 - v0.12 · 2026-12-30 · No italics but scientific names; titles, quotes and raised initials take the display face.
 - v0.11 · 2026-12-28 · A drawn opening is stacked below 1400px, the picture whole and the title under it, as every

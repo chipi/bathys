@@ -562,12 +562,31 @@ them. The behaviour motion drives belongs in RFCs.
 |---|---|
 | `--gutter` | `clamp(16px, 4vw, 40px)` |
 | Shell breakpoint | 900px: below it the phone bar, above it the top labels |
-| `--radius-ctl` | 999px: buttons, chips, badges |
+| `--radius-ctl` | 10px, the corner of a fact tile: every control (§shared-tokens/the-control) |
 | Tap target | 44px minimum |
 
 Written mobile first. Other breakpoints, panel widths and corner radii
 differ by surface and are each UXS's own. Line length is capped at 72
 characters; contrast is WCAG 2.1 AA (BA-05 §10.1).
+
+### the-control
+
+Every control is a plate: a rectangle with the corner of a fact tile
+(`--radius-ctl`). There is no pill and no round button. A plate has three
+ranks. The main action has a thin amber frame, a faint amber fill on a
+ground of `--bg` at 86%, and an amber label in mono capitals,
+letter-spaced, followed by a drawn arrow that is not read aloud. The
+quiet plate, for every other button, filter and switch, has the
+`--rule` hairline. The chosen plate of a group is told by colour, as its
+UXS says, never by shape. On paper the main action is framed in the
+article's highlight and written in the paper's ink. Targets are at least
+44px high where a finger uses them.
+
+The plate is not used for a tab, which is a word with a line under it;
+for a link in a line of links, which is plain text with its count in
+mono; or for what is not a control. A dot, a count badge, a colour
+swatch, the knob of a slider and a play button drawn as a circle stay
+round; `web/tests/controls.test.ts` lists each one and refuses any other.
 
 ### what-the-mock-up-replaced
 
@@ -591,6 +610,7 @@ the Cousteau accents of BA-05 §2.1.
 ## Changelog
 
 - v0.48 · 2027-01-01 · No reader page says that data is late; only the data catalogue says a status (owner).
+  §shared-tokens: `--radius-ctl` is 10px and no control is a pill (owner); §shared-tokens/the-control is new.
 - v0.46 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week.
 - v0.45 · 2026-12-30 · The catalogue of data products is "What we watch", at `/data/watch` (PRD-009),
   built with UXS-021 and UXS-022: §surfaces/data, §url-structure, §surface-map. The reading list and the watch

@@ -143,6 +143,7 @@ def test_the_newest_retrieval_and_the_end_of_the_period_held(conn: Any, http: Te
         "newest_day",
         "status",
         "asks",
+        "slow",
     }
     assert [d["short_name"] for d in listed] == ["TEST DATA", "TEST DATA"]
 
@@ -178,6 +179,7 @@ def test_a_daily_source_says_whose_the_delay_is(
 
     assert (listed["status"], listed["asks"]) == (status, "weekly")
     assert listed["newest_day"] == listed["period_end"]
+    assert listed["slow"] is False
 
 
 @pytest.mark.parametrize(
@@ -212,6 +214,7 @@ def test_a_slower_source_is_judged_by_its_feed_s_allowance_and_pace(
     assert (listed["status"], listed["asks"]) == (status, "quarterly")
     # The day of the newest number, not the end of its year.
     assert listed["newest_day"] == (None if value_age is None else newest.isoformat())
+    assert listed["slow"] is True
     assert (listed["period_end"], listed["state"]) == ("1998-12-31", "current")
 
 
@@ -227,6 +230,12 @@ def test_the_atlas_and_a_dataset_loaded_once_cannot_be_late(conn: Any, http: Tes
         (None, "edition", "1992-12-31"),
         (None, None, None),
     ]
+
+
+def test_a_dataset_allowed_more_than_sixty_days_is_slow() -> None:
+    slow = {one.feed for one in datasets_routes.FED.values() if datasets_routes.slow(one)}
+
+    assert slow == {"feed.deep-sea", "feed.sea-level", "feed.ocean-heat", "feed.acidity"}
 
 
 def test_every_dataset_a_feed_asks_for_says_how_often() -> None:

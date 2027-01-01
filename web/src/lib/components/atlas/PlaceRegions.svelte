@@ -62,22 +62,6 @@
 	a:hover b {
 		color: var(--accent);
 	}
-	.jumps {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 4px 20px;
-		margin-bottom: 8px;
-	}
-	.jumps a {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		min-height: 32px;
-	}
-	.jumps span {
-		font: 0.8rem var(--mono-font);
-		color: var(--muted);
-	}
 	section {
 		scroll-margin-top: 80px;
 	}
@@ -116,9 +100,6 @@
 	@media (max-width: 959px) {
 		.cat-grid.places {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		.jumps a {
-			min-height: 44px;
 		}
 	}
 	@media (max-width: 599px) {

@@ -103,7 +103,8 @@ export const datasets: Datasets = {
 			state: 'current',
 			newest_day: '1999-03-04',
 			status: 'current',
-			asks: 'weekly'
+			asks: 'weekly',
+			slow: false
 		}
 	]
 };

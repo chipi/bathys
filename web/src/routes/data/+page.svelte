@@ -118,7 +118,7 @@
 									{/if}
 									{#if held.newest_day}
 										<span
-											>{text.upTo}
+											>{held.slow ? text.newestPublished : text.upTo}
 											<time datetime={held.newest_day}>{shortDay(held.newest_day)}</time></span
 										>
 									{:else}
@@ -212,7 +212,7 @@
 		color: var(--ink);
 		background: none;
 		border: 1px solid var(--rule);
-		border-radius: var(--radius-ctl, 10px);
+		border-radius: var(--radius-ctl);
 		cursor: pointer;
 	}
 </style>

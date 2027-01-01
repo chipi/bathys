@@ -355,7 +355,7 @@ at its edge, one caption and the line of stops lie over its foot. -->
 		scrollbar-color: var(--muted) transparent;
 		margin-block-end: 14px;
 		padding: 12px 14px;
-		border-radius: 8px;
+		border-radius: var(--radius-ctl);
 		background: rgb(2 6 12 / 0.92);
 		font-size: 0.98rem;
 		text-shadow: none;

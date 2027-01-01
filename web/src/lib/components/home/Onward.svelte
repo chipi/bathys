@@ -54,7 +54,7 @@
 		min-height: 44px;
 		padding: 10px 16px;
 		border: 1px solid var(--rule);
-		border-radius: var(--radius-ctl, 999px);
+		border-radius: var(--radius-ctl);
 		background: rgba(230, 244, 247, 0.04);
 		color: var(--ink);
 		text-decoration: none;

@@ -352,6 +352,7 @@
 	}
 	.play {
 		display: block;
+		border-radius: var(--radius-ctl);
 		inline-size: auto;
 		min-block-size: 44px;
 		white-space: nowrap;

@@ -314,7 +314,7 @@
 		padding: 0 16px;
 		background: none;
 		border: 1px solid var(--rule);
-		border-radius: var(--radius-ctl, 999px);
+		border-radius: var(--radius-ctl);
 		color: var(--ink);
 		font: inherit;
 		cursor: pointer;

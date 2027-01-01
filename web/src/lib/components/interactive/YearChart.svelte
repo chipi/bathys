@@ -526,7 +526,7 @@ still and the sentences stand. -->
 		max-width: 7.5rem;
 		padding: 0 4px;
 		border: 1px solid rgb(35 39 43 / 0.45);
-		border-radius: 18px;
+		border-radius: var(--radius-ctl);
 		background: transparent;
 		color: inherit;
 		font: 600 0.75rem var(--text-font);

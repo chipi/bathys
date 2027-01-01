@@ -183,6 +183,8 @@ export interface HeldDataset {
 	status: 'current' | 'waiting' | 'delayed' | 'unavailable' | null;
 	// How often its provider is asked; null for one that was loaded once.
 	asks: 'weekly' | 'twice-weekly' | 'quarterly' | 'edition' | null;
+	// Values allowed to be so old that an old newest day is no fault.
+	slow: boolean;
 }
 
 export interface Datasets {
@@ -364,7 +366,8 @@ const datasetsShape = shape({
 			state,
 			newest_day: orNull(day),
 			status: orNull(oneOf('current', 'waiting', 'delayed', 'unavailable')),
-			asks: orNull(oneOf('weekly', 'twice-weekly', 'quarterly', 'edition'))
+			asks: orNull(oneOf('weekly', 'twice-weekly', 'quarterly', 'edition')),
+			slow: (value) => typeof value === 'boolean'
 		})
 	)
 });

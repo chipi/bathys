@@ -63,8 +63,8 @@ one at the lower left.
 | zone washes | amber 16%, blue 12%, green 7%, violet 7%, each fading to the right | Over the four Home zones |
 | depth bands | `#0d4a66` through `#0b3550`, `#08213a`, `#040f1f`, `#020812` to `#000` | The five bands of the view by depth |
 | depth line | amber, 45%, 1px | The line beside the places of a band |
-| pill ground | `rgba(230, 244, 247, 0.04)` | A kind that is not current |
-| pill current | amber radial wash, 28% to 8% | The current kind |
+| plate ground | `rgba(230, 244, 247, 0.04)` | A kind that is not current |
+| plate current | amber radial wash, 28% to 8% | The current kind |
 
 ## Layout
 
@@ -108,7 +108,7 @@ Home, 640px and below          Atlas index
 | Pins | Up to three: a place, a vessel, an event; the vessel pin is absent until vessel positions have a source (D19). A glowing dot of 26px, white at the heart and the kind's colour around it, swelling slowly, with its name always shown beside it in the name family, 0.95rem; a pin near the left of the disc carries its name to its left. |
 | Headline | Display family, weight 300, `clamp(2.6rem, 6.4vw, 5rem)`, at most 14 characters wide. |
 | Line | `--muted`, `clamp(1.05rem, 1.6vw, 1.25rem)`, at most 46 characters wide. |
-| Search field | A pill up to 560px on `--field` with a hairline border: a magnifier, a borderless field at least 44px high with a placeholder, and the primary button "Open the globe". At 520px and below it wraps, radius 18px, the button full width. |
+| Search field | A plate up to 560px on `--field` with a hairline border: a magnifier, a borderless field at least 44px high with a placeholder, and the primary button "Open the globe". At 520px and below it wraps, radius 18px, the button full width. |
 | "Try" row | "Try" in `--muted` 0.9rem, then three linked names with kind dots, wrapping. |
 | Ocean today | On register 1, less tall than the other blocks: padding `clamp(22px, 3.5vw, 40px)`. Heading `clamp(1.15rem, 2vw, 1.4rem)` with "Open Pulse" at the right. Up to three figures in columns at least 220px wide: label, value in the mono family at weight 200, `clamp(1.5rem, 2.6vw, 2rem)`, an evidence marker where there is a claim, and the stamp: "as of date · source", the source the short name of the dataset, which opens the evidence drawer (UXS-003, D206). The heatwave figure's stamp ends "against 1982–2011", the default baseline (D37, D59). Under them a chart 56px high (line in `--chart`, fill, dashed zero line, a dot today) with years in mono 12px. |
 | Ocean today, 640px and below | The first block of the page. One line in `--ink` 1.05rem above the heading; the figures three to a row, labels 11px, values 1.25rem, each still with its state, date and source in 0.68rem. |
@@ -125,8 +125,8 @@ Home, 640px and below          Atlas index
 | Opening | From 701px two columns, 1.35 to 1, 14px apart: one long read large (at least 470px high, radius 16px, the article's opening picture under a dark foot; over it "Long read · animal · where" 0.86rem, the title in the display family 2.3rem at weight 300, one line), and beside it the index of six; one column below. |
 | Index of six | Places, Species, Ships and machines, Expeditions, Organizations, Long reads: rows of equal height over hairlines, each a link with a picture 92 by 58px (radius 8px), the plain name 1.2rem, one line 0.86rem and the count in tabular figures at the right. No pills. |
 | Rows of long reads | "Follow an animal": heading 1.9rem at weight 300 with a line under it and "All ten" at the right in `--accent`, with no line under it until pointed at or focused; four cards, each the article's opening picture at 3:2 with radius 12px, "animal · where" 0.86rem and the title 1.14rem; a drawing of ours says so under it. "Dives and wrecks": the same with three cards, the article's kicker above each title, and "All long reads". 52px above each row and above the view switch. Two cards to a row at 700px and below, the links under their headings. |
-| Filters | Two groups of small pills, 36px high, 0.8rem, hairline border, `--muted`: All oceans, Atlantic, Pacific, Indian, Southern, Arctic; and Any depth, Sunlit, Twilight, Midnight, Abyss. |
-| View switch | "By depth" and "Table", the same pills, 44px high below 960px. |
+| Filters | Two groups of small plates, 36px high, 0.8rem, hairline border, `--muted`: All oceans, Atlantic, Pacific, Indian, Southern, Arctic; and Any depth, Sunlit, Twilight, Midnight, Abyss. |
+| View switch | "By depth" and "Table", the same plates, 44px high below 960px. |
 | By depth | A block with 18px corners holding the places in order of depth, not to scale. Each of the bands Sunlit, Twilight, Midnight, Abyss and Trenches is a section on its own ground, its name and range in mono 12px at the left (200px; 84px at 640px and below) and a 1px amber line beside its places. A place stands in the band of the first depth its entry gives: a chip with its one dot, the linked name, the depth in `--muted` mono. Within a section the places run down columns of at least 380px, two where the width holds them. One stamp says that the spacing is not to scale. |
 | Table | Columns Place, Kind, Ocean, Depth, Records: capital headings over a stronger rule, rows 0.9rem over hairlines, figures in mono. A table wider than a phone scrolls inside itself and fades at its right edge. |
 | Under both views | A stamp saying what "Records" counts. |
@@ -149,9 +149,9 @@ Static appearance per state. No timing and no transitions.
 | State | Appearance |
 |-------|------------|
 | Default | As in Layout. "All oceans", "Any depth" and "By depth" are chosen. |
-| Hover | A link turns `--accent`. A Home zone takes a faint green ground. A table row takes an amber light from the left. A linked name's underline takes its kind's colour. The primary button turns `--ink`. |
-| Active | A chosen pill has `--ink` text and border. The current kind has the pill current wash. |
-| Focus | A 2px `--accent` outline, offset 3px, on pins, links, pills and cards. The Home field shows focus by an `--accent` border on its pill. |
+| Hover | A link turns `--accent`. A Home zone takes a faint green ground. A table row takes an amber light from the left. A linked name's underline takes its kind's colour. The main action's amber fill deepens. |
+| Active | A chosen plate has `--ink` text and border. The current kind has the plate current wash. |
+| Focus | A 2px `--accent` outline, offset 3px, on pins, links, plates and cards. The Home field shows focus by an `--accent` border on its plate. |
 | Disabled | No control is drawn disabled. |
 | Loading | A card's picture holds its 3:2 place in the row until it arrives. Nothing else is drawn. |
 | Empty | Not drawn. |
@@ -166,8 +166,8 @@ Static appearance per state. No timing and no transitions.
   says what is seen and that it opens the Globe.
 - The pictures of the opening and the rows are decoration beside their titles.
 - The filters and the view switch are groups with a pressed state.
-- Pins, pills, the evidence marker and every row are at least 44px to touch on a phone, though the mock-up draws the
-  filter pills at 36px and the marker at 24px.
+- Pins, plates, the evidence marker and every row are at least 44px to touch on a phone, though the mock-up draws the
+  filter plates at 36px and the marker at 24px.
 - The view by depth is a list of places with their depths to a screen reader, and the table holds the same places.
 - Under reduced motion the pins do not swell and every block is shown from the start.
 - No horizontal page scroll at 390px.
@@ -213,6 +213,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 - v0.19 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week. A figure's
   stamp carries no mark of being current or late.
+  Filters, switches, the search field and the ways in are plates (IA §shared-tokens/the-control).
 - v0.18 · 2026-12-30 · The Atlas index opens with one long read beside an index of six, then two rows of long reads
   (owner), where v0.17 had a row of pills and a row of journeys.
 - v0.17 · 2026-12-29 · The view by depth is one section for each band at every width, where v0.16 kept a scale on a

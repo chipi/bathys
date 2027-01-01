@@ -41,7 +41,7 @@ main {
 	font: 600 0.8rem var(--text-font);
 	min-height: 36px;
 	padding: 0 12px;
-	border-radius: var(--radius-ctl, 999px);
+	border-radius: var(--radius-ctl);
 	border: 1px solid var(--rule);
 	background: transparent;
 	color: var(--muted);
@@ -164,7 +164,7 @@ main {
 	color: var(--pin-text, var(--ink));
 	background: var(--pin-chip, transparent);
 	padding: 4px 10px;
-	border-radius: var(--radius-ctl, 999px);
+	border-radius: var(--radius-ctl);
 }
 .h-intro h1 {
 	font-size: clamp(2.4rem, 6vw, 4.6rem);
@@ -183,7 +183,7 @@ main {
 	max-width: 560px;
 	padding: 6px 6px 6px 16px;
 	border: 1px solid var(--rule);
-	border-radius: var(--radius-ctl, 999px);
+	border-radius: var(--radius-ctl);
 	background: var(--field, transparent);
 }
 .h-search svg {
@@ -456,7 +456,7 @@ main {
 	border: 0;
 	color: var(--ink);
 	cursor: pointer;
-	border-radius: var(--radius-ctl, 999px);
+	border-radius: var(--radius-ctl);
 }
 .hud-ctl svg {
 	width: 18px;
@@ -623,7 +623,7 @@ main {
 		gap: 8px;
 		padding: 7px 12px;
 		border: 1px solid var(--rule);
-		border-radius: 999px;
+		border-radius: var(--radius-ctl);
 	}
 	.l-src {
 		font-size: 11px;
@@ -1180,7 +1180,7 @@ main {
 	padding: 8px 16px 8px 8px;
 	background: var(--ui-bg);
 	color: var(--ink);
-	border-radius: var(--radius-ctl, 999px);
+	border-radius: var(--radius-ctl);
 	border: var(--ui-border, 0);
 	backdrop-filter: var(--ui-blur, none);
 }

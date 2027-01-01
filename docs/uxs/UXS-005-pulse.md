@@ -211,9 +211,9 @@ Pulse reads one bundle a day (RFC-022) for everything down to the river and circ
   mark, the last drawn day and the dataset's short name. An event still on is drawn to the day a week back, and says
   so. A day not held is a gap. Then the stamp and source of the page. No verification, corrections or related box.
 - An event's page has the switch "Measured against" under "Day by day", or under the rows where no day is drawn,
-  above the stamp: the same two pills as Pulse's, the chosen one pressed, 36px high and 44px on a phone, with no
+  above the stamp: the same two plates as Pulse's, the chosen one pressed, 36px high and 44px on a phone, with no
   sentence under it. The chosen baseline is the one `baseline` names in the address, else the event's own. Every row,
-  sentence, chart and the area's name are those of one event: the other pill leads to the counterpart under that
+  sentence, chart and the area's name are those of one event: the other plate leads to the counterpart under that
   baseline, a page of its own, and an address that names the other baseline goes there.
 - With no counterpart, the other baseline's page is the breadcrumb, "Ocean event", one sentence ("No strong heatwave
   area in the" ocean region "matches this one against the" years "average.") and the switch: no figure, chart or
@@ -224,6 +224,7 @@ Pulse reads one bundle a day (RFC-022) for everything down to the river and circ
 ## Changelog
 
 - v0.12 · 2027-01-01 · No line says that the data is late (UXS-003).
+  The baseline switch is two plates (IA §shared-tokens/the-control).
 - v0.11 · 2026-12-30 · One quiet line to the pages of What we watch.
 - v0.10 · 2026-12-30 · Across a new year: twelve months to the newest day in El Niño's year and the river, the El Niño's
   year of beginning, the year before beside a new one with few days, stripes and shares from 30 days. From 900px to

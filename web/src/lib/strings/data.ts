@@ -22,6 +22,7 @@ export const data = {
 		columns: ['Source', 'Provider', 'Licence', 'Published, we ask', 'Freshness', 'Get it'],
 		bareColumns: ['Source', 'Provider', 'We ask', 'Freshness'],
 		upTo: 'to',
+		newestPublished: 'newest published:',
 		status: {
 			current: () => 'up to date',
 			waiting: (provider: string) => `waiting for ${provider}`,

@@ -78,7 +78,8 @@
 						</div>
 					{/each}
 				</dl>
-				{#if view.globeHref}<a class="ft-btn" href={view.globeHref}>{feature.globe}</a>{/if}
+				{#if view.globeHref}<a class="btn primary ft-btn" href={view.globeHref}>{feature.globe}</a
+					>{/if}
 			</section>
 			{#if view.route}<RouteMap route={view.route} />{/if}
 			<p class="ft-byline">{feature.atlas} · <a href={view.place.href}>{view.place.name}</a></p>

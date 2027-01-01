@@ -117,7 +117,7 @@
 	button {
 		min-height: 44px;
 		border: 1px solid var(--rule);
-		border-radius: 10px;
+		border-radius: var(--radius-ctl);
 		background: #0a1a2a;
 		color: var(--ink);
 		font: 0.9rem var(--text-font);
@@ -146,7 +146,6 @@
 		list-style: none;
 	}
 	.chips button {
-		border-radius: 999px;
 		border-color: var(--accent);
 	}
 	.chips .clear {

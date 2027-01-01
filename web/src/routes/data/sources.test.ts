@@ -161,6 +161,13 @@ describe('the table of datasets', () => {
 		}
 	});
 
+	it('says a slow source’s day is the newest published, so that its age is no fault', () => {
+		const [held] = datasets.datasets;
+		const body = page(answered({ datasets: [{ ...held, slow: true }] }));
+
+		expect(cells(body)[3]).toBe('up to date newest published: 4 Mar 1999');
+	});
+
 	it('says retrieved where the route gives no day', () => {
 		const [held] = datasets.datasets;
 		const body = page(answered({ datasets: [{ ...held, newest_day: null }] }));

@@ -139,7 +139,7 @@ the line that says whose it is. The film's run is fetched when it is first start
 			>
 			<button
 				type="button"
-				class={{ btn: now.ended || now.held }}
+				class={now.ended || now.held ? 'btn' : 'mv-play'}
 				aria-label={now.ended || now.held ? undefined : now.playing ? words.pause : words.play}
 				bind:this={playButton}
 				onclick={main}
@@ -180,12 +180,12 @@ the line that says whose it is. The film's run is fetched when it is first start
 {/snippet}
 
 <style>
-	/* The arrows and play are round; what carries words takes the site's own button. */
+	/* Play is round; the arrows are plates, and what carries words takes the site's own button. */
 	button:not(.btn) {
 		min-block-size: 44px;
 		min-inline-size: 44px;
 		border: 1px solid rgb(230 244 247 / 0.26);
-		border-radius: 50%;
+		border-radius: var(--radius-ctl);
 		background: rgb(2 6 12 / 0.82);
 		color: var(--ink);
 		font: 1rem var(--text-font);
@@ -195,9 +195,12 @@ the line that says whose it is. The film's run is fetched when it is first start
 		justify-content: center;
 		min-height: 44px;
 		padding: 6px 16px;
-		border-radius: var(--radius-ctl, 4px);
+		border-color: rgb(230 244 247 / 0.26);
 		background: rgb(2 6 12 / 0.82);
 		font-size: 0.85rem;
+	}
+	button.mv-play:not(.btn) {
+		border-radius: 50%;
 	}
 	button[aria-disabled='true'] {
 		opacity: 0.45;
@@ -239,7 +242,7 @@ the line that says whose it is. The film's run is fetched when it is first start
 		inset-inline-start: 16px;
 		margin: 0;
 		padding: 2px 8px;
-		border-radius: var(--radius-ctl, 4px);
+		border-radius: var(--radius-ctl);
 		background: rgb(2 6 12 / 0.7);
 		font: 0.85rem var(--text-font);
 		font-variant-numeric: tabular-nums;

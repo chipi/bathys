@@ -108,11 +108,11 @@ Below 900px
 |---|---|
 | Top bar | At least 60px high, padding 10px by `--gutter`, 24px between parts, `--bar-bg` over a bottom hairline. It scrolls away with the page. Order from the left: wordmark, labels, Lens, search, share, and after V1 language (D26). |
 | Surface labels | From 900px only. GLOBE, PULSE, STORIES, ATLAS, SCIENCE, DATA (D44) in the label family, upper case, 0.76rem, weight 600, letter-spaced 0.12em, `--muted`, 22px apart, each with a 2px underline that is transparent until current. |
-| Lens button | A pill at least 44px high and wide: a target sign (two circles and four ticks, 18px) and the word "Lens", 0.85rem `--muted`, hairline border. Below 900px the sign alone, without border. |
-| Search button | A pill at least 44px high: a magnifier and "Search", `--muted`, hairline border, at least 200px wide from 1024px. Below 900px the magnifier alone, without border. |
-| Share button | A pill at least 44px high and wide: an arrow rising out of a tray (18px), no word, `--muted`, hairline border, 12px after the search button. Below 900px without border. Also in the head of an entry's panel, left of the Lens switch. Its spoken name and its tooltip are "Share this page". Not in the mock-up. |
+| Lens button | A plate at least 44px high and wide: a target sign (two circles and four ticks, 18px) and the word "Lens", 0.85rem `--muted`, hairline border. Below 900px the sign alone, without border. |
+| Search button | A plate at least 44px high: a magnifier and "Search", `--muted`, hairline border, at least 200px wide from 1024px. Below 900px the magnifier alone, without border. |
+| Share button | A plate at least 44px high and wide: an arrow rising out of a tray (18px), no word, `--muted`, hairline border, 12px after the search button. Below 900px without border. Also in the head of an entry's panel, left of the Lens switch. Its spoken name and its tooltip are "Share this page". Not in the mock-up. |
 | Share note | Under the button's right edge, 8px off it, at most 240px wide, `--drawer-bg`, hairline border, radius 10px, padding 8px 12px, `--ink` 0.85rem. "Link copied"; or "The link could not be copied. The address of this page:" over the address in mono 0.75rem, selected whole by one press. |
-| Language button | After V1 (D26). A pill with the current language's short code in the mono family, 0.78rem, `--ink`, hairline border. |
+| Language button | After V1 (D26). A plate with the current language's short code in the mono family, 0.78rem, `--ink`, hairline border. |
 | Language menu | After V1 (D26). 250px wide, under the button's right edge, radius 14px, `--drawer-bg`, a shadow. Fourteen languages, each in its own name, two to a row; the current one in `--accent`. |
 | Bottom bar | Below 900px only, fixed to the bottom above the device's safe area, five equal columns, `--bar-bg` with the bar blur and a top hairline. Each item is at least 56px high: a 22px line icon over its name (Globe, Pulse, Stories, Atlas, More), 0.72rem, weight 600, `--muted`. The page leaves 64px below itself for it. |
 | "More" sheet | Fixed just above the bottom bar, 8px from each side, radius 14px, sheet ground, hairline border, a shadow upward, no scrim. Four rows at least 56px high (D10, D44), a name in bold `--ink` over a line in `--muted` 0.82rem: Science, "Chapters, instruments and the glossary"; Sources and credits, "Where every number and picture comes from"; About this project, "What Bathys is, and who makes it"; Privacy, "What your visit leaves behind". |
@@ -121,7 +121,7 @@ Below 900px
 | Evidence marker | A 24px circle with an `--accent` border and an "i", beside the value it explains. |
 | Evidence drawer | From 900px the right edge, 420px wide, full height; below, the bottom edge, at most 70% of the screen high. `--drawer-bg`, one hairline on its open side, a shadow, no scrim, a 44px close button. Title "Evidence", then Claim, Observation (mono 0.82rem) and Source as three steps on a vertical hairline, each with an amber dot. The provider's error estimate is shown here and nowhere else (D36); its row is not drawn. |
 | Footer | On every page but the Globe. A top hairline, padding 48px by `--gutter`, `--muted` 0.86rem. First a line in the display family, `--ink`, 1.2rem, at most 42 characters wide: "Bathys follows the ocean from the surface to the seabed, with the source of every number." Then "Text and illustrations CC BY 4.0 · code MIT · maps and data stay under their providers’ terms." Then two rows of links, each wrapping where the screen is narrow, 22px apart: "Sources and credits", "Credits", "Colophon", "Library"; and "About this project", "Privacy", "Source code ↗", the last a link that leaves Bathys, spoken as one. Below 900px each link is at least 44px to touch. One footer on every device. Lines at most 72 characters wide. |
-| Privacy choice | On `/privacy`, under "Visits", only where visits are counted: a line saying whether this browser is counted, and a pill button at least 44px high, hairline `--rule` border, "Do not count my visits or send fault reports" or "Count my visits and send fault reports again". Drawn in the browser, not without scripts. Where the browser allows no storage, the line says so and there is no button. Where faults are reported too, the text above it says that the same choice stops them (ADR-023). |
+| Privacy choice | On `/privacy`, under "Visits", only where visits are counted: a line saying whether this browser is counted, and a quiet plate at least 44px high, hairline `--rule` border, "Do not count my visits or send fault reports" or "Count my visits and send fault reports again". Drawn in the browser, not without scripts. Where the browser allows no storage, the line says so and there is no button. Where faults are reported too, the text above it says that the same choice stops them (ADR-023). |
 
 The footer carries no "Spot an error?" link: the report link is not in V1 (D9). The mock-up's closing
 sentence about sample figures is not part of the product.
@@ -130,7 +130,7 @@ sentence about sample figures is not part of the product.
 
 | Region | Rule |
 |---|---|
-| Not found | In a readable column: the title "Not found", one line, a primary button "Search Bathys" that opens the search dialog, then links to the six surfaces and to "Every science article", each at least 44px high, then "Go to Home". |
+| Not found | In a readable column: the title "Not found", one line, the main action "Search Bathys" that opens the search dialog, then links to the six surfaces and to "Every science article", each at least 44px high, then "Go to Home". |
 | On paper | Black on white. The bars, the footer, the scrim, the tabs of a panel and the chapter rails and the tree of Science are left out, the columns of a science article become one, every section of an entry's panel stands, and a drawing made by the page keeps its own dark ground. |
 
 ### The Science Lens
@@ -298,6 +298,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 - v0.17 · 2027-01-01 · §the state mark: a value is marked only where it is "unavailable"; a dataset's
   status is the data catalogue's (owner).
+  Every control of the shell is a plate (IA §shared-tokens/the-control).
 - v0.16 · 2026-12-28 · §privacy choice: the choice stops fault reports too, and the page says so (ADR-023).
 - v0.15 · 2026-12-27 · On paper the tree of Science is left out, as the rail of sections was.
 - v0.14 · 2026-12-27 · The not-found page offers the search, the surfaces and the list of science articles; what a printed page leaves out and keeps.

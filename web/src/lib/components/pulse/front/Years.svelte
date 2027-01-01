@@ -174,7 +174,7 @@ day of the year. While the newest holds few days, the year before stays in amber
 	.compare select {
 		min-block-size: 44px;
 		border: 1px solid rgb(170 215 235 / 0.35);
-		border-radius: 6px;
+		border-radius: var(--radius-ctl);
 		background: #07131f;
 		color: #fff;
 		font: inherit;

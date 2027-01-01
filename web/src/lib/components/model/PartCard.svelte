@@ -107,7 +107,7 @@
 		inline-size: 44px;
 		block-size: 44px;
 		border: 1px solid var(--rule);
-		border-radius: 10px;
+		border-radius: var(--radius-ctl);
 		background: transparent;
 		color: var(--ink);
 		font-size: 1.3rem;

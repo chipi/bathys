@@ -429,7 +429,7 @@ the play and the steps. -->
 		min-height: 44px;
 		padding-inline: 14px;
 		border: 1px solid var(--rule);
-		border-radius: 8px;
+		border-radius: var(--radius-ctl);
 		background: transparent;
 		color: var(--ink);
 		font: 600 14px var(--text-font);

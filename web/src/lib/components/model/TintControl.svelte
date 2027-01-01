@@ -33,7 +33,7 @@
 		color: var(--ink);
 		background: transparent;
 		border: 1px solid var(--rule);
-		border-radius: 999px;
+		border-radius: var(--radius-ctl);
 		padding: 6px 14px;
 		min-block-size: 44px;
 		cursor: pointer;
