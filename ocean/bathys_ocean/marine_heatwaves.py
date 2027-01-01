@@ -112,6 +112,10 @@ def share_days(held: dict[date, built.Input], year: int) -> list[date]:
     return cells.day_list(first, last)
 
 
+#: Days of flags multiplied at once in ``year_shares``.
+ROWS = 32
+
+
 def year_shares(
     root: Path, held: dict[date, built.Input], year: int, thr: cells.Thresholds
 ) -> dict[str, float]:
@@ -127,7 +131,12 @@ def year_shares(
     weight = np.broadcast_to(WEIGHT, inp.sea.shape)[inp.sea]
     within = np.broadcast_to(BAND, inp.sea.shape)[inp.sea]
     weight = np.where(within, weight, 0)
-    values = flags @ weight / weight.sum() * 100
+    # A row block at a time: ``flags @ weight`` casts the whole bool matrix to float64 first, a copy
+    # eight times its size (about 2.4 GB for a year of the sea).
+    values = np.concatenate(
+        [part @ weight for part in np.array_split(flags, -(-len(flags) // ROWS))]
+    )
+    values = values / weight.sum() * 100
     return {d.isoformat(): round(float(v), 4) for d, v in zip(days, values) if d.year == year}
 
 

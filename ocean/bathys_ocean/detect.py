@@ -55,8 +55,9 @@ KIND = "marine_heatwave"
 PLACE_REACH_KM = 30.0
 #: The days on each side of a day whose values can change its flag.
 REACH_DAYS = resume.WINDOW_DAYS
-#: Cells whose spells are computed at once: a memory bound.
-BLOCK = 16384
+#: Cells whose spells are computed at once: a memory bound. With the flags packed, the spells of a
+#: block are most of what a full run holds: at 4096 cells, some hundreds of megabytes for ten years.
+BLOCK = 4096
 _GLOBE = "-180,-90,180,90"
 
 
@@ -123,8 +124,23 @@ def read_places() -> dict[str, tuple[float, float]]:
         return {row.id: (row.lon, row.lat) for row in conn.execute(stmt.order_by(record.c.id))}
 
 
+#: Days of year a run keeps at hand. A run walks its days in order, so a day of year comes back a
+#: year later: keeping all 366 held some 2 GB of thresholds and saved one read of a file a year.
+KEEP_DAYS = 4
+
+
+def _kept(held: dict, key, make):
+    """``held[key]``, made by ``make()`` when it is not there; the oldest of more than
+    ``KEEP_DAYS`` is let go."""
+    if key not in held:
+        held[key] = make()
+        while len(held) > KEEP_DAYS:
+            del held[next(iter(held))]
+    return held[key]
+
+
 class _Thresholds:
-    """Each day of year's mean and threshold on the sea cells, read from disk once."""
+    """The mean and threshold of the last few days of year on the sea cells, read from disk."""
 
     def __init__(self, thr: cells.Thresholds, sea: np.ndarray) -> None:
         self._thr = thr
@@ -132,11 +148,11 @@ class _Thresholds:
         self._held: dict[int, tuple[np.ndarray, np.ndarray]] = {}
 
     def day(self, day: date) -> tuple[np.ndarray, np.ndarray]:
-        doy = hm.day_of_year(day)
-        if doy not in self._held:
+        def read() -> tuple[np.ndarray, np.ndarray]:
             mean, p90 = self._thr.day(day)
-            self._held[doy] = mean.ravel()[self._sea], p90.ravel()[self._sea]
-        return self._held[doy]
+            return mean.ravel()[self._sea], p90.ravel()[self._sea]
+
+        return _kept(self._held, hm.day_of_year(day), read)
 
 
 def _error(inp: cells.Inputs, day: date) -> np.ndarray:
@@ -390,7 +406,7 @@ class _Ocean:
         self.row_area = patches.cell_area_km2(shape)
         self.area = self.row_area[self.sea // shape[1]]
         self.lat = -90 + (self.sea // shape[1] + 0.5) * 180 / shape[0]
-        #: Which days of year have cells too close to their mean for a category.
+        #: Which days of year have cells too close to their mean for a category: the last few.
         self.small: dict[int, np.ndarray] = {}
 
 
@@ -428,11 +444,10 @@ def _scan_day(
     mean, p90 = ocean.thr.day(day)
     state = cells.state_grid(flag, sst, mean, p90, np.ones(sea.size, dtype=bool), gap)
     doy = hm.day_of_year(day)
-    if doy not in ocean.small:
-        ocean.small[doy] = hm.category(p90 + 100, mean, p90, gap) == 0
+    small = _kept(ocean.small, doy, lambda: hm.category(p90 + 100, mean, p90, gap) == 0)
     own = np.where((state >= 1) & (state <= 4), state, 0).astype(np.uint8)
     # A gap day has no category of its own: it keeps the day before's.
-    carried = np.where((state == cells.STATE_GAP_DAY) & ~ocean.small[doy], scan.before, 0)
+    carried = np.where((state == cells.STATE_GAP_DAY) & ~small, scan.before, 0)
     scan.before = np.where(carried > 0, carried, own).astype(np.uint8)
     scan.high = np.where(flag, np.maximum(scan.high, own), 0).astype(np.uint8)
     scan.since = np.where(flag, np.where(scan.since < 0, i, scan.since), -1).astype(np.int32)
@@ -636,7 +651,7 @@ def detect(
     # A run reads and checks only the files it computes from: the others are those of the state.
     lines = lines | inp.lines
     window = cells.Inputs(root, days[flags_from:], inp.sea, inp.lines)
-    flags = cells.flags(window, thr_set, block=BLOCK)
+    flags = cells.packed_flags(window, thr_set, block=BLOCK)
 
     building = _Building(folder, previous, params, baseline, days, lines)
     tracker, tracks = scan.tracker, scan.tracks
