@@ -6,6 +6,14 @@
 
 :80 {
 	encode zstd gzip
+	# On every answer. HSTS is the TLS edge's to send: this server speaks plain HTTP behind it.
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		# Only who may frame the site: no other source is limited here.
+		Content-Security-Policy "frame-ancestors 'self'"
+	}
 
 	@ocean {
 		method GET HEAD

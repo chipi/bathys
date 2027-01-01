@@ -48,6 +48,11 @@ The day files are served by the server, so Caddy mounts no map directory and not
 keeps the server from writing to it. A deployment mounts `maps/`, under the server's `OCEAN_DATA_DIR`,
 read-only into the public server.
 
+Every answer carries `X-Content-Type-Options: nosniff`, a `Referrer-Policy`, a `Permissions-Policy` that turns
+off camera, microphone and location, and `Content-Security-Policy: frame-ancestors 'self'`, which limits only who
+may frame the site. HSTS is left to the TLS edge in front. The API's answers keep the cache headers the API sets
+(`public, max-age=300, s-maxage=900` with an ETag for a day's data), which a CDN can honour as they are.
+
 This is for local use and tests. It sets no limit per address and no TLS; deployment lives outside this
 repository.
 
