@@ -296,6 +296,50 @@ def test_no_name_stands_without_its_record(content: Path, name: str, change, mes
     assert done.returncode == 1 and message in done.stdout, done.stdout
 
 
+def gallery(*ids: str):
+    return lambda d: d.update(gallery=list(ids))
+
+
+FOUR = ("sample-diver-photo", "test-ship", "test-ship-deck", "test-expedition-photo")
+
+
+@pytest.mark.parametrize("ids", [FOUR[:1], FOUR])
+def test_a_place_takes_one_to_four_pictures_beside_its_pic(content: Path, ids) -> None:
+    edit(content, "place/test-reef.json", gallery(*ids))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 0, done.stdout
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        gallery(),
+        gallery(*FOUR, "test-agency-photo"),
+        lambda d: (d.pop("pic"), d.update(gallery=["test-ship"])),
+    ],
+    ids=["none", "five", "without-pic"],
+)
+def test_the_schema_holds_the_limits_of_a_place_s_gallery(content: Path, change) -> None:
+    edit(content, "place/test-reef.json", change)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and "test-reef.json: schema:" in done.stdout, done.stdout
+
+
+@pytest.mark.parametrize(
+    "ids,message",
+    [
+        (["none"], "picture 'none' has no credit record"),
+        (["plate-fish"], "picture 'plate-fish' has no credit record"),
+        (["reef-photo"], "picture 'reef-photo' repeats"),
+        (["test-ship", "test-ship"], "picture 'test-ship' repeats"),
+    ],
+)
+def test_a_place_s_gallery_names_other_pictures_once_each(content: Path, ids, message) -> None:
+    edit(content, "place/test-reef.json", gallery(*ids))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
 def test_a_source_named_only_by_a_position_is_not_the_text_s_source(content: Path) -> None:
     def only_the_position_is_sourced(document: dict) -> None:
         document["sources"] = document["sources"][:1]
@@ -702,6 +746,7 @@ def test_a_mission_to_a_withheld_place_takes_only_a_map_of_a_region(
     [
         ("place/test-ridge.json", lambda d: d.update(pic="planted-map"), "pic"),
         ("asset/test-sub.json", lambda d: d.update(gallery=["planted-map"]), "gallery"),
+        ("place/test-reef.json", lambda d: d.update(gallery=["planted-map"]), "gallery"),
         (
             "story/test-story.json",
             lambda d: d.update(

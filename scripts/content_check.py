@@ -834,6 +834,8 @@ class Check:
         for picture in entry.get("gallery", []):
             self.picture(where, picture, drawings=kind == "species")
             self.not_a_map(where, picture, "gallery")
+        if kind == "place" and "gallery" in entry:
+            self.repeated(where, "picture", [entry.get("pic"), *entry["gallery"]])
         # An asset's own picture is the record under its id, named by no field.
         if kind == "asset":
             self.not_a_map(where, entry["id"], "the asset's id")

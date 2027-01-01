@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.25 · 2027-01-01  
+> **Status** · Draft v0.26 · 2027-01-01  
 > **Visual fidelity** · Drafted from textual descriptions: the search and filter section, and the first views of
 > places, species and organizations, have no drawing. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -125,7 +125,7 @@ counts and every reference line in the mono family, upper case where they are la
 | The sea here | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: "as of date · source", the source the short name of the dataset, with its citation and licence in a disclosure under the box (UXS-003). The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). The marine heatwave line stands in a second box of the same make, 8px under the first (D175). |
 | Story | For an expedition or a dive: one drawing in a story style with its caption, then six to eight dated beats, each a date in mono, a short title and two or three sentences. |
 | Missions | One row per mission, when an entry has any. A mission with no entry is its name and a TODO note. |
-| Pictures | Thumbnails only: the entry's own, then those of what it links to, then the entry's video. Five items at most, one of them at most a video. |
+| Pictures | Thumbnails only: the entry's own (a place's `pic`, then its `gallery`), then those of what it links to, then the entry's video. Five items at most, one of them at most a video. |
 | Video tile | Under the thumbnails, the width of the panel at 16:9, at least 180px high, radius 12px, one hairline border: a picture of ours dimmed (the one the video names, else the entry's own), or the plain card ground where there is none; never a still or thumbnail of the video. The play sign in its round, and at the foot the title, then the channel and the length. Under it, in the reference style: title, channel, date, licence. The tile is a link that opens the video at its own site in a new tab. No player is embedded and nothing is loaded from the video's host, before the press or after it. Its name is "Watch: {title}, {channel}, opens in a new tab". |
 | Timeline | Dated lines on a 2px rule, each with an amber 10px dot: the date in mono capitals `--muted`, one sentence under it, 2px apart. A line for a mission or an asset shows its year or years and no day (D91); whether it is one line or two is open (O107). A stamp at the foot, in the reference style, says where the lines come from. A heatwave's line is dated by the day its area began, and says how strong it was at its warmest, how long it lasted or that it is still on, and how warm the area was against the baseline's years. It says "began here" only where the area was over the place that day; else that it began elsewhere and when it reached the place, or that it began in the region. |
 | Data | A table of every figure, label left and value right. |
@@ -241,6 +241,8 @@ verify" and
 
 ## Changelog
 
+- v0.26 · 2027-01-01 · A place shows a small gallery, as a species does (owner): its `pic`, then up to four more
+  pictures, in the Pictures tab.
 - v0.25 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week. A stamp in
   "The sea here" carries no mark of being current or late. A photograph on an expedition's or
   organization's panel says what it shows, as a place's does.

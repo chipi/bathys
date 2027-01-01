@@ -45,6 +45,7 @@
 		]
 	},
 	"pic": "sample-diver-photo",
+	"gallery": ["test-wreck-bow-photo", "test-wreck-hold-photo"],
 	"depth_m": 24,
 	"why": "Invented so that a wreck has a page.",
 	"data": "No data set is measured here."

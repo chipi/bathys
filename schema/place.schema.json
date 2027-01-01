@@ -39,6 +39,13 @@
     "sensitive": { "$ref": "bathys:common#/$defs/text" },
     "data": { "$ref": "bathys:common#/$defs/text" },
     "pic": { "$ref": "bathys:common#/$defs/slug" },
+    "gallery": {
+      "description": "Further pictures of the place, shown in the panel after pic, which stays the main one and is not repeated here.",
+      "type": "array",
+      "items": { "$ref": "bathys:common#/$defs/slug" },
+      "minItems": 1,
+      "maxItems": 4
+    },
     "maps": { "$ref": "bathys:common#/$defs/maps" },
     "route": { "$ref": "bathys:common#/$defs/slug" },
     "months": {
@@ -120,6 +127,7 @@
       ]
     }
   },
+  "dependentRequired": { "gallery": ["pic"] },
   "dependentSchemas": {
     "no_position": {
       "not": { "anyOf": [{ "required": ["position"] }, { "required": ["geometry"] }] }

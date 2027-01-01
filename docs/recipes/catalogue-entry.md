@@ -101,6 +101,9 @@ a file".
   the point is and is not.
 - **A place with no position** (D108): write `no_position`, one sentence saying why (withheld to protect a wreck; a
   moving object), and no `position` or `geometry`. The page shows the sentence and the place has no pin.
+- **A place's gallery** (optional): `gallery`, one to four ids of pictures in `{content}/pictures.json`, shown in the
+  Pictures tab after `pic`, which stays the main picture and is not named again. A place with a `gallery` has a `pic`.
+  A map is not one of them.
 - **Maps** (a place or a mission, optional): `maps`, one or two ids of map pictures, shown whole under the overview.
   A map is not the `pic`. It is made and recorded by the [map plates recipe](map-plates.md#put-it-on-an-entry). A
   place with `no_position`, and a mission related to one, takes only a map recorded as `region_only`, and no map
@@ -217,9 +220,10 @@ which may be a video. A picture licensed for non-commercial use is shown, marked
 credit line and recorded (D16). Each picture in use has a record in `{content}/pictures.json`, keyed by its id (`file`,
 `title`, `author_or_credit`, `licence`, `licence_id`, `source_page_url`, `licence_url` where the licence asks
 attribution, `sha256` for a picture by others, `own: true` for ours, and the score fields that recipe names). An
-entry names it in `pic` (missions, organizations, places) or `gallery` (assets, species), where the first id opens the page. The id may also be a
-drawing's in `{content}/graphics.json`, where the order above puts our drawing first; its `note` is then the caption
-in the panel ([house graphics](house-graphics.md)). An organization does not borrow the hero of something
+entry names it in `pic` (missions, organizations, places) or `gallery` (assets, species), where the first id opens the
+page. A place's further pictures go in its own `gallery`, after `pic`. The id of a `pic`, or of a species' `gallery`,
+may also be a drawing's in `{content}/graphics.json`, where the order above puts our drawing first; its `note` is then
+the caption in the panel ([house graphics](house-graphics.md)). An organization does not borrow the hero of something
 it runs.
 
 ### 5. Check it
