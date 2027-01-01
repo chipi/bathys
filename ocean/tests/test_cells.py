@@ -152,6 +152,29 @@ def test_the_block_size_changes_nothing(tmp_path: Path) -> None:
     np.testing.assert_array_equal(run(tmp_path, days), whole)
 
 
+def test_packed_flags_are_the_flags_row_by_row(tmp_path: Path) -> None:
+    # 13 sea cells: a block of 8 ends inside a byte, one of 16 holds them all.
+    days = cells.day_list(date(2020, 3, 1), date(2020, 3, 30))
+    held(tmp_path, days, mixed(len(days)))
+    inp, thr = cells.inputs(tmp_path, days), cells.thresholds(tmp_path, BASE)
+    whole = cells.flags(inp, thr)
+
+    for block in (8, 16, 4096):
+        packed = cells.packed_flags(inp, thr, block=block)
+        assert len(packed) == len(days)
+        rows = np.array([packed[i] for i in range(len(packed))])
+        assert rows.dtype == bool
+        np.testing.assert_array_equal(rows, whole)
+
+
+def test_a_packed_block_that_splits_a_byte_is_refused(tmp_path: Path) -> None:
+    days = cells.day_list(date(2020, 3, 1), date(2020, 3, 5))
+    held(tmp_path, days, mixed(len(days)))
+
+    with pytest.raises(ValueError, match="multiple of eight"):
+        cells.packed_flags(cells.inputs(tmp_path, days), cells.thresholds(tmp_path, BASE), block=12)
+
+
 def test_each_sea_cell_is_flagged_from_its_own_series_in_row_major_order(tmp_path: Path) -> None:
     hot = np.zeros((8, N_SEA), dtype=bool)
     # The sixth sea cell in row-major order is row 1, column 0.

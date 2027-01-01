@@ -107,6 +107,43 @@ def flags(inp: Inputs, thr: Thresholds, *, block: int = 32768) -> np.ndarray:
     return out
 
 
+class PackedFlags:
+    """The flags of ``flags``, eight cells to a byte: a day's row is unpacked when it is read. A
+    search of ten years over the whole sea is a few hundred megabytes so, not several gigabytes."""
+
+    def __init__(self, packed: np.ndarray, cells: int) -> None:
+        self.packed = packed
+        self.cells = cells
+
+    def __len__(self) -> int:
+        return self.packed.shape[0]
+
+    def __getitem__(self, i: int) -> np.ndarray:
+        return np.unpackbits(self.packed[i], count=self.cells).view(bool)
+
+
+def packed_flags(inp: Inputs, thr: Thresholds, *, block: int = 4096) -> PackedFlags:
+    """``flags``, the same values, kept packed while the spells are found block by block.
+    ``block`` is a multiple of eight, so that a block starts on a byte."""
+    if block <= 0 or block % 8:
+        raise ValueError(f"the block is a positive multiple of eight cells, not {block}")
+    if not inp.days or inp.days != day_list(inp.days[0], inp.days[-1]):
+        raise ValueError("the days of a heatwave search must be consecutive")
+    sea = np.flatnonzero(inp.sea)
+    out = np.empty((len(inp.days), (sea.size + 7) // 8), dtype=np.uint8)
+    for i, day in enumerate(inp.days):
+        _, p90 = thr.day(day)
+        if not np.array_equal(np.isfinite(p90), inp.sea):
+            raise clim.InputError({"ocean mask differs from the thresholds'": [day]})
+        out[i] = np.packbits(hm.exceeds(inp.sst(day).ravel()[sea], p90.ravel()[sea]))
+    for start in range(0, sea.size, block):
+        stop = min(start + block, sea.size)
+        columns = slice(start // 8, (stop + 7) // 8)
+        exceed = np.unpackbits(out[:, columns], axis=1, count=stop - start).view(bool)
+        out[:, columns] = np.packbits(hm.spells(exceed), axis=1)
+    return PackedFlags(out, sea.size)
+
+
 def state_grid(
     flag_row: np.ndarray,
     sst: np.ndarray,

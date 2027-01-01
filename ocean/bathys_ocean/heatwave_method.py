@@ -160,7 +160,8 @@ def spells(exceed: np.ndarray, min_days: int = MIN_DAYS, max_gap: int = MAX_GAP)
     ahead = _run_to_here(quiet)
     behind = _run_to_here(quiet[::-1])[::-1]
     days = exceed.shape[0]
-    at = np.arange(days).reshape(-1, *[1] * (exceed.ndim - 1))
+    # int32 as the runs are: an int64 index would widen each sum below to a copy twice the size.
+    at = np.arange(days, dtype=np.int32).reshape(-1, *[1] * (exceed.ndim - 1))
     # A gap is bounded by a spell on both sides: it reaches neither end of the series.
     between = (at - ahead >= 0) & (at + behind <= days - 1)
     return long | (quiet & between & (ahead + behind - 1 <= max_gap))
