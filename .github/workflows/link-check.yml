@@ -1,0 +1,56 @@
+# The outside links of the public site, once a week. A publisher moves a page, a DOI resolver changes,
+# and nobody touches the repository: this reads every page of the sitemap and asks for every outside
+# link. A link gone (404, 410) turns the run red; a site that refuses a datacenter only warns. The links
+# live in the content, which is not in this repository, so the live site is what is read.
+name: Link check (weekly)
+
+on:
+  schedule:
+    - cron: '30 3 * * 3'
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'The site to read (empty: the repository variable BATHYS_PUBLIC_URL)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-check
+  cancel-in-progress: true
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SITE: ${{ github.event.inputs.url || vars.BATHYS_PUBLIC_URL }}
+    steps:
+      - name: Is there a public site
+        id: site
+        run: |
+          if [ -z "$SITE" ]; then
+            echo "::notice::No public site is named (BATHYS_PUBLIC_URL); nothing to read."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v7
+        if: steps.site.outputs.run == 'true'
+      - uses: actions/setup-node@v7
+        if: steps.site.outputs.run == 'true'
+        with:
+          node-version: 24
+      - name: The outside links
+        if: steps.site.outputs.run == 'true'
+        run: |
+          npm ci
+          node scripts/validate-deploy.mjs --url "$SITE" --tier links --public --json links.json
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.site.outputs.run == 'true'
+        with:
+          name: link-check
+          path: links.json
+          if-no-files-found: ignore

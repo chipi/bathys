@@ -20,7 +20,12 @@
 		path /api/app/ocean/*
 	}
 	@closed path /api /api/* /og /og/*
-	@event path /atlas/event/*
+	# Every event's address, but not the shell's own data, which the browser reads when it opens the shell
+	# at an address with no event: answered with the shell, it broke that page (v1.2.0).
+	@event {
+		path /atlas/event/*
+		not path /atlas/event/__data.json
+	}
 	@noevent path /atlas/event /atlas/event/ /atlas/event.html
 
 	# Fault reports and visit counts (ADR-023): the only addresses that take a write. Each forwards to the

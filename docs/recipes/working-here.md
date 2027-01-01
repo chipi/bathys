@@ -130,8 +130,15 @@ node scripts/validate-deploy.mjs --url <address> --tier full --json report.json
   check for unfinished maps and figures stays with the first pages, where a missing value is always a fault. It
   crawls in `VALIDATE_WORKERS` browsers at once, three by default: a browser draws its WebGL through one process,
   on one core where there is no graphics card. On 1.1.0, 576 pages took about seven minutes.
-- A `WARN` never fails the run. The one warning is a newest figure more than three days old: stale data, not a
-  broken site.
+- `links` reads every page of the sitemap without a browser, or where there is none every page reached from
+  the home page, and asks for every outside link once. A link that is gone (404 or 410) fails; a refusal, a
+  server's error or no answer only warns, as many sites refuse a datacenter. The weekly workflow
+  `link-check.yml` runs it against the public site that the repository variable `BATHYS_PUBLIC_URL` names.
+- `--public` is for the public site: it must not carry `noindex`, and `robots.txt` must name `sitemap.xml`,
+  which must list the pages. Without it the site is a stage, and `noindex` is required. Either way the first
+  page must carry the security headers (`X-Content-Type-Options: nosniff` among them).
+- A `WARN` never fails the run. Apart from the links tier's, the one warning is a newest figure more than three
+  days old: stale data, not a broken site.
 - `VALIDATE_CHROMIUM` names a Chromium the host already has, in place of Playwright's own.
 
 ## The platform pin
