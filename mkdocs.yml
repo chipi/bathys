@@ -120,6 +120,7 @@ nav:
       - "ADR-029 Alvin, the fourth craft model": adr/ADR-029-alvin-is-the-fourth-craft-model.md
       - "ADR-030 Shinkai 6500, the fifth craft model": adr/ADR-030-shinkai-6500-is-the-fifth-craft-model.md
       - "ADR-032 No page says how or when a text was checked": adr/ADR-032-no-page-says-how-or-when-a-text-was-drafted-or-checked.md
+      - "ADR-033 Each source is a feed": adr/ADR-033-each-source-is-a-feed-with-its-own-tables-and-shared-content-types.md
   - Recipes:
       - recipes/index.md
       - "Working here": recipes/working-here.md

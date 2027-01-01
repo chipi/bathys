@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import replace
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -15,7 +15,7 @@ from sqlalchemy import text
 from test_records import level, NOW, SEA
 
 import bathys_ocean
-from bathys_ocean import feeds, records, sources_report, values
+from bathys_ocean import feeds, items_store, records, sources_report, values
 from bathys_ocean.tables import ocean_dataset
 
 SLOT = datetime(2027, 1, 1, 18, 0, tzinfo=timezone.utc)
@@ -116,14 +116,35 @@ def test_the_schedule_names_every_feed_once_and_the_items_after_them() -> None:
     assert sorted(e.kind for e in entries) == sorted(feeds.JOBS)
     assert all(e.enabled for e in entries)
     hour = {e.kind: int(e.cron.split()[1]) for e in entries}
-    assert max(hour, key=hour.get) == feeds.ITEMS
+    assert sorted(hour, key=hour.get)[-2:] == [feeds.ITEMS, feeds.REPORT]
 
 
 def test_every_source_with_records_is_in_the_platform_s_list_in_review() -> None:
-    listed = feeds.sources_spec()["feeds"]
+    listed = items_store.entries()
 
     assert len(listed) == len(records.rules())
     assert {entry["audience"] for entry in listed} == {"review"}
+
+
+def test_a_source_whose_numbers_are_old_is_quiet_though_its_feed_runs() -> None:
+    assert set(sources_report.SOURCES) == set(feeds.FEEDS)
+    assert sources_report._of_fraction("2026.5") == date(2026, 7, 2)
+    line = sources_report.Line("sea-level", "succeeded", SLOT, False, None, True, "")
+    assert str(line).startswith("QUIET sea-level")
+
+
+def test_the_report_s_job_names_what_is_late_or_quiet(monkeypatch: pytest.MonkeyPatch) -> None:
+    def line(name: str, late: bool, quiet: bool) -> sources_report.Line:
+        return sources_report.Line(name, "succeeded", SLOT, late, None, quiet, "")
+
+    job = JobRun("report", feeds.REPORT, Path("."), SLOT, 1, "a", "a", lambda counts: None)
+    good = [line("floats", False, False)]
+    monkeypatch.setattr(sources_report, "read", lambda: good)
+    feeds.report(job)
+    bad = [*good, line("sea-ice", True, False), line("sea-level", False, True)]
+    monkeypatch.setattr(sources_report, "read", lambda: bad)
+    with pytest.raises(feeds.FeedFailed, match="late or quiet: sea-ice, sea-level$"):
+        feeds.report(job)
 
 
 @pytest.mark.skipif(
@@ -136,7 +157,7 @@ def test_the_platform_stores_a_record_as_an_item_once(
     from podcast_scraper.jobs_worker import JobsWorker
 
     monkeypatch.setenv("PODCAST_DATABASE_PIPELINE_RW_URL", os.environ["PODCAST_DATABASE_URL"])
-    monkeypatch.setenv("PODCAST_CORPUS_WRITE_STRICT", "1")
+    monkeypatch.setenv("PATH", "/usr/bin:/bin")  # a server of the API has no audio tool
     reset_engines()
     with rw_engine().begin() as conn:
         conn.execute(
@@ -171,7 +192,11 @@ def test_the_platform_stores_a_record_as_an_item_once(
             )
         ).all()
     reset_engines()
-    assert (said["items"].succeeded, said["items"].late) == (SLOT, False)
+    assert (said["items"].succeeded, said["items"].late, said["items"].quiet) == (
+        SLOT,
+        False,
+        False,
+    )
     assert (said["sea-level"].late, said["sea-level"].records) == (True, "sea-level 2023")
     assert all(line.late for line in later)
     assert [tuple(row) for row in found] == [

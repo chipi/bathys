@@ -12,3 +12,4 @@ data_jobs:
   - {name: sea-ice, cron: "0 16 * * *", kind: feed.sea-ice}
   - {name: reef-heat, cron: "30 16 * * *", kind: feed.reef-heat}
   - {name: items, cron: "0 18 * * *", kind: ocean.items}
+  - {name: report, cron: "0 20 * * *", kind: ocean.report}

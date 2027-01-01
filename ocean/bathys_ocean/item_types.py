@@ -7,6 +7,7 @@ runs none of the platform's stages: no model reads or writes a word of it."""
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import Any
 
 from podcast_scraper.content_types import (
@@ -32,6 +33,10 @@ def address(source: str) -> str:
     return ADDRESS.format(source=source)
 
 
+def _utc(at: datetime) -> str:
+    return at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def list_items(source: Any, cursor: str | None) -> tuple[list[SourceItem], str | None]:
     """The source's records after ``cursor``, in the order they were written."""
     from podcast_scraper.db.engines import rw_engine
@@ -44,7 +49,9 @@ def list_items(source: Any, cursor: str | None) -> tuple[list[SourceItem], str |
         rows = records.stored(conn, name)
     items, newest = [], cursor
     for row in rows:
-        key = f"{row['first_seen_at'].isoformat()}|{row['period']}"
+        # In UTC: the connection gives the time in a zone of its own, and the cursor is compared as
+        # text.
+        key = f"{_utc(row['first_seen_at'])}|{row['period']}"
         if cursor and key <= cursor:
             continue
         items.append(
@@ -52,7 +59,12 @@ def list_items(source: Any, cursor: str | None) -> tuple[list[SourceItem], str |
                 item_id=f"{row['source']}:{row['period']}",
                 metadata={
                     "title": row["title"],
-                    "published_at": row["published_at"].strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "published_at": _utc(row["published_at"]),
+                    **{
+                        name: f"{row[name].isoformat()}T00:00:00Z"
+                        for name in ("period_start", "period_end")
+                        if row[name]
+                    },
                     "source": row["source"],
                     "period": row["period"],
                     "figures": row["figures"],

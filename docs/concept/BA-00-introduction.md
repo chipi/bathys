@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.21 · Draft · December 2026
+> v0.22 · Draft · January 2027
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -143,11 +143,11 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 
 | Document | Version | Status |
 |----------|---------|--------|
-| BA-00 Introduction | v0.21 | Glossary: Film; Data product; Expeditions, Ships and machines, Long read |
+| BA-00 Introduction | v0.22 | Glossary: Feed; Computed record; Film; Data product; Expeditions, Ships and machines, Long read |
 | BA-01 Vision | v0.6 | News, incidents and corpus removed; MCP deferred |
 | BA-02 Project Concept | v0.13 | Science holds eleven sections, the coral reef section among them |
 | BA-03 Data Catalog | v0.10 | The Natural Earth coastline of the maps drawn by code |
-| BA-04 Technical Architecture | v0.15 | The raw files the server keeps, and the comparison record |
+| BA-04 Technical Architecture | v0.17 | Each source is a feed on the platform's scheduler |
 | BA-05 Design System | v0.5 | Machine-generated label and news items removed; evidence drawer limited to data and curated evidence |
 | BA-06 Provenance & Content Pipeline | v0.5 | Provenance for data, curated content and stories; no extracted claims |
 
@@ -878,8 +878,12 @@ numbers. See also: Great Oxidation Event, stromatolite.
 
 ### D
 
+**Computed record**
+One sentence about something new in a source, a period's figure or an event, computed by code from
+the numbers held, which the platform stores as an item. No model writes it (ADR-033).
+
 **Data product**
-One question about the sea that Bathys answers in one place: worked out by one daily job under
+One question about the sea that Bathys answers in one place: worked out by one daily command under
 a versioned method, checked before it is published, with a page and a history of its own
 (RFC-023, proposed). Surfaces show it and work nothing out.
 
@@ -1102,6 +1106,9 @@ a drawing and about 2,000 words, for a subject with a story to tell,
 such as a migration or a home range (UXS-001). It gets an independent
 scientific review before it is finished. The mock-up's Atlas page
 lists some as "Journeys".
+
+**Feed**
+One source's daily or weekly work as a single job: its commands in their order (ADR-033).
 
 **Fendouzhe**
 Chinese manned deep-sea submersible. Reached Challenger Deep
@@ -2556,6 +2563,8 @@ coral uses, and they give many corals their colour.
 
 ## Changelog
 
+- v0.22 · 2027-01-01 · Glossary: added Feed and Computed record (ADR-033); Data product is worked out by one daily
+  command.
 - v0.21 · 2026-12-30 · Glossary: added Film.
 - v0.20 · 2026-12-30 · Glossary: added Data product.
 - v0.19 · 2026-12-30 · Glossary: added Expeditions and Ships and machines, the names a reader sees for missions and

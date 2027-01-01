@@ -1,9 +1,9 @@
 # RFC-023 — Data products
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/route-table ·
 > TA §constraints/every-number-has-evidence · TA §constraints/idempotent-jobs · TA §constraints/rights-never-inferred  
-> **Related** · PRD-009, PRD-002, PRD-007, RFC-001, RFC-002, RFC-014, RFC-022, ADR-014  
+> **Related** · PRD-009, PRD-002, PRD-007, RFC-001, RFC-002, RFC-014, RFC-022, [ADR-033](../adr/ADR-033-each-source-is-a-feed-with-its-own-tables-and-shared-content-types.md)  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · The first chain on a running worker (step 12 below)  
 > **Why this is an RFC** · One quantity is worked out in several places, and where it is worked out once, how that is
@@ -18,7 +18,7 @@ right: the first is a box from 5° S to 15° S and 82° W to 76° W, the second 
 `main`, works the first box out again in its own builder, and the share of the ocean in a marine heatwave with it,
 beside the detection that publishes that share.
 
-A **data product** answers one question, once. It has one daily job, a versioned method, checks before publishing, an
+A **data product** answers one question, once. One command builds it each day, and it has a versioned method, checks before publishing, an
 address of its own and a history. A page shows a product's numbers and works none of them out. Surfaces, Pulse first,
 are views of products.
 
@@ -61,7 +61,7 @@ table says they exist.
 | Sea ice | How much sea ice is there, and where is less than usual? | NSIDC Sea Ice Index: daily and regional extent, daily concentration maps | `sea-ice`, a head of its own | `sea-ice-v1` | daily | on Pulse |
 | Sea slices | What is the sea like from the surface to the floor along any line? | World Ocean Atlas 2023; ETOPO1 sea floor | `sea-slices`, a head of its own | `sea-slices-v2` | with a new edition | on Pulse |
 | Sea this month | How does the sea below the surface differ from usual? | Argo floats mapped by Roemmich and Gilson | `sea-this-month`, a head of its own | `sea-month-v1` | monthly | on Pulse |
-| Slow records | How have the heat, level and acidity of the sea changed? | NOAA NCEI, University of Colorado, Hawaii Ocean Time-series | `slow-records`, a head of its own | `slow-records-v1` | as each provider adds | on Pulse |
+| Slow records | How have the heat, level and acidity of the sea changed? | NOAA NCEI, University of Colorado, Hawaii Ocean Time-series | `slow-records`, a head of its own | `slow-records-v2` | as each provider adds | on Pulse |
 | The cut along the Equator | How much warmer or cooler than usual is the water under the Equator? | Argo floats mapped by Roemmich and Gilson | `sea-under`, on `sea_month`'s reading | `sea-under-v2` | monthly | on Pulse |
 | Ocean floats | Where are the floats that reported lately? | Argo profile index | `argo.index`, a head of its own | new | daily | `/data/watch/ocean-floats` |
 
@@ -72,17 +72,17 @@ table says they exist.
 | El Niño watch | Pulse, the map played week by week | Built twice: the figure's bundle and the Pulse builder. A third box in "See it now" | One product; the choice of box; page |
 | The seas | Pulse, the year chart | Begun: daily anomaly of five areas in the Pulse builder, temperature of two seas and the band in the year chart. No range of usual is worked out | A definition of each sea and of its usual range; page |
 | Places today | A place's panel and its timeline (routes 7 and 8) | Built, worked out when asked from the newest day file and the stored heatwave state | A published revision that names its inputs; page |
-| Reef heat | Pulse, reefs | Built as a command run by hand (below) | The data job and its schedule; a reef's own page |
-| Sea ice | Pulse, sea ice | Built as a command run by hand, the first product (below) | The data job, its schedule and its page |
-| Sea slices | Pulse, slow changes | Built as a command run by hand (below) | The data job, its schedule and its page |
-| Sea this month | Pulse, slow changes | Built as a command run by hand (below) | The same |
-| Slow records | Pulse, slow changes | Built as a command run by hand (below) | The same |
-| Ocean floats | The count in "See it now" (route 1); route 10 serves positions | Built as a data job: latest positions, the whole index each time | History of the count; a page that draws the positions; page |
+| Reef heat | Pulse, reefs | Built, a step of `feed.reef-heat` (below) | A job of its own; a reef's own page |
+| Sea ice | Pulse, sea ice | Built, a step of `feed.sea-ice` (below) | A job of its own; its page |
+| Sea slices | Pulse, slow changes | Built, a step of `feed.deep-sea` (below) | A job of its own; its page |
+| Sea this month | Pulse, slow changes | Built, a step of `feed.deep-sea` (below) | The same |
+| Slow records | Pulse, slow changes | Built, one step each of `feed.ocean-heat`, `feed.sea-level` and `feed.acidity` (below) | The same |
+| Ocean floats | The count in "See it now" (route 1); route 10 serves positions | Built, a step of `feed.floats`: latest positions, the whole index each time | History of the count; a page that draws the positions; page |
 
 ### Sea ice, the first product
 
 The command `sea-ice` (`sea_ice.py`, with its sums in `sea_ice_data.py`) keeps the contract below, without the
-platform's schedule.
+platform's job of its own; `feed.sea-ice` runs it (ADR-033).
 
 - One run fetches the provider's six tables and the two maps of the newest day that every table reaches, keeps each
   file unchanged with its digest, and publishes one bundle, served by routes 28 and 29 under `sea-ice`.
@@ -112,7 +112,7 @@ fetched over the first year, and some 15 MB kept. That is arithmetic, not a meas
 ### Reef heat
 
 The command `reef-heat` (`reef_heat.py`, with its sums in `reef_heat_data.py`) keeps the contract below, without the
-platform's schedule.
+platform's job of its own; `feed.reef-heat` runs it (ADR-033).
 
 - The reefs are the content's places of kind `reef` that carry a position, but for those whose record says
   `warm_water_corals: false`. A place whose position is withheld carries none. A record may give a `short_name`.
@@ -170,7 +170,7 @@ takes about 1 s. The bundle is 12 KB of numbers and 120 KB of map.
 
 ### The products of the slow changes
 
-Three commands keep the contract below, without the platform's schedule. Route 28 serves each bundle and route 30 its
+Three commands keep the contract below. The feeds run them (ADR-033), with no job of a product's own. Route 28 serves each bundle and route 30 its
 layers.
 
 - `sea-slices` (`sea_slices.py`) takes oxygen, temperature and salt of the World Ocean Atlas 2023 at 31 depths, and
@@ -394,10 +394,16 @@ change in a library. A kept year is trusted as long as its files and method are 
 
 ### The job chain
 
-Each product is one data job of the platform's, one entry in the deployment's schedule file. `ocean-temperature` has
-the cron and `catch_up`; the rest name one upstream with `after`, so the chain is a tree: heatwaves, El Niño and the
-seas follow temperature, places follow heatwaves. Reef heat and floats have crons of their own. An entry has one
-upstream, so no job waits for two, and Pulse needs no job: the page reads each product it shows.
+**As built** ([ADR-033](../adr/ADR-033-each-source-is-a-feed-with-its-own-tables-and-shared-content-types.md)), the products are steps of the feeds, one data job for each source, on the
+schedule in `ocean/bathys_ocean/feeds.yaml`. The order of a feed's steps gives what a chain would: temperature
+before El Niño, the seas, heatwaves and places. `after` is not used. The numbers of the slow records and of sea ice
+are held in `ocean_series_value` and their bundles are made of them.
+
+**Proposed here**, and not built: each product is one data job of the platform's, one entry in the schedule.
+`ocean-temperature` has the cron and `catch_up`; the rest name one upstream with `after`, so the chain is a tree:
+heatwaves, El Niño and the seas follow temperature, places follow heatwaves. Reef heat and floats have crons of their
+own. An entry has one upstream, so no job waits for two, and Pulse needs no job: the page reads each product it
+shows.
 
 Read at commit `a42ab06b4` of the platform's public repository, not at the commit Bathys is pinned to, and not run by
 Bathys: `catch_up` runs an entry's newest missed slots at the worker's start (`jobs_worker.py:295-320`); `after` runs
@@ -438,7 +444,7 @@ and the small picture are asked in the browser, as Pulse asks, and without an an
 
 ### The steps
 
-Each lands alone. Steps 1 to 9 need nothing from the platform and run by hand, as `make refresh` does today.
+Each lands alone. Steps 1 to 9 need nothing from the platform; their commands run in the feeds and in `make refresh`.
 
 | Step | What lands |
 |---|---|
@@ -574,8 +580,8 @@ These need the platform's next release. It has no date; the platform names its t
 | Step | What lands |
 |---|---|
 | 10 | The pin moves to the release tag; one data job per product, each recording outcomes per day; `JobSkipped` for unmet preconditions |
-| 11 | A schedule file in the deployment, outside this repository: cron and `catch_up` on the heads, `after` on the rest, one worker |
-| 12 | Observed on that worker: a killed run, a missed day, a failed head and its repair. Then `oisst.daily` as a job kind and `worker.py` are deleted |
+| 11 | The schedule file, `feeds.yaml` in the extension, with an entry for each product: cron and `catch_up` on the heads, `after` on the rest, one worker |
+| 12 | Observed on that worker: a killed run, a missed day, a failed head and its repair. Then `oisst.daily` as a job kind is deleted |
 
 ## Alternatives considered
 
@@ -591,8 +597,8 @@ These need the platform's next release. It has no date; the platform names its t
   has one upstream, so no job can wait for all of them, and it is a second copy of every number.
 - **Trust the slot.** A job that succeeded for a day never looks again. Set aside: a slot says when a run was due,
   not what it read.
-- **A platform content type for each product.** Set aside for now: the types are not built at the pinned commit
-  (ADR-014).
+- **A platform content type for each product.** Set aside: sources of a kind share two types, whose items are computed
+  sentences and not products (ADR-033).
 
 ## Trade-offs
 
@@ -654,10 +660,12 @@ One ADR: what a data product is, its contract, and how the products are chained 
 [PRD-009](../prd/PRD-009-data-products.md), [PRD-002](../prd/PRD-002-pulse.md),
 [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-014](RFC-014-sources.md),
 [RFC-022](RFC-022-data-for-interactive-figures.md),
-[ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md), [TA](../adr/BA_TA.md).
+[ADR-033](../adr/ADR-033-each-source-is-a-feed-with-its-own-tables-and-shared-content-types.md), [TA](../adr/BA_TA.md).
 
 ## Changelog
 
+- v0.6 · 2027-01-01 · The products are steps of the feeds, on a schedule file in the extension (ADR-033); `after` is
+  not used. The slow records' method is `slow-records-v2`, as the code has it.
 - v0.5 · 2026-12-30 · Step 8: the products hold the years' means and order; the first filling.
 - v0.5 · 2026-12-30 · The Globe leaves values outside the declared range empty.
 - v0.5 · 2026-12-30 · Step 8 built for the builders: Pulse and the two figures read the products and the record.

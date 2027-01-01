@@ -348,7 +348,8 @@ def _locked(command: str, dataset_id: str, log: logging.Logger, work, attempts: 
         log.error("%s: %s", command, exc)
         return False
     if ran is None:
-        log.info("%s: another process is running it", command)
+        log.error("%s: another process is running it", command)
+        return False
     return True
 
 

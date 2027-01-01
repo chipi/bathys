@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.19  
+> **Status** · Draft v0.20  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -71,6 +71,10 @@ exist.
   30 December 2026).
 
 ## Proposed approach
+
+Decided since (ADR-033): each source is run by a feed, a data job of the platform's, on the schedule in
+`ocean/bathys_ocean/feeds.yaml` (TA §contracts/scheduled-jobs), and numbers by period are held in
+`ocean_series_value`. Job names below that no feed runs are proposals.
 
 ### The sources
 
@@ -209,7 +213,7 @@ The one file read is the profile index of the Global Data Assembly Centres,
 `ar_index_global_prof.txt.gz` at the Ifremer centre: a header and one comma
 separated line per profile (Argo user's manual, "Index of profiles"). No
 profile file and no trajectory is read, so no depth, temperature, salinity or
-track is held. `argo-index`, run by hand, downloads it, or reads a copy given
+track is held. `argo-index`, a step of `feed.floats` (ADR-033) or run by hand, downloads it, or reads a copy given
 with `--file`; either way the file is kept unchanged with a manifest line. From
 each line come the float's number, in the file path, and the profile's time and
 position. A line without a position (blank, or the fill value 99999) places no
@@ -653,6 +657,8 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.20 · 2027-01-01 · Each source is run by a feed on the platform's worker, and its numbers by period are held in
+  `ocean_series_value` (ADR-033; TA §contracts/scheduled-jobs).
 - v0.19 · 2026-12-30 · Sea ice: the source, its terms as read, and the job `sea-ice`. Reef heat: the files read, the job
   `reef-heat` in place of `crw.daily` for our reefs, the terms read. Slow changes: their sources, the terms as read, and
   what the view's words rest on. The job `sea-under` reads the mapped floats too.

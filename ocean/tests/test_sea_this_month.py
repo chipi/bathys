@@ -23,13 +23,15 @@ def test_in_january_the_newest_month_is_the_year_befores(tmp_path, today):
         today=today,
         stand=lambda out, bundle, dataset, start, end: stood.append((bundle, start, end)),
         download=provider,
-        keep=lambda numbers, year, month: kept.append((year, month, sorted(numbers))),
+        keep=lambda numbers, period: kept.append((period, sorted(numbers))),
     )
 
     bundle, start, end = stood[0]
     said = json.loads((bundle.folder / "data.json").read_bytes())
     assert changed == 1
-    assert kept == [(2026, 12, ["equator-warmest", "equator-warmest-depth"])]
+    spots = ["equator-coolest", "equator-coolest-depth"]
+    spots += ["equator-warmest", "equator-warmest-depth"]
+    assert kept == [("2026-12", spots)]
     assert (said["year"], said["month"]) == (2026, 12)
     assert (start, end) == (date(2026, 12, 1), date(2026, 12, 31))
 

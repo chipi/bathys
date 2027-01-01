@@ -1,6 +1,6 @@
 # RFC-011 — Tiles: format, pipeline, versioned paths, cache rules
 
-> **Status** · Draft v0.10  
+> **Status** · Draft v0.11  
 > **TA anchor** · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/texture-route · TA §contracts/daily-map-files · TA §contracts/route-table · TA §constraints/own-origin-only · TA §constraints/performance-gate  
 > **Related** · [ADR-001](../adr/ADR-001-globe-engine-cesiumjs.md), [ADR-016](../adr/ADR-016-day-file-and-static-ground-tiles.md), [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-014](RFC-014-sources.md), [RFC-015](RFC-015-web-application.md)  
 > **Closes into** · ADR (pending)  
@@ -127,12 +127,12 @@ until it is read (D19). A dataset whose terms turn out to forbid passing
 values on stays on pictures, as D14 had it. Whether OISST's terms are read
 again before a map is public is open (O99).
 
-**As built.** The command `day-file`, run by hand (D80, D92), writes one file
-of values for a day, and route 25 serves it where the dataset's `show` is
+**As built.** The command `days-load`, a step of the temperature feed (ADR-033),
+or `day-file` by hand, writes one file of values for a day, and route 25 serves it where the dataset's `show` is
 `yes`. The page colours it. A file is named by a hash of its bytes, so a served
 address never changes its content, and the newest of a day is named in a file
-beside it. The format is TA §contracts/daily-map-files. No job writes day
-files, and no page of the app draws one.
+beside it. The format is TA §contracts/daily-map-files. No page of the app
+draws one.
 
 **The days held and a day's evidence.** Route 26 answers which days are held,
 and route 27 the revision of a day's file with the evidence of its values, both
@@ -412,6 +412,8 @@ shape.
 
 ## Changelog
 
+- v0.11 · 2027-01-01 · §3, as built: the temperature feed writes the day files (ADR-033). The ground is still built by
+  hand.
 - v0.10 · 2026-12-26 · The colour ramps of the day file are built: cmocean "thermal" from -2 to 32 °C and
   ColorBrewer blues and reds from -5 to +5 °C, both clipped and said to be (question 9 answered for the Globe). The
   local build draws the ground from the tiles held on the machine. Not closed.

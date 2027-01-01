@@ -37,9 +37,9 @@ records:
     series: aloha-ph
     title: The acidity of the sea off Hawaii in {year}
     say:
-      up: "At station ALOHA, off Hawaii, the surface water had a pH of {value:.3f} on average over the voyages of {year}: less acid than in {before}, at {earlier:.3f}."
-      down: "At station ALOHA, off Hawaii, the surface water had a pH of {value:.3f} on average over the voyages of {year}: more acid than in {before}, at {earlier:.3f}."
-      same: "At station ALOHA, off Hawaii, the surface water had a pH of {value:.3f} on average over the voyages of {year}, as in {before}."
+      up: "At station ALOHA, off Hawaii, the surface water had a pH of {value:.3f} on average over {voyages} voyages in {year}: less acid than in {before}, at {earlier:.3f}."
+      down: "At station ALOHA, off Hawaii, the surface water had a pH of {value:.3f} on average over {voyages} voyages in {year}: more acid than in {before}, at {earlier:.3f}."
+      same: "At station ALOHA, off Hawaii, the surface water had a pH of {value:.3f} on average over {voyages} voyages in {year}, about the same as in {before}, at {earlier:.3f}."
     credit: "Computed by Bathys from the Hawaii Ocean Time-series."
   sea-ice-arctic:
     type: ocean_measurement
@@ -70,17 +70,20 @@ records:
     series: reef-heat-year
     title: "{reef}: 8 heat weeks in {year}"
     say:
-      reached: "The heat built up at {reef} has reached 8 heat weeks in {year}, the mark at which sensitive corals begin to die."
+      # NOAA's page on the product: by 8, "reef-wide coral bleaching with mortality of
+      # heat-sensitive corals can be expected".
+      reached: "{reef} reached 8 heat weeks in {year}. At that level NOAA expects corals to bleach across a reef, and those sensitive to heat to die."
     credit: "Computed by Bathys from the degree heating weeks of NOAA Coral Reef Watch."
   under-the-equator:
     type: ocean_measurement
     dataset: scripps-rg-argo
     form: under_equator
-    series: equator-warmest
+    series: equator
     title: Under the surface of the Pacific in {month}
     say:
-      warm: "Along the Equator in the Pacific, the water under the surface was up to {value:.1f} °C warmer than usual in {month}, {depth:.0f} m down."
-    credit: "Computed by Bathys from the Argo floats, as mapped by Roemmich and Gilson."
+      warm: "Along the Equator in the Pacific, the water under the surface differed most from usual {depth:.0f} m down in {month}: it was {value:.1f} °C warmer."
+      cool: "Along the Equator in the Pacific, the water under the surface differed most from usual {depth:.0f} m down in {month}: it was {value:.1f} °C cooler."
+    credit: "Computed by Bathys from the Argo floats, as mapped by Roemmich and Gilson. Usual is the mean of 2004 to 2018."
   sea-surface:
     type: ocean_measurement
     dataset: noaa-oisst-v2.1-avhrr
@@ -101,14 +104,16 @@ records:
     say:
       began: "A severe marine heatwave that began on {began} near {where} has covered {area:.1f} million km²."
       ended: "The severe marine heatwave that began on {began} near {where} ended on {ended}. At its largest it covered {area:.1f} million km²."
+      joined: "The severe marine heatwave that began on {began} near {where} joined another on {ended}. At its largest it covered {area:.1f} million km²."
+      gone: "The marine heatwave told of near {where}, from {began}, is no longer found in the final measurements."
     credit: "Found by Bathys in the daily temperatures of NOAA OISST v2.1, against 1982 to 2011."
   el-nino:
     type: ocean_event
     dataset: noaa-oisst-v2.1-avhrr
     form: el_nino
     series: el-nino
-    title: "{title}"
+    title: The central Pacific and El Niño
     say:
-      began: "An El Niño is under way in the Pacific, since {began}, by Bathys's reading of the daily temperatures."
-      ended: "The El Niño that began on {began} is over, by Bathys's reading of the daily temperatures."
-    credit: "Found by Bathys in the daily temperatures of NOAA OISST v2.1."
+      began: "The surface of the central Pacific was {mean:.1f} °C warmer than usual on average over the last thirteen weeks. It has been past {mark} °C, the mark of an El Niño, since {began}."
+      ended: "The surface of the central Pacific is no longer past {mark} °C above usual, the mark of an El Niño, on average over thirteen weeks. It had been since {began}."
+    credit: "Computed by Bathys from the daily temperatures of NOAA OISST v2.1. NOAA declares an El Niño on more than this."

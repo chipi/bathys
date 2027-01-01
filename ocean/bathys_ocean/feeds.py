@@ -13,13 +13,14 @@ from __future__ import annotations
 
 import logging
 import os
+import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-import yaml
 from podcast_scraper.extensions import DataJob, JobRun
 
-from . import roots
+from . import roots, runs
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +29,7 @@ Step = tuple[str, ...]
 #: The schedule the feeds run by, read by ``podcast_scraper jobs run --schedule``.
 SCHEDULE = Path(__file__).with_name("feeds.yaml")
 ITEMS = "ocean.items"
+REPORT = "ocean.report"
 
 
 def _told(*sources: str) -> tuple[Step, ...]:
@@ -67,7 +69,7 @@ FEEDS = {
             *_told("sea-surface", "marine-heatwaves", "el-nino"),
         ),
     ),
-    "feed.sea-ice": Feed((("sea-ice",), *_told("sea-ice-arctic", "sea-ice-antarctic"))),
+    "feed.sea-ice": Feed((("sea-ice",),), _told("sea-ice-arctic", "sea-ice-antarctic")),
     "feed.reef-heat": Feed((("reef-heat",), *_told("reef-heat"))),
     "feed.floats": Feed((("argo-index",), ("ocean-floats",))),
     "feed.deep-sea": Feed(
@@ -100,7 +102,7 @@ def _succeeds(step: Step) -> bool:
     try:
         return command.run(command.parse(_argv(step)), logger) == 0
     except Exception as exc:
-        logger.error("%s: %s", " ".join(step), type(exc).__name__)
+        logger.error("%s: %s", " ".join(step), runs._short(exc))
         return False
 
 
@@ -125,36 +127,27 @@ def run(run: JobRun) -> None:
         raise FeedFailed(f"{run.kind} did not do {', '.join(failed)}: see the worker's log")
 
 
-def sources_spec() -> dict:
-    """The platform's list of sources, one for each source that writes records. Nobody but an
-    operator sees an item of a source in review."""
-    from . import item_types, records
-
-    return {
-        "feeds": [
-            {
-                "url": item_types.address(rule.source),
-                "content_type": rule.type,
-                "transport": item_types.TRANSPORT,
-                "audience": "review",
-            }
-            for rule in records.rules().values()
-        ]
-    }
-
-
 def store_items(run: JobRun) -> None:
-    """The platform's own ingest over our sources: the way news comes in."""
-    from podcast_scraper import cli
-
-    run.corpus_root.mkdir(parents=True, exist_ok=True)
-    spec = run.corpus_root / "ocean.feeds.spec.yaml"
-    spec.write_text(yaml.safe_dump(sources_spec(), sort_keys=False), encoding="utf-8")
-    argv = ["--feeds-spec", str(spec), "--output-dir", str(run.corpus_root)]
-    if cli.main([*argv, "--no-transcript-cache"]) != 0:
+    """In a process of its own: an ingest sets logging, traces and exits for a whole process."""
+    command = [sys.executable, "-m", "podcast_scraper.cli", "items-store"]
+    done = subprocess.run([*command, "--corpus-root", str(run.corpus_root)], check=False)
+    if done.returncode != 0:
         raise FeedFailed(f"{run.kind}: the platform's ingest failed: see the worker's log")
 
 
+def report(run: JobRun) -> None:
+    """Fails when a feed is late or a source is quiet, so that the platform's row of this job and
+    the log say it with nobody asking."""
+    from . import sources_report
+
+    found = [line for line in sources_report.read() if line.late or line.quiet]
+    for line in found:
+        logger.error("%s", line)
+    if found:
+        raise FeedFailed(f"{run.kind}: late or quiet: {', '.join(line.feed for line in found)}")
+
+
 JOBS = {kind: DataJob(run=run, max_attempts=3, backoff_s=1800) for kind in FEEDS} | {
-    ITEMS: DataJob(run=store_items, max_attempts=3, backoff_s=600)
+    ITEMS: DataJob(run=store_items, max_attempts=3, backoff_s=600),
+    REPORT: DataJob(run=report),
 }

@@ -9,32 +9,25 @@ from sqlalchemy.engine import Connection
 
 from .tables import ocean_series_value as table
 
+#: How many periods fewer than before a provider's answer may hold: a few it withdrew, never a
+#: history cut short.
+FEWER = 3
 
-def replace(conn: Connection, series_id: str, values: Mapping[str, float]) -> int:
-    """The series as the provider now states it: a value it changed is changed, a period it no
-    longer names is gone, and one that stands keeps the time it was first fetched. Returns how
-    many rows changed."""
-    if not values:
-        raise ValueError(f"{series_id}: no values")
-    before = held(conn, series_id)
-    gone = [p for p in before if p not in values]
-    if gone:
-        conn.execute(table.delete().where(table.c.series_id == series_id, table.c.period.in_(gone)))
-    for period, value in values.items():
-        if period in before and before[period] != value:
-            conn.execute(
-                table.update()
-                .where(table.c.series_id == series_id, table.c.period == period)
-                .values(value=value)
-            )
-    new = [
-        {"series_id": series_id, "period": p, "value": v}
-        for p, v in values.items()
-        if p not in before
-    ]
-    if new:
-        conn.execute(table.insert(), new)
-    return len(gone) + len(new) + sum(p in before and before[p] != v for p, v in values.items())
+
+class Shrunk(ValueError):
+    """An answer that holds much less than the one before it: it replaces nothing."""
+
+
+def replace(conn: Connection, series_id: str, values: Mapping[str, float]) -> None:
+    """The series as its provider now states it, a changed value and a changed label included."""
+    before = len(held(conn, series_id))
+    if not values or len(values) < before - FEWER:
+        raise Shrunk(f"{series_id}: {len(values)} periods where {before} are held")
+    conn.execute(table.delete().where(table.c.series_id == series_id))
+    conn.execute(
+        table.insert(),
+        [{"series_id": series_id, "period": p, "value": v} for p, v in values.items()],
+    )
 
 
 def kept(series: Mapping[str, Mapping[str, float]]) -> dict[str, dict[str, float]]:
@@ -45,6 +38,15 @@ def kept(series: Mapping[str, Mapping[str, float]]) -> dict[str, dict[str, float
         for series_id, values in series.items():
             replace(conn, series_id, values)
         return {series_id: held(conn, series_id) for series_id in series}
+
+
+def add(numbers: Mapping[str, float], period: str) -> None:
+    """One period's numbers, by series, beside those of the periods before it."""
+    from podcast_scraper.db.engines import rw_engine
+
+    with rw_engine().begin() as conn:
+        for series_id, value in numbers.items():
+            replace(conn, series_id, held(conn, series_id) | {period: value})
 
 
 def all_held(series_ids: Iterable[str]) -> bool:

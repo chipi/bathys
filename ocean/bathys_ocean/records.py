@@ -86,6 +86,8 @@ def write(conn: Connection, rule: Rule, now: datetime) -> list[str]:
                 content_type=rule.type,
                 source=rule.source,
                 period=figure.period,
+                period_start=figure.first,
+                period_end=figure.last,
                 title=title,
                 text=text,
                 figures=dict(figure.figures),

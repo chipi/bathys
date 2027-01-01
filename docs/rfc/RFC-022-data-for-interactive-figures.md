@@ -1,6 +1,6 @@
 # RFC-022 — Data for interactive figures
 
-> **Status** · Draft v0.6  
+> **Status** · Draft v0.7  
 > **TA anchor** · TA §contracts/route-table · TA §constraints/every-number-has-evidence ·
 > TA §constraints/no-provider-data-in-repo · TA §constraints/hermetic-build  
 > **Related** · PRD-008, ADR-027, RFC-002, RFC-014  
@@ -30,13 +30,13 @@ week, then switches to 1997 and 1998.
 
 ## Constraints
 
-No provider data in any repository; no number without evidence; a build that fetches nothing; nothing scheduled.
+No provider data in any repository; no number without evidence; a build that fetches nothing.
 
 ## Proposed approach
 
 The `ocean` extension builds a bundle per figure, as it builds day files.
 
-- A command, run by hand after the days are loaded, reads the raw files already held and writes
+- A command, a step of the temperature feed (ADR-033) or run by hand after the days are loaded, reads the raw files already held and writes
   `interactive/{id}/{rev}/` under the data directory, with a pointer to the current revision. It fetches nothing.
 - The bundle holds the series, a flag for preliminary days and one manifest record as evidence, the pattern used for
   monthly region values. For the time map it holds one frame per week as a grid of classes, one byte a cell, gzipped,
@@ -146,6 +146,7 @@ One ADR: how figure data is built, stored, served and refreshed.
 
 ## Changelog
 
+- v0.7 · 2027-01-01 · The figures are built by the temperature feed (ADR-033); "nothing scheduled" is no constraint.
 - v0.6 · 2026-12-30 · The manifests name everything read; the kept years are keyed by their files; the year chart
   and Pulse take the days from 2020 from `ocean-temperature`.
 - v0.5 · 2026-12-30 · The Pulse bundle across a new year; the sentences of the sea year by year name

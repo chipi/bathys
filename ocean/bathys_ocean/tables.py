@@ -344,6 +344,8 @@ ocean_record = Table(
     Column("content_type", Text, nullable=False),
     Column("source", Text, nullable=False),
     Column("period", Text, nullable=False),
+    Column("period_start", Date),
+    Column("period_end", Date),
     Column("title", Text, nullable=False),
     Column("text", Text, nullable=False),
     Column("figures", JSONB, nullable=False),

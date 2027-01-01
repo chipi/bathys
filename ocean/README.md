@@ -99,26 +99,72 @@ script report as runs named `pictures` and `site`.
 
 ## Jobs
 
-**Never start `days-load` while the baseline fetch (`scripts/baseline_fetch.py`) is running.**
+**Never start `days-load` while the baseline fetch (`scripts/baseline_fetch.py`) is running.** `feed.temperature` runs
+`days-load`, so stop the worker for the length of a fetch.
 
-Nothing is scheduled: every run is made by hand with the one-shot commands, after an initial load (owner,
-2026-12-25). The trigger module `worker.py` (`jobs-run`) is on hold: do not schedule it. `runs.py`, which locks,
-records and retries, stays.
+Each source is a feed: one data job of the platform's jobs worker, which runs this extension's own commands in their
+order (ADR-033). Two more jobs follow them: `ocean.items` has the platform's ingest store the records the feeds wrote,
+and `ocean.report` checks that no feed is late and no source quiet. The schedule
+is `bathys_ocean/feeds.yaml`; its times are UTC unless the deployment says otherwise. One worker runs it for each
+database, started from the repository root:
 
-One job is also a data job of the platform's (RFC-001): `argo.index`, which runs what `argo-index` runs, with 2
-attempts 600 s apart. The platform's worker starts it from a schedule file of its own, which is not in this
-repository:
-
-```yaml
-data_jobs:
-  - name: argo-daily
-    cron: "0 7 * * *"   # an example
-    kind: argo.index
+```bash
+podcast_scraper jobs run --schedule ocean/bathys_ocean/feeds.yaml --corpus-root DIR
 ```
 
-`podcast_scraper jobs run --schedule FILE --corpus-root DIR` needs the settings of "Run it locally",
-`PODCAST_DATABASE_PIPELINE_RW_URL` and `OCEAN_DATA_DIR`; without the directory the job fails and downloads nothing.
-Set `PODCAST_RUN_TRIGGER=nightly` there, or its runs report `manual`.
+| Setting | For |
+|---|---|
+| `PODCAST_DATABASE_URL` | The extension's tables |
+| `PODCAST_DATABASE_PIPELINE_RW_URL` | The platform's run records |
+| `PODCAST_DB_PLANE=player` | The plane the server reads |
+| `OCEAN_DATA_DIR` | The raw files and bundles; without it a feed fails and fetches nothing |
+| `BATHYS_CONTENT_DIR` | The content: its places, reefs and the claims of the figures |
+| `PODCAST_RUN_TRIGGER=nightly` | Without it the worker's runs report `manual` |
+
+| Job | UTC | What it runs |
+|---|---|---|
+| `feed.sea-level`, `feed.ocean-heat`, `feed.acidity` | 09:00, 09:15, 09:30 | `slow-records --only`, `records-write` |
+| `feed.deep-sea` | Mondays 10:00 | `sea-slices`, `sea-this-month`, `sea-under`, `records-write` |
+| `feed.floats` | 12:00 | `argo-index`, `ocean-floats` |
+| `feed.temperature` | 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`, then the figures, `pulse` and `records-write` |
+| `feed.sea-ice` | 16:00 | `sea-ice`, `records-write` |
+| `feed.reef-heat` | 16:30 | `reef-heat`, `records-write` |
+| `ocean.items` | 18:00 | `items-store`, the platform's ingest of the records |
+| `ocean.report` | 20:00 | the lines of `sources-report`; it fails and names a feed that is late or quiet |
+
+A step that fails ends its feed, and the failed row names it; the figures and records at the end of the temperature
+feed, and the records of the two poles, run each on their own. A step whose lock another process holds fails the feed,
+which is tried again. A provider's answer that holds more than three periods fewer than before replaces nothing and
+fails. A feed has 3 attempts 1800 s apart, `ocean.items` 3 attempts 600 s apart. `ocean.items` runs `items-store
+--corpus-root DIR` in a process of its own, which needs no audio tool and sets the platform's strict writing itself.
+The data job `argo.index` is still declared and is not in the schedule.
+
+`sources-report` prints a line for each feed and for `items`: the last good run, the status of the last run, the newest
+number held and the newest record of each source, with how many records a correction of the numbers would now word
+otherwise. It marks a line `LATE` when a daily job has not succeeded for two days, a weekly one for eight, or never,
+and `QUIET` when the newest number is older than its provider's pace allows (`SOURCES` in
+`bathys_ocean/sources_report.py`). With either it exits 1. It needs the two database URLs and the plane.
+
+A **record** is a sentence that code computes for a source's new period from the numbers held; no model writes it.
+The first run on a source writes its newest period only, and a record is written once. It carries the first and last day
+of its period, and `published_at` is the day Bathys wrote it. An El Niño is told after five weeks past the mark and its
+end after five weeks under it; a told heatwave is followed by how it ended: ended, joined another or no longer found. A
+reef's year that only began with the heat of the year before is not told. The platform stores it as an item of `ocean_measurement` or
+`ocean_event`, in audience `review`: no reader sees it, and no page reads it.
+
+To add a source:
+
+1. An entry in `bathys_ocean/records.yaml`: its content type, its dataset, the form of its figure, its series, its
+   title, sentences and credit.
+2. A form in `bathys_ocean/record_forms.py`, where none there finds the figure.
+3. A feed in `FEEDS` (`bathys_ocean/feeds.py`), or `records-write --source` as a step of one that fetches its numbers.
+4. For a new feed, an entry in `feeds.yaml`, before `items`.
+
+`runs.py` locks, records and retries: a command run by a feed and by hand takes the same lock and leaves the same rows.
+
+The commands still run by hand. A brand-new server needs once what no feed does: `db upgrade`, `curated-import`,
+`dataset-show` for each dataset, `scripts/baseline_fetch.py` with `heatwave-climatology`, and `comparison-record`
+("The first filling"). A server that runs version 1.1 needs only `db upgrade`, for the migration, and the worker.
 
 With the environment of "Run it locally":
 
@@ -136,7 +182,7 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 .venv/bin/python -m podcast_scraper.cli datasets-export --out datasets.json            # before a site build
 ```
 
-The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `comparison-record`, `ocean-temperature`,
+The daily routine by hand, which `make refresh` runs, is `days-load`, `series-build`, `comparison-record`, `ocean-temperature`,
 `el-nino`, `seas`, `interactive-build` for each figure, `heatwave-detect` for both baselines,
 `marine-heatwaves`, `places-today`, `interactive-build --id pulse`, `sea-ice`, `reef-heat`, `sea-slices`,
 `sea-this-month`, `sea-under`, `slow-records`, `argo-index` and `ocean-floats`. `heatwave-detect` needs the
@@ -149,7 +195,8 @@ reasons, stays as it was: the steps after it run, and `make refresh` fails at it
 ### The first filling
 
 A server has its numbers after one run of each command below, in this order, with the environment of "Run it locally".
-After that `make refresh`, or the same commands without the once-only ones, keeps them.
+After that the worker's schedule keeps them; without a worker, `make refresh` does, or the same commands without the
+once-only ones.
 
 **A new server.**
 
@@ -162,6 +209,9 @@ After that `make refresh`, or the same commands without the once-only ones, keep
 6. `heatwave-detect --baseline 1982-2011`, then `--baseline 1991-2020`; `marine-heatwaves`; `places-today`.
 7. `interactive-build --id el-nino-peru`, `--id sea-surface-years`, `--id pulse`.
 8. `sea-ice`, `reef-heat`, `sea-slices`, `sea-this-month`, `sea-under`, `slow-records`, `argo-index`, `ocean-floats`.
+
+**A server that runs 1.1.** `db upgrade --plane player`, then start the worker. The feeds fill the new tables at their
+first run.
 
 **A server that comes from 1.0.0.** It holds the files, the thresholds and the detection already.
 
@@ -321,7 +371,7 @@ Later runs fetch only what is new. A record is served only once its dataset is c
 ```bash
 .venv/bin/python -m podcast_scraper.cli sea-slices
 .venv/bin/python -m podcast_scraper.cli sea-this-month
-.venv/bin/python -m podcast_scraper.cli slow-records
+.venv/bin/python -m podcast_scraper.cli slow-records            # or --only sea-heat, sea-level, sea-acidity
 .venv/bin/python -m podcast_scraper.cli dataset-show --dataset noaa-woa23 --show yes --basis "why"
 ```
 
@@ -361,8 +411,8 @@ clearing the dataset.
 
 A day's map is one file of values, coloured in the browser; no pictures are drawn. `day-file` writes one stored
 day from its raw file as `$OCEAN_DATA_DIR/maps/day/{day}/{rev}.bin.gz` (the format is at the top of
-`bathys_ocean/dayfile.py`), and `days-load` does the same for a range. Both are run by hand; no scheduled
-job writes day files. The revision is a hash of the file's
+`bathys_ocean/dayfile.py`), and `days-load` does the same for a range, as a step of `feed.temperature` or by
+hand. The revision is a hash of the file's
 own bytes; older revisions stay on disk and stay served.
 
 ```bash

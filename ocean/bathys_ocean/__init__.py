@@ -60,6 +60,7 @@ def _cli() -> dict:
         detect,
         el_nino,
         interactive_build,
+        items_store,
         jobs,
         load,
         marine_heatwaves,
@@ -78,7 +79,6 @@ def _cli() -> dict:
         slow_records,
         sources_report,
         temperature,
-        worker,
     )
 
     commands = {
@@ -86,7 +86,7 @@ def _cli() -> dict:
         "day-file": CliCommand(parse=dayfile.parse, run=dayfile.run_cli),
         "dataset-show": CliCommand(parse=datasets.parse, run=datasets.run_cli),
         "oisst-fetch": CliCommand(parse=jobs.parse, run=jobs.run_cli),
-        "jobs-run": CliCommand(parse=worker.parse, run=worker.run_cli),
+        "items-store": CliCommand(parse=items_store.parse, run=items_store.run_cli),
         "curated-import": CliCommand(parse=curated.parse, run=curated.run_cli),
         "comparison-record": CliCommand(parse=comparison.parse, run=comparison.run_cli),
         "days-load": CliCommand(parse=load.parse, run=load.run_cli),

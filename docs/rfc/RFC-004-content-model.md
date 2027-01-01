@@ -1,8 +1,8 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.14  
+> **Status** · Draft v0.15  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
-> **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
+> **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-033](../adr/ADR-033-each-source-is-a-feed-with-its-own-tables-and-shared-content-types.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
 > **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys. [ADR-019](../adr/ADR-019-content-is-files-in-two-families.md) settles the layout, the two families and the release  
 > **Closing slice** · The spike (RFC-017), then Part 1, the static site  
 > **Why this is an RFC** · The owner has decided that curated content is files and that its keys go into the extension's tables; how a file is checked, how entries relate, which mechanism imports the keys and how a kind is added have real alternatives.
@@ -137,7 +137,7 @@ Whether they stay two is decided at the reassessment (open: O42).
 
 OQ-14, how species, research assets and missions map onto platform kinds,
 gets this answer for V1: they are not mapped. Their keys live in extension
-tables (ADR-014). The mapping is made when the platform builds its design for
+tables (ADR-033). The mapping is made when the platform builds its design for
 non-text content.
 
 ### 2. Files and layout
@@ -310,7 +310,7 @@ through the vocabulary.
 address (TA §contracts/curated-import, rule 6), and stays so when the platform
 gains a kind for a curated record. The platform's id is then a second key
 stored beside the entry: an optional field of the file, `platform_id` (the name
-is proposed here). No relation and no address changes, which is what ADR-014
+is proposed here). No relation and no address changes, which is what ADR-033
 states of the later move. A column in `ocean_curated_record` is added when a
 query reads the id, and not before. TA §contracts/atlas-id, which gives a
 platform object the platform's id, then holds for objects Bathys does not
@@ -526,6 +526,7 @@ source for every fact.
 
 ## Changelog
 
+- v0.15 · 2027-01-01 · References repointed: ADR-033 supersedes ADR-014. No decision changes.
 - v0.14 · 2026-12-31 · No page shows the day an entry was checked (owner).
 - v0.13 · 2026-12-28 · A person may be the operator of an asset or a mission: `person_operators`, with sources, no
   file and no page (D263).
