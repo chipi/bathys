@@ -123,7 +123,8 @@ const DECLARED = {
       };
     }]),
   "/atlas/articles": first(),
-  "/atlas/event": first(),
+  // The shell answers only with an event in the address.
+  "/atlas/event": () => [["/atlas/event/no-such-event", none]],
   "/atlas/models": first(),
   "/colophon": first(),
   "/credits": first(),
