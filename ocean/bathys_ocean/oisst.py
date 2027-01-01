@@ -1,5 +1,5 @@
-"""Fetch one NOAA OISST v2.1 day from NCEI, keep the raw file, aggregate to 5 degree cells, and
-store the cells with their evidence in the extension's tables."""
+"""Fetch one NOAA OISST v2.1 day from NOAA's public cloud copy, keep the raw file, aggregate to 5
+degree cells, and store the cells with their evidence in the extension's tables."""
 
 from __future__ import annotations
 
@@ -17,8 +17,10 @@ from typing import Callable
 import httpx
 import numpy as np
 
+#: NOAA's own copy for open use. NCEI's file server holds the same files in a folder its site asks
+#: automated readers to stay out of, so nothing falls back to it, also when the copy is behind.
 BASE_URL = (
-    "https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr"
+    "https://noaa-cdr-sea-surface-temp-optimum-interpolation-pds.s3.amazonaws.com/data/v2.1/avhrr"
 )
 DATASET_ID = "noaa-oisst-v2.1-avhrr"
 DATASET_DOI = "10.25921/RE9P-PT57"
@@ -26,7 +28,7 @@ CELL_DEG = 5
 VERSION = "v02r01"
 #: What an evidence record says was read from its file.
 VARIABLES = "sst,anom,err"
-USER_AGENT = "bathys-prototype-02 (research prototype)"
+USER_AGENT = "ocean-data-client/1.0"
 #: Lines of the files the baseline's fetch keeps, and of those ``days-load`` keeps: two files,
 #: because the first may be being appended to while a load runs.
 BASELINE_MANIFEST = "baseline-manifest.jsonl"
@@ -34,7 +36,7 @@ DAYS_MANIFEST = "days-manifest.jsonl"
 
 
 class DayNotAvailable(RuntimeError):
-    """NCEI has neither a final nor a preliminary file for the date."""
+    """NOAA's copy has neither a final nor a preliminary file for the date."""
 
 
 class Unfit(ValueError):
@@ -69,7 +71,7 @@ def _names(day: date) -> list[tuple[str, str]]:
 
 
 def _get(http: httpx.Client, url: str, attempts: int = 4) -> httpx.Response:
-    """NCEI drops connections now and then; retry transport errors with a growing pause."""
+    """A connection drops now and then; retry transport errors with a growing pause."""
     for attempt in range(1, attempts + 1):
         try:
             return http.get(url, follow_redirects=True)
@@ -157,7 +159,7 @@ def fetch(
     check: Callable[[Path], None] | None = None,
 ) -> RawFile | None:
     """The day's file of one product state, kept unchanged under ``root/raw/oisst/YYYYMM/``; a
-    same-named file with different bytes is kept beside it. ``None`` when NCEI has none.
+    same-named file with different bytes is kept beside it. ``None`` when there is none.
 
     ``check`` sees the bytes before they are under a raw file's name and raises ``Unfit`` to
     refuse them; refused bytes are not kept, so nothing can take them for a raw file."""
@@ -197,7 +199,7 @@ def download(
     client: httpx.Client | None = None,
     check: Callable[[Path], None] | None = None,
 ) -> RawFile:
-    """Final file if NCEI has it, else the preliminary one."""
+    """The final file where there is one, else the preliminary one."""
     own = client is None
     http = client or httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=120)
     try:

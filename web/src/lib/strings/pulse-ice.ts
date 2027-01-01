@@ -17,7 +17,7 @@ export const ice = {
 		`${pole}, ${day}: ${extent} million km², against a usual of ${usual}.`,
 	onward: { article: 'Science', story: 'Story' },
 	line: 'Sea ice in the Arctic and around Antarctica, day by day, beside what was usual.',
-	without: 'The sea ice today',
+	without: 'The sea ice now',
 	poles: { N: 'Arctic', S: 'Antarctic' },
 	// The sea each pole's sentences speak of.
 	around: { N: 'The Arctic is', S: 'Antarctica is' },

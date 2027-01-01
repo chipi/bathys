@@ -44,7 +44,7 @@ from . import dayfile
 BASE = "https://sio-argo.ucsd.edu/RG"
 RECORD = "RG_ArgoClim_Temperature_2019.nc.gz"
 BASE_FIRST, BASE_LAST = 2004, 2018
-USER_AGENT = "bathys-data/1.0"
+USER_AGENT = "ocean-data-client/1.0"
 METHOD_VERSION = "sea-month-v1"
 #: The provider's mark for a cell with no value.
 _NONE = -999.0

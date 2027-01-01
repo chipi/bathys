@@ -142,7 +142,7 @@ def test_the_newest_retrieval_and_the_end_of_the_period_held(conn: Any, http: Te
     assert [d["short_name"] for d in listed] == ["TEST DATA", "TEST DATA"]
 
 
-@pytest.mark.parametrize("days_on, state", [(0, "current"), (2, "current"), (3, "late")])
+@pytest.mark.parametrize("days_on, state", [(0, "current"), (8, "current"), (9, "late")])
 def test_the_state_of_the_daily_source_follows_the_clock(
     conn: Any, http: TestClient, monkeypatch: pytest.MonkeyPatch, days_on: int, state: str
 ) -> None:

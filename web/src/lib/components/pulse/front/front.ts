@@ -145,5 +145,6 @@ export function peruFirst(data: PulseData): { peru: string; equator: string } | 
 
 export const opening = (data: PulseData) => (data['el-nino']['under-way'] ? 'nino' : 'strength');
 
-// A day's data is late when more than three days have passed since its last.
-export const late = (last: string, now: number) => now - at(last).getTime() > 3 * 86_400_000;
+// A day's data is late when more than eleven days have passed since its last: a week between two runs, and up to
+// four for a file to come.
+export const late = (last: string, now: number) => now - at(last).getTime() > 11 * 86_400_000;

@@ -5,7 +5,7 @@ import { dataLate, stateLine } from './pulse-shared.ts';
 export const reefs = {
 	title: 'Reefs',
 	line: 'How long our coral reefs have been too warm: the heat at each, day by day, since 1986.',
-	without: 'The heat at our reefs today',
+	without: 'The heat at our reefs',
 	soFar: (year: number) => `${year} so far`,
 	headline: {
 		hot: (who: string) => `At ${who} the sea is too hot for corals.`,
@@ -126,7 +126,7 @@ export const reefs = {
 		value: 'Heat weeks, the average of our reefs'
 	},
 	list: {
-		title: 'How they are today',
+		title: 'How they are now',
 		lead: (day: string, since: number) =>
 			`Heat weeks on ${day}, and the most each reef has known since ${since}. A heat week is one week at 1 °C (1.8 °F) above the warmest usual month. Heat weeks are added up over the last twelve weeks; only days at least 1 °C (1.8 °F) above count, and half a week at 2 °C (3.6 °F) makes one heat week too. The warmest usual month is as it was in 1985 to 1990 and 1993. From four, corals are at risk of bleaching; from eight, the sensitive ones are likely to begin to die. From twelve, many kinds of coral are likely to die; from twenty, nearly all.`,
 		rest: (shown: string, others: string, most: string) =>

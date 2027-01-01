@@ -1,6 +1,6 @@
 # UXS-019 — Pulse, reefs
 
-> **Status** · Draft v0.3 · 2026-12-30  
+> **Status** · Draft v0.4 · 2027-01-01  
 > **Visual fidelity** · Verified against prototype (the owner's drawing of the whole page, compared with the built page
 > at 1440 px; the drawing has no phone page, so 390 px is as built)  
 > **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shared-tokens  
@@ -60,7 +60,7 @@ Pulse, reefs, 900px and up
 │ forty years at the reefs: a thread each, by sea            │
 │ the counts by decade                                       │
 │ one stripe a year                                          │
-│ How they are today: a line a reef, and the sources         │
+│ How they are now: a line a reef, and the sources         │
 └────────────────────────────────────────────────────────────┘
 ```
 
@@ -90,7 +90,7 @@ Pulse, reefs, 900px and up
 | Active | The chosen word is light with an amber rule under it. |
 | Focus | A 2px outline in `--accent` on links, pickers, the button, the dot and the tentacle. |
 | Disabled | No control is drawn disabled. |
-| Loading | The switch, the headline "The heat at our reefs today" and the relief, the room below held. |
+| Loading | The switch, the headline "The heat at our reefs" and the relief, the room below held. |
 | Empty | With no reef at four heat weeks the headline says so and the map names none. |
 | Error | The relief stands, and "The day's data could not be loaded." under it. |
 
@@ -151,7 +151,7 @@ Palau"):
 | "of our reefs is", "was there" | The count is one |
 | "None were there in any year since 1986" | No reef has reached 8 |
 | "2027 so far", and "the most" of the year before | The bundle's day is in January |
-| "The data is late" | More than three days have passed since the bundle's day |
+| "The data is late" | More than eleven days have passed since the bundle's day |
 
 Said on every day: what a heat week is, in the key, under the first figure and over the list; "This is heat, not
 observed bleaching" under the three figures and among the sources; the heat of the open sea is named in the key; the

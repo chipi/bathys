@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.24 · 2026-12-31  
+> **Status** · Draft v0.25 · 2026-12-31  
 > **Visual fidelity** · Drafted from textual descriptions: the search and filter section, and the first views of
 > places, species and organizations, have no drawing. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -44,7 +44,7 @@ routes are in TA §contracts/route-table.
 
 Not in V1 until it has a real source, so not specified: the "Where it has been" picture the mock-up draws with a
 sample track (D19). Not drawn: a timeline that is loading or unavailable;
-a late value in "Here today".
+a late value in "The sea here".
 
 ## Theme
 
@@ -121,9 +121,9 @@ counts and every reference line in the mono family, upper case where they are la
 | Panel head | Chips first: the operator, then the kind and the status. An organization's chip links to its own entry (D40). A person who ran an asset or a mission is named in the chip, with no link and no colour of an organization, and two people share one chip (D263). Then the name, the curio line, a square close button at the top right and, at its left, the Science Lens switch (UXS-003, D208). No copy-link button and no "Run by" section. |
 | Panel picture | One picture at 16:10 (16:9 below 560px), radius 12px, with its credit line under it in the reference style. Under one of our drawings the record's caption stands first, on its own lines, then "Bathys illustration · CC BY 4.0", or the licence alone where the caption already names the illustration. A picture or video under a non-commercial or no-derivatives licence is shown like any other, its licence named on that line (D48). |
 | Tabs | One row, never wrapping: Overview, Story, Missions, Timeline, Pictures, Data, Sources. Story, Missions and Timeline exist only when the entry has one; Missions and Pictures carry a count. The chosen tab is in the accent with a 2px underline. Below 560px the labels tighten, each at least 44px high, and the row scrolls sideways and fades at its right edge when they do not fit. |
-| Overview | One row of exactly three tiles (for an asset: depth, built, in service), then the overview paragraphs, then the entry's maps, then "Here today" where the entry has one, then a "Read" block with tinted links when a feature article exists, then the linked assets as photo cards at least 140px wide, under their own heading; a drawn one carries the card's line under its picture. |
+| Overview | One row of exactly three tiles (for an asset: depth, built, in service), then the overview paragraphs, then the entry's maps, then "The sea here" where the entry has one, then a "Read" block with tinted links when a feature article exists, then the linked assets as photo cards at least 140px wide, under their own heading; a drawn one carries the card's line under its picture. |
 | Maps | A place or a mission with a map shows each, at most two, under its paragraphs, 16px apart: the whole picture at the width of the panel and at its own shape, never cropped and with no rounded corner; the words "Open at full size" under it in mono 0.72rem, the picture and the words one link to the stored file, which opens beside the entry; then, in the reference style, the record's caption, which names the map's data, and on a line of its own its credit, "Bathys · CC BY 4.0". Under 600px a map that holds a narrow file (ADR-028) shows it in its place, at its own shape; the link opens the wide one. An entry with no map has no region, no heading and no note. |
-| Here today | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: the state mark of UXS-003 (D35), then "as of date · source", the source the short name of the dataset, with its citation and licence in a disclosure under the box (UXS-003). The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). The marine heatwave line stands in a second box of the same make, 8px under the first (D175). |
+| The sea here | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: the state mark of UXS-003 (D35), then "as of date · source", the source the short name of the dataset, with its citation and licence in a disclosure under the box (UXS-003). The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). The marine heatwave line stands in a second box of the same make, 8px under the first (D175). |
 | Story | For an expedition or a dive: one drawing in a story style with its caption, then six to eight dated beats, each a date in mono, a short title and two or three sentences. |
 | Missions | One row per mission, when an entry has any. A mission with no entry is its name and a TODO note. |
 | Pictures | Thumbnails only: the entry's own, then those of what it links to, then the entry's video. Five items at most, one of them at most a video. |
@@ -162,9 +162,9 @@ Static appearance per state. No timing and no transitions.
 | Active | The chosen tile has an accent border. In a first view the item whose panel is open has its name in the accent (a place card, the ring below). The card whose panel is open has a border and a 1px ring in `--org`. The chosen tab is in the accent with its underline. The chosen thumbnail is outlined. |
 | Focus | A 2px outline in the accent, offset 3px, on every tile, card, link and the close button; on the panel's tabs, which stand in a row that scrolls and clips, inside the tab's edge. A focused card also takes the hover appearance. |
 | Disabled | No control is shown disabled: a tile for a kind with no entry, and a Story, Missions or Timeline tab with nothing behind it, are absent. |
-| Loading | A picture holds its 16:10 box on the card ground until it arrives. A video's tile shows its picture of ours as any picture does. In "Here today" each row keeps its label and shows, for its value, a bar 14px high and 60% wide with 4px corners in `rgba(255, 255, 255, 0.08)`; the record row is absent until it arrives. Over the Globe the scrim stands alone until the panel is drawn. |
-| Empty | A tile or a menu choice cannot be empty, because only one that would leave a card is offered; a search can, and says so (Layout, Empty list). An entry with no pictures keeps its Pictures tab, which holds a TODO note to find one. One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block, save a place with no position, whose "Here today" is one line in the unavailable box's make saying that nothing measured at sea is shown for it, in words that carry no Lens note; a record count with nothing to count reads "none yet". |
-| Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. When the run-time values cannot be had, "Here today" keeps its heading over one box with a dashed hairline, 10px corners, padding 12px, in `--muted` 0.9rem: the "unavailable" state mark, then "Today's values are not available right now. The rest of this entry does not depend on them." The record row is absent. |
+| Loading | A picture holds its 16:10 box on the card ground until it arrives. A video's tile shows its picture of ours as any picture does. In "The sea here" each row keeps its label and shows, for its value, a bar 14px high and 60% wide with 4px corners in `rgba(255, 255, 255, 0.08)`; the record row is absent until it arrives. Over the Globe the scrim stands alone until the panel is drawn. |
+| Empty | A tile or a menu choice cannot be empty, because only one that would leave a card is offered; a search can, and says so (Layout, Empty list). An entry with no pictures keeps its Pictures tab, which holds a TODO note to find one. One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "The sea here" block, save a place with no position, whose "The sea here" is one line in the unavailable box's make saying that nothing measured at sea is shown for it, in words that carry no Lens note; a record count with nothing to count reads "none yet". |
+| Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. When the run-time values cannot be had, "The sea here" keeps its heading over one box with a dashed hairline, 10px corners, padding 12px, in `--muted` 0.9rem: the "unavailable" state mark, then "Today's values are not available right now. The rest of this entry does not depend on them." The record row is absent. |
 
 Which map an entry may show is the content check's to hold (ADR-026): none that marks a withheld position, none but a
 map of a region on a place with no position or a mission related to one, and a map never as the panel's picture, in
@@ -218,7 +218,7 @@ verify" and
   holds no picture.
 - [ ] Items of a first view are at least 44px high below 960px.
 - [ ] A tile exists for every kind that has an entry and for no other; "All" shows four pictures.
-- [ ] "Here today" shows a state mark, a date and a source under every dated value (D35), and has its loading and
+- [ ] "The sea here" shows a state mark, a date and a source under every dated value (D35), and has its loading and
   unavailable states.
 - [ ] An entry shows no date of checking and no list of corrections.
 - [ ] A map is shown whole at every width, and can be opened at full size by a tap, a click or the keyboard.
@@ -242,6 +242,7 @@ verify" and
 
 ## Changelog
 
+- v0.25 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week.
 - v0.24 · 2026-12-31 · An entry shows no date of checking, in the panel or in "Cite this page" (owner).
 - v0.23 · 2026-12-30 · Names are upright; the catalogues are headed Expeditions and Ships and machines.
 - v0.22 · 2026-12-29 · A place with no position says that nothing is measured for it.

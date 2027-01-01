@@ -138,8 +138,8 @@ and `{mockup}/catalog.js` draws them:
 
 | Field | Shape | Where the panel shows it |
 |---|---|---|
-| `today` | rows of `[label, value, stamp, mark]`; `mark` is optional, and `"sample"` prints a sample mark | "Here today" in Overview |
-| `records` | one `[label, value, stamp]` | the last row of "Here today", so it needs `today` |
+| `today` | rows of `[label, value, stamp, mark]`; `mark` is optional, and `"sample"` prints a sample mark | "The sea here" in Overview |
+| `records` | one `[label, value, stamp]` | the last row of "The sea here", so it needs `today` |
 | `timeline` | rows of `[year, text, mark]`; `mark` is optional | the Timeline tab |
 
 A new entry writes none of them. A row whose source is not read is absent, and nothing with sample data ships (D19).

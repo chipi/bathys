@@ -161,7 +161,7 @@ def test_the_state_follows_the_detection(
         return {http.get(EVENT).json()["state"], http.get(TIMELINE).json()["state"]}
 
     assert states() == {"current"}
-    monkeypatch.setattr(events, "_today", lambda: NEWEST + timedelta(days=4))
+    monkeypatch.setattr(events, "_today", lambda: NEWEST + timedelta(days=12))
     assert states() == {"late"}
 
 

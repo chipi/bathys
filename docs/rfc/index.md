@@ -19,7 +19,7 @@ RFC-005 is not used.
 
 | RFC | Title | Status |
 |---|---|---|
-| [RFC-001](RFC-001-scheduled-jobs-and-run-record.md) | Scheduled jobs of the extension and their run record | Draft v0.17 |
+| [RFC-001](RFC-001-scheduled-jobs-and-run-record.md) | Scheduled jobs of the extension and their run record | Draft v0.18 |
 | [RFC-002](RFC-002-pages-api-conventions.md) | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.10 |
 | [RFC-003](RFC-003-observation-uncertainty.md) | Observation uncertainty: stored and shown | Draft v0.8 |
 | [RFC-004](RFC-004-content-model.md) | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.15 |

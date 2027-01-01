@@ -217,7 +217,7 @@ def test_an_empty_list_says_whether_it_means_none(
     ran(conn, NEWEST)
     assert answered() == ([], "current")
 
-    monkeypatch.setattr(events, "_today", lambda: NEWEST + timedelta(days=4))
+    monkeypatch.setattr(events, "_today", lambda: NEWEST + timedelta(days=12))
     assert answered() == ([], "late")
 
 

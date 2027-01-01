@@ -71,9 +71,9 @@ until it has one. It never shows sample data (D19).
 
 The front screen at `/` (D2), not one of the seven surfaces. A globe with points for
 a place, a vessel and an event beside one line of purpose and a search
-field; then the ocean today with its freshness stamps, the four depth
+field; then the ocean lately with its freshness stamps, the four depth
 zones, what changed in the data, and entries to continue with. On a
-phone the ocean today comes first (owner, 2026-12-24). The vessel point
+phone the ocean lately comes first (owner, 2026-12-24). The vessel point
 waits for a position source (D19). Its visual contract is UXS-010.
 
 ### globe
@@ -150,7 +150,7 @@ articles.
 Every entry has a page of its own, shown as that panel (D3); there is no
 separate full page for a place. The mock-up still holds a full page for
 Lucky Strike, which folds into the panel and the feature article. A
-place's "Here today", timeline and record count belong to its panel, and
+place's "The sea here", timeline and record count belong to its panel, and
 the mock-up draws them there for that one place. The mock-up also has a
 page for one event and one on four research ships.
 
@@ -420,7 +420,7 @@ How a visitor arrives.
 
 | Entry | Lands on | Typical next step |
 |---|---|---|
-| The site root or the wordmark | Home | Search, the Globe, the ocean today |
+| The site root or the wordmark | Home | Search, the Globe, the ocean lately |
 | A shared Globe address | The Globe, with the card, panel or day it names | The entry's panel, a layer |
 | A shared Atlas address | The entry's own page, shown as the panel | Linked entries, its feature article |
 | A shared picture address | The entry with the picture open | The rest of the gallery, the entry |
@@ -589,6 +589,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.46 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week.
 - v0.45 · 2026-12-30 · The catalogue of data products is "What we watch", at `/data/watch` (PRD-009),
   built with UXS-021 and UXS-022: §surfaces/data, §url-structure, §surface-map. The reading list and the watch
   list of Science: §surfaces/science, §url-structure, §surface-map (UXS-007).

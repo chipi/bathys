@@ -1,6 +1,6 @@
 # UXS-010 — Home and the Atlas index
 
-> **Status** · Draft v0.18 · 2026-12-30  
+> **Status** · Draft v0.19 · 2026-12-30  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/index.html`, `atlas.html`, `mockup.js`,
 > `base.css`, `flavors.css`; `/atlas/articles` is not in it and is drafted from textual descriptions)  
 > **IA anchor** · IA §surfaces/home · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -22,7 +22,7 @@ Two pages exist to send a reader somewhere else: Home, at `/`, into the whole of
 
 ## Scope
 
-In scope · Home (globe with three pins, headline, search field, the ocean today, the four zones, what changed in the
+In scope · Home (globe with three pins, headline, search field, the ocean lately, the four zones, what changed in the
 data, entries to continue with) and the Atlas index (head, kind row, journeys, filters, the view by depth and the
 table, expeditions over time), on desktop and phone.  
 Non-goals · the top bar, bottom bar, footer, search dialog, evidence drawer and Science Lens (UXS-003); the Globe at
@@ -76,7 +76,7 @@ Home, 960px and up
 │ [⌕ a place, a species … (Open the globe)]                  │
 │ Try  · · ·                   │        render credit        │
 ├──────────────────────────────┴─────────────────────────────┤
-│ The ocean today                                 Open Pulse │
+│ The ocean lately                                 Open Pulse │
 │ figure        figure        figure                         │
 │ ───── daily anomaly since 2020 ─────                       │
 │ Go down       Sunlit / Twilight / Midnight / Abyss         │
@@ -87,7 +87,7 @@ Home, 960px and up
 Home, 640px and below          Atlas index
 ┌──────────────────────┐       ┌──────────────────────────────┐
 │ one line on Bathys   │       │ Atlas + one line             │
-│ The ocean today      │       │ one long read, large         │
+│ The ocean lately      │       │ one long read, large         │
 │ fig   fig   fig      │       │ index of six                 │
 │ chart                │       │ Follow an animal  [▣][▣]     │
 │ headline, search     │       │ Dives and wrecks  [▣][▣]     │
@@ -177,7 +177,7 @@ Static appearance per state. No timing and no transitions.
 - [ ] Home answers `/` and every figure on it has a state mark, an "as of" date and a source, at every width (D35).
 - [ ] The heatwave figure names its baseline, 1982–2011 (D59).
 - [ ] At 390px the three figures and their stamps are read without crowding.
-- [ ] On a phone the ocean today is the first block.
+- [ ] On a phone the ocean lately is the first block.
 - [ ] No "sample" mark is on either page, and no figure or chart without a source.
 - [ ] The picture of the Globe leads to the Globe and stands over its credits, at every width.
 - [ ] The Atlas index offers no catalogue of people or of events.
@@ -200,17 +200,18 @@ of 2026-12-25) and the code shows; the document has not been verified against th
   and its Home has the text alone. The record is `globe-still` of `pictures.json`, made by
   `web/scripts/globe-still.mjs`; `/credits` lists it apart from our drawings, under its providers' terms, and the
   Colophon lists it as a render.
-- Home has no sample figure: "The ocean today" reads the
+- Home has no sample figure: "The ocean lately" reads the
   temperature, its anomaly and the share of the ocean in a marine heatwave from route 1 in the browser. The share's
   row is last: its label, the share with one decimal and a per cent sign, the change on a week earlier in points, the
   stamp ending "against 1982–2011", the band "Ocean area, 60°S to 60°N" and the link "How it is counted: Baselines".
   Its evidence panel names the definition and baseline and says that the figure can change once (D163).
 - Home features a piece of each kind by a stated rule, the most linked entry, and shows real counts.
-- The Atlas index has no ocean or depth filter; "Here today", record counts, the full-screen gallery and videos are
+- The Atlas index has no ocean or depth filter; "The sea here", record counts, the full-screen gallery and videos are
   not built on the entry pages.
 
 ## Changelog
 
+- v0.19 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week.
 - v0.18 · 2026-12-30 · The Atlas index opens with one long read beside an index of six, then two rows of long reads
   (owner), where v0.17 had a row of pills and a row of journeys.
 - v0.17 · 2026-12-29 · The view by depth is one section for each band at every width, where v0.16 kept a scale on a

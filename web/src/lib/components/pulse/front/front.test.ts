@@ -76,10 +76,10 @@ it('names the count of the areas and keeps a link to each', () => {
 	expect(body.match(/href="\/atlas\/event\/mhw-test-\d"/g)).toHaveLength(3);
 });
 
-it('calls data late after three days', () => {
+it('calls data late after eleven days', () => {
 	const now = Date.parse('2026-12-30T12:00:00Z');
-	expect(late('2026-12-28', now)).toBe(false);
-	expect(late('2026-12-25', now)).toBe(true);
+	expect(late('2026-12-20', now)).toBe(false);
+	expect(late('2026-12-17', now)).toBe(true);
 });
 
 describe('the painted map', () => {

@@ -52,10 +52,10 @@ SOURCES: dict[str, tuple[Callable[[Connection], date | None], int]] = {
     "feed.ocean-heat": (_newest("heat-700-quarter", _of_fraction), 300),
     "feed.acidity": (_newest("aloha-ph"), 1000),
     "feed.deep-sea": (_newest("equator-warmest", lambda p: record_forms._month(p)[2]), 80),
-    "feed.floats": (_column(ocean_float_count.c.window_last), 5),
-    "feed.temperature": (_column(ocean_region_value.c.day), 5),
-    "feed.sea-ice": (_newest("sea-ice-extent-N"), 7),
-    "feed.reef-heat": (_reef_day, 7),
+    "feed.floats": (_column(ocean_float_count.c.window_last), 9),
+    "feed.temperature": (_column(ocean_region_value.c.day), 21),
+    "feed.sea-ice": (_newest("sea-ice-extent-N"), 14),
+    "feed.reef-heat": (_reef_day, 14),
 }
 
 

@@ -22,7 +22,7 @@ const text = (body: string) =>
 		.replace(/\s+/g, ' ');
 const order = (body: string) => [...body.matchAll(/data-figure="([^"]+)"/g)].map((m) => m[1]);
 
-describe('the ocean today', () => {
+describe('the ocean lately', () => {
 	it('is prerendered as unavailable, with no number of a route and no request', () => {
 		const fetch = vi.fn();
 		vi.stubGlobal('fetch', fetch);

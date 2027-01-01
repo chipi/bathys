@@ -38,10 +38,10 @@ export const NOAA_RONI = {
 
 export const watch = {
 	name: 'What we watch',
-	line: 'Questions about the sea, each with today’s answer and a page that says how it is made and how far to trust it.',
+	line: 'Questions about the sea, each with its newest answer and a page that says how it is made and how far to trust it.',
 	sources: 'Sources and credits',
 	tabs: 'Data',
-	lede: 'From the ocean’s temperature to marine heatwaves: each question has today’s answer, and a page that says how it is made and how far to trust it.',
+	lede: 'From the ocean’s temperature to marine heatwaves: each question has its newest answer, and a page that says how it is made and how far to trust it.',
 	block: 'What Bathys makes of these sources.',
 	blockAll: 'All of them, with their drawings',
 	states: {
@@ -157,7 +157,7 @@ export const watch = {
 		areas: (day: string) => `areas on ${day}`,
 		mostReefs: 'Most reefs at 8 or more',
 		inYear: (year: number) => `in ${year}, the most of any year since 1986`,
-		highestNow: 'Highest at one reef today',
+		highestNow: 'Highest at one reef',
 		highestYear: (year: number) => `Highest at one reef in ${year}`,
 		tropics: 'All the tropical sea',
 		tropicsSaid: 'between 30° north and south has 4 heat weeks or more',
@@ -211,11 +211,11 @@ export const watched: Record<WatchId, Words> = {
 				line: 'Further down the page: the years since 1982 and the warmth above usual.'
 			},
 			{ href: '/globe', label: 'Globe', line: 'The day’s temperature as a map, large.' },
-			{ href: '/', label: 'Home, the ocean today', line: 'The day’s global temperature.' },
+			{ href: '/', label: 'Home, the ocean lately', line: 'The day’s global temperature.' },
 			{
 				href: '/science/temperature/sst',
 				label: 'Science, sea surface temperature',
-				line: 'What the number is, with today’s value beside it.'
+				line: 'What the number is, with its newest value beside it.'
 			}
 		],
 		steps: [
@@ -288,7 +288,7 @@ export const watched: Record<WatchId, Words> = {
 				label: 'Science, marine heatwaves',
 				line: 'What one is, with the share beside it.'
 			},
-			{ href: '/', label: 'Home, the ocean today', line: 'The share of the day.' },
+			{ href: '/', label: 'Home, the ocean lately', line: 'The share of the day.' },
 			{
 				href: '/atlas/place',
 				label: 'Atlas, the places',
@@ -477,7 +477,7 @@ export const watched: Record<WatchId, Words> = {
 		cited: 'The seas'
 	},
 	'places-today': {
-		name: 'Our places today',
+		name: 'Our places in heatwaves',
 		question: 'What is the sea doing at our places?',
 		unit: 'places',
 		line: 'How many of the places Bathys writes about are in a marine heatwave today, how that is told, and what it cannot say.',

@@ -191,7 +191,7 @@ Pulse reads one bundle a day (RFC-022) for everything down to the river and circ
 - Under the surface asks for its months only when the view is first opened, and nothing moves until the reader presses
   to play. It reads the bundle `sea-under` (RFC-023), served only once its dataset
   is cleared; until then there is no tab. The server says in the day's Pulse bundle whether it is, so no request is
-  added. A line under the lead says the data is late from the sixteenth day after the end of the month that should
+  added. A line under the lead says the data is late from the nineteenth day after the end of the month that should
   follow. Its words are worked out from the newest month. The slope of the 20 °C line is its mean
   depth from 140° E to 180° less that from 130° W to 90° W, taken as a share of the usual slope: within a quarter of
   level it has "nearly gone" where an earlier month held three quarters, and else lies "nearly level"; further the

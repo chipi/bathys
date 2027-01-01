@@ -96,7 +96,7 @@ def test_no_row_old_enough_gives_no_value(conn: Connection, http: TestClient) ->
     assert "events_open" not in body
 
 
-@pytest.mark.parametrize("days_on, state", [(3, "current"), (4, "late")])
+@pytest.mark.parametrize("days_on, state", [(11, "current"), (12, "late")])
 def test_lateness_is_judged_on_the_newest_detected_day(
     conn: Connection,
     http: TestClient,

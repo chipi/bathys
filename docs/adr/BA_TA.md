@@ -130,7 +130,7 @@ serves, every page prerendered:
 
 | Address | What it is |
 |---|---|
-| `/` | Home: the lead story, featured pieces chosen by the most linked entry of a kind, real counts, and "The ocean today", read from route 1 in the browser. No globe picture: it has no record |
+| `/` | Home: the lead story, featured pieces chosen by the most linked entry of a kind, real counts, and "The ocean lately", read from route 1 in the browser. No globe picture: it has no record |
 | `/globe` | The Globe (UXS-004): prerendered toolbar and places; the engine, the day layers and the entry panel over it are the browser's |
 | `/pulse` | Two figures from route 1 and one series chart from route 2 with its range and series choices; under them the share of the ocean in a marine heatwave (route 1's figure and route 2's `heatwave_area_share`) and the list of strong heatwave areas (route 4). A switch chooses the heatwave baseline, 1982-2011 or 1991-2020, for the share, its chart and the list together, kept in the address as `baseline` |
 | `/pulse/ice` | The sea ice product from routes 28 and 29 under `sea-ice`, painted in the browser over two stored relief pictures of the poles; `pole=antarctic` in the address shows the other pole (UXS-018) |
@@ -163,8 +163,8 @@ the query: an id is of one baseline, and `counterpart_id` leads to the other's.
 
 | Where | Reads | Shows | Not there |
 |---|---|---|---|
-| A place's panel, "Here today" (`atlas/HereToday.svelte`) | Route 7 | The sea surface temperature and the difference from 1971-2000, each with its state, day and dataset's short name; how far the square is when it is not the place's own; a disclosure with the citation, licence and source file; a line for a place inland of the grid. The marine heatwave line: in one or not, since when, for how many days and how strong, against 1982-2011, or why there is no state. No block for a place with no position or for a dataset not cleared | Record count, protection and bottom temperature; the evidence drawer |
-| Home, "The ocean today" (`home/OceanToday.svelte`) | Route 1 | The anomaly, the temperature and the share of the ocean in a marine heatwave, with its baseline and a link to the baselines article; a link to Pulse | No chart of the record |
+| A place's panel, "The sea here" (`atlas/HereToday.svelte`) | Route 7 | The sea surface temperature and the difference from 1971-2000, each with its state, day and dataset's short name; how far the square is when it is not the place's own; a disclosure with the citation, licence and source file; a line for a place inland of the grid. The marine heatwave line: in one or not, since when, for how many days and how strong, against 1982-2011, or why there is no state. No block for a place with no position or for a dataset not cleared | Record count, protection and bottom temperature; the evidence drawer |
+| Home, "The ocean lately" (`home/OceanToday.svelte`) | Route 1 | The anomaly, the temperature and the share of the ocean in a marine heatwave, with its baseline and a link to the baselines article; a link to Pulse | No chart of the record |
 | Pulse, figures (`pulse/Figures.svelte`) | Route 1 | The same two figures, each with its baseline where it has one | Any third or fourth figure |
 | Pulse, chart (`pulse/SeriesChart.svelte`) | Route 2, `sst_anomaly_global` or `sst_global` | 30 days, 1 year (the default) or since 2020, of the anomaly (the default) or the temperature, chosen by `range` and `series` in the address. Since 2020 asks from 2020-01-01; the others ask for no window, and 30 days is cut in the browser. Preliminary data and an unfinished month are drawn lighter | The globe picture, whose place the chart takes; the baseline switch; "This month in the ocean"; the method block |
 | Pulse, heatwaves (`pulse/ShareNow.svelte`, `pulse/SeriesChart.svelte`) | Route 1; route 2, `heatwave_area_share` | The share a week back with its baseline, and its days over the chart's range | The yearly means are served and not drawn |
@@ -686,7 +686,7 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 
 | # | Path | Called by | Reads | Changes | State |
 |---|---|---|---|---|---|
-| 1 | `/today` | Pulse headline figures; home, "The ocean today" | `ocean_region_value`, `ocean_float_count`, `ocean_dataset`, `ocean_evidence`, `ocean_run`; proposed also `ocean_event` | daily | Built in part |
+| 1 | `/today` | Pulse headline figures; home, "The ocean lately" | `ocean_region_value`, `ocean_float_count`, `ocean_dataset`, `ocean_evidence`, `ocean_run`; proposed also `ocean_event` | daily | Built in part |
 | 2 | `/series/{series_id}` | Home record since 2020 (D93); Pulse, the range control of the map section | `ocean_region_value`, `ocean_detection_day` (the share), `ocean_dataset`, `ocean_evidence`, `ocean_run` | daily | Built |
 | 4 | `/events` | Pulse, strong heatwave areas; Globe events, heatwave and bleaching layers; home pin | `ocean_event`, `ocean_event_day`, `ocean_detection_day`, `ocean_event_place`, `ocean_curated_relation` | daily | Built in part |
 | 5 | `/events/{event_id}` | Event page | `ocean_event`, `ocean_curated_relation`; proposed also `ocean_event_day`, `ocean_event_status`, `ocean_correction`, `ocean_region`, `ocean_climatology` | daily | Run in part, step 13 |
@@ -1692,10 +1692,10 @@ Each source is a feed, one data job of the platform's (ADR-033). The schedule is
 | `feed.sea-level`, `feed.ocean-heat`, `feed.acidity` | Mondays 09:00, 09:15, 09:30 | `slow-records --only` its record, then `records-write` |
 | `feed.atlas` | Mondays 10:00 | `sea-slices`; nothing to fetch while the edition held stands |
 | `feed.deep-sea` | Mondays 10:30 | `sea-this-month`, `sea-under`, `records-write` |
-| `feed.floats` | daily 12:00 | `argo-index`, `ocean-floats` |
-| `feed.temperature` | daily 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`; then, each whether or not another failed, `interactive-build` for `el-nino-peru`, `sea-surface-years` and `pulse`, and `records-write` for the sea surface, marine heatwaves and El Niño |
-| `feed.sea-ice` | daily 16:00 | `sea-ice`, `records-write` for both poles |
-| `feed.reef-heat` | daily 16:30 | `reef-heat`, `records-write` |
+| `feed.floats` | Mondays and Thursdays 12:00 | `argo-index`, `ocean-floats` |
+| `feed.temperature` | Mondays 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`; then, each whether or not another failed, `interactive-build` for `el-nino-peru`, `sea-surface-years` and `pulse`, and `records-write` for the sea surface, marine heatwaves and El Niño |
+| `feed.sea-ice` | Mondays 16:00 | `sea-ice`, `records-write` for both poles |
+| `feed.reef-heat` | Mondays 16:30 | `reef-heat`, `records-write` |
 | `ocean.items` | daily 18:00 | `items-store`, in a process of its own: the platform's ingest over the records of every source |
 | `ocean.report` | daily 20:00 | reads the lines of `sources-report`, and fails naming each feed that is late or quiet |
 
@@ -2125,7 +2125,7 @@ used.
 
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
-| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.17 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
+| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.18 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.10 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.8 | ADR (pending) | Part 2, the data side | OQ-40 |
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.15 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
@@ -2219,7 +2219,8 @@ RFC row here.
 
 ## Changelog
 
-- v1.01 · 2027-01-01 · §contracts/scheduled-jobs: the three slow records are asked once a week.
+- v1.01 · 2027-01-01 · §contracts/scheduled-jobs: every source is asked once a week, the floats twice. A value is late after 11 days,
+  or 8 with no good run.
 - v1.00 · 2027-01-01 · §contracts/curated-files: `standing.json`, the sentences that are true only for now.
 - v0.99 · 2027-01-01 · ADR-033 supersedes ADR-014: each source is a feed on the platform's worker.
   §components/platform and ocean-extension, §contracts/data-dictionary (`ocean_series_value`, `ocean_record`),

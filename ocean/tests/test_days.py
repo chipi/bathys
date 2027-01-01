@@ -165,7 +165,7 @@ def test_an_uncleared_day_is_neither_listed_nor_the_newest(
 
 
 @pytest.mark.parametrize(
-    "days_on, run_on, state", [(3, 3, "current"), (4, 4, "late"), (3, 0, "late")]
+    "days_on, run_on, state", [(11, 11, "current"), (12, 12, "late"), (9, 0, "late")]
 )
 def test_the_state_follows_the_clock_and_the_runs(
     conn: Any,
@@ -215,9 +215,9 @@ def test_a_backfill_of_old_days_does_not_make_an_old_newest_day_current(
     conn: Any, root: Path, http: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     held(conn, root, NEWEST)
-    monkeypatch.setattr(days, "_today", lambda: NEWEST + timedelta(days=10))
-    ran(conn, NEWEST + timedelta(days=10))
-    ran(conn, NEWEST + timedelta(days=10), job="dayfile.write")
+    monkeypatch.setattr(days, "_today", lambda: NEWEST + timedelta(days=12))
+    ran(conn, NEWEST + timedelta(days=12))
+    ran(conn, NEWEST + timedelta(days=12), job="dayfile.write")
 
     assert states(http) == {"late"}
 

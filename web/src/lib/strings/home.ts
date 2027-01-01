@@ -11,7 +11,7 @@ export const home = {
 		'Open the globe: the Atlantic side of the Earth, its sea coloured by the temperature of the surface, warmest near the equator and coldest in the north',
 	try: 'Try',
 	todayLead: 'Bathys follows the whole ocean, from the surface to the seabed.',
-	today: 'The ocean today',
+	today: 'The ocean lately',
 	openPulse: 'Open Pulse',
 	figures: {
 		sst_anomaly: 'Sea surface, against 1971–2000',

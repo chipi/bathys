@@ -61,7 +61,7 @@ FIRST_DAY = date(2020, 1, 1)
 PAUSE_S = 0.3
 #: The provider publishes a preliminary file within about a day and the final one about two weeks
 #: later, so a day older than this with neither file is not merely late.
-PRELIMINARY_LAG_DAYS = 3
+PRELIMINARY_LAG_DAYS = 21
 #: A day younger than this is not asked for its final file: none has come sooner.
 FINAL_AFTER_DAYS = 14
 #: This many such days in a row mean the provider's address or service has changed, not that the

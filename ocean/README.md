@@ -126,12 +126,12 @@ podcast_scraper jobs run --schedule ocean/bathys_ocean/feeds.yaml --corpus-root 
 | `feed.sea-level`, `feed.ocean-heat`, `feed.acidity` | Mondays 09:00, 09:15, 09:30 | `slow-records --only`, `records-write` |
 | `feed.atlas` | Mondays 10:00 | `sea-slices`; nothing to fetch while the edition held stands |
 | `feed.deep-sea` | Mondays 10:30 | `sea-this-month`, `sea-under`, `records-write` |
-| `feed.floats` | 12:00 | `argo-index`, `ocean-floats` |
-| `feed.temperature` | 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`, then the figures, `pulse` and `records-write` |
-| `feed.sea-ice` | 16:00 | `sea-ice`, `records-write` |
-| `feed.reef-heat` | 16:30 | `reef-heat`, `records-write` |
-| `ocean.items` | 18:00 | `items-store`, the platform's ingest of the records |
-| `ocean.report` | 20:00 | the lines of `sources-report`; it fails and names a feed that is late or quiet |
+| `feed.floats` | Mondays and Thursdays 12:00 | `argo-index`, `ocean-floats` |
+| `feed.temperature` | Mondays 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`, then the figures, `pulse` and `records-write` |
+| `feed.sea-ice` | Mondays 16:00 | `sea-ice`, `records-write` |
+| `feed.reef-heat` | Mondays 16:30 | `reef-heat`, `records-write` |
+| `ocean.items` | daily 18:00 | `items-store`, the platform's ingest of the records |
+| `ocean.report` | daily 20:00 | the lines of `sources-report`; it fails and names a feed that is late or quiet |
 
 A step that fails ends its feed, and the failed row names it; the figures and records at the end of the temperature
 feed, and the records of the two poles, run each on their own. A step whose lock another process holds fails the feed,
@@ -271,7 +271,7 @@ each step's time and mode.
 (it opens as a daily file, is of that day, has sea and can make a day file): the day fails and the range stops
 there. It asks for a day's final file from 14 days after the day, as none has come sooner. A file on disk that is not stays as it is and is fetched again beside it. Days the provider has no file
 for are counted in the JSON line (`unpublished`, `first_unpublished`, `last_unpublished`); five in a row, all
-over three days old, stop the range with exit 1, because the provider's address or service has then changed.
+over 21 days old, stop the range with exit 1, because the provider's address or service has then changed.
 
 A preliminary file that the provider republishes with other bytes is not taken: only the final file replaces a
 preliminary day. A day held without its error estimate that no file of the provider may replace keeps its rows,

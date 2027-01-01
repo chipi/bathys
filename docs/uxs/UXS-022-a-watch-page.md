@@ -1,6 +1,6 @@
 # UXS-022 — The page of one question we watch
 
-> **Status** · Draft v0.2 · 2026-12-30  
+> **Status** · Draft v0.3 · 2026-12-30  
 > **Visual fidelity** · Verified against prototype  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shared-tokens  
 > **Related PRD** · PRD-009  
@@ -77,7 +77,7 @@ What differs by question:
 | Marine heatwaves | the two baselines | | |
 | El Niño watch | off Peru, along the Equator | Beside 1997, off Peru, where the line of 1997 is held | "Off Peru" is a box; the strip along the coast in a science article is another measure |
 | The seas | the five waters | Year over year | |
-| Our places today | | | A small map of the places; the large way is the Globe |
+| Our places in heatwaves | | | A small map of the places; the large way is the Globe |
 | Reef heat | the reefs, in a selector | Since 2020 and since 1986 only; a point a year | A small map with a dot a reef; "heat, not observed bleaching" with the state |
 | Ocean floats | | | A small map of the floats; "counts can still rise" where others say preliminary |
 
@@ -125,6 +125,7 @@ saved picture on the built page, other widths, text at 200 per cent, a screen re
 
 ## Changelog
 
+- v0.3 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week.
 - v0.2 · 2026-12-30 · The limits stand after the chart; the scale has its own margin; the saved picture carries
   time labels and the address; the version stands at the foot.
 - v0.1 · 2026-12-30 · Written from the prototype.

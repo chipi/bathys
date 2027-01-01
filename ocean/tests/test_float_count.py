@@ -219,7 +219,7 @@ def test_the_state_follows_the_argo_job(
     conn.execute(ocean_run.update().values(finished_at=NEWEST))
 
     assert figure(http)["state"] == "current"
-    monkeypatch.setattr(series_routes, "_today", lambda: NEWEST.date() + timedelta(days=4))
+    monkeypatch.setattr(series_routes, "_today", lambda: NEWEST.date() + timedelta(days=12))
     assert figure(http)["state"] == "late"
 
 

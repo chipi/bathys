@@ -31,7 +31,7 @@
 		onclose?: () => void;
 		// The lines of a place, which come from a route at run time.
 		timeline?: Snippet;
-		// "Here today" of a place with a position, from a route at run time.
+		// "The sea here" of a place with a position, from a route at run time.
 		today?: Snippet;
 	}
 

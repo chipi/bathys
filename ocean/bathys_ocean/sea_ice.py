@@ -34,7 +34,7 @@ ID = "sea-ice"
 JOB = "sea-ice"
 METHOD_VERSION = "sea-ice-v1"
 BASE = "https://noaadata.apps.nsidc.org/NOAA/G02135"
-USER_AGENT = "bathys-data/1.0"
+USER_AGENT = "ocean-data-client/1.0"
 #: Seconds between two requests to the provider.
 PAUSE = 0.5
 

@@ -1,6 +1,6 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.17  
+> **Status** · Draft v0.18  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), [ADR-033](../adr/ADR-033-each-source-is-a-feed-with-its-own-tables-and-shared-content-types.md)  
 > **Closes into** · ADR (pending)  
@@ -305,8 +305,8 @@ constants declared with the job:
 
 | Source | Value older than | No successful run for |
 |---|---|---|
-| OISST and what is derived from it: maps, series, heatwaves. A preliminary file comes about 2 days after its day (BA-03 §1.3) | 3 days | 2 days |
-| Other daily sources (Coral Reef Watch, Argo, currents, chlorophyll); their publication lag is not recorded here | 3 days, until the lag is measured | 2 days |
+| OISST and what is derived from it: maps, series, heatwaves. A preliminary file comes about 2 days after its day (BA-03 §1.3) | 11 days: a week between two runs, and up to four for the file to come | 8 days |
+| Other daily sources (Coral Reef Watch, Argo, currents, chlorophyll); their publication lag is not recorded here | 11 days | 8 days |
 | Weekly (species records) | no rule: the dates are the records' own | 14 days |
 | Monthly (protected areas) | no rule | 62 days |
 | Irregular (expeditions, new species, Red List changes, vessel positions) | no rule: a quiet month is not late | two of the job's own intervals |
@@ -461,6 +461,7 @@ the same commit.
 
 ## Changelog
 
+- v0.18 · 2027-01-01 · §6: the daily sources are asked once a week, so a value is late after 11 days, or after 8 with no good run.
 - v0.17 · 2027-01-01 · ADR-033 supersedes ADR-014: each source is a feed on the platform's worker, so §1 and the
   statements that nothing is scheduled are brought in line. `worker.py` is deleted. Closing evidence from the runs of
   31 December 2026 (UTC): the feeds, fires on a cron, and a killed worker's chain mended by the next slot. Not closed:
