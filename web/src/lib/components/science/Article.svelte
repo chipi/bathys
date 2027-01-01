@@ -76,7 +76,7 @@
 			{#if article.terms.length}
 				<section>
 					<h2>{words.words}</h2>
-					<p class="sa-terms">
+					<p class="jumps sa-terms">
 						{#each article.terms as term (term.href)}
 							<a href={term.href}>{term.label}</a>
 						{/each}
@@ -144,13 +144,12 @@
 		font-size: 0.95rem;
 	}
 
-	@media (max-width: 699px) {
-		.sa-terms a {
-			display: inline-flex;
-			align-items: center;
-			min-height: 44px;
-		}
+	.sa-terms {
+		margin-block: 0;
+		text-transform: capitalize;
+	}
 
+	@media (max-width: 699px) {
 		.sa-links a {
 			display: inline-block;
 			padding-block: 11px;

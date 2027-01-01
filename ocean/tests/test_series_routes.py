@@ -118,7 +118,7 @@ def test_the_change_is_absent_when_the_day_a_week_before_is_not_held(
 
 
 @pytest.mark.parametrize(
-    "days_on, run_on, state", [(3, 3, "current"), (4, 4, "late"), (3, 0, "late")]
+    "days_on, run_on, state", [(11, 11, "current"), (12, 12, "late"), (9, 0, "late")]
 )
 def test_the_state_follows_the_clock_and_the_runs(
     conn: Any,
@@ -167,8 +167,8 @@ def test_a_backfill_of_old_days_does_not_make_an_old_newest_day_current(
     conn: Any, http: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     held(conn, NEWEST, 18.5, 0.6)
-    monkeypatch.setattr(series_routes, "_today", lambda: NEWEST + timedelta(days=10))
-    ran(conn, NEWEST + timedelta(days=10))
+    monkeypatch.setattr(series_routes, "_today", lambda: NEWEST + timedelta(days=12))
+    ran(conn, NEWEST + timedelta(days=12))
 
     assert states(http) == {"late"}
 

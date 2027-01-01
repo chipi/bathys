@@ -8,7 +8,7 @@ export const live = {
 	retry: 'Try again',
 	noValue: 'No value is held.',
 	notServed: 'No value is served.',
-	asOf: (date: string) => `as of ${date}`,
+	asOf: (date: string) => `As of ${date}`,
 	against: (period: string) => `against ${period}`,
 	week: (change: string) => `${change} on a week earlier`,
 	evidence: (of: string) => `Evidence for ${of}`,

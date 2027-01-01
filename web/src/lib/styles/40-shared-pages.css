@@ -368,7 +368,7 @@
 	align-items: baseline;
 	min-height: 44px;
 	padding: 10px 16px;
-	border-radius: 999px;
+	border-radius: var(--radius-ctl);
 	text-decoration: none;
 	color: var(--ink);
 	background: rgba(230, 244, 247, 0.04);
@@ -593,7 +593,7 @@
 	display: inline-flex;
 	align-items: center;
 	padding: 0 16px;
-	border-radius: 999px;
+	border-radius: var(--radius-ctl);
 	text-decoration: none;
 	color: var(--muted);
 	border: 1px solid var(--rule);
@@ -634,7 +634,7 @@
 	color: #03131c;
 	width: max(var(--d), 70px);
 	background: linear-gradient(90deg, var(--c), color-mix(in oklab, var(--c) 60%, transparent));
-	border-radius: 0 999px 999px 0;
+	border-radius: 0 var(--radius-ctl) var(--radius-ctl) 0;
 }
 .lab-grid {
 	display: grid;
@@ -674,7 +674,7 @@
 }
 .lab-swatches span {
 	padding: 8px 12px;
-	border-radius: 999px;
+	border-radius: var(--radius-ctl);
 	background: var(--c);
 	color: #03131c;
 	font-size: 0.85rem;
@@ -1181,7 +1181,7 @@
 	color: var(--ink);
 	background: transparent;
 	border: 1px solid var(--rule);
-	border-radius: 999px;
+	border-radius: var(--radius-ctl);
 	padding: 8px 12px;
 	cursor: pointer;
 }
@@ -1213,7 +1213,7 @@
 	color: var(--ink);
 	font: inherit;
 	padding: 7px 8px;
-	border-radius: 8px;
+	border-radius: var(--radius-ctl);
 	cursor: pointer;
 }
 .lang-menu button:hover,
@@ -1464,7 +1464,7 @@
 	text-transform: uppercase;
 	color: var(--accent);
 	border: 1px solid var(--rule);
-	border-radius: 999px;
+	border-radius: var(--radius-ctl);
 	padding: 3px 8px;
 }
 .uc-data {
@@ -1703,7 +1703,7 @@
 	min-height: 108px;
 	padding: 12px;
 	border: 1px solid var(--rule);
-	border-radius: 12px;
+	border-radius: var(--radius-ctl);
 	overflow: hidden;
 	background: #0a1a2a;
 	color: var(--ink);
@@ -2027,7 +2027,7 @@
 	right: 0;
 	width: 44px;
 	height: 44px;
-	border-radius: 10px;
+	border-radius: var(--radius-ctl);
 	border: 1px solid var(--rule);
 	background: transparent;
 	color: var(--ink);
@@ -2049,7 +2049,7 @@
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	padding: 8px 12px;
-	border-radius: 8px;
+	border-radius: var(--radius-ctl);
 	border: 1px solid var(--accent);
 	background: transparent;
 	color: var(--accent);
@@ -2119,7 +2119,7 @@
 .cp-specs div {
 	padding: 10px;
 	border: 1px solid var(--rule);
-	border-radius: 10px;
+	border-radius: var(--radius-ctl);
 	background: rgba(255, 255, 255, 0.02);
 	min-width: 0;
 }
@@ -2250,24 +2250,8 @@ body.cat-open {
 	max-width: 70ch;
 	color: #cfe3ea;
 }
-.pv-toc {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
+.pv > .jumps {
 	margin: 18px 0 28px;
-}
-.pv-toc a {
-	padding: 6px 10px;
-	border: 1px solid var(--rule);
-	border-radius: 999px;
-	text-decoration: none;
-	color: var(--ink);
-	font-size: 0.85rem;
-}
-.pv-toc a span {
-	font: 0.75rem var(--mono-font);
-	color: var(--muted);
-	margin-left: 4px;
 }
 .pv-src {
 	margin-bottom: 36px;
@@ -2356,7 +2340,7 @@ body.cat-open {
 .gal-x {
 	width: 40px;
 	height: 40px;
-	border-radius: 10px;
+	border-radius: var(--radius-ctl);
 	border: 1px solid var(--rule);
 	background: transparent;
 	color: var(--ink);
@@ -2396,7 +2380,7 @@ body.cat-open {
 	transform: translateY(-50%);
 	width: 44px;
 	height: 64px;
-	border-radius: 10px;
+	border-radius: var(--radius-ctl);
 	border: 1px solid var(--rule);
 	background: rgba(5, 11, 20, 0.6);
 	color: var(--ink);
@@ -2587,7 +2571,7 @@ body.gal-open {
 	right: 12px;
 	width: 34px;
 	height: 34px;
-	border-radius: 10px;
+	border-radius: var(--radius-ctl);
 	border: 1px solid var(--rule);
 	background: transparent;
 	color: var(--ink);

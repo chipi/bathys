@@ -51,21 +51,32 @@ describe('See it now', () => {
 		expect(fetch).not.toHaveBeenCalled();
 	});
 
+	it('says nothing of missing values where it holds links alone', () => {
+		const link = { label: 'The ice of the newest day, on Pulse', href: '/pulse/ice' };
+		const live = { h: 'See it now', rows: [], links: [link] };
+		const { body } = render(SeeItNow, { props: { live } });
+
+		expect(body).toContain('The ice of the newest day, on Pulse');
+		expect(body).not.toContain('Live values are not available yet.');
+	});
+
 	it('gives the two rows of the sea surface temperature their figures', () => {
 		const body = box(SEA, answered(today));
 		const [temperature, departure] = values(body);
 
 		expect(temperature).toContain('18.5 °C');
-		expect(temperature).toContain('current as of 10 Mar 1999');
+		expect(temperature).toContain('As of 10 Mar 1999');
+		expect(temperature).not.toMatch(/\b(current|late) As of/);
 		expect(temperature).not.toContain('against');
 		expect(departure).toContain('+0.6 °C');
 		expect(departure).toContain('10 Mar 1999 · against 1971–2000 · NOAA OISST');
 		expect(body).not.toContain('Live values are not available yet.');
 	});
 
-	it('marks late values, and shows none where none is held', () => {
+	it('dates late values without saying so, and shows none where none is held', () => {
 		for (const value of values(box(SEA, answered(todayWith({ state: 'late' }))))) {
-			expect(value).toContain('late as of 10 Mar 1999');
+			expect(value).toContain('As of 10 Mar 1999');
+			expect(value).not.toMatch(/\b(current|late) As of/);
 		}
 		const none = box(SEA, answered(unheld));
 		expect(values(none)).toEqual(Array(2).fill('unavailable No value is held.'));

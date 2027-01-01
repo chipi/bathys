@@ -40,7 +40,7 @@ const temperature = (
 	state: 'current' | 'late' = 'current'
 ): Today => ({
 	id: 'ocean-temperature',
-	question: 'How warm is the sea today?',
+	question: 'How warm is the sea now?',
 	value: 20,
 	unit: 'degC',
 	of: null,
@@ -109,11 +109,11 @@ describe('the sentences of ocean temperature', () => {
 		expect(sentences(temperature({ 'rank-since-2020': 1, 'rank-of': 1 }))).toEqual([]);
 	});
 
-	it('say once that the value is late, and what that means', () => {
+	it('say the newest day of a late value, and not that it is late', () => {
 		expect(stateSaid(temperature({}, 'late'))).toBe(
-			'Late: the newest day is 2 March. NOAA’s files come about two days after their day; the newest one here was fetched on 4 March. The newest days are preliminary.'
+			'Newest day 2 March. The newest days are preliminary.'
 		);
-		expect(stateSaid(temperature({}))).not.toContain('Late');
+		expect(stateSaid(temperature({}, 'late'))).toBe(stateSaid(temperature({})));
 	});
 
 	it('take a missing route as a value not held', () => {
@@ -358,23 +358,10 @@ describe('our places and the floats', () => {
 		expect(stateSaid(today)).not.toContain('preliminary');
 	});
 
-	it('say a value that is behind and late in one go', () => {
+	it('say how far a late value that is behind is shown', () => {
 		const today = said({ id: 'marine-heatwaves', lag_days: 7, state: 'late' });
 
-		expect(stateSaid(today)).toBe(
-			'Shown to 2 March, a week behind the newest file (2 March). That file is late: NOAA’s usually come after about two days.'
-		);
-	});
-
-	it('say one day where a provider’s file comes a day after', () => {
-		const today = said({
-			id: 'ocean-floats',
-			state: 'late',
-			provider: 'Argo',
-			provider_delay_days: 1
-		});
-
-		expect(stateSaid(today)).toContain('Argo’s files come about one day after their day');
+		expect(stateSaid(today)).toBe('Shown to 2 March, a week behind the newest day, 2 March.');
 	});
 
 	it('draw a count standing on zero, with the marks the product states', () => {

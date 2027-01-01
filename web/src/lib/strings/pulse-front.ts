@@ -1,7 +1,7 @@
-import { averageOf, dataLate, stateLine } from './pulse-shared.ts';
+import { averageOf, stateLine } from './pulse-shared.ts';
 // The words of the Pulse page above its figures. Every number and name in them comes from the data.
 export const front = {
-	without: 'The ocean’s heat today',
+	without: 'The ocean’s heat now',
 	headline: (share: string) => `${share} the ocean is in a marine heatwave.`,
 	fraction: {
 		about: (of: string) => `About ${of}`,
@@ -80,12 +80,8 @@ export const front = {
 		anom: 'above usual',
 		peru: 'off Peru'
 	},
-	stateLine: (temperatures: string, heatwaves: string, late: boolean, day: string) =>
-		stateLine(
-			`Temperatures to ${temperatures}, heatwaves to ${heatwaves}`,
-			averageOf(1971, 2000),
-			late ? dataLate(day) : ''
-		),
+	stateLine: (temperatures: string, heatwaves: string) =>
+		stateLine(`Temperatures to ${temperatures}, heatwaves to ${heatwaves}`, averageOf(1971, 2000)),
 	years: {
 		title: 'Warmer, decade by decade',
 		line: (first: string) => `Every line is one year since ${first}`,
@@ -114,7 +110,7 @@ export const front = {
 		lead: 'How much warmer than the 1971 to 2000 average five seas were, on one scale.',
 		first: (peru: string, equator: string, year: string | null) =>
 			`${year ? `In ${year}` : 'This year'} it showed off Peru first: 2 °C above usual there on ${peru}, at the Equator on ${equator}.`,
-		below: 'Below, on the same months, today’s strong heatwaves.',
+		below: 'Below, on the same months, the strong heatwaves of the newest day.',
 		seas: {
 			peru: ['Off Peru', ''],
 			nino34: ['The Pacific at the Equator', 'where El Niño is measured'],
@@ -132,7 +128,7 @@ export const front = {
 		warmer: (value: string) => `${value} °C warmer`
 	},
 	strong: {
-		title: 'Today’s strong heatwaves',
+		title: 'Strong heatwaves now',
 		views: { name: 'How they are shown', river: 'As they grew', all: (n: string) => `All ${n}` },
 		river:
 			'The wider a stream, the more sea it covered that day. The largest are shown; heatwaves can join and split.',
@@ -172,8 +168,7 @@ export const front = {
 	foot: {
 		data: 'The data',
 		dataLine: (first: string) => `NOAA OISST v2.1, daily sea surface temperature since ${first}.`,
-		fresh: (day: string, late: boolean) =>
-			`To ${day}${late ? ', late' : ''}; the newest weeks are preliminary.`,
+		fresh: (day: string) => `To ${day}; the newest weeks are preliminary.`,
 		method: 'The method',
 		methodLine:
 			'A heatwave is at least five days in a row above the 90th percentile of the sea’s temperature for that place and date, after Hobday and others, 2016. Our version of the method is still marked a draft.',

@@ -318,7 +318,7 @@ foot. Until it runs, and where it cannot, the still stands there and the page's 
 		min-block-size: 44px;
 		min-inline-size: 44px;
 		border: 1px solid rgb(230 244 247 / 0.26);
-		border-radius: 999px;
+		border-radius: var(--radius-ctl);
 		background: rgb(2 6 12 / 0.82);
 		color: var(--ink);
 		font: 1rem var(--text-font);

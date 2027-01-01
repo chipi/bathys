@@ -100,7 +100,11 @@ export const datasets: Datasets = {
 			short_name: 'TEST SEA',
 			retrieved_at: '1999-03-05T01:30:00Z',
 			period_end: '1999-03-04',
-			state: 'current'
+			state: 'current',
+			newest_day: '1999-03-04',
+			status: 'current',
+			asks: 'weekly',
+			slow: false
 		}
 	]
 };

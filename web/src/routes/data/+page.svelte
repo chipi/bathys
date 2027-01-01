@@ -12,6 +12,12 @@
 	const text = words.sources;
 	const maps = globe.credits;
 	const CC_BY = 'https://creativecommons.org/licenses/by/4.0/';
+	const MARK = {
+		current: 'st-current',
+		waiting: 'st-late',
+		delayed: 'st-late',
+		unavailable: 'st-down'
+	} as const;
 
 	// `initial` is what a test renders in place of an answer: no request runs on the server.
 	let {
@@ -89,15 +95,31 @@
 										{entry?.licence ?? text.notListed}
 									{/if}
 								</td>
-								<td class="mono">{entry?.cadence ?? text.notListed}</td>
 							{/if}
 							<td class="mono">
+								{#if whole}
+									<span class="line">{entry?.cadence ?? text.notListed}</span>
+								{/if}
 								{#if held}
-									<StateMark state={held.state} />
-									{#if held.period_end}
+									<span class="line">
+										{whole ? text.weAsk : ''}
+										{held.asks ? text.asks[held.asks] : text.notAsked}
+									</span>
+								{/if}
+							</td>
+							<td class="mono">
+								{#if held}
+									{#if held.status}
+										<span class="line">
+											<b class={['st', MARK[held.status]]}
+												>{text.status[held.status](held.provider)}</b
+											>
+										</span>
+									{/if}
+									{#if held.newest_day}
 										<span
-											>{text.upTo}
-											<time datetime={held.period_end}>{shortDay(held.period_end)}</time></span
+											>{held.slow ? text.newestPublished : text.upTo}
+											<time datetime={held.newest_day}>{shortDay(held.newest_day)}</time></span
 										>
 									{:else}
 										<span
@@ -176,6 +198,13 @@
 		font-size: 1.3rem;
 		margin-block-end: 8px;
 	}
+	.line {
+		display: block;
+	}
+	/* A provider's name in the mark can be long. */
+	.st {
+		white-space: normal;
+	}
 	.retry {
 		min-block-size: 44px;
 		padding: 0 14px;
@@ -183,7 +212,7 @@
 		color: var(--ink);
 		background: none;
 		border: 1px solid var(--rule);
-		border-radius: var(--radius-ctl, 10px);
+		border-radius: var(--radius-ctl);
 		cursor: pointer;
 	}
 </style>

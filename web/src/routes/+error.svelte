@@ -24,7 +24,11 @@
 <main class="stub">
 	<h1>{missing ? words.notFound : words.failed}</h1>
 	<p>{missing ? words.notFoundLine : words.failedLine}</p>
-	<p><button type="button" onclick={() => search?.open()}>{shell.search.name}</button></p>
+	<p>
+		<button type="button" class="btn primary" onclick={() => search?.open()}
+			>{shell.search.name}</button
+		>
+	</p>
 	<nav aria-label={words.ways}>
 		<ul>
 			{#each ways as [path, name] (path)}
@@ -37,23 +41,12 @@
 </main>
 
 <style>
-	button {
-		min-height: 44px;
-		padding-inline: 20px;
-		font: inherit;
-		color: var(--btn-ink);
-		background: var(--btn-bg);
-		border: 0;
-		border-radius: 999px;
-		cursor: pointer;
-	}
 	li a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
 	}
-	a:focus-visible,
-	button:focus-visible {
+	a:focus-visible {
 		outline: 2px solid var(--accent);
 		outline-offset: 3px;
 	}

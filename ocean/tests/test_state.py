@@ -56,17 +56,17 @@ def test_no_value_is_unavailable_whatever_ran() -> None:
 
 @needs_db
 @pytest.mark.parametrize(
-    "days_on, state", [(0, "current"), (2, "current"), (3, "late"), (400, "late")]
+    "days_on, state", [(0, "current"), (8, "current"), (9, "late"), (400, "late")]
 )
-def test_late_once_no_run_has_succeeded_for_two_days(conn, days_on: int, state: str) -> None:
+def test_late_once_no_run_has_succeeded_for_eight_days(conn, days_on: int, state: str) -> None:
     record(conn, "succeeded", NOON.replace(hour=23, minute=59))
     today = RAN + timedelta(days=days_on)
     assert state_for(conn, JOB, today, today=today) == state
 
 
 @needs_db
-@pytest.mark.parametrize("age, state", [(0, "current"), (3, "current"), (4, "late")])
-def test_late_once_the_value_is_older_than_three_days(conn, age: int, state: str) -> None:
+@pytest.mark.parametrize("age, state", [(0, "current"), (11, "current"), (12, "late")])
+def test_late_once_the_value_is_older_than_eleven_days(conn, age: int, state: str) -> None:
     record(conn, "succeeded", NOON)
     assert state_for(conn, JOB, RAN - timedelta(days=age), today=RAN) == state
 

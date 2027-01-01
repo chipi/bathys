@@ -186,7 +186,7 @@
 		color: var(--ink);
 		background: none;
 		border: 1px solid var(--rule);
-		border-radius: var(--radius-ctl, 10px);
+		border-radius: var(--radius-ctl);
 		cursor: pointer;
 	}
 </style>

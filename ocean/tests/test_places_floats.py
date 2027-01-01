@@ -144,7 +144,7 @@ def index(folder: Path) -> Path:
 def test_the_newest_days_number_is_the_one_argo_index_stores(tmp_path: Path) -> None:
     file = index(tmp_path)
 
-    made = ocean_floats.build(tmp_path / "out", file, FETCHED, SEA)
+    made = ocean_floats.build(tmp_path / "out", [file], FETCHED, SEA)
 
     page = page_of(made)
     stored = argo.read_index(file).count
@@ -159,7 +159,7 @@ def test_the_newest_days_number_is_the_one_argo_index_stores(tmp_path: Path) -> 
     assert (cells_of == 1).sum() == 18
 
     built.point(tmp_path / "out", made, 1)
-    assert ocean_floats.build(tmp_path / "out", file, FETCHED, SEA).rev == made.rev
+    assert ocean_floats.build(tmp_path / "out", [file], FETCHED, SEA).rev == made.rev
 
 
 def test_places_shows_the_settled_day_and_keeps_the_newest_apart(tmp_path: Path) -> None:
@@ -204,7 +204,7 @@ def test_floats_says_how_many_dots_are_older_than_the_floats_newest_report(tmp_p
     ]
     file = synthetic.argo_index(tmp_path / "index.txt.gz", lines, updated=newest, compress=True)
 
-    page = page_of(ocean_floats.build(tmp_path / "out", file, FETCHED, SEA))
+    page = page_of(ocean_floats.build(tmp_path / "out", [file], FETCHED, SEA))
 
     facts = {f.key: f.value for f in page.today.facts}
     assert facts == {"without-position": 0, "older-position": 1}

@@ -87,16 +87,14 @@ describe('the state mark of a day', () => {
 		record: { dataset_id: 'd', credit_text: 'c' } as never
 	};
 
-	it('stands on the newest day and on no other', () => {
-		for (const past of [false, true]) {
-			const bodies = [
-				render(Legend, { props: { layer: shown, past } }).body,
-				render(Readout, { props: { layer: shown, at: { lat: 0.1, lon: 0.1 }, past } }).body
-			];
-			for (const body of bodies) {
-				expect(body.includes('st-current'), String(past)).toBe(!past);
-				expect(body).toContain('as of 4 Mar 1999');
-			}
+	it('is on no day, and the date stands', () => {
+		const bodies = [
+			render(Legend, { props: { layer: shown } }).body,
+			render(Readout, { props: { layer: shown, at: { lat: 0.1, lon: 0.1 } } }).body
+		];
+		for (const body of bodies) {
+			expect(body).not.toContain('st-current');
+			expect(body).toContain('As of 4 Mar 1999');
 		}
 	});
 });

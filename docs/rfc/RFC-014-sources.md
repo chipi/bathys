@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.20  
+> **Status** · Draft v0.21  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -85,11 +85,11 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 
 | Dataset | Fetched from | How often | Job | Table (TA §contracts/data-dictionary) | Route (TA §contracts/route-table) | Rights as BA-03 records them | In V1 |
 |---|---|---|---|---|---|---|---|
-| Sea surface temperature, NOAA OISST v2.1 | NCEI daily NetCDF files | Daily; preliminary after about 2 days, final after about 2.5 weeks | `oisst.daily`, then `oisst.aggregate` | `ocean_observation`, `ocean_region_value`; the day files | 1, 2, 7, 22, 25 | Show: yes, with the NOAA CDR credit | Yes, from 2020 (D93); the baseline years read once (D94) |
-| Marine heatwaves, derived from OISST | Nothing fetched | Daily | `heatwave.climatology` once, then `heatwave.detect` | `ocean_climatology`, `ocean_detection_day`, `ocean_event`, `ocean_event_day`, `ocean_event_status`, `ocean_region_value` | 1, 4, 5, 6, 7, 8 | "Follows the inputs: to verify" (§4.3); the one input is read and showable | Yes, from 2020 (D93, D94), under both baselines (D37), once the method's open numbers are settled |
-| Bleaching heat stress, NOAA Coral Reef Watch 5 km v3.1 | NOAA STAR NetCDF files: daily, monthly and annual | Daily | `reef-heat` | Files and a published bundle | 28, 29 | Show: yes, "NOAA Coral Reef Watch" (read again 30 December 2026, below) | Built for our reefs; alerts by region are not |
+| Sea surface temperature, NOAA OISST v2.1 | Daily NetCDF files from NOAA's public cloud copy, the bucket `noaa-cdr-sea-surface-temp-optimum-interpolation-pds` | Weekly, every day since the last run; preliminary after about 2 days, final after about 2.5 weeks | `oisst.daily`, then `oisst.aggregate` | `ocean_observation`, `ocean_region_value`; the day files | 1, 2, 7, 22, 25 | Show: yes, with the NOAA CDR credit | Yes, from 2020 (D93); the baseline years read once (D94) |
+| Marine heatwaves, derived from OISST | Nothing fetched | Weekly, day by day | `heatwave.climatology` once, then `heatwave.detect` | `ocean_climatology`, `ocean_detection_day`, `ocean_event`, `ocean_event_day`, `ocean_event_status`, `ocean_region_value` | 1, 4, 5, 6, 7, 8 | "Follows the inputs: to verify" (§4.3); the one input is read and showable | Yes, from 2020 (D93, D94), under both baselines (D37), once the method's open numbers are settled |
+| Bleaching heat stress, NOAA Coral Reef Watch 5 km v3.1 | NOAA STAR NetCDF files: daily, monthly and annual | Weekly | `reef-heat` | Files and a published bundle | 28, 29 | Show: yes, "NOAA Coral Reef Watch" (read again 30 December 2026, below) | Built for our reefs; alerts by region are not |
 | Tropical cyclones, NOAA IBTrACS | NCEI files; access to verify | To verify; the mock-up says weekly | `ibtracs.update` | `ocean_event` | 4, 5 | To verify (terms unclear) | Absent until the terms are read (D19) |
-| Sea ice of both poles, NSIDC Sea Ice Index version 4 (G02135) | The provider's HTTPS tree of daily tables, regional tables and daily GeoTIFF maps | Daily | `sea-ice` | Files and a published bundle | 28, 29 | Show: yes, with the citation the provider asks (read and decided 30 December 2026, below) | Yes |
+| Sea ice of both poles, NSIDC Sea Ice Index version 4 (G02135) | The provider's HTTPS tree of daily tables, regional tables and daily GeoTIFF maps | Weekly | `sea-ice` | Files and a published bundle | 28, 29 | Show: yes, with the citation the provider asks (read and decided 30 December 2026, below) | Yes |
 | Ocean climatology, NOAA World Ocean Atlas 2023 | NCEI's data server, one field at a time | With a new edition | `sea-slices` | Files and a published bundle | 28, 30 | "Openly available to the public", acknowledgement asked (below) | Built |
 | Relief for the cuts, NOAA ETOPO1 | An ERDDAP server of NOAA | Once | `sea-slices` | The same | 28, 30 | Public domain | Built |
 | Argo mapped by Roemmich and Gilson | The files of the Scripps site | Monthly | `sea-this-month`, `sea-under` | Files and a published bundle | 28, 30 | Argo data free without restriction, acknowledgement asked (below) | Built; shown only where `dataset-show` says yes |
@@ -97,7 +97,7 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 | Global mean sea level, University of Colorado | The newest release's file named on its home page | A few times a year | `slow-records` | The same | 28 | No licence named. To verify | The same |
 | Surface carbon at station ALOHA, Hawaii Ocean Time-series | The data product file | Yearly | `slow-records` | The same | 28 | No licence named, citation asked. To verify | The same |
 | Named seas, Marine Regions IHO sea areas | One load of the provider's file | Rarely | `regions.load` | `ocean_region` | 4, 5, 6 (names) | Derived values with credit; the shapes are not offered | Yes |
-| Argo float positions | Global profile index, Ifremer GDAC | Daily | `argo.index` | `ocean_float` | 10 | Show: yes, CC BY 4.0, with the programme's sentence and the DOI (below) | Yes; on the Globe a layer off by default (D105) |
+| Argo float positions | Global profile index, Ifremer GDAC | Twice a week | `argo.index` | `ocean_float` | 10 | Show: yes, CC BY 4.0, with the programme's sentence and the DOI (below) | Yes; on the Globe a layer off by default (D105) |
 | Species occurrences, OBIS | OBIS API v3 | Weekly in the mock-up; "on demand" in BA-03 | `obis.occurrences` | `ocean_sighting`, `ocean_place_record` | 9, 11 | Conditional, per dataset. Non-commercial records are shown with the licence named (D16; BA-04 OQ-47) | Yes, licence stored per dataset |
 | Species names, WoRMS | WoRMS REST, when a card is written | On edit | None in V1 | None; names live in the species files | None | Names: yes with credit. Images: non-commercial, share-alike | Yes, as a cited source |
 | Protected areas, WDPA | Monthly bulk download | Monthly | `wdpa.monthly` | `ocean_protected_area`, then tiles | 7, 14; tiles (RFC-011) | Shown on the globe only, never redistributed; no commercial use without written permission | Absent until the provider's current terms are read in full and the reading is written down (D51) |
@@ -207,6 +207,19 @@ positions come from the live index, which carries no snapshot key, so the bare
 DOI is given with the index's date. The pages as read are in
 [the terms note](../research/2026-12-26-argo-and-oisst-terms.md).
 
+### Where the daily temperature files come from
+
+NCEI's file server asks automated readers, in its `robots.txt`, to stay out of the folder that holds them. NOAA gives
+the same files for open use in a public cloud bucket, so that is the one address asked, and nothing falls back to the
+file server when the bucket is behind. On 1 January 2027 all 16,411 final files of 1981 to 7 December 2026 in the
+bucket had the size of the file held from the server, and 400 taken at random had its checksum. A day that is not in
+the bucket yet is taken by a later run; five days in a row missing, all over 21 days old, fail the feed.
+
+Ocean heat has no other address than that server's, which its product page links to. It is asked four times a year, as
+often as it changes, for its few small files by name.
+
+The sea ice files are read by script from the address NSIDC's own help page gives for it.
+
 ### How the Argo positions are read
 
 The one file read is the profile index of the Global Data Assembly Centres,
@@ -214,7 +227,9 @@ The one file read is the profile index of the Global Data Assembly Centres,
 separated line per profile (Argo user's manual, "Index of profiles"). No
 profile file and no trajectory is read, so no depth, temperature, salinity or
 track is held. `argo-index`, a step of `feed.floats` (ADR-033) or run by hand, downloads it, or reads a copy given
-with `--file`; either way the file is kept unchanged with a manifest line. From
+with `--file`; either way the file is kept unchanged with a manifest line. The whole index is downloaded once in 28
+days. In between, the centre's own `ar_index_this_week_prof.txt`, the lines changed in the last seven days, is read over
+it, and its lines replace the index's for the same profiles. From
 each line come the float's number, in the file path, and the profile's time and
 position. A line without a position (blank, or the fill value 99999) places no
 float; a line with an impossible date or position is counted and skipped, and
@@ -657,6 +672,9 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.21 · 2027-01-01 · Less is asked of the providers: the Argo index whole once in 28 days and the week's list in
+  between, a final temperature file only from its fourteenth day, every source once a week, the
+  floats twice, ocean heat four times a year. The temperature comes from NOAA's public cloud copy, never from the folder closed to automated readers.
 - v0.20 · 2027-01-01 · Each source is run by a feed on the platform's worker, and its numbers by period are held in
   `ocean_series_value` (ADR-033; TA §contracts/scheduled-jobs).
 - v0.19 · 2026-12-30 · Sea ice: the source, its terms as read, and the job `sea-ice`. Reef heat: the files read, the job

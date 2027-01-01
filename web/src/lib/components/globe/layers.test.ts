@@ -78,16 +78,18 @@ describe('the legend', () => {
 
 		expect(words).toContain('Difference from normal (1971–2000)');
 		expect(words).toContain('°C');
-		expect(words).toContain('current as of 4 Mar 1999');
+		expect(words).toContain('As of 4 Mar 1999');
+		expect(words).not.toMatch(/\b(current|late) As of/);
 		expect(words).toContain('test-oisst : citation and licence TEST CREDIT');
 		expect(legend(shown())).toContain('href="https://example.org/a.nc"');
 	});
 
-	it('marks a late day', () => {
+	it('dates a late day without saying so', () => {
 		const body = legend(shown({ state: 'late' }));
 
-		expect(body).toContain('st-late');
-		expect(text(body)).toContain('late as of 4 Mar 1999');
+		expect(body).not.toContain('st-late');
+		expect(text(body)).toContain('As of 4 Mar 1999');
+		expect(text(body)).not.toMatch(/\b(current|late) As of/);
 	});
 
 	it.each([
@@ -117,8 +119,9 @@ describe('the read-out', () => {
 		expect(words).toContain('Sea surface temperature 1.1 °C');
 		expect(words).toContain('Difference from normal (1971–2000) −6.5 °C');
 		expect(words).toContain('0.125° N, 179.875° E');
-		expect(words).toContain('current as of 4 Mar 1999');
-		expect(words).toContain('current as of 4 Mar 1999 · test-oisst');
+		expect(words).toContain('As of 4 Mar 1999');
+		expect(words).not.toMatch(/\b(current|late) As of/);
+		expect(words).toContain('As of 4 Mar 1999 · test-oisst');
 		expect(words).not.toContain('Ice');
 	});
 

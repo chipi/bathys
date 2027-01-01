@@ -136,7 +136,7 @@
 		color: var(--ink);
 		background: transparent;
 		border: 1px solid var(--rule);
-		border-radius: 8px;
+		border-radius: var(--radius-ctl);
 		padding: 6px 10px;
 		min-block-size: 36px;
 		cursor: pointer;

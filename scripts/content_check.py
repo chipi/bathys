@@ -15,6 +15,7 @@ from referencing import Registry, Resource
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content_store  # noqa: E402
 import roots  # noqa: E402
+import standing  # noqa: E402
 
 SINGLE_FILES = (
     "glossary",
@@ -25,6 +26,7 @@ SINGLE_FILES = (
     "data-views",
     "science",
     "lists",
+    "standing",
 )
 RESERVED = "all-rights-reserved"
 IDENTIFICATION = "identification-thumbnail"
@@ -344,7 +346,7 @@ BRACKETS = re.compile(r"\(([^()]*)\)")
 NOT_OURS = frozenset("quoted quote sources source-names citations url id page reviewed".split())
 # Of the records of pictures and drawings only these are words a page shows about the subject.
 RECORD_WORDS = frozenset("alt caption name look note".split())
-NOT_SHOWN = frozenset("checks.json lens.json order.json pictures.exempt.json".split())
+NOT_SHOWN = frozenset("checks.json lens.json order.json pictures.exempt.json standing.json".split())
 
 
 def imperial_alone(text):
@@ -1593,6 +1595,24 @@ class Check:
             message = f"{field}: '{figure}' has no metric figure before it: {sentence}"
             self.fault(where, message, "figure")
 
+    def standing(self, where, document):
+        """Held against the texts once all of them are read (``standing_sentences``)."""
+
+    def standing_sentences(self):
+        """The list of what is true only for now names each such sentence of ours and no other."""
+        if self.singles.get("standing", []) is None:
+            return
+        documents = [(f"{kind}/{stem}", found) for (kind, stem), found in self.entries.items()]
+        documents += list(self.singles.items())
+        spoken = [
+            (piece, sentence)
+            for piece, document in documents
+            if document is not None
+            for sentence in standing.speaking_of_now(f"{piece.rpartition('/')[2]}.json", document)
+        ]
+        for message in standing.list_faults(self.singles.get("standing", []), spoken):
+            self.fault("content/standing.json", message, "figure")
+
     def promises(self):
         """A text that says a piece is still to come, when that piece is there in full."""
         titles = {
@@ -1722,6 +1742,7 @@ class Check:
                 getattr(self, name.replace("-", "_"))(f"content/{name}.json", document)
                 self.metric_first(f"content/{name}.json", f"{name}.json", document)
         self.promises()
+        self.standing_sentences()
         self.declared()
 
     def summary(self):

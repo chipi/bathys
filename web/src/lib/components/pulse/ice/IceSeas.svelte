@@ -4,7 +4,7 @@ for that day. -->
 	import { ice as words } from '#lib/strings/pulse-ice.ts';
 	import Reader from '../chart/Reader.svelte';
 	import { nearestIndex } from '../chart/read.ts';
-	import { late, longDay, month, shortDay } from '../front/front.ts';
+	import { longDay, month, shortDay } from '../front/front.ts';
 	import type { EvidenceRecord } from '#lib/api.ts';
 	import { linePath } from './draw.ts';
 	import { EDGE, MISSING } from './missing.ts';
@@ -13,12 +13,10 @@ for that day. -->
 	let {
 		data,
 		evidence,
-		now,
 		onward = []
 	}: {
 		data: IceData;
 		evidence: EvidenceRecord | null;
-		now: number;
 		onward?: { kind: 'article' | 'story'; href: string; title: string }[];
 	} = $props();
 
@@ -149,7 +147,6 @@ for that day. -->
 		{words.where.foot(...data.baseline)}
 		{words.strip.basis(longDay(data.shown), shortDay(data.shown), ...data.baseline)}
 		{words.strip.counted}
-		{#if now > 0 && late(data.shown, now)}{words.where.late(longDay(data.shown))}{/if}
 	</p>
 	{#if evidence}
 		<p class="source">

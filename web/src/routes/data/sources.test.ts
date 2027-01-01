@@ -67,17 +67,43 @@ describe('the table of datasets', () => {
 	it('shows what the route answers where there is no snapshot', () => {
 		const body = page(answered(datasets));
 
-		expect(cells(body)).toEqual(['TEST SEA', 'B', 'current to 4 Mar 1999']);
+		expect(cells(body)).toEqual(['TEST SEA', 'B', 'once a week', 'up to date to 4 Mar 1999']);
 		expect(body).not.toContain(EMPTY);
 	});
 
-	it('marks a late and an unavailable source', () => {
-		for (const state of ['late', 'unavailable'] as const) {
-			const [held] = datasets.datasets;
-			const body = page(answered({ datasets: [{ ...held, state }] }));
+	it.each([
+		['current', 'up to date', 'st-current'],
+		['waiting', 'waiting for B', 'st-late'],
+		['delayed', 'update delayed', 'st-late'],
+		['unavailable', 'unavailable', 'st-down']
+	] as const)('says of a %s source “%s”', (status, words, mark) => {
+		const [held] = datasets.datasets;
+		const body = page(answered({ datasets: [{ ...held, status }] }));
 
-			expect(cells(body)[2]).toBe(`${state} to 4 Mar 1999`);
-		}
+		expect(cells(body)[3]).toBe(`${words} to 4 Mar 1999`);
+		expect(body).toContain(mark);
+	});
+
+	it('gives only the newest day where a source cannot be late', () => {
+		const [held] = datasets.datasets;
+		const body = page(answered({ datasets: [{ ...held, status: null, asks: 'edition' }] }));
+
+		expect(cells(body).slice(2)).toEqual(['with a new edition', 'to 4 Mar 1999']);
+		expect(body).not.toContain('class="st ');
+	});
+
+	it.each([
+		['weekly', 'once a week'],
+		['twice-weekly', 'twice a week'],
+		['quarterly', 'four times a year'],
+		[null, 'not again']
+	] as const)('says how often it asks: %s', (asks, words) => {
+		const [held] = datasets.datasets;
+
+		expect(cells(page(answered({ datasets: [{ ...held, asks }] })))[2]).toBe(words);
+		expect(cells(page(answered({ datasets: [{ ...held, asks }] }), [sea]))[3]).toBe(
+			`daily we ask ${words}`
+		);
 	});
 
 	it('keeps the line where the route gives nothing or fails, and offers a retry', () => {
@@ -98,8 +124,8 @@ describe('the table of datasets', () => {
 			'Sea',
 			'B',
 			'test licence ↗',
-			'daily',
-			'current to 4 Mar 1999',
+			'daily we ask once a week',
+			'up to date to 4 Mar 1999',
 			'provider ↗'
 		]);
 		expect(body).toContain('href="https://example.org/sea"');
@@ -108,7 +134,7 @@ describe('the table of datasets', () => {
 	it('leaves freshness unavailable for a snapshot entry the route omits', () => {
 		const body = page(answered({ datasets: [] }), [sea]);
 
-		expect(cells(body)[4]).toBe('unavailable');
+		expect(cells(body).slice(3, 5)).toEqual(['daily', 'unavailable']);
 	});
 
 	it('reads no snapshot where the file is not there', () => {
@@ -116,31 +142,44 @@ describe('the table of datasets', () => {
 		expect(load()).toEqual({ snapshot: [] });
 	});
 
-	it('dates freshness by the end of the period held, not by the retrieval', () => {
+	it('dates freshness by the newest day held, not by the retrieval or the period’s end', () => {
 		const [held] = datasets.datasets;
-		const late = { ...held, state: 'late' as const, retrieved_at: '1999-09-09T00:00:00Z' };
+		const slow = {
+			...held,
+			status: 'waiting' as const,
+			period_end: '1999-12-31',
+			retrieved_at: '1999-09-09T00:00:00Z'
+		};
 
 		for (const snapshot of [[], [sea]]) {
-			const body = page(answered({ datasets: [late] }), snapshot);
+			const body = page(answered({ datasets: [slow] }), snapshot);
 
-			expect(text(body)).toContain('late to 4 Mar 1999');
+			expect(text(body)).toContain('waiting for B to 4 Mar 1999');
+			expect(body).not.toContain('31 Dec');
 			expect(body).not.toContain('9 Sept');
 			expect(body).not.toContain('9 Sep');
 		}
 	});
 
-	it('says retrieved where the route gives no period', () => {
+	it('says a slow source’s day is the newest published, so that its age is no fault', () => {
 		const [held] = datasets.datasets;
-		const body = page(answered({ datasets: [{ ...held, period_end: null }] }));
+		const body = page(answered({ datasets: [{ ...held, slow: true }] }));
 
-		expect(text(body)).toContain('current retrieved 5 Mar 1999');
+		expect(cells(body)[3]).toBe('up to date newest published: 4 Mar 1999');
+	});
+
+	it('says retrieved where the route gives no day', () => {
+		const [held] = datasets.datasets;
+		const body = page(answered({ datasets: [{ ...held, newest_day: null }] }));
+
+		expect(text(body)).toContain('up to date retrieved 5 Mar 1999');
 	});
 
 	it('has the columns the route can fill, and promises no more, without a snapshot', () => {
 		const body = page(answered(datasets));
 
-		expect(headings(body)).toEqual(['Source', 'Provider', 'Freshness']);
-		expect(cells(body)).toHaveLength(3);
+		expect(headings(body)).toEqual(['Source', 'Provider', 'We ask', 'Freshness']);
+		expect(cells(body)).toHaveLength(4);
 		expect(body).not.toMatch(/licence|where to get it|not listed/);
 	});
 
@@ -151,7 +190,7 @@ describe('the table of datasets', () => {
 			'Source',
 			'Provider',
 			'Licence',
-			'Cadence',
+			'Published, we ask',
 			'Freshness',
 			'Get it'
 		]);

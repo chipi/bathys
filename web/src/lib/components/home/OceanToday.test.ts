@@ -22,7 +22,7 @@ const text = (body: string) =>
 		.replace(/\s+/g, ' ');
 const order = (body: string) => [...body.matchAll(/data-figure="([^"]+)"/g)].map((m) => m[1]);
 
-describe('the ocean today', () => {
+describe('the ocean lately', () => {
 	it('is prerendered as unavailable, with no number of a route and no request', () => {
 		const fetch = vi.fn();
 		vi.stubGlobal('fetch', fetch);
@@ -32,7 +32,7 @@ describe('the ocean today', () => {
 
 		expect(shown).toContain('unavailable OISST v2.1');
 		expect(shown).toContain('No figure is loaded yet.');
-		expect(shown).not.toMatch(/°C|\d{4} ·|as of/);
+		expect(shown).not.toMatch(/°C|\d{4} ·|As of/);
 		expect(fetch).not.toHaveBeenCalled();
 	});
 
@@ -43,15 +43,17 @@ describe('the ocean today', () => {
 		expect(order(body)).toEqual(['sst_anomaly', 'sst']);
 		expect(shown).toContain('+0.6 °C');
 		expect(shown).toContain('18.5 °C');
-		expect(shown.match(/current as of 10 Mar 1999 · NOAA OISST/g)).toHaveLength(2);
+		expect(shown.match(/As of 10 Mar 1999 · NOAA OISST/g)).toHaveLength(2);
+		expect(shown).not.toMatch(/\b(current|late) As of/);
 		expect(shown).toContain('+0.21 °C on a week earlier');
 		expect(shown).not.toContain('No figure is loaded yet.');
 	});
 
-	it('marks a late figure and keeps its day', () => {
+	it('keeps the day of a late figure and does not say that it is late', () => {
 		const shown = text(block(answered(todayWith({ state: 'late' }))));
 
-		expect(shown.match(/late as of 10 Mar 1999/g)).toHaveLength(2);
+		expect(shown.match(/As of 10 Mar 1999/g)).toHaveLength(2);
+		expect(shown).not.toMatch(/\b(current|late) As of/);
 	});
 
 	it('shows no number where no value is held', () => {
@@ -86,7 +88,7 @@ describe('the ocean today', () => {
 		expect(shown).toContain('Share of the ocean in a marine heatwave');
 		expect(shown).toContain('48.1%');
 		expect(shown).toContain('−0.2 points on a week earlier');
-		expect(shown).toContain('current as of 3 Mar 1999 · against 1982–2011 · NOAA OISST');
+		expect(shown).toContain('As of 3 Mar 1999 · against 1982–2011 · NOAA OISST');
 		expect(body).toContain('href="/science/temperature/baselines"');
 		expect(body).toContain('It can change once');
 	});

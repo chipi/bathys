@@ -19,9 +19,25 @@ export const data = {
 		bareLine:
 			"Every dataset Bathys shows, who made it and how fresh it is. Bathys shows and credits. A day's values reach your browser only where a dataset's terms allow it, and Bathys offers no downloads.",
 		table: 'Datasets',
-		columns: ['Source', 'Provider', 'Licence', 'Cadence', 'Freshness', 'Get it'],
-		bareColumns: ['Source', 'Provider', 'Freshness'],
+		columns: ['Source', 'Provider', 'Licence', 'Published, we ask', 'Freshness', 'Get it'],
+		bareColumns: ['Source', 'Provider', 'We ask', 'Freshness'],
 		upTo: 'to',
+		newestPublished: 'newest published:',
+		status: {
+			current: () => 'up to date',
+			waiting: (provider: string) => `waiting for ${provider}`,
+			delayed: () => 'update delayed',
+			unavailable: () => 'unavailable'
+		},
+		// Beside what the provider publishes the two are told apart by these words.
+		weAsk: 'we ask',
+		asks: {
+			weekly: 'once a week',
+			'twice-weekly': 'twice a week',
+			quarterly: 'four times a year',
+			edition: 'with a new edition'
+		},
+		notAsked: 'not again',
 		retrieved: 'retrieved',
 		empty: 'The list of datasets is not available yet.',
 		notListed: 'not listed',

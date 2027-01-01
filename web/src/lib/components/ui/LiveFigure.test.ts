@@ -31,12 +31,12 @@ describe('a figure that arrives at run time', () => {
 		expect(html({ phase: 'asking' })).toContain('aria-busy="true"');
 	});
 
-	it('shows a current value with its unit, day, state, source and change', () => {
+	it('shows a current value with its unit, day, source and change, and no state', () => {
 		const shown = text(html({ figure: sst, evidence: today.evidence }));
 
 		expect(shown).toContain('18.5 °C');
-		expect(shown).toContain('current as of 10 Mar 1999');
-		expect(shown).toContain('as of 10 Mar 1999 · NOAA OISST v2.1');
+		expect(shown).not.toMatch(/\b(current|late) As of/);
+		expect(shown).toContain('As of 10 Mar 1999 · NOAA OISST v2.1');
 		expect(shown).toContain('+0.50 °C on a week earlier');
 	});
 
@@ -61,10 +61,11 @@ describe('a figure that arrives at run time', () => {
 		expect(body).toContain('href="https://example.org/test-data/test-source-1999-03-03.nc"');
 	});
 
-	it('keeps the day of a late value', () => {
+	it('keeps the day of a late value and does not say that it is late', () => {
 		const shown = text(html({ figure: { ...sst, state: 'late' }, evidence: today.evidence }));
 
-		expect(shown).toContain('late as of 10 Mar 1999');
+		expect(shown).toContain('As of 10 Mar 1999');
+		expect(shown).not.toMatch(/\b(current|late) As of/);
 		expect(shown).toContain('18.5 °C');
 	});
 

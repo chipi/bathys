@@ -38,10 +38,10 @@ export const NOAA_RONI = {
 
 export const watch = {
 	name: 'What we watch',
-	line: 'Questions about the sea, each with today’s answer and a page that says how it is made and how far to trust it.',
+	line: 'Questions about the sea, each with its newest answer and a page that says how it is made and how far to trust it.',
 	sources: 'Sources and credits',
 	tabs: 'Data',
-	lede: 'From the ocean’s temperature to marine heatwaves: each question has today’s answer, and a page that says how it is made and how far to trust it.',
+	lede: 'From the ocean’s temperature to marine heatwaves: each question has its newest answer, and a page that says how it is made and how far to trust it.',
 	block: 'What Bathys makes of these sources.',
 	blockAll: 'All of them, with their drawings',
 	states: {
@@ -53,22 +53,12 @@ export const watch = {
 	upTo: (day: string) => `To ${day}`,
 	preliminary: 'preliminary',
 	behind: 'a week behind the newest day',
-	late: (day: string) => `Late: the newest day is ${day}.`,
-	// Over the list, in one line, only what is late.
-	lateOne: (provider: string, day: string) => `Late: ${provider}’s newest day is ${day}.`,
-	lateMany: (items: { provider: string; day: string }[]) =>
-		`Late: ${items.map((one) => `${one.provider} to ${one.day}`).join(', ')}.`,
 	newest: (day: string) => `Newest day ${day}.`,
 	shownBehind: (day: string, newest: string) =>
 		`Shown to ${day}, a week behind the newest day, ${newest}.`,
-	shownBehindLate: (day: string, newest: string, provider: string, days: string) =>
-		`Shown to ${day}, a week behind the newest file (${newest}). That file is late: ${provider}’s usually come after about ${days} ${days === 'one' ? 'day' : 'days'}.`,
 	canRise: 'The newest counts can still rise as late reports arrive.',
 	stillRising: 'counts can still rise',
 	version: (version: string) => `Version: ${version}`,
-	arrives: (provider: string, days: string, day: string | null) =>
-		`${provider}’s files come about ${days} ${days === 'one' ? 'day' : 'days'} after their day` +
-		(day ? `; the newest one here was fetched on ${day}.` : '.'),
 	notBleaching: 'This is heat, not observed bleaching.',
 	sections: {
 		time: 'Through time',
@@ -157,7 +147,7 @@ export const watch = {
 		areas: (day: string) => `areas on ${day}`,
 		mostReefs: 'Most reefs at 8 or more',
 		inYear: (year: number) => `in ${year}, the most of any year since 1986`,
-		highestNow: 'Highest at one reef today',
+		highestNow: 'Highest at one reef',
 		highestYear: (year: number) => `Highest at one reef in ${year}`,
 		tropics: 'All the tropical sea',
 		tropicsSaid: 'between 30° north and south has 4 heat weeks or more',
@@ -201,9 +191,9 @@ export const watch = {
 export const watched: Record<WatchId, Words> = {
 	'ocean-temperature': {
 		name: 'Ocean temperature',
-		question: 'How warm is the sea today?',
+		question: 'How warm is the sea now?',
 		unit: '',
-		line: 'The temperature of the sea’s surface today, how it is made from satellites, ships, buoys and floats, and what it cannot tell you.',
+		line: 'The temperature of the sea’s surface now, how it is made from satellites, ships, buoys and floats, and what it cannot tell you.',
 		where: [
 			{
 				href: '/pulse',
@@ -211,11 +201,11 @@ export const watched: Record<WatchId, Words> = {
 				line: 'Further down the page: the years since 1982 and the warmth above usual.'
 			},
 			{ href: '/globe', label: 'Globe', line: 'The day’s temperature as a map, large.' },
-			{ href: '/', label: 'Home, the ocean today', line: 'The day’s global temperature.' },
+			{ href: '/', label: 'Home, the ocean lately', line: 'The day’s global temperature.' },
 			{
 				href: '/science/temperature/sst',
 				label: 'Science, sea surface temperature',
-				line: 'What the number is, with today’s value beside it.'
+				line: 'What the number is, with its newest value beside it.'
 			}
 		],
 		steps: [
@@ -276,7 +266,7 @@ export const watched: Record<WatchId, Words> = {
 		name: 'Marine heatwaves',
 		question: 'Where is the sea unusually hot?',
 		unit: 'of the ocean',
-		line: 'How much of the ocean is in a marine heatwave today, what counts as one, and what the number cannot tell you.',
+		line: 'How much of the ocean is in a marine heatwave now, what counts as one, and what the number cannot tell you.',
 		where: [
 			{
 				href: '/pulse',
@@ -288,7 +278,7 @@ export const watched: Record<WatchId, Words> = {
 				label: 'Science, marine heatwaves',
 				line: 'What one is, with the share beside it.'
 			},
-			{ href: '/', label: 'Home, the ocean today', line: 'The share of the day.' },
+			{ href: '/', label: 'Home, the ocean lately', line: 'The share of the day.' },
 			{
 				href: '/atlas/place',
 				label: 'Atlas, the places',
@@ -350,7 +340,7 @@ export const watched: Record<WatchId, Words> = {
 		name: 'El Niño watch',
 		question: 'Is the Pacific running hot?',
 		unit: 'off Peru',
-		line: 'How warm the sea off Peru and along the Equator is today, how this year stands beside 1997, and what Bathys counts as an El Niño.',
+		line: 'How warm the sea off Peru and along the Equator is now, how this year stands beside 1997, and what Bathys counts as an El Niño.',
 		where: [
 			{
 				href: '/pulse',
@@ -430,7 +420,7 @@ export const watched: Record<WatchId, Words> = {
 		name: 'The seas',
 		question: 'How warm is each sea?',
 		unit: '',
-		line: 'How far the Caribbean, the Mediterranean, the sea off Peru, the middle of the Pacific and the whole ocean are from their usual today.',
+		line: 'How far the Caribbean, the Mediterranean, the sea off Peru, the middle of the Pacific and the whole ocean are from their usual now.',
 		where: [
 			{
 				href: '/pulse',
@@ -477,10 +467,10 @@ export const watched: Record<WatchId, Words> = {
 		cited: 'The seas'
 	},
 	'places-today': {
-		name: 'Our places today',
+		name: 'Our places in heatwaves',
 		question: 'What is the sea doing at our places?',
 		unit: 'places',
-		line: 'How many of the places Bathys writes about are in a marine heatwave today, how that is told, and what it cannot say.',
+		line: 'How many of the places Bathys writes about are in a marine heatwave now, how that is told, and what it cannot say.',
 		where: [
 			{
 				href: '/atlas/place',

@@ -4,11 +4,10 @@
 	import type { Snippet } from 'svelte';
 	import Citation from '#lib/components/ui/Citation.svelte';
 	import { front } from '#lib/strings/pulse-front.ts';
-	import { late, longDay } from './front.ts';
+	import { longDay } from './front.ts';
 
 	let {
 		last,
-		now,
 		evidence,
 		baselines,
 		article,
@@ -17,7 +16,6 @@
 	}: {
 		// The day's data, where it has arrived.
 		last: string | null;
-		now: number;
 		evidence: EvidenceRecord | null;
 		baselines: string | null;
 		article: string;
@@ -34,7 +32,7 @@
 		<section>
 			<h3>{words.data}</h3>
 			<p>{words.dataLine('1982')}</p>
-			{#if last}<p>{words.fresh(longDay(last), now > 0 && late(last, now))}</p>{/if}
+			{#if last}<p>{words.fresh(longDay(last))}</p>{/if}
 		</section>
 		<section>
 			<h3>{words.method}</h3>

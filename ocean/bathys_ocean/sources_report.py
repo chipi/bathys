@@ -17,8 +17,9 @@ from sqlalchemy.engine import Connection
 from . import feeds, interactive_build as built, products, record_forms, records, values
 from .tables import ocean_float_count, ocean_record, ocean_region_value
 
-#: A daily feed that has not succeeded for two days is late; a weekly one, for eight.
-LATE = {"day": timedelta(days=2), "week": timedelta(days=8)}
+#: A daily feed that has not succeeded for two days is late; a weekly one, for eight; one of four
+#: times a year, for 95.
+LATE = {"day": timedelta(days=2), "week": timedelta(days=8), "quarter": timedelta(days=95)}
 #: The platform's row of an attempt: ``job:{entry}:{slot}:{attempt}``.
 RUNS = text("SELECT natural_id, status FROM corpus.ingestion_runs WHERE job_kind = :kind")
 
@@ -45,16 +46,17 @@ def _reef_day(conn: Connection) -> date | None:
 
 
 #: How the newest day a feed holds is read, and how many days old it may be before its source is
-#: quiet: what the provider's own pace gives, and some more.
+#: quiet: what the provider's own pace gives, and some more. The atlas has none: its numbers are
+#: averages of decades, and a new edition takes years.
 SOURCES: dict[str, tuple[Callable[[Connection], date | None], int]] = {
     "feed.sea-level": (_newest("sea-level", _of_fraction), 200),
     "feed.ocean-heat": (_newest("heat-700-quarter", _of_fraction), 300),
     "feed.acidity": (_newest("aloha-ph"), 1000),
     "feed.deep-sea": (_newest("equator-warmest", lambda p: record_forms._month(p)[2]), 80),
-    "feed.floats": (_column(ocean_float_count.c.window_last), 5),
-    "feed.temperature": (_column(ocean_region_value.c.day), 5),
-    "feed.sea-ice": (_newest("sea-ice-extent-N"), 7),
-    "feed.reef-heat": (_reef_day, 7),
+    "feed.floats": (_column(ocean_float_count.c.window_last), 9),
+    "feed.temperature": (_column(ocean_region_value.c.day), 21),
+    "feed.sea-ice": (_newest("sea-ice-extent-N"), 14),
+    "feed.reef-heat": (_reef_day, 14),
 }
 
 
@@ -114,6 +116,22 @@ def _told(conn: Connection, kind: str) -> str:
     return ", ".join(out) or "makes no records"
 
 
+def _pace(cron: str) -> str:
+    _, _, _, month, weekday = cron.split()
+    return "quarter" if month != "*" else "day" if weekday == "*" else "week"
+
+
+def crons() -> dict[str, str]:
+    """When each job of the schedule runs, by its kind."""
+    schedule = yaml.safe_load(feeds.SCHEDULE.read_text(encoding="utf-8"))["data_jobs"]
+    return {entry["kind"]: entry["cron"] for entry in schedule}
+
+
+def late_after(cron: str) -> timedelta:
+    """How long a job that runs by ``cron`` may go without succeeding."""
+    return LATE[_pace(cron)]
+
+
 def lines(conn: Connection, runs: Connection, now: datetime) -> list[Line]:
     """``conn`` reads our tables, ``runs`` the platform's. The report has no line of its own."""
     schedule = yaml.safe_load(feeds.SCHEDULE.read_text(encoding="utf-8"))["data_jobs"]
@@ -126,7 +144,7 @@ def lines(conn: Connection, runs: Connection, now: datetime) -> list[Line]:
             key=lambda row: (_slot(row.natural_id), row.natural_id),
         )
         good = [_slot(row.natural_id) for row in found if row.status == "succeeded"]
-        late = LATE["day" if entry["cron"].endswith("*") else "week"]
+        late = late_after(entry["cron"])
         read, pace = SOURCES.get(entry["kind"], (None, 0))
         newest = read(conn) if read else None
         out.append(

@@ -8,7 +8,6 @@ import NinoYear from './NinoYear.svelte';
 import {
 	across,
 	down,
-	late,
 	lead,
 	shortMonth,
 	longitude,
@@ -147,12 +146,6 @@ it('writes a longitude east and west', () => {
 
 it('places the box from 131° E to 80° W and 0 to 400 m', () => {
 	expect([across(131), across(280), down(0), down(400)]).toEqual([0, 100, 0, 100]);
-});
-
-it('calls the data late sixteen days after the month that should follow', () => {
-	expect(late('1984-11', Date.parse('1985-01-15T12:00:00Z'))).toBe(false);
-	expect(late('1984-11', Date.parse('1985-01-17T12:00:00Z'))).toBe(true);
-	expect(late('1984-12', Date.parse('1985-02-10T00:00:00Z'))).toBe(false);
 });
 
 it('says the year on the first small picture and on January', () => {

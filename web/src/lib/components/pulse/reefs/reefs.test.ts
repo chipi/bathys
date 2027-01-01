@@ -247,7 +247,7 @@ it('takes the newest year again from February', () => {
 it('says of the reefs not shown how much heat they have', () => {
 	const list = [9, 5, 0.54, 0.2].map((now, i) => reef(`r${i}`, { now }));
 	expect(restWords(data(list), 2)).toBe(
-		'Shown: the two with the most heat today. The other two have 0.5 heat weeks or less.'
+		'Shown: the two with the most heat now. The other two have 0.5 heat weeks or less.'
 	);
 	expect(restWords(data(list), 4)).toBe('');
 });

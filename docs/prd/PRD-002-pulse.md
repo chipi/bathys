@@ -1,6 +1,6 @@
 # PRD-002 — Pulse
 
-> **Status** · Draft v0.8 · 2026-12-30  
+> **Status** · Draft v0.9 · 2027-01-01  
 > **Sources** · BA-02 §4, ADR-011, the owner's decisions D5, D6, D9, D19, D33 to D37, D93, D94, the mock-up
 > (`web/mockup/pulse.html`, `event.html`), the [heatwave baseline research](../research/2026-12-25-heatwave-baselines.md)  
 > **Audiences** · curious-non-specialist, diver, student-researcher, developer-data-user (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher, PA §audiences/developer-data-user)  
@@ -32,8 +32,8 @@ year's marked, and then come El Niño's year sea by sea and under the surface, t
 one chart to look closer with. The two figures at the heart of the page are the global mean anomaly and the share of
 the ocean in a marine heatwave. A figure stands only when its source is real and its terms are read; until then it is
 absent, with no empty box and no sample number. Each carries its own "as of" date, so a figure that is a day older
-than its neighbour says so, and dated data shows its state in a word: current, late or unavailable. A reader never has
-to work out from a date whether something has stopped.
+than its neighbour says so, and data that cannot be had says so. No page says that
+data is late: the date says how old a figure is.
 
 A heatwave is water unusually warm compared with what was usual for that place at that time of year, and "usual" has
 to be worked out from some span of past years, called the baseline. Jonas can choose which: 1982 to 2011, or the later
@@ -150,6 +150,7 @@ the threat that matters most.
 
 ## Changelog
 
+- v0.9 · 2027-01-01 · A figure carries its date and no word about lateness (owner).
 - v0.8 · 2026-12-30 · Three views beside the heat, sea ice, reefs and slow changes, with a switch and an address for
   each. El Niño's year also shows what is under the surface along the Equator.
 - v0.7 · 2026-12-30 · Pulse as redrawn: the map of the day's heatwaves, the display, every year since 1982. Events

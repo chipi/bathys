@@ -1,0 +1,23 @@
+[
+  {
+    "piece": "interactive/test-map",
+    "says": "The 2 January 1984 value of +3.5 °C is the highest so far.",
+    "always": "the series is made up and ends there"
+  },
+  {
+    "piece": "interactive/test-years",
+    "says": "The 2 January 1984 value is the highest so far.",
+    "always": "the series is made up and ends there"
+  },
+  {
+    "piece": "lists",
+    "says": "An invented magazine that is still being made.",
+    "again": "2099-01-01",
+    "look": "the invented magazine's page"
+  },
+  {
+    "piece": "place/test-sea",
+    "says": "A made-up sea, not yet placed.",
+    "always": "the sea is made up"
+  }
+]

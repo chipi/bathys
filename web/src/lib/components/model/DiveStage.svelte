@@ -491,7 +491,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 	.mv-from div {
 		display: inline-flex;
 		border: 1px solid rgb(230 244 247 / 0.26);
-		border-radius: 999px;
+		border-radius: var(--radius-ctl);
 		/* Solid enough that nothing of the cabin behind it reads through a button. */
 		background: rgb(2 6 12 / 0.92);
 		overflow: hidden;
@@ -568,7 +568,7 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 		overflow-y: auto;
 		margin-block-start: 10px;
 		padding: 12px 14px;
-		border-radius: 8px;
+		border-radius: var(--radius-ctl);
 		background: rgb(2 6 12 / 0.86);
 		font-size: 0.98rem;
 		text-shadow: none;

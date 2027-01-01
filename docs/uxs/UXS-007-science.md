@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.30 · 2026-12-31  
+> **Status** · Draft v0.31 · 2027-01-01  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -161,7 +161,7 @@ its terms.
 | Head | The name as the page title and its one line. |
 | 101 | A box with 18px corners, 24px padding, lesson ground. A heading at 1.5rem with the badge "101": the section's name without "Life: " or "The ", then ", the first lesson". Paragraphs at most 60 characters wide. Where the section has an instrument, from 1200px two equal columns, 28px apart; below, the instrument under the text. |
 | Instrument column | Light: the light picture, then the instrument "Try it: light at depth". Pressure: "Try it: pressure at depth". Sound: "Try it: time an echo". A small heading in mono capitals 0.72rem weight 600, `--muted`, 10px under it. All three stand in one kind of card, as UXS-008 draws it. |
-| Light picture | Five bars 8px apart, each as long as the depth at which about 1% of its colour is left (15, 20, 45, 70 and 250 m; 5, 7, 15, 23 and 83% of the width, never under 70px), flat colour, rounded at the right end, the colour's name in bar text at 0.85rem. A mono axis, 0, 150 and 300 m, and a stamp with the wavelengths and the source. |
+| Light picture | Five bars 8px apart, each as long as the depth at which about 1% of its colour is left (15, 20, 45, 70 and 250 m; 5, 7, 15, 23 and 83% of the width, never under 70px), flat colour, its right corners those of a control, the colour's name in bar text at 0.85rem. A mono axis, 0, 150 and 300 m, and a stamp with the wavelengths and the source. |
 | Science articles | Heading 1.6rem and a stamp with the count. One row per science article, 10px apart, the whole row a link: a 96px thumbnail at 16:10, radius 8px (a placeholder where there is none); the title at 1.15rem with its one line in second text; a chip at the right, "short piece" or "to write", where it is not full. A planned title is in `--muted`. Below 520px the thumbnail is 64px and the chip stands under the title. |
 | Neighbours | A hairline, 48px above: "← name" of the section before at the left, "name →" of the one after at the right, in `--accent`. The first and last have one side. |
 
@@ -180,9 +180,9 @@ its terms.
 | List | Bulleted, at most 66 characters wide, 6px apart. |
 | Table of cases | Four columns, the first as the row's heading, cells aligned to the top, then a stamp that says what the rows share and do not. On a phone the table scrolls inside its box and fades at its right edge. |
 | Quotation | Display family at 1.3rem with a hairline left edge, and who said it, where and when as a stamp. It stands after the paragraph it belongs to. |
-| "See it now" | A box with an `--accent` border, radius 14px: a small heading in `--accent`; each row a label in mono capitals, a value at 1.5rem, and a stamp with its date, source and baseline, carrying the state mark "current" when the value is real; a list of links with arrows; a stamp on what the reader should know. A sample value carries a "sample" chip and no state mark. A row Bathys measures nothing for stays, marked unavailable, with a TODO note of category data under the mark, once in each row (D209). |
+| "See it now" | A box with an `--accent` border, radius 14px: a small heading in `--accent`; each row a label in mono capitals, a value at 1.5rem, and a stamp with its date, source and baseline, and no mark when the value is real; a list of links with arrows; a stamp on what the reader should know. A sample value carries a "sample" chip and no state mark. A row Bathys measures nothing for stays, marked unavailable, with a TODO note of category data under the mark, once in each row (D209). |
 | "In the Atlas" | Links to the entries that show the subject. |
-| "Words used here" | Pills, one per glossary term, each leading to the term on the glossary's page. |
+| "Words used here" | Plain links in a wrapping line, one per glossary term, each leading to the term on the glossary's page. |
 | "Go on in Science" | Links to other science articles. |
 | Sources | A hairline, 40px above, heading 1.2rem, a numbered list of titles that open the source in a new tab, marked with an arrow. No page says how or when a text was drafted, reviewed or checked. |
 | Cite this page | Under the sources: a small heading, then in mono `--muted` the title, "Bathys" and the page's address, as one line of text that a press selects whole. No button. |
@@ -373,6 +373,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.31 · 2027-01-01 · "See it now" dates a value and does not mark it current or late (UXS-003).
+  The words of an article are plain links, not pills (IA §shared-tokens/the-control).
 - v0.30 · 2026-12-31 · No stamp says when a text was checked: not under the sources, not in "Cite this page", not at
   the foot of the two lists.
 - v0.29 · 2026-12-30 · The reading list and the watch list, as shelves.

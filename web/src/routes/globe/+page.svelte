@@ -64,8 +64,6 @@
 
 	let problem = $state<Problem | null>(null);
 	const newest = $derived(held.phase === 'held' ? held.days.at(-1) : undefined);
-	// Known as soon as a day is asked for, so that an old day is never marked current meanwhile.
-	const past = $derived(date !== null && date !== newest);
 
 	// The history's state is the browser's: a prerendered page has no panel.
 	let mounted = $state(false);
@@ -123,8 +121,8 @@
 		{#snippet layers()}<LayerPanel {chosen} onchoose={choose} />{/snippet}
 		{#snippet legend()}
 			<!-- The tapped value first: it is what the reader asked for, and must not be scrolled to. -->
-			<Readout {layer} at={spot} {past} />
-			<Legend {layer} {past} onretry={() => choose(chosen)} />
+			<Readout {layer} at={spot} />
+			<Legend {layer} onretry={() => choose(chosen)} />
 		{/snippet}
 		{#snippet time()}
 			<TimeBar

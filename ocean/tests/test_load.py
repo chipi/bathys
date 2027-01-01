@@ -592,6 +592,20 @@ def test_the_newest_days_not_yet_published_are_success(
     assert said["first_unpublished"] == first.isoformat()
 
 
+def test_a_final_file_is_asked_for_only_once_it_is_due(root: Path, provider: Provider) -> None:
+    today = datetime.now(timezone.utc).date()
+    young = today - timedelta(days=load.FINAL_AFTER_DAYS - 1)
+    due = today - timedelta(days=load.FINAL_AFTER_DAYS)
+    for day in (due, young):
+        provider.publish(day, "preliminary", sea(10))
+    assert load.load_days(due, young, root, provider.client).error is None
+    provider.asked.clear()
+
+    load.load_days(due, young, root, provider.client)
+
+    assert provider.asked == [source_name(due)]
+
+
 def hold_newer_than_any_file(at: datetime) -> None:
     """The day as held from a record with no raw file here, made at ``at``, without ``err``."""
     from podcast_scraper.db.engines import rw_engine

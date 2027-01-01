@@ -1,6 +1,6 @@
 # UXS-010 — Home and the Atlas index
 
-> **Status** · Draft v0.18 · 2026-12-30  
+> **Status** · Draft v0.19 · 2027-01-01  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/index.html`, `atlas.html`, `mockup.js`,
 > `base.css`, `flavors.css`; `/atlas/articles` is not in it and is drafted from textual descriptions)  
 > **IA anchor** · IA §surfaces/home · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -22,7 +22,7 @@ Two pages exist to send a reader somewhere else: Home, at `/`, into the whole of
 
 ## Scope
 
-In scope · Home (globe with three pins, headline, search field, the ocean today, the four zones, what changed in the
+In scope · Home (globe with three pins, headline, search field, the ocean lately, the four zones, what changed in the
 data, entries to continue with) and the Atlas index (head, kind row, journeys, filters, the view by depth and the
 table, expeditions over time), on desktop and phone.  
 Non-goals · the top bar, bottom bar, footer, search dialog, evidence drawer and Science Lens (UXS-003); the Globe at
@@ -63,8 +63,8 @@ one at the lower left.
 | zone washes | amber 16%, blue 12%, green 7%, violet 7%, each fading to the right | Over the four Home zones |
 | depth bands | `#0d4a66` through `#0b3550`, `#08213a`, `#040f1f`, `#020812` to `#000` | The five bands of the view by depth |
 | depth line | amber, 45%, 1px | The line beside the places of a band |
-| pill ground | `rgba(230, 244, 247, 0.04)` | A kind that is not current |
-| pill current | amber radial wash, 28% to 8% | The current kind |
+| plate ground | `rgba(230, 244, 247, 0.04)` | A kind that is not current |
+| plate current | amber radial wash, 28% to 8% | The current kind |
 
 ## Layout
 
@@ -76,7 +76,7 @@ Home, 960px and up
 │ [⌕ a place, a species … (Open the globe)]                  │
 │ Try  · · ·                   │        render credit        │
 ├──────────────────────────────┴─────────────────────────────┤
-│ The ocean today                                 Open Pulse │
+│ The ocean lately                                 Open Pulse │
 │ figure        figure        figure                         │
 │ ───── daily anomaly since 2020 ─────                       │
 │ Go down       Sunlit / Twilight / Midnight / Abyss         │
@@ -87,7 +87,7 @@ Home, 960px and up
 Home, 640px and below          Atlas index
 ┌──────────────────────┐       ┌──────────────────────────────┐
 │ one line on Bathys   │       │ Atlas + one line             │
-│ The ocean today      │       │ one long read, large         │
+│ The ocean lately      │       │ one long read, large         │
 │ fig   fig   fig      │       │ index of six                 │
 │ chart                │       │ Follow an animal  [▣][▣]     │
 │ headline, search     │       │ Dives and wrecks  [▣][▣]     │
@@ -108,9 +108,9 @@ Home, 640px and below          Atlas index
 | Pins | Up to three: a place, a vessel, an event; the vessel pin is absent until vessel positions have a source (D19). A glowing dot of 26px, white at the heart and the kind's colour around it, swelling slowly, with its name always shown beside it in the name family, 0.95rem; a pin near the left of the disc carries its name to its left. |
 | Headline | Display family, weight 300, `clamp(2.6rem, 6.4vw, 5rem)`, at most 14 characters wide. |
 | Line | `--muted`, `clamp(1.05rem, 1.6vw, 1.25rem)`, at most 46 characters wide. |
-| Search field | A pill up to 560px on `--field` with a hairline border: a magnifier, a borderless field at least 44px high with a placeholder, and the primary button "Open the globe". At 520px and below it wraps, radius 18px, the button full width. |
+| Search field | A plate up to 560px on `--field` with a hairline border: a magnifier, a borderless field at least 44px high with a placeholder, and the primary button "Open the globe". At 520px and below it wraps, radius 18px, the button full width. |
 | "Try" row | "Try" in `--muted` 0.9rem, then three linked names with kind dots, wrapping. |
-| Ocean today | On register 1, less tall than the other blocks: padding `clamp(22px, 3.5vw, 40px)`. Heading `clamp(1.15rem, 2vw, 1.4rem)` with "Open Pulse" at the right. Up to three figures in columns at least 220px wide: label, value in the mono family at weight 200, `clamp(1.5rem, 2.6vw, 2rem)`, an evidence marker where there is a claim, and the stamp: the state mark of UXS-003 (D35), then "as of date · source", the source the short name of the dataset, which opens the evidence drawer (UXS-003, D206). The heatwave figure's stamp ends "against 1982–2011", the default baseline (D37, D59). Under them a chart 56px high (line in `--chart`, fill, dashed zero line, a dot today) with years in mono 12px. |
+| Ocean today | On register 1, less tall than the other blocks: padding `clamp(22px, 3.5vw, 40px)`. Heading `clamp(1.15rem, 2vw, 1.4rem)` with "Open Pulse" at the right. Up to three figures in columns at least 220px wide: label, value in the mono family at weight 200, `clamp(1.5rem, 2.6vw, 2rem)`, an evidence marker where there is a claim, and the stamp: "as of date · source", the source the short name of the dataset, which opens the evidence drawer (UXS-003, D206). The heatwave figure's stamp ends "against 1982–2011", the default baseline (D37, D59). Under them a chart 56px high (line in `--chart`, fill, dashed zero line, a dot today) with years in mono 12px. |
 | Ocean today, 640px and below | The first block of the page. One line in `--ink` 1.05rem above the heading; the figures three to a row, labels 11px, values 1.25rem, each still with its state, date and source in 0.68rem. |
 | Go down | Heading `clamp(1.35rem, 2.6vw, 1.9rem)`. Four rows with 16px corners, 6px apart, padding 18px, each on its register ground under its wash: zone name in the display family at 1.35rem, depth, one line. From 760px columns of 13rem, 11rem and the rest; below, the line under the other two. |
 | Changed in the data | Rows over hairlines: time in `--muted` mono 0.85rem (7rem column), what happened with its links, a status badge. Below 760px the badge sits under the text. |
@@ -125,8 +125,8 @@ Home, 640px and below          Atlas index
 | Opening | From 701px two columns, 1.35 to 1, 14px apart: one long read large (at least 470px high, radius 16px, the article's opening picture under a dark foot; over it "Long read · animal · where" 0.86rem, the title in the display family 2.3rem at weight 300, one line), and beside it the index of six; one column below. |
 | Index of six | Places, Species, Ships and machines, Expeditions, Organizations, Long reads: rows of equal height over hairlines, each a link with a picture 92 by 58px (radius 8px), the plain name 1.2rem, one line 0.86rem and the count in tabular figures at the right. No pills. |
 | Rows of long reads | "Follow an animal": heading 1.9rem at weight 300 with a line under it and "All ten" at the right in `--accent`, with no line under it until pointed at or focused; four cards, each the article's opening picture at 3:2 with radius 12px, "animal · where" 0.86rem and the title 1.14rem; a drawing of ours says so under it. "Dives and wrecks": the same with three cards, the article's kicker above each title, and "All long reads". 52px above each row and above the view switch. Two cards to a row at 700px and below, the links under their headings. |
-| Filters | Two groups of small pills, 36px high, 0.8rem, hairline border, `--muted`: All oceans, Atlantic, Pacific, Indian, Southern, Arctic; and Any depth, Sunlit, Twilight, Midnight, Abyss. |
-| View switch | "By depth" and "Table", the same pills, 44px high below 960px. |
+| Filters | Two groups of small plates, 36px high, 0.8rem, hairline border, `--muted`: All oceans, Atlantic, Pacific, Indian, Southern, Arctic; and Any depth, Sunlit, Twilight, Midnight, Abyss. |
+| View switch | "By depth" and "Table", the same plates, 44px high below 960px. |
 | By depth | A block with 18px corners holding the places in order of depth, not to scale. Each of the bands Sunlit, Twilight, Midnight, Abyss and Trenches is a section on its own ground, its name and range in mono 12px at the left (200px; 84px at 640px and below) and a 1px amber line beside its places. A place stands in the band of the first depth its entry gives: a chip with its one dot, the linked name, the depth in `--muted` mono. Within a section the places run down columns of at least 380px, two where the width holds them. One stamp says that the spacing is not to scale. |
 | Table | Columns Place, Kind, Ocean, Depth, Records: capital headings over a stronger rule, rows 0.9rem over hairlines, figures in mono. A table wider than a phone scrolls inside itself and fades at its right edge. |
 | Under both views | A stamp saying what "Records" counts. |
@@ -149,9 +149,9 @@ Static appearance per state. No timing and no transitions.
 | State | Appearance |
 |-------|------------|
 | Default | As in Layout. "All oceans", "Any depth" and "By depth" are chosen. |
-| Hover | A link turns `--accent`. A Home zone takes a faint green ground. A table row takes an amber light from the left. A linked name's underline takes its kind's colour. The primary button turns `--ink`. |
-| Active | A chosen pill has `--ink` text and border. The current kind has the pill current wash. |
-| Focus | A 2px `--accent` outline, offset 3px, on pins, links, pills and cards. The Home field shows focus by an `--accent` border on its pill. |
+| Hover | A link turns `--accent`. A Home zone takes a faint green ground. A table row takes an amber light from the left. A linked name's underline takes its kind's colour. The main action's amber fill deepens. |
+| Active | A chosen plate has `--ink` text and border. The current kind has the plate current wash. |
+| Focus | A 2px `--accent` outline, offset 3px, on pins, links, plates and cards. The Home field shows focus by an `--accent` border on its plate. |
 | Disabled | No control is drawn disabled. |
 | Loading | A card's picture holds its 3:2 place in the row until it arrives. Nothing else is drawn. |
 | Empty | Not drawn. |
@@ -166,18 +166,18 @@ Static appearance per state. No timing and no transitions.
   says what is seen and that it opens the Globe.
 - The pictures of the opening and the rows are decoration beside their titles.
 - The filters and the view switch are groups with a pressed state.
-- Pins, pills, the evidence marker and every row are at least 44px to touch on a phone, though the mock-up draws the
-  filter pills at 36px and the marker at 24px.
+- Pins, plates, the evidence marker and every row are at least 44px to touch on a phone, though the mock-up draws the
+  filter plates at 36px and the marker at 24px.
 - The view by depth is a list of places with their depths to a screen reader, and the table holds the same places.
 - Under reduced motion the pins do not swell and every block is shown from the start.
 - No horizontal page scroll at 390px.
 
 ## Acceptance criteria
 
-- [ ] Home answers `/` and every figure on it has a state mark, an "as of" date and a source, at every width (D35).
+- [ ] Home answers `/` and every figure on it has an "as of" date and a source, at every width (D35).
 - [ ] The heatwave figure names its baseline, 1982–2011 (D59).
 - [ ] At 390px the three figures and their stamps are read without crowding.
-- [ ] On a phone the ocean today is the first block.
+- [ ] On a phone the ocean lately is the first block.
 - [ ] No "sample" mark is on either page, and no figure or chart without a source.
 - [ ] The picture of the Globe leads to the Globe and stands over its credits, at every width.
 - [ ] The Atlas index offers no catalogue of people or of events.
@@ -200,17 +200,20 @@ of 2026-12-25) and the code shows; the document has not been verified against th
   and its Home has the text alone. The record is `globe-still` of `pictures.json`, made by
   `web/scripts/globe-still.mjs`; `/credits` lists it apart from our drawings, under its providers' terms, and the
   Colophon lists it as a render.
-- Home has no sample figure: "The ocean today" reads the
+- Home has no sample figure: "The ocean lately" reads the
   temperature, its anomaly and the share of the ocean in a marine heatwave from route 1 in the browser. The share's
   row is last: its label, the share with one decimal and a per cent sign, the change on a week earlier in points, the
   stamp ending "against 1982–2011", the band "Ocean area, 60°S to 60°N" and the link "How it is counted: Baselines".
   Its evidence panel names the definition and baseline and says that the figure can change once (D163).
 - Home features a piece of each kind by a stated rule, the most linked entry, and shows real counts.
-- The Atlas index has no ocean or depth filter; "Here today", record counts, the full-screen gallery and videos are
+- The Atlas index has no ocean or depth filter; "The sea here", record counts, the full-screen gallery and videos are
   not built on the entry pages.
 
 ## Changelog
 
+- v0.19 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week. A figure's
+  stamp carries no mark of being current or late.
+  Filters, switches, the search field and the ways in are plates (IA §shared-tokens/the-control).
 - v0.18 · 2026-12-30 · The Atlas index opens with one long read beside an index of six, then two rows of long reads
   (owner), where v0.17 had a row of pills and a row of journeys.
 - v0.17 · 2026-12-29 · The view by depth is one section for each band at every width, where v0.16 kept a scale on a

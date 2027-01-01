@@ -40,7 +40,7 @@ describe('the count of Argo floats', () => {
 	it('says what is counted, to which day, and that late profiles raise it', () => {
 		const [caption, drawer] = parts(floats);
 
-		expect(caption).toContain('current as of 10 Mar 1999 · Argo GDAC');
+		expect(caption).toContain('As of 10 Mar 1999 · Argo GDAC');
 		for (const said of [caption, drawer]) {
 			expect(said).toContain(AREA);
 			expect(said).toContain(LATE);

@@ -41,7 +41,7 @@ ID = "reef-heat"
 JOB = "reef-heat"
 METHOD_VERSION = "reef-heat-v1"
 BASE = "https://www.star.nesdis.noaa.gov/pub/socd/mecb/crw/data/5km/v3.1_op/nc/v1.0"
-USER_AGENT = "bathys-data/1.0"
+USER_AGENT = "ocean-data-client/1.0"
 #: Seconds between two requests to the provider.
 PAUSE = 0.5
 #: How many days back the newest day is looked for.

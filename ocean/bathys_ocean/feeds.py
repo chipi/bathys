@@ -74,9 +74,9 @@ FEEDS = {
     "feed.sea-ice": Feed((("sea-ice",),), _told("sea-ice-arctic", "sea-ice-antarctic")),
     "feed.reef-heat": Feed((("reef-heat",), *_told("reef-heat"))),
     "feed.floats": Feed((("argo-index",), ("ocean-floats",))),
-    "feed.deep-sea": Feed(
-        (("sea-slices",), ("sea-this-month",), ("sea-under",), *_told("under-the-equator"))
-    ),
+    # Apart from the floats' maps: another server's, and it changes only with a new edition.
+    "feed.atlas": Feed((("sea-slices",),)),
+    "feed.deep-sea": Feed((("sea-this-month",), ("sea-under",), *_told("under-the-equator"))),
     "feed.sea-level": Feed((("slow-records", "--only", "sea-level"), *_told("sea-level"))),
     "feed.ocean-heat": Feed((("slow-records", "--only", "sea-heat"), *_told("ocean-heat"))),
     "feed.acidity": Feed((("slow-records", "--only", "sea-acidity"), *_told("acidity"))),
@@ -143,11 +143,20 @@ def store_items(run: JobRun) -> None:
 
 
 def report(run: JobRun) -> None:
-    """Fails when a feed is late or a source is quiet, so that the platform's row of this job and
-    the log say it with nobody asking."""
-    from . import sources_report
+    """A ``feed_status`` event for each feed; then it fails when one is late or a source is quiet,
+    so that the platform's row of this job and the log say it with nobody asking."""
+    from . import obs, sources_report
 
-    found = [line for line in sources_report.read() if line.late or line.quiet]
+    lines = sources_report.read()
+    for line in lines:
+        obs.feed_status(
+            line.feed,
+            late=line.late,
+            quiet=line.quiet,
+            last_good_run=line.succeeded,
+            newest_day=line.newest,
+        )
+    found = [line for line in lines if line.late or line.quiet]
     for line in found:
         logger.error("%s", line)
     if found:

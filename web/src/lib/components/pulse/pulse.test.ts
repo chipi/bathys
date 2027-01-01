@@ -100,7 +100,7 @@ describe('the chart of a series', () => {
 
 		expect(shown).toContain('Global mean anomaly, day by day');
 		expect(shown).toContain('°C against the 1971–2000 average.');
-		expect(shown).toContain('current as of 10 Mar 1999 · NOAA OISST v2.1');
+		expect(shown).toContain('As of 10 Mar 1999 · NOAA OISST v2.1');
 		expect(shown).toContain('The lighter line is preliminary data.');
 		expect(shown).toContain('First 8 Mar 1999 +0.40 °C');
 		expect(shown).toContain('Last 10 Mar 1999 +0.60 °C');
@@ -152,9 +152,11 @@ describe('the chart of a series', () => {
 		expect(shown).toContain('Try again');
 	});
 
-	it('shows loading, the late state, and no answer of the other series', () => {
+	it('shows loading, the day of a late series, and no answer of the other series', () => {
 		expect(text(chart({ phase: 'asking' }))).toContain('Loading');
-		expect(text(chart(answered({ ...anomalyDays, state: 'late' })))).toContain('late as of');
+		const late = text(chart(answered({ ...anomalyDays, state: 'late' })));
+		expect(late).toContain('As of');
+		expect(late).not.toMatch(/\b(current|late) As of/);
 		expect(text(chart(answered({ ...anomalyDays, series_id: 'sst_global' })))).toContain('Loading');
 	});
 });
@@ -200,15 +202,15 @@ describe('the figures of Pulse', () => {
 
 		expect(shown).toContain('Global mean anomaly +0.6 °C');
 		expect(shown).toContain('+0.21 °C on a week earlier');
-		expect(shown).toContain('current as of 10 Mar 1999 · against 1971–2000 · NOAA OISST');
+		expect(shown).toContain('As of 10 Mar 1999 · against 1971–2000 · NOAA OISST');
 		expect(shown).toContain('Global mean sea surface temperature 18.5 °C');
 	});
 
 	it('are loading, late, unheld, or failed with one retry', () => {
 		expect(text(figures({ phase: 'asking' })).match(/Loading/g)).toHaveLength(2);
-		expect(text(figures(answered(todayWith({ state: 'late' })))).match(/late as of/g)).toHaveLength(
-			2
-		);
+		const late = text(figures(answered(todayWith({ state: 'late' }))));
+		expect(late.match(/As of/g)).toHaveLength(2);
+		expect(late).not.toMatch(/\b(current|late) As of/);
 		expect(text(figures(answered(unheld))).match(/No value is held\./g)).toHaveLength(2);
 		const failed = text(figures({ phase: 'failed' }));
 		expect(failed.match(/Data unavailable/g)).toHaveLength(2);
@@ -233,7 +235,7 @@ describe('the prerendered page', () => {
 
 		expect(shown).toContain('The ocean now, set in its record since 2020.');
 		expect(shown.match(/unavailable OISST v2\.1/g)).toHaveLength(6);
-		expect(shown).not.toMatch(/°C|as of|\d\.\d\d/);
+		expect(shown).not.toMatch(/°C|As of|\d\.\d\d/);
 		expect(body).not.toMatch(/https?:\/\/(?!www\.w3\.org)/);
 		expect(fetch).not.toHaveBeenCalled();
 	});
@@ -265,7 +267,7 @@ describe('the share of the ocean in a heatwave', () => {
 		const shown = now(answered(todayWithShare));
 
 		expect(shown).toContain('48.1%');
-		expect(shown).toContain('as of 3 Mar 1999 · against 1982–2011');
+		expect(shown).toContain('As of 3 Mar 1999 · against 1982–2011');
 	});
 
 	it('says so where none is served', () => {
@@ -296,7 +298,7 @@ describe('the list of strong heatwave areas', () => {
 		expect(shown).toContain('2 areas on 3 Mar 1999');
 		expect(shown).toContain('11.6° S, 106.9° W');
 		expect(shown).toContain('severe · since 1 Jan 69 days 1.2 million km²');
-		expect(shown).toContain('current as of 3 Mar 1999 · against 1982–2011');
+		expect(shown).toContain('As of 3 Mar 1999 · against 1982–2011');
 		expect(body).toContain('href="/atlas/event/mhw-1982-19990101-01"');
 		expect(body).toContain('data-sveltekit-reload');
 	});
@@ -305,9 +307,10 @@ describe('the list of strong heatwave areas', () => {
 		const none = { ...strongAreas, count: 0, events: [], evidence: [] };
 
 		expect(text(list(answered(none)))).toContain('No strong heatwave area on 3 Mar 1999.');
-		expect(text(list(answered({ ...strongAreas, state: 'late' })))).toContain(
-			'Newer days are not in yet.'
-		);
+		const late = text(list(answered({ ...strongAreas, state: 'late' })));
+		expect(late).toContain('As of 3 Mar 1999');
+		expect(late).not.toMatch(/\b(current|late) As of/);
+		expect(late).not.toContain('not in yet');
 		expect(text(list(answered({ ...none, state: 'unavailable', open_on: undefined })))).toContain(
 			'The list of strong areas is not available right now.'
 		);

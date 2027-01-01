@@ -78,7 +78,8 @@
 			</div>
 		{/each}
 	</dl>
-	{#if !loaded}
+	<!-- A box of links alone promises no value, so none is missing. -->
+	{#if live.rows.length && !loaded}
 		<p class="stamp">{words.liveMissing}</p>
 	{/if}
 	<ul class="sa-links">

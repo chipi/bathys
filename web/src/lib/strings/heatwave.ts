@@ -32,7 +32,6 @@ export const heatwave = {
 	counting:
 		'Days are counted to each area’s last measured day. The peak is the largest the area has been, and the category the one at its warmest.',
 	none: (date: string) => `No strong heatwave area on ${date}.`,
-	late: 'Newer days are not in yet.',
 	unavailable: 'The list of strong areas is not available right now.',
 	// A place's line.
 	label: 'Marine heatwave',

@@ -149,7 +149,7 @@
 		color: var(--ink);
 		background: rgba(5, 11, 20, 0.7);
 		border: 0;
-		border-radius: 10px;
+		border-radius: var(--radius-ctl);
 		cursor: pointer;
 	}
 	@media (max-width: 699px) {

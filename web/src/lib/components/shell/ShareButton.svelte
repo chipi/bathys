@@ -81,7 +81,7 @@
 		padding: 0;
 		background: none;
 		border: 1px solid var(--rule);
-		border-radius: var(--radius-ctl, 999px);
+		border-radius: var(--radius-ctl);
 		color: var(--muted);
 		cursor: pointer;
 	}

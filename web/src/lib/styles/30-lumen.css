@@ -35,8 +35,6 @@
 	--ui-blur: blur(10px);
 	--radius-panel: 18px;
 	--radius-img: 14px;
-	--btn-bg: #f2b84b;
-	--btn-ink: #03131c;
 	--pin-text: #e6f4f7;
 	--field: rgba(230, 244, 247, 0.04);
 	--stage: radial-gradient(60% 60% at 52% 46%, #0b2a3a 0%, #050b14 70%);
@@ -153,9 +151,6 @@
 [data-f='lumen'] .s-open-fig img,
 [data-f='lumen'] .v-fig img {
 	mask-image: linear-gradient(#000 70%, transparent);
-}
-[data-f='lumen'] .btn {
-	border-color: rgba(230, 244, 247, 0.4);
 }
 [data-f='lumen'] .a-latin i {
 	font-size: 1.5rem;

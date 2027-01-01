@@ -9,7 +9,7 @@
 	import IceStripes from '#lib/components/pulse/ice/IceStripes.svelte';
 	import IceYears from '#lib/components/pulse/ice/IceYears.svelte';
 	import { largerThan, signed, type IceData, type Pole } from '#lib/components/pulse/ice/ice.ts';
-	import { late, longDay, shortDay } from '#lib/components/pulse/front/front.ts';
+	import { longDay, shortDay } from '#lib/components/pulse/front/front.ts';
 	import { figureFrames, iceBundle, type EvidenceRecord } from '#lib/api.ts';
 	import { shell } from '#lib/strings/index.ts';
 	import { averageOf, stateLine } from '#lib/strings/pulse-shared.ts';
@@ -24,7 +24,6 @@
 	let grid = $state.raw<Uint8Array | null>(null);
 	let evidence = $state.raw<EvidenceRecord | null>(null);
 	let failed = $state(false);
-	let now = $state(0);
 	let pole = $state<Pole>('N');
 
 	// Back from another page: the same place in this one, once its body stands.
@@ -37,7 +36,6 @@
 
 	onMount(() => {
 		const leave = new AbortController();
-		now = Date.now();
 		const load = async () => {
 			const answer = await iceBundle(leave.signal);
 			bundle = answer.data;
@@ -83,11 +81,7 @@
 				{/each}
 			</ul>
 			<p class="pi-basis">
-				{stateLine(
-					`To ${longDay(bundle.shown)}`,
-					averageOf(...bundle.baseline),
-					now > 0 && late(bundle.shown, now) ? words.where.late(longDay(bundle.shown)) : ''
-				)}
+				{stateLine(`To ${longDay(bundle.shown)}`, averageOf(...bundle.baseline))}
 				{words.strip.record}
 				{words.read.hint}
 				{#if bundle.poles[pole].beyond >= 0.005}
@@ -96,7 +90,7 @@
 			</p>
 			<IceYears data={bundle} {pole} />
 			<IceStripes data={bundle} {pole} />
-			<IceSeas data={bundle} {evidence} {now} onward={data?.onward ?? []} />
+			<IceSeas data={bundle} {evidence} onward={data?.onward ?? []} />
 		{/if}
 	</div>
 </main>

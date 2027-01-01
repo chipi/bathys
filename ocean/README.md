@@ -123,14 +123,16 @@ podcast_scraper jobs run --schedule ocean/bathys_ocean/feeds.yaml --corpus-root 
 
 | Job | UTC | What it runs |
 |---|---|---|
-| `feed.sea-level`, `feed.ocean-heat`, `feed.acidity` | 09:00, 09:15, 09:30 | `slow-records --only`, `records-write` |
-| `feed.deep-sea` | Mondays 10:00 | `sea-slices`, `sea-this-month`, `sea-under`, `records-write` |
-| `feed.floats` | 12:00 | `argo-index`, `ocean-floats` |
-| `feed.temperature` | 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`, then the figures, `pulse` and `records-write` |
-| `feed.sea-ice` | 16:00 | `sea-ice`, `records-write` |
-| `feed.reef-heat` | 16:30 | `reef-heat`, `records-write` |
-| `ocean.items` | 18:00 | `items-store`, the platform's ingest of the records |
-| `ocean.report` | 20:00 | the lines of `sources-report`; it fails and names a feed that is late or quiet |
+| `feed.ocean-heat` | 1 February, May, August and November 09:15 | `slow-records --only`, `records-write` |
+| `feed.sea-level`, `feed.acidity` | Mondays 09:00, 09:30 | `slow-records --only`, `records-write` |
+| `feed.atlas` | Mondays 10:00 | `sea-slices`; nothing to fetch while the edition held stands |
+| `feed.deep-sea` | Mondays 10:30 | `sea-this-month`, `sea-under`, `records-write` |
+| `feed.floats` | Mondays and Thursdays 12:00 | `argo-index`, `ocean-floats` |
+| `feed.temperature` | Mondays 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`, then the figures, `pulse` and `records-write` |
+| `feed.sea-ice` | Mondays 16:00 | `sea-ice`, `records-write` |
+| `feed.reef-heat` | Mondays 16:30 | `reef-heat`, `records-write` |
+| `ocean.items` | daily 18:00 | `items-store`, the platform's ingest of the records |
+| `ocean.report` | daily 20:00 | the lines of `sources-report`; it sends a `feed_status` event for each, and fails and names a feed that is late or quiet. No reader page says that data is late: the alert is the observability stack's |
 
 A step that fails ends its feed, and the failed row names it; the figures and records at the end of the temperature
 feed, and the records of the two poles, run each on their own. A step whose lock another process holds fails the feed,
@@ -268,9 +270,9 @@ each step's time and mode.
 
 `days-load` pauses 0.3 s after each request. It keeps and lists no download that is not the day's own file
 (it opens as a daily file, is of that day, has sea and can make a day file): the day fails and the range stops
-there. A file on disk that is not stays as it is and is fetched again beside it. Days the provider has no file
+there. It asks for a day's final file from 14 days after the day, as none has come sooner. A file on disk that is not stays as it is and is fetched again beside it. Days the provider has no file
 for are counted in the JSON line (`unpublished`, `first_unpublished`, `last_unpublished`); five in a row, all
-over three days old, stop the range with exit 1, because the provider's address or service has then changed.
+over 21 days old, stop the range with exit 1, because the provider's address or service has then changed.
 
 A preliminary file that the provider republishes with other bytes is not taken: only the final file replaces a
 preliminary day. A day held without its error estimate that no file of the provider may replace keeps its rows,
@@ -393,7 +395,9 @@ Nothing is served until the dataset is cleared (RFC-014, "The terms of the slow 
 ## Argo floats
 
 `argo-index` stores the latest position of each Argo float from the global profile index, one file of about 60 MB
-compressed (300 MB unpacked). It downloads it to `$OCEAN_DATA_DIR/raw/argo/`; `--file` reads a copy downloaded by
+compressed (300 MB unpacked). It downloads it to `$OCEAN_DATA_DIR/raw/argo/` once in 28 days. In between it downloads
+the centre's list of the lines changed in the last seven days, under 1 MB, and reads it over the index; where that list
+does not reach back to what is held, it downloads the whole index again. `--file` reads a copy downloaded by
 hand, plain or `.gz`, and keeps it there too, with the file's modification time as its retrieval time. Each kept
 index stays, so remove old ones by hand if the space is needed.
 
@@ -445,11 +449,12 @@ route 21), the day file (`/day-files/{day}?rev=`), the days held (`/days?from=&t
 and evidence (`/days/{day}`, route 27) and the Argo floats in a box
 (`/layers/floats?bbox=west,south,east,north`, route 10), and the data products' answers (`/watch`, `/watch/{id}` and
 `/watch/{id}/map?rev=`, routes 31 to 33; RFC-023).
-A value's `state` is `late` when its day is more than 3 days old, or when the job that writes what is served has not
-succeeded for more than 2 days (RFC-001 §6): `series-build` (`oisst.aggregate`) for `/today` and `/series`;
+A value's `state` is `late` when its day is more than 11 days old, or when the job that writes what is served has not
+succeeded for more than 8 days (RFC-001 §6): `series-build` (`oisst.aggregate`) for `/today` and `/series`;
 `days-load` (`oisst.daily`) or `day-file` (`dayfile.write`) for `/days`; `argo-index` (`argo.index`) for
 `/layers/floats` and the count of floats. On `/datasets`, OISST asks the fetch (`oisst.daily`) and the Argo index asks `argo-index`
-(`argo.index`); any other dataset there is `current` while it is held. `series-build` with nothing to build writes no
+(`argo.index`); any other dataset there has the `state` `current` while it is held. `/datasets` also gives each dataset's newest
+day, its `status` (whose delay it is) and how often we ask (TA §contracts/dataset-status). `series-build` with nothing to build writes no
 run row, so it does not count as a success.
 
 The server refuses to open a database that is behind the newest migration, so run `db upgrade` after pulling.

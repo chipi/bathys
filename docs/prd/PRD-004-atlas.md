@@ -1,6 +1,6 @@
 # PRD-004 — Atlas
 
-> **Status** · Draft v0.11 · 2026-12-30  
+> **Status** · Draft v0.12 · 2026-12-30  
 > **Sources** · BA-02 §6, ADR-006, ADR-009, ADR-011, UXS-001, UXS-002, the owner's decisions D3, D5, D6, D11, D16,
 > D17, D19, D38 to D42, D48, D62, D263, the mock-up (`web/mockup/atlas.html`, the five catalogues, `migration.html`, `place.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
@@ -41,7 +41,7 @@ the place that publishes it. A picture or video licensed for non-commercial use 
 a picture whose licence forbids derivatives is shown like any other. **Data** is
 every figure in a table. **Sources** links to the pages the facts were read on.
 
-A place's panel carries more, because a place has a present and a past. "Here today" says what the sea surface above
+A place's panel carries more, because a place has a present and a past. "The sea here" says what the sea surface above
 it is doing and whether it lies in a protected area, each with its date; a timeline gives what has happened there, the
 events and the missions; and a count says how many records the place holds. A value with no source yet is not there.
 
@@ -114,7 +114,7 @@ entries it has.
 
 ## Open threads
 
-- A place's "Here today", timeline and record count are drawn on the panel for one place. Where the old place
+- A place's "The sea here", timeline and record count are drawn on the panel for one place. Where the old place
   page's seafloor profile and the animals of the vents go is not decided (open, not in the register).
 - Where the evidence marker sits on an entry is not drawn.
 - Open: whether a heatwave, a float and an institute are places, which the mock-up's places catalogue holds (O50).
@@ -134,6 +134,7 @@ entries it has.
 
 ## Changelog
 
+- v0.12 · 2027-01-01 · Headings over live data no longer say "today": the data is asked for once a week.
 - v0.11 · 2026-12-30 · Shinkai 6500 is the fifth, in version 1.1 (ADR-030). An entry does not say when it was
   checked (owner).
 - v0.10 · 2026-12-30 · Alvin is the fourth craft with a model (ADR-029).

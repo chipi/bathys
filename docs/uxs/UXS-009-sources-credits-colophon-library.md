@@ -1,6 +1,6 @@
 # UXS-009 — Sources and credits, Credits, Colophon and Library
 
-> **Status** · Draft v0.17 · 2026-12-31  
+> **Status** · Draft v0.18 · 2027-01-01  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -105,7 +105,7 @@ All four pages are centred, up to 1240px, with `--gutter` at each side and 72px 
 | Region | Rule |
 |---|---|
 | Head | 34px above, 24px below, at most 70 characters wide. Title in the display family, `clamp(2.3rem, 5vw, 3.6rem)`, 12px under it; the sentence in `--muted`. |
-| Source table | Six columns with a dataset snapshot: Source, Provider, Licence, Cadence, Freshness, Get it. Three without one: Source, Provider, Freshness. Headings in capitals 0.7rem weight 600 `--muted`, letter-spaced 0.1em, on one line each, over the table head rule. Cells 0.9rem, 11px above and below, aligned to the top, over the table hairline. The source name is weight 600 and does not wrap from 700px; below it wraps in a column 58% of the screen wide, and every other column is at least 9rem. Cadence and freshness are mono. "Get it" is a link to the provider. |
+| Source table | Six columns with a dataset snapshot: Source, Provider, Licence, "Published, we ask", Freshness, Get it. Four without one: Source, Provider, We ask, Freshness. Headings in capitals 0.7rem weight 600 `--muted`, letter-spaced 0.1em, on one line each, over the table head rule. Cells 0.9rem, 11px above and below, aligned to the top, over the table hairline. The source name is weight 600 and does not wrap from 700px; below it wraps in a column 58% of the screen wide, and every other column is at least 9rem. "Published, we ask" is one cell on two lines: how often the provider publishes, then "we ask" and how often: "once a week", "twice a week", "four times a year", "with a new edition", or "not again" for a dataset loaded once. Freshness is on two lines: the status, then "to" and the newest day held, or, for a dataset allowed more than 60 days between values, "newest published:" and that day, so that its age does not look like a fault. The status is the shell's state mark in shape (UXS-003), with words that wrap: "up to date" in `#8fd17a`, "waiting for" and the provider's name or "update delayed" in `#ffd166`, "unavailable" in `#ff8f7a`. A dataset that cannot be late has the day alone. Both columns are mono. "Get it" is a link to the provider. |
 | Table on a narrow screen | The table keeps its columns and scrolls sideways inside itself. Below 700px its right edge fades over 36px. |
 | Table stamp | One line in the stamp style under the table, saying when the licences were read. No "sample" mark. |
 | Citations | Under the table and before the base map's wordings, only with a dataset snapshot: the heading "How each dataset is cited" at 1.3rem, then one paragraph for each dataset the table lists from the snapshot, in the table's order, at 0.85rem, 32px below what stands above. Each is the provider's citation in full, as plain text, its DOIs included and not linked. The section's id is `cite`; a paragraph's is `cite-` and the dataset's id in lower case, each run of other characters a hyphen. Nothing of a dataset whose terms are not read is printed (D236). |
@@ -137,8 +137,8 @@ A row stands in the table, and a citation under it, only for a source whose term
 |---|---|
 | Head | 34px above, as on the other pages; title in the display family at 2rem, weight 300; one line in `--muted` 6px under it, at most 62 characters wide. |
 | Summary | Summary ink, at most 70 characters wide; the counts in bold. |
-| Contents | A wrapping row of pills, 8px apart, 18px above and 28px below: a section's name in `--ink` 0.85rem and its count in mono 0.75rem `--muted`, a 1px `--rule` border, fully rounded, at least 44px to touch. One pill for every section on the page. |
-| Section | A heading at 1.4rem, an optional stamp under it, a `--rule` hairline with 8px above and 12px below; 36px between sections. A pill's target stops 90px below the top of the window. |
+| Contents | Plain links in a wrapping line, 20px apart, 18px above and 28px below, as the sides of the sea on the catalogue of places: a section's name in `--link` and its count in mono 0.8rem `--muted`, no border, at least 44px to touch. One link for every section on the page. |
+| Section | A heading at 1.4rem, an optional stamp under it, a `--rule` hairline with 8px above and 12px below; 36px between sections. A link's target stops 90px below the top of the window. |
 | List | No bullets; 14px between items. Inside an item the lines are 3px apart and long addresses and names break anywhere. |
 
 ### Credits
@@ -176,7 +176,7 @@ A row stands in the table, and a citation under it, only for a source whose term
 | Region | Rule |
 |---|---|
 | Summary | The number of links and of sources, then: links go to the original wherever possible, the operator's own page first. |
-| Section | One per kind of source, every source sorted into one before V1 (D47). Its heading is the kind, with a contents pill like any section. Books and textbooks stand under one heading, and so do news, press and media. |
+| Section | One per kind of source, every source sorted into one before V1 (D47). Its heading is the kind, with a contents link like any section. Books and textbooks stand under one heading, and so do news, press and media. |
 | Item | The link's label in weight 600, marked ↗; a stamp with host and language; then "From" and the pages it stands on. No tier, no answer code and no "unclassified" (D47). No thumbnail. |
 
 ## Component states
@@ -187,8 +187,8 @@ Static appearance per state. No timing and no transitions.
 |-------|------------|
 | Default | As in Layout. Every section is open and every item is listed. |
 | Hover | A link turns `--accent`. A table row takes the row light. |
-| Active | No control holds a chosen state. A contents pill jumps to its section and keeps its appearance. |
-| Focus | A 2px outline in `--accent`, offset 3px, on every link and pill. |
+| Active | No control holds a chosen state. A contents link jumps to its section and keeps its appearance. |
+| Focus | A 2px outline in `--accent`, offset 3px, on every link. |
 | Disabled | No control is drawn disabled. |
 | Loading | On Credits, Colophon and Library the head stands alone and the space under it is empty until the records arrive. On Sources and credits a table with no row yet has a stamp under it saying it is loading. |
 | Empty | A section exists only when it has an item. An item with no page lists none; a licence with no address is plain text. A page with no records at all is not drawn. |
@@ -203,13 +203,13 @@ Static appearance per state. No timing and no transitions.
 - The contents row is a navigation region named "Contents"; each section has a heading under the page's one title.
 - A thumbnail beside its title is decorative and has an empty text alternative; the chart has one that says what it
   shows.
-- Contents pills, table links and chart links are at least 44px to touch on a phone.
+- Contents links, table links and chart links are at least 44px to touch on a phone.
 - Status in the Library is given in words and figures, never by colour.
 - No horizontal page scroll at 390px; only the table scrolls inside itself.
 
 ## Acceptance criteria
 
-- [ ] With a dataset snapshot, every dataset in the table has a provider, a licence, a cadence, a freshness date and a
+- [ ] With a dataset snapshot, every dataset in the table has a provider, a licence, both cadences, a newest day and a
   link that leaves for the provider.
 - [ ] With a dataset snapshot, every dataset listed from it has its citation in full under the table, and no dataset
   whose terms are not read has one; without a snapshot the page has no citation section (D236).
@@ -220,7 +220,7 @@ Static appearance per state. No timing and no transitions.
 - [ ] Credits lists every dataset with its licence and credit, beside the pictures (D47).
 - [ ] The Colophon says once per section that the illustrations are generated from written briefs and checked against
   references, gives their count, prints no brief and names no product (D49).
-- [ ] Every contents pill matches a section and every section, "What we measure" included, has a pill.
+- [ ] Every contents link matches a section and every section, "What we measure" included, has a link.
 - [ ] The Library has one section per kind of source, every source is in one, and no item shows a code of the link
   audit (D47).
 - [ ] Every Library item shows its host and no date: a source records the day it was checked, and the Library does not
@@ -235,8 +235,8 @@ The pages Part 1 builds differ from this contract as listed. The list is what th
 of 2026-12-25) and the code shows; the document has not been verified against the built pages.
 
 - The Sources page (`/data`) fills its table from route 21 in the browser. Without a dataset snapshot, and none is
-  committed, it has three columns and a shorter opening line. Freshness is the state mark with "to" and the end of the
-  period held, or "retrieved" and a date. With no row it says the list of datasets is not available yet.
+  committed, it has four columns and a shorter opening line. Freshness is the status with "to" (a slow dataset: "newest published:") and the newest day held,
+  or "retrieved" and a date. With no row it says the list of datasets is not available yet.
 - Without a dataset snapshot the Sources page prints no citation. The made-up sample holds no snapshot, so a sample
   build shows none. The dataset's name under Home's picture leads to `/data#cite` only where the section is there.
 - The Sources page has no table stamp and no "Reuse a chart".
@@ -250,6 +250,10 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.18 · 2027-01-01 · The table says each dataset's status, its newest day and how often its provider is asked
+  (owner).
+  §Contents: plain links with their counts, not pills (owner). §Source table: a slow dataset’s day is
+  "newest published".
 - v0.17 · 2026-12-31 · §Colophon: one paragraph says Bathys is made with AI; the Writing section and every word of review are gone.
 - v0.16 · 2026-12-29 · §Credits, §Colophon: stored charts stand under "Bathys charts".
 - v0.15 · 2026-12-29 · §Credits: the videos entries link to have a section of their own (RFC-007).

@@ -37,6 +37,13 @@ test('the event shell says an unknown id is no event', async ({ page }) => {
   await expect(page.getByText('No such event.')).toBeVisible();
 });
 
+test('the event shell without an event is no page', async ({ request }) => {
+  for (const path of ['/atlas/event', '/atlas/event/', '/atlas/event.html']) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
+  expect((await request.get('/atlas/event/no-such-event')).status()).toBe(200);
+});
+
 test('an /api/ path that is not ours answers 404', async ({ request }) => {
   const response = await request.get('/api/health');
   expect(response.status()).toBe(404);

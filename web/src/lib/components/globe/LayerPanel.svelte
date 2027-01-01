@@ -42,7 +42,7 @@
 		min-height: 40px;
 		padding: 3px 12px;
 		border: 1px solid var(--rule);
-		border-radius: var(--radius-ctl, 10px);
+		border-radius: var(--radius-ctl);
 		cursor: pointer;
 	}
 	label.on {

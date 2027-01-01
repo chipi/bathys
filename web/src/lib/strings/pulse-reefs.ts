@@ -1,11 +1,11 @@
 // The words of the Reefs view of Pulse. Every number, day, name and year in them comes from the
 // data. What the thresholds mean is NOAA Coral Reef Watch's, as its method page words it.
-import { dataLate, stateLine } from './pulse-shared.ts';
+import { stateLine } from './pulse-shared.ts';
 
 export const reefs = {
 	title: 'Reefs',
 	line: 'How long our coral reefs have been too warm: the heat at each, day by day, since 1986.',
-	without: 'The heat at our reefs today',
+	without: 'The heat at our reefs',
 	soFar: (year: number) => `${year} so far`,
 	headline: {
 		hot: (who: string) => `At ${who} the sea is too hot for corals.`,
@@ -75,7 +75,7 @@ export const reefs = {
 		caption: (day: string, year: number) =>
 			`Heat weeks, ${day}. Pale: the most each reef had in ${year}. Round from west to east. The rings mark 4, 8 and 16; lengths are not in proportion.`,
 		alt: (count: number, hot: number, day: string, year: number, top: string, most: string) =>
-			`A sea anemone with a tentacle for each of ${count} reefs, as long as its heat weeks on ${day}, and pale as long as the most it had in ${year}. ${hot} ${hot === 1 ? 'is' : 'are'} at eight heat weeks or more. The longest today is ${top}; the longest pale one is ${most}.`
+			`A sea anemone with a tentacle for each of ${count} reefs, as long as its heat weeks on ${day}, and pale as long as the most it had in ${year}. ${hot} ${hot === 1 ? 'is' : 'are'} at eight heat weeks or more. The longest now is ${top}; the longest pale one is ${most}.`
 	},
 	curve: {
 		title: 'Reefs with eight heat weeks or more, each year',
@@ -126,11 +126,11 @@ export const reefs = {
 		value: 'Heat weeks, the average of our reefs'
 	},
 	list: {
-		title: 'How they are today',
+		title: 'How they are now',
 		lead: (day: string, since: number) =>
 			`Heat weeks on ${day}, and the most each reef has known since ${since}. A heat week is one week at 1 °C (1.8 °F) above the warmest usual month. Heat weeks are added up over the last twelve weeks; only days at least 1 °C (1.8 °F) above count, and half a week at 2 °C (3.6 °F) makes one heat week too. The warmest usual month is as it was in 1985 to 1990 and 1993. From four, corals are at risk of bleaching; from eight, the sensitive ones are likely to begin to die. From twelve, many kinds of coral are likely to die; from twenty, nearly all.`,
 		rest: (shown: string, others: string, most: string) =>
-			`Shown: the ${shown} with the most heat today. The other ${others} ${others === 'one' ? 'has' : 'have'} ${most} heat weeks or less.`,
+			`Shown: the ${shown} with the most heat now. The other ${others} ${others === 'one' ? 'has' : 'have'} ${most} heat weeks or less.`,
 		dying: 'at the level where sensitive corals are likely to die',
 		bleaching: 'at the level where corals are at risk of bleaching',
 		cooled: 'heat built up; the sea has since cooled',
@@ -151,9 +151,8 @@ export const reefs = {
 		thresholds: 'What four and eight heat weeks mean, in Coral Reef Watch’s words',
 		higher: 'What twelve and twenty mean',
 		events: 'The four global bleaching events, as Coral Reef Watch lists them',
-		state: (day: string, late: string) =>
-			stateLine(`Heat to ${day}`, 'the warmest month as it was in 1985 to 1990 and 1993', late),
-		late: dataLate
+		state: (day: string) =>
+			stateLine(`Heat to ${day}`, 'the warmest month as it was in 1985 to 1990 and 1993')
 	},
 	// What a finger, the pointer or the arrow keys read from the drawings.
 	read: {

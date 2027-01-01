@@ -1,6 +1,6 @@
 // Each sentence and the condition under which it is said. A sentence whose facts are missing is left
 // out; none is filled with a guess.
-import { countWords, longDay, shareWords, shortDay } from '#lib/components/pulse/front/front.ts';
+import { longDay, shareWords, shortDay } from '#lib/components/pulse/front/front.ts';
 import { degrees, percent } from '#lib/components/ui/format.ts';
 import { reefs as reefWords } from '#lib/strings/pulse-reefs.ts';
 import { watch as words } from '#lib/strings/watch.ts';
@@ -189,23 +189,12 @@ export function headline(a: Today): { value: string; unit: string } {
 	return { value: `${a.value} of ${a.of}`, unit: 'reefs' };
 }
 
-// Said once on a page: how far the value reaches, whether it is late, and what late means.
+// Said once on a page: how far the value reaches.
 export function stateSaid(a: Today): string {
 	const day = shortDay(a.day);
-	const newest = shortDay(a.newest_input_day);
-	const late = a.state === 'late';
-	const parts: string[] = [];
-	if (a.lag_days > 0 && late) {
-		parts.push(words.shownBehindLate(day, newest, a.provider, countWords(a.provider_delay_days)));
-	} else if (a.lag_days > 0) {
-		parts.push(words.shownBehind(day, newest));
-	} else {
-		parts.push(late ? words.late(day) : words.newest(day));
-	}
-	if (late && a.lag_days === 0) {
-		const loaded = a.last_loaded ? shortDay(a.last_loaded) : null;
-		parts.push(words.arrives(a.provider, countWords(a.provider_delay_days), loaded));
-	}
+	const parts = [
+		a.lag_days > 0 ? words.shownBehind(day, shortDay(a.newest_input_day)) : words.newest(day)
+	];
 	if (a.id === 'ocean-floats') parts.push(words.canRise);
 	else if (a.preliminary && a.lag_days === 0) {
 		parts.push(`The newest days are ${words.preliminary}.`);

@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.99 · 2027-01-01  
+> **Status** · v1.01 · 2027-01-01  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -130,7 +130,7 @@ serves, every page prerendered:
 
 | Address | What it is |
 |---|---|
-| `/` | Home: the lead story, featured pieces chosen by the most linked entry of a kind, real counts, and "The ocean today", read from route 1 in the browser. No globe picture: it has no record |
+| `/` | Home: the lead story, featured pieces chosen by the most linked entry of a kind, real counts, and "The ocean lately", read from route 1 in the browser. No globe picture: it has no record |
 | `/globe` | The Globe (UXS-004): prerendered toolbar and places; the engine, the day layers and the entry panel over it are the browser's |
 | `/pulse` | Two figures from route 1 and one series chart from route 2 with its range and series choices; under them the share of the ocean in a marine heatwave (route 1's figure and route 2's `heatwave_area_share`) and the list of strong heatwave areas (route 4). A switch chooses the heatwave baseline, 1982-2011 or 1991-2020, for the share, its chart and the list together, kept in the address as `baseline` |
 | `/pulse/ice` | The sea ice product from routes 28 and 29 under `sea-ice`, painted in the browser over two stored relief pictures of the poles; `pole=antarctic` in the address shows the other pole (UXS-018) |
@@ -163,8 +163,8 @@ the query: an id is of one baseline, and `counterpart_id` leads to the other's.
 
 | Where | Reads | Shows | Not there |
 |---|---|---|---|
-| A place's panel, "Here today" (`atlas/HereToday.svelte`) | Route 7 | The sea surface temperature and the difference from 1971-2000, each with its state, day and dataset's short name; how far the square is when it is not the place's own; a disclosure with the citation, licence and source file; a line for a place inland of the grid. The marine heatwave line: in one or not, since when, for how many days and how strong, against 1982-2011, or why there is no state. No block for a place with no position or for a dataset not cleared | Record count, protection and bottom temperature; the evidence drawer |
-| Home, "The ocean today" (`home/OceanToday.svelte`) | Route 1 | The anomaly, the temperature and the share of the ocean in a marine heatwave, with its baseline and a link to the baselines article; a link to Pulse | No chart of the record |
+| A place's panel, "The sea here" (`atlas/HereToday.svelte`) | Route 7 | The sea surface temperature and the difference from 1971-2000, each with its state, day and dataset's short name; how far the square is when it is not the place's own; a disclosure with the citation, licence and source file; a line for a place inland of the grid. The marine heatwave line: in one or not, since when, for how many days and how strong, against 1982-2011, or why there is no state. No block for a place with no position or for a dataset not cleared | Record count, protection and bottom temperature; the evidence drawer |
+| Home, "The ocean lately" (`home/OceanToday.svelte`) | Route 1 | The anomaly, the temperature and the share of the ocean in a marine heatwave, with its baseline and a link to the baselines article; a link to Pulse | No chart of the record |
 | Pulse, figures (`pulse/Figures.svelte`) | Route 1 | The same two figures, each with its baseline where it has one | Any third or fourth figure |
 | Pulse, chart (`pulse/SeriesChart.svelte`) | Route 2, `sst_anomaly_global` or `sst_global` | 30 days, 1 year (the default) or since 2020, of the anomaly (the default) or the temperature, chosen by `range` and `series` in the address. Since 2020 asks from 2020-01-01; the others ask for no window, and 30 days is cut in the browser. Preliminary data and an unfinished month are drawn lighter | The globe picture, whose place the chart takes; the baseline switch; "This month in the ocean"; the method block |
 | Pulse, heatwaves (`pulse/ShareNow.svelte`, `pulse/SeriesChart.svelte`) | Route 1; route 2, `heatwave_area_share` | The share a week back with its baseline, and its days over the chart's range | The yearly means are served and not drawn |
@@ -180,7 +180,7 @@ chart show:
 | Prerendered, or no script | The unavailable mark; on Home and Pulse also "OISST v2.1" | The unavailable mark and "OISST v2.1" |
 | Loading | "Loading" | "Loading" |
 | Error: no answer in time, an error status, or an answer of another shape | "Data unavailable"; one "Try again" for the block | "Data unavailable" and "Try again" |
-| Current or late | Value, the change on a week earlier where served, the state mark, date and the dataset's short name, which opens the evidence drawer | The line, the state mark, date and datasets, with the citations in a disclosure |
+| Current or late | Value, the change on a week earlier where served, date and the dataset's short name, which opens the evidence drawer; no word of the state | The line, date and datasets, with the citations in a disclosure |
 | Unavailable | "No value is held." (also without the value's evidence record), or "No value is served." | "No values are held for this range." |
 
 The loaders are `web/src/lib/server/`: `files.ts` reads the content folder
@@ -242,12 +242,45 @@ Each event has a share picture, so that a shared link previews properly
 platform's share-card seam cannot (D79; run and failed, step 14):
 §contracts/event-share-picture.
 
-A block of data shows its state, current, late or unavailable (D35;
+A route says a block's state, current, late or unavailable (D35;
 §contracts/route-table). A thing with no source or with unread terms is not
 "unavailable": it is absent (D19).
+A reader page says only where a value is unavailable; the data catalogue at
+`/data` says each dataset's status, which route 21 works out.
 
 Guided tours and their narration are not in V1; they come after it (D18;
 RFC-008).
+
+### dataset-status
+
+Route 21 says of each dataset the day of its newest value (`newest_day`), whose
+delay there is (`status`), how often its provider is asked (`asks`) and whether it is
+slow (`slow`: its value is allowed more than 60 days, so the page words
+its day "newest published:"). `status`
+is `unavailable` with no newest value; else `delayed` when no run of the
+dataset's jobs has succeeded in time, which is our delay; else `waiting` when
+the value is older than allowed, which is the provider's; else `current`. A
+value or a run exactly as old as allowed is on time. The page words them "up to
+date", "waiting for" the provider, "update delayed" and "unavailable".
+
+| Dataset | Feed | Value allowed | Run allowed | `asks` |
+|---|---|---|---|---|
+| OISST | `feed.temperature` | 11 days | 8 days | `weekly` |
+| Argo profile index | `feed.floats` | 11 days | 8 days | `twice-weekly` |
+| Sea Ice Index | `feed.sea-ice` | 11 days | 8 days | `weekly` |
+| Coral Reef Watch | `feed.reef-heat` | 11 days | 8 days | `weekly` |
+| Argo, mapped by month | `feed.deep-sea` | 80 days | 8 days | `weekly` |
+| Sea level | `feed.sea-level` | 200 days | 8 days | `weekly` |
+| Ocean heat content | `feed.ocean-heat` | 300 days | 95 days | `quarterly` |
+| Surface CO2 at Station ALOHA | `feed.acidity` | 1000 days | 8 days | `weekly` |
+| World Ocean Atlas | `feed.atlas` | no rule | no rule | `edition` |
+| Any other: loaded once | none | no rule | no rule | null |
+
+The daily sources follow RFC-001 §6. The others take their allowance from what
+`sources-report` calls quiet and from their feed's pace, and `asks` is read from
+`feeds.yaml`. The newest day of a dataset that is not daily is the day of its
+newest number, where `period_end` can be the end of that number's year. With no
+rule `status` is null and the page says the day alone.
 
 ### craft-model
 
@@ -686,7 +719,7 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 
 | # | Path | Called by | Reads | Changes | State |
 |---|---|---|---|---|---|
-| 1 | `/today` | Pulse headline figures; home, "The ocean today" | `ocean_region_value`, `ocean_float_count`, `ocean_dataset`, `ocean_evidence`, `ocean_run`; proposed also `ocean_event` | daily | Built in part |
+| 1 | `/today` | Pulse headline figures; home, "The ocean lately" | `ocean_region_value`, `ocean_float_count`, `ocean_dataset`, `ocean_evidence`, `ocean_run`; proposed also `ocean_event` | daily | Built in part |
 | 2 | `/series/{series_id}` | Home record since 2020 (D93); Pulse, the range control of the map section | `ocean_region_value`, `ocean_detection_day` (the share), `ocean_dataset`, `ocean_evidence`, `ocean_run` | daily | Built |
 | 4 | `/events` | Pulse, strong heatwave areas; Globe events, heatwave and bleaching layers; home pin | `ocean_event`, `ocean_event_day`, `ocean_detection_day`, `ocean_event_place`, `ocean_curated_relation` | daily | Built in part |
 | 5 | `/events/{event_id}` | Event page | `ocean_event`, `ocean_curated_relation`; proposed also `ocean_event_day`, `ocean_event_status`, `ocean_correction`, `ocean_region`, `ocean_climatology` | daily | Run in part, step 13 |
@@ -698,7 +731,7 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 11 | `/layers/sightings` | Globe biodiversity layer | `ocean_sighting` | weekly | Proposed |
 | 14 | `/protected-areas/at` | A press on the Globe's protected-areas layer | `ocean_protected_area` | monthly | Run, step 11 |
 | 17 | `/release` | The deploy check that site and rows come from one commit | `ocean_import` | on import | Run, step 6 |
-| 21 | `/datasets` | Sources, the "Freshness" column | `ocean_dataset`, `ocean_evidence`, `ocean_run` | daily | Built |
+| 21 | `/datasets` | Sources, the "Freshness" column and how often we ask | `ocean_dataset`, `ocean_evidence`, `ocean_run` | daily | Built |
 | 22 | `/maps/{variable}/{day}/{rev}/globe.png` | Pulse's globe picture | rendered files | never under one `rev` | Proposed |
 | 23 | `/month` | Pulse, "This month in the ocean": the strip of six sources (D34) | `ocean_month_item`, `ocean_event`, `ocean_run` | daily | Proposed |
 | 24 | `/events/{event_id}/card.png` | A link preview: the event's share picture (D79) | `ocean_event`, `ocean_evidence`, `ocean_dataset` | when the event changes | Proposed |
@@ -741,7 +774,7 @@ What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 | 11 | `bbox` string?, `zoom` int?, `species_id` string? | `state` string; `sightings[]`: `id` string, `species_id` string?, `scientific_name` string, `lon` number, `lat` number, `depth_m` number?, `observed_on` date?, `evidence_id` int; `truncated` bool; `cells[]` |
 | 14 | `lat` number, `lon` number (both required, in range) | `state` string; `areas[]`: `id` string, `name` string, `iucn_category` string?, `evidence_id` int; `evidence[]`. No geometry |
 | 17 | none | `commit` string? (null for content outside a git checkout), `imported_at` datetime, `counts[]`: `kind` string, `records` int |
-| 21 | none | `datasets[]`: `provider` string, `dataset_id` string, `short_name` string, `retrieved_at` datetime, `period_end` date?, `state` string. Only datasets whose `show` is `yes` and that hold evidence |
+| 21 | none | `datasets[]`: `provider` string, `dataset_id` string, `short_name` string, `retrieved_at` datetime, `period_end` date?, `state` string, `newest_day` date?, `status` string?, `asks` string?, `slow` bool. Only datasets whose `show` is `yes` and that hold evidence |
 | 22 | path `variable`, `day`, `rev` | `image/png`; 404 for an unknown `rev`. Proposed here |
 | 23 | none | `items[]`: `source` string, `kind` (`expedition_dive`, `new_species`, `red_list_change`, `protected_area_change`, `vessel_position`), `on` date, `label` string, `old` string?, `new` string?, `lon` number?, `lat` number?, `url` string, `atlas_kind` string?, `atlas_id` string?, `evidence_id` int; `sources[]`: `source` string, `state` string, `as_of` date?; `truncated` bool. The sixth source, Coral Reef Watch, has no item here: its alerts are events of route 4. Only a source that is in V1 is listed in `sources[]` or has items; the others are absent and have no card (D19). Proposed, and provisional until each provider's record is read (RFC-014) |
 | 24 | path `event_id` | `image/png`, naming the baseline of any figure it prints (D37). Proposed (D79; §contracts/event-share-picture) |
@@ -768,7 +801,7 @@ As the code serves them. A 404 body is `{"detail": ...}`.
 | 10 | Each float held, at the position of its latest profile: the newest in the index last loaded, within the 30 days that end at that index's newest profile. Without `bbox`, the whole world. A `bbox` that is not four numbers in range, with `south` below `north` and `west` other than `east`, is a 422 with `no-store`. At most 6,000 floats, newest profile first, with `truncated`; the fleet is about 4,000 (BA-03 §1.5). `evidence[]` is the one record of the index file, and empty where the box holds no float. With the dataset not cleared, or no float held, `floats` is empty and `state` `unavailable`. Otherwise `state` is RFC-001's rule for daily sources on the newest profile held, wherever the box is, asking the runs of `argo.index` (`argo-index`). Daily class, `ETag` and 304; 503 as route 26 |
 | 14 | §contracts/point-lookup. At most 50 areas, lowest id first, with no `truncated` mark. `state` is `unavailable` when no area of a cleared dataset is held at all, else `current`, so an empty list means no area here only where there are areas to look in. `public, max-age=3600, s-maxage=86400` |
 | 17 | The newest import run that `succeeded`; a failed run also leaves a row and is skipped. 404 when none has succeeded. `no-store` |
-| 21 | One entry per dataset row whose `show` is `yes` and that has evidence, ordered by `provider` and `dataset_id`; any other dataset is absent. `retrieved_at` is the newest of its evidence, `period_end` the latest `period_end`, or `obs_date` where a record has none. `state` is RFC-001's rule for daily sources for the two datasets that have a daily job here, each on its `period_end`: OISST asks the runs of `oisst.daily`, the Argo profile index (`argo-gdac-profile-index`) those of `argo.index` (`argo-index`). No job is named for any other dataset, so it is `current` while it is held. Daily class, `ETag` and 304; 503 with `no-store` when the database is unreachable |
+| 21 | One entry per dataset row whose `show` is `yes` and that has evidence, ordered by `provider` and `dataset_id`; any other dataset is absent. `retrieved_at` is the newest of its evidence, `period_end` the latest `period_end`, or `obs_date` where a record has none. `state` is RFC-001's rule for daily sources for the two datasets that have a daily job here, each on its `period_end`: OISST asks the runs of `oisst.daily`, the Argo profile index (`argo-gdac-profile-index`) those of `argo.index` (`argo-index`). No job is named for any other dataset, so its `state` is `current` while it is held. `newest_day`, `status`, `asks` and `slow` are §contracts/dataset-status's. Daily class, `ETag` and 304; 503 with `no-store` when the database is unreachable |
 | 25 | The day's newest file (`ETag` the revision, daily class); with `rev`, that file (`public, max-age=31536000, immutable`). 304 to `If-None-Match`. 404 with `no-store` for a day not written, a `rev` that is not 16 hex digits or not on disk, a dataset whose `show` is not `yes`, or a day whose evidence record is gone; 503 when the file cannot be read |
 | 26 | A day is held when its `current.json` names a revision that is on disk and the evidence of that day, of a dataset whose `show` is `yes`; any other day is not held, and a `current.json` that is absent or malformed is no error; one that exists and cannot be read is 503 with no caching. With no day held in the window, `state` is `unavailable`, the days are null and `missing` is empty. A window whose last held day is the newest day held has the state of that day under RFC-001's rule for daily sources, asking the runs of both jobs that write day files, `oisst.daily` (`days-load`) and `dayfile.write` (`day-file`), and taking the newest success of either; an earlier window is `current`. Daily class, `ETag` and 304; 503 when the database is unreachable or the folder of day files cannot be listed |
 | 27 | Held as for route 26, else 404 with `no-store`. `rev` and `evidence_id` are what one read of `current.json` names, and `product_state` is that record's, so a later record of the day in the database changes nothing until its file is written. A past day is `current`; the newest day held is `current` or `late`. Daily class and never immutable, as a final file replaces a preliminary one; `ETag` and 304; 503 as route 26 |
@@ -1144,8 +1177,8 @@ for a picture, `web/static/media/` unless set.
 | Catalogue entries | `mission`, `asset`, `place`, `organization`, `species` | `entry.schema.json` | Yes |
 | Written pieces | `science-section`, `science-article`, `story`, `feature-article`, `model`, `interactive` | `written.schema.json` | No |
 
-Seven single files stand at the root, each with a schema: `glossary.json`,
-`pictures.json`, `graphics.json`, `order.json`, `lens.json`,
+Eight single files stand at the root, each with a schema: `glossary.json`,
+`pictures.json`, `graphics.json`, `order.json`, `lens.json`, `standing.json`,
 `data-views.json` and `science.json`. The import reads none of them; the check and the web build
 read those that exist.
 Beside them stand two files of the content store (§components/content-store):
@@ -1167,6 +1200,7 @@ Beside them stand two files of the content store (§components/content-store):
 | Feature article | `feature-article/{id}.json` | 8 files; 1 records its review | the piece; its sources are its place's |
 | Interactive figure | `interactive/{id}.json` | None until the first is reviewed | the piece; each depth also stands in words in the piece it links to |
 | Reading order, Lens words, data views | `order.json`, `lens.json`, `data-views.json` | In place | none |
+| Sentences true only for now | `standing.json`: list of `{piece, says}` with `{again, look}` or `{always}` ([recipe](../recipes/standing-sentences.md)) | In place | none |
 | Craft model | `model/{id}.json`, `{id}` the asset's | none yet | the piece: one source list, and each part's citations; the review record is the proof (D83) |
 
 The written pieces moved on 2026-12-25 (D84). The statement-by-statement tie of
@@ -1688,14 +1722,22 @@ Each source is a feed, one data job of the platform's (ADR-033). The schedule is
 
 | Job | Runs at | Steps |
 |---|---|---|
-| `feed.sea-level`, `feed.ocean-heat`, `feed.acidity` | daily 09:00, 09:15, 09:30 | `slow-records --only` its record, then `records-write` |
-| `feed.deep-sea` | Mondays 10:00 | `sea-slices`, `sea-this-month`, `sea-under`, `records-write` |
-| `feed.floats` | daily 12:00 | `argo-index`, `ocean-floats` |
-| `feed.temperature` | daily 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`; then, each whether or not another failed, `interactive-build` for `el-nino-peru`, `sea-surface-years` and `pulse`, and `records-write` for the sea surface, marine heatwaves and El Niño |
-| `feed.sea-ice` | daily 16:00 | `sea-ice`, `records-write` for both poles |
-| `feed.reef-heat` | daily 16:30 | `reef-heat`, `records-write` |
+| `feed.ocean-heat` | 1 February, May, August and November 09:15 | `slow-records --only` its record, then `records-write` |
+| `feed.sea-level`, `feed.acidity` | Mondays 09:00, 09:30 | `slow-records --only` its record, then `records-write` |
+| `feed.atlas` | Mondays 10:00 | `sea-slices`; nothing to fetch while the edition held stands |
+| `feed.deep-sea` | Mondays 10:30 | `sea-this-month`, `sea-under`, `records-write` |
+| `feed.floats` | Mondays and Thursdays 12:00 | `argo-index`, `ocean-floats` |
+| `feed.temperature` | Mondays 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`; then, each whether or not another failed, `interactive-build` for `el-nino-peru`, `sea-surface-years` and `pulse`, and `records-write` for the sea surface, marine heatwaves and El Niño |
+| `feed.sea-ice` | Mondays 16:00 | `sea-ice`, `records-write` for both poles |
+| `feed.reef-heat` | Mondays 16:30 | `reef-heat`, `records-write` |
 | `ocean.items` | daily 18:00 | `items-store`, in a process of its own: the platform's ingest over the records of every source |
-| `ocean.report` | daily 20:00 | reads the lines of `sources-report`, and fails naming each feed that is late or quiet |
+| `ocean.report` | daily 20:00 | reads the lines of `sources-report`, sends a `feed_status` event for each, and fails naming each feed that is late or quiet |
+
+`ocean.report` sends one `feed_status` event for each of those lines, whether or
+not anything is wrong, so that an alert in the observability stack also notices
+that none came: `feed`, `late` and `quiet` (true or false), `status` (`ok`,
+`late` or `quiet`, late first), `last_good_run` and `newest_day` (ISO 8601, or
+`none`). Lateness is told there and not on a reader page.
 
 A feed has 3 attempts 1800 s apart and `ocean.items` 3 attempts 600 s apart. A
 step that fails ends its feed, the figures and records of the temperature feed
@@ -2123,7 +2165,7 @@ used.
 
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
-| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.17 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
+| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.18 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.10 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.8 | ADR (pending) | Part 2, the data side | OQ-40 |
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.15 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
@@ -2135,7 +2177,7 @@ used.
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.11 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.11 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.6 | ADR (pending) | After V1 | none |
-| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.20 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
+| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.21 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-016 | Development and operations | Draft v0.15 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
@@ -2144,7 +2186,7 @@ used.
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
 | RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.11 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 | RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.7 | ADR (pending) | The time map's gate | none |
-| RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.6 | ADR (pending) | The first chain on a running worker | none |
+| RFC-023 | Data products: one place for each number, one daily job, published with its inputs | Draft v0.7 | ADR (pending) | The first chain on a running worker | none |
 | RFC-024 | A site is visited: its shape, loading and views | Draft v0.4 | ADR (pending) | The review and publication of the first site | none |
 | RFC-025 | Ship models | Draft v0.2 | ADR (pending) | The review and publication of the first ship | Where ships stand; levels of detail |
 
@@ -2217,6 +2259,10 @@ RFC row here.
 
 ## Changelog
 
+- v1.01 · 2027-01-01 · §contracts/scheduled-jobs: every source is asked once a week, the floats twice and ocean heat four times a year. A value is late after 11 days,
+  or 8 with no good run. No reader page says so: `ocean.report` sends a `feed_status` event for each feed. §contracts/dataset-status is new: route 21 gives `newest_day`, `status` and `asks`. `map`: RFC-023 v0.7.
+  §contracts/dataset-status: route 21 also gives `slow`, true where a value is allowed more than 60 days.
+- v1.00 · 2027-01-01 · §contracts/curated-files: `standing.json`, the sentences that are true only for now.
 - v0.99 · 2027-01-01 · ADR-033 supersedes ADR-014: each source is a feed on the platform's worker.
   §components/platform and ocean-extension, §contracts/data-dictionary (`ocean_series_value`, `ocean_record`),
   §contracts/daily-map-files and §contracts/scheduled-jobs (`ocean.items`, `ocean.report`; `worker.py` deleted), §stack. `map`: ADR-033, ADR-014, RFC-001 v0.17,

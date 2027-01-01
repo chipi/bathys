@@ -128,7 +128,7 @@ def test_an_old_newest_day_is_late(
 ) -> None:
     place(conn, "p", 20.125, 10.125)
     held(conn, data_root, {HERE: 27.0})
-    monkeypatch.setattr(place_today, "_today", lambda: DAY + timedelta(days=4))
+    monkeypatch.setattr(place_today, "_today", lambda: DAY + timedelta(days=12))
 
     assert ask(http)["surface_state"] == "late"
 
@@ -346,6 +346,6 @@ def test_an_old_detection_is_late(
     held(detected, data_root, {HERE: 27.0})
     heatwave(detected)
     detection_ran(detected)
-    monkeypatch.setattr(events, "_today", lambda: DAY + timedelta(days=4))
+    monkeypatch.setattr(events, "_today", lambda: DAY + timedelta(days=12))
 
     assert ask(http)["heatwave"]["state"] == "late"

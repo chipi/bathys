@@ -58,6 +58,8 @@ p {
 	text-wrap: pretty;
 }
 :root {
+	/* The plate: the corner of a fact tile, and of every control (IA §shared-tokens). */
+	--radius-ctl: 10px;
 	--gutter: clamp(16px, 4vw, 40px);
 	--mono-font: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
 }
@@ -144,7 +146,7 @@ p {
 	margin-left: auto;
 	background: none;
 	border: 1px solid var(--rule);
-	border-radius: var(--radius-ctl, 999px);
+	border-radius: var(--radius-ctl);
 	color: var(--muted);
 	font: inherit;
 	font-size: 0.85rem;
@@ -296,7 +298,7 @@ p {
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	padding: 5px 8px;
-	border-radius: var(--radius-ctl, 999px);
+	border-radius: var(--radius-ctl);
 	border: 1px solid currentColor;
 	white-space: nowrap;
 }
@@ -333,28 +335,63 @@ p {
 	font-size: 0.95rem;
 	text-decoration: none;
 	cursor: pointer;
-	border: 1px solid var(--btn-line, var(--ink));
+	border: 1px solid var(--rule);
 	color: var(--ink);
 	background: transparent;
-	border-radius: var(--radius-ctl, 999px);
+	border-radius: var(--radius-ctl);
 	transition:
 		background 0.3s,
 		color 0.3s,
 		border-color 0.3s;
 }
+/* The main action: the same plate in amber. A page with its own paper sets the four --plate inks. */
 .btn.primary {
-	background: var(--btn-bg, var(--accent));
-	border-color: var(--btn-bg, var(--accent));
-	color: var(--btn-ink, var(--bg));
+	border-color: var(--plate-line, color-mix(in srgb, var(--accent) 55%, transparent));
+	/* The ground is nearly solid, so the label reads over a photograph and over the globe. */
+	background:
+		linear-gradient(var(--wash), var(--wash)),
+		var(--plate-ground, color-mix(in srgb, var(--bg) 86%, transparent));
+	color: var(--plate-ink, var(--accent));
+	--wash: color-mix(in srgb, var(--plate-tint, var(--accent)) 10%, transparent);
+	font: 600 0.76rem var(--mono-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+/* Drawn, not written, so that nobody hears it. */
+.btn.primary::after {
+	content: '';
+	flex: none;
+	width: 14px;
+	height: 10px;
+	background: currentColor;
+	clip-path: polygon(0 40%, 72% 40%, 50% 10%, 61% 0, 100% 50%, 61% 100%, 50% 90%, 72% 60%, 0 60%);
 }
 .btn:hover {
 	border-color: var(--accent);
 	color: var(--accent);
 }
 .btn.primary:hover {
-	background: var(--ink);
-	border-color: var(--ink);
-	color: var(--bg);
+	--wash: color-mix(in srgb, var(--plate-tint, var(--accent)) 20%, transparent);
+	border-color: var(--plate-ink, var(--accent));
+	color: var(--plate-ink, var(--accent));
+}
+.btn.primary:active {
+	--wash: color-mix(in srgb, var(--plate-tint, var(--accent)) 30%, transparent);
+}
+.btn:active {
+	translate: 0 1px;
+}
+.btn:disabled,
+.btn[aria-disabled='true'] {
+	opacity: 0.45;
+	cursor: default;
+	translate: none;
+}
+@media (forced-colors: active) {
+	.btn.primary::after {
+		forced-color-adjust: none;
+		background: LinkText;
+	}
 }
 .btn svg {
 	width: 18px;
@@ -362,6 +399,34 @@ p {
 	stroke: currentColor;
 	fill: none;
 	stroke-width: 1.6;
+}
+/* Plain links in a wrapped line, each with its count in quiet mono. */
+.jumps,
+.jumps ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 20px;
+}
+.jumps {
+	margin-bottom: 8px;
+}
+.jumps a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 32px;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	text-decoration: none;
+}
+.jumps a span {
+	font: 0.8rem var(--mono-font);
+	color: var(--muted);
+}
+@media (max-width: 959px) {
+	.jumps a {
+		min-height: 44px;
+	}
 }
 /* Nothing is slanted but a scientific name, which the browser's own italics would also reach. */
 /* A link that leads on to a list, set apart from running prose: its line comes with the pointer. */
@@ -463,7 +528,7 @@ i.latin,
 .ruler-scale {
 	display: flex;
 	height: 24px;
-	border-radius: var(--radius-ctl, 999px);
+	border-radius: var(--radius-ctl);
 	overflow: hidden;
 }
 .ruler-scale span {
@@ -477,7 +542,7 @@ i.latin,
 	left: var(--from);
 	width: var(--len);
 	border: 2px solid var(--ink);
-	border-radius: var(--radius-ctl, 999px);
+	border-radius: var(--radius-ctl);
 }
 .ruler-mark.max {
 	border-style: dashed;

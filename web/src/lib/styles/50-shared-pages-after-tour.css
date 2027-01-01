@@ -6,7 +6,7 @@
 	transform: translateX(-50%);
 	margin: 0;
 	background: rgba(5, 11, 20, 0.7);
-	border-radius: 999px;
+	border-radius: var(--radius-ctl);
 	padding: 3px;
 }
 .hud-top .btn {
@@ -456,7 +456,7 @@ html[data-f='lumen'] {
 	margin-left: auto;
 	background: none;
 	border: 1px solid var(--rule);
-	border-radius: var(--radius-ctl, 999px);
+	border-radius: var(--radius-ctl);
 	color: var(--muted);
 	font: inherit;
 	font-size: 0.85rem;
@@ -485,9 +485,6 @@ html[data-f='lumen'] {
 	.lens-btn {
 		border: 0;
 		padding: 0 4px;
-	}
-	.lens-btn[aria-pressed='true'] {
-		border-radius: 50%;
 	}
 }
 html[data-lens='on'] .lens-mark {
@@ -556,7 +553,7 @@ html[data-lens='on'] .lens-mark.is-cur {
 	margin-left: auto;
 	width: 32px;
 	height: 32px;
-	border-radius: 8px;
+	border-radius: var(--radius-ctl);
 	border: 1px solid var(--rule);
 	background: transparent;
 	color: var(--ink);
@@ -593,7 +590,7 @@ html[data-lens='on'] .lens-mark.is-cur {
 .lens-nav button {
 	flex: 1;
 	min-height: 40px;
-	border-radius: 8px;
+	border-radius: var(--radius-ctl);
 	border: 1px solid var(--rule);
 	background: transparent;
 	color: var(--ink);
@@ -661,7 +658,7 @@ html[data-lens='on'] .lens-mark.is-cur {
 	gap: 2px;
 	padding: 12px 14px;
 	min-height: 56px;
-	border-radius: 10px;
+	border-radius: var(--radius-ctl);
 	text-decoration: none;
 	color: var(--ink);
 }
@@ -1342,21 +1339,6 @@ html.embed .lens-panel {
 .sa-links a {
 	color: var(--accent);
 	font-size: 0.95rem;
-}
-.sa-terms {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 6px;
-	margin: 0;
-}
-.sa-terms a {
-	padding: 4px 10px;
-	border: 1px solid var(--rule);
-	border-radius: 999px;
-	font-size: 0.82rem;
-	color: var(--ink);
-	text-decoration: none;
-	text-transform: capitalize;
 }
 .sa-src {
 	margin-top: 40px;

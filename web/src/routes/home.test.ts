@@ -139,7 +139,7 @@ describe('home', () => {
 		if (!recorded) expect(await still('content')).toBeUndefined();
 	});
 
-	it('shows the ocean today as unavailable, with no sample number', () => {
+	it('shows the ocean lately as unavailable, with no sample number', () => {
 		const block = today(html()).replace(/<[^>]*>/g, ' ');
 
 		expect(block.match(/unavailable/g)).toHaveLength(1);

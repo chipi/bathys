@@ -25,7 +25,7 @@ from sqlalchemy import select
 from . import dayfile, interactive_build as built, oisst, runs
 from .tables import ocean_dataset, ocean_evidence
 
-USER_AGENT = "bathys-data/1.0"
+USER_AGENT = "ocean-data-client/1.0"
 #: Seconds between two requests to a provider.
 PAUSE = 0.5
 

@@ -33,7 +33,7 @@
 		min-block-size: 36px;
 		padding: 0 12px;
 		border: 1px solid var(--rule);
-		border-radius: var(--radius-ctl, 999px);
+		border-radius: var(--radius-ctl);
 		font: 600 0.8rem var(--text-font);
 		color: var(--muted);
 		text-decoration: none;

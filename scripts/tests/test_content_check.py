@@ -471,6 +471,10 @@ def test_other_sentences_are_no_fault(content: Path, sentence: str) -> None:
         planned=title_of(content, "science-article/test-planned.json"),
         full=title_of(content, "science-article/test-sst.json"),
     )
+    if "More is still to come." in text:
+        # True only for now, so it is listed (docs/recipes/standing-sentences.md).
+        said = {"piece": "science-article/test-light", "says": "More is still to come."}
+        edit(content, "standing.json", lambda d: d.append({**said, "always": "made up"}))
     done = says(content, text)
     assert done.returncode == 0, done.stdout
     assert "promises already kept 0" in done.stdout

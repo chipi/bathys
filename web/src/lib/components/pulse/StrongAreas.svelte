@@ -145,7 +145,6 @@
 			{live.asOf(shown.day)} · {shown.against}
 			{#if shown.sources.length}· {shown.sources.join(' · ')}{/if}
 			{#if shown.early}· {live.preliminary}{/if}
-			{#if shown.state === 'late'}· {words.late}{/if}
 		</p>
 		{#if shown.records.length}<Citation records={shown.records} named />{/if}
 		{#if !shown.events.length}
@@ -286,7 +285,7 @@
 		color: var(--ink);
 		background: none;
 		border: 1px solid var(--rule);
-		border-radius: var(--radius-ctl, 10px);
+		border-radius: var(--radius-ctl);
 		cursor: pointer;
 	}
 </style>

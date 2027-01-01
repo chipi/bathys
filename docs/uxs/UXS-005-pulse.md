@@ -1,6 +1,6 @@
 # UXS-005 — Pulse and an event's page
 
-> **Status** · Draft v0.11 · 2026-12-30  
+> **Status** · Draft v0.12 · 2027-01-01  
 > **Visual fidelity** · Verified against prototype (Pulse: the owner's drawings of the whole page, compared with the
 > built page at 1440 and 390 px; an event's page: the mock-up's `event.html`, `mockup.js`, `base.css`, `flavors.css`,
 > read as code)  
@@ -103,7 +103,7 @@ An event, 960px and up
 | Map | Sea-floor relief round the globe from 75° E; the day's heatwaves from 60° N to 60° S in four strengths (tan, orange, red, crimson), edges interpolated and cut at a half, a fine light line round strong and above; degrees in the frame; a key of the strengths at the lower left; the largest two named where they are. From 900px to 1,439px the map keeps its shape and is cut at the sides, mostly at the west; the names stand in the part that is seen, clear of the display. |
 | Headline | The share in words, computed: "Nearly half the ocean is in a marine heatwave." |
 | Display | A plate on the map with the picker Strength, Seasons, Latitude, Oceans, El Niño, over "Each year's average share". It opens on El Niño while one is under way, else on Strength. Below 900px it stands under the map. |
-| Three figures | The share in a heatwave with its day; degrees above the 1971 to 2000 average; degrees off Peru. Under them one line: to which days temperatures and heatwaves run, that the newest weeks are preliminary, and that the data is late where it is. |
+| Three figures | The share in a heatwave with its day; degrees above the 1971 to 2000 average; degrees off Peru. Under them one line: to which days temperatures and heatwaves run, and that the newest weeks are preliminary. |
 | Years | A line a year, older darker, the newest amber, with a key of the shade and two degree marks; a panel with today's temperature to two decimals and the four warmest years on this day. While the newest year holds fewer than 30 days, the year before stays amber and named beside it, and the newest is marked by its dot and number. |
 | Stripes | One thin stripe a year, its colour the year's average to today's day of the year. While the newest year holds fewer than 30 days it has no stripe, each colour is the whole year's average, and the line under the band says so. |
 | El Niño's year | Five seas on one scale with month names under the last; or the Equator across the Pacific, the twelve months from top to bottom, a fine line at each degree. Both run through the twelve months to the newest day; the year stands under the first month named and under January. |
@@ -143,8 +143,8 @@ rest nothing is added. A finger moving up or down scrolls the page, and lifting 
 the same. Read so: off Peru, the ring of the seasons (by the angle, with a dot), each year's share, the lines of
 every year (with a year of the reader's choosing set against them), the five seas at one day, and Look closer.
 
-Under the figures one line says how far the data reaches, that the newest values are preliminary, what usual means and
-whether the data is late. Above the last row one quiet line leads to the pages of these numbers under What we watch (UXS-022): ocean
+Under the figures one line says how far the data reaches, that the newest values are preliminary and what usual
+means. Above the last row one quiet line leads to the pages of these numbers under What we watch (UXS-022): ocean
 temperature, marine heatwaves, El Niño watch and the seas. The last row leads to a science article and a story.
 
 What is read never covers words. A small drawing keeps a line of its own above it; on a large one the box stands
@@ -191,8 +191,7 @@ Pulse reads one bundle a day (RFC-022) for everything down to the river and circ
 - Under the surface asks for its months only when the view is first opened, and nothing moves until the reader presses
   to play. It reads the bundle `sea-under` (RFC-023), served only once its dataset
   is cleared; until then there is no tab. The server says in the day's Pulse bundle whether it is, so no request is
-  added. A line under the lead says the data is late from the sixteenth day after the end of the month that should
-  follow. Its words are worked out from the newest month. The slope of the 20 °C line is its mean
+  added. Its words are worked out from the newest month. The slope of the 20 °C line is its mean
   depth from 140° E to 180° less that from 130° W to 90° W, taken as a share of the usual slope: within a quarter of
   level it has "nearly gone" where an earlier month held three quarters, and else lies "nearly level"; further the
   other way it "slopes the other way"; under three quarters "less than usual", up to five quarters "much as usual",
@@ -212,9 +211,9 @@ Pulse reads one bundle a day (RFC-022) for everything down to the river and circ
   mark, the last drawn day and the dataset's short name. An event still on is drawn to the day a week back, and says
   so. A day not held is a gap. Then the stamp and source of the page. No verification, corrections or related box.
 - An event's page has the switch "Measured against" under "Day by day", or under the rows where no day is drawn,
-  above the stamp: the same two pills as Pulse's, the chosen one pressed, 36px high and 44px on a phone, with no
+  above the stamp: the same two plates as Pulse's, the chosen one pressed, 36px high and 44px on a phone, with no
   sentence under it. The chosen baseline is the one `baseline` names in the address, else the event's own. Every row,
-  sentence, chart and the area's name are those of one event: the other pill leads to the counterpart under that
+  sentence, chart and the area's name are those of one event: the other plate leads to the counterpart under that
   baseline, a page of its own, and an address that names the other baseline goes there.
 - With no counterpart, the other baseline's page is the breadcrumb, "Ocean event", one sentence ("No strong heatwave
   area in the" ocean region "matches this one against the" years "average.") and the switch: no figure, chart or
@@ -224,6 +223,8 @@ Pulse reads one bundle a day (RFC-022) for everything down to the river and circ
 
 ## Changelog
 
+- v0.12 · 2027-01-01 · No line says that the data is late (UXS-003).
+  The baseline switch is two plates (IA §shared-tokens/the-control).
 - v0.11 · 2026-12-30 · One quiet line to the pages of What we watch.
 - v0.10 · 2026-12-30 · Across a new year: twelve months to the newest day in El Niño's year and the river, the El Niño's
   year of beginning, the year before beside a new one with few days, stripes and shares from 30 days. From 900px to

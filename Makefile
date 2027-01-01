@@ -23,7 +23,7 @@ OCEAN_TEST_ENV := env -u PODCAST_DATABASE_PIPELINE_RW_URL -u PODCAST_SERVE_APP_O
 .PHONY: help docs-install docs-build docs-serve lint-markdown docs-checklist docs-check mockup-install mockup-shots
 .PHONY: ci ci-fast secret-scan format format-check lint
 .PHONY: web-install web-check web-static web-test web-build ocean-test check-touched content-check todo ocean-venv test-db-up test-db-down ocean-check stack-test
-.PHONY: release-check release-build release-guard
+.PHONY: release-check release-build release-guard standing
 .PHONY: serve serve-stop refresh
 .PHONY: pictures-sizes content-pull content-push content-verify pictures-remake
 .PHONY: body
@@ -71,6 +71,7 @@ help:
 	@echo "make web-check      Format check, lint, type check, unit tests and production build of web/"
 	@echo "make check-touched  Check what this branch changed; the host runs everything"
 	@echo "make content-check  Check the content (source check off: the mock-up names sources per entry, not per fact)"
+	@echo "make standing       List the sentences true only for now that are due to be looked at again"
 	@echo "make todo           List everything not finished, into the content repository (.build/ on the sample)"
 	@echo "make pictures-sizes Make the stored sizes of new or changed pictures (a build encodes nothing)"
 	@echo "make content-pull   Clone or update the content and pictures repositories, where a store is configured"
@@ -197,6 +198,10 @@ pictures-remake:
 
 release-check: body
 	$(CONTENT_PYTHON) scripts/content_check.py
+
+# The sentences that are true only for now: which are due to be looked at again. Run before a release.
+standing: body
+	$(CONTENT_PYTHON) scripts/standing.py
 
 # Refuses the sample and a content clone with work that is not committed and pushed.
 release-guard: body

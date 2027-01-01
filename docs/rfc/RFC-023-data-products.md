@@ -1,6 +1,6 @@
 # RFC-023 — Data products
 
-> **Status** · Draft v0.6  
+> **Status** · Draft v0.7  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/route-table ·
 > TA §constraints/every-number-has-evidence · TA §constraints/idempotent-jobs · TA §constraints/rights-never-inferred  
 > **Related** · PRD-009, PRD-002, PRD-007, RFC-001, RFC-002, RFC-014, RFC-022, [ADR-033](../adr/ADR-033-each-source-is-a-feed-with-its-own-tables-and-shared-content-types.md)  
@@ -27,7 +27,7 @@ are views of products.
 - A reader meets the same number on Pulse, in a science article and on a figure.
 - A reader asks how a number is made, how old it is and how to cite it (PRD-009).
 - The provider replaces a preliminary day. Every number made from it follows.
-- A job fails at night. Yesterday's numbers stay, marked late, and nothing half made replaces them.
+- A job fails at night. Yesterday's numbers stay under their date, and nothing half made replaces them.
 
 ## Goals
 
@@ -52,7 +52,7 @@ table says they exist.
 
 | Product | Question | Inputs | Job (chain) | Method version | Freshness | Page |
 |---|---|---|---|---|---|---|
-| Ocean temperature | How warm is the sea today, and how has it been since 2020? | OISST daily files from 2020 | `ocean-temperature`, head | `region-mean-v2` | daily | `/data/watch/ocean-temperature` |
+| Ocean temperature | How warm is the sea now, and how has it been since 2020? | OISST daily files from 2020 | `ocean-temperature`, head | `region-mean-v2` | daily | `/data/watch/ocean-temperature` |
 | Marine heatwaves | Where is the sea in a heatwave, and how much of it? | OISST, thresholds of two baselines, places | `marine-heatwaves`, after temperature | `hobday2016-v1-draft` | daily; the share a week behind | `/data/watch/marine-heatwaves` |
 | El Niño watch | How warm is the sea off Peru and along the Equator, and how does it stand beside 1997? | OISST from 2020, one set of thresholds, the comparison record | `el-nino`, after temperature | `interactive-v3`, until it has its own | daily | `/data/watch/el-nino` |
 | The seas | How warm is each named sea beside its usual? | OISST | `seas`, after temperature | new | daily | `/data/watch/seas` |
@@ -74,7 +74,7 @@ table says they exist.
 | Places today | A place's panel and its timeline (routes 7 and 8) | Built, worked out when asked from the newest day file and the stored heatwave state | A published revision that names its inputs; page |
 | Reef heat | Pulse, reefs | Built, a step of `feed.reef-heat` (below) | A job of its own; a reef's own page |
 | Sea ice | Pulse, sea ice | Built, a step of `feed.sea-ice` (below) | A job of its own; its page |
-| Sea slices | Pulse, slow changes | Built, a step of `feed.deep-sea` (below) | A job of its own; its page |
+| Sea slices | Pulse, slow changes | Built, `feed.atlas` (below) | A job of its own; its page |
 | Sea this month | Pulse, slow changes | Built, a step of `feed.deep-sea` (below) | The same |
 | Slow records | Pulse, slow changes | Built, one step each of `feed.ocean-heat`, `feed.sea-level` and `feed.acidity` (below) | The same |
 | Ocean floats | The count in "See it now" (route 1); route 10 serves positions | Built, a step of `feed.floats`: latest positions, the whole index each time | History of the count; a page that draws the positions; page |
@@ -92,8 +92,7 @@ platform's job of its own; `feed.sea-ice` runs it (ADR-033).
 - The dates fill as they come: a run a day fills the year in a year, about a minute and 38 MB for each new date, and
   29 February waits for a leap year. A date no run fell on is counted when it next comes round.
 - Where a date's maps cannot be fetched, or fewer than 25 of its 30 are held, the run fails and publishes nothing:
-  the page keeps the last published day under its own date, and says the data is late once that is more than three
-  days old. The next run takes up the maps already fetched.
+  the page keeps the last published day under its own date. The next run takes up the maps already fetched.
 - The usual, the figure and the band of the season's chart alike, is taken from the provider's daily table by
   calendar date, a gap filled from the days on each side as the provider fills it. The provider's daily climatology
   file counts days of the year, a day behind in leap years (0.06 million km² around Antarctica on 29 December), so
@@ -218,7 +217,8 @@ month held: 6 s, 11 months of about 6.7 MB each fetched, a bundle of 27 KB of fi
    (RFC-022). A failed check fails the run.
 6. **The pointer moves last.** A revision is written whole, its evidence recorded, and only then named as current.
    Until then the one before it stands.
-7. **State.** Each result carries its "as of" day and reads current, late or unavailable (D35; RFC-001 §6). A run
+7. **State.** Each result carries its "as of" day and is served as current, late or unavailable (D35; RFC-001 §6);
+   a page says only where it is unavailable. A run
    that finds nothing new counts as a success for this.
 8. **History.** The values by day from the product's first day, all made by one method version. The temperature and
    heatwave products, and what follows from them, begin on 1 January 2020. A change of method rebuilds the history and
@@ -664,6 +664,7 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.7 · 2027-01-01 · No page says that a product is late (owner). The temperature question asks how warm the sea is now.
 - v0.6 · 2027-01-01 · The products are steps of the feeds, on a schedule file in the extension (ADR-033); `after` is
   not used. The slow records' method is `slow-records-v2`, as the code has it.
 - v0.5 · 2026-12-30 · Step 8: the products hold the years' means and order; the first filling.

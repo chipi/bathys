@@ -56,8 +56,6 @@ export const shell = {
 		name: 'Cite this page'
 	},
 	state: {
-		current: 'current',
-		late: 'late',
 		unavailable: 'unavailable'
 	}
 } as const;

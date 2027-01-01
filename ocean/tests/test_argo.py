@@ -15,7 +15,7 @@ import pytest
 from sqlalchemy import select
 from synthetic import argo_index, argo_line
 
-from bathys_ocean import argo, runs
+from bathys_ocean import argo, ocean_floats, runs
 from bathys_ocean.tables import ocean_dataset, ocean_evidence, ocean_float, ocean_run
 
 UPDATED = datetime(1999, 3, 11, 1, 0, tzinfo=timezone.utc)
@@ -228,29 +228,120 @@ def test_a_newer_index_replaces_the_floats(conn: Any, root: Path, tmp_path: Path
     assert len(conn.execute(select(ocean_evidence)).all()) == 2
 
 
-def test_the_download_is_kept_as_it_came(conn: Any, root: Path, tmp_path: Path) -> None:
-    content = index(tmp_path, lines(), compress=True).read_bytes()
-    asked: list[str] = []
+class Centre:
+    """The data centre: its two lists, and what was asked for."""
 
-    def serve(request: httpx.Request) -> httpx.Response:
-        asked.append(str(request.url))
-        return httpx.Response(
-            200, stream=httpx.ByteStream(content), headers={"content-length": str(len(content))}
-        )
+    def __init__(self, tmp_path: Path) -> None:
+        self.tmp_path = tmp_path
+        self.asked: list[str] = []
+        self.served: dict[str, bytes] = {}
 
-    with httpx.Client(transport=httpx.MockTransport(serve)) as client:
-        first = argo.load(root, client=client)
-        again = argo.load(root, client=client)
+    def has(self, name: str, made: list[str]) -> None:
+        packed = name.endswith(".gz")
+        self.served[name] = index(self.tmp_path, made, name, compress=packed).read_bytes()
+
+    def load(self, root: Path) -> dict:
+        def serve(request: httpx.Request) -> httpx.Response:
+            name = request.url.path.lstrip("/")
+            self.asked.append(name)
+            return httpx.Response(200, stream=httpx.ByteStream(self.served[name]))
+
+        self.asked.clear()
+        with httpx.Client(transport=httpx.MockTransport(serve)) as client:
+            return argo.load(root, client=client)
+
+
+WHOLE, WEEK = f"{argo.INDEX}.gz", argo.WEEK
+
+
+def changed(line: str, when: datetime) -> str:
+    """The line with the time of its last change, as the list of a week is cut by."""
+    return f"{line.rpartition(',')[0]},{when:%Y%m%d%H%M%S}"
+
+
+def test_the_first_download_is_the_whole_index_kept_as_it_came(
+    conn: Any, root: Path, tmp_path: Path
+) -> None:
+    centre = Centre(tmp_path)
+    centre.has(WHOLE, lines())
+
+    first = centre.load(root)
 
     folder = root / "raw" / "argo"
-    assert asked == ["https://data-argo.ifremer.fr/ar_index_global_prof.txt.gz"] * 2
-    assert (first["written"], again["written"]) == (40, 0)
+    assert (centre.asked, first["written"]) == ([WHOLE], 40)
     assert sorted(p.name for p in folder.iterdir()) == [
         f"ar_index_global_prof.{first['sha256'][:12]}.txt.gz",
         "index-manifest.jsonl",
     ]
-    assert next(folder.glob("*.gz")).read_bytes() == content
-    assert len((folder / "index-manifest.jsonl").read_text().splitlines()) == 1
+    assert next(folder.glob("*.gz")).read_bytes() == centre.served[WHOLE]
+
+
+def test_the_days_after_ask_for_the_week_only_and_read_as_the_whole_index_would(
+    conn: Any, root: Path, tmp_path: Path
+) -> None:
+    kept = argo_line(9900001, before(9), 1.0, 1.0)
+    corrected = argo_line(9900002, before(9), 2.0, 2.0)
+    centre = Centre(tmp_path)
+    centre.has(WHOLE, [kept, corrected])
+    centre.load(root)
+    # Corrected, a profile's file is renamed from R to D; here its position changes as well.
+    now = argo_line(9900002, before(9), 2.5, 2.5).replace("/R", "/D")
+    new = argo_line(9900003, before(1), 3.0, 3.0)
+    centre.has(WEEK, [changed(line, before(8)) for line in (now, new)])
+
+    done = centre.load(root)
+    again = centre.load(root)
+
+    assert centre.asked == [WEEK]
+    whole = argo.read_index(index(tmp_path, [kept, now, new], "whole.txt"), history=True)
+    files, _ = ocean_floats.newest_index(root)
+    merged = argo.read_index(files[0], files[1:], history=True)
+    assert (merged.floats, merged.days, merged.count, merged.lines) == (
+        whole.floats,
+        whole.days,
+        whole.count,
+        3,
+    )
+    assert {k: v[1:] for k, v in held(conn).items()} == {
+        "9900001": (1.0, 1.0),
+        "9900002": (2.5, 2.5),
+        "9900003": (3.0, 3.0),
+    }
+    assert (done["written"], again["written"]) == (3, 0)
+    newest = conn.execute(select(ocean_evidence).order_by(ocean_evidence.c.id.desc())).mappings()
+    assert newest.first()["source_url"] == argo.WEEK_URL
+
+
+def test_a_week_that_does_not_reach_what_is_held_has_the_whole_index_fetched(
+    conn: Any, root: Path, tmp_path: Path
+) -> None:
+    centre = Centre(tmp_path)
+    centre.has(WHOLE, lines())
+    centre.load(root)
+    made = argo_line(9900099, before(1), 3.0, 3.0)
+    updated, _ = argo._reach(ocean_floats.newest_index(root)[0][0])
+    centre.has(WEEK, [changed(made, updated + timedelta(hours=1))])
+    centre.has(WHOLE, [*lines(), made])
+
+    done = centre.load(root)
+
+    assert centre.asked == [WEEK, WHOLE]
+    assert done["floats"] == 41
+    assert len(ocean_floats.newest_index(root)[0]) == 1
+
+
+def test_an_old_whole_index_is_fetched_again(conn: Any, root: Path, tmp_path: Path) -> None:
+    centre = Centre(tmp_path)
+    centre.has(WHOLE, lines())
+    centre.load(root)
+    manifest = root / "raw" / "argo" / argo.MANIFEST
+    line = json.loads(manifest.read_text())
+    long_ago = datetime.now(timezone.utc) - timedelta(days=argo.WHOLE_DAYS)
+    manifest.write_text(json.dumps({**line, "retrieved_at": long_ago.isoformat()}) + "\n")
+
+    centre.load(root)
+
+    assert centre.asked == [WHOLE]
 
 
 @pytest.mark.parametrize("status, told", [(503, None), (200, "99999999")])

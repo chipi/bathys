@@ -21,7 +21,6 @@
 	import Years from '#lib/components/pulse/front/Years.svelte';
 	import {
 		dayBeside,
-		late,
 		longDay,
 		shortDay,
 		signed,
@@ -62,7 +61,6 @@
 	let grid = $state.raw<Uint8Array | null>(null);
 	let evidence = $state.raw<EvidenceRecord | null>(null);
 	let failed = $state(false);
-	let now = $state(0);
 
 	// Back from another page: the same place in this one, once its body stands.
 	const kept = keptPlace(
@@ -74,7 +72,6 @@
 
 	onMount(() => {
 		const leave = new AbortController();
-		now = Date.now();
 		const load = async () => {
 			const answer = await pulseBundle(leave.signal);
 			bundle = answer.data;
@@ -147,12 +144,7 @@
 				<li><b>{signed(peru)} °C</b><span>{front.strip.peru}</span></li>
 			</ul>
 			<p class="pf-state">
-				{front.stateLine(
-					dayBeside(bundle.last, bundle.shown),
-					longDay(bundle.shown),
-					now > 0 && late(bundle.last, now),
-					longDay(bundle.last)
-				)}
+				{front.stateLine(dayBeside(bundle.last, bundle.shown), longDay(bundle.shown))}
 				{front.read.hint}
 			</p>
 
@@ -177,7 +169,6 @@
 		/>
 		<Foot
 			last={bundle?.last ?? null}
-			{now}
 			{evidence}
 			baselines={data?.baselines ?? null}
 			article={words.baselineArticle}

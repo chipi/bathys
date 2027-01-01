@@ -105,7 +105,7 @@ def test_the_same_revision_names_the_same_bytes(made_up_sea, tmp_path: Path, mon
         test_places_floats.SEA,
     )
     of_floats = ocean_floats.build(
-        tmp_path, test_places_floats.index(tmp_path), test_places_floats.FETCHED, ~LAND
+        tmp_path, [test_places_floats.index(tmp_path)], test_places_floats.FETCHED, ~LAND
     )
     monkeypatch.setattr(comparison, "FIRST", date(1997, 12, 1))
     monkeypatch.setattr(comparison, "LAST", date(1998, 1, 31))

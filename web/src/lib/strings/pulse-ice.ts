@@ -1,6 +1,5 @@
 import { MISSING } from '../components/pulse/ice/missing.ts';
 // The words of the Ice view of Pulse. Every number, day and year in them comes from the data.
-import { dataLate } from './pulse-shared.ts';
 
 const gone = MISSING.name;
 
@@ -17,7 +16,7 @@ export const ice = {
 		`${pole}, ${day}: ${extent} million km², against a usual of ${usual}.`,
 	onward: { article: 'Science', story: 'Story' },
 	line: 'Sea ice in the Arctic and around Antarctica, day by day, beside what was usual.',
-	without: 'The sea ice today',
+	without: 'The sea ice now',
 	poles: { N: 'Arctic', S: 'Antarctic' },
 	// The sea each pole's sentences speak of.
 	around: { N: 'The Arctic is', S: 'Antarctica is' },
@@ -150,8 +149,7 @@ export const ice = {
 		now: 'Ice, million km²',
 		usual: 'Usual, million km²',
 		foot: (first: number, last: number) =>
-			`Each sea is drawn to its own largest usual ice, each day the average of the five days to it. NSIDC Sea Ice Index, version 4; the newest days are preliminary. Usual: the average of ${first} to ${last}. Six of the regions NSIDC reports; the Indian Ocean sector of Antarctica is among those not drawn.`,
-		late: dataLate
+			`Each sea is drawn to its own largest usual ice, each day the average of the five days to it. NSIDC Sea Ice Index, version 4; the newest days are preliminary. Usual: the average of ${first} to ${last}. Six of the regions NSIDC reports; the Indian Ocean sector of Antarctica is among those not drawn.`
 	},
 	failed: 'The day’s data could not be loaded.',
 	// What a finger, the pointer or the arrow keys read from the drawings.

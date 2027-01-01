@@ -1,6 +1,6 @@
 # UXS-008 — The two instruments (the Lab after V1)
 
-> **Status** · Draft v0.3 · 2026-12-25  
+> **Status** · Draft v0.4 · 2027-01-01  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/science.html`, `lab.html`, `base.css`,
 > `flavors.css`)  
 > **IA anchor** · IA §surfaces/lab · IA §surfaces/science · IA §shared-tokens  
@@ -79,7 +79,7 @@ picture of UXS-007. The accent is amber.
 | Card | Padding 22px by 24px, radius 18px, the card ground, no border. It takes the width of the column it stands in. |
 | Depth line | "Depth" at the left and the value at the right on one line, weight 600; the value in the mono family. |
 | Slider | The full width of the card, filled and thumbed in `--accent`, 10px above and 16px below. The touch area is at least 44px high. |
-| Swatches | Five pills in a wrapping row, 8px apart: red, orange, yellow, green, blue, in that order. Each is filled with its light colour, its name on it in swatch ink, 0.85rem weight 600, padding 8px by 12px, fully rounded. They are a display, not controls. |
+| Swatches | Five tiles in a wrapping row, 8px apart: red, orange, yellow, green, blue, in that order. Each is filled with its light colour, its name on it in swatch ink, 0.85rem weight 600, padding 8px by 12px, `--radius-ctl`. They are a display, not controls. |
 | Pressure figure | Mono, `clamp(2.4rem, 5vw, 3.4rem)`, weight 200, answer mint, whole bar with a thousands separator and the unit "bar". |
 | Rule line | The last line of a card, in the stamp style: mono 13px `--muted`. Light: "Colours reaching this depth in clear open water". Pressure: "About 1 bar for every 10 m of seawater, plus 1 bar of air at the surface". No "sample" mark. |
 
@@ -135,6 +135,7 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.4 · 2027-01-01 · The swatches have the corner of a control, not a pill’s (owner).
 - v0.3 · 2026-12-25 · Retitled and reduced: the Lab is after V1 and its two instruments are specified as part of
   Science (D44); the Lab page, its grid and the dive profile card are marked after V1; the pressure figure's colour
   stays (D46). O61 is closed. The pages and stylesheets were read as code and not opened in a browser.

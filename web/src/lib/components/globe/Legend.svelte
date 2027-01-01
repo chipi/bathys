@@ -7,12 +7,7 @@
 	import type { DayLayer } from '#lib/globe/daylayer.ts';
 	import { live } from '#lib/strings/index.ts';
 
-	// `past`: a day that is not the newest says its date, and carries no mark of being current.
-	let {
-		layer,
-		past = false,
-		onretry
-	}: { layer: DayLayer; past?: boolean; onretry?: () => void } = $props();
+	let { layer, onretry }: { layer: DayLayer; onretry?: () => void } = $props();
 
 	const scale = $derived(layer.phase === 'off' ? null : SCALES[layer.variable]);
 </script>
@@ -32,7 +27,6 @@
 			{/each}
 		</div>
 		<p class="stamp">
-			{#if !past}<StateMark state={layer.state} />{/if}
 			{live.asOf(shortDay(layer.day.day))}
 			{#if layer.productState === 'preliminary'}· {live.preliminary}{/if}
 		</p>
@@ -89,7 +83,7 @@
 		color: var(--ink);
 		background: none;
 		border: 1px solid var(--rule);
-		border-radius: var(--radius-ctl, 10px);
+		border-radius: var(--radius-ctl);
 		cursor: pointer;
 	}
 </style>

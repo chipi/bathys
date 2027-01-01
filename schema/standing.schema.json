@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:standing",
+  "title": "Sentences that are true only for now",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["piece", "says"],
+    "additionalProperties": false,
+    "properties": {
+      "piece": {
+        "type": "string",
+        "pattern": "^[a-z]+(-[a-z]+)*(/[a-z0-9]+(-[a-z0-9]+)*)?$",
+        "description": "The file that says it, from content/, without .json."
+      },
+      "says": { "type": "string", "minLength": 1, "description": "The whole sentence, word for word." },
+      "again": { "type": "string", "format": "date", "description": "The day to look at it again." },
+      "look": { "type": "string", "minLength": 1, "description": "Where to look: a page or a report." },
+      "always": { "type": "string", "minLength": 1, "description": "Why it holds for good although it speaks of now." }
+    },
+    "oneOf": [
+      { "required": ["again", "look"], "not": { "required": ["always"] } },
+      { "required": ["always"], "not": { "anyOf": [{ "required": ["again"] }, { "required": ["look"] }] } }
+    ]
+  }
+}

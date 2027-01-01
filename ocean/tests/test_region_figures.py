@@ -180,8 +180,8 @@ def test_the_state_is_late_when_the_day_files_are_not_written(
     assert figures(http)[PERU]["state"] == "late"
     wrote(conn, NEWEST)
     assert figures(http)[PERU]["state"] == "current"
-    monkeypatch.setattr(series_routes, "_today", lambda: NEWEST + timedelta(days=4))
-    wrote(conn, NEWEST + timedelta(days=4))
+    monkeypatch.setattr(series_routes, "_today", lambda: NEWEST + timedelta(days=12))
+    wrote(conn, NEWEST + timedelta(days=12))
     assert figures(http)[PERU]["state"] == "late"
 
 

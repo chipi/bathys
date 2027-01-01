@@ -106,13 +106,6 @@ export function lead({ months, baseline }: Pick<UnderData, 'months' | 'baseline'
 		.join(' ');
 }
 
-// The month after the newest held appears about ten days after it ends; it is late from the
-// sixteenth day.
-export function late(newest: string, now: number): boolean {
-	const [year, number] = newest.split('-').map(Number);
-	return now > Date.UTC(year, number + 1, 0) + 16 * 86_400_000;
-}
-
 // A small picture says its year where it is the first held, and at each January.
 export function shortMonth(months: UnderMonth[], k: number): string {
 	const { month } = months[k];

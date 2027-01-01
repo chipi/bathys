@@ -43,14 +43,7 @@
 		margin: 0;
 		padding: 0;
 	}
-	.jumps ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0 20px;
-	}
 	.jumps a {
-		display: inline-flex;
-		align-items: center;
 		min-height: 44px;
 	}
 	@media (max-width: 959px) {

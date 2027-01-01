@@ -1,17 +1,12 @@
 <!-- One sea square's values, where the reader tapped the drawn day. -->
 <script lang="ts">
 	import { datasetName } from '#lib/api.ts';
-	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { degrees, shortDay } from '#lib/components/ui/format.ts';
 	import { cellAt } from '#lib/dayfile/cell.ts';
 	import type { DayLayer } from '#lib/globe/daylayer.ts';
 	import { globe, live } from '#lib/strings/index.ts';
 
-	let {
-		layer,
-		at,
-		past = false
-	}: { layer: DayLayer; at: { lat: number; lon: number } | null; past?: boolean } = $props();
+	let { layer, at }: { layer: DayLayer; at: { lat: number; lon: number } | null } = $props();
 
 	const words = globe.readout;
 	const cell = $derived(layer.phase === 'shown' && at ? cellAt(layer.day, at.lat, at.lon) : null);
@@ -49,7 +44,6 @@
 				</dl>
 				{#if cell.ice}<p class="stamp">{words.ice(cell.ice)}</p>{/if}
 				<p class="stamp">
-					{#if !past}<StateMark state={layer.state} />{/if}
 					{live.asOf(shortDay(layer.day.day))} · {datasetName(layer.record)}
 				</p>
 				<p class="stamp">{words.square}</p>

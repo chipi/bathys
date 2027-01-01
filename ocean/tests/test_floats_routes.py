@@ -163,7 +163,7 @@ def test_nothing_loaded_is_unavailable(conn: Any, http: TestClient) -> None:
 
 
 @pytest.mark.parametrize(
-    "days_on, run_on, state", [(3, 3, "current"), (4, 4, "late"), (3, 0, "late")]
+    "days_on, run_on, state", [(11, 11, "current"), (12, 12, "late"), (9, 0, "late")]
 )
 def test_the_state_follows_the_clock_and_the_runs(
     conn: Any,
