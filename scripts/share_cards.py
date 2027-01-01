@@ -10,6 +10,7 @@ picture is scaled to fit and never cut or drawn over: some licences allow no cha
 
 import io
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -25,6 +26,14 @@ PAPER = (244, 239, 228)
 INK = (230, 244, 247)
 NAME = "bathys"
 FONT = Path(__file__).resolve().parent.parent / "web" / "static" / "fonts" / "figtree-var.woff2"
+# For a credit with a letter the site's face lacks (a name in Japanese or Chinese, as its author
+# writes it): a face with them all, named by BATHYS_CARD_FALLBACK_FONT, else where the system's
+# Noto CJK package puts it. The credit is drawn whole in it; the site's name keeps the site's face.
+FALLBACKS = (
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
+)
 # A preview is shown at about 500 pixels: 30 here is read at 12 there, 24 is the least.
 SIZES = (30, 28, 26, 24)
 EDGE, GAP = 32, 40
@@ -34,6 +43,14 @@ def face(size, weight="Medium"):
     font = ImageFont.truetype(str(FONT), size)
     font.set_variation_by_name(weight)
     return font
+
+
+def fallback_face(size, weight=None):
+    named = os.environ.get("BATHYS_CARD_FALLBACK_FONT", "")
+    for path in [named] if named else FALLBACKS:
+        if path and Path(path).is_file():
+            return ImageFont.truetype(path, size)
+    return None
 
 
 def holds(font, letter):
@@ -64,11 +81,23 @@ def wrap(text, font, width):
     return lines
 
 
+def credit_face(credit):
+    """The face a credit is drawn in: the site's, or the fallback where the site's lacks a letter
+    and the fallback has them all. ``None`` when neither holds every letter."""
+    if all(holds(face(SIZES[0]), letter) for letter in credit):
+        return face
+    other = fallback_face(SIZES[0])
+    if other is not None and all(holds(other, letter) for letter in credit):
+        return fallback_face
+    return None
+
+
 def fit(credit):
     """The font and the lines of a credit: smaller before a third line, and never cut short."""
     across = WIDTH - 2 * EDGE - GAP - face(40).getlength(NAME)
+    make = credit_face(credit) or face
     for size in SIZES:
-        font = face(size)
+        font = make(size)
         lines = wrap(credit, font, across)
         if len(lines) <= 2:
             break

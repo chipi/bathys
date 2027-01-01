@@ -69,9 +69,32 @@ def test_a_long_credit_is_wrapped_and_never_cut(tmp_path):
     assert share_cards.picture_height(credit) < share_cards.picture_height("A · B")
 
 
-def test_a_letter_the_font_does_not_hold_fails_the_card(tmp_path):
+def test_a_letter_no_face_holds_fails_the_card(tmp_path, monkeypatch):
+    monkeypatch.delenv("BATHYS_CARD_FALLBACK_FONT", raising=False)
+    monkeypatch.setattr(share_cards, "FALLBACKS", ())
     with pytest.raises(ValueError, match="no letter"):
         made(tmp_path, credit="水中写真 · CC BY 4.0")
+
+
+CJK = next((path for path in share_cards.FALLBACKS if Path(path).is_file()), None)
+
+
+@pytest.mark.skipif(CJK is None, reason="no Noto Sans CJK on this machine")
+def test_a_name_in_japanese_or_chinese_is_drawn_in_the_fallback_face(tmp_path, monkeypatch):
+    # Two credits of the content, as their authors write their names (v1.2.0's prod build).
+    monkeypatch.delenv("BATHYS_CARD_FALLBACK_FONT", raising=False)
+    for credit in (
+        "ブルーノ・プラス · CC BY-SA 4.0",
+        "陳德範（Chen, De-Fan） / iNaturalist · CC BY 4.0",
+    ):
+        assert share_cards.credit_face(credit) is share_cards.fallback_face
+        card = made(tmp_path, credit=credit)
+        assert card.size == (share_cards.WIDTH, share_cards.HEIGHT)
+
+
+def test_a_credit_the_site_face_holds_stays_in_it(monkeypatch):
+    monkeypatch.setattr(share_cards, "FALLBACKS", ())
+    assert share_cards.credit_face("Bruno Plasse · CC BY-SA 4.0") is share_cards.face
 
 
 def test_the_jobs_are_read_from_standard_input(tmp_path, monkeypatch, capsys):
