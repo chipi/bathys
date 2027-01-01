@@ -15,6 +15,7 @@ services:
       BATHYS_ERRORS_UPSTREAM: ${BATHYS_ERRORS_UPSTREAM:-}
       BATHYS_ERRORS_PATH: ${BATHYS_ERRORS_PATH:-}
       BATHYS_STATS_UPSTREAM: ${BATHYS_STATS_UPSTREAM:-}
+      BATHYS_NOINDEX: ${BATHYS_NOINDEX:-}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ../.build/serve/site:/srv:ro

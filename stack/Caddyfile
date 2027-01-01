@@ -6,6 +6,9 @@
 
 :80 {
 	encode zstd gzip
+	# A stage is not indexed (BATHYS_NOINDEX=1): said on every answer, errors included.
+	@hidden expression `"{$BATHYS_NOINDEX}" == "1"`
+	header @hidden X-Robots-Tag "noindex, nofollow"
 	# On every answer. HSTS is the TLS edge's to send: this server speaks plain HTTP behind it.
 	header {
 		X-Content-Type-Options nosniff

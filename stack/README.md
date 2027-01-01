@@ -8,6 +8,9 @@ address under `/atlas/event/` is answered with the one event shell.
 
 A server elsewhere is named to the web server by `BATHYS_API_UPSTREAM` (host and port); unset, it is the host at 18770.
 
+With `BATHYS_NOINDEX=1` (a stage) every answer, errors included, says `X-Robots-Tag: noindex, nofollow`; the same
+setting at build time makes `robots.txt` keep every robot out (`web/.env.example`).
+
 ## Fault reports and visit counts
 
 Three more addresses take a write or serve the counter (ADR-023): `POST /e/`, `GET /s/script.js` and

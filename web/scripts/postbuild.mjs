@@ -43,7 +43,7 @@ if (indexNow && !/^[A-Za-z0-9-]{8,128}$/.test(indexNow)) {
 }
 if (site) {
 	writeFileSync(join(build, 'sitemap.xml'), sitemap(pages, site));
-	writeFileSync(join(build, 'robots.txt'), robots(site));
+	writeFileSync(join(build, 'robots.txt'), robots(site, process.env.BATHYS_NOINDEX === '1'));
 	if (indexNow) writeFileSync(join(build, `${indexNow}.txt`), indexNow);
 	const listed = pages.filter((page) => !page.noindex).length;
 	console.log(`share: ${pages.length} pages, ${listed} in sitemap.xml, for ${site}`);
