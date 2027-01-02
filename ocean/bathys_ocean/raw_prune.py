@@ -6,9 +6,9 @@ from there; the load asks every preliminary day again for its final file. A mont
 more than ``KEEP_DAYS`` before the newest day held is read again only by a full run, which a change
 of the detection's code forces (``resume.code_key``). So nothing leaves until the published run of
 every baseline was made by the code that runs now, and a month leaves only when the archive holds
-each of its files at the same size: the platform's archive, as the audio of the podcasts uses it
-(``podcast_scraper.utils.storage_backend``), at ``oisst/YYYYMM/<file>``. With no archive set
-(``BATHYS_RAW_ARCHIVE_REMOTE``) nothing leaves.
+each of its files at the same size and with the same sha256: the platform's archive, as the audio
+of the podcasts uses it (``podcast_scraper.utils.storage_backend``), at ``oisst/YYYYMM/<file>``.
+With no archive set (``BATHYS_RAW_ARCHIVE_REMOTE``) nothing leaves.
 
 The years of the figures' fixed editions (1997 and 1998) are kept, and so are both manifests: their
 lines are what a run checks a day against, not the files. ``raw-restore`` fetches the files the
@@ -105,12 +105,16 @@ def old_months(folder: Path, newest: date) -> list[Path]:
 
 
 def _archived(cold, month: Path) -> bool:  # type: ignore[no-untyped-def]
-    """Every file of ``month`` is in the archive at its size; uploaded first where it is not."""
+    """Every file of ``month`` is in the archive at its size and with its bytes (their sha256);
+    uploaded first where it is not there at its size. An object of the right size with other bytes
+    is not replaced: the month stays, and the step names it."""
+    from podcast_scraper.utils.storage_backend import file_sha256
+
     for path in sorted(p for p in month.iterdir() if p.is_file()):
         key, size = _key(month.name, path.name), path.stat().st_size
         if cold.size(key) != size:
             cold.upload(str(path), key)
-        if cold.size(key) != size:
+        if cold.size(key) != size or cold.sha256_of(key) != file_sha256(str(path)):
             return False
     return True
 
