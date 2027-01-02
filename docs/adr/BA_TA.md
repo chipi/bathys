@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v1.03 · 2027-01-02  
+> **Status** · v1.04 · 2027-01-02  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -77,7 +77,7 @@ a layer (BA-04 §1.1, §13.2).
 | Jobs | One feed for each source, a data job that runs the extension's commands in their order; `ocean.items`, which has the platform store the records; and `ocean.report`, which fails when a feed is late or a source quiet (§contracts/scheduled-jobs; ADR-033). `argo.index` is a data job too, in no schedule, and `oisst.daily` is still a job kind. `day-file` records its run as `dayfile.write`, `series-build` as `oisst.aggregate`, `heatwave-climatology` as `heatwave.climatology` and `argo-index` as `argo.index` | `data_jobs` (`extensions.py:261`), `job_kinds` (`extensions.py:219`) | Built; scheduled by `feeds.yaml` |
 | Content types | `ocean_measurement` and `ocean_event`, which run no stage, and the transport `ocean_records`, which lists a source's records | `content_types`, `transports` | Built |
 | Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `heatwave-detect` (the heatwaves of one baseline: the daily share, the strong areas and each place's state), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `sea-ice` (the sea ice product, RFC-023), `reef-heat` (the reef heat product, RFC-023), `sea-slices`, `sea-this-month` and `slow-records` (the products of the view of slow changes, RFC-023), `sea-under` (the cut along the Equator, RFC-023), `comparison-record` (the values of 1982 to 2019 that Pulse and two figures show, built once; RFC-023), `ocean-temperature`, `marine-heatwaves`, `el-nino`, `seas`, `places-today` and `ocean-floats` (the products of those names, read by Pulse and by routes 31 to 33; steps of `make refresh`), `argo-index` (the Argo floats' latest positions), `interactive-build` (the bundles of the figures drawn from daily temperature and of the Pulse page, `pulse`, routes 28 and 29, steps of `make refresh`; a figure keeps its current revision and seven before it) | `cli_commands` (`extensions.py:220`) | Built |
-| Feed commands | `records-write --source` (the sentences of a source's new periods), `slow-records --only` (one of the three slow records), `items-store` (the platform's ingest over the records, through its service entry) and `raw-prune` and `raw-restore` (the raw temperature months no weekly run reads, to the cold archive and back), `sources-report` (a line for each feed and for the items job: last good run, last run's status, newest number, newest records and how many state figures since corrected; `LATE` or `QUIET`, and then exit 1) | `cli_commands` | Built |
+| Feed commands | `records-write --source` (the sentences of a source's new periods), `slow-records --only` (one of the three slow records), `items-store` (the platform's ingest over the records, through its service entry) and `raw-prune` and `raw-restore` (the raw temperature months no weekly run reads, to the cold archive and back), `detection-prune` (the heatwave runs before the last two), `sources-report` (a line for each feed and for the items job: last good run, last run's status, newest number, newest records and how many state figures since corrected; `LATE` or `QUIET`, and then exit 1) | `cli_commands` | Built |
 | Credits export | Writes `datasets.json` for the site build (§contracts/dataset-snapshot); the Sources page reads it when a build has one, and none is committed | `cli_commands` | Built |
 
 The jobs are the platform's own job definitions and write its run records
@@ -1728,7 +1728,7 @@ Each source is a feed, one data job of the platform's (ADR-033). The schedule is
 | `feed.atlas` | Mondays 10:00 | `sea-slices`; nothing to fetch while the edition held stands |
 | `feed.deep-sea` | Mondays 10:30 | `sea-this-month`, `sea-under`, `records-write` |
 | `feed.floats` | Mondays and Thursdays 12:00 | `argo-index`, `ocean-floats` |
-| `feed.temperature` | Mondays 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`, `raw-prune`; then, each whether or not another failed, `interactive-build` for `el-nino-peru`, `sea-surface-years` and `pulse`, and `records-write` for the sea surface, marine heatwaves and El Niño |
+| `feed.temperature` | Mondays 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`, `raw-prune`, `detection-prune`; then, each whether or not another failed, `interactive-build` for `el-nino-peru`, `sea-surface-years` and `pulse`, and `records-write` for the sea surface, marine heatwaves and El Niño |
 | `feed.sea-ice` | Mondays 16:00 | `sea-ice`, `records-write` for both poles |
 | `feed.reef-heat` | Mondays 16:30 | `reef-heat`, `records-write` |
 | `ocean.items` | daily 18:00 | `items-store`, in a process of its own: the platform's ingest over the records of every source |
@@ -2260,6 +2260,8 @@ RFC row here.
 
 ## Changelog
 
+- v1.04 · 2027-01-02 · §contracts/scheduled-jobs: `feed.temperature` runs `detection-prune` after `raw-prune`: each
+  baseline keeps its published heatwave run and the newest before it.
 - v1.03 · 2027-01-02 · §contracts/scheduled-jobs: `feed.temperature` ends with `raw-prune`, which moves the raw
   temperature months more than 120 days old to the cold archive, once the current code has published both baselines and
   the archive holds each file at its size; `raw-restore` fetches them back before a full recompute (`ocean/README.md`,

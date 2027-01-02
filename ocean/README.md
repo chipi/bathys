@@ -128,7 +128,7 @@ podcast_scraper jobs run --schedule ocean/bathys_ocean/feeds.yaml --corpus-root 
 | `feed.atlas` | Mondays 10:00 | `sea-slices`; nothing to fetch while the edition held stands |
 | `feed.deep-sea` | Mondays 10:30 | `sea-this-month`, `sea-under`, `records-write` |
 | `feed.floats` | Mondays and Thursdays 12:00 | `argo-index`, `ocean-floats` |
-| `feed.temperature` | Mondays 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`, `raw-prune`, then the figures, `pulse` and `records-write` |
+| `feed.temperature` | Mondays 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`, `raw-prune`, `detection-prune`, then the figures, `pulse` and `records-write` |
 | `feed.sea-ice` | Mondays 16:00 | `sea-ice`, `records-write` |
 | `feed.reef-heat` | Mondays 16:30 | `reef-heat`, `records-write` |
 | `ocean.items` | daily 18:00 | `items-store`, the platform's ingest of the records |
@@ -215,6 +215,11 @@ the archive does not hold at its size and with its bytes stays, and the step fai
 A release that changes one of the eight files of `resume.code_key` makes the next run a full one, from 2016. Before
 it, `raw-restore --from 201601 --to YYYYMM` fetches back from the archive every file the two manifests list for those
 months, to where it was; a later `raw-prune` moves them out again once the full run has published.
+
+`detection-prune`, the step after it, keeps for each baseline the heatwave run `current.json` names and the newest run
+before it, and removes the others under `detection/.../runs/`: only the published run is read, and a week whose output
+changed adds one run for each baseline, about 0.27 GB together. A run being built is never touched. It is not one of
+the files of `resume.code_key`, so a change to it forces no full run.
 
 ### The first filling
 

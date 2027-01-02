@@ -58,6 +58,7 @@ def _cli() -> dict:
         datasets,
         dayfile,
         detect,
+        detection_prune,
         el_nino,
         interactive_build,
         items_store,
@@ -113,6 +114,7 @@ def _cli() -> dict:
         "sources-report": CliCommand(parse=sources_report.parse, run=sources_report.run_cli),
         "raw-prune": CliCommand(parse=raw_prune.parse, run=raw_prune.run_cli),
         "raw-restore": CliCommand(parse=raw_prune.parse_restore, run=raw_prune.run_restore_cli),
+        "detection-prune": CliCommand(parse=detection_prune.parse, run=detection_prune.run_cli),
         "slow-records": CliCommand(parse=slow_records.parse, run=slow_records.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
