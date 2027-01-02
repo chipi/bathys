@@ -63,6 +63,8 @@ FEEDS = {
             ("heatwave-detect", "--baseline", "1991-2020"),
             ("marine-heatwaves",),
             ("places-today",),
+            # Last: the files no weekly run reads go, once this code has published (raw_prune).
+            ("raw-prune",),
         ),
         (
             _figure("el-nino-peru"),

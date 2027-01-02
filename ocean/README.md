@@ -128,7 +128,7 @@ podcast_scraper jobs run --schedule ocean/bathys_ocean/feeds.yaml --corpus-root 
 | `feed.atlas` | Mondays 10:00 | `sea-slices`; nothing to fetch while the edition held stands |
 | `feed.deep-sea` | Mondays 10:30 | `sea-this-month`, `sea-under`, `records-write` |
 | `feed.floats` | Mondays and Thursdays 12:00 | `argo-index`, `ocean-floats` |
-| `feed.temperature` | Mondays 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`, then the figures, `pulse` and `records-write` |
+| `feed.temperature` | Mondays 13:00 | `days-load`, `series-build`, `ocean-temperature`, `el-nino`, `seas`, `heatwave-detect` for both baselines, `marine-heatwaves`, `places-today`, `raw-prune`, then the figures, `pulse` and `records-write` |
 | `feed.sea-ice` | Mondays 16:00 | `sea-ice`, `records-write` |
 | `feed.reef-heat` | Mondays 16:30 | `reef-heat`, `records-write` |
 | `ocean.items` | daily 18:00 | `items-store`, the platform's ingest of the records |
@@ -194,6 +194,27 @@ builds once from the files from 1982, and the products built after it hold what 
 runs it first, and it finds itself done on every later day. Without it they are refused, and the refusal names the
 command. A figure's bundle that is not built, a refused claim among the
 reasons, stays as it was: the steps after it run, and `make refresh` fails at its end.
+
+### Raw files
+
+`raw-prune`, the temperature feed's last step, moves to the cold archive the month folders of `raw/oisst/` whose last
+day is more than 120 days before the newest day held: a weekly run reads from its stored state 60 days back, and the
+rest is read again only by a full run. A month leaves the server only when the archive holds each of its files at the
+same size, at `oisst/YYYYMM/<file>`; the archive is the platform's, as the podcasts' audio uses it, over rclone. It
+keeps 1997 and 1998, the years the El Niño figure and the comparison record draw, and both manifests, whose lines a
+run checks its days against. It moves nothing until the published run of both baselines was made by the code that
+runs now (`resume.code_key`), and nothing without an archive; until then it says why, and the feed goes on. A month
+the archive does not hold at its size stays, and the step fails naming it. `--dry-run` says what would go.
+
+| Setting | What it is |
+|---|---|
+| `BATHYS_RAW_ARCHIVE_REMOTE` | The rclone remote of the archive; unset, nothing leaves |
+| `BATHYS_RAW_ARCHIVE_PATH` | The folder in it; empty, the remote's root |
+| `RCLONE_CONFIG` | The rclone config that defines the remote, mounted by the deployment |
+
+A release that changes one of the eight files of `resume.code_key` makes the next run a full one, from 2016. Before
+it, `raw-restore --from 201601 --to YYYYMM` fetches back from the archive every file the two manifests list for those
+months, to where it was; a later `raw-prune` moves them out again once the full run has published.
 
 ### The first filling
 
