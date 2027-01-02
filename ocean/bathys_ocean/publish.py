@@ -21,6 +21,8 @@ from .tables import (
 )
 
 _CHUNK = 5000
+#: Events whose days are synced at once.
+_EVENT_BLOCK = 500
 
 
 @dataclass(frozen=True)
@@ -176,7 +178,9 @@ def publish(run: Run) -> int:
 
         ours = and_(event.c.method_version == run.method_version, event.c.baseline == run.baseline)
         held_events = _held(conn, event, ours)
-        events, event_days = {}, {}
+        # Each day's evidence id is found (or added) here, in the order it always was, so a new
+        # evidence row gets the id it always got; the rows are made a block at a time below.
+        events, day_evidence = {}, []
         for item in run.events:
             values = dict(item["evidence"])
             evidence_id = records.of(values.pop("file_name"), values.pop("sha256"),
@@ -193,11 +197,9 @@ def publish(run: Run) -> int:
                     "counterpart_id": run.counterparts.get(item["event_id"]),
                 }
             )
-            for row in item["days"]:
-                event_days[item["event_id"], row["day"]] = row | {
-                    "event_id": item["event_id"],
-                    "evidence_id": records.raw(row["day"], run.lines[row["day"]]),
-                }
+            day_evidence.append(
+                [records.raw(row["day"], run.lines[row["day"]]) for row in item["days"]]
+            )
         written += _sync(conn, event, events, held_events, delete=False)
         for key, row in held_events.items():
             if key not in events and row["status"] != "retracted":
@@ -210,9 +212,20 @@ def publish(run: Run) -> int:
 
         # A retracted event keeps the days and places it last had.
         kept = [item["event_id"] for item in run.events]
-        written += _sync(
-            conn, event_day, event_days, _held(conn, event_day, event_day.c.event_id.in_(kept))
-        )
+        # A block of events at a time: a row's key holds its event, so the blocks cover the rows of
+        # the events kept as one sync did, without every day of every event held twice at once.
+        for start in range(0, len(run.events), _EVENT_BLOCK):
+            block = run.events[start : start + _EVENT_BLOCK]
+            wanted = {
+                (item["event_id"], row["day"]): row
+                | {"event_id": item["event_id"], "evidence_id": evidence_id}
+                for item, ids in zip(block, day_evidence[start : start + _EVENT_BLOCK])
+                for row, evidence_id in zip(item["days"], ids)
+            }
+            of_block = [item["event_id"] for item in block]
+            written += _sync(
+                conn, event_day, wanted, _held(conn, event_day, event_day.c.event_id.in_(of_block))
+            )
         places_of_events = {
             (event_id, place_id): {
                 "event_id": event_id,
