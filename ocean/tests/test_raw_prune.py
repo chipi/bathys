@@ -87,6 +87,21 @@ def test_a_month_the_archive_holds_at_another_size_stays(
     assert "201601" in names(folder)
 
 
+def test_a_month_the_archive_holds_at_its_size_but_with_other_bytes_stays(
+    tmp_path: Path, cold: LocalStorageBackend
+) -> None:
+    folder = held(tmp_path / "data", ["201601"])
+    published(tmp_path / "data", resume.code_key())
+    key = "oisst/201601/oisst-avhrr-v02r01.20160101.nc"
+    (cold.root / key).parent.mkdir(parents=True)
+    (cold.root / key).write_bytes(b"y" * 10)
+
+    done = raw_prune.prune(tmp_path / "data", cold)
+
+    assert (done["removed"], done["not_archived"]) == ([], ["201601"])
+    assert "201601" in names(folder)
+
+
 def test_a_month_that_reaches_into_the_window_stays(
     tmp_path: Path, cold: LocalStorageBackend
 ) -> None:

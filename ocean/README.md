@@ -200,11 +200,11 @@ reasons, stays as it was: the steps after it run, and `make refresh` fails at it
 `raw-prune`, the temperature feed's last step, moves to the cold archive the month folders of `raw/oisst/` whose last
 day is more than 120 days before the newest day held: a weekly run reads from its stored state 60 days back, and the
 rest is read again only by a full run. A month leaves the server only when the archive holds each of its files at the
-same size, at `oisst/YYYYMM/<file>`; the archive is the platform's, as the podcasts' audio uses it, over rclone. It
+same size and with the same sha256, at `oisst/YYYYMM/<file>`; the archive is the platform's, as the podcasts' audio uses it, over rclone. It
 keeps 1997 and 1998, the years the El Niño figure and the comparison record draw, and both manifests, whose lines a
 run checks its days against. It moves nothing until the published run of both baselines was made by the code that
 runs now (`resume.code_key`), and nothing without an archive; until then it says why, and the feed goes on. A month
-the archive does not hold at its size stays, and the step fails naming it. `--dry-run` says what would go.
+the archive does not hold at its size and with its bytes stays, and the step fails naming it. `--dry-run` says what would go.
 
 | Setting | What it is |
 |---|---|
