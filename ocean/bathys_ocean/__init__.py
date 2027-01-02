@@ -68,6 +68,7 @@ def _cli() -> dict:
         obs,
         ocean_floats,
         places_today,
+        raw_prune,
         records,
         reef_heat,
         sea_ice,
@@ -110,6 +111,8 @@ def _cli() -> dict:
         "sea-under": CliCommand(parse=sea_under.parse, run=sea_under.run_cli),
         "records-write": CliCommand(parse=records.parse, run=records.run_cli),
         "sources-report": CliCommand(parse=sources_report.parse, run=sources_report.run_cli),
+        "raw-prune": CliCommand(parse=raw_prune.parse, run=raw_prune.run_cli),
+        "raw-restore": CliCommand(parse=raw_prune.parse_restore, run=raw_prune.run_restore_cli),
         "slow-records": CliCommand(parse=slow_records.parse, run=slow_records.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
