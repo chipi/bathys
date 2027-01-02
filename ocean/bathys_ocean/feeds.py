@@ -65,6 +65,7 @@ FEEDS = {
             ("places-today",),
             # Last: the files no weekly run reads go, once this code has published (raw_prune).
             ("raw-prune",),
+            ("detection-prune",),
         ),
         (
             _figure("el-nino-peru"),
